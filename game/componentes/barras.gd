@@ -89,6 +89,18 @@ static func boton_baul(refs: Dictionary) -> Button:
 	return b
 
 
+static func pintar_gobierno(refs: Dictionary, motor: MotorTurno) -> void:
+	## Píldora «Luna de miel · N sem» junto al día (semanas que quedan del impulso inicial) y marca del piso ideológico en la
+	## mini barra de aprobación (pedido del usuario: «Falta el llamado piso ideológico, y el periodo de luna de miel»).
+	var est := motor.estado
+	var luna := LunaDeMiel.vista(est, motor.catalogo_leyes)
+	refs["luna"].visible = bool(luna["activa"]) and est.etapa == "gobierno"
+	refs["luna"].text = "Luna de miel · %d sem" % int(luna["semanas_restantes"])
+	var chip_ap: Control = refs["chips"]["aprobacion"].get_parent().get_parent()
+	chip_ap.set_meta("piso", float(motor.piso.resumen()["nacional"]) / 100.0)
+	chip_ap.queue_redraw()
+
+
 static func pastilla_pa(refs: Dictionary) -> Control:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Tema.caja_degradada(Color("#FFD76A"), Color("#E3A92A"), 16, Color("#FFE9A8"), 1))
@@ -127,7 +139,20 @@ static func cabecera(refs: Dictionary) -> Control:
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	refs["fecha"].clip_text = false  # la fecha es corta y va entera; el evento a su lado es el que se recorta
-	col.add_child(refs["dia"])
+	var titulo := HBoxContainer.new()  # «Día 29» y, en las primeras semanas de gobierno, la píldora de la luna de miel
+	titulo.add_theme_constant_override("separation", 6)
+	refs["dia"].size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	titulo.add_child(refs["dia"])
+	var luna := Tema.etiqueta_corta("", 10, Tema.TINTA, true)
+	luna.add_theme_stylebox_override("normal", Tema.caja(Tema.ORO, 8, Color(0, 0, 0, 0), 0))
+	(luna.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_left = 6.0
+	(luna.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_right = 6.0
+	luna.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	luna.mouse_filter = Control.MOUSE_FILTER_STOP  # tocarla explica la luna de miel
+	luna.visible = false
+	refs["luna"] = luna
+	titulo.add_child(luna)
+	col.add_child(titulo)
 	var linea := HBoxContainer.new()
 	linea.add_theme_constant_override("separation", 6)
 	linea.add_child(refs["fecha"])
@@ -154,7 +179,9 @@ static func cabecera(refs: Dictionary) -> Control:
 		p.draw.connect(func() -> void:  # mini barra del indicador dentro del chip (no cambia su alto: el mapa sigue > 1/3)
 			var w := (p.size.x - 16.0)
 			p.draw_rect(Rect2(8, p.size.y - 5, w, 2), Color("#274A66"))
-			p.draw_rect(Rect2(8, p.size.y - 5, w * clampf(float(p.get_meta("frac")), 0.0, 1.0), 2), p.get_meta("tinta", Tema.ORO)))
+			p.draw_rect(Rect2(8, p.size.y - 5, w * clampf(float(p.get_meta("frac")), 0.0, 1.0), 2), p.get_meta("tinta", Tema.ORO))
+			if p.has_meta("piso"):  # piso ideológico: tu aprobación no baja de esta marca (pedido del usuario)
+				p.draw_rect(Rect2(8.0 + w * clampf(float(p.get_meta("piso")), 0.0, 1.0) - 1.0, p.size.y - 8, 2, 8), Tema.CREMA))
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 3)
 		var cap := Tema.etiqueta_corta(par[1], 10, Tema.TEXTO_SUAVE)

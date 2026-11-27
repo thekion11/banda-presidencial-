@@ -62,6 +62,10 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	v.add_child(Tema.etiqueta(String(ver[0]), 26, ver[1], true))
 	v.add_child(Tema.etiqueta(porque(res, piso), 13, Tema.TEXTO, false, 600))  # el porqué en una lectura de 10 segundos
 	var tarjeta := FilasUI.col(4)
+	var ue: Dictionary = motor.estado.ultima_eleccion
+	for k in ["voto_duro_nacional", "voto_blando_nacional", "gano_por"]:  # el resultado real trae el desglose en estado.ultima_eleccion
+		if not res.has(k) and ue.has(k):
+			res[k] = ue[k]
 	var por_region: Array = res.get("regiones", [])
 	tarjeta.add_child(Tema.etiqueta("Voto nacional el día de la elección" if not por_region.is_empty() else "Aprobación el día de la elección", 12, Tema.TEXTO_SUAVE))
 	var cifra := Tema.etiqueta("", 22, Tema.TEXTO, true)
@@ -75,6 +79,8 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	if por_region.is_empty():
 		tarjeta.add_child(Tema.etiqueta("Se mide tu aprobación al cierre, con un margen de ±%.0f puntos propio de la jornada." % ruido, 11, Tema.TEXTO_SUAVE))
 	else:
+		if res.has("voto_duro_nacional"):  # piso ideológico: tu base vota igual; el resto es voto blando
+			tarjeta.add_child(Tema.etiqueta("Voto duro (tu base, el piso ideológico): %s · voto blando: %s" % [Tema.pct(float(res["voto_duro_nacional"])), Tema.pct(float(res["voto_blando_nacional"]))], 12, Tema.TEXTO, false, 600))
 		tarjeta.add_child(Tema.etiqueta(texto_poblacion(res, ruido), 11, Tema.TEXTO_SUAVE))
 	var cuerpo := FilasUI.col(8)  # todo lo que sigue al veredicto se desplaza: con letra ×1,5 en 360×640 no cabe entero
 	cuerpo.add_child(FilasUI.tarjeta(tarjeta))
@@ -122,9 +128,11 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 
 
 static func texto_poblacion(res: Dictionary, ruido: float) -> String:
-	## «El voto nacional pesa cada región según sus habitantes. Votos estimados: 6,1 millones…» (las regiones ganadas van en porque()).
-	return "El voto nacional pesa cada región según sus habitantes. Votos estimados: %s millones (cifras ilustrativas; margen de ±%.0f puntos propio de la jornada)." % [
-		Tema.dec(float(res.get("votos_estimados_miles", 0.0)) / 1000.0), ruido]
+	## «El voto nacional pesa cada región según sus habitantes. Mayoría por población… Votos estimados: 6,1 millones…» (las regiones ganadas van en porque()).
+	var por := {"ambas": " Mayoría en población y en número de regiones.", "solo_poblacion": " Mayoría por población, aunque no en número de regiones.",
+		"solo_regiones": " Más regiones, pero no la mayoría de la población.", "ninguna": " Ni mayoría de población ni de regiones."}
+	return "El voto nacional pesa cada región según sus habitantes.%s Votos estimados: %s millones (cifras ilustrativas; margen de ±%.0f puntos propio de la jornada)." % [
+		String(por.get(String(res.get("gano_por", "")), "")), Tema.dec(float(res.get("votos_estimados_miles", 0.0)) / 1000.0), ruido]
 
 
 static func _nombre(regiones: Array, id: String) -> String:
@@ -158,7 +166,7 @@ static func _lista_poblacion(lista: VBoxContainer, regiones: Array, por_region: 
 		barra.add_child(marca)
 		barra.resized.connect(func() -> void: marca.position = Vector2(barra.size.x * umbral / 100.0 - 1.0, -2.0))
 		caja.add_child(barra)
-		caja.add_child(Tema.etiqueta_corta("pesa %d %% · %s mil hab." % [roundi(float(r["peso"]) * 100.0), Tema.miles(roundi(float(r["habitantes_miles"])))], 10, Tema.TEXTO_SUAVE))
+		caja.add_child(Tema.etiqueta_corta("pesa %d %% · %s mil hab.%s" % [roundi(float(r["peso"]) * 100.0), Tema.miles(roundi(float(r["habitantes_miles"]))), (" · duro %d %%" % roundi(float(r["voto_duro"]))) if r.has("voto_duro") else ""], 10, Tema.TEXTO_SUAVE))
 		lista.add_child(caja)
 
 
@@ -277,7 +285,7 @@ static func con_poblacion(motor: MotorTurno, res: Dictionary) -> Dictionary:
 	var lim: Dictionary = motor.catalogo_leyes["limites_indicadores"]
 	var desplaza := float(res["voto_final"]) - motor.estado.ind("aprobacion")
 	var r := res.duplicate()
-	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"])))
+	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"]), 0.0, 0, 1, 1, motor.piso.pisos()))
 	return r
 
 
