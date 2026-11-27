@@ -96,9 +96,16 @@ static func pintar_gobierno(refs: Dictionary, motor: MotorTurno) -> void:
 	var luna := LunaDeMiel.vista(est, motor.catalogo_leyes)
 	refs["luna"].visible = bool(luna["activa"]) and est.etapa == "gobierno"
 	refs["luna"].text = "Luna de miel · %d sem" % int(luna["semanas_restantes"])
+	refs["luna"].modulate.a = 0.55 + 0.45 * clampf(float(luna["intensidad"]), 0.0, 1.0)  # la luna de miel se va apagando
 	var chip_ap: Control = refs["chips"]["aprobacion"].get_parent().get_parent()
-	chip_ap.set_meta("piso", float(motor.piso.resumen()["nacional"]) / 100.0)
+	var piso := motor.piso.resumen()
+	chip_ap.set_meta("piso", float(piso["nacional"]) / 100.0)
 	chip_ap.queue_redraw()
+	var clave := "%d|%d" % [est.ciclo, est.turno_actual]
+	if float(piso["frenado"]) > 0.05 and Movimiento.activo() and String(chip_ap.get_meta("piso_visto", "")) != clave:  # tu base te sostuvo: rebote
+		chip_ap.set_meta("piso_visto", clave)
+		Movimiento.latido(chip_ap, 1.1)
+		Movimiento.destello(chip_ap, Tema.CREMA)
 
 
 static func pastilla_pa(refs: Dictionary) -> Control:
