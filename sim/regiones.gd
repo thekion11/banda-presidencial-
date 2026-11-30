@@ -75,15 +75,15 @@ func promedio(estado: EstadoSimulacion) -> float:
 	return s
 
 
-func menor_aprobacion(estado: EstadoSimulacion) -> String:
-	## Región con menor aprobación (desempata el primer id del catálogo); "" si no hay regiones.
+func mayor_potencial(estado: EstadoSimulacion, tope: float) -> String:
+	## Región donde más rinde una jugada regional sin región elegida: la de mayor peso por aprobación que falta (población × (tope − aprobación)); desempata el primer id; "" si no hay regiones.
 	var mejor := ""
-	var v_mejor := INF
-	for id in _ids:
-		var v := float(estado.aprobacion_regional.get(id, 0.0))
-		if v < v_mejor:
+	var v_mejor := -INF
+	for i in range(_ids.size()):
+		var v := _w[i] * (tope - float(estado.aprobacion_regional.get(_ids[i], 0.0)))
+		if v > v_mejor:
 			v_mejor = v
-			mejor = String(id)
+			mejor = String(_ids[i])
 	return mejor
 
 
