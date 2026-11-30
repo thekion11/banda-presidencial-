@@ -52,7 +52,8 @@ Verificación: contrasté la lista con el OCR de la RO 0156 de Servel. Coincide 
   - Si el más votado tiene 40 % o más, gana en primera vuelta (regla de Servel).
   - Si no, la región va a segunda vuelta entre los dos primeros, 4 semanas después. Ahí el oficialismo saca su aprobación regional de esa semana contra el 100 %, con medio ruido.
 - **Alcaldías por región:** `round(alcaldías_región × curva(voto))`. La curva da un premio a la mayoría, porque en los municipios gana el más votado; por ejemplo, el voto elevado a 1,5 y normalizado. El exponente va en `leyes.json`.
-- **Efectos al conocerse los resultados** (todas las cifras van en `leyes.json › intermedias`, ilustrativas y rotuladas):
+- **Decisión del usuario (30-nov-2026, transmitida por la coordinadora):** efecto pequeño, **±2 en lo nacional y ±4 en lo regional**, y **sin «apoyar candidaturas»** en la primera versión (no hay acción nueva del jugador).
+- **Efectos al conocerse los resultados** (todas las cifras van en `leyes.json › intermedias`, ilustrativas y rotuladas; topes: ±2 en los indicadores nacionales y ±4 en la aprobación o la ejecución de cada región):
   - **Mitad de mandato ganada** (alcaldías oficialistas ≥ un umbral, por ejemplo 50 %): capital y cohesión suben.
   - **Castigo en las urnas** (alcaldías bajo otro umbral, por ejemplo 35 %): capital y cohesión bajan, y la coalición se tensa.
   - **Por gobernador aliado:** la ejecución de obras en esa región sube un poco hasta el fin del mandato.
