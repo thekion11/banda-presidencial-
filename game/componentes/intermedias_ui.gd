@@ -81,8 +81,8 @@ static func simular(motor: MotorTurno, vuelta: int = 1) -> Dictionary:
 	var frac := float(alc) / maxf(1.0, float(total))
 	var ver := "ganada" if frac >= 0.5 else ("castigo" if frac < 0.35 else "empate")
 	var signo := 1.0 if ver == "ganada" else (-1.0 if ver == "castigo" else 0.0)
-	var efectos: Array = [] if signo == 0.0 or vuelta == 2 else [{"ind": "capital", "delta": 2.0 * signo, "por": "mitad de mandato ganada" if signo > 0.0 else "castigo en las urnas"},
-		{"ind": "cohesion", "delta": 2.0 * signo, "por": "mitad de mandato ganada" if signo > 0.0 else "castigo en las urnas"}]
+	var efectos: Array = [] if signo == 0.0 or vuelta == 2 else [{"ind": "capital", "delta": 2.0 * signo, "por": ver},
+		{"ind": "cohesion", "delta": 2.0 * signo, "por": ver}]
 	return {"fecha_iso": "2028-10-29" if vuelta == 1 else "2028-11-26", "vuelta": vuelta, "turno": motor.estado.turno_actual, "regiones": filas, "aprobacion_nacional": motor.estado.ind("aprobacion"),
 		"gobernadores_oficialismo": gob, "gobernadores_en_segunda": en_segunda, "gobernadores_total": filas.size(),
 		"alcaldias_oficialismo": alc, "alcaldias_total": total, "veredicto": ver, "efectos": efectos}

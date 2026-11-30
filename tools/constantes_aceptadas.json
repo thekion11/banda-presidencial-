@@ -61,6 +61,9 @@
   "motor_eventos.gd": [
    "50.0"
   ],
+  "motor_intermedias.gd": [
+   "86400"
+  ],
   "motor_legal.gd": [
    "0.000001",
    "1000.0",

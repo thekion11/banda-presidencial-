@@ -58,14 +58,27 @@ static func porque(res: Dictionary) -> String:
 	return base + " El voto de cada región sale de tu aprobación allí y de tu piso ideológico."
 
 
+const POR := {"ganada": "mitad de mandato ganada", "empate": "resultado dividido", "castigo": "castigo en las urnas",
+	"regiones": "el voto en las regiones", "gobernadores": "gobernadores regionales y ejecución de obras"}  # códigos `por` del motor
+
+
 static func texto_efectos(res: Dictionary) -> String:
-	var partes: Array[String] = []
-	var por := ""
+	## «Capital +2 · Cohes. +2 (mitad de mandato ganada) · Aprob. +1 (el voto en las regiones)»: cada efecto con su causa.
+	var grupos := {}
+	var orden: Array[String] = []
 	for ef in res.get("efectos", []):
 		var d := float(ef["delta"])
-		partes.append("%s %s%s" % [String(TableroGabinete.NOMBRES_IND.get(String(ef["ind"]), ef["ind"])), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 0)])
-		por = String(ef.get("por", por))
-	return "" if partes.is_empty() else "%s: %s." % [" · ".join(partes), por]
+		if absf(d) < 0.05:
+			continue
+		var por := String(POR.get(String(ef.get("por", "")), ef.get("por", "")))
+		if not grupos.has(por):
+			grupos[por] = []
+			orden.append(por)
+		grupos[por].append("%s %s%s" % [String(TableroGabinete.NOMBRES_IND.get(String(ef["ind"]), ef["ind"])), "+" if d >= 0.0 else "−", Tema.dec(absf(d), 0) if absf(d - roundf(d)) < 0.05 else Tema.dec(absf(d))])
+	var partes: Array[String] = []
+	for por in orden:
+		partes.append("%s (%s)" % [" · ".join(grupos[por]), por] if por != "" else " · ".join(grupos[por]))
+	return " · ".join(partes)
 
 
 static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_continuar: Callable, geo: Dictionary = {}) -> Control:
@@ -94,7 +107,8 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	var ef := texto_efectos(res)
 	if ef != "":
 		tarjeta.add_child(Tema.etiqueta(ef, 12, ver[1], false, 600))
-	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel (gobernador con 40 % o segunda vuelta, art. 111 CPR); los votos son ilustrativos y salen de tu partida.", 11, Tema.TEXTO_SUAVE))
+	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel: gobernador con 40 % o segunda vuelta (art. 111 CPR).", 11, Tema.TEXTO_SUAVE))
+	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
 	cuerpo.add_child(FilasUI.tarjeta(tarjeta))
 	var lista := FilasUI.col(5)
 	var visibles := filas(res)

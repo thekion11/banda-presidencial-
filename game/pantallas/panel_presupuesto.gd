@@ -109,11 +109,17 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 					elegidas.erase(String(c["carta_id"])))
 			v.add_child(chk)
 	var respuesta := Tema.etiqueta("", 11, Tema.ORO, false, 600)
+	var niveles := HBoxContainer.new()  # pequeño / medio / grande en una fila compacta (revisión del usuario del 30-nov-2026)
+	niveles.add_theme_constant_override("separation", 6)
+	v.add_child(Tema.etiqueta("Elige el refuerzo:", 11, Tema.TEXTO_SUAVE))
+	v.add_child(niveles)
 	for nivel in m["niveles_posibles"]:
 		var n: Dictionary = p["niveles"][nivel]
-		var costo := "fiscal −%s" % Tema.dec(float(n["fiscal"]), 0) + ("" if float(n["capital"]) <= 0.0 else " · capital −%s" % Tema.dec(float(n["capital"]), 0))
-		var b := Tema.boton("%s · %s" % [String(n["nombre"]), costo], Tema.ROJO if nivel == "medio" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+		var costo := "fiscal −%s" % Tema.dec(float(n["fiscal"]), 0) + ("" if float(n["capital"]) <= 0.0 else "\ncapital −%s" % Tema.dec(float(n["capital"]), 0))
+		var b := Tema.boton("%s\n%s" % [String(n["nombre"]).replace("Refuerzo ", "").capitalize(), costo], Tema.ROJO if nivel == "medio" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size.x = 1.0  # las tres comparten el ancho
 		b.pressed.connect(func() -> void:
 			var r := motor.presupuesto.asignar(slot, String(nivel), elegidas)
 			if not bool(r.get("ok", false)):
@@ -123,6 +129,6 @@ static func _detalle(motor: MotorTurno, p: Dictionary, m: Dictionary, avisar: Ca
 			_abierto = slot
 			avisar.call("%s: %s por %d semanas; responde a tus prioridades en un %s." % [TableroGabinete.corto(slot, String(m["cartera"])), String(n["nombre"]).to_lower(), int(p["duracion_semanas"]), Tema.pct(float(r["fraccion_alineada"]) * 100.0)])
 			al_cambio.call())
-		v.add_child(b)
+		niveles.add_child(b)
 	v.add_child(respuesta)
 	return v

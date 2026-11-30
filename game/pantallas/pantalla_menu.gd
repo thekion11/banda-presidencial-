@@ -72,7 +72,7 @@ func _ready() -> void:
 		b.pressed.connect(a[2])
 		grilla.add_child(b)
 	col.add_child(grilla)
-	col.add_child(Tema.etiqueta("Obra de ficción satírica. Políticos reales con alias; personajes y cifras ilustrativas rotuladas como tales.", 10, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Obra de ficción satírica: los políticos reales aparecen solo con alias y retratos recreados; los demás personajes son ficticios y las cifras, ilustrativas.", 10, Tema.TEXTO_SUAVE))
 	Movimiento.escalonar(col, 0.05, 0.045)
 	Movimiento.halo(n)
 
@@ -125,7 +125,8 @@ func _mostrar_creditos() -> void:
 	v.add_theme_constant_override("separation", 8)
 	_creditos.add_child(v)
 	v.add_child(Tema.etiqueta("Créditos y atribuciones", 18, Tema.ORO, true))
-	var txt := "Mapa de regiones: GeoJSON público simplificado (ver docs/DATOS.md).\n" \
+	var txt := "Aviso: obra de ficción satírica. Los políticos reales aparecen solo con alias satíricos y retratos recreados (caricaturas, nunca fotos). Ministros, asesores, partidos y demás personajes de pantalla son ficticios. Las cifras marcadas como ilustrativas no son datos oficiales; las fechas y reglas reales citan su fuente (Servel, Constitución, SECTRA). Dentro de la partida estos rótulos van como notas al pie.\n\n" \
+		+ "Mapa de regiones: GeoJSON público simplificado (ver docs/DATOS.md).\n" \
 		+ "Calles, Metro, río y parques de Gran Santiago: © colaboradores de OpenStreetMap (ODbL), extracto de BBBike. Relieve: teselas públicas de elevación (Terrarium).\n" \
 		+ "Líneas 7, 8 y 9 del Metro: trazado de OpenStreetMap; colores de es.wikipedia y Wikidata (sin confirmar por Metro S.A.). Estaciones de las líneas en operación cotejadas con el GTFS de la Red Metropolitana (DTPM).\n" \
 		+ "Mapa de Sudamérica: Natural Earth (dominio público), simplificado; mapa ilustrativo que no define límites ni reclamos. Relaciones entre países: cifras ilustrativas.\n" \

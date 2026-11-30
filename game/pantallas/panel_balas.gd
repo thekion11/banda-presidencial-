@@ -68,6 +68,14 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	return raiz
 
 
+static func abrir(capa: Control, icono: Control, motor: MotorTurno, al_usar: Callable, al_agenda: Callable) -> void:
+	## Abre el baúl sobre el día: el ícono late y la hoja sube.
+	Feedback.sonar("toque")
+	if Movimiento.activo():
+		Movimiento.latido(icono, 1.18)
+	capa.add_child(crear(motor, al_usar, Callable(), al_agenda))
+
+
 static func destello(capa: Node, mal: bool) -> void:
 	## Al usar una bala: destello plateado sobre la pantalla; si salió mal, rojo y una vibración.
 	if not Movimiento.activo() or capa == null or not capa.is_inside_tree():
@@ -103,7 +111,7 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 	var tit := Tema.etiqueta(String(it["titulo"]), 13, Tema.TEXTO if not usada else Tema.TEXTO_SUAVE, true)
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	arriba.add_child(tit)
-	arriba.add_child(Tema.etiqueta_corta("capital %s" % Tema.dec(float(it["costo_capital"]), 0), 11, Tema.ORO, false, 700))
+	arriba.add_child(Icono.cifra_capital(Tema.dec(float(it["costo_capital"]), 0), Tema.ORO))  # costo en capital político, con su ícono
 	t.add_child(arriba)
 	t.add_child(Tema.etiqueta(String(it["texto"]), 11, Tema.TEXTO_SUAVE))
 	var ef := _efectos(it["efectos"])
@@ -138,7 +146,8 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 		usar.pressed.connect(func() -> void:
 			if confirmar["id"] != it["id"]:  # primer toque: confirma costo y riesgo
 				confirmar["id"] = it["id"]
-				usar.text = "Confirmar · capital %s · riesgo %s" % [Tema.dec(float(it["costo_capital"]), 0), Tema.pct(riesgo * 100.0)]
+				usar.icon = Icono.textura_capital(Tema.TEXTO)  # el ícono del capital va pegado a la cifra del costo
+				usar.text = "%s · Confirmar · riesgo %s" % [Tema.dec(float(it["costo_capital"]), 0), Tema.pct(riesgo * 100.0)]
 				return
 			var r := motor.balas.usar(String(it["id"]), -1, reducida)
 			if not bool(r.get("ok", false)):

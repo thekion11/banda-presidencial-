@@ -44,7 +44,10 @@ static func mostrar(capa: Control, ministro: Dictionary, chips: Array) -> void:
 	var cartera := String(ministro.get("cartera", "el gabinete"))
 	v.add_child(Tema.etiqueta("Estalla una polémica en %s%s" % ["el " if cartera.begins_with("Ministerio") else "", cartera], 20, Tema.TINTA, true))
 	if ministro.has("alias"):
-		v.add_child(Tema.etiqueta("La prensa cuestiona a %s (personaje ficticio). El gobierno pierde aprobación y capital político." % String(ministro["alias"]), 12, Tema.GRIS_CLARO, false, 600))
+		v.add_child(Tema.etiqueta("La prensa cuestiona a %s. El gobierno pierde aprobación y capital político." % String(ministro["alias"]), 12, Tema.GRIS_CLARO, false, 600))
+		var nota := Tema.etiqueta("Personaje ficticio", 10, Tema.GRIS_CLARO)  # nota al pie, sin cortar la frase (decisión del usuario)
+		nota.set_meta("nota_legal", true)
+		v.add_child(nota)
 	hoja.add_child(v)
 	var marco := Control.new()  # soporte de tamaño fijo fuera de contenedores: gira y escala sin que nadie lo reacomode
 	marco.mouse_filter = Control.MOUSE_FILTER_IGNORE

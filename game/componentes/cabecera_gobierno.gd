@@ -1,0 +1,67 @@
+class_name CabeceraGobierno
+extends RefCounted
+## Lo que la cabecera del día muestra solo gobernando, separado de Barras (que estaba al límite de 450 líneas): el botón
+## del baúl de balas de plata, la píldora junto a la fecha (luna de miel o elecciones de mitad de mandato) y la marca del
+## piso ideológico en la mini barra de aprobación, con su rebote cuando la base te sostuvo.
+
+
+static func boton_baul(refs: Dictionary) -> Button:
+	## Ícono propio del baúl con el número de balas que quedan (pedido del usuario: «falta poder usar las balas de plata»).
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
+	b.tooltip_text = "Balas de plata"
+	for e in ["normal", "hover", "pressed", "focus"]:
+		b.add_theme_stylebox_override(e, Tema.caja(Tema.PANEL, 22, Tema.ORO, 1))
+	var ic := Icono.crear("baul", Tema.ORO, 24.0)
+	ic.position = Vector2(10, 10)
+	b.add_child(ic)
+	var n := Tema.etiqueta_corta("", 10, Tema.TINTA, true)
+	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	n.add_theme_stylebox_override("normal", Tema.caja(Tema.ORO, 8))
+	n.position = Vector2(28, -2)
+	n.custom_minimum_size = Vector2(18, 16)
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(n)
+	b.visible = false
+	refs["baul"] = b
+	refs["baul_n"] = n
+	return b
+
+
+static func pintar_gobierno(refs: Dictionary, motor: MotorTurno) -> void:
+	## Píldora «Luna de miel · N sem» junto al día (semanas que quedan del impulso inicial) y marca del piso ideológico en la
+	## mini barra de aprobación (pedido del usuario: «Falta el llamado piso ideológico, y el periodo de luna de miel»).
+	var est := motor.estado
+	var luna := LunaDeMiel.vista(est, motor.catalogo_leyes)
+	refs["luna"].visible = bool(luna["activa"]) and est.etapa == "gobierno"
+	refs["luna"].text = "Luna de miel · %d sem" % int(luna["semanas_restantes"])
+	var apagado := Tema.TEXTO_SUAVE.lerp(Tema.ORO, clampf(float(luna["intensidad"]), 0.0, 1.0))  # la luna de miel se va apagando: el fondo pasa de oro a gris azulado, siempre opaco (con transparencia el texto caía bajo 4,5:1)
+	var elec := IntermediasUI.aviso(motor)  # sin luna de miel, la misma píldora avisa las elecciones de mitad de mandato
+	if elec != "" and not refs["luna"].visible:
+		refs["luna"].visible = true
+		refs["luna"].text = elec
+		apagado = Tema.ORO
+	((refs["luna"] as Label).get_theme_stylebox("normal") as StyleBoxFlat).bg_color = apagado
+	var fila_luna := (refs["luna"] as Control).get_parent() as Control
+	fila_luna.custom_minimum_size.y = Tema.TACTIL if bool(refs["luna"].visible) else 0.0  # la píldora se toca: la fila mide 44 px mientras está
+	var chip_ap: Control = refs["chips"]["aprobacion"].get_parent().get_parent()
+	var piso := motor.piso.resumen()
+	chip_ap.set_meta("piso", float(piso["nacional"]) / 100.0)
+	chip_ap.queue_redraw()
+	var clave := "%d|%d" % [est.ciclo, est.turno_actual]
+	if float(piso["frenado"]) > 0.05 and Movimiento.activo() and String(chip_ap.get_meta("piso_visto", "")) != clave:  # tu base te sostuvo: rebote
+		chip_ap.set_meta("piso_visto", clave)
+		Movimiento.latido(chip_ap, 1.1)
+		Movimiento.destello(chip_ap, Tema.CREMA)
+
+
+static func conectar_pildora(refs: Dictionary, motor: MotorTurno, avisar: Callable) -> void:
+	## Tocar la píldora junto a la fecha explica lo que muestra: la luna de miel o las elecciones de mitad de mandato.
+	(refs["luna"] as Control).gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			if String(refs["luna"].text).begins_with("Elecciones"):
+				avisar.call("Elecciones regionales y municipales: tu aprobación en cada región decide gobernaciones y alcaldías (resultados ilustrativos).")
+				return
+			var lv := LunaDeMiel.vista(motor.estado, motor.catalogo_leyes)
+			avisar.call("%s. Quedan %d semanas: frena la caída de tu aprobación y se desvanece de a poco (cifras ilustrativas)." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), int(lv["semanas_restantes"])]))

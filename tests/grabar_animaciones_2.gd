@@ -139,7 +139,7 @@ func _correr() -> void:
 	if dar != null:
 		dar.pressed.emit()
 		await _esperar(1.4)
-		var nivel := _boton(dia._zona_panel, "Refuerzo")
+		var nivel := _boton(dia._zona_panel, "Pequeño")
 		if nivel != null:
 			nivel.pressed.emit()
 	await _esperar(2.2)

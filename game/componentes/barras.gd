@@ -65,57 +65,6 @@ static func insignia() -> Control:
 	return c
 
 
-static func boton_baul(refs: Dictionary) -> Button:
-	## Ícono propio del baúl con el número de balas que quedan (pedido del usuario: «falta poder usar las balas de plata»).
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
-	b.tooltip_text = "Balas de plata"
-	for e in ["normal", "hover", "pressed", "focus"]:
-		b.add_theme_stylebox_override(e, Tema.caja(Tema.PANEL, 22, Tema.ORO, 1))
-	var ic := Icono.crear("baul", Tema.ORO, 24.0)
-	ic.position = Vector2(10, 10)
-	b.add_child(ic)
-	var n := Tema.etiqueta_corta("", 10, Tema.TINTA, true)
-	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	n.add_theme_stylebox_override("normal", Tema.caja(Tema.ORO, 8))
-	n.position = Vector2(28, -2)
-	n.custom_minimum_size = Vector2(18, 16)
-	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(n)
-	b.visible = false
-	refs["baul"] = b
-	refs["baul_n"] = n
-	return b
-
-
-static func pintar_gobierno(refs: Dictionary, motor: MotorTurno) -> void:
-	## Píldora «Luna de miel · N sem» junto al día (semanas que quedan del impulso inicial) y marca del piso ideológico en la
-	## mini barra de aprobación (pedido del usuario: «Falta el llamado piso ideológico, y el periodo de luna de miel»).
-	var est := motor.estado
-	var luna := LunaDeMiel.vista(est, motor.catalogo_leyes)
-	refs["luna"].visible = bool(luna["activa"]) and est.etapa == "gobierno"
-	refs["luna"].text = "Luna de miel · %d sem" % int(luna["semanas_restantes"])
-	var apagado := Tema.TEXTO_SUAVE.lerp(Tema.ORO, clampf(float(luna["intensidad"]), 0.0, 1.0))  # la luna de miel se va apagando: el fondo pasa de oro a gris azulado, siempre opaco (con transparencia el texto caía bajo 4,5:1)
-	var elec := IntermediasUI.aviso(motor)  # sin luna de miel, la misma píldora avisa las elecciones de mitad de mandato
-	if elec != "" and not refs["luna"].visible:
-		refs["luna"].visible = true
-		refs["luna"].text = elec
-		apagado = Tema.ORO
-	((refs["luna"] as Label).get_theme_stylebox("normal") as StyleBoxFlat).bg_color = apagado
-	var fila_luna := (refs["luna"] as Control).get_parent() as Control
-	fila_luna.custom_minimum_size.y = Tema.TACTIL if bool(refs["luna"].visible) else 0.0  # la píldora se toca: la fila mide 44 px mientras está
-	var chip_ap: Control = refs["chips"]["aprobacion"].get_parent().get_parent()
-	var piso := motor.piso.resumen()
-	chip_ap.set_meta("piso", float(piso["nacional"]) / 100.0)
-	chip_ap.queue_redraw()
-	var clave := "%d|%d" % [est.ciclo, est.turno_actual]
-	if float(piso["frenado"]) > 0.05 and Movimiento.activo() and String(chip_ap.get_meta("piso_visto", "")) != clave:  # tu base te sostuvo: rebote
-		chip_ap.set_meta("piso_visto", clave)
-		Movimiento.latido(chip_ap, 1.1)
-		Movimiento.destello(chip_ap, Tema.CREMA)
-
-
 static func pastilla_pa(refs: Dictionary) -> Control:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Tema.caja_degradada(Color("#FFD76A"), Color("#E3A92A"), 16, Color("#FFE9A8"), 1))
@@ -174,7 +123,7 @@ static func cabecera(refs: Dictionary) -> Control:
 	linea.add_child(refs["ev_cab"])
 	col.add_child(linea)
 	fila.add_child(col)
-	fila.add_child(boton_baul(refs))  # baúl de balas de plata (solo en gobierno; la pantalla del día lo muestra)
+	fila.add_child(CabeceraGobierno.boton_baul(refs))  # baúl de balas de plata (solo en gobierno; la pantalla del día lo muestra)
 	fila.add_child(pastilla_pa(refs))
 	v.add_child(fila)
 	var chips := HBoxContainer.new()
@@ -201,6 +150,11 @@ static func cabecera(refs: Dictionary) -> Control:
 		h.add_theme_constant_override("separation", 3)
 		var cap := Tema.etiqueta_corta(par[1], 10, Tema.TEXTO_SUAVE)
 		refs["captions"][par[0]] = cap
+		if par[0] == "capital":  # el ícono propio del capital político, el mismo del baúl y la agenda
+			var ic := Icono.crear("capital", Tema.ORO, 12.0)
+			ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			refs["ic_capital"] = ic
+			h.add_child(ic)
 		h.add_child(cap)
 		var val := Tema.etiqueta_corta("", 13, Tema.TEXTO, true)
 		val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
