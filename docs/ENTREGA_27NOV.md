@@ -60,4 +60,4 @@ Con el dato real del teléfono (≈ 132 s por semana; la sesión de Leyes recalc
 - **Ruido regional de la elección = 6** (tu autorización directa), D23 cerrada; oros regenerados solo en la prueba de oro completa y `huellas.json` (con el ruido en 0 pasaba igual). Memoria del director de eventos en la instantánea (`Instantanea.VERSION` 2) y `ValidarGuardado` con `version < 1`: hechos. D1: se mantienen las 208 semanas.
 - Mis secciones de `DECISIONES.md`: BS (elección con población), BT (gabinete tras la elección), BU (instantánea), BV (ruido regional).
 - Queda para ti: D21 (reformas 4/7 muy fáciles), D22 (textos y retratos del gabinete), D24 (Congreso por geografía), D25 (proyectos de transporte de la RM y Aysén), fichas sin verificar (`VERIFICACION_PROYECTOS.md`), Art. 25 y 66, keystore y licencias, métricas con consentimiento.
-
+- **PR #12:** GitHub lo muestra fusionado en `main` (30-nov-2026); no queda nada abierto de mi lado.
