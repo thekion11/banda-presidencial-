@@ -44,7 +44,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno) -> Control:
 	for iso in vec["paises"].keys():
 		cont.relaciones[iso] = motor.eventos.relacion_exterior(String(iso), float(vec["paises"][iso]["relacion"]))
 	cont.cargar(Datos.leer_json("res://data/geo/sudamerica.json"), vec)
-	var info := Tema.etiqueta("Toca un país para ver su relación con Chile (cifras ilustrativas · mapa ilustrativo).", 11, Tema.TEXTO_SUAVE)
+	var info := Tema.etiqueta("Toca un país para ver su relación con Chile.", 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.visible = false
 	cont.pais_tocado.connect(func(iso: String) -> void:

@@ -150,6 +150,11 @@ static func cabecera(refs: Dictionary) -> Control:
 		h.add_theme_constant_override("separation", 3)
 		var cap := Tema.etiqueta_corta(par[1], 10, Tema.TEXTO_SUAVE)
 		refs["captions"][par[0]] = cap
+		if par[0] == "capital":  # el ícono propio del capital político, el mismo del baúl y la agenda
+			var ic := Icono.crear("capital", Tema.ORO, 12.0)
+			ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			refs["ic_capital"] = ic
+			h.add_child(ic)
 		h.add_child(cap)
 		var val := Tema.etiqueta_corta("", 13, Tema.TEXTO, true)
 		val.size_flags_horizontal = Control.SIZE_EXPAND_FILL
