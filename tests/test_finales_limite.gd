@@ -76,7 +76,7 @@ func _init() -> void:
 		quit(1)
 		return
 	var d: Dictionary = datos["leyes"]["dinamica"]
-	var umbral_c := float(d["umbral_crisis_aprobacion"])
+	var umbral_c := g.piso.umbral_crisis(float(d["umbral_crisis_aprobacion"]))  # el umbral efectivo: max(base, piso ideológico + margen)
 	var semanas_c := int(d["semanas_crisis_para_caida"])
 	g.estado.semanas_en_crisis = semanas_c - 1
 	g.estado.indicadores["aprobacion"] = umbral_c
