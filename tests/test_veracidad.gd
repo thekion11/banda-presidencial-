@@ -225,10 +225,14 @@ func _correr() -> void:
 					_check(_hay(dia._zona_panel, String(ahora.back()["etapa_nombre"])) and _hay(dia._zona_panel, "aprobación %d %%" % roundi(float(ahora.back()["prob_aprobacion"]) * 100.0)), "agenda: el proyecto en trámite muestra su etapa y su probabilidad del motor")
 		_sin_punto_decimal(dia, "agenda legislativa")
 	var guarda := int(motor.movimientos.ahorro_movimientos()["se_guardan"])
+	var ind_previos: Dictionary = motor.estado.indicadores.duplicate()
 	Movimiento.forzado = 1
 	dia._terminar_turno()  # con Congreso abierto, la pestaña se rehace con la semana nueva (hallazgo del fuzz de fallas)
 	await _cuadros(2)
 	Movimiento.forzado = 0
+	var previos: Array = dia._capa.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.has_meta("previo"))
+	var esperados: Array = ["aprobacion", "capital", "cohesion", "fiscal"].map(func(k: String) -> int: return roundi(float(ind_previos.get(k, 0.0))))
+	_check(previos.size() >= 4 and previos.slice(0, 4).map(func(l: Label) -> int: return int(l.get_meta("previo"))) == esperados and previos.all(func(l: Label) -> bool: return l.text == "%d →" % int(l.get_meta("previo"))), "telón: «100 → 99», cada indicador parte del valor que tenía al cerrar la semana (%s)" % str(esperados))
 	var linea_ahorro: Array = dia._capa.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.begins_with("Guardaste"))
 	if guarda > 0:
 		_check(not linea_ahorro.is_empty() and linea_ahorro[0].text.begins_with("Guardaste %d " % guarda) and linea_ahorro[0].text.ends_with("tienes %d." % motor.estado.pa_actual), "telón: «Guardaste N … tienes M» dice lo del motor")
