@@ -7,6 +7,8 @@ extends Control
 ## Pedido del usuario del 27-nov-2026 («Entrevistas, campaña, debates, campaña en TV»): en el debate, dos atriles (tú y el
 ## rival) y un medidor de reacción del público; en la entrevista, dos sillas, zócalo y cinta de titulares; en la franja
 ## electoral, barras de color al entrar, insignia «FRANJA ELECTORAL» y el reloj del spot. Todo de fondo, tenue.
+## 30-nov-2026 («haz las 4»): en el debate y la entrevista las siluetas pasan a retratos ilustrados, del mismo estilo
+## que el gabinete (TableroGabinete.Retrato, personajes ficticios): tú, el rival o la conductora.
 
 var nombre: String = ""
 var tipo: String = ""  # "franja" para los eventos de la franja electoral (se reconocen por su id)
@@ -14,6 +16,7 @@ var titular: String = ""  # texto de la cinta de titulares de la entrevista
 var ronda: int = 1
 var rondas: int = 1
 var _t: float = 0.0
+var _caras: Array = []  # [Retrato, centro relativo (x, y) en fracciones del tamaño]
 
 
 static func crear(escena: Dictionary) -> EscenaTV:
@@ -34,6 +37,31 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_process(Movimiento.activo())
+	if tipo != "franja" and not _radio():
+		var entrevista := nombre.to_lower().contains("entrevista")
+		var y := 0.72 if entrevista else 0.74
+		_cara("jugador", "politico", "Tú", Vector2(0.3 if entrevista else 0.2, y))
+		_cara("conductora" if entrevista else "rival", "comunicador", "La conductora" if entrevista else "El rival", Vector2(0.7 if entrevista else 0.8, y))
+		resized.connect(_ubicar_caras)
+		_ubicar_caras()
+
+
+func _cara(id: String, estilo: String, alias: String, donde: Vector2) -> void:
+	var r := TableroGabinete.Retrato.new("tv_" + id, estilo, alias)
+	r.custom_minimum_size = Vector2(56, 60)
+	r.size = r.custom_minimum_size
+	r.modulate.a = 0.9
+	add_child(r)
+	_caras.append([r, donde])
+
+
+func _ubicar_caras() -> void:
+	## El retrato queda donde iba la silueta: sobre el atril o la silla, con el pie 10 px sobre la base.
+	var w := size.x if size.x > 0.0 else Tema.ANCHO
+	var h := size.y if size.y > 0.0 else Tema.ALTO
+	for c in _caras:
+		var r: Control = c[0]
+		r.position = Vector2(w * c[1].x - r.size.x * 0.5, h * c[1].y - 10.0 - r.size.y)
 
 
 func _process(delta: float) -> void:
@@ -111,8 +139,12 @@ func _debate(w: float, h: float) -> void:
 	for lado: float in [-1.0, 1.0]:
 		var x := w * 0.5 + lado * w * 0.3
 		var col := Color(Tema.ORO if lado < 0.0 else Tema.ROJO, 0.16)
-		_silueta(Vector2(x, y), 1.0, col)
-		draw_colored_polygon(PackedVector2Array([Vector2(x - 26.0, y - 10.0), Vector2(x + 26.0, y - 10.0), Vector2(x + 20.0, y + 36.0), Vector2(x - 20.0, y + 36.0)]), col)
+		if _caras.is_empty():
+			_silueta(Vector2(x, y), 1.0, col)
+		draw_colored_polygon(PackedVector2Array([Vector2(x - 26.0, y - 10.0), Vector2(x + 26.0, y - 10.0), Vector2(x + 20.0, y + 36.0), Vector2(x - 20.0, y + 36.0)]), Color(col, 0.4))
+		var rot := "Tú" if lado < 0.0 else "Rival"
+		var fr := Tema.fuente_texto(600)
+		draw_string(fr, Vector2(x - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 16.0), rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
 	var r := Rect2(w * 0.5 - 50.0, y - 30.0, 100.0, 6.0)  # reacción del público, entre los atriles: sube y baja
 	draw_string(Tema.fuente_texto(600), Vector2(r.position.x, r.position.y - 6.0), "Reacción del público", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.55))
 	var mov := 0.5 + 0.35 * sin(_t * 1.3) + 0.1 * sin(_t * 3.7) if Movimiento.activo() else 0.6
@@ -123,8 +155,15 @@ func _debate(w: float, h: float) -> void:
 func _entrevista(w: float, h: float) -> void:
 	## Dos sillas frente a frente, zócalo dorado y cinta de titulares que corre al pie.
 	var y := h * 0.72
-	_silueta(Vector2(w * 0.3, y), 0.9, Color(Tema.CREMA, 0.12))
-	_silueta(Vector2(w * 0.7, y), 0.9, Color(Tema.CREMA, 0.12))
+	if _caras.is_empty():
+		_silueta(Vector2(w * 0.3, y), 0.9, Color(Tema.CREMA, 0.12))
+		_silueta(Vector2(w * 0.7, y), 0.9, Color(Tema.CREMA, 0.12))
+	var fr := Tema.fuente_texto(600)
+	for k in range(2):  # sillas bajo los retratos, con quién es quién
+		var px := w * (0.3 if k == 0 else 0.7)
+		draw_rect(Rect2(px - 30.0, y - 12.0, 60.0, 8.0), Color(Tema.CREMA, 0.14))
+		var rot := "Tú" if k == 0 else "Conductora"
+		draw_string(fr, Vector2(px - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 10.0), rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
 	var cinta := Rect2(0.0, y + 26.0, w, 18.0)
 	draw_rect(cinta, Color(Tema.ROJO, 0.35))
 	var f := Tema.fuente_texto(600)

@@ -435,4 +435,4 @@ func _abrir_baul() -> void:
 	_capa.add_child(PanelBalas.crear(motor, func(msg: String) -> void:
 		_avisar(msg)
 		accion_hecha.emit()
-		_refrescar()))
+		_refrescar(), Callable(), func() -> void: _abrir_panel("congreso")))  # «Presentar un proyecto» lleva a la agenda
