@@ -60,6 +60,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	m.add_child(v)
 	v.add_child(Tema.etiqueta("ELECCIÓN PRESIDENCIAL · %s" % ("PRIMERA VUELTA" if ronda == 1 else "SEGUNDA VUELTA"), 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta(String(ver[0]), 26, ver[1], true))
+	v.add_child(Tema.etiqueta(porque(res, piso), 13, Tema.TEXTO, false, 600))  # el porqué en una lectura de 10 segundos
 	var tarjeta := FilasUI.col(4)
 	var por_region: Array = res.get("regiones", [])
 	tarjeta.add_child(Tema.etiqueta("Voto nacional el día de la elección" if not por_region.is_empty() else "Aprobación el día de la elección", 12, Tema.TEXTO_SUAVE))
@@ -75,27 +76,34 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		tarjeta.add_child(Tema.etiqueta("Se mide tu aprobación al cierre, con un margen de ±%.0f puntos propio de la jornada." % ruido, 11, Tema.TEXTO_SUAVE))
 	else:
 		tarjeta.add_child(Tema.etiqueta(texto_poblacion(res, ruido), 11, Tema.TEXTO_SUAVE))
-	v.add_child(FilasUI.tarjeta(tarjeta))
+	var cuerpo := FilasUI.col(8)  # todo lo que sigue al veredicto se desplaza: con letra ×1,5 en 360×640 no cabe entero
+	cuerpo.add_child(FilasUI.tarjeta(tarjeta))
 	if res["balotaje"]:
 		var av := Tema.etiqueta("Aviso: no llegaste al umbral, pero superaste el piso. Tienes %d semanas más de campaña para subir tu aprobación; en la segunda vuelta necesitas %.0f %%." % [int(h["semanas_balotaje"]), umbral], 12, Tema.TINTA, false, 600)
-		v.add_child(FilasUI.tarjeta(av, Tema.ORO))
+		cuerpo.add_child(FilasUI.tarjeta(av, Tema.ORO))
 	elif not res["electo"]:
-		v.add_child(Tema.etiqueta("La aprobación quedó bajo %.0f %%%s." % [piso if ronda == 1 else umbral, " (piso de segunda vuelta)" if ronda == 1 else ""], 12, FilasUI.ROJO_TEXTO, false, 600))
+		cuerpo.add_child(Tema.etiqueta("La aprobación quedó bajo %.0f %%%s." % [piso if ronda == 1 else umbral, " (piso de segunda vuelta)" if ronda == 1 else ""], 12, FilasUI.ROJO_TEXTO, false, 600))
 	var lista := FilasUI.col(5)
 	if por_region.is_empty():
-		v.add_child(FilasUI.titulo("Aprobación por región"))
+		cuerpo.add_child(FilasUI.titulo("Aprobación por región"))
 		_lista_aprobacion(lista, regiones, regional)
-		v.add_child(FilasUI.scroll(lista))
+		cuerpo.add_child(lista)
 	else:
-		v.add_child(FilasUI.titulo("Voto por región, de la más poblada a la menos"))
+		cuerpo.add_child(FilasUI.titulo("Voto por región, de la más poblada a la menos"))
 		_lista_poblacion(lista, regiones, por_region, umbral)
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 10)
-		fila.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		fila.custom_minimum_size.y = maxf(300.0, Tema.alto_util() - 480.0)  # mapa y lista con alto propio: con letra grande el resto se desplaza
+		var conteo := Tema.etiqueta("", 12, Tema.ORO, false, 700)  # «Regiones ganadas: 9 de 16 · 70 % del país», cuenta mientras se pinta el mapa
+		cuerpo.add_child(conteo)
+		var mapa: MapaChile = null
 		if not geo.is_empty():
-			fila.add_child(_mapa_ganador(geo, regiones, por_region))
+			mapa = _mapa_ganador(geo, regiones, por_region)
+			fila.add_child(mapa)
 		fila.add_child(FilasUI.scroll(lista))
-		v.add_child(fila)
+		cuerpo.add_child(fila)
+		_animar_recuento(raiz, mapa, conteo, por_region, ver)
+	v.add_child(FilasUI.scroll(cuerpo))
 	Movimiento.escalonar(v, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.45, 0.035, 18)
 	if res["electo"]:
@@ -114,15 +122,9 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 
 
 static func texto_poblacion(res: Dictionary, ruido: float) -> String:
-	## «Cada región pesa según sus habitantes: ganas en 9 de 16 regiones, donde vive el 62 % del país. Votos estimados: 6,1 millones…»
-	var filas: Array = res.get("regiones", [])
-	var total := maxf(1.0, float(res.get("total_habitantes_miles", 0.0)))
-	var hab := 0.0
-	for r in filas:
-		if bool(r["gana_gobierno"]):
-			hab += float(r["habitantes_miles"])
-	return "Cada región pesa según sus habitantes: ganas en %d de %d regiones, donde vive el %d %% del país. Votos estimados: %s millones (cifras ilustrativas; margen de ±%.0f puntos propio de la jornada)." % [
-		int(res.get("regiones_ganadas", 0)), filas.size(), roundi(hab / total * 100.0), Tema.dec(float(res.get("votos_estimados_miles", 0.0)) / 1000.0), ruido]
+	## «El voto nacional pesa cada región según sus habitantes. Votos estimados: 6,1 millones…» (las regiones ganadas van en porque()).
+	return "El voto nacional pesa cada región según sus habitantes. Votos estimados: %s millones (cifras ilustrativas; margen de ±%.0f puntos propio de la jornada)." % [
+		Tema.dec(float(res.get("votos_estimados_miles", 0.0)) / 1000.0), ruido]
 
 
 static func _nombre(regiones: Array, id: String) -> String:
@@ -181,7 +183,77 @@ static func _lista_aprobacion(lista: VBoxContainer, regiones: Array, regional: D
 		lista.add_child(fila)
 
 
-static func _mapa_ganador(geo: Dictionary, regiones: Array, por_region: Array) -> Control:
+static func _texto_conteo(ganadas: int, total: int, pct: float) -> String:
+	return "Regiones ganadas: %d de %d · %d %% del país" % [ganadas, total, roundi(pct)]
+
+
+static func _animar_recuento(raiz: Control, mapa: MapaChile, conteo: Label, por_region: Array, ver: Array) -> void:
+	## Recuento: el mapa se pinta región por región, de la más poblada a la menos, mientras el contador sube; al final,
+	## un sello con el veredicto. Sin movimiento (o en pruebas sin animación), todo aparece ya contado.
+	var orden := por_region.duplicate()
+	orden.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["habitantes_miles"]) > float(b["habitantes_miles"]))
+	var total_hab := 0.0
+	for r in orden:
+		total_hab += float(r["habitantes_miles"])
+	var final := {"g": 0, "h": 0.0}
+	for r in orden:
+		if bool(r["gana_gobierno"]):
+			final["g"] = int(final["g"]) + 1
+			final["h"] = float(final["h"]) + float(r["habitantes_miles"])
+	conteo.text = _texto_conteo(int(final["g"]), orden.size(), float(final["h"]) / maxf(1.0, total_hab) * 100.0)
+	if not Movimiento.activo() or mapa == null:
+		return
+	var valores := {}
+	for r in orden:
+		valores[String(r["id"])] = 45.0  # todavía sin contar: tono neutro
+	mapa.actualizar.call_deferred(valores)
+	var paso := {"i": 0, "g": 0, "h": 0.0}
+	conteo.text = _texto_conteo(0, orden.size(), 0.0)
+	var tw := raiz.create_tween()
+	tw.tween_interval(0.6)
+	for r in orden:
+		tw.tween_callback(func() -> void:
+			var gana := bool(r["gana_gobierno"])
+			valores[String(r["id"])] = 70.0 if gana else 25.0
+			mapa.actualizar(valores.duplicate())
+			if gana:
+				paso["g"] = int(paso["g"]) + 1
+				paso["h"] = float(paso["h"]) + float(r["habitantes_miles"])
+			conteo.text = _texto_conteo(int(paso["g"]), orden.size(), float(paso["h"]) / maxf(1.0, total_hab) * 100.0)
+			Feedback.sonar("toque"))
+		tw.tween_interval(0.09)
+	var palabra := "ELECTO" if String(ver[2]) == "Asumir el gobierno" else ("SEGUNDA VUELTA" if String(ver[2]).begins_with("Ir a la segunda") else "DERROTA")
+	tw.tween_callback(func() -> void: _sello(raiz, mapa, palabra, ver[1]))
+
+
+static func _sello(raiz: Control, mapa: Control, texto: String, color: Color) -> void:
+	## Sello del veredicto sobre el mapa: cae girado, rebota y se desvanece (no tapa la lista).
+	if not is_instance_valid(mapa) or not mapa.is_inside_tree():
+		return
+	var s := Tema.etiqueta_corta(texto, 20, color, true)
+	s.add_theme_stylebox_override("normal", Tema.caja(Color(Tema.OCEANO, 0.85), 8, color, 3))
+	(s.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_left = 10.0
+	(s.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_right = 10.0
+	s.top_level = true
+	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.add_child(s)
+	s.reset_size()
+	var centro := mapa.get_global_rect().get_center()
+	s.global_position = Vector2((Tema.ANCHO - s.size.x) * 0.5, centro.y - s.size.y * 0.5)  # centrado en la pantalla, a la altura del mapa
+	s.pivot_offset = s.size * 0.5
+	s.rotation_degrees = -12.0
+	s.scale = Vector2.ONE * 2.4
+	s.modulate.a = 0.0
+	var tw := s.create_tween()
+	tw.tween_property(s, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(s, "modulate:a", 1.0, 0.18)
+	tw.tween_interval(1.4)
+	tw.tween_property(s, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(s.queue_free)
+	Feedback.vibrar(25)
+
+
+static func _mapa_ganador(geo: Dictionary, regiones: Array, por_region: Array) -> MapaChile:
 	## Chile coloreado por quién gana cada región (verde: tú; rojo: el rival). Solo se mira: no recibe toques.
 	var mapa := MapaChile.new()
 	mapa.leyenda = false
@@ -207,3 +279,27 @@ static func con_poblacion(motor: MotorTurno, res: Dictionary) -> Dictionary:
 	var r := res.duplicate()
 	r.merge(VotoRegional.calcular(motor.regiones, motor.estado.aprobacion_regional, desplaza, float(lim["min"]), float(lim["max"]), float(res["umbral"])))
 	return r
+
+
+static func porque(res: Dictionary, piso: float) -> String:
+	## Una frase: cuánto sacaste frente a la meta, por cuánto, y en cuántas regiones y qué parte del país ganaste.
+	var voto := float(res["voto_final"])
+	var umbral := float(res["umbral"])
+	var filas: Array = res.get("regiones", [])
+	var regiones := ""
+	if not filas.is_empty():
+		var hab := 0.0
+		for r in filas:
+			hab += float(r["habitantes_miles"]) if bool(r["gana_gobierno"]) else 0.0
+		regiones = " Ganas en %d de %d regiones, donde vive el %d %% del país." % [int(res.get("regiones_ganadas", 0)), filas.size(), roundi(hab / maxf(1.0, float(res.get("total_habitantes_miles", 1.0))) * 100.0)]
+	if res["electo"]:
+		return "Sacaste %s frente a un umbral de %s: %s de ventaja.%s" % [Tema.pct(voto), Tema.pct(umbral), _puntos(voto - umbral), regiones]
+	if res["balotaje"]:
+		return "Te faltaron %s para el umbral de %s, pero pasaste el piso de %s: hay segunda vuelta.%s" % [_puntos(umbral - voto), Tema.pct(umbral), Tema.pct(piso), regiones]
+	var meta := piso if int(res["ronda"]) == 1 else umbral
+	return "Sacaste %s y necesitabas %s: te faltaron %s.%s" % [Tema.pct(voto), Tema.pct(meta), _puntos(meta - voto), regiones]
+
+
+static func _puntos(x: float) -> String:
+	var n := maxi(1, roundi(absf(x)))
+	return "%d %s" % [n, "punto" if n == 1 else "puntos"]

@@ -39,6 +39,7 @@ func _ready() -> void:
 	raiz.add_theme_constant_override("separation", 0)
 	add_child(raiz)
 	raiz.add_child(Barras.cabecera(_r))
+	(_r["baul"] as Button).pressed.connect(_abrir_baul)
 	raiz.add_child(CuerpoDia.construir(self))  # mapa, mano, Corrector, botones y zona de paneles (cuerpo_dia.gd)
 	(_r["ev_cab"] as Control).gui_input.connect(func(ev: InputEvent) -> void:  # el evento del día, completo
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and String(_r["ev_cab"].text) != "":
@@ -66,6 +67,13 @@ func _ready() -> void:
 		tut.leyes = motor.catalogo_leyes
 		tut.objetivos = [_mano, _r["pa"], _btn_deleg, _nav, _btn_jugar]
 		_capa.add_child(tut)
+	elif Tutorial.debe_mostrar("ayuda_gobierno") and motor.estado.etapa == "gobierno" and motor.estado.turno_actual == 1 and motor.estado.ciclo == 1:
+		var ayuda := Tutorial.new()  # primer día de gobierno: delegar, agenda legislativa y ahorro (una sola vez)
+		ayuda.pasos = Tutorial.PASOS_GOBIERNO
+		ayuda.clave = "ayuda_gobierno"
+		ayuda.leyes = motor.catalogo_leyes
+		ayuda.objetivos = [_btn_deleg, _nav, _r["pa"]]
+		_capa.add_child(ayuda)
 
 
 # ------------------------------------------------------------------ estado -> UI
@@ -88,6 +96,9 @@ func _refrescar() -> void:
 	_r["pa"].text = pa_txt
 	_lbl_mov.text = ManoUI.texto_movimientos(est)
 	Barras.pintar_chips(_r, est)
+	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
+	if est.etapa == "gobierno":
+		_r["baul_n"].text = str(motor.balas.usos_restantes())
 	var obras: Dictionary = {}
 	for o in est.obras_en_curso:
 		obras[o["region"]] = int(obras.get(o["region"], 0)) + 1
@@ -206,7 +217,7 @@ func _jugar() -> void:
 				donde = "en " + String(rg["nombre"])
 		msg = "Promesa %s: +%s de aprobación%s" % [donde, Tema.dec(float(r["delta_aprobacion"])), ". Toca el mapa para dirigir la próxima" if donde == "nacional" else ""]
 	elif r.get("escandalo", false):
-		msg = "Escándalo ministerial: pierdes aprobación y capital."
+		msg = "Polémica ministerial: pierdes aprobación y capital."
 	elif r.get("propuesta") != null:
 		msg = "Propuesta abierta en el Comité de Planificación."
 		_abrir_panel("comite")
@@ -241,7 +252,7 @@ func _delegar() -> void:
 			_avisar(Razones.texto(r))
 			return
 		_leer_reposicion(n_reg)
-		_avisar("Escándalo ministerial: pierdes aprobación y capital." if r["escandalo"] else ("El ministro falló: efecto reducido." if r["fallo"] else "Delegada: el ministro la ejecutó sin gastar movimientos."))
+		_avisar("Polémica ministerial: pierdes aprobación y capital." if r["escandalo"] else ("El ministro falló: efecto reducido." if r["fallo"] else "Delegada: el ministro la ejecutó sin gastar movimientos."))
 		accion_hecha.emit()
 		_refrescar()))
 
@@ -279,7 +290,7 @@ func _terminar_turno() -> void:
 	_cola_eventos.append_array(nuevos)
 	_refrescar()
 	TelonSemana.mostrar(_capa, antes, [String(_r["dia"].text), String(_r["fecha"].text)], ind_antes, est.indicadores, est.etapa == "oposicion", _siguiente_evento, est.encuestas if est.etapa in ["campana", "oposicion"] else [], datos["regiones"], sem, motor.motivos_semana(),
-			"Guardaste %d %s: esta semana tienes %d." % [guardados, "movimiento" if guardados == 1 else "movimientos", est.pa_actual] if guardados > 0 else "")
+			"Guardaste %d %s: esta semana tienes %d." % [guardados, "movimiento" if guardados == 1 else "movimientos", est.pa_actual] if guardados > 0 else "", guardados)
 
 
 func _resolver_eleccion() -> void:
@@ -408,3 +419,13 @@ func _abrir_hito(obra: Dictionary) -> void:
 
 func _abrir_urbano() -> void:
 	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), func() -> void: pass, _abrir_hito))
+
+
+func _abrir_baul() -> void:
+	Feedback.sonar("toque")
+	if Movimiento.activo():
+		Movimiento.latido(_r["baul"], 1.18)  # el baúl se abre
+	_capa.add_child(PanelBalas.crear(motor, func(msg: String) -> void:
+		_avisar(msg)
+		accion_hecha.emit()
+		_refrescar()))
