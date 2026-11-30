@@ -16,3 +16,14 @@ Todo efecto de aprobación es `{ind: "aprobacion", delta}` sin alcance. `MotorEf
 
 ## Riesgos
 Las cartas regionales rinden poco en la aprobación nacional si se juegan en regiones chicas (la RM pesa 40 %): hay que cuidar que no haya una jugada «siempre mejor»; el balance puede mover algo la dificultad (por eso la medición antes y después).
+
+
+## Implementación final (30-nov-2026)
+Autorizada por el usuario: «si, descongela» (en la sesión de Búsqueda, respuesta a la pregunta de si se descongelaban las cartas de aprobación). Cambios respecto de la propuesta:
+- **Generador:** `tools/ajustar_aprobacion.py` (idempotente; `--verificar` falla si algo cambiaría). Edita `cartas.json` y `cartas_curadas.json` (277 efectos con alcance: 180 nacionales y 97 regionales al principio; ver el informe del generador); `cartas_reales.json` no se toca.
+- **Rangos:** nacionales ±0,3..±2 (no ±1,5) y regionales ±0,8..±3. Los nacionales ya no se reescalan (factor 1,0): las existentes quedan como estaban, con tope 2.
+- **Compañero nacional:** cada efecto regional lleva además un efecto nacional del 75 % de su tamaño (la buena prensa de un proyecto local). Sin él, una carta regional jugada sin elegir región (la región más débil) casi no movía la aprobación nacional y los bots caían en crisis el 57 % de las veces (antes 23 %); con él, `test_balance` queda en verde (codicioso 25 % de crisis).
+- **Motor:** `MotorEfectos.aplicar_efecto` lee `alcance`; `Regiones.menor_aprobacion` elige la región de la regional sin región. Sin `alcance`, igual que antes.
+- **Validadores:** `data/schemas/cartas.schema.json` (alcance solo con aprobación) y `tools/validar_alcance.py` (rangos y cobertura; lo llama `validate_data.py`).
+- **Pruebas:** `tests/test_cartas_aprobacion.gd`; oros regenerados (`tests/oro/huellas.json`, `test_prueba_oro_30_dias`, `test_prueba_oro_completa`); `test_encuestas` suma el ruido regional a su tolerancia y `test_veracidad` mira la primera ley del filtro «En tu mano».
+- **Pendiente para Visual:** que la ficha de la carta diga «Nacional» o «Regional» junto al efecto.
