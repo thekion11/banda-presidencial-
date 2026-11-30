@@ -757,6 +757,7 @@
 "/intermedias/elecciones[0]/fecha": "texto",
 "/intermedias/elecciones[0]/fecha_segunda": "texto",
 "/intermedias/exponente_alcaldias": "num",
+"/intermedias/fragmentacion_gobernador": "num",
 "/intermedias/fuente": "texto",
 "/intermedias/fuente_fecha": "texto",
 "/intermedias/nota": "texto",

@@ -93,10 +93,11 @@ func _primera(f: Dictionary) -> void:
 		var s := ofi / tope
 		var total := int(c["alcaldias"][id])
 		var alc := roundi(float(total) * pow(s, k) / (pow(s, k) + pow(1.0 - s, k)))
-		var gob := "segunda_vuelta"
-		var top := maxf(ofi, maxf(opo, otros))
-		if top >= float(c["umbral_gobernador"]):
-			gob = "oficialismo" if top == ofi else ("oposicion" if top == opo else "otros")
+		var gob := "segunda_vuelta"  # la elección de gobernador es fragmentada (muchos candidatos por bloque): cada bloque saca solo una fracción de su voto
+		var g_ofi := ofi * float(c["fragmentacion_gobernador"])
+		var g_opo := opo * float(c["fragmentacion_gobernador"])
+		if maxf(g_ofi, g_opo) >= float(c["umbral_gobernador"]):
+			gob = "oficialismo" if g_ofi >= g_opo else "oposicion"
 		filas.append({"id": id, "voto_oficialismo": ofi, "voto_oposicion": opo, "voto_otros": otros, "voto_duro": minf(m.regiones.piso_de(id), ofi), "gobernador": gob, "segunda": {}, "alcaldias_oficialismo": alc, "alcaldias_total": total})
 		alc_ofi += alc
 		alc_tot += total
@@ -119,6 +120,7 @@ func _contar(res: Dictionary) -> void:
 		g_seg += 1 if fila["gobernador"] == "segunda_vuelta" else 0
 	res["gobernadores_oficialismo"] = g_ofi
 	res["gobernadores_en_segunda"] = g_seg
+	res["gobernadores_total"] = (res["regiones"] as Array).size()
 
 
 func _efectos_primera(res: Dictionary, filas: Array[Dictionary]) -> void:
@@ -167,14 +169,8 @@ func _segunda(f: Dictionary) -> void:
 	for fila in res["regiones"]:
 		if fila["gobernador"] != "segunda_vuelta":
 			continue
-		var ofi_1: float = fila["voto_oficialismo"]
-		var rival := "oposicion" if float(fila["voto_oposicion"]) >= float(fila["voto_otros"]) else "otros"
-		var finalista := ofi_1 >= minf(float(fila["voto_oposicion"]), float(fila["voto_otros"]))
-		var ganador := rival
-		var ofi := 0.0
-		if finalista:
-			ofi = _ofi(String(fila["id"]), int(c["ronda_segunda"]), float(c["ruido"]) * float(c["ruido_segunda"]))
-			ganador = "oficialismo" if ofi >= float(c["voto_neutro"]) else rival
+		var ofi := _ofi(String(fila["id"]), int(c["ronda_segunda"]), float(c["ruido"]) * float(c["ruido_segunda"]))  # los dos primeros bloques: oficialismo contra oposición
+		var ganador := "oficialismo" if ofi >= float(c["voto_neutro"]) else "oposicion"
 		fila["segunda"] = {"oficialismo": ofi, "oposicion": tope - ofi, "ganador": ganador}
 		fila["gobernador"] = ganador
 	res["vuelta"] = 2
