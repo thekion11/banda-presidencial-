@@ -75,6 +75,18 @@ func promedio(estado: EstadoSimulacion) -> float:
 	return s
 
 
+func menor_aprobacion(estado: EstadoSimulacion) -> String:
+	## Región con menor aprobación (desempata el primer id del catálogo); "" si no hay regiones.
+	var mejor := ""
+	var v_mejor := INF
+	for id in _ids:
+		var v := float(estado.aprobacion_regional.get(id, 0.0))
+		if v < v_mejor:
+			v_mejor = v
+			mejor = String(id)
+	return mejor
+
+
 func recalcular(estado: EstadoSimulacion) -> void:
 	## Pone la aprobación nacional igual al promedio regional.
 	if not pesos.is_empty():

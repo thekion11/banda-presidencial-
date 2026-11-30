@@ -269,7 +269,10 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 		var final: Array = []
 		for ef in carta["efectos"]:
 			if ef["ind"] == "aprobacion":
-				final.append({"ind": "aprobacion", "delta": float(ef["delta"]) * escala})
+				var fin := {"ind": "aprobacion", "delta": float(ef["delta"]) * escala}
+				if ef.has("alcance"):
+					fin["alcance"] = ef["alcance"]  # la obra conserva el alcance de su aprobación (solo si la carta lo declara)
+				final.append(fin)
 		_m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, String(carta["id"]), final)
 	else:
 		_m.fx.marcar_cumplida(String(carta["id"]))

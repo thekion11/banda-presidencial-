@@ -30,9 +30,15 @@ func configurar(p_estado: EstadoSimulacion, p_leyes: Dictionary, p_regiones: Reg
 
 
 func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
-	## Aplica un efecto de carta o evento ({ind, delta}) escalado a un indicador o a la aprobación regional.
+	## Aplica un efecto de carta o evento ({ind, delta[, alcance]}) escalado a un indicador o a la aprobación. `alcance` (solo en aprobación): «nacional» ignora la región elegida; «regional» va a la elegida (o a la de menor aprobación); sin alcance decide la región elegida.
 	var delta := float(ef["delta"]) * escala
 	if ef["ind"] == "aprobacion":
+		match String(ef.get("alcance", "")):
+			"nacional":
+				region = ""  # el mismo delta a todas las regiones, sin importar la región elegida
+			"regional":
+				if region == "":
+					region = regiones.menor_aprobacion(estado)  # sin región elegida cae en la región donde más hace falta
 		delta_aprobacion(delta, region, true)
 	else:
 		sumar_ind(String(ef["ind"]), delta)
