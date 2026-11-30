@@ -1,5 +1,18 @@
-# Resumen para ti — noche del 27-nov-2026
+# Resumen para ti — noche del 27-nov-2026 (actualizado el 30-nov-2026)
 Escrito por la sesión «Leyes + ahorro». **Cada afirmación sobre lo que está hecho se verificó contra `origin/main` (hash entre paréntesis).** Lo que vive solo en otras ramas se marca «NO está en main» y no lo doy por hecho.
+
+## 0. Lo que se fusionó en main el 30-nov-2026 (verificado contra `origin/main`, 9634146)
+| Tu pedido o decisión | Estado en `main` |
+|---|---|
+| «haz las 4 y las eleciones a miedo tiempo en base al servel» + «1 y 2 si» + «la aprobación positiva puede aportar…» | **Hecho (PR-19):** elecciones regionales y municipales de mitad de mandato el 29-oct-2028 (semana 138) y segunda votación de gobernador 4 semanas después (semana 142), con reglas y fuentes de Servel; efecto pequeño (±2 nacional, ±4 por región); la aprobación positiva ayuda al voto; sin «apoyar candidaturas» (motor 44f743f, corrección de la segunda votación c24825c, aprobación positiva 1d0a1b9; noche electoral en pantalla 2f57c7e; `DECISIONES.md` §CB). La «ejecución regional» quedó como riesgo de ejecución nacional (tope ±2): las obras no tienen modificador por región |
+| «siento que lo de las cartas de aprobación no funcionan bien…» | **Hecho:** los efectos de aprobación de las cartas tienen alcance nacional o regional y las cartas sin aprobación ahora la tienen (f2880c8, f26477a; `DECISIONES.md` §CA) |
+| D27 y D22 (acepto tus recomendaciones) | **Hecho:** 3 cartas del plan pasan a quórum calificado, frase y mini biografía de los 75 candidatos del gabinete (c2c34b6) |
+| D25 «descongela sectra» | **Hecho:** SECTRA lista 7 proyectos de Aysén y 4 de la Región Metropolitana con su fuente (af111eb) |
+| Ajuste de afiliaciones (independiente dominaba) | **Hecho:** independiente +1,5 y existente +1,0 de aprobación (e8f2459; medición en `DECISIONES.md`) |
+| Avisos legales y cifras ilustrativas | **Hecho:** como notas al pie y con el rótulo en fondos y baúl (3f6c26c, 5402fc5); auditoría de contenido contra `CLAUDE.md` §2 (51a0117) |
+| Opción A (avisos automáticos y saltar semanas) | **NO se implementa** («dejalo»); el plan sigue en `PLAN_PRUEBAS_OPCION_A.md` por si cambias de idea |
+| Dificultad difícil | No se toca |
+| Bala de urgencia con el proyecto ya en «inmediata» | **Arreglado:** el mensaje ya no dice que no hay proyectos (3e75574) |
 
 ## 1. Qué pediste y qué quedó
 | Tu pedido | Estado en `main` |
@@ -15,13 +28,13 @@ Escrito por la sesión «Leyes + ahorro». **Cada afirmación sobre lo que está
 Calidad: la última suite completa que corrí pasó en verde en 6e4d86d; después solo cambiaron pruebas y scripts (39e5c98) y la interfaz de otras sesiones, que no volví a correr entera.
 
 ## 2. Qué necesito que decidas (mi recomendación en una línea)
-1. **D1/D26 · duración — DECIDIDA: mantener las 208 semanas.** Queda por evaluar solo la mejora barata «A» (avisos automáticos y saltar semanas tranquilas, como ajuste opcional; alcance y riesgos en `DECISIONES_PENDIENTES.md`). Antecedente: un teléfono real da ≈ 2,2 min por semana: un mandato son ≈ 7,6 h (≈ 22 sesiones de 20 min), no 20 minutos. Con D1 decidida, el turno de 2 semanas y las dos legislaturas de `PROPUESTA_D1_D26.md` quedan descartados por ahora. Ojo: la cifra viene de una sola partida (65 acciones y turno 9 en 20 min); el informe ya está en main (`PRUEBA_CERRADA_INFORMES.md`).
-2. **D21 · reformas 4/7 del plan** pasan en 88–100 % de los casos (muy fáciles). *Recomiendo* dejarlo y decidir con datos de personas.
-3. **D27 · quórum de `plan_refinacion_cobre`, `plan_litio_baterias` y `plan_hidrogeno_enap`:** creo (de memoria, **sin verificar contra BCN**) que la Constitución pide quórum calificado y hoy son ley simple. *Recomiendo* pasarlas a quórum calificado junto con D21, tras verificar el artículo.
-4. **D17 · `data/` congelado.** Ya descongelé solo 2 filas con tu autorización (tope de ahorro y agenda); cualquier otro cambio borra los guardados de los testers. *Recomiendo* mantener el congelamiento.
+1. **D1/D26 · duración — DECIDIDA: mantener las 208 semanas.** La mejora barata «A» (avisos automáticos y saltar semanas tranquilas) **NO se implementa** (tu «dejalo» del 30-nov); el plan queda en `PLAN_PRUEBAS_OPCION_A.md`. Antecedente: un teléfono real da ≈ 2,2 min por semana: un mandato son ≈ 7,6 h (≈ 22 sesiones de 20 min), no 20 minutos. Con D1 decidida, el turno de 2 semanas y las dos legislaturas de `PROPUESTA_D1_D26.md` quedan descartados por ahora. Ojo: la cifra viene de una sola partida (65 acciones y turno 9 en 20 min); el informe ya está en main (`PRUEBA_CERRADA_INFORMES.md`).
+2. **D21 · reformas 4/7 del plan** pasan en 88–100 % de los casos (muy fáciles). **DECIDIDA el 30-nov:** se dejan como están y se decide con partidas de personas.
+3. **D27 · quórum de las 3 cartas del plan: HECHO el 30-nov** (quórum calificado, c2c34b6).
+4. **D17 · `data/` congelado.** Se descongelaron solo las filas que tú autorizaste (ahorro, agenda, balas y presupuesto, ruido regional, piso y luna de miel, intermedias, alcance de la aprobación de las cartas, SECTRA, afiliaciones, quórum y textos del gabinete); cada cambio descarta los guardados de los testers. *Recomiendo* mantener el congelamiento para todo lo demás.
 5. **D23/D24 · ruido regional y Congreso por geografía.** *Recomiendo* esperar a la prueba cerrada. **Piso nacional de aprobación — DECIDIDO: 20 % «si funciona, pudiendo romperse»; si rompe el balance, vuelta a 5 %** **YA está en main** (PR #10, 4ef6831, junto con la «luna de miel» de 13 semanas; `DECISIONES.md` §BW, `leyes.json › luna_de_miel`); si el balance se rompe, la vuelta a 5 % es un cambio de una fila de `data/`, que hoy está congelado y exige tu autorización. **El «ruido regional = 6» SÍ está en main** (`data/leyes.json › ruido_eleccion_regional`, autorizado por el usuario; oros regenerados, commits fb7d490 y 895c8ed).
 6. **Orden de fusión de los PR #11 → #12 → #10.** **El #11 YA está fusionado en main** (df36780; trae las balas de plata y la instantánea que guarda la memoria del director de eventos, 980ca82); el guardado está hoy en `VERSION` 4. **El #10 (piso 20 % y luna de miel) también está fusionado.** Queda sin fusionar el #12: *recomiendo* fusionarlo y volver a pasar la suite completa.
-7. **D22 · textos y retratos del gabinete** y **D25 · proyectos SECTRA de la RM y Aysén** (ambos tocan `data/`). *Recomiendo* textos sí y retratos solo si se resuelven las licencias; SECTRA solo con fuente oficial.
+7. **D22 y D25: HECHOS el 30-nov** (textos del gabinete y SECTRA de la RM y Aysén). Sigue pendiente solo el **retrato** de los candidatos, hasta resolver las licencias del arte.
 
 ## 3. Riesgos que conozco
 - **Ritmo:** probablemente demasiado lento para «sesiones de 20 minutos» (ver 1). `CLAUDE.md` §2 y varias páginas aún dicen 20 minutos y «5 movimientos»: lista en `AUDITORIA_NUMEROS_27NOV.md`; no toqué `CLAUDE.md` sin tu autorización.
