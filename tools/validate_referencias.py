@@ -195,6 +195,8 @@ def validar_alcance(d: dict) -> None:
         for ef in c["efectos"]:
             if "alcance" in ef and (ef["ind"] != "aprobacion" or ef["alcance"] not in ("nacional", "regional")):
                 raise ValueError(f"carta {c['id']}: alcance solo en aprobación y con valor nacional o regional")
+            if "campana" in ef and ef["ind"] != "aprobacion":
+                raise ValueError(f"carta {c['id']}: `campana` solo en los efectos de aprobación")
 
 
 def validar_numeros(d: dict) -> None:

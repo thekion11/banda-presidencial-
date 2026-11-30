@@ -16,7 +16,7 @@ LOCALES = {"obras", "vivienda", "transportes", "descentralizacion", "comite"}  #
 MIXTAS = {"salud", "educacion", "energia", "medioambiente", "economia", "social"}  # nacionales (leyes, reformas) salvo que el título sea local
 PALABRAS_LOCALES = ("hospital", "liceo", "escuela", "jardin", "jardín", "consultorio", "cesfam", "regional", "local", "ruta", "puente", "embalse", "camino", "barrio", "parque", "planta", "territorial", "comuna", "municip")
 SIN_APROBACION = {"politica", "hacienda", "descentralizacion", "oposicion"}
-TOPE_NAC, TOPE_REG, ESC_REG, MIN_NUEVO = 3.0, 6.0, 1.3, 0.3
+TOPE_NAC, TOPE_REG, ESC_REG, MIN_NUEVO = 3.0, 6.0, 1.6, 0.3
 
 
 def r1(x):
@@ -29,7 +29,7 @@ def nuevo_efecto(carta):
     d = max(-1.2, min(1.2, score))
     if abs(d) < MIN_NUEVO:
         d = MIN_NUEVO if d >= 0 else -MIN_NUEVO
-    return {"ind": "aprobacion", "delta": r1(d), "alcance": "nacional"}
+    return {"ind": "aprobacion", "delta": r1(d), "alcance": "nacional", "campana": 0.0}
 
 
 def main():
@@ -48,6 +48,7 @@ def main():
                     clave = f'{c["id"]}#{i}'
                     base.setdefault(clave, e["delta"])
                     d0 = float(base[clave])
+                    e["campana"] = d0  # la campaña conserva el valor de siempre: el alcance y el tamaño nuevo solo rigen en el gobierno
                     if local:
                         e["alcance"], e["delta"] = "regional", r1(max(-TOPE_REG, min(TOPE_REG, d0 * ESC_REG)))
                     else:

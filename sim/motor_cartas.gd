@@ -179,7 +179,7 @@ func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:
 	var ef_apr := 0.0
 	for ef in carta["efectos"]:
 		if ef["ind"] == "aprobacion":
-			ef_apr += float(ef["delta"])
+			ef_apr += float(ef.get("campana", ef["delta"]))  # `campana`: valor de la aprobación en campaña (independiente del alcance y del tamaño que tiene en el gobierno)
 	var ya := _m.estado.promesas_campana.any(func(p: Dictionary) -> bool: return p["carta_id"] == carta["id"])
 	var delta := maxf(float(camp["piso_aprobacion_carta"]), (float(camp["aprobacion_base_por_carta"]) + ef_apr) * float(_m._h("bono_aprobacion_promesa")))
 	if ya:
