@@ -107,7 +107,8 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	var ef := texto_efectos(res)
 	if ef != "":
 		tarjeta.add_child(Tema.etiqueta(ef, 12, ver[1], false, 600))
-	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel (gobernador con 40 % o segunda vuelta, art. 111 CPR); los votos son ilustrativos y salen de tu partida.", 11, Tema.TEXTO_SUAVE))
+	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel: gobernador con 40 % o segunda vuelta (art. 111 CPR).", 11, Tema.TEXTO_SUAVE))
+	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
 	cuerpo.add_child(FilasUI.tarjeta(tarjeta))
 	var lista := FilasUI.col(5)
 	var visibles := filas(res)

@@ -29,7 +29,8 @@ static func crear(motor: MotorTurno, al_aprobar: Callable, region: String = "", 
 static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_aprobar: Callable) -> void:
 	var prop: Dictionary = motor.catalogo_propuestas[pid]
 	col.add_child(Tema.etiqueta(String(prop["titulo"]), 20, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Presenta la " + String(prop["presenta"]) + " · cifras ilustrativas", 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Presenta la " + String(prop["presenta"]).replace(" (personaje ficticio)", ""), 11, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.nota("Personaje ficticio · cifras ilustrativas"))
 	var estado := {"v": prop["variantes"][0], "custom": {}, "nombre": "", "est": [], "abierto": false}
 	var mapa := ComiteMapa.new()
 	mapa.semilla = hash(pid) % 1000

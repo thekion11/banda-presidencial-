@@ -2,7 +2,12 @@ class_name Icono
 extends Control
 ## Íconos de línea vectoriales (sin emojis). Se dibujan en un cuadrado de `size`.
 
-const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul"]
+const TIPOS := ["star", "bolt", "play", "person", "people", "map", "bars", "building", "up", "down", "train", "home", "grid", "dot", "card", "baul", "capital"]
+## Capital político (decisión del usuario del 30-nov-2026): una columna con su capitel, relleno, para no confundirlo con el
+## rayo de los movimientos. Rectángulos [x, y, ancho, alto] y círculos [x, y, radio] en la cuadrícula de 24.
+const CAPITAL_RECTS := [[4.0, 3.5, 16.0, 2.6], [7.5, 7.6, 9.0, 1.6], [8.4, 9.2, 7.2, 9.0], [6.0, 18.2, 12.0, 1.6], [4.5, 19.8, 15.0, 2.2]]
+const CAPITAL_CIRC := [[6.6, 7.4, 1.9], [17.4, 7.4, 1.9]]
+static var _texturas := {}
 const TAMANOS := [12.0, 16.0, 18.0, 20.0, 24.0]  # punto de leyenda, junto a texto, en cápsula, navegación, botón redondo
 const TRAZO_POR_LADO := 2.0 / 24.0  # trazo de los íconos de línea: 2 px a 24 px, como la maqueta (antes 1,5 con piso 1,3)
 
@@ -91,7 +96,56 @@ func _draw() -> void:
 			draw_rect(Rect2(P.call(4, 11), Vector2(16, 9) * u), color, false, w, true)
 			draw_line(P.call(4, 11), P.call(20, 11), color, w, true)
 			draw_rect(Rect2(P.call(10.5, 9.5), Vector2(3, 4) * u), color, true)
+		"capital":
+			for r: Array in CAPITAL_RECTS:
+				draw_rect(Rect2(P.call(r[0], r[1]), Vector2(r[2], r[3]) * u), color)
+			for c: Array in CAPITAL_CIRC:
+				draw_circle(P.call(c[0], c[1]), float(c[2]) * u, color)
+			for x in [10.6, 13.4]:  # estrías del fuste
+				draw_line(P.call(x, 10.0), P.call(x, 17.4), Color(color, 0.0) if relleno else Color(Tema.OCEANO, 0.55), maxf(1.0, u * 0.9))
 		"card":
 			draw_rect(Rect2(P.call(6, 3), Vector2(12, 18) * u), color, false, w, true)
 			draw_line(P.call(9, 8), P.call(15, 8), color, w, true)
 			draw_line(P.call(9, 12), P.call(15, 12), color, w, true)
+
+
+static func textura_capital(p_color: Color, lado: int = 18) -> ImageTexture:
+	## La columna del capital como textura, para el `icon` de un botón (los botones no dibujan Controles adentro).
+	## Rasterizada con 4×4 muestras por píxel; se guarda por color y tamaño.
+	var clave := "%s|%d" % [p_color.to_html(), lado]
+	if _texturas.has(clave):
+		return _texturas[clave]
+	var img := Image.create(lado, lado, false, Image.FORMAT_RGBA8)
+	var u := float(lado) / 24.0
+	for py in range(lado):
+		for px in range(lado):
+			var dentro := 0
+			for sy in range(4):
+				for sx in range(4):
+					var x := (float(px) + (float(sx) + 0.5) / 4.0) / u
+					var y := (float(py) + (float(sy) + 0.5) / 4.0) / u
+					var hay := false
+					for r: Array in CAPITAL_RECTS:
+						if x >= r[0] and x <= r[0] + r[2] and y >= r[1] and y <= r[1] + r[3]:
+							hay = true
+					for c: Array in CAPITAL_CIRC:
+						if Vector2(x - c[0], y - c[1]).length() <= c[2]:
+							hay = true
+					dentro += 1 if hay else 0
+			img.set_pixel(px, py, Color(p_color, p_color.a * float(dentro) / 16.0))
+	var t := ImageTexture.create_from_image(img)
+	_texturas[clave] = t
+	return t
+
+
+static func cifra_capital(valor: String, color: Color, tam: int = 11) -> HBoxContainer:
+	## «[columna] 6»: el costo en capital político con su ícono, igual que en el chip de la barra superior.
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 3)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ic := crear("capital", color, float(tam) + 3.0)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(ic)
+	h.add_child(Tema.etiqueta_corta(valor, tam, color, false, 700))
+	h.tooltip_text = "Capital político"
+	return h

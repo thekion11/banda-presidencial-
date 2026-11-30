@@ -26,6 +26,15 @@ static func titulo(texto: String) -> Label:
 	return Tema.etiqueta(texto, 15, Tema.TEXTO, true)
 
 
+static func nota(texto: String) -> Label:
+	## Nota al pie, pequeña y discreta, para los rótulos legales dentro de la partida («Personajes ficticios»,
+	## «Cifras ilustrativas»; decisión del usuario del 30-nov-2026: el aviso completo vive en el menú y los créditos).
+	var l := Tema.etiqueta(texto, 10, Tema.TEXTO_SUAVE)
+	l.modulate.a = 0.85
+	l.set_meta("nota_legal", true)
+	return l
+
+
 static func col(sep: int = 8) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", sep)

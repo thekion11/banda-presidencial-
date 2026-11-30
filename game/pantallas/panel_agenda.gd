@@ -114,7 +114,8 @@ static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial
 	col.add_child(sc)
 	var lista := FilasUI.col(6)
 	col.add_child(lista)
-	col.add_child(Tema.etiqueta("Probabilidades estimadas con el Congreso de hoy (cifras ilustrativas): cambian con tu capital, tu cohesión y la coalición.", 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Probabilidades estimadas con el Congreso de hoy: cambian con tu capital, tu cohesión y la coalición.", 11, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.nota("Cifras ilustrativas"))
 	var acc := {}
 	acc["pintar"] = func() -> void:
 		for c in chips.get_children():
@@ -206,7 +207,8 @@ static func _detalle(motor: MotorTurno, e: Dictionary, al_presentar: Callable) -
 	var respuesta := FilasUI.col(4)
 	v.add_child(Tema.etiqueta("Elige la urgencia (más rápida cuesta capital político):", 11, Tema.TEXTO_SUAVE))
 	for u in e["urgencias"]:
-		var b := Tema.boton("%s · %d días · capital %s · aprobación %s" % [u["nombre"], int(u["dias"]), Tema.dec(float(u["costo_capital"]), 0), Tema.pct(float(u["prob"]) * 100.0)], Tema.ROJO if String(u["id"]) == "simple" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+		var b := Tema.boton("%s · %s · %d días · aprobación %s" % [Tema.dec(float(u["costo_capital"]), 0), u["nombre"], int(u["dias"]), Tema.pct(float(u["prob"]) * 100.0)], Tema.ROJO if String(u["id"]) == "simple" else Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+		b.icon = Icono.textura_capital(Tema.TEXTO)  # «[columna] 2 · Simple · 30 días»: el costo en capital va primero, con su ícono
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.disabled = not bool(u["alcanza"])
 		if b.disabled:  # apagada, pero dice por qué (nunca un «no» seco)
