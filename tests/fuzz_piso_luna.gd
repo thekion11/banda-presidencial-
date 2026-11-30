@@ -3,7 +3,7 @@ extends SceneTree
 ## A) luna de miel: intensidad ((13−(s−1))/13)^exponente × mult_dificultad en cada semana y dificultad: 1·mult en la semana 1, (1/13)^exp·mult en la 13, 0 en la 14, siempre 0 fuera
 ##    de gobierno, monótona decreciente; vista() coherente.
 ## B) piso: en partidas completas (campaña → gobierno) con acciones del bot y golpes extremos a la aprobación (−1e9, regiones sueltas) la aprobación de cada región nunca
-##    baja de su piso y la nacional nunca baja del piso nacional; el piso nacional ≤ tope_nacional < umbral_crisis; los pisos están en 0..tope_region.
+##    baja de su piso y la nacional nunca baja del piso nacional; el piso nacional ≤ tope_nacional y el umbral de crisis efectivo = max(umbral base, piso nacional + crisis_margen_sobre_piso) queda siempre sobre el piso; los pisos están en 0..tope_region.
 ## C) voto regional: voto de cada región ≥ su piso y voto_duro + voto_blando = voto; voto_duro_nacional ≤ voto nacional.
 ## D) determinismo: guardar a mitad de la luna de miel y reproducir da la misma huella (no hay estado nuevo).
 ## Uso: godot --headless --path . -s tests/fuzz_piso_luna.gd -- [partidas=8] [semilla=4400] [semanas=40]
@@ -160,7 +160,9 @@ func _partida(d: Dictionary, semilla: int, dif: String, semanas: int) -> void:
 			_pisos(m, "%s semana %d tras golpe %.0f" % [ctx, w, golpe])
 	# el piso nacional respeta sus topes
 	var nac := m.piso.nacional()
-	_check(nac <= float(pi["tope_nacional"]) + 1e-9 and float(pi["tope_nacional"]) < crisis, "%s: el piso nacional %.2f pasa del tope %.2f o el tope no es menor que el umbral de crisis %.2f" % [ctx, nac, float(pi["tope_nacional"]), crisis])
+	var umbral_ef: float = m.piso.umbral_crisis(crisis)
+	_check(nac <= float(pi["tope_nacional"]) + 1e-9, "%s: el piso nacional %.2f pasa del tope %.2f" % [ctx, nac, float(pi["tope_nacional"])])
+	_check(umbral_ef >= crisis - 1e-9 and umbral_ef >= nac + float(d["leyes"]["piso_ideologico"]["crisis_margen_sobre_piso"]) - 1e-9, "%s: el umbral de crisis efectivo %.2f no es max(%.1f, piso %.2f + margen)" % [ctx, umbral_ef, crisis, nac])
 
 
 func _pisos(m: MotorTurno, ctx: String) -> void:

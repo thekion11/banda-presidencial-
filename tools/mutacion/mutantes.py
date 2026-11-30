@@ -204,3 +204,13 @@ MUTANTES += [
  ('VR14', 'sim/motor_mandato.gd', 'umbral, r_reg, _m.estado.semilla, _m.estado.ciclo, _m.estado.ronda_electoral)', 'umbral, r_reg, _m.estado.semilla, _m.estado.ciclo, 1)', 'la vuelta no llega al ruido'),
  ('VR15', 'sim/motor_mandato.gd', 'var ajuste_nacional := _m.estado.ind("aprobacion") - _m.regiones.promedio(_m.estado)', 'var ajuste_nacional := 0.0', 'sin ajuste nacional a las regiones'),
 ]
+
+# Piso ideológico (sim/piso_ideologico.gd) y luna de miel (sim/luna_de_miel.gd): los mata tests/fuzz_piso_luna.gd.
+MUTANTES += [
+ ('PLP01', 'sim/regiones.gd', '\t\tif v < _p[i]:  # el piso ideológico frena la caída (y sube a quien ya estaba debajo)', '\t\tif false:', 'aplicar_delta ignora el piso ideológico'),
+ ('PLP02', 'sim/luna_de_miel.gd', '\tif s > n:\n\t\treturn 0.0', '\tif s >= n:\n\t\treturn 0.0', 'la luna de miel termina una semana antes (13 en vez de 14)'),
+ ('PLP03', 'sim/voto_regional.gd', 'clampf(maxf(float(aprobacion_regional.get(id, 0.0)) + desplazamiento + eps, duro), tope_min, tope_max)', 'clampf(float(aprobacion_regional.get(id, 0.0)) + desplazamiento + eps, tope_min, tope_max)', 'el voto de una región puede bajar de su piso'),
+ ('PLP04', 'sim/luna_de_miel.gd', '\treturn pow(float(n - (s - 1)) / float(n), float(c["exponente"])) * mult', '\treturn pow(float(n - (s - 1)) / float(n), float(c["exponente"]))', 'la luna de miel ignora la dificultad'),
+ ('PLP05', 'sim/regiones.gd', 'estado.aprobacion_regional[id] = clampf(maxf(a + (b - a) * tasa, piso_de(String(id))), 0.0, 100.0)', 'estado.aprobacion_regional[id] = clampf(a + (b - a) * tasa, 0.0, 100.0)', 'la reversión a la base ignora el piso'),
+ ('PLP06', 'sim/luna_de_miel.gd', '\treturn pow(float(n - (s - 1)) / float(n)', '\treturn pow(float(n - s) / float(n)', 'la luna de miel parte un paso más abajo (no vale 1 en la semana 1)'),
+]
