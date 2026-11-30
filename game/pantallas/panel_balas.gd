@@ -84,8 +84,11 @@ static func destello(capa: Node, mal: bool) -> void:
 
 
 static func falta_proyecto(motor: MotorTurno, it: Dictionary) -> bool:
-	## La bala está bloqueada solo porque no tienes un proyecto en trámite (la urgencia y el DFL): se puede presentar uno.
+	## La bala está bloqueada solo porque no tienes ningún proyecto en trámite (la urgencia y el DFL): se puede presentar uno.
+	## Si hay proyectos pero ninguno sirve (por ejemplo, ya van con discusión inmediata), el atajo no aparece.
 	if bool(it["disponible"]) or bool(it["usada"]) or String(it["razon"]) != "condicion":
+		return false
+	if not motor.estado.proyectos_ley.is_empty() or not motor.estado.agenda.is_empty():
 		return false
 	for def: Dictionary in motor.catalogo_leyes["balas_plata"]["catalogo"]:
 		if String(def["id"]) == String(it["id"]):
