@@ -187,3 +187,20 @@ MUTANTES += [
  ('BAP06', 'sim/motor_presupuesto.gd', '\tlibre[slot] = m.estado.turno_actual + int(_cfg()["enfriamiento_semanas"])', '\tlibre[slot] = m.estado.turno_actual', 'no hay enfriamiento tras terminar un extra'),
  ('BAP07', 'sim/motor_presupuesto.gd', '\tif _activos().has(slot):\n\t\treturn {"ok": false, "razon": "ya_activo"', '\tif false:\n\t\treturn {"ok": false, "razon": "ya_activo"', 'se puede asignar dos veces al mismo ministerio'),
 ]
+
+# Elección con población (sim/voto_regional.gd) y su enganche en sim/motor_mandato.gd: matan tests/fuzz_ruido_eleccion.gd, tests/test_voto_regional.gd o tests/test_voto_regional_bordes.gd. V01 y V03 son equivalentes y no se incluyen.
+MUTANTES += [
+ ('VR02', 'sim/voto_regional.gd', '* 2.0 - 1.0) * r', '* 2.0) * r', 'ruido sesgado a positivo'),
+ ('VR04', 'sim/voto_regional.gd', '+ desplazamiento + eps, tope_min', '+ desplazamiento, tope_min', 'el ruido no se suma al voto'),
+ ('VR05', 'sim/voto_regional.gd', 'var gana := voto >= umbral', 'var gana := voto > umbral', 'región gana solo si supera el umbral'),
+ ('VR06', 'sim/voto_regional.gd', 'nacional += peso * voto\n', 'nacional += peso * voto * 0.99\n', 'voto nacional mal ponderado'),
+ ('VR07', 'sim/voto_regional.gd', 'var por_regiones := ganadas * 2 > filas.size()', 'var por_regiones := ganadas * 2 >= filas.size()', 'mayoría de regiones con empate'),
+ ('VR08', 'sim/voto_regional.gd', 'var por_poblacion := nacional_ok >= umbral', 'var por_poblacion := nacional_ok > umbral', 'población gana solo si supera el umbral'),
+ ('VR09', 'sim/voto_regional.gd', '[semilla, ciclo, ronda, id]', '[semilla, ciclo, 1, id]', 'el ruido no depende de la vuelta'),
+ ('VR10', 'sim/voto_regional.gd', '[semilla, ciclo, ronda, id]', '[semilla, 1, ronda, id]', 'el ruido no depende del ciclo'),
+ ('VR11', 'sim/voto_regional.gd', '[semilla, ciclo, ronda, id]', '[0, ciclo, ronda, id]', 'el ruido no depende de la semilla'),
+ ('VR12', 'sim/motor_mandato.gd', 'var r_reg := float(camp.get("ruido_eleccion_regional", 0.0))', 'var r_reg := 0.0', 'el ruido regional configurado se ignora'),
+ ('VR13', 'sim/motor_mandato.gd', '\t\tif r_reg > 0.0:\n\t\t\tvoto_final = float(detalle["voto_nacional"])', '\t\tif false:\n\t\t\tvoto_final = float(detalle["voto_nacional"])', 'con ruido el voto final no sale del detalle'),
+ ('VR14', 'sim/motor_mandato.gd', 'umbral, r_reg, _m.estado.semilla, _m.estado.ciclo, _m.estado.ronda_electoral)', 'umbral, r_reg, _m.estado.semilla, _m.estado.ciclo, 1)', 'la vuelta no llega al ruido'),
+ ('VR15', 'sim/motor_mandato.gd', 'var ajuste_nacional := _m.estado.ind("aprobacion") - _m.regiones.promedio(_m.estado)', 'var ajuste_nacional := 0.0', 'sin ajuste nacional a las regiones'),
+]

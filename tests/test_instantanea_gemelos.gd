@@ -3,7 +3,7 @@ extends SceneTree
 ## _n_visto) que Instantanea.restaurar rehace con DirectorEventos.reconstruir tiene que coincidir con la acumulada por registrar() durante la partida, y un motor recargado
 ## por instantánea debe seguir igual que el vivo semana tras semana (mismo resultado que reproducir el historial). Falla si, por ejemplo, las semanas de la campaña
 ## (hasta la 8) pisan a las del gobierno (que vuelve a empezar en 1) al reconstruir con «el máximo» en vez de «lo último registrado».
-## Uso: godot --headless --path . -s tests/analisis_instantanea_director.gd -- [semillas=12] [semana0=500]
+## Uso: godot --headless --path . -s tests/test_instantanea_gemelos.gd -- [semillas=12] [semana0=500]
 
 var _fallos := 0
 var _vistos := 0
@@ -61,5 +61,5 @@ func _init() -> void:
 					if vivo.estado.calcular_huella() != nuevo.estado.calcular_huella():
 						break
 				break
-	print("analisis_instantanea_director: %s (%d instantáneas revisadas)" % ["OK" if _fallos == 0 else "CON FALLOS", _vistos])
+	print("test_instantanea_gemelos: %s (%d instantáneas revisadas)" % ["OK" if _fallos == 0 else "CON FALLOS", _vistos])
 	quit(1 if _fallos > 0 else 0)

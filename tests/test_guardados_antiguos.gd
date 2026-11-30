@@ -1,5 +1,5 @@
 extends SceneTree
-## Guardados de versiones anteriores del formato (tests/fixtures/guardado_v2.json y v3, generados con el código de cada versión) y de una versión futura: al «Continuar»
+## Guardados de versiones anteriores del formato (tests/fixtures/guardado_v2.json, v3 y v4, generados con el código de cada versión) y de una versión futura: al «Continuar»
 ## el juego nunca se cae. Con otra huella de datos se descarta con mensaje claro (copia en guardado_descartado.json y sin el botón fallando de nuevo). Con la huella
 ## de datos vigente (datos sin cambios pero formato viejo) se carga y reproduce hasta el mismo punto, o se descarta con mensaje: nunca una partida a medias.
 ## Respalda y restaura los archivos de usuario. Uso: godot --headless --path . -s tests/test_guardados_antiguos.gd
@@ -62,7 +62,7 @@ func _correr() -> void:
 			respaldo[a] = FileAccess.get_file_as_bytes("user://" + a)
 	var datos := Datos.cargar_todo()
 	var huella := Datos.huella_rapida(datos)
-	for v in [2, 3]:
+	for v in [2, 3, 4]:
 		var g: Variant = Datos.leer_json("res://tests/fixtures/guardado_v%d.json" % v)
 		_check(g is Dictionary and int(g["version"]) == v, "fixture v%d ilegible" % v)
 		if not (g is Dictionary):
@@ -71,12 +71,12 @@ func _correr() -> void:
 		var vig: Dictionary = g.duplicate(true)
 		vig["huella_datos"] = huella
 		await _caso("v%d con la huella de datos vigente" % v, vig, ValidarGuardado.guardado_valido(vig))
-	var base: Dictionary = (Datos.leer_json("res://tests/fixtures/guardado_v3.json") as Dictionary).duplicate(true)
+	var base: Dictionary = (Datos.leer_json("res://tests/fixtures/guardado_v4.json") as Dictionary).duplicate(true)
 	base["huella_datos"] = huella
-	for ver in [ValidarGuardado.VERSION + 1, 99]:  # (versión 0 o negativa hoy se acepta: ValidarGuardado solo rechaza las mayores; nunca se escribe, ver informe)
+	for ver in [ValidarGuardado.VERSION + 1, 99, 0, -1]:  # futuras y también 0 o negativas (nunca se escriben)
 		var f: Dictionary = base.duplicate(true)
 		f["version"] = ver
-		await _caso("versión %d (futura)" % ver, f, false)
+		await _caso("versión %d (futura o inválida)" % ver, f, false)
 	var sin: Dictionary = base.duplicate(true)
 	sin.erase("version")
 	await _caso("sin clave version", sin, ValidarGuardado.guardado_valido(sin))

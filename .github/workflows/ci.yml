@@ -94,6 +94,9 @@ jobs:
           fz tests/fuzz_agenda.gd -- 9 5500 60
           fz tests/fuzz_congreso_ui.gd -- 3 40 2600
           fz tests/fuzz_balas_presupuesto.gd -- 9 3700 80
+          fz tests/fuzz_ruido_eleccion.gd -- 12 6600
+          fz tests/fuzz_transicion.gd
+          fz tests/fuzz_carga_mixta.gd -- 8 9200 200
       - name: "Regresión visual con ventana real (no bloqueante; guía en docs/CONTRIBUIR.md)"
         continue-on-error: true
         run: |
