@@ -45,6 +45,14 @@ Texto literal: «El mapa del país debe agrandarse un poco para ver todas las re
 ## D1 (duración del mandato): reabierta por el ritmo real y decidida el 27-nov: se mantienen las 208 semanas (ver D26)
 Con el dato real del teléfono (≈ 132 s por semana; la sesión de Leyes recalculó ≈ 22 sesiones de 20 minutos por mandato; mi cuenta con 2,2 min es ≈ 23), mantener 208 turnos por mandato (D1 a) ya no es una recomendación segura: **D1 se reabre contigo**. Opciones en D26 (`DECISIONES_PENDIENTES.md`): mejoras de interfaz sin cambiar balance (≈ 25–30 %) o cambiar la escala del turno (2 semanas o 1 mes, que acerca un mandato a 4 h o 2 h pero rebalancea todo).
 
+## Lo que cambió el 30-nov (todo en `main`)
+- **Cartas de aprobación con alcance** (`DISENO_APROBACION_ALCANCE.md`, `DECISIONES.md` §CA): cada efecto de aprobación es nacional o regional (obras, vivienda, transportes y cartas locales regionales; leyes y reformas nacionales), y las cartas de política, hacienda, descentralización y oposición ahora mueven la aprobación. La campaña no cambió (guarda su valor en `campana`). Balance medido en 100 partidas por celda, en rango.
+- **SECTRA** (D25 resuelta): Aysén con 7 proyectos de Coyhaique y la Región Metropolitana con 4 de EFE y MTT (los de la RM y 3 de Aysén ya están en marcha, solo informativos).
+- **Afiliaciones** (`DECISIONES.md` §CC): independiente 4,0 → 1,5 y existente 0 → 1,0 de bono de aprobación; en difícil el independiente pasa de 74–87 % de victorias a 47–64 %.
+- **Decisiones que aceptaste** (§BY y §BZ): D21 se deja, D22 textos del gabinete aplicados (retratos no), D24 esperar, D27 aplicada (quórum calificado en 3 cartas; verificada solo contra una transcripción, falta el texto oficial).
+- **Pull requests:** #12, #21, #24 y #25 están fusionados; no queda ninguno abierto.
+- **Sigue abierto, es tuyo:** Art. 25 y 66 sin verificar contra el texto oficial; el Art. 19 N° 21 solo contra una transcripción; keystore, licencias y firma; métricas con consentimiento (sin diseño); Congreso por geografía (D24, esperar); proyectos reales sin verificar (`VERIFICACION_PROYECTOS.md`, `data/` congelado).
+
 ## Qué probar en un teléfono (`MEDICION_TELEFONO.md`)
 30 fps estables en la escena urbana, RAM por pantalla (límite 800 MB), tiempo de carga de un mandato, y que la huella del guardado coincida entre dispositivos; probar también el cambio de apariencia con letra grande y la barra de gestos.
 
