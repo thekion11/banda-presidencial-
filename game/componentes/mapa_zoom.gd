@@ -85,7 +85,11 @@ func _gesto_continuo(nodo: Node, al_cambiar: Callable) -> void:
 	var mia := _serie
 	al_cambiar.call()
 	if nodo != null and nodo.is_inside_tree():
+		var ref: WeakRef = weakref(nodo)  # el temporizador sobrevive al mapa: si se cambió de pantalla en esos 150 ms, no se llama a nada
 		nodo.get_tree().create_timer(0.15).timeout.connect(func() -> void:
+			var vivo: Node = ref.get_ref()
+			if vivo == null or not vivo.is_inside_tree() or not al_cambiar.is_valid():
+				return
 			if mia == _serie and moviendo and not _pulsado:
 				moviendo = false
 				al_cambiar.call())
