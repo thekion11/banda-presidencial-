@@ -26,9 +26,10 @@ static func resultado(motor: MotorTurno) -> Dictionary:
 static func recien_resuelta(motor: MotorTurno, turno_cerrado: int) -> Dictionary:
 	## El resultado si se resolvió al cerrar esa semana (primera o segunda vuelta): la noche electoral se abre una vez.
 	var r := resultado(motor)
-	if r.is_empty() or int(r.get("turno", -1)) != turno_cerrado:
+	if r.is_empty():
 		return {}
-	return r
+	var t := int(r["turno"]) if r.has("turno") else int(motor.get("intermedias").turno_de(String(r["fecha_iso"])))  # sin `turno`, la semana de su fecha
+	return r if t == turno_cerrado else {}
 
 
 static func aviso(motor: MotorTurno) -> String:

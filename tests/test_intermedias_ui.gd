@@ -78,8 +78,97 @@ func _correr() -> void:
 	Ajustes.escala_prueba = 0.0
 	Movimiento.forzado = 0
 	root.content_scale_size = Vector2i(390, 844)
+	var vueltas := {}
+	vueltas[await _con_motor_real(main, d, resp, 21, false)] = true  # partida tal cual la juega el bot
+	vueltas[await _con_motor_real(main, d, resp, 22, true)] = true  # aprobación regional pareja y baja al votar: nadie llega al 40 %
+	_check(vueltas.has(1) or vueltas.has(2), "motor real: alguna partida llegó a la elección de mitad de mandato")
+	if not vueltas.has(2):  # con parte_oposicion 0,7 y umbral 40 nadie queda bajo el 40 %: avisado a Leyes+ahorro el 30-nov-2026
+		print("AVISO: el motor real no produjo segunda votación de gobernadores (la segunda vuelta se probó con el resultado simulado)")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	main.queue_free()
 	if _fallos == 0:
 		print("INTERMEDIAS UI OK (%d comprobaciones)" % _vistas)
 	quit(1 if _fallos > 0 else 0)
+
+
+func _con_motor_real(main: Node, d: Dictionary, resp: Array[Dictionary], semilla: int, forzar_segunda: bool) -> int:
+	## Con el motor de Leyes+ahorro (motor.intermedias): una partida jugada por el bot llega a la semana de la elección;
+	## la noche electoral se abre al cerrarla (y la segunda votación 4 semanas después) y dice lo mismo que el motor.
+	var motor := Partida.crear(d, semilla, GeneradorPartido.construir_partido("P", "P", "metropolitana", resp, d["ideologia"]))
+	if not IntermediasUI.hay_motor(motor):
+		print("AVISO: sin motor.intermedias; solo se probó el resultado simulado")
+		return 0
+	motor.estado.etapa = "gobierno"
+	var rng := RandomNumberGenerator.new()
+	rng.seed = semilla
+	var vistas := 0
+	var aviso_visto := false
+	for i in range(160):
+		if motor.estado.etapa != "gobierno":
+			break
+		var p := IntermediasUI.proxima(motor)
+		if not p.is_empty() and int(p["semanas_restantes"]) <= 8:
+			aviso_visto = aviso_visto or IntermediasUI.aviso(motor) != ""
+		Bots.jugar_turno(motor, "experto", rng)
+		if forzar_segunda and not p.is_empty() and int(p["semanas_restantes"]) == 0 and int(motor.intermedias.resultado().get("vuelta", 0)) == 0:
+			for id in motor.estado.aprobacion_regional:
+				motor.estado.aprobacion_regional[id] = 32.0  # solo la prueba: voto repartido, ninguna región llega al 40 %
+		var t0 := motor.estado.turno_actual
+		if not forzar_segunda and not p.is_empty() and int(p["semanas_restantes"]) == 0 and int(motor.intermedias.resultado().get("vuelta", 0)) == 0:
+			await _desde_el_dia(main, motor)  # la semana de la elección se cierra desde la pantalla del día, como en una partida
+		else:
+			motor.terminar_turno()
+		var r := IntermediasUI.recien_resuelta(motor, t0)
+		_check(IntermediasUI.recien_resuelta(motor, t0 - 1).is_empty() or r.is_empty(), "la noche electoral se abre una sola vez por vuelta")
+		if r.is_empty():
+			continue
+		vistas += 1
+		var vuelta := int(r["vuelta"])
+		_check(t0 == (motor.intermedias.turno_de("2028-10-29") if vuelta == 1 else motor.intermedias.turno_de("2028-11-26")), "motor real: la vuelta %d se resuelve en su semana (%d)" % [vuelta, t0])
+		for mov: int in [0, 1]:
+			Movimiento.forzado = mov
+			var pant: Control = PantallaIntermedias.crear(motor, d["regiones"], r, func() -> void: pass, main.geo)
+			root.add_child(pant)
+			await _cuadros(3)
+			if mov == 1:
+				await create_timer(3.2).timeout
+			var t := _textos(pant)
+			var en_seg := int(r["gobernadores_en_segunda"]) if vuelta == 1 else 0
+			_check(t.has(PantallaIntermedias.texto_gobernaciones(int(r["gobernadores_oficialismo"]), int(r.get("gobernadores_total", (r["regiones"] as Array).size())), en_seg)), "motor real vuelta %d: el contador de gobernaciones dice lo del motor" % vuelta)
+			if vuelta == 1:
+				_check(t.has(PantallaIntermedias.texto_alcaldias(int(r["alcaldias_oficialismo"]), int(r["alcaldias_total"]))) and int(r["alcaldias_total"]) == 345, "motor real: alcaldías del motor y 345 en total")
+			var filas := PantallaIntermedias.filas(r)
+			var n_filas := t.filter(func(x: String) -> bool: return x.begins_with("Gobernador ") or x.begins_with("Segunda vuelta")).size()
+			_check(n_filas == filas.size(), "motor real vuelta %d: una fila por región que vota (%d de %d)" % [vuelta, n_filas, filas.size()])
+			pant.free()
+			await _cuadros(1)
+	Movimiento.forzado = 0
+	var final := int(motor.intermedias.resultado().get("vuelta", 0))
+	print("motor real, semilla %d: %d noches electorales (última vuelta: %d)" % [semilla, vistas, final])
+	if vistas > 0:
+		_check(aviso_visto, "motor real: la píldora avisó la elección en las 8 semanas previas")
+	return final
+
+
+func _desde_el_dia(main: Node, motor: MotorTurno) -> void:
+	## Cerrar la semana de la elección en la pantalla del día deja la noche electoral primera en la cola de eventos y,
+	## al seguir, se abre sobre el día; la píldora decía «Elecciones regionales esta semana».
+	Movimiento.forzado = 0
+	main.motor = motor
+	main.mostrar_dia()
+	await _cuadros(3)
+	var dia: Node = main._pantalla
+	_check(String(dia._r["luna"].text) == "Elecciones regionales esta semana" and (dia._r["luna"] as Control).visible, "día: la píldora avisa la elección esta semana («%s»)" % dia._r["luna"].text)
+	dia._terminar_turno()
+	await _cuadros(2)
+	var abierta := func() -> bool: return dia._capa.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.begins_with("ELECCIONES REGIONALES Y MUNICIPALES"))
+	if not abierta.call():  # con animaciones el telón la abre al terminar; aquí se sigue a mano
+		_check(not dia._cola_eventos.is_empty() and (dia._cola_eventos[0] as Dictionary).has("intermedias"), "día: al cerrar la semana la noche electoral queda primera en la cola")
+		dia._siguiente_evento()
+		await _cuadros(3)
+	var hay: bool = abierta.call()
+	_check(hay, "día: la noche electoral se abre sobre el día")
+	for h in dia._capa.get_children():
+		if h is Control and h != dia._toast:
+			h.queue_free()
+	await _cuadros(1)

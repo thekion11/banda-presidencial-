@@ -36,12 +36,15 @@ static func pintar_gobierno(refs: Dictionary, motor: MotorTurno) -> void:
 	var luna := LunaDeMiel.vista(est, motor.catalogo_leyes)
 	refs["luna"].visible = bool(luna["activa"]) and est.etapa == "gobierno"
 	refs["luna"].text = "Luna de miel · %d sem" % int(luna["semanas_restantes"])
-	refs["luna"].modulate.a = 0.55 + 0.45 * clampf(float(luna["intensidad"]), 0.0, 1.0)  # la luna de miel se va apagando
+	var apagado := Tema.TEXTO_SUAVE.lerp(Tema.ORO, clampf(float(luna["intensidad"]), 0.0, 1.0))  # la luna de miel se va apagando: el fondo pasa de oro a gris azulado, siempre opaco (con transparencia el texto caía bajo 4,5:1)
 	var elec := IntermediasUI.aviso(motor)  # sin luna de miel, la misma píldora avisa las elecciones de mitad de mandato
 	if elec != "" and not refs["luna"].visible:
 		refs["luna"].visible = true
 		refs["luna"].text = elec
-		refs["luna"].modulate.a = 1.0
+		apagado = Tema.ORO
+	((refs["luna"] as Label).get_theme_stylebox("normal") as StyleBoxFlat).bg_color = apagado
+	var fila_luna := (refs["luna"] as Control).get_parent() as Control
+	fila_luna.custom_minimum_size.y = Tema.TACTIL if bool(refs["luna"].visible) else 0.0  # la píldora se toca: la fila mide 44 px mientras está
 	var chip_ap: Control = refs["chips"]["aprobacion"].get_parent().get_parent()
 	var piso := motor.piso.resumen()
 	chip_ap.set_meta("piso", float(piso["nacional"]) / 100.0)
