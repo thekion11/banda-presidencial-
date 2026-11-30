@@ -44,7 +44,7 @@ func _ready() -> void:
 	(_r["luna"] as Control).gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			var lv := LunaDeMiel.vista(motor.estado, motor.catalogo_leyes)
-			_avisar("%s. Quedan %d semanas: frena la caída de tu aprobación y se desvanece de a poco." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), int(lv["semanas_restantes"])]))
+			_avisar("%s. Quedan %d semanas: frena la caída de tu aprobación y se desvanece de a poco (cifras ilustrativas)." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), int(lv["semanas_restantes"])]))
 	(_r["ev_cab"] as Control).gui_input.connect(func(ev: InputEvent) -> void:  # el evento del día, completo
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and String(_r["ev_cab"].text) != "":
 			_avisar("%s · %s. %s" % [String(_r["ev_hora"].text).replace("• ", ""), _r["ev_titulo"].text, _r["ev_sub"].text]))
