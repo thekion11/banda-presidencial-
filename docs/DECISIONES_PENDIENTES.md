@@ -11,7 +11,7 @@
 | D25 | Proyectos de transporte de la RM y Aysén en el panel SECTRA (toca `data/sectra_planes.json`) | cargar lo leído en fuente oficial con unidad explícita; dejar el mensaje «sin proyectos publicados» | **Cargar solo lo leído** (7 de Aysén y 4 de la RM), antes de la prueba cerrada |
 | D27 | Quórum de 3 cartas de industrialización (`ley_simple` hoy, Art. 19 N° 21 pediría quórum calificado, sin verificar contra BCN) | dejar; pasar a `quorum_calificado` | **Pasarlas**, tras verificar el artículo; mismo momento que D21 |
 **30-nov-2026: el usuario aceptó las recomendaciones de D21 (dejar), D22 (textos sí, retratos no por ahora), D24 (esperar) y D27 (pasar a quórum calificado tras verificar el artículo); D25 NO se aceptó y sigue abierta** (DECISIONES §BW).
-Cerradas: D19, D20, D23 (ruido regional = 6) y D1 (208 semanas).
+Cerradas: D19, D20, D23 (ruido regional = 6), D1 (208 semanas) y, el 30-nov-2026, D21 (se deja), D22 (textos aplicados), D24 (esperar) y D27 (aplicada; verificada solo contra transcripción, no contra el texto oficial; DECISIONES §BX).
 
 Una sola tabla con lo que **no** puede decidir ningún agente: cada fila trae la recomendación y el costo de cada opción. El detalle y la evidencia están en `docs/DECISIONES.md` (sección entre paréntesis) y en `docs/PENDIENTES_USUARIO.md` (U1 a U10). Lo que dependa de personas reales se resuelve con la prueba cerrada (`docs/PRUEBA_CERRADA.md`).
 
