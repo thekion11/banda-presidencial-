@@ -41,6 +41,10 @@ func _ready() -> void:
 	raiz.add_child(Barras.cabecera(_r))
 	(_r["baul"] as Button).pressed.connect(_abrir_baul)
 	raiz.add_child(CuerpoDia.construir(self))  # mapa, mano, Corrector, botones y zona de paneles (cuerpo_dia.gd)
+	(_r["luna"] as Control).gui_input.connect(func(ev: InputEvent) -> void:
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			var lv := LunaDeMiel.vista(motor.estado, motor.catalogo_leyes)
+			_avisar("%s. Quedan %d semanas: frena la caída de tu aprobación y se desvanece de a poco." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), int(lv["semanas_restantes"])]))
 	(_r["ev_cab"] as Control).gui_input.connect(func(ev: InputEvent) -> void:  # el evento del día, completo
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and String(_r["ev_cab"].text) != "":
 			_avisar("%s · %s. %s" % [String(_r["ev_hora"].text).replace("• ", ""), _r["ev_titulo"].text, _r["ev_sub"].text]))
@@ -99,6 +103,7 @@ func _refrescar() -> void:
 	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
 	if est.etapa == "gobierno":
 		_r["baul_n"].text = str(motor.balas.usos_restantes())
+	Barras.pintar_gobierno(_r, motor)  # luna de miel y piso ideológico en la cabecera
 	var obras: Dictionary = {}
 	for o in est.obras_en_curso:
 		obras[o["region"]] = int(obras.get(o["region"], 0)) + 1
@@ -275,6 +280,8 @@ func _terminar_turno() -> void:
 	accion_hecha.emit()
 	if _panel_actual != "mapa":
 		_abrir_panel(_panel_actual)  # la pestaña abierta (Congreso, Comité…) se rehace con el estado de la semana nueva
+	if est.etapa == "gobierno" and bool(LunaDeMiel.vista(est, motor.catalogo_leyes)["termina_ahora"]):
+		_avisar(String(motor.catalogo_leyes["luna_de_miel"]["texto_fin"]) + ": desde ahora tu aprobación ya no tiene ese impulso.")
 	if est.eleccion_pendiente(sem):
 		_avisar("Termina la campaña: toca el botón de avanzar para ir a las urnas.")
 	elif not MotorTurno.ETAPAS_JUEGO.has(est.etapa):

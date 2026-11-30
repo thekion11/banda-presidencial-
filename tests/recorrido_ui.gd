@@ -84,7 +84,9 @@ static func recorrer(arbol: SceneTree, visitar: Callable, alto: int = 844) -> vo
 	for h in dia._capa.get_children():
 		if h is Control and h != dia._toast:
 			h.queue_free()
-	dia._refrescar()
+	dia._abrir_panel("mapa")
+	dia._refrescar()  # cabecera de gobierno: píldora de la luna de miel, baúl y marca del piso en la barra de aprobación
+	await paso.call("día de gobierno (luna de miel y piso)")
 	dia._abrir_baul()  # baúl de balas de plata (solo en gobierno)
 	await paso.call("baúl de balas de plata")
 	for h in dia._capa.get_children():
