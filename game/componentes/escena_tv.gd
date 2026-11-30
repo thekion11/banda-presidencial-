@@ -145,6 +145,8 @@ func _debate(w: float, h: float) -> void:
 		var rot := "Tú" if lado < 0.0 else "Rival"
 		var fr := Tema.fuente_texto(600)
 		draw_string(fr, Vector2(x - fr.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, y + 16.0), rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.8))
+	_cronometro(Vector2(w * 0.5, h * 0.46))
+	_reacciones(w, h)
 	var r := Rect2(w * 0.5 - 50.0, y - 30.0, 100.0, 6.0)  # reacción del público, entre los atriles: sube y baja
 	draw_string(Tema.fuente_texto(600), Vector2(r.position.x, r.position.y - 6.0), "Reacción del público", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.55))
 	var mov := 0.5 + 0.35 * sin(_t * 1.3) + 0.1 * sin(_t * 3.7) if Movimiento.activo() else 0.6
@@ -192,3 +194,36 @@ func _franja(w: float, h: float) -> void:
 	var f := Tema.fuente_texto(600)
 	draw_string(f, Vector2(r.end.x + 6.0, r.position.y + 7.0), "0:%02d" % roundi(avance * 30.0), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.7))
 
+
+
+const REACCIONES := ["Aplausos", "Murmullos", "¡Bien dicho!", "Abucheos", "Risas", "¡Cifras!"]
+
+
+func _cronometro(c: Vector2) -> void:
+	## Centro del debate (revisión del usuario del 30-nov-2026: «un vacío enorme»): reloj de la respuesta que corre de
+	## 60 a 0 segundos. Sin animaciones queda quieto en 0:45.
+	var seg := 60.0 - fmod(_t * 2.0, 60.0) if Movimiento.activo() else 45.0
+	draw_arc(c, 34.0, 0.0, TAU, 48, Color(Tema.CREMA, 0.12), 4.0, true)
+	draw_arc(c, 34.0, -PI * 0.5, -PI * 0.5 + TAU * seg / 60.0, 48, Color(Tema.ORO, 0.75) if seg > 10.0 else Color(Tema.ROJO, 0.85), 4.0, true)
+	var f := Tema.fuente_titulo()
+	var t := "0:%02d" % int(ceil(seg))
+	draw_string(f, c + Vector2(-f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x * 0.5, 7.0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(Tema.CREMA, 0.9))
+	var fr := Tema.fuente_texto(600)
+	var sub := "Tiempo de respuesta · ronda %d de %d" % [ronda, rondas]
+	draw_string(fr, c + Vector2(-fr.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x * 0.5, 54.0), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, 0.65))
+
+
+func _reacciones(w: float, h: float) -> void:
+	## Comentarios del público que suben y se desvanecen a los lados del reloj (solo con animaciones).
+	if not Movimiento.activo():
+		return
+	var fr := Tema.fuente_texto(600)
+	for k in range(3):
+		var fase := fmod(_t * 0.3 + float(k) / 3.0, 1.0)
+		var texto: String = REACCIONES[(int(_t * 0.3 + float(k) / 3.0) * 3 + k) % REACCIONES.size()]
+		var x := w * (0.2 if k == 0 else (0.8 if k == 1 else 0.5)) + 10.0 * sin(_t + float(k))
+		var y := h * (0.62 if k < 2 else 0.36) - fase * 70.0
+		var tw := fr.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		var a := sin(fase * PI) * 0.6
+		draw_style_box(Tema.caja(Color(Tema.PANEL, a), 10), Rect2(x - tw * 0.5 - 8.0, y - 14.0, tw + 16.0, 20.0))
+		draw_string(fr, Vector2(x - tw * 0.5, y), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(Tema.CREMA, a * 1.4))
