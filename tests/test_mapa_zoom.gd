@@ -114,6 +114,17 @@ func _correr() -> void:
 	_check(z.moviendo, "durante el pellizco el mapa mueve su caché en vez de repintarla")
 	await create_timer(0.3).timeout
 	_check(not z.moviendo, "150 ms después del último evento del pellizco la caché se repinta (gesto terminado)")
+	var m2 := MapaChile.new()  # pellizco y el mapa se libera antes de los 150 ms (cambio de pantalla): el temporizador no falla
+	m2.size = m.size
+	root.add_child(m2)
+	await _cuadros(1)
+	var g2 := InputEventMagnifyGesture.new()
+	g2.factor = 1.5
+	g2.position = punto
+	m2._gui_input(g2)
+	m2.free()
+	await create_timer(0.3).timeout
+	_check(true, "pellizco con el mapa liberado a mitad del gesto: sin error")
 	var rueda := InputEventMouseButton.new()
 	rueda.button_index = MOUSE_BUTTON_WHEEL_UP
 	rueda.pressed = true

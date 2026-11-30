@@ -155,6 +155,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 	col.offset_left = 16
 	col.offset_right = -16
 	col.offset_top = Tema.margen_superior() + 18.0  # zona segura del teléfono: en la maqueta el título casi toca el borde
+	if ev.has("escena") or String(ev.get("id", "")).contains("franja"):
+		col.offset_top += 30.0  # la insignia EN VIVO / FRANJA ELECTORAL (y = 14 a 36) no tapa la cabecera de la escena
 	col.offset_bottom = -53  # el botón principal queda en (16, 739, 358×52), igual que en las demás pantallas
 	col.add_theme_constant_override("separation", 10)
 	capa.add_child(col)
