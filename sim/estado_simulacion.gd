@@ -51,6 +51,7 @@ var lineas_jugador: Array[Dictionary] = []  # líneas de Metro creadas por el ju
 var proyectos_ley: Array[Dictionary] = []
 var agenda: Array[Dictionary] = []  # proyectos presentados por el gobierno (MotorAgenda), con su etapa y plazo
 var agenda_rechazos: Dictionary = {}  # carta -> semana absoluta hasta la que no puede volver a presentarse
+var intermedias: Dictionary = {}  # resultado de las elecciones regionales y municipales de mitad de mandato (MotorIntermedias); vacío hasta que ocurren
 var propuestas_abiertas: Array[String] = []
 var sectra: Dictionary = {}  # proyectos del Plan Maestro de SECTRA: id -> {etapa, hasta}
 var cartas_ejecutadas: Dictionary = {}  # cartas únicas (ley/obra/propuesta) ya usadas
@@ -113,6 +114,7 @@ func configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {})
 	proyectos_ley.clear()
 	agenda.clear()
 	agenda_rechazos.clear()
+	intermedias.clear()
 	propuestas_abiertas.clear()
 	sectra.clear()
 	cartas_ejecutadas.clear()

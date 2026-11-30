@@ -50,4 +50,6 @@ static func de(e: EstadoSimulacion) -> Dictionary:
 	if not e.agenda.is_empty() or not e.agenda_rechazos.is_empty():  # solo si se usó la agenda legislativa: las huellas de partidas sin ella no cambian
 		r["agenda"] = e.agenda.duplicate(true)
 		r["agenda_rechazos"] = e.agenda_rechazos.duplicate()
+	if not e.intermedias.is_empty():  # solo si ya ocurrieron las elecciones de mitad de mandato: las huellas anteriores no cambian
+		r["intermedias"] = e.intermedias.duplicate(true)
 	return r

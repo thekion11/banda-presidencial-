@@ -203,6 +203,13 @@
 - `prob_fallo(carta: Dictionary, ministro_id: String) -> float` — Probabilidad de que el ministro falle al ejecutar la carta delegada.
 - `resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary` — Sortea con la semilla si el ministro lo hace bien. Si falla: efecto reducido y posible escándalo.
 
+## `MotorIntermedias` (`sim/motor_intermedias.gd`)
+
+- `turno_de(iso: String) -> int` — Semana de gobierno (1 = primera) que contiene esa fecha ISO.
+- `proxima() -> Dictionary` — Para la UI (solo lectura): {fecha_iso, turno, semanas_restantes, segunda_iso, turno_segunda}; {} si ya no queda ninguna votación en este mandato.
+- `resultado() -> Dictionary` — Para la UI (solo lectura): {} hasta la semana de la elección; después el resultado completo (ver docs/ELECCIONES_INTERMEDIAS.md §3).
+- `avanzar() -> void` — Se llama al cerrar cada semana de gobierno: resuelve la primera vuelta o la segunda votación cuando cae en la semana que se cierra.
+
 ## `MotorLegal` (`sim/motor_legal.gd`)
 
 - `configurar(p_leyes: Dictionary, p_rng: RandomNumberGenerator) -> void` — Enlaza las leyes y el generador de azar de la partida.
