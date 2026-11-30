@@ -161,6 +161,20 @@ func _init() -> void:
 		m11.estado.turno_actual += int(cfg["enfriamiento_semanas"])
 		var df := m11.balas.usar("bala_dfl")
 		_check(bool(df["ok"]) and m11.estado.agenda.is_empty(), "el DFL saca el proyecto de la agenda y lo ejecuta (o lo frena el control)")
+	# el único proyecto de la agenda ya va con «inmediata»: la urgencia explica por qué no sirve (antes decía, falsamente, que no había proyectos)
+	var m12 := _gobierno(datos, 41, 60)
+	m12.estado.indicadores["capital"] = 95.0
+	m12.estado.indicadores["cohesion"] = 90.0
+	var pres12 := false
+	for ent in m12.agenda.agenda_catalogo():
+		if String(ent["tipo_ley"]) == "ley_simple":
+			pres12 = bool(m12.agenda.presentar(String(ent["carta_id"]), "inmediata")["ok"])
+			if pres12:
+				break
+	_check(pres12, "se presentó una ley simple con discusión inmediata")
+	if pres12:
+		var ya := m12.balas.usar("bala_urgencia")
+		_check(not bool(ya["ok"]) and String(ya["razon"]) == "condicion" and String(ya["mensaje"]).contains("discusión inmediata") and not String(ya["mensaje"]).contains("ningún proyecto"), "con el proyecto ya en discusión inmediata la urgencia explica por qué no sirve: %s" % [ya])
 	# capital insuficiente: versión reducida (nunca un no seco)
 	var m7 := _gobierno(datos, 37, 60)
 	m7.estado.indicadores["cohesion"] = 80.0

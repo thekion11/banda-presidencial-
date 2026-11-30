@@ -1,0 +1,181 @@
+class_name MotorIntermedias
+extends RefCounted
+## Elecciones regionales y municipales de mitad de mandato (PR-19, docs/ELECCIONES_INTERMEDIAS.md). Sin decisión del jugador: salen de la semilla y del estado.
+## Las fechas son ISO (leyes.json › intermedias) y el turno se calcula desde calendario.fecha_inicio_mandato y dias_por_turno. El resultado queda en estado.intermedias.
+## Primera vuelta: voto del oficialismo por región, alcaldías (premio a la mayoría) y gobernadores (art. 111 CPR: 40 %); segunda votación de gobernador 4 semanas después.
+
+var m: MotorTurno
+
+
+func _init(motor: MotorTurno) -> void:
+	m = motor
+
+
+func _cfg() -> Dictionary:
+	return m.catalogo_leyes["intermedias"]
+
+
+func _entrada() -> Dictionary:
+	## Fila de fechas del ciclo en curso ({} si no hay elección de mitad de mandato en este periodo).
+	if m.estado.etapa != "gobierno":
+		return {}
+	for f in _cfg()["elecciones"]:
+		if int(f["ciclo"]) == m.estado.ciclo:
+			return f
+	return {}
+
+
+func turno_de(iso: String) -> int:
+	## Semana de gobierno (1 = primera) que contiene esa fecha ISO.
+	var base := Time.get_unix_time_from_datetime_string(String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]) + "T00:00:00")
+	var dias := int((Time.get_unix_time_from_datetime_string(iso + "T00:00:00") - base) / 86400)
+	return floori(float(dias) / float(m.estado.dias_por_turno)) + 1
+
+
+func proxima() -> Dictionary:
+	## Para la UI (solo lectura): {fecha_iso, turno, semanas_restantes, segunda_iso, turno_segunda}; {} si ya no queda ninguna votación en este mandato.
+	var f := _entrada()
+	if f.is_empty():
+		return {}
+	var e := m.estado
+	var t1 := turno_de(String(f["fecha"]))
+	var t2 := turno_de(String(f["fecha_segunda"]))
+	var vuelta := int(e.intermedias.get("vuelta", 0))
+	if vuelta == 0 and e.turno_actual <= t1:
+		return {"fecha_iso": String(f["fecha"]), "turno": t1, "semanas_restantes": t1 - e.turno_actual, "segunda_iso": String(f["fecha_segunda"]), "turno_segunda": t2}
+	if vuelta == 1 and bool(e.intermedias.get("segunda_pendiente", false)) and e.turno_actual <= t2:
+		return {"fecha_iso": String(f["fecha_segunda"]), "turno": t2, "semanas_restantes": t2 - e.turno_actual, "segunda_iso": String(f["fecha_segunda"]), "turno_segunda": t2}
+	return {}
+
+
+func resultado() -> Dictionary:
+	## Para la UI (solo lectura): {} hasta la semana de la elección; después el resultado completo (ver docs/ELECCIONES_INTERMEDIAS.md §3).
+	return m.estado.intermedias.duplicate(true)
+
+
+func avanzar() -> void:
+	## Se llama al cerrar cada semana de gobierno: resuelve la primera vuelta o la segunda votación cuando cae en la semana que se cierra.
+	var f := _entrada()
+	if f.is_empty():
+		return
+	var e := m.estado
+	var vuelta := int(e.intermedias.get("vuelta", 0))
+	if vuelta == 0 and e.turno_actual >= turno_de(String(f["fecha"])):
+		_primera(f)
+	elif vuelta == 1 and bool(e.intermedias.get("segunda_pendiente", false)) and e.turno_actual >= turno_de(String(f["fecha_segunda"])):
+		_segunda(f)
+
+
+func _ofi(id: String, ronda: int, ruido: float) -> float:
+	var e := m.estado
+	var c := _cfg()
+	var eps := VotoRegional.ruido(e.semilla, e.ciclo, ronda, id, ruido)
+	return clampf(maxf(float(e.aprobacion_regional[id]) + float(c["sesgo"]) + eps, m.regiones.piso_de(id)), 0.0, float(_cfg()["tope_voto"]))
+
+
+func _primera(f: Dictionary) -> void:
+	var c := _cfg()
+	var e := m.estado
+	m.regiones.refrescar_pisos()
+	var k := float(c["exponente_alcaldias"])
+	var filas: Array[Dictionary] = []
+	var alc_ofi := 0
+	var alc_tot := 0
+	for r in m.regiones.catalogo:
+		var id := String(r["id"])
+		var ofi := _ofi(id, int(c["ronda_primera"]), float(c["ruido"]))
+		var tope := float(c["tope_voto"])
+		var opo := (tope - ofi) * float(c["parte_oposicion"])
+		var otros := tope - ofi - opo
+		var s := ofi / tope
+		var total := int(c["alcaldias"][id])
+		var alc := roundi(float(total) * pow(s, k) / (pow(s, k) + pow(1.0 - s, k)))
+		var gob := "segunda_vuelta"
+		var top := maxf(ofi, maxf(opo, otros))
+		if top >= float(c["umbral_gobernador"]):
+			gob = "oficialismo" if top == ofi else ("oposicion" if top == opo else "otros")
+		filas.append({"id": id, "voto_oficialismo": ofi, "voto_oposicion": opo, "voto_otros": otros, "voto_duro": minf(m.regiones.piso_de(id), ofi), "gobernador": gob, "segunda": {}, "alcaldias_oficialismo": alc, "alcaldias_total": total})
+		alc_ofi += alc
+		alc_tot += total
+	var frac := float(alc_ofi) / float(alc_tot)
+	var veredicto := "ganada" if frac >= float(c["umbral_ganada"]) else ("castigo" if frac <= float(c["umbral_castigo"]) else "empate")
+	var res := {"fecha_iso": String(f["fecha"]), "vuelta": 1, "regiones": filas, "alcaldias_oficialismo": alc_ofi, "alcaldias_total": alc_tot, "veredicto": veredicto, "efectos": []}
+	_contar(res)
+	res["segunda_pendiente"] = int(res["gobernadores_en_segunda"]) > 0
+	e.intermedias = res
+	_efectos_primera(res, filas)
+	if not bool(res["segunda_pendiente"]):
+		_efecto_gobernadores(res)
+
+
+func _contar(res: Dictionary) -> void:
+	var g_ofi := 0
+	var g_seg := 0
+	for fila in res["regiones"]:
+		g_ofi += 1 if fila["gobernador"] == "oficialismo" else 0
+		g_seg += 1 if fila["gobernador"] == "segunda_vuelta" else 0
+	res["gobernadores_oficialismo"] = g_ofi
+	res["gobernadores_en_segunda"] = g_seg
+
+
+func _efectos_primera(res: Dictionary, filas: Array[Dictionary]) -> void:
+	var c := _cfg()
+	var e := m.estado
+	var ef: Dictionary = c["efectos"][String(res["veredicto"])]
+	var lista: Array = res["efectos"]
+	for ind in ["capital", "cohesion"]:
+		if float(ef[ind]) != 0.0:
+			m.fx.sumar_ind(ind, float(ef[ind]), String(c["texto_motivo"]))
+			lista.append({"ind": ind, "delta": float(ef[ind]), "por": String(res["veredicto"])})
+	for id in e.coalicion:
+		e.coalicion[id]["satisfaccion"] = clampf(float(e.coalicion[id]["satisfaccion"]) + float(ef["satisfaccion"]), 0.0, float(_cfg()["tope_voto"]))
+	var antes := e.ind("aprobacion")
+	var neutro := float(c["voto_neutro"])
+	var deltas := {}
+	var nacional := 0.0
+	for fila in filas:  # cada región mueve su aprobación según cuánto superó (o no) el voto neutro; la nacional es su promedio ponderado
+		var id := String(fila["id"])
+		deltas[id] = float(c["aprobacion_region_max"]) * clampf((float(fila["voto_oficialismo"]) - neutro) / neutro, -1.0, 1.0)
+		nacional += float(deltas[id]) * float(m.regiones.pesos[id])
+	var tope_nac := float(c["aprobacion_nacional_max"])
+	var escala := tope_nac / absf(nacional) if absf(nacional) > tope_nac else 1.0  # tope del efecto nacional: reduce todas las regiones por igual
+	for id in deltas:
+		m.regiones.aplicar_delta(e, float(deltas[id]) * escala, String(id), 0.0)
+	m.fx.anotar("aprobacion", String(c["texto_motivo"]), e.ind("aprobacion") - antes)
+	lista.append({"ind": "aprobacion", "delta": e.ind("aprobacion") - antes, "por": "regiones"})
+
+
+func _efecto_gobernadores(res: Dictionary) -> void:
+	## La ejecución de obras sube o baja con la diferencia entre gobernadores del oficialismo y los demás (se aplica al resolverse la última votación).
+	var c := _cfg()
+	var ofi := 0
+	for fila in res["regiones"]:
+		ofi += 1 if fila["gobernador"] == "oficialismo" else 0
+	var d := -float(c["riesgo_por_gobernador"]) * float(2 * ofi - (res["regiones"] as Array).size())
+	m.fx.sumar_ind("riesgo_ejecucion", d, String(c["texto_riesgo"]))
+	(res["efectos"] as Array).append({"ind": "riesgo_ejecucion", "delta": d, "por": "gobernadores"})
+
+
+func _segunda(f: Dictionary) -> void:
+	var c := _cfg()
+	var res: Dictionary = m.estado.intermedias
+	m.regiones.refrescar_pisos()
+	var tope := float(c["tope_voto"])
+	for fila in res["regiones"]:
+		if fila["gobernador"] != "segunda_vuelta":
+			continue
+		var ofi_1: float = fila["voto_oficialismo"]
+		var rival := "oposicion" if float(fila["voto_oposicion"]) >= float(fila["voto_otros"]) else "otros"
+		var finalista := ofi_1 >= minf(float(fila["voto_oposicion"]), float(fila["voto_otros"]))
+		var ganador := rival
+		var ofi := 0.0
+		if finalista:
+			ofi = _ofi(String(fila["id"]), int(c["ronda_segunda"]), float(c["ruido"]) * float(c["ruido_segunda"]))
+			ganador = "oficialismo" if ofi >= float(c["voto_neutro"]) else rival
+		fila["segunda"] = {"oficialismo": ofi, "oposicion": tope - ofi, "ganador": ganador}
+		fila["gobernador"] = ganador
+	res["vuelta"] = 2
+	res["fecha_iso"] = String(f["fecha_segunda"])
+	res["segunda_pendiente"] = false
+	_contar(res)
+	_efecto_gobernadores(res)

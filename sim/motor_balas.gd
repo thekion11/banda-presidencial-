@@ -156,6 +156,8 @@ func _verificar(def: Dictionary, objetivo: int, reducida: bool) -> Dictionary:
 		return {"ok": false, "razon": "enfriamiento", "mensaje": "Usaste una bala hace poco: el país necesita respirar.", "alternativa": "Podrás usar otra en %d semana(s)." % espera, "semanas": espera}
 	for cond in def["requiere"]:
 		if not _cumple(cond, def):
+			if String(cond["tipo"]) == "proyecto_en_tramite" and _proyectos().any(func(o: Dictionary) -> bool: return not (def.get("tipos_vedados", []) as Array).has(String(o["p"]["tipo_ley"]))):  # hay proyectos de materia permitida, pero ninguno admite esta bala (ya van con inmediata o se votan esta semana)
+				return {"ok": false, "razon": "condicion", "condicion": "proyecto_en_tramite", "mensaje": "Tus proyectos en trámite ya van con discusión inmediata, se votan esta semana o no admiten esta bala.", "alternativa": "Presenta otro proyecto por la agenda legislativa o espera a que se resuelvan estos."}
 			var msg := String(cond["falla"])
 			if String(cond["tipo"]) == "ministros_firman":
 				msg += " (%s)" % ", ".join(_ministros_sin_firma(float(cond["relacion_min"])))

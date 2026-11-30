@@ -1242,5 +1242,51 @@
     "fecha_corte": "2026-11-30",
     "vigencia_dias": 365,
     "es_ilustrativa": false
+  },
+  {
+    "id": "servel_cartilla_regionales_2024",
+    "institucion": "Servicio Electoral de Chile (Servel)",
+    "titulo": "Cartilla informativa candidaturas independientes: Gobernadores y Consejeros Regionales 2024 (regla del 40 % del art. 111 CPR)",
+    "url": "https://www.servel.cl/wp-content/uploads/2024/06/Cartilla-Informativa-Candidaturas-Independientes-Regionales.pdf",
+    "fecha_corte": "2026-11-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "servel_cronograma_2024",
+    "institucion": "Servicio Electoral de Chile (Servel)",
+    "titulo": "Cronograma Elecciones Regionales y Municipales 2024 (segunda votación de gobernadores 4 semanas después)",
+    "url": "https://www.servel.cl/wp-content/uploads/2024/08/Cronograma-Elecciones-Regionales-y-Municipales-2024.pdf",
+    "fecha_corte": "2026-11-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "servel_ro0156_concejales_2024",
+    "institucion": "Servicio Electoral de Chile (Servel)",
+    "titulo": "Resolución O N° 0156 (28-mar-2024): número de concejales por comuna; 345 alcaldías (Cabo de Hornos y Antártica juntas)",
+    "url": "https://www.servel.cl/wp-content/uploads/2024/03/RO_0156-Determina-numero-Concejales-a-elegir-2024.pdf",
+    "fecha_corte": "2026-11-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "servel_segunda_gore_2024",
+    "institucion": "Servicio Electoral de Chile (Servel)",
+    "titulo": "Boletín informativo de resultados preliminares de la segunda votación de Gobernadores Regionales (24-nov-2024; 11 de 16 regiones fueron a segunda vuelta)",
+    "url": "https://www.servel.cl/2024/11/24/boletin-informativo-de-resultados-preliminares-de-la-segunda-votacion-de-gobernadores-regionales/",
+    "fecha_corte": "2026-11-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "calendario_2028_prensa",
+    "institucion": "Emol y BioBioChile (fuente secundaria)",
+    "titulo": "Calendario de elecciones Chile 2028-2029: municipales y regionales el último domingo de octubre (29-oct-2028); Servel aún no publica el cronograma 2028",
+    "url": "https://www.emol.com/noticias/Nacional/2025/11/17/1183253/calendario-elecciones-chile-2028-2029.html",
+    "fecha_corte": "2026-11-30",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": false
   }
 ]
