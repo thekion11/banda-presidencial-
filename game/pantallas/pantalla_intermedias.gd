@@ -104,7 +104,8 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	var cab := "ELECCIONES REGIONALES Y MUNICIPALES" if vuelta == 1 else "SEGUNDA VOTACIÓN DE GOBERNADORES"
 	v.add_child(Tema.etiqueta("%s · %s" % [cab, _fecha(String(res.get("fecha_iso", ""))).to_upper()], 10, Tema.ORO, true))
 	v.add_child(Tema.etiqueta(String(ver[0]), 26, ver[1], true))
-	v.add_child(Tema.etiqueta(porque(res), 13, Tema.TEXTO, false, 600))
+	var lbl_porque := Tema.etiqueta(porque(res), 13, Tema.TEXTO, false, 600)
+	v.add_child(lbl_porque)
 	var cuerpo := FilasUI.col(8)  # con letra ×1,5 en 360×640 lo que sigue al veredicto se desplaza
 	var tarjeta := FilasUI.col(4)
 	var gob := Tema.etiqueta("", 18, Tema.TEXTO, true)
@@ -112,11 +113,13 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	tarjeta.add_child(gob)
 	tarjeta.add_child(alc)
 	var ef := texto_efectos(res)
-	if ef != "":
-		tarjeta.add_child(Tema.etiqueta(ef, 12, ver[1], false, 600))
+	var lbl_ef := Tema.etiqueta(ef, 12, ver[1], false, 600)
+	lbl_ef.visible = ef != ""
+	tarjeta.add_child(lbl_ef)
 	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel: gobernador con 40 % o segunda vuelta (art. 111 CPR).", 11, Tema.TEXTO_SUAVE))
 	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
-	cuerpo.add_child(FilasUI.tarjeta(tarjeta))
+	var panel_cifras := FilasUI.tarjeta(tarjeta)
+	cuerpo.add_child(panel_cifras)
 	var lista := FilasUI.col(5)
 	var visibles := filas(res)
 	cuerpo.add_child(FilasUI.titulo("Por región, de la más poblada a la menos" if vuelta == 1 else "Regiones con segunda votación"))
@@ -137,7 +140,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	fila.add_child(FilasUI.scroll(lista))
 	cuerpo.add_child(fila)
 	v.add_child(FilasUI.scroll(cuerpo))
-	_recuento(raiz, mapa, gob, alc, orden, res, ver)
+	_recuento(raiz, mapa, gob, alc, orden, res, ver, [lbl_porque, lbl_ef], panel_cifras)
 	Movimiento.escalonar(v, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.45, 0.035, 18)
 	var b := FilasUI.boton_pie("Seguir gobernando")
@@ -184,6 +187,11 @@ static func _fila(regiones: Array, r: Dictionary, vuelta: int) -> Control:
 
 static func _mapa(geo: Dictionary, regiones: Array, res: Dictionary) -> MapaChile:
 	var mapa := PantallaEleccion._mapa_ganador(geo, regiones, [])
+	if int(res.get("vuelta", 1)) == 2:  # en la segunda votación solo resaltan las regiones en disputa
+		var en_juego := filas(res).map(func(r: Dictionary) -> String: return String(r["id"]))
+		for r in regiones:
+			if not en_juego.has(String(r["id"])):
+				mapa.atenuadas[String(r["id"])] = true
 	mapa.actualizar(valores_finales(regiones, res))
 	return mapa
 
@@ -199,7 +207,7 @@ static func valores_finales(regiones: Array, res: Dictionary) -> Dictionary:
 	return valores
 
 
-static func _recuento(raiz: Control, mapa: MapaChile, gob: Label, alc: Label, orden: Array, res: Dictionary, ver: Array) -> void:
+static func _recuento(raiz: Control, mapa: MapaChile, gob: Label, alc: Label, orden: Array, res: Dictionary, ver: Array, textos: Array = [], ancla: Control = null) -> void:
 	## Sin movimiento (o sin mapa) todo aparece ya contado; con movimiento, región por región y al final el sello.
 	var vuelta := int(res.get("vuelta", 1))
 	var tot_g := total_gobernaciones(res)
@@ -210,6 +218,11 @@ static func _recuento(raiz: Control, mapa: MapaChile, gob: Label, alc: Label, or
 		alc.text = "Alcaldías: ya definidas en la primera vuelta"
 	if not Movimiento.activo() or mapa == null:
 		return
+	var finales: Array = textos.map(func(l: Label) -> String: return l.text)  # el porqué y los efectos esperan al final del recuento:
+	var visibles: Array = textos.map(func(l: Label) -> bool: return l.visible)
+	for l: Label in textos:  # mientras los contadores suben, ninguna cifra escrita los contradice
+		l.text = "Contando los votos, región por región…" if l == textos[0] else ""
+		l.visible = l == textos[0]
 	var valores := valores_finales([], res) if vuelta == 2 else {}
 	if vuelta == 1:
 		for r: Dictionary in orden:
@@ -238,4 +251,38 @@ static func _recuento(raiz: Control, mapa: MapaChile, gob: Label, alc: Label, or
 				alc.text = texto_alcaldias(int(paso["a"]), int(res["alcaldias_total"]))
 			Feedback.sonar("toque"))
 		tw.tween_interval(0.09)
-	tw.tween_callback(func() -> void: PantallaEleccion._sello(raiz, mapa, String(ver[2]), ver[1]))
+	tw.tween_callback(func() -> void:
+		for k in range(textos.size()):
+			if is_instance_valid(textos[k]):
+				(textos[k] as Label).text = String(finales[k])
+				(textos[k] as Label).visible = bool(visibles[k]))
+	tw.tween_interval(0.08)  # el porqué ocupa más líneas: el sello se ubica cuando la caja ya bajó a su lugar
+	tw.tween_callback(func() -> void: _sello(raiz, ancla if ancla != null else mapa, String(ver[2]), ver[1]))
+
+
+static func _sello(raiz: Control, ancla: Control, texto: String, color: Color) -> void:
+	## Sello del veredicto en la esquina superior derecha de la caja de cifras (revisión del usuario: sobre el mapa
+	## tapaba los nombres de las regiones). Cae girado, rebota y se desvanece.
+	if not is_instance_valid(ancla) or not ancla.is_inside_tree():
+		return
+	var s := Tema.etiqueta_corta(texto, 16, color, true)
+	s.add_theme_stylebox_override("normal", Tema.caja(Color(Tema.OCEANO, 0.9), 8, color, 3))
+	(s.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_left = 8.0
+	(s.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_right = 8.0
+	s.top_level = true
+	s.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.add_child(s)
+	s.reset_size()
+	var r := ancla.get_global_rect()
+	s.global_position = Vector2(r.end.x - s.size.x - 10.0, r.position.y + 8.0)  # dentro de la caja, a la derecha de «Gobernaciones»
+	s.pivot_offset = s.size * 0.5
+	s.rotation_degrees = -8.0
+	s.scale = Vector2.ONE * 2.2
+	s.modulate.a = 0.0
+	var tw := s.create_tween()
+	tw.tween_property(s, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(s, "modulate:a", 1.0, 0.18)
+	tw.tween_interval(1.6)
+	tw.tween_property(s, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(s.queue_free)
+	Feedback.vibrar(25)

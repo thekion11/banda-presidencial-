@@ -2,7 +2,8 @@ extends SceneTree
 ## Video de la noche electoral de mitad de mandato (30-nov-2026, el usuario: «muestrame un video con la noche
 ## electroral»). Una partida jugada por el bot llega a la semana de las elecciones regionales y municipales (29-oct-2028):
 ## la píldora avisa, se cierra la semana desde el día, pasa el telón y se abre la noche electoral con el motor real.
-## La segunda votación de gobernadores se muestra con el resultado simulado (el motor aún no la produce). Movie Maker:
+## La noche electoral va antes del resumen de la semana. La segunda votación de gobernadores queda fuera hasta que el
+## motor la produzca (hoy nadie queda bajo el 40 %). Movie Maker:
 ##   xvfb-run -a -s "-screen 0 1000x1800x24" godot --path . --rendering-method gl_compatibility \
 ##     --write-movie /tmp/intermedias/cuadro.png --fixed-fps 30 -s tests/grabar_intermedias.gd
 
@@ -72,15 +73,16 @@ func _correr() -> void:
 		if es_la_eleccion:
 			await _rotulo("Domingo 29 de octubre de 2028:\nnoche electoral")
 		dia._terminar_turno()
-		await _esperar(12.0 if es_la_eleccion else 2.6)
+		await _esperar(9.0 if es_la_eleccion else 2.6)
+		if es_la_eleccion:  # «Seguir gobernando»: después de la noche electoral, el resumen de la semana con su efecto
+			var seguir: Array = dia._capa.find_children("*", "Button", true, false).filter(func(x: Button) -> bool: return x.text == "Seguir gobernando")
+			if not seguir.is_empty():
+				(seguir[0] as Button).pressed.emit()
+			await _esperar(4.0)
 		for h in dia._capa.get_children():
 			if h is Control and h != dia._toast:
 				h.queue_free()
 		dia._cola_eventos.clear()
-	await _rotulo("26 de noviembre:\nsegunda votación de gobernadores\n(resultado de ejemplo)")
-	var p2: Control = PantallaIntermedias.crear(motor, d["regiones"], _segunda_de_ejemplo(motor), func() -> void: pass, main.geo)
-	dia._capa.add_child(p2)
-	await _esperar(6.0)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(main.RUTA_GUARDADO))
 	quit()
@@ -91,14 +93,3 @@ func _toque() -> InputEventMouseButton:
 	ev.button_index = MOUSE_BUTTON_LEFT
 	ev.pressed = true
 	return ev
-
-
-func _segunda_de_ejemplo(motor: MotorTurno) -> Dictionary:
-	## Con la aprobación de la partida el motor no deja regiones bajo el 40 %: para mostrar la pantalla se simula
-	## una segunda votación con la aprobación regional más pareja.
-	var guardada: Dictionary = motor.estado.aprobacion_regional.duplicate()
-	for id in motor.estado.aprobacion_regional:
-		motor.estado.aprobacion_regional[id] = 40.0 + float(absi(hash(String(id))) % 18)
-	var r := IntermediasUI.simular(motor, 2)
-	motor.estado.aprobacion_regional = guardada
-	return r

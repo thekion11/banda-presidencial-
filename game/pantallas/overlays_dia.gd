@@ -119,6 +119,30 @@ static func descripcion_limpia(titulo: String, desc: String) -> String:
 	return desc
 
 
+static func impacto_opciones(ops: Array) -> Control:
+	## Revisión del usuario del 30-nov-2026 («evitaría que el jugador elija a ciegas»): bajo el enunciado, cada opción con
+	## hacia dónde mueve cada indicador (↑ sube, ↓ baja; doble flecha si es un cambio grande), sin cifras exactas.
+	var v := FilasUI.col(6)
+	v.add_child(_centrada("Qué implica cada opción", 12, Tema.ORO, true))
+	for op: Dictionary in ops:
+		var partes: Array[String] = []
+		for e in op.get("efectos", []):
+			var d := float(e["delta"])
+			if absf(d) < 0.5:
+				continue
+			var flecha := ("↑" if d > 0.0 else "↓").repeat(2 if absf(d) >= 3.0 else 1)
+			partes.append("%s %s" % [String(TableroGabinete.NOMBRES_IND.get(String(e["ind"]), e["ind"])), flecha])
+		if op.has("riesgo"):
+			partes.append("con riesgo")
+		if op.has("diferido") or op.has("cadena"):
+			partes.append("efecto a futuro")
+		var c := FilasUI.col(1)
+		c.add_child(Tema.etiqueta(String(op["texto"]), 12, Tema.TEXTO, false, 700))
+		c.add_child(Tema.etiqueta(" · ".join(partes) if not partes.is_empty() else "Sin cambios inmediatos", 11, Tema.TEXTO_SUAVE))
+		v.add_child(FilasUI.tarjeta(c))
+	return v
+
+
 static func _fila_efectos(efectos: Array) -> HBoxContainer:
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
@@ -201,6 +225,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cuerpo.add_child(_centrada(descripcion_limpia(String(ev["titulo"]), String(ev["descripcion"])), 13, Tema.TEXTO_SUAVE))
 			if ef != null and not ef.is_empty() and decide:
 				cuerpo.add_child(_fila_efectos(ef))
+			if decide and not ev.has("escena") and not String(ev.get("id", "")).contains("franja"):
+				cuerpo.add_child(impacto_opciones(ev["opciones"]))  # qué implica cada opción: no se elige a ciegas
 		else:
 			var i: int = estado["i"]
 			var voto: Dictionary = v["voto"]

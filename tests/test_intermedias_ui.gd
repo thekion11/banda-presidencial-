@@ -53,8 +53,15 @@ func _correr() -> void:
 					var p: Control = PantallaIntermedias.crear(motor, d["regiones"], res, func() -> void: pass, main.geo)
 					root.add_child(p)
 					await _cuadros(3)
+					if mov == 1 and alto == 844 and esc == 1.0:  # durante el recuento ninguna cifra escrita contradice a los contadores
+						var tt := _textos(p)
+						_check(tt.has("Contando los votos, región por región…") and not tt.any(func(x: String) -> bool: return x.begins_with("Tu coalición gana")), "%d: durante el recuento el porqué espera" % vuelta)
+					if vuelta == 2:
+						var mapas: Array = p.find_children("*", "MapaChile", true, false)
+						_check(not mapas.is_empty() and (mapas[0] as MapaChile).atenuadas.size() == 16 - PantallaIntermedias.filas(res).size(), "segunda vuelta: el mapa atenúa las regiones que ya eligieron gobernador")
 					if mov == 1:
 						await create_timer(3.2).timeout  # el recuento termina
+						_check(_textos(p).any(func(x: String) -> bool: return x.begins_with("Tu coalición gana")), "al terminar el recuento aparece el porqué")
 					var donde := "%d×%d ×%s mov %d vuelta %d" % [390, alto, str(esc), mov, vuelta]
 					var t := _textos(p)
 					var en_seg := int(res["gobernadores_en_segunda"]) if vuelta == 1 else 0
@@ -84,6 +91,12 @@ func _correr() -> void:
 	_check(vueltas.has(1) or vueltas.has(2), "motor real: alguna partida llegó a la elección de mitad de mandato")
 	if not vueltas.has(2):  # con parte_oposicion 0,7 y umbral 40 nadie queda bajo el 40 %: avisado a Leyes+ahorro el 30-nov-2026
 		print("AVISO: el motor real no produjo segunda votación de gobernadores (la segunda vuelta se probó con el resultado simulado)")
+	for evt: Dictionary in d["eventos"]["eventos"] if d["eventos"] is Dictionary else d["eventos"]:  # qué implica cada opción
+		if String(evt["id"]) == "evt_presup_decision_a1":
+			var imp := OverlaysDia.impacto_opciones(evt["opciones"])
+			var tx := _textos(imp)
+			_check(tx.has("Fiscal ↓ · Aprob. ↓↓") == false and tx.has("Aprob. ↑↑ · Fiscal ↓↓") and tx.has("Fiscal ↑↑ · Aprob. ↓"), "presupuesto: cada opción dice hacia dónde mueve cada indicador (%s)" % str(tx))
+			imp.free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	main.queue_free()
 	if _fallos == 0:
@@ -162,6 +175,7 @@ func _desde_el_dia(main: Node, motor: MotorTurno) -> void:
 	dia._terminar_turno()
 	await _cuadros(2)
 	var abierta := func() -> bool: return dia._capa.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.begins_with("ELECCIONES REGIONALES Y MUNICIPALES"))
+	_check(abierta.call() and not dia._capa.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == "FIN DE LA SEMANA"), "día: primero la noche electoral y después el resumen de la semana")
 	if not abierta.call():  # con animaciones el telón la abre al terminar; aquí se sigue a mano
 		_check(not dia._cola_eventos.is_empty() and (dia._cola_eventos[0] as Dictionary).has("intermedias"), "día: al cerrar la semana la noche electoral queda primera en la cola")
 		dia._siguiente_evento()
