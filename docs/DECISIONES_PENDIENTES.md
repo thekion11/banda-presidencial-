@@ -85,9 +85,18 @@ Cuando decidas algo, dímelo con el número (p. ej. «D2 b») y se aplica, se mi
 - Propuesta que **requiere `data/`** (hoy congelado): por candidato, una frase característica, una mini biografía satírica y un retrato (arte con IA o ilustración). Son 75 candidatos (25 ministerios × 3). Costo: texto 75 × 2 líneas (barato, con revisión de tono y sin personas reales: son alias satíricos), arte 75 retratos (medio; licencias del arte con IA pendientes, `LICENCIAS.md`). Cambia la huella y los oros, y debe entrar antes de repartir la prueba cerrada.
 - Recomendación: textos sí (bajo costo, alto efecto), retratos solo si se resuelven las licencias; decidir antes de la prueba cerrada.
 
-## D23 y D24. Elección con población: ruido regional y Congreso por geografía (27-nov-2026)
+## D23 (CERRADA el 27-nov-2026: ruido regional = 6, DECISIONES §BV) y D24 (Congreso por geografía, abierta). Elección con población (27-nov-2026)
 - **D23:** componente aleatorio por región en la elección presidencial (`ruido_regional` en `data/leyes.json`). Hoy no existe y `data/` está congelado; añadirlo cambia el balance y los oros. Recomendación: no, hasta ver datos de personas (el voto por región ya se muestra sin él).
 - **D24:** Cámara y Senado por geografía (155 diputados por distritos de población, 50 senadores por región; `docs/ELECCION_POBLACION.md`). Es una mecánica nueva. Recomendación: esperar a la prueba cerrada.
+
+## D25. Proyectos de transporte de la RM y Aysén en el panel SECTRA (27-nov-2026)
+- Investigación y propuesta en `docs/PROPUESTA_SECTRA_RM_AYSEN.md` (no se tocó `data/`). Resumen: Aysén sí tiene 7 proyectos en la página de SECTRA (hueco de la descarga); la RM no publica y habría que usar EFE/MTT/MOP/Metro (Metro da 403).
+- Decisión del usuario: autorizar o no descongelar `data/sectra_planes.json`. Recomendación: cargar solo lo leído en fuente oficial con unidad explícita, antes de la prueba cerrada; si no, dejar el mensaje «sin proyectos publicados».
+
+## D26a. Ritmo de la partida: ≈ 4 veces más lento que lo estimado (27-nov-2026; dato real del teléfono; el usuario decidió mantener las 208 semanas, ver D26 de más abajo)
+- Dato real del teléfono del usuario: 9 semanas en 20 minutos; un mandato de 208 semanas serían ≈ 7,6 h ≈ 23 sesiones (`DURACION_SESION.md`, `PRUEBA_CERRADA_INFORMES.md`). Una sola partida, la primera.
+- Opciones sin mecánica nueva (ahorro estimado): a) avisos informativos que se cierran solos (≈ 11 %); b) saltar solas las semanas sin decisiones ni cartas (≈ 15 %); c) ambas (≈ 25–30 %). Con mecánica o escala nueva: d) auto-jugar las cartas obvias (necesita tu autorización), e) 1 turno = 2 semanas o 1 mes (D1 b; cambia `dias_por_turno` y rebalancea eventos, oros y cartas: costo alto, mejor opción para acercar un mandato a 4 h o 2 h).
+- Recomendación: a) y b) ahora (solo interfaz, sin tocar balance), y decidir e) con 2 o 3 partidas más de testers antes de repartir la prueba.
 
 ## D26. Ritmo de la partida (27-nov-2026) — **D1 DECIDIDA: se mantienen las 208 semanas; «A» (avisos y saltar semanas vacías) queda como mejora barata por evaluar, sin tocar oros ni implementar todavía**
 - **Medición** (`tests/analisis_ritmo_d26.gd`, 12 mandatos del bot «humano», normal, semillas 8000-8011, 2.496 semanas; tiempos «típicos» de `docs/DURACION_SESION.md`, que son supuestos y no mediciones con personas): por semana 1,29 cartas con movimientos, 1,04 delegadas, 0,45 eventos informativos, 0,11 decisiones, 0,49 votaciones y 0,71 movimientos internos. El **44 % de las semanas no trae evento ni votación** y el **29 %** tampoco tiene una sola carta jugada por el bot (el bot «humano» salta el 20 % de las semanas por diseño: con una persona esa cifra sería menor). El **43 % de las cartas jugadas son «simples»** (efecto directo, sin riesgo, diferido, ley, obra ni propuesta).

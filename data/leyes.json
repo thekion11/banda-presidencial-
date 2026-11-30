@@ -35,6 +35,7 @@
     "aprobacion_base_por_carta": 0.2,
     "piso_aprobacion_carta": 0.5,
     "ruido_eleccion": 2.0,
+    "ruido_eleccion_regional": 6.0,
     "bono_bastion": 8.0,
     "derrame_regional": 0.15,
     "reversion_semanal": 0.38,

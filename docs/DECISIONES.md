@@ -425,9 +425,12 @@ Lección de proceso: `test_sectra` armaba el guardado a mano sin `version` y dej
 - **Campos nuevos en `data/` (retratos, frases, biografías):** no se agregan; quedan como propuesta D22 para el usuario.
 
 
-## BL. La elección toma en cuenta la población (27-nov-2026, petición del usuario vía la coordinadora)
+## BS. La elección toma en cuenta la población (27-nov-2026, petición del usuario vía la coordinadora)
 - Texto: «Las elecciones deben tomar en cuenta la población». Implementado en `sim/` (`VotoRegional`, `estado.ultima_eleccion`, peso en las encuestas regionales); sin cambios de balance ni de oros (el voto nacional ya era el promedio ponderado por población). Detalle y propuestas D23/D24: `docs/ELECCION_POBLACION.md`.
 
+
+## BT. El gabinete se elige después de la elección (27-nov-2026, petición del usuario vía la coordinadora)
+- Texto: «la elección del gabinete es después de las elecciones». Se resuelve con el flujo y la salida `gabinete.pendiente_confirmar()` descritos en `docs/GABINETE_TRAS_ELECCION.md`: sin etapa nueva, sin cambio de guardado ni de oros. La pantalla es de la sesión visual.
 
 ## BL. Ahorro de movimientos (27-nov-2026, petición del usuario)
 - **Cita literal:** «Los movimientos deben poder guardar si no los use … la parte de movimiento de arriba solo debe marcar los movimientos disponibles no lo de 5/5 ya qué se pueden acumular». **Decisión del usuario: tope de ahorro = 10.** Commit ed36340.
@@ -460,6 +463,12 @@ Lección de proceso: `test_sectra` armaba el guardado a mano sin `version` y dej
 ## BN. Arreglo del cupo de la agenda (27-nov-2026, aprobado por la coordinadora)
 - `estado_agenda().en_tramite` y el máximo de 3 cuentan solo `estado.agenda`; una ley jugada desde la mano ya no bloquea `presentar` (sí lo sigue haciendo para esa misma carta: no se presenta algo que ya está en votación). Motivo: `docs/INFORME_PLAN_CARTAS_AGENDA.md` (cupo lleno en el 100 % de las partidas del bot en la semana 26).
 
+
+## BU. La instantánea conserva la memoria del director de eventos (27-nov-2026, hallazgo de «Búsqueda»)
+- Bug: al cargar por instantánea (ruta rápida de «Continuar»), `DirectorEventos.reconstruir()` rehacía la memoria con el MÁXIMO de las semanas de `eventos_ocurridos`, pero en vivo se guarda la ÚLTIMA registrada; la campaña (hasta la semana 8) y el gobierno (que vuelve a 1) mezclan dos escalas y los descansos por familia cambiaban: el sorteo de eventos divergía tras «Continuar».
+- Arreglo: la instantánea guarda esa memoria tal cual (`exportar_memoria` / `importar_memoria`); `Instantanea.VERSION` pasa de 1 a 2 (las cachés viejas se ignoran y se regeneran). No cambian el guardado por eventos, su formato ni los oros. Prueba: `tests/test_instantanea_director.gd`.
+- También: `ValidarGuardado` rechaza `version < 1`.
+
 ## BO. Balas de plata utilizables: reserva aparte de la mano (27-nov-2026, pedido del usuario tras jugar en su teléfono)
 - **Texto literal:** «falta poder usar las balas de plata, poder darle presupuesto extra a los ministros para qué hagan sus proyectos con prioridad en nuestras propuestas pero tienen autonomía». Autorizado por el usuario; la segunda mitad (presupuesto extra a ministros con autonomía) es el encargo B de la misma sesión y se anota en su propia sección.
 - **Por qué no se podían usar:** las 5 balas eran cartas de `cartas.json` barajadas con ~1.960 cartas, con mano de 5 y filtros de gabinete: casi nunca llegaban a la mano y la interfaz no tenía dónde ofrecerlas.
@@ -478,4 +487,11 @@ Lección de proceso: `test_sectra` armaba el guardado a mano sin `version` y dej
 - **Guardado:** entrada nueva `presupuesto` {accion: asignar|prioridades, slot, nivel, prio}; `ValidarGuardado.VERSION` 4; el estado `presupuesto` entra a la huella. Salida de solo lectura para la UI: `motor.presupuesto.panel()` (por ministerio: extra, fracción alineada esperada, lealtad, afinidad, competencia, riesgo de desvío, efecto semanal, candidatos de prioridad, `puede_asignar`, `niveles_posibles`, razón y alternativa).
 - **Pruebas:** `tests/test_presupuesto_ministerial.gd`, validación en `tools/validate_referencias.py` con 4 casos rotos en `tools/test_validate.py`, acción `presupuesto` en el fuzz de acciones y medición en `tests/informe_balas.gd`.
 - **Balance (n=150 por celda, bot «completo», `tests/informe_balas.gd`):** usar TODA bala apenas se puede (peor caso) da puntaje medio 3000,2 / 3018,3 vs base 3002,1 / 3004,2 en fácil / normal (difícil n=59 electos: ver informe) con electos iguales y ≤ 1 crisis en 146: sin efecto significativo, ninguna bala es «usar siempre». Se usan ≈ 4 por partida (el tope) y ≈ 30 % salen mal. El presupuesto «siempre al máximo» asigna ≈ 2,7 extras por partida con ≈ 0,7 incidentes por extra y da 3009,2 / 3002,3 vs 3002,1 / 3004,2: tampoco domina. Capital y fiscal escasos son lo que los limita (el bot llega a la semana 60 con ≈ 3 de capital y ≈ 8 de fiscal).
+
+
+## BV. Ruido regional de la elección y cierre de D23 (27-nov-2026, autorización directa del usuario)
+- **Texto del usuario:** «descongela la fila data/leyes.json › campana.ruido_eleccion_regional y ponla en 6. Cierra D23 con esta decisión, regenera los oros con motivo documentado y sube tus commits a main cuando se fusione el PR #11». Además: «D1: se mantienen las 208 semanas», corregir `DirectorEventos.reconstruir` (hecho, §BU) y cerrar `ValidarGuardado` con `version < 1` (hecho).
+- **Qué cambia:** `campana.ruido_eleccion_regional = 6,0` (única fila de `data/` descongelada para esto; validada entre 0 y 25). Cada región recibe un ruido determinista en [−6, 6] derivado (FNV) de semilla, ciclo, vuelta e id de región (no usa el RNG de la partida), y el voto nacional pasa a ser Σ peso · voto regional. Con 0 el resultado es idéntico al anterior (probado: con el valor en 0 la prueba de oro completa pasa).
+- **Motivo del cambio de oros:** solo cambia `ORO` de `test_prueba_oro_completa` y `tests/oro/huellas.json` (la elección de la partida de oro ahora incluye el ruido regional); los oros de 4 semanas y 30 días no cambian (no llegan a la elección).
+- **Balance medido antes de escribir la fila** (60 partidas por celda, elecciones ganadas de 60; ruido 0 → 3 → 6): completo normal 55 → 56 → 57 y difícil 16 → 17 → 22; codicioso normal 55 → 56 → 57 y difícil 16 → 17 → 22; humano normal 46 → 45 → 46 y difícil 12 → 13 → 13. Las crisis casi no cambian (humano difícil 1 → 1 → 3). Dentro del margen de error de 60 partidas; la dificultad difícil sube algo.
 

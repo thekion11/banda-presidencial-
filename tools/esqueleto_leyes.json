@@ -398,6 +398,7 @@
 "/campana/piso_aprobacion_carta": "num",
 "/campana/reversion_semanal": "num",
 "/campana/ruido_eleccion": "num",
+"/campana/ruido_eleccion_regional": "num",
 "/campana/variacion_regional_inicial": "num",
 "/coalicion": "dic",
 "/coalicion/bono_carta_afin": "num",
