@@ -2,6 +2,16 @@
 
 > **Actualización del 27-nov-2026: el usuario aceptó las recomendaciones de este documento y de `RESUMEN_DECISIONES.md` en todo lo que no marcó distinto** (`DECISIONES.md` §BJ). Cerradas: D19, D20, D17 (congelar `data/` tras las cartas del plan), renderizador `gl_compatibility`, bono por aprobación 45–95 (D3) y umbral 52 (D4) como están. Sin cambios de balance fuera de eso.
 
+## Abiertas hoy (30-nov-2026): una línea cada una, con la recomendación
+| # | Qué | Opciones | Recomendación |
+|---|---|---|---|
+| D21 | Las 3 reformas constitucionales del plan pasan en 86–95 % de las partidas (el 4/7 casi nunca limita; las frena el Tribunal Constitucional) | a) dejar; b) exigir más a esas 3 cartas (capital o coalición mínimos, toca `data/`); c) endurecer el 4/7 del Congreso para todas | **a)** y decidir con partidas de personas; si quieres endurecer, **b)** junto con D27 antes de repartir la prueba |
+| D22 | Gabinete más atractivo: frase, mini biografía y retrato para los 75 candidatos (toca `data/`) | textos solamente; textos y retratos; nada | **Textos sí** (barato y de gran efecto); retratos solo cuando se resuelvan las licencias del arte |
+| D24 | Cámara y Senado por distritos y regiones (mecánica nueva) | hacerla; esperar | **Esperar** a la prueba cerrada |
+| D25 | Proyectos de transporte de la RM y Aysén en el panel SECTRA (toca `data/sectra_planes.json`) | cargar lo leído en fuente oficial con unidad explícita; dejar el mensaje «sin proyectos publicados» | **Cargar solo lo leído** (7 de Aysén y 4 de la RM), antes de la prueba cerrada |
+| D27 | Quórum de 3 cartas de industrialización (`ley_simple` hoy, Art. 19 N° 21 pediría quórum calificado, sin verificar contra BCN) | dejar; pasar a `quorum_calificado` | **Pasarlas**, tras verificar el artículo; mismo momento que D21 |
+Cerradas: D19, D20, D23 (ruido regional = 6) y D1 (208 semanas).
+
 Una sola tabla con lo que **no** puede decidir ningún agente: cada fila trae la recomendación y el costo de cada opción. El detalle y la evidencia están en `docs/DECISIONES.md` (sección entre paréntesis) y en `docs/PENDIENTES_USUARIO.md` (U1 a U10). Lo que dependa de personas reales se resuelve con la prueba cerrada (`docs/PRUEBA_CERRADA.md`).
 
 ## Las 5 decisiones clave (por impacto, con mi recomendación)
@@ -86,7 +96,7 @@ Cuando decidas algo, dímelo con el número (p. ej. «D2 b») y se aplica, se mi
 - Recomendación: textos sí (bajo costo, alto efecto), retratos solo si se resuelven las licencias; decidir antes de la prueba cerrada.
 
 ## D23 (CERRADA el 27-nov-2026: ruido regional = 6, DECISIONES §BV) y D24 (Congreso por geografía, abierta). Elección con población (27-nov-2026)
-- **D23:** componente aleatorio por región en la elección presidencial (`ruido_regional` en `data/leyes.json`). Hoy no existe y `data/` está congelado; añadirlo cambia el balance y los oros. Recomendación: no, hasta ver datos de personas (el voto por región ya se muestra sin él).
+- **D23 (CERRADA el 27-nov-2026):** el usuario autorizó el ruido regional y fijó `campana.ruido_eleccion_regional` = 6 (DECISIONES §BV). Se cambió `data/leyes.json`, se regeneraron los oros y se midió el balance.
 - **D24:** Cámara y Senado por geografía (155 diputados por distritos de población, 50 senadores por región; `docs/ELECCION_POBLACION.md`). Es una mecánica nueva. Recomendación: esperar a la prueba cerrada.
 
 ## D25. Proyectos de transporte de la RM y Aysén en el panel SECTRA (27-nov-2026)
