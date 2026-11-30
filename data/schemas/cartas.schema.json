@@ -55,6 +55,12 @@
             },
             "delta": {
               "type": "number"
+            },
+            "alcance": {
+              "enum": [
+                "nacional",
+                "regional"
+              ]
             }
           }
         }
@@ -87,7 +93,7 @@
               "fiscal",
               "riesgo_ejecucion",
               "viviendas_anio",
-                "rival"
+              "rival"
             ]
           },
           "modo": {
