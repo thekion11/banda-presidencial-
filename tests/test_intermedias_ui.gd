@@ -89,8 +89,7 @@ func _correr() -> void:
 	vueltas[await _con_motor_real(main, d, resp, 21, false)] = true  # partida tal cual la juega el bot
 	vueltas[await _con_motor_real(main, d, resp, 22, true)] = true  # aprobación regional pareja y baja al votar: nadie llega al 40 %
 	_check(vueltas.has(1) or vueltas.has(2), "motor real: alguna partida llegó a la elección de mitad de mandato")
-	if not vueltas.has(2):  # con parte_oposicion 0,7 y umbral 40 nadie queda bajo el 40 %: avisado a Leyes+ahorro el 30-nov-2026
-		print("AVISO: el motor real no produjo segunda votación de gobernadores (la segunda vuelta se probó con el resultado simulado)")
+	_check(vueltas.has(2), "motor real: con la aprobación regional en 40 hubo segunda votación de gobernadores")
 	for evt: Dictionary in d["eventos"]["eventos"] if d["eventos"] is Dictionary else d["eventos"]:  # qué implica cada opción
 		if String(evt["id"]) == "evt_presup_decision_a1":
 			var imp := OverlaysDia.impacto_opciones(evt["opciones"])
@@ -125,7 +124,7 @@ func _con_motor_real(main: Node, d: Dictionary, resp: Array[Dictionary], semilla
 		Bots.jugar_turno(motor, "experto", rng)
 		if forzar_segunda and not p.is_empty() and int(p["semanas_restantes"]) == 0 and int(motor.intermedias.resultado().get("vuelta", 0)) == 0:
 			for id in motor.estado.aprobacion_regional:
-				motor.estado.aprobacion_regional[id] = 32.0  # solo la prueba: voto repartido, ninguna región llega al 40 %
+				motor.estado.aprobacion_regional[id] = 40.0  # solo la prueba: aprobación regional ≈ 40, casi todas van a segunda vuelta
 		var t0 := motor.estado.turno_actual
 		if not forzar_segunda and not p.is_empty() and int(p["semanas_restantes"]) == 0 and int(motor.intermedias.resultado().get("vuelta", 0)) == 0:
 			await _desde_el_dia(main, motor)  # la semana de la elección se cierra desde la pantalla del día, como en una partida
