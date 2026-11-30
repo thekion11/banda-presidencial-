@@ -513,3 +513,13 @@ Lección de proceso: `test_sectra` armaba el guardado a mano sin `version` y dej
 - **`data/` (excepción autorizada al congelamiento D17, solo filas nuevas):** `leyes.json › piso_ideologico` y `leyes.json › luna_de_miel`. Justificación: son los números de balance de las dos mecánicas (ninguno vive en el código); no se tocó ninguna fila existente ni `regiones.json`. Cambian la huella de datos (los guardados de testers anteriores se descartan, no hay testers aún) y los oros.
 - **Pruebas:** `tests/test_piso_ideologico.gd`, `tests/test_luna_de_miel.gd`; `test_motivos_semana` admite el motivo de aprobación. Oros regenerados por este motivo (cambió la simulación a propósito).
 - **Calibración de la luna de miel:** valores mayores (ancla +4 a +8, desgaste −40 a −60 %) subían la caída por crisis del bot codicioso por encima del techo de `test_balance` en sus semillas (22–25 %); +3 y −30 % lo dejan en el techo con elecciones idénticas a la línea base. Medición con n = 200 por celda (antes → después, normal): humano 16 % → 9 % de crisis, codicioso ≈ 16 % → ≈ 22 %, completo 0 → 0. Es un impulso modesto (≈ +0,4 puntos de aprobación por semana al empezar).
+
+
+## BW. Decisiones del usuario del 30-nov-2026 sobre las pendientes abiertas
+- Texto: «las decisiones acepto tus recomendaciones menos la de d25».
+- **D21:** dejar las 3 reformas como están y decidir con partidas de personas (recomendación a).
+- **D22:** textos sí (frase y mini biografía por candidato del gabinete); retratos solo cuando se resuelvan las licencias del arte.
+- **D24:** esperar a la prueba cerrada (Congreso por geografía).
+- **D27:** pasar `plan_refinacion_cobre`, `plan_litio_baterias` y `plan_hidrogeno_enap` a quórum calificado **tras verificar el Art. 19 N° 21 contra el texto oficial** (condición de la propia recomendación).
+- **D25:** NO aceptada: sigue abierta; falta saber qué prefiere el usuario (ver DECISIONES_PENDIENTES).
+
