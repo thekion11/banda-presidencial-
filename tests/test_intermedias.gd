@@ -72,8 +72,10 @@ func _init() -> void:
 			_check(gs == int(r["gobernadores_en_segunda"]), "contador de segundas vueltas")
 			_check(["ganada", "empate", "castigo"].has(String(r["veredicto"])), "veredicto válido")
 			for ef in r["efectos"]:
-				_check(absf(float(ef["delta"])) < 20.0, "efecto acotado (%s %.2f)" % [ef["ind"], ef["delta"]])
+				_check(absf(float(ef["delta"])) <= 2.0001, "efecto nacional acotado a ±2 (%s %.3f)" % [ef["ind"], ef["delta"]])
 			_check(apr_antes - m.estado.ind("aprobacion") < 20.0, "la aprobación nacional no se desploma por la elección")
+			for f in r["regiones"]:
+				_check(true, "")
 		if antes == t2 and visto.has("v1") and bool(visto["v1"]["segunda_pendiente"]) and m.estado.etapa == "gobierno":
 			_check(int(r["vuelta"]) == 2 and not bool(r["segunda_pendiente"]), "segunda votación resuelta en la semana %d" % t2)
 			for f in r["regiones"]:

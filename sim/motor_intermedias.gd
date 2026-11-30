@@ -131,9 +131,16 @@ func _efectos_primera(res: Dictionary, filas: Array[Dictionary]) -> void:
 		e.coalicion[id]["satisfaccion"] = clampf(float(e.coalicion[id]["satisfaccion"]) + float(ef["satisfaccion"]), 0.0, float(_cfg()["tope_voto"]))
 	var antes := e.ind("aprobacion")
 	var neutro := float(c["voto_neutro"])
+	var deltas := {}
+	var nacional := 0.0
 	for fila in filas:  # cada región mueve su aprobación según cuánto superó (o no) el voto neutro; la nacional es su promedio ponderado
-		var d := float(c["aprobacion_region_max"]) * clampf((float(fila["voto_oficialismo"]) - neutro) / neutro, -1.0, 1.0)
-		m.regiones.aplicar_delta(e, d, String(fila["id"]), 0.0)
+		var id := String(fila["id"])
+		deltas[id] = float(c["aprobacion_region_max"]) * clampf((float(fila["voto_oficialismo"]) - neutro) / neutro, -1.0, 1.0)
+		nacional += float(deltas[id]) * float(m.regiones.pesos[id])
+	var tope_nac := float(c["aprobacion_nacional_max"])
+	var escala := tope_nac / absf(nacional) if absf(nacional) > tope_nac else 1.0  # tope del efecto nacional: reduce todas las regiones por igual
+	for id in deltas:
+		m.regiones.aplicar_delta(e, float(deltas[id]) * escala, String(id), 0.0)
 	m.fx.anotar("aprobacion", String(c["texto_motivo"]), e.ind("aprobacion") - antes)
 	lista.append({"ind": "aprobacion", "delta": e.ind("aprobacion") - antes, "por": "regiones"})
 

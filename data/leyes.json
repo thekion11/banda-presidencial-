@@ -1080,7 +1080,7 @@
     "texto_fin": "Se acabó la luna de miel"
   },
   "intermedias": {
-    "nota": "PR-19 (30-nov-2026, pedido del usuario: «haz las 4 y las eleciones a miedo tiempo en base al servel»; respuesta «1 y 2 si»). Elecciones regionales y municipales de mitad de mandato, resueltas por el motor sin decisión del jugador (MotorIntermedias; docs/ELECCIONES_INTERMEDIAS.md). Las fechas son ISO y el turno se calcula desde calendario.fecha_inicio_mandato y dias_por_turno (nunca fijo): la primera vuelta ocurre al cerrar la semana que contiene `fecha` y la segunda votación de gobernador (art. 111 CPR) la que contiene `fecha_segunda`. Voto del oficialismo por región = max(aprobación regional + sesgo + ruido regional determinista, voto duro del piso ideológico), acotado a 0..100; el resto se reparte entre la oposición principal (parte_oposicion) y otros. Gobernador: gana el más votado si llega a umbral_gobernador; si no, segunda votación entre los dos primeros (el oficialismo se mide con su aprobación regional de esa semana y ruido_segunda x ruido). Alcaldías de la región = round(alcaldías x s^k / (s^k + (1 - s)^k)) con s = voto del oficialismo / 100 y k = exponente_alcaldias (premio a la mayoría). Veredicto por la fracción de alcaldías oficialistas: >= umbral_ganada «ganada», <= umbral_castigo «castigo», si no «empate». Efectos: capital y cohesión (por veredicto, al conocerse la primera vuelta), satisfacción de los aliados, aprobación de cada región (± aprobacion_region_max x (voto − 50)/50, lo que mueve la nacional ±2) y riesgo de ejecución por la diferencia de gobernadores (al resolverse la última votación). Fechas 2028: regla legal (último domingo de octubre), Servel aún no publica el cronograma 2028. Cifras ilustrativas; fuentes en fuentes.json.",
+    "nota": "PR-19 (30-nov-2026, pedido del usuario: «haz las 4 y las eleciones a miedo tiempo en base al servel»; respuesta «1 y 2 si»). Elecciones regionales y municipales de mitad de mandato, resueltas por el motor sin decisión del jugador (MotorIntermedias; docs/ELECCIONES_INTERMEDIAS.md). Las fechas son ISO y el turno se calcula desde calendario.fecha_inicio_mandato y dias_por_turno (nunca fijo): la primera vuelta ocurre al cerrar la semana que contiene `fecha` y la segunda votación de gobernador (art. 111 CPR) la que contiene `fecha_segunda`. Voto del oficialismo por región = max(aprobación regional + sesgo + ruido regional determinista, voto duro del piso ideológico), acotado a 0..100; el resto se reparte entre la oposición principal (parte_oposicion) y otros. Gobernador: gana el más votado si llega a umbral_gobernador; si no, segunda votación entre los dos primeros (el oficialismo se mide con su aprobación regional de esa semana y ruido_segunda x ruido). Alcaldías de la región = round(alcaldías x s^k / (s^k + (1 - s)^k)) con s = voto del oficialismo / 100 y k = exponente_alcaldias (premio a la mayoría). Veredicto por la fracción de alcaldías oficialistas: >= umbral_ganada «ganada», <= umbral_castigo «castigo», si no «empate». Efectos: capital y cohesión (por veredicto, al conocerse la primera vuelta), satisfacción de los aliados, aprobación de cada región (± aprobacion_region_max x (voto − 50)/50, lo que mueve la nacional ±2) y riesgo de ejecución por la diferencia de gobernadores (al resolverse la última votación). Topes de la decisión del usuario: ±2 en los indicadores nacionales (capital, cohesión, satisfacción, aprobación nacional con aprobacion_nacional_max y riesgo: 16 gobernadores x riesgo_por_gobernador) y ±4 en la aprobación de cada región. Fechas 2028: regla legal (último domingo de octubre), Servel aún no publica el cronograma 2028. Cifras ilustrativas; fuentes en fuentes.json.",
     "fuente": "fuentes.json#servel_cartilla_regionales_2024",
     "fuente_fecha": "fuentes.json#calendario_2028_prensa",
     "elecciones": [
@@ -1100,12 +1100,13 @@
     "umbral_ganada": 0.5,
     "umbral_castigo": 0.35,
     "aprobacion_region_max": 4.0,
-    "riesgo_por_gobernador": 0.3,
+    "riesgo_por_gobernador": 0.125,
+    "aprobacion_nacional_max": 2.0,
     "alcaldias": {"arica": 4, "tarapaca": 7, "antofagasta": 9, "atacama": 9, "coquimbo": 15, "valparaiso": 38, "metropolitana": 52, "ohiggins": 33, "maule": 30, "nuble": 21, "biobio": 33, "araucania": 32, "losrios": 12, "loslagos": 30, "aysen": 10, "magallanes": 10},
     "efectos": {
-      "ganada": {"capital": 5.0, "cohesion": 3.0, "satisfaccion": 3.0},
+      "ganada": {"capital": 2.0, "cohesion": 2.0, "satisfaccion": 2.0},
       "empate": {"capital": 0.0, "cohesion": 0.0, "satisfaccion": 0.0},
-      "castigo": {"capital": -5.0, "cohesion": -3.0, "satisfaccion": -3.0}
+      "castigo": {"capital": -2.0, "cohesion": -2.0, "satisfaccion": -2.0}
     },
     "texto_motivo": "Elecciones regionales y municipales",
     "texto_riesgo": "Gobernadores regionales y ejecución de obras"

@@ -734,6 +734,7 @@
 "/intermedias/alcaldias/ohiggins": "num",
 "/intermedias/alcaldias/tarapaca": "num",
 "/intermedias/alcaldias/valparaiso": "num",
+"/intermedias/aprobacion_nacional_max": "num",
 "/intermedias/aprobacion_region_max": "num",
 "/intermedias/avisar_semanas": "num",
 "/intermedias/efectos": "dic",

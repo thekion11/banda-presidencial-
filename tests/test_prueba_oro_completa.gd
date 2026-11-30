@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "f39b5225e9697b7e02bd9a177283416adf3cacc72d3dbe5c65f673cbe8fa97fd"
+const ORO := "bca5cb8aee00fb6d089a228eacb9665128847a9a35bec0a40e40007d689b6e39"
 
 var _fallos: int = 0
 
