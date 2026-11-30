@@ -99,6 +99,7 @@ jobs:
           fz tests/fuzz_carga_mixta.gd -- 8 9200 200
           fz tests/fuzz_partida_completa.gd -- 8100 1
           fz tests/fuzz_piso_luna.gd -- 8 4400 40
+          fz tests/fuzz_ui_total.gd -- 600 7300
       - name: "Regresión visual con ventana real (no bloqueante; guía en docs/CONTRIBUIR.md)"
         continue-on-error: true
         run: |

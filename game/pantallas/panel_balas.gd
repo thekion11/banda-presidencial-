@@ -16,7 +16,7 @@ static func _efectos(lista: Array) -> String:
 	return " · ".join(partes)
 
 
-static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Callable()) -> Control:
+static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Callable(), al_agenda: Callable = Callable()) -> Control:
 	var b := motor.balas.baul()
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -60,7 +60,7 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	var lista := FilasUI.col(8)
 	var confirmar := {"id": ""}
 	for it: Dictionary in b["items"]:
-		lista.add_child(_tarjeta(motor, it, confirmar, al_usar, cerrar))
+		lista.add_child(_tarjeta(motor, it, confirmar, al_usar, cerrar, al_agenda))
 	v.add_child(FilasUI.scroll(lista))
 	if Movimiento.activo():  # el baúl se abre: la hoja sube desde abajo y las balas entran de a una
 		Movimiento.aparecer(hoja, 0.0, Movimiento.BASE)
@@ -83,7 +83,17 @@ static func destello(capa: Node, mal: bool) -> void:
 	Feedback.vibrar(40 if mal else 20)
 
 
-static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, al_usar: Callable, cerrar: Callable) -> Control:
+static func falta_proyecto(motor: MotorTurno, it: Dictionary) -> bool:
+	## La bala está bloqueada solo porque no tienes un proyecto en trámite (la urgencia y el DFL): se puede presentar uno.
+	if bool(it["disponible"]) or bool(it["usada"]) or String(it["razon"]) != "condicion":
+		return false
+	for def: Dictionary in motor.catalogo_leyes["balas_plata"]["catalogo"]:
+		if String(def["id"]) == String(it["id"]):
+			return (def["requiere"] as Array).any(func(c: Dictionary) -> bool: return String(c["tipo"]) == "proyecto_en_tramite" and String(c["falla"]) == String(it["mensaje"]))
+	return false
+
+
+static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, al_usar: Callable, cerrar: Callable, al_agenda: Callable = Callable()) -> Control:
 	var usada := bool(it["usada"])
 	var t := FilasUI.col(4)
 	var arriba := HBoxContainer.new()
@@ -109,6 +119,12 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 		t.add_child(Tema.etiqueta(String(it["mensaje"]), 11, Tema.ORO, false, 600))  # por qué no, y qué hacer (nunca un «no» seco)
 		if String(it["alternativa"]) != "":
 			t.add_child(Tema.etiqueta(String(it["alternativa"]), 11, Tema.TEXTO_SUAVE))
+		if al_agenda.is_valid() and falta_proyecto(motor, it):  # atajo: presenta un proyecto en la agenda del Congreso
+			var ir := Tema.boton("Presentar un proyecto", Tema.OCEANO.lightened(0.14), Tema.TEXTO, 13, Tema.TACTIL)
+			ir.pressed.connect(func() -> void:
+				cerrar.call()
+				al_agenda.call())
+			t.add_child(ir)
 	else:
 		var reducida := not bool(it["disponible"])
 		if reducida:

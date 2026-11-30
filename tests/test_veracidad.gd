@@ -152,6 +152,19 @@ func _correr() -> void:
 			(usar[0] as Button).pressed.emit()
 			await _cuadros(2)
 			_check(motor.balas.usos_restantes() == antes_b - 1 and dia._r["baul_n"].text == str(antes_b - 1), "baúl: confirmar gasta una bala y el contador baja")
+		for h in dia._capa.get_children():  # se vuelve a abrir el baúl (usar una bala lo cierra)
+			if h is Control and h != dia._toast:
+				h.queue_free()
+		dia._abrir_baul()
+		await _cuadros(2)
+		var hoja_c: Node = dia._capa.get_child(dia._capa.get_child_count() - 1)
+		var n_ir: int = motor.balas.baul()["items"].filter(func(it: Dictionary) -> bool: return PanelBalas.falta_proyecto(motor, it)).size()
+		var ir: Array = hoja_c.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Presentar un proyecto")
+		_check(ir.size() == n_ir, "baúl: «Presentar un proyecto» solo en las balas bloqueadas por no tener proyecto en trámite (%d de %d)" % [ir.size(), n_ir])
+		if not ir.is_empty() and is_instance_valid(ir[0]):
+			(ir[0] as Button).pressed.emit()
+			await _cuadros(2)
+			_check(dia._panel_actual == "congreso" and _hay(dia._zona_panel, "Agenda del gobierno"), "baúl: «Presentar un proyecto» cierra la hoja y abre la agenda del Congreso")
 		_sin_punto_decimal(dia, "baúl")
 		for h in dia._capa.get_children():
 			if h is Control and h != dia._toast:
@@ -281,6 +294,13 @@ func _correr() -> void:
 	var hay: bool = main._pantalla.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == pts)
 	_check(hay, "la pantalla de fin muestra el puntaje del motor (%s)" % pts)
 	_sin_punto_decimal(main._pantalla, "fin")
+	var graf: Array = main._pantalla.find_children("*", "GraficoMandato", true, false)
+	_check(graf.size() == 1, "fin: está el gráfico del mandato")
+	if graf.size() == 1:
+		var gp: Array = graf[0].puntos
+		var anio_hoy := int(Barras.fecha_iso(motor.catalogo_leyes, "gobierno", motor.estado.turno_actual, motor.estado.dia_actual).left(4))
+		_check(not gp.is_empty() and int(gp[0]["anio"]) == int(String(motor.catalogo_leyes["calendario"]["fecha_inicio_campana"]).left(4)) and int(gp.back()["anio"]) <= anio_hoy, "gráfico: los años van del inicio de la campaña a la fecha del motor")
+		_check(graf[0].elecciones.size() == 1 and String(gp[int(graf[0].elecciones[0][0])]["etapa"]) == "campana", "gráfico: una marca de elección en la última semana de campaña")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(main.RUTA_GUARDADO))
 	_check(_vistas > 400, "la prueba hizo muchas comprobaciones (%d)" % _vistas)
