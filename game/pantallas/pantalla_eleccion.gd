@@ -109,6 +109,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		fila.add_child(FilasUI.scroll(lista))
 		cuerpo.add_child(fila)
 		_animar_recuento(raiz, mapa, conteo, por_region, ver)
+	cuerpo.add_child(FilasUI.nota("Cifras ilustrativas"))
 	v.add_child(FilasUI.scroll(cuerpo))
 	Movimiento.escalonar(v, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.45, 0.035, 18)
@@ -131,7 +132,7 @@ static func texto_poblacion(res: Dictionary, ruido: float) -> String:
 	## «El voto nacional pesa cada región según sus habitantes. Mayoría por población… Votos estimados: 6,1 millones…» (las regiones ganadas van en porque()).
 	var por := {"ambas": " Mayoría en población y en número de regiones.", "solo_poblacion": " Mayoría por población, aunque no en número de regiones.",
 		"solo_regiones": " Más regiones, pero no la mayoría de la población.", "ninguna": " Ni mayoría de población ni de regiones."}
-	return "El voto nacional pesa cada región según sus habitantes.%s Votos estimados: %s millones (cifras ilustrativas; margen de ±%.0f puntos propio de la jornada)." % [
+	return "El voto nacional pesa cada región según sus habitantes.%s Votos estimados: %s millones (margen de ±%.0f puntos propio de la jornada)." % [
 		String(por.get(String(res.get("gano_por", "")), "")), Tema.dec(float(res.get("votos_estimados_miles", 0.0)) / 1000.0), ruido]
 
 

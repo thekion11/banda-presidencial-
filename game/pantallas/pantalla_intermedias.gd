@@ -38,6 +38,10 @@ static func filas(res: Dictionary) -> Array:
 	return todas
 
 
+static func total_gobernaciones(res: Dictionary) -> int:
+	return int(res.get("gobernadores_total", (res.get("regiones", []) as Array).size()))  # el motor no lo trae: una por región
+
+
 static func texto_gobernaciones(n: int, total: int, en_segunda: int) -> String:
 	return "Gobernaciones: %d de %d%s" % [n, total, "" if en_segunda <= 0 else " · %d a segunda vuelta" % en_segunda]
 
@@ -49,7 +53,7 @@ static func texto_alcaldias(n: int, total: int) -> String:
 static func porque(res: Dictionary) -> String:
 	var alc := int(res["alcaldias_oficialismo"])
 	var tot := maxi(1, int(res["alcaldias_total"]))
-	var base := "Tu coalición gana %d de %d gobernaciones y %s de %s alcaldías (%s)." % [int(res["gobernadores_oficialismo"]), int(res["gobernadores_total"]), Tema.miles(alc), Tema.miles(tot), Tema.pct(float(alc) / float(tot) * 100.0)]
+	var base := "Tu coalición gana %d de %d gobernaciones y %s de %s alcaldías (%s)." % [int(res["gobernadores_oficialismo"]), total_gobernaciones(res), Tema.miles(alc), Tema.miles(tot), Tema.pct(float(alc) / float(tot) * 100.0)]
 	if int(res.get("vuelta", 1)) == 1 and int(res["gobernadores_en_segunda"]) > 0:
 		base += " En %d %s nadie llegó al 40 %%: hay segunda votación en 4 semanas." % [int(res["gobernadores_en_segunda"]), "región" if int(res["gobernadores_en_segunda"]) == 1 else "regiones"]
 	var ap := float(res.get("aprobacion_nacional", -1.0))
@@ -66,7 +70,10 @@ static func texto_efectos(res: Dictionary) -> String:
 	## «Capital +2 · Cohes. +2 (mitad de mandato ganada) · Aprob. +1 (el voto en las regiones)»: cada efecto con su causa.
 	var grupos := {}
 	var orden: Array[String] = []
+	var vuelta := int(res.get("vuelta", 1))
 	for ef in res.get("efectos", []):
+		if vuelta == 2 and String(ef.get("por", "")) != "gobernadores":
+			continue  # en la segunda votación solo cuenta lo que cambian los gobernadores (lo demás ya se vio en la primera)
 		var d := float(ef["delta"])
 		if absf(d) < 0.05:
 			continue
@@ -107,7 +114,8 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	var ef := texto_efectos(res)
 	if ef != "":
 		tarjeta.add_child(Tema.etiqueta(ef, 12, ver[1], false, 600))
-	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel (gobernador con 40 % o segunda vuelta, art. 111 CPR); los votos son ilustrativos y salen de tu partida.", 11, Tema.TEXTO_SUAVE))
+	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel: gobernador con 40 % o segunda vuelta (art. 111 CPR).", 11, Tema.TEXTO_SUAVE))
+	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
 	cuerpo.add_child(FilasUI.tarjeta(tarjeta))
 	var lista := FilasUI.col(5)
 	var visibles := filas(res)
@@ -194,7 +202,7 @@ static func valores_finales(regiones: Array, res: Dictionary) -> Dictionary:
 static func _recuento(raiz: Control, mapa: MapaChile, gob: Label, alc: Label, orden: Array, res: Dictionary, ver: Array) -> void:
 	## Sin movimiento (o sin mapa) todo aparece ya contado; con movimiento, región por región y al final el sello.
 	var vuelta := int(res.get("vuelta", 1))
-	var tot_g := int(res["gobernadores_total"])
+	var tot_g := total_gobernaciones(res)
 	var en_seg := int(res["gobernadores_en_segunda"]) if vuelta == 1 else 0
 	gob.text = texto_gobernaciones(int(res["gobernadores_oficialismo"]), tot_g, en_seg)
 	alc.text = texto_alcaldias(int(res["alcaldias_oficialismo"]), int(res["alcaldias_total"]))
