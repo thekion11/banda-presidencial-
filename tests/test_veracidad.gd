@@ -202,7 +202,9 @@ func _correr() -> void:
 	_check(_hay(dia._zona_panel, "Agenda del gobierno · %d de %d en trámite" % [int(ea["en_tramite"]), int(ea["maximo"])]), "agenda: el contador coincide con el motor")
 	var cat := motor.agenda.agenda_catalogo()
 	if bool(ea["puede_presentar"]) and not cat.is_empty():
-		var titulo := String(cat[0]["titulo"])
+		var en_mano_ids := ley_mano.map(func(c: Dictionary) -> String: return String(c["id"]))
+		var visibles := cat.filter(func(e: Dictionary) -> bool: return en_mano_ids.is_empty() or en_mano_ids.has(String(e["carta_id"])))  # con leyes en la mano, el panel abre en «En tu mano»
+		var titulo := String(visibles[0]["titulo"])
 		var cabs: Array = dia._zona_panel.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text == titulo)
 		_check(not cabs.is_empty(), "agenda: el catálogo muestra «%s»" % titulo)
 		if not cabs.is_empty():

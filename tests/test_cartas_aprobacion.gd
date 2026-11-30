@@ -2,7 +2,7 @@ extends SceneTree
 ## Alcance de la aprobación de las cartas (docs/DISENO_APROBACION_ALCANCE.md): cada efecto {ind:"aprobacion", delta, alcance} es «nacional» (el mismo delta a todas las regiones, ignora la región elegida)
 ## o «regional» (región elegida con el derrame de leyes.json; sin elección, la región ligada a la carta y si no hay, la de menor aprobación). SIN alcance = comportamiento anterior (decide la región elegida).
 ## A) Datos: `alcance` solo en efectos de aprobación y con valor válido; las cartas de las categorías tocadas (todas las de cartas.json y cartas_curadas.json salvo las que no mueven aprobación a propósito) lo
-##    declaran; política, hacienda, descentralización y oposición ya tienen efecto de aprobación; nacionales dentro de ±1,5 y regionales dentro de ±3 con |delta| ≥ 0,3 y ≥ 0,8; hay de los dos tipos.
+##    declaran; política, hacienda, descentralización y oposición ya tienen efecto de aprobación; nacionales dentro de ±2 y regionales dentro de ±3 con |delta| ≥ 0,3 y ≥ 0,8; hay de los dos tipos.
 ## B) Motor: nacional con región elegida = igual que sin región; regional con región = delta completo en ella y derrame en las demás; sin alcance y con región = comportamiento de siempre;
 ##    regional sin región = una sola región recibe el delta completo (la ligada o la de menor aprobación); el voto nacional se mueve menos con una regional (no hay jugada «siempre mejor»).
 ## C) No dominancia: ninguna carta regional jugada en la RM rinde más aprobación nacional que su delta, y cartas nacionales y regionales conviven en cada categoría de proyectos locales.
@@ -46,7 +46,7 @@ func _init() -> void:
 				var d := absf(float(e["delta"]))
 				if a == "nacional":
 					nac += 1
-					_check(d >= 0.3 - 1e-9 and d <= 1.5 + 1e-9, "%s: delta nacional %.2f fuera de ±0,3..±1,5" % [c["id"], float(e["delta"])])
+					_check(d >= 0.3 - 1e-9 and d <= 2.0 + 1e-9, "%s: delta nacional %.2f fuera de ±0,3..±2" % [c["id"], float(e["delta"])])
 				else:
 					reg += 1
 					_check(d >= 0.8 - 1e-9 and d <= 3.0 + 1e-9, "%s: delta regional %.2f fuera de ±0,8..±3" % [c["id"], float(e["delta"])])

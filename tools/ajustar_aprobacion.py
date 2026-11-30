@@ -3,7 +3,7 @@
 
 Edita data/cartas.json y data/cartas_curadas.json (cartas_reales.json no se regenera, D18). Para cada carta:
 - Cada efecto {ind: "aprobacion"} de `efectos` recibe `alcance`: «regional» si la carta es un proyecto local (categorías locales y sin ley que tramitar, o con propuesta del Comité),
-  «nacional» si es una reforma o ley, o de una categoría nacional. Los deltas se reescalan: nacionales x FACTOR_NACIONAL acotados a ±0,3..±1,5; regionales acotados a ±0,8..±3.
+  «nacional» si es una reforma o ley, o de una categoría nacional. Los deltas se reescalan: nacionales x FACTOR_NACIONAL acotados a ±0,3..±2; regionales acotados a ±0,8..±3, y cada regional lleva además un efecto nacional del 75 % (buena prensa).
 - Las cartas sin efecto de aprobación de política, hacienda, descentralización y oposición reciben uno pequeño con el signo de su tema.
 Idempotente: un efecto que ya tiene `alcance` no se vuelve a tocar. No toca `diferido`, `riesgo` ni los efectos de obras (se aplican siempre a todo el país).
 Uso: python3 tools/ajustar_aprobacion.py [--verificar]   (--verificar falla si algún archivo cambiaría)
@@ -15,8 +15,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ARCHIVOS = ["cartas.json", "cartas_curadas.json"]
 CATEGORIAS_LOCALES = {"salud", "educacion", "vivienda", "obras", "transportes", "energia", "descentralizacion"}
-FACTOR_NACIONAL = 0.6
-NAC_MIN, NAC_MAX = 0.3, 1.5
+FACTOR_NACIONAL = 1.0
+COMPANERO_REGIONAL = 0.75  # un proyecto local también da algo de buena prensa nacional: efecto nacional = esta fracción del regional
+NAC_MIN, NAC_MAX = 0.3, 2.0
 REG_MIN, REG_MAX = 0.8, 3.0
 
 
@@ -54,7 +55,8 @@ def efecto_nuevo(carta):
 def ajustar(carta):
     cambios = 0
     tiene = False
-    for e in carta["efectos"]:
+    compañeros = []
+    for e in list(carta["efectos"]):
         if e["ind"] != "aprobacion":
             continue
         tiene = True
@@ -64,10 +66,12 @@ def ajustar(carta):
         if es_regional(carta):
             e["alcance"] = "regional"
             e["delta"] = acotar(d, REG_MIN, REG_MAX)
+            compañeros.append({"ind": "aprobacion", "delta": acotar(float(e["delta"]) * COMPANERO_REGIONAL, NAC_MIN, NAC_MAX), "alcance": "nacional"})
         else:
             e["alcance"] = "nacional"
             e["delta"] = acotar(d * FACTOR_NACIONAL, NAC_MIN, NAC_MAX)
         cambios += 1
+    carta["efectos"].extend(compañeros)
     if not tiene:
         nuevo = efecto_nuevo(carta)
         if nuevo is not None:

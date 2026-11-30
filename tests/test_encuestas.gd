@@ -71,7 +71,7 @@ func _init() -> void:
 	var qo: Dictionary = d.estado.encuestas.back()
 	_check(qo["etapa"] == "oposicion" and qo["umbral"] == null and qo["rival"] != null, "la encuesta de oposición trae al rival y no trae umbral")
 	# la encuesta es honesta: la última de campaña queda a menos de margen + ruido de la elección de verdad (en partidas distintas y con distinto juego)
-	var ruido := float(datos["leyes"]["campana"]["ruido_eleccion"])
+	var ruido := float(datos["leyes"]["campana"]["ruido_eleccion"]) + 0.5 * float(datos["leyes"]["campana"].get("ruido_eleccion_regional", 0.0))  # el voto suma además el ruido regional ponderado por población
 	for sd in range(60, 70):
 		var b := Partida.crear(datos, sd, partido)
 		var rb := RandomNumberGenerator.new()
