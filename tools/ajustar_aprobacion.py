@@ -12,7 +12,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 ARCHIVOS = ["cartas.json", "cartas_curadas.json"]
 BASE = RAIZ / "tools" / "aprobacion_base.json"
-LOCALES = {"obras", "vivienda", "salud", "educacion", "transportes", "descentralizacion", "comite"}
+LOCALES = {"obras", "vivienda", "transportes", "descentralizacion", "comite"}  # obras, subsidios y decisiones locales: regionales
+MIXTAS = {"salud", "educacion", "energia", "medioambiente", "economia", "social"}  # nacionales (leyes, reformas) salvo que el título sea local
+PALABRAS_LOCALES = ("hospital", "liceo", "escuela", "jardin", "jardín", "consultorio", "cesfam", "regional", "local", "ruta", "puente", "embalse", "camino", "barrio", "parque", "planta", "territorial", "comuna", "municip")
 SIN_APROBACION = {"politica", "hacienda", "descentralizacion", "oposicion"}
 TOPE_NAC, TOPE_REG, ESC_REG, MIN_NUEVO = 1.5, 3.0, 1.6, 0.3
 
@@ -38,7 +40,8 @@ def main():
         ruta = RAIZ / "data" / nombre
         cartas = json.loads(ruta.read_text(encoding="utf-8"))
         for c in cartas:
-            local = c["categoria"] in LOCALES or "obra" in c
+            titulo = c["titulo"].lower()
+            local = c["categoria"] in LOCALES or "obra" in c or (c["categoria"] in MIXTAS and any(p in titulo for p in PALABRAS_LOCALES) and "nacional" not in titulo and "digital" not in titulo)
             ap = [e for e in c["efectos"] if e["ind"] == "aprobacion"]
             if ap:
                 for i, e in enumerate(ap):
