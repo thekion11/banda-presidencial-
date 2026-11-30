@@ -41,10 +41,7 @@ func _ready() -> void:
 	raiz.add_child(Barras.cabecera(_r))
 	(_r["baul"] as Button).pressed.connect(_abrir_baul)
 	raiz.add_child(CuerpoDia.construir(self))  # mapa, mano, Corrector, botones y zona de paneles (cuerpo_dia.gd)
-	(_r["luna"] as Control).gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-			var lv := LunaDeMiel.vista(motor.estado, motor.catalogo_leyes)
-			_avisar("%s. Quedan %d semanas: frena la caída de tu aprobación y se desvanece de a poco." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), int(lv["semanas_restantes"])]))
+	CabeceraGobierno.conectar_pildora(_r, motor, _avisar)  # tocar la píldora explica la luna de miel o las elecciones
 	(_r["ev_cab"] as Control).gui_input.connect(func(ev: InputEvent) -> void:  # el evento del día, completo
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and String(_r["ev_cab"].text) != "":
 			_avisar("%s · %s. %s" % [String(_r["ev_hora"].text).replace("• ", ""), _r["ev_titulo"].text, _r["ev_sub"].text]))
@@ -103,7 +100,7 @@ func _refrescar() -> void:
 	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
 	if est.etapa == "gobierno":
 		_r["baul_n"].text = str(motor.balas.usos_restantes())
-	Barras.pintar_gobierno(_r, motor)  # luna de miel y piso ideológico en la cabecera
+	CabeceraGobierno.pintar_gobierno(_r, motor)  # luna de miel y piso ideológico en la cabecera
 	var obras: Dictionary = {}
 	for o in est.obras_en_curso:
 		obras[o["region"]] = int(obras.get(o["region"], 0)) + 1
@@ -126,27 +123,11 @@ func _actualizar_region() -> void:
 
 
 func _pintar_mano() -> void:
-	var est := motor.estado
-	var n := est.mano.size()
+	var n := motor.estado.mano.size()
 	_sel = clampi(_sel, 0, maxi(0, n - 1))
 	_mano.pintar(motor, _sel, "", _nuevas)  # la delegación va por PanelDelegar: aquí siempre sin ministro
 	_nuevas = []
-	if n == 0:
-		_lbl_corrector.text = "[b]Sin cartas:[/b] antes de terminar la semana puedes revisar el Comité, el Congreso o tu gabinete."
-		return
-	var v := motor.vista_carta(_sel, "")
-	var c: Dictionary = est.mano[_sel]
-	var tit := String(c["titulo"])
-	var cabeza := "[b]%s[/b] · cuesta %d · %s\n" % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", motor.costo_carta(c, ""), FichaCarta.linea(c, datos["leyes"])]
-	if est.pa_actual == 0:  # sin movimientos: qué se puede hacer todavía
-		var delega := est.etapa == "gobierno" and est.delegadas_turno < int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
-		_lbl_corrector.text = cabeza + "[b]Sin movimientos:[/b] " + ("delega esta carta en un ministro (no gasta movimientos) o termina la semana." if delega else "termina la semana; se renuevan al empezar la próxima.")
-	elif est.etapa == "campana":
-		_lbl_corrector.text = cabeza + "[b]Campaña:[/b] cada carta es una promesa: sube la aprobación de la región elegida y queda como meta de legado."
-	elif v["corrector"]["aplica"]:
-		_lbl_corrector.text = cabeza + "[b]Corrector:[/b] " + FichaCarta.caber(String(v["corrector"]["mensaje"]))
-	else:
-		_lbl_corrector.text = cabeza + "[b]Corrector:[/b] sin observaciones; la meta es viable."
+	_lbl_corrector.text = LineaCarta.texto(motor, datos["leyes"], _sel)  # carta elegida: título, costo y Corrector (linea_carta.gd)
 
 
 func _actualizar_botones() -> void:
@@ -276,6 +257,7 @@ func _terminar_turno() -> void:
 	var antes := [String(_r["dia"].text), String(_r["fecha"].text)]
 	var ind_antes := est.indicadores.duplicate()
 	var guardados := int(motor.movimientos.ahorro_movimientos()["se_guardan"])
+	var t0 := est.turno_actual
 	var nuevos := motor.terminar_turno()
 	accion_hecha.emit()
 	if _panel_actual != "mapa":
@@ -295,6 +277,8 @@ func _terminar_turno() -> void:
 	elif not corte.is_empty() and int(corte["faltan"]) <= 4:  # se acerca el corte de legado: cuánto costarán las promesas pendientes
 		_avisar(String(corte["texto"]))
 	_cola_eventos.append_array(nuevos)
+	var ri := IntermediasUI.recien_resuelta(motor, t0)  # noche electoral de mitad de mandato (con el motor de intermedias)
+	if not ri.is_empty(): _cola_eventos.push_front({"intermedias": ri})
 	_refrescar()
 	TelonSemana.mostrar(_capa, antes, [String(_r["dia"].text), String(_r["fecha"].text)], ind_antes, est.indicadores, est.etapa == "oposicion", _siguiente_evento, est.encuestas if est.etapa in ["campana", "oposicion"] else [], datos["regiones"], sem, motor.motivos_semana(),
 			"Guardaste %d %s: esta semana tienes %d." % [guardados, "movimiento" if guardados == 1 else "movimientos", est.pa_actual] if guardados > 0 else "", guardados)
@@ -326,6 +310,8 @@ func _siguiente_evento() -> void:
 	if _cola_eventos.is_empty():
 		return
 	var ev: Dictionary = _cola_eventos.pop_front()
+	if ev.has("intermedias"):
+		return _capa.add_child(PantallaIntermedias.crear(motor, datos["regiones"], ev["intermedias"], _siguiente_evento, geo))
 	if ev.get("menor", false):  # consecuencia de una carta: un aviso, no una pantalla completa
 		_avisar(Barras.texto_consecuencia(ev))
 		_siguiente_evento()
@@ -429,10 +415,5 @@ func _abrir_urbano() -> void:
 
 
 func _abrir_baul() -> void:
-	Feedback.sonar("toque")
-	if Movimiento.activo():
-		Movimiento.latido(_r["baul"], 1.18)  # el baúl se abre
-	_capa.add_child(PanelBalas.crear(motor, func(msg: String) -> void:
-		_avisar(msg)
-		accion_hecha.emit()
-		_refrescar(), Callable(), func() -> void: _abrir_panel("congreso")))  # «Presentar un proyecto» lleva a la agenda
+	PanelBalas.abrir(_capa, _r["baul"], motor, func(msg: String) -> void:
+		_avisar(msg); accion_hecha.emit(); _refrescar(), func() -> void: _abrir_panel("congreso"))  # «Presentar un proyecto» lleva a la agenda

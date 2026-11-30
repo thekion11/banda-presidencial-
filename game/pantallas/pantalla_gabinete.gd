@@ -38,10 +38,15 @@ func _foto_y_listo() -> void:
 		listo.emit()
 		return
 	var capa := ColorRect.new()
-	capa.color = Color(Tema.OCEANO, 0.96)
+	capa.color = Tema.OCEANO  # fondo limpio y opaco con el mismo degradado de los eventos (antes, un velo al 96 % que ensuciaba la pantalla)
 	capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	capa.mouse_filter = Control.MOUSE_FILTER_STOP
+	var fondo := OverlaysDia._fondo_radial()
+	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	capa.add_child(fondo)
 	add_child(capa)
+	capa.modulate.a = 0.0
+	capa.create_tween().tween_property(capa, "modulate:a", 1.0, 0.22)  # fundido rápido sobre la elección del equipo
 	var v := FilasUI.col(10)
 	v.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	v.grow_horizontal = Control.GROW_DIRECTION_BOTH

@@ -68,6 +68,14 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	return raiz
 
 
+static func abrir(capa: Control, icono: Control, motor: MotorTurno, al_usar: Callable, al_agenda: Callable) -> void:
+	## Abre el baúl sobre el día: el ícono late y la hoja sube.
+	Feedback.sonar("toque")
+	if Movimiento.activo():
+		Movimiento.latido(icono, 1.18)
+	capa.add_child(crear(motor, al_usar, Callable(), al_agenda))
+
+
 static func destello(capa: Node, mal: bool) -> void:
 	## Al usar una bala: destello plateado sobre la pantalla; si salió mal, rojo y una vibración.
 	if not Movimiento.activo() or capa == null or not capa.is_inside_tree():
