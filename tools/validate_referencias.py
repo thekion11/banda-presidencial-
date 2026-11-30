@@ -115,6 +115,7 @@ def validar_referencias(d: dict) -> None:
     validar_balas(d, eventos)
     validar_presupuesto(d)
     validar_numeros(d)
+    validar_alcance(d)
     print(f"[INFO] Referencias cruzadas: {len(cartas)} cartas, {len(eventos)} eventos, {len(metas)} metas, {len(ministros)} ministros, {len(asesores)} asesores")
 
 
@@ -186,6 +187,16 @@ def validar_presupuesto(d: dict) -> None:
         for ef in x["efectos"]:
             if ef["ind"] not in ("aprobacion", "capital", "cohesion", "fiscal", "riesgo_ejecucion", "viviendas_anio"):
                 raise ValueError(f"presupuesto_ministerial.desvio.{x['id']}: indicador desconocido '{ef['ind']}'")
+
+
+def validar_alcance(d: dict) -> None:
+    """Alcance de la aprobación (30-nov-2026): solo los efectos de aprobación pueden llevar `alcance` («nacional» o «regional»)."""
+    for c in d["cartas"]:
+        for ef in c["efectos"]:
+            if "alcance" in ef and (ef["ind"] != "aprobacion" or ef["alcance"] not in ("nacional", "regional")):
+                raise ValueError(f"carta {c['id']}: alcance solo en aprobación y con valor nacional o regional")
+            if "campana" in ef and ef["ind"] != "aprobacion":
+                raise ValueError(f"carta {c['id']}: `campana` solo en los efectos de aprobación")
 
 
 def validar_numeros(d: dict) -> None:

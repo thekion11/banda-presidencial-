@@ -17,7 +17,13 @@ func _init() -> void:
 	var motor := Partida.crear(datos, 11, partido)
 	var lista: Array = motor.sectra.proyectos.get("arica", [])
 	_check(lista.size() > 0, "Arica tiene proyectos gestionables")
-	_check(not motor.sectra.proyectos.has("metropolitana"), "RM sin datos publicados: no se inventan proyectos")
+	# 30-nov-2026 («descongela sectra»): SECTRA sigue sin publicar la RM; sus proyectos vienen de EFE y MTT (fuentes en data/fuentes.json) y los de Aysén de su página de SECTRA
+	var crudo: Dictionary = {}
+	for c in datos["sectra"]["ciudades"]:
+		crudo[String(c["region_id"])] = c
+	_check((crudo["metropolitana"]["proyectos"] as Array).size() >= 3 and not bool(crudo["metropolitana"]["vacia"]), "RM con los proyectos de EFE y MTT en los datos")
+	_check((crudo["aysen"]["proyectos"] as Array).size() == 7, "Aysén con los 7 proyectos de Coyhaique en los datos")
+	_check((motor.sectra.proyectos.get("aysen", []) as Array).size() == 4, "de Aysén se pueden impulsar los 4 que están en perfil o diseño; los de la RM ya están en marcha (informativos)")
 	var pid := String(lista[0]["id"])
 	_check(not bool(motor.impulsar_proyecto(pid)["ok"]), "en campaña no se puede impulsar")
 	motor = _hasta_gobierno(datos, partido)

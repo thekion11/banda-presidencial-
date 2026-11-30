@@ -11,7 +11,7 @@ func _check(cond: bool, msg: String) -> void:
 		print("FALLO: ", msg)
 
 
-const ORO := "b4213bdc18a37976548fcae22ca02cb00ea74704ef87ae73f6b6e3cf51654bbe"  # idéntica en Godot 4.3 y 4.7.2; si el cambio es intencional, actualízala
+const ORO := "0feca96bed1b043c368390626f14b64b4908efaab964b3659d6d41dd989fbec6"  # idéntica en Godot 4.3 y 4.7.2; si el cambio es intencional, actualízala
 
 
 func _init() -> void:

@@ -145,7 +145,7 @@
 ## `MotorEfectos` (`sim/motor_efectos.gd`)
 
 - `configurar(p_estado: EstadoSimulacion, p_leyes: Dictionary, p_regiones: Regiones) -> void` — Enlaza el estado, las leyes y las regiones y fija los límites y parámetros de los efectos.
-- `aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void` — Aplica un efecto de carta o evento ({ind, delta}) escalado a un indicador o a la aprobación regional.
+- `aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void` — Aplica un efecto de carta o evento ({ind, delta[, alcance]}) escalado a un indicador o a la aprobación. `alcance` (solo en aprobación): «nacional» ignora la región elegida; «regional» va a la elegida (o a la de mayor potencial); sin alcance decide la región elegida.
 - `delta_aprobacion(delta: float, region: String, decreciente: bool = false) -> void` — Cambia la aprobación (nacional o de una región) con rendimientos decrecientes al subir cuando es alta.
 - `sumar_ind(nombre: String, delta: float, causa: String = "") -> void` — Suma al indicador respetando sus mínimos y máximos; con `causa` (frase corta para el jugador) anota el cambio real en los motivos de la semana.
 - `reiniciar_motivos() -> void` — Vacía los motivos de la semana (se llama al cerrar el turno; el amanecer siguiente sigue sumando).
@@ -344,8 +344,8 @@
 - `piso_de(id: String) -> float` — Piso vigente de una región (el último calculado); 0 si no existe.
 - `inicializar(estado: EstadoSimulacion, aprobacion: float, bastion: String, bono_bastion: float, variacion: float = 0.0) -> void` — Fija la aprobación regional inicial (bastión y variación determinista por semilla) y recalcula la nacional.
 - `promedio(estado: EstadoSimulacion) -> float` — Aprobación nacional: promedio regional ponderado por población.
+- `mayor_potencial(estado: EstadoSimulacion, tope: float) -> String` — Región donde más rinde una jugada regional sin región elegida: la de mayor peso por aprobación que falta (población × (tope − aprobación)); desempata el primer id; "" si no hay regiones.
 - `recalcular(estado: EstadoSimulacion) -> void` — Pone la aprobación nacional igual al promedio regional.
-- `menor_aprobacion(estado: EstadoSimulacion) -> String` — Id de la región con menor aprobación (a igualdad, la primera del catálogo); "" si no hay regiones.
 - `aplicar_delta(estado: EstadoSimulacion, delta: float, region: String, derrame: float) -> void` — Si hay región objetivo, recibe el delta completo y el resto un derrame; si no, todas por igual. Actualiza y promedia en una sola pasada.
 - `revertir(estado: EstadoSimulacion, ancla: float, tasa: float, persistencia: float = 0.0) -> void` — Acerca cada región hacia un ancla (conservando su carácter) y recalcula la nacional.
 - `revertir_a_base(estado: EstadoSimulacion, tasa: float) -> void` — Acerca cada región a su aprobación base según la tasa dada.

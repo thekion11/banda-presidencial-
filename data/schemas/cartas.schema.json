@@ -61,18 +61,9 @@
                 "nacional",
                 "regional"
               ]
-            }
-          },
-          "if": {
-            "required": [
-              "alcance"
-            ]
-          },
-          "then": {
-            "properties": {
-              "ind": {
-                "const": "aprobacion"
-              }
+            },
+            "campana": {
+              "type": "number"
             }
           }
         }
@@ -105,7 +96,7 @@
               "fiscal",
               "riesgo_ejecucion",
               "viviendas_anio",
-                "rival"
+              "rival"
             ]
           },
           "modo": {
