@@ -10,7 +10,7 @@ concurrency:
 jobs:
   pruebas:
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # 20 + la regresión visual (3 tamaños de ventana, unos 4 min)
+    timeout-minutes: 45  # la corrida verde de d4c4ae5 tardó 25,4 min (pruebas 13,9 + fuzz 2,6 + 7,8) y con la CI cargada pasa de 30; 45 deja margen para la regresión visual y los fuzz nuevos
     env:
       GODOT_VERSION: "4.7.2-stable"
     steps:
