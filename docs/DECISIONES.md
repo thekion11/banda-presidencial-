@@ -513,3 +513,21 @@ Lección de proceso: `test_sectra` armaba el guardado a mano sin `version` y dej
 - **`data/` (excepción autorizada al congelamiento D17, solo filas nuevas):** `leyes.json › piso_ideologico` y `leyes.json › luna_de_miel`. Justificación: son los números de balance de las dos mecánicas (ninguno vive en el código); no se tocó ninguna fila existente ni `regiones.json`. Cambian la huella de datos (los guardados de testers anteriores se descartan, no hay testers aún) y los oros.
 - **Pruebas:** `tests/test_piso_ideologico.gd`, `tests/test_luna_de_miel.gd`; `test_motivos_semana` admite el motivo de aprobación. Oros regenerados por este motivo (cambió la simulación a propósito).
 - **Calibración de la luna de miel:** valores mayores (ancla +4 a +8, desgaste −40 a −60 %) subían la caída por crisis del bot codicioso por encima del techo de `test_balance` en sus semillas (22–25 %); +3 y −30 % lo dejan en el techo con elecciones idénticas a la línea base. Medición con n = 200 por celda (antes → después, normal): humano 16 % → 9 % de crisis, codicioso ≈ 16 % → ≈ 22 %, completo 0 → 0. Es un impulso modesto (≈ +0,4 puntos de aprobación por semana al empezar).
+
+### Informe de balance del piso al 20 % sobre `main` (30-nov-2026, encargo de la coordinadora; `tests/informe_dificultad.gd`, 150 partidas por celda, semillas 20000 a 20149, bots de `Bots.partida_completa`)
+Se compara `main` (piso nacional 20 %, margen de crisis 1,5) con la misma base y el piso en 5 % (tope_region 10, pesos ÷ 4, margen 7: umbral de crisis = 12 como antes). `test_balance` pasa con el 20 % en el CI.
+- **Victoria en la elección (electos de 150; idéntica en ambas variantes: el piso no alcanza el umbral de 52 y no la mueve):** fácil 100 % para azar, humano, codicioso y completo (pasivo 16 %); normal azar 43 %, humano 79 %, codicioso 93 %, completo 93 % (pasivo 0 %); difícil azar 4 %, humano 24 %, codicioso 41 %, completo 41 % (pasivo 0 %). La escalera de dificultad sigue intacta.
+- **Crisis (partidas con gobierno que caen / electas), 20 % vs 5 %:**
+
+| Política | Fácil | Normal | Difícil |
+|---|---|---|---|
+| azar | 7 % vs 47 % | 6 % vs 34 % | 0/6 vs 4/6 |
+| humano | 9 % vs 11 % | 15 % vs 14 % | 11 % vs 14 % |
+| codicioso | 7 % vs 12 % | 15 % vs 12 % | 8 % vs 8 % |
+| completo | 0 % vs 0 % | 0 % vs 0 % | 0 % vs 0 % |
+| pasivo (solo fácil) | 100 % vs 100 % | sin gobierno | sin gobierno |
+
+- **Aprobación media al final del gobierno (20 % vs 5 %):** azar 27 vs 18–21, humano 27 vs 24–26, codicioso 26–28 vs 24–25, completo 53–54 vs 53–54.
+- **Lectura:** humano, codicioso y completo quedan dentro del ruido de la variante de 5 % (diferencias de pocos puntos con n = 150; el IC del 95 % de una tasa del 15 % es de ± 6 puntos) y dentro de los techos de `test_balance` (codicioso ≤ 20 % y completo ≤ 10 %). **Lo único que cambia de verdad es el azar:** con el piso al 20 % casi nunca cae (6–7 % en lugar de 34–47 %), porque un jugador que juega al azar queda sostenido por el piso. El pasivo sigue cayendo siempre.
+- **Propuesta, sin aplicar:** la tasa de crisis de las políticas serias está en rango, así que no hace falta ajustar. Si se quisiera que jugar mal vuelva a costar el cargo, la palanca es `crisis_margen_sobre_piso`; pero con un margen de 2 el codicioso sube a ≈ 31 % (medición del 27-nov) y rompe su techo, así que ese ajuste exigiría tocar también la luna de miel o el piso. Recomendación: dejar el 20 % tal como está y revisar el azar con jugadores reales en la prueba cerrada.
+
