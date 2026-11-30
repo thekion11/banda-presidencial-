@@ -10,7 +10,7 @@ concurrency:
 jobs:
   pruebas:
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # 20 + la regresión visual (3 tamaños de ventana, unos 4 min)
+    timeout-minutes: 45  # la corrida verde de d4c4ae5 tardó 25,4 min (pruebas 13,9 + fuzz 2,6 + 7,8) y con la CI cargada pasa de 30; 45 deja margen para la regresión visual y los fuzz nuevos
     env:
       GODOT_VERSION: "4.7.2-stable"
     steps:
@@ -100,6 +100,8 @@ jobs:
           fz tests/fuzz_partida_completa.gd -- 8100 1
           fz tests/fuzz_piso_luna.gd -- 8 4400 40
           fz tests/fuzz_ui_total.gd -- 600 7300
+          fz tests/fuzz_intermedias.gd -- 24 8800
+          fz tests/fuzz_partido_antiguo.gd -- 40 9100
       - name: "Regresión visual con ventana real (no bloqueante; guía en docs/CONTRIBUIR.md)"
         continue-on-error: true
         run: |
