@@ -21,4 +21,4 @@
 
 **Costo para el resto.** Agregar cartas cambia `data/` y, por tanto, la huella y los oros (D17: congelar `data/` en la prueba cerrada; esta ampliación debe entrar antes del congelamiento). Se regeneran los oros documentando el motivo, se avisa a Visual (categorías ya existentes: sin arte nuevo salvo que quiera ilustraciones) y a Búsqueda (fuzz de las cartas nuevas).
 
-**Actualización 30-nov-2026 (D27):** `plan_refinacion_cobre`, `plan_litio_baterias` y `plan_hidrogeno_enap` exigen ahora ley de quórum calificado (Art. 19 N° 21 inc. 2; ver `DECISIONES.md` §BX).
+**Actualización 30-nov-2026 (D27):** `plan_refinacion_cobre`, `plan_litio_baterias` y `plan_hidrogeno_enap` exigen ahora ley de quórum calificado (Art. 19 N° 21 inc. 2; ver `DECISIONES.md` §BZ).
