@@ -70,13 +70,16 @@ func _ofi(id: String, ronda: int, ruido: float) -> float:
 	var e := m.estado
 	var c := _cfg()
 	var eps := VotoRegional.ruido(e.semilla, e.ciclo, ronda, id, ruido)
-	return clampf(maxf(float(e.aprobacion_regional[id]) + float(c["sesgo"]) + eps, m.regiones.piso_de(id)), 0.0, float(_cfg()["tope_voto"]))
+	var nac := e.ind("aprobacion") - float(c["voto_neutro"])  # la aprobación nacional (positiva o negativa) arrastra el voto de todas las regiones
+	var ayuda := float(c["peso_aprobacion_nacional"]) * nac + (float(c["bono_aprobacion_positiva"]) if nac > 0.0 else 0.0)
+	return clampf(maxf(float(e.aprobacion_regional[id]) + ayuda + float(c["sesgo"]) + eps, m.regiones.piso_de(id)), 0.0, float(c["tope_voto"]))
 
 
 func _primera(f: Dictionary) -> void:
 	var c := _cfg()
 	var e := m.estado
 	m.regiones.refrescar_pisos()
+	var aprobacion := e.ind("aprobacion")  # la que ven los votantes al cerrar la semana, antes de los efectos de la elección
 	var k := float(c["exponente_alcaldias"])
 	var filas: Array[Dictionary] = []
 	var alc_ofi := 0
@@ -99,7 +102,7 @@ func _primera(f: Dictionary) -> void:
 		alc_tot += total
 	var frac := float(alc_ofi) / float(alc_tot)
 	var veredicto := "ganada" if frac >= float(c["umbral_ganada"]) else ("castigo" if frac <= float(c["umbral_castigo"]) else "empate")
-	var res := {"fecha_iso": String(f["fecha"]), "vuelta": 1, "regiones": filas, "alcaldias_oficialismo": alc_ofi, "alcaldias_total": alc_tot, "veredicto": veredicto, "efectos": []}
+	var res := {"fecha_iso": String(f["fecha"]), "vuelta": 1, "turno": e.turno_actual, "aprobacion_nacional": aprobacion, "regiones": filas, "alcaldias_oficialismo": alc_ofi, "alcaldias_total": alc_tot, "veredicto": veredicto, "efectos": []}
 	_contar(res)
 	res["segunda_pendiente"] = int(res["gobernadores_en_segunda"]) > 0
 	e.intermedias = res
@@ -175,6 +178,8 @@ func _segunda(f: Dictionary) -> void:
 		fila["segunda"] = {"oficialismo": ofi, "oposicion": tope - ofi, "ganador": ganador}
 		fila["gobernador"] = ganador
 	res["vuelta"] = 2
+	res["turno"] = m.estado.turno_actual
+	res["aprobacion_nacional"] = m.estado.ind("aprobacion")
 	res["fecha_iso"] = String(f["fecha_segunda"])
 	res["segunda_pendiente"] = false
 	_contar(res)
