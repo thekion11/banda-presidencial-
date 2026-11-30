@@ -263,6 +263,14 @@ func _correr() -> void:
 	Movimiento.forzado = 0
 	root.content_scale_size = Vector2i(390, 844)
 	await _cuadros(1)
+	# escenas de TV: la insignia EN VIVO / FRANJA ELECTORAL (y = 14 a 36 bajo la muesca) no tapa la cabecera del evento
+	for evtv: Dictionary in [{"id": "evt_tv", "titulo": "Entrevista en televisión abierta", "hora": "21:00", "descripcion": "x", "efectos": [], "escena": {"nombre": "Entrevista en televisión abierta", "ronda": 1, "rondas": 2}, "opciones": [{"texto": "a"}]}, {"id": "evt_camp_franja1", "titulo": "Franja", "hora": "20:30", "descripcion": "x", "efectos": [], "opciones": [{"texto": "a"}]}]:
+		var ovtv: Control = OverlaysDia.evento(evtv, func() -> void: pass, {}, 3, func(_i: int) -> void: pass)
+		root.add_child(ovtv)
+		await _cuadros(2)
+		var cabs: Array = ovtv.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.ends_with("DÍA 3"))
+		_check(not cabs.is_empty() and cabs[0].get_global_rect().position.y >= Tema.margen_superior() + 36.0, "TV «%s»: la cabecera queda bajo la insignia (%s)" % [String(evtv["id"]), cabs[0].get_global_rect() if not cabs.is_empty() else "sin cabecera"])
+		ovtv.queue_free()
 	# fin del mandato: el puntaje en pantalla es el del motor y los hitos no usan punto decimal
 	for h in motor.mandato.hitos(1000):
 		_check(_decimal.search(String(h["texto"])) == null, "hito con punto decimal: «%s»" % String(h["texto"]))

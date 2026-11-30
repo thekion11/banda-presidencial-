@@ -74,13 +74,13 @@ func _draw() -> void:
 	var vivo := "FRANJA ELECTORAL" if tipo == "franja" else ("AL AIRE" if _radio() else "EN VIVO")  # insignia que late
 	var f := Tema.fuente_titulo()
 	var ancho := f.get_string_size(vivo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 26.0
-	var r := Rect2(16.0, 14.0, ancho, 22.0)
+	var r := Rect2(16.0, Tema.margen_superior() + 14.0, ancho, 22.0)  # bajo la muesca del teléfono, como el texto
 	draw_style_box(Tema.caja(Tema.ROJO, 6), r)
 	var a: float = 0.55 + 0.45 * sin(_t * 4.0) if Movimiento.activo() else 1.0
 	draw_circle(r.position + Vector2(10.0, 11.0), 4.0, Color(Tema.CREMA, a))
 	draw_string(f, r.position + Vector2(18.0, 15.5), vivo, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO)
 	for k in range(rondas):  # puntos de ronda a la derecha
-		var p := Vector2(w - 22.0 - 16.0 * float(rondas - 1 - k), 25.0)
+		var p := Vector2(w - 22.0 - 16.0 * float(rondas - 1 - k), r.get_center().y)
 		if k < ronda:
 			draw_circle(p, 5.0, Tema.ORO)
 		else:
