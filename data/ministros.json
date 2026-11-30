@@ -13,7 +13,9 @@
     "perfil": {
       "eco": 0.32,
       "inst": 1.0
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_exteriores",
@@ -29,7 +31,9 @@
     "perfil": {
       "eco": -0.54,
       "inst": -0.53
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Se inclina por un Estado más presente y le gusta romper moldes."
   },
   {
     "id": "min_defensa",
@@ -45,7 +49,9 @@
     "perfil": {
       "eco": -0.99,
       "inst": -0.74
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Se inclina por un Estado más presente y le gusta romper moldes."
   },
   {
     "id": "min_hacienda",
@@ -61,7 +67,9 @@
     "perfil": {
       "eco": 0.81,
       "inst": 0.78
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_segegob",
@@ -77,7 +85,9 @@
     "perfil": {
       "eco": -0.75,
       "inst": 0.42
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_economia",
@@ -93,7 +103,9 @@
     "perfil": {
       "eco": -0.17,
       "inst": 0.54
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_social",
@@ -109,7 +121,9 @@
     "perfil": {
       "eco": 0.49,
       "inst": -0.18
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Confía más en el mercado y la inversión y es pragmático con las reglas."
   },
   {
     "id": "min_educacion",
@@ -128,7 +142,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_justicia",
@@ -144,7 +160,9 @@
     "perfil": {
       "eco": -0.98,
       "inst": 0.76
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Pelea por cárceles, tribunales y derechos humanos. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_trabajo",
@@ -160,7 +178,9 @@
     "perfil": {
       "eco": -0.26,
       "inst": -0.1
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
   },
   {
     "id": "min_obras",
@@ -179,7 +199,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_salud",
@@ -195,7 +217,9 @@
     "perfil": {
       "eco": -0.82,
       "inst": -0.19
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Ve las listas de espera, los hospitales y los consultorios. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_vivienda",
@@ -211,7 +235,9 @@
     "perfil": {
       "eco": 0.87,
       "inst": 0.24
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Confía más en el mercado y la inversión y es pragmático con las reglas."
   },
   {
     "id": "min_agricultura",
@@ -227,7 +253,9 @@
     "perfil": {
       "eco": -0.57,
       "inst": 0.96
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_mineria",
@@ -243,7 +271,9 @@
     "perfil": {
       "eco": -0.14,
       "inst": -0.16
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
   },
   {
     "id": "min_transportes",
@@ -259,7 +289,9 @@
     "perfil": {
       "eco": 0.11,
       "inst": 0.86
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_bienes",
@@ -275,7 +307,9 @@
     "perfil": {
       "eco": -0.98,
       "inst": 0.11
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_energia",
@@ -291,7 +325,9 @@
     "perfil": {
       "eco": -0.08,
       "inst": 0.48
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_ambiente",
@@ -307,7 +343,9 @@
     "perfil": {
       "eco": 0.82,
       "inst": 0.81
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_segpres",
@@ -326,7 +364,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_deporte",
@@ -342,7 +382,9 @@
     "perfil": {
       "eco": -0.54,
       "inst": 0.16
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_mujer",
@@ -358,7 +400,9 @@
     "perfil": {
       "eco": -0.05,
       "inst": 0.82
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_cultura",
@@ -374,7 +418,9 @@
     "perfil": {
       "eco": -0.43,
       "inst": -0.43
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Se inclina por un Estado más presente y le gusta romper moldes."
   },
   {
     "id": "min_ciencia",
@@ -393,7 +439,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_seguridad",
@@ -409,7 +457,9 @@
     "perfil": {
       "eco": -0.67,
       "inst": 0.32
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_interior_b",
@@ -425,7 +475,9 @@
     "perfil": {
       "eco": -0.75,
       "inst": -0.39
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Se inclina por un Estado más presente y le gusta romper moldes."
   },
   {
     "id": "min_interior_c",
@@ -441,7 +493,9 @@
     "perfil": {
       "eco": 0.34,
       "inst": 0.38
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Su desvelo es el orden público y la relación con regiones y municipios. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_exteriores_b",
@@ -460,7 +514,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
   },
   {
     "id": "min_exteriores_c",
@@ -479,7 +535,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Mira el mundo: tratados, vecinos y la imagen del país afuera. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
   },
   {
     "id": "min_defensa_b",
@@ -498,7 +556,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_defensa_c",
@@ -514,7 +574,9 @@
     "perfil": {
       "eco": -0.22,
       "inst": 0.54
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Lleva las Fuerzas Armadas, la frontera y los presupuestos de equipamiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_hacienda_b",
@@ -533,7 +595,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_hacienda_c",
@@ -549,7 +613,9 @@
     "perfil": {
       "eco": 0.85,
       "inst": 0.56
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Cuida la caja fiscal y negocia cada peso con el Congreso. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_segegob_b",
@@ -568,7 +634,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
   },
   {
     "id": "min_segegob_c",
@@ -584,7 +652,9 @@
     "perfil": {
       "eco": 0.07,
       "inst": 0.63
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Vive de la conversación pública: vocería, encuestas y el relato del gobierno. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_economia_b",
@@ -603,7 +673,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_economia_c",
@@ -619,7 +691,9 @@
     "perfil": {
       "eco": -0.75,
       "inst": -0.44
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Se ocupa de las pymes, el crecimiento y el empleo formal. Se inclina por un Estado más presente y le gusta romper moldes."
   },
   {
     "id": "min_social_b",
@@ -635,7 +709,9 @@
     "perfil": {
       "eco": -0.15,
       "inst": 0.82
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_social_c",
@@ -651,7 +727,9 @@
     "perfil": {
       "eco": 0.17,
       "inst": 0.67
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Atiende a las familias vulnerables y revisa que los beneficios lleguen. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_educacion_b",
@@ -667,7 +745,9 @@
     "perfil": {
       "eco": 0.24,
       "inst": 0.04
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
   },
   {
     "id": "min_educacion_c",
@@ -683,7 +763,9 @@
     "perfil": {
       "eco": -0.65,
       "inst": 0.12
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Se juega en las salas de clases, la gratuidad y la calidad. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_justicia_b",
@@ -702,7 +784,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Pelea por cárceles, tribunales y derechos humanos. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
   },
   {
     "id": "min_justicia_c",
@@ -718,7 +802,9 @@
     "perfil": {
       "eco": -0.44,
       "inst": 0.96
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Pelea por cárceles, tribunales y derechos humanos. Se inclina por un Estado más presente y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_trabajo_b",
@@ -734,7 +820,9 @@
     "perfil": {
       "eco": 0.57,
       "inst": -0.74
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Confía más en el mercado y la inversión y le gusta romper moldes."
   },
   {
     "id": "min_trabajo_c",
@@ -753,7 +841,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Habla con sindicatos, empresarios y con quienes esperan su pensión. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
   },
   {
     "id": "min_obras_b",
@@ -769,7 +859,9 @@
     "perfil": {
       "eco": -0.51,
       "inst": -0.74
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Se inclina por un Estado más presente y le gusta romper moldes."
   },
   {
     "id": "min_obras_c",
@@ -785,7 +877,9 @@
     "perfil": {
       "eco": 0.98,
       "inst": -0.81
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Piensa en hormigón: carreteras, embalses y concesiones. Confía más en el mercado y la inversión y le gusta romper moldes."
   },
   {
     "id": "min_salud_b",
@@ -804,7 +898,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Ve las listas de espera, los hospitales y los consultorios. Confía más en el mercado y la inversión y es pragmático con las reglas."
   },
   {
     "id": "min_salud_c",
@@ -820,7 +916,9 @@
     "perfil": {
       "eco": -0.33,
       "inst": -0.29
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Ve las listas de espera, los hospitales y los consultorios. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
   },
   {
     "id": "min_vivienda_b",
@@ -839,7 +937,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_vivienda_c",
@@ -855,7 +955,9 @@
     "perfil": {
       "eco": 0.57,
       "inst": 0.58
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Mide su gestión en viviendas entregadas y barrios recuperados. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_agricultura_b",
@@ -871,7 +973,9 @@
     "perfil": {
       "eco": -0.14,
       "inst": -0.51
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
   },
   {
     "id": "min_agricultura_c",
@@ -890,7 +994,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Se mueve entre el campo, el riego y el precio de la fruta. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_mineria_b",
@@ -906,7 +1012,9 @@
     "perfil": {
       "eco": -0.42,
       "inst": -0.15
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_mineria_c",
@@ -922,7 +1030,9 @@
     "perfil": {
       "eco": -0.02,
       "inst": 0.53
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Sabe que el cobre y el litio pagan buena parte de la fiesta. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_transportes_b",
@@ -938,7 +1048,9 @@
     "perfil": {
       "eco": 0.6,
       "inst": -0.67
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Confía más en el mercado y la inversión y le gusta romper moldes."
   },
   {
     "id": "min_transportes_c",
@@ -954,7 +1066,9 @@
     "perfil": {
       "eco": -0.77,
       "inst": -0.2
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Se juega el día a día: metro, buses, trenes y la conectividad. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_bienes_b",
@@ -970,7 +1084,9 @@
     "perfil": {
       "eco": -0.75,
       "inst": 0.32
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_bienes_c",
@@ -989,7 +1105,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Administra el territorio fiscal, los terrenos ociosos y las costas. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_energia_b",
@@ -1005,7 +1123,9 @@
     "perfil": {
       "eco": 0.17,
       "inst": 0.27
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
   },
   {
     "id": "min_energia_c",
@@ -1024,7 +1144,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Vigila los precios de la luz, las renovables y el abastecimiento. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_ambiente_b",
@@ -1040,7 +1162,9 @@
     "perfil": {
       "eco": -0.08,
       "inst": 0.74
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_ambiente_c",
@@ -1056,7 +1180,9 @@
     "perfil": {
       "eco": -0.81,
       "inst": -0.62
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Equilibra la protección de la naturaleza con los proyectos de inversión. Se inclina por un Estado más presente y le gusta romper moldes."
   },
   {
     "id": "min_segpres_b",
@@ -1072,7 +1198,9 @@
     "perfil": {
       "eco": -0.25,
       "inst": -0.12
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
   },
   {
     "id": "min_segpres_c",
@@ -1088,7 +1216,9 @@
     "perfil": {
       "eco": -0.46,
       "inst": -0.15
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Es el motor legislativo: calendario, urgencias y votos en el Congreso. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_deporte_b",
@@ -1104,7 +1234,9 @@
     "perfil": {
       "eco": -0.04,
       "inst": -0.74
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
   },
   {
     "id": "min_deporte_c",
@@ -1120,7 +1252,9 @@
     "perfil": {
       "eco": 0.76,
       "inst": -0.56
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Reparte canchas y alegrías: el deporte formativo y los eventos. Confía más en el mercado y la inversión y le gusta romper moldes."
   },
   {
     "id": "min_mujer_b",
@@ -1136,7 +1270,9 @@
     "perfil": {
       "eco": 0.8,
       "inst": 0.12
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Confía más en el mercado y la inversión y es pragmático con las reglas."
   },
   {
     "id": "min_mujer_c",
@@ -1152,7 +1288,9 @@
     "perfil": {
       "eco": -0.31,
       "inst": -0.84
-    }
+    },
+    "frase": "Baja la tensión antes de que explote.",
+    "bio": "Empuja la agenda de igualdad, cuidados y violencia de género. Busca un punto medio entre Estado y mercado y le gusta romper moldes."
   },
   {
     "id": "min_cultura_b",
@@ -1171,7 +1309,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Busca un punto medio entre Estado y mercado y respeta las instituciones al pie de la letra."
   },
   {
     "id": "min_cultura_c",
@@ -1187,7 +1327,9 @@
     "perfil": {
       "eco": 0.66,
       "inst": -0.74
-    }
+    },
+    "frase": "Conoce los pasillos del Congreso.",
+    "bio": "Defiende el patrimonio, las artes y las industrias creativas. Confía más en el mercado y la inversión y le gusta romper moldes."
   },
   {
     "id": "min_ciencia_b",
@@ -1203,7 +1345,9 @@
     "perfil": {
       "eco": -0.52,
       "inst": 0.29
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Se inclina por un Estado más presente y es pragmático con las reglas."
   },
   {
     "id": "min_ciencia_c",
@@ -1219,7 +1363,9 @@
     "perfil": {
       "eco": 0.02,
       "inst": 0.31
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Apuesta a la investigación, los datos y la innovación aplicada. Busca un punto medio entre Estado y mercado y es pragmático con las reglas."
   },
   {
     "id": "min_seguridad_b",
@@ -1238,7 +1384,9 @@
     },
     "retrato": {
       "canas": true
-    }
+    },
+    "frase": "Prefiere los números a los discursos.",
+    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Confía más en el mercado y la inversión y es pragmático con las reglas."
   },
   {
     "id": "min_seguridad_c",
@@ -1254,6 +1402,8 @@
     "perfil": {
       "eco": 0.53,
       "inst": 0.47
-    }
+    },
+    "frase": "Gana la conversación pública.",
+    "bio": "Enfrenta el crimen organizado, las policías y el miedo en las calles. Confía más en el mercado y la inversión y respeta las instituciones al pie de la letra."
   }
 ]

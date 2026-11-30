@@ -7299,8 +7299,8 @@
       }
     ],
     "requisitos": {
-      "ley": "ley_simple",
-      "quorum": "ley_simple"
+      "ley": "quorum_calificado",
+      "quorum": "quorum_calificado"
     },
     "corrector": null,
     "abre_propuesta_comite": null,
@@ -7357,8 +7357,8 @@
       }
     ],
     "requisitos": {
-      "ley": "ley_simple",
-      "quorum": "ley_simple"
+      "ley": "quorum_calificado",
+      "quorum": "quorum_calificado"
     },
     "corrector": null,
     "abre_propuesta_comite": null,
@@ -7415,8 +7415,8 @@
       }
     ],
     "requisitos": {
-      "ley": "ley_simple",
-      "quorum": "ley_simple"
+      "ley": "quorum_calificado",
+      "quorum": "quorum_calificado"
     },
     "corrector": null,
     "abre_propuesta_comite": null,
