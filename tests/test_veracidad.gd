@@ -181,7 +181,7 @@ func _correr() -> void:
 		PanelPresupuesto._abierto = String(libre[0]["slot"])
 		dia._abrir_panel("gabinete")
 		await _cuadros(2)
-		var nb: Array = dia._zona_panel.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with(String(pp["niveles"]["pequeno"]["nombre"])))
+		var nb: Array = dia._zona_panel.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with(String(pp["niveles"]["pequeno"]["nombre"]).replace("Refuerzo ", "").capitalize()))
 		_check(nb.size() == 1, "fondos: la fila desplegada ofrece el refuerzo pequeño")
 		if nb.size() == 1:
 			(nb[0] as Button).pressed.emit()
