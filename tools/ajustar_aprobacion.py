@@ -16,7 +16,7 @@ LOCALES = {"obras", "vivienda", "transportes", "descentralizacion", "comite"}  #
 MIXTAS = {"salud", "educacion", "energia", "medioambiente", "economia", "social"}  # nacionales (leyes, reformas) salvo que el título sea local
 PALABRAS_LOCALES = ("hospital", "liceo", "escuela", "jardin", "jardín", "consultorio", "cesfam", "regional", "local", "ruta", "puente", "embalse", "camino", "barrio", "parque", "planta", "territorial", "comuna", "municip")
 SIN_APROBACION = {"politica", "hacienda", "descentralizacion", "oposicion"}
-TOPE_NAC, TOPE_REG, ESC_REG, MIN_NUEVO = 4.0, 6.0, 1.6, 0.3
+TOPE_NAC, TOPE_REG, ESC_REG, MIN_NUEVO = 3.0, 6.0, 1.3, 0.3
 
 
 def r1(x):
