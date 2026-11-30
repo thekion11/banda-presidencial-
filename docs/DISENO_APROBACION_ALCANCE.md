@@ -16,3 +16,12 @@ Todo efecto de aprobación es `{ind: "aprobacion", delta}` sin alcance. `MotorEf
 
 ## Riesgos
 Las cartas regionales rinden poco en la aprobación nacional si se juegan en regiones chicas (la RM pesa 40 %): hay que cuidar que no haya una jugada «siempre mejor»; el balance puede mover algo la dificultad (por eso la medición antes y después).
+
+## Implementado (30-nov-2026, autorizado por el usuario: «si descongela las cartas»)
+- Motor: `MotorEfectos.aplicar_efecto` lee `alcance`; una jugada regional sin región elegida va a la región de mayor potencial (`Regiones.mayor_potencial`: población × aprobación que falta). La obra conserva el alcance al inaugurarse.
+- **Campo `campana`** (decisión de diseño): cada efecto de aprobación guarda su valor original para la campaña, que sigue sumando ese valor; el alcance y los tamaños nuevos solo rigen en el gobierno. Sin esto, cambiar los tamaños movía también las elecciones (hacía ganar de más).
+- Datos (generador `tools/ajustar_aprobacion.py`, 277 efectos con alcance y 20 cartas de política, hacienda, descentralización y oposición con efecto de aprobación nuevo): nacionales acotados a ±4 y regionales ×2,2 acotados a ±7.
+- Regla: regional = obras, vivienda, transportes, descentralización, comité y cartas con obra, y las de salud, educación, energía, medioambiente, economía y social con título local (hospital, liceo, ruta, embalse, etc.); nacional = el resto.
+- Balance (100 partidas por celda, base contra final): elecciones ganadas casi iguales (humano normal 78/78, codicioso normal 92/93, completo normal 92/93, difíciles 35/33, 21/19); crisis del gobierno: humano fácil 6 → 3, normal 7 → 4; codicioso fácil 13 → 16, normal 15 → 18, difícil 2 → 5; completo 0 → 0; aprobación media del gobierno 27–29 → 26–28 (completo 53–55 → 55–58). Dentro del margen de error. Se probaron antes cuatro escalas más; la primera (regional ×1,6, tope nacional 1,5, destino sin región = menor aprobación) disparó la crisis (humano 6 % → 78 %).
+- Pruebas: `tests/test_alcance_aprobacion.gd`.
+
