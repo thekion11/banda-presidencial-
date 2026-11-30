@@ -41,6 +41,14 @@
         "type": "number",
         "minimum": 0,
         "maximum": 1
+      },
+      "frase": {
+        "type": "string",
+        "maxLength": 90
+      },
+      "bio": {
+        "type": "string",
+        "maxLength": 200
       }
     }
   }
