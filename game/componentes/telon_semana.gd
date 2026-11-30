@@ -155,6 +155,9 @@ func _fila(nombre: String, a: float, d: float, invertido: bool) -> Control:
 	var n := Tema.etiqueta_corta(nombre, 14, Tema.TEXTO, false, 600)
 	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(n)
+	var previo := Tema.etiqueta_corta("%d →" % roundi(a), 13, Tema.TEXTO_SUAVE)  # «100 → 99»: de dónde partía al cerrar la semana (pedido del usuario)
+	previo.set_meta("previo", roundi(a))
+	h.add_child(previo)
 	var v := Tema.etiqueta_corta("", 20, Tema.TEXTO, true)
 	Movimiento.contar(v, roundf(d), func(x: float) -> String: return str(roundi(x)), roundf(a), 0.9, 0.45)
 	h.add_child(v)
