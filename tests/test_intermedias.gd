@@ -62,6 +62,7 @@ func _init() -> void:
 		if antes == t1 and m.estado.etapa == "gobierno":
 			_check(int(r["vuelta"]) >= 1 and (r["regiones"] as Array).size() == 16, "primera vuelta: 16 regiones")
 			visto["v1"] = r.duplicate(true)
+			_check(int(r["turno"]) == t1 and absf(float(r["aprobacion_nacional"]) - apr_antes) < 25.0, "el resultado trae la semana en que se resolvió y la aprobación nacional")
 			_check(int(r["alcaldias_total"]) == 345 and int(r["alcaldias_oficialismo"]) <= 345, "alcaldías dentro de 345")
 			var gs := 0
 			for f in r["regiones"]:
@@ -83,6 +84,28 @@ func _init() -> void:
 			visto["v2"] = true
 	_check(visto.has("v1"), "ocurrió la primera vuelta")
 	_check(m.intermedias.proxima().is_empty(), "después de las votaciones no queda ninguna")
+	# la aprobación positiva ayuda: con más aprobación nacional el voto del oficialismo es mayor y nunca baja
+	var apr0 := m.estado.ind("aprobacion")
+	m.estado.indicadores["aprobacion"] = 70.0
+	var alto: float = m.intermedias._ofi("metropolitana", 11, 0.0)
+	m.estado.indicadores["aprobacion"] = 30.0
+	var bajo: float = m.intermedias._ofi("metropolitana", 11, 0.0)
+	_check(alto > bajo + 5.0, "más aprobación nacional, más voto del oficialismo (%.1f vs %.1f)" % [alto, bajo])
+	m.estado.indicadores["aprobacion"] = apr0
+	# la segunda votación de gobernador SÍ ocurre (en 2024 fueron 11 de 16 regiones): con aprobación media nadie llega al 40 % y con aprobación alta el oficialismo gana en primera vuelta
+	var fila_f: Dictionary = c["elecciones"][0]
+	for caso in [{"apr": 40.0, "seg_min": 12, "ofi_max": 0}, {"apr": 70.0, "seg_min": 0, "ofi_min": 12}]:
+		var m3 := _gobierno(datos, 5000 + sem - 1, "codicioso")
+		for id in m3.estado.aprobacion_regional:
+			m3.estado.aprobacion_regional[id] = float(caso["apr"])
+		m3.estado.indicadores["aprobacion"] = float(caso["apr"])
+		m3.intermedias._primera(fila_f)
+		var r3 := m3.intermedias.resultado()
+		_check(int(r3["gobernadores_total"]) == 16, "gobernadores_total = 16")
+		if caso.has("seg_min"):
+			_check(int(r3["gobernadores_en_segunda"]) >= int(caso["seg_min"]), "con aprobación %.0f hay segundas votaciones (%d de 16)" % [caso["apr"], r3["gobernadores_en_segunda"]])
+		if caso.has("ofi_min"):
+			_check(int(r3["gobernadores_oficialismo"]) >= int(caso["ofi_min"]), "con aprobación %.0f el oficialismo gana gobernaciones en primera vuelta (%d de 16)" % [caso["apr"], r3["gobernadores_oficialismo"]])
 	# determinismo: misma semilla y mismas entradas -> mismo resultado
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(datos["huella"] if datos.has("huella") else "")))
 	var m2 := Partida.reproducir(datos, g)
