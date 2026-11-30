@@ -15,7 +15,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       }
     ],
     "requisitos": {
@@ -37,7 +39,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "capital",
@@ -77,6 +81,12 @@
       {
         "ind": "cohesion",
         "delta": 1.0
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.4,
+        "alcance": "nacional",
+        "campana": 0.4
       }
     ],
     "requisitos": {
@@ -106,7 +116,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       }
     ],
     "requisitos": {
@@ -128,7 +140,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -168,7 +182,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "capital",
@@ -216,7 +232,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1.5
+        "delta": -1.5,
+        "alcance": "nacional",
+        "campana": -1.5
       }
     ],
     "requisitos": {
@@ -259,7 +277,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       }
     ],
     "requisitos": {
@@ -296,7 +316,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 3.0,
+        "alcance": "nacional",
+        "campana": 3.0
       },
       {
         "ind": "capital",
@@ -336,7 +358,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -367,7 +391,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "capital",
@@ -415,7 +441,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       }
     ],
     "requisitos": {
@@ -437,7 +465,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "cohesion",
@@ -484,7 +514,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -542,7 +574,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -2
+        "delta": -2.0,
+        "alcance": "nacional",
+        "campana": -2.0
       },
       {
         "ind": "fiscal",
@@ -582,7 +616,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "cohesion",
@@ -627,6 +663,12 @@
       {
         "ind": "riesgo_ejecucion",
         "delta": 1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       }
     ],
     "requisitos": {
@@ -657,6 +699,12 @@
       {
         "ind": "capital",
         "delta": -0.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": -0.3,
+        "alcance": "nacional",
+        "campana": -0.3
       }
     ],
     "requisitos": {
@@ -678,7 +726,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 3.0,
+        "alcance": "nacional",
+        "campana": 3.0
       },
       {
         "ind": "fiscal",
@@ -708,7 +758,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       },
       {
         "ind": "capital",
@@ -752,6 +804,12 @@
       {
         "ind": "cohesion",
         "delta": 1.0
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.3
       }
     ],
     "requisitos": {
@@ -787,7 +845,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "capital",
@@ -827,7 +887,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1.5
+        "delta": -1.5,
+        "alcance": "nacional",
+        "campana": -1.5
       },
       {
         "ind": "capital",
@@ -866,7 +928,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       }
     ],
     "requisitos": {
@@ -903,7 +967,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       }
     ],
     "requisitos": {
@@ -946,7 +1012,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       }
     ],
     "requisitos": {
@@ -972,7 +1040,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "capital",
@@ -1021,7 +1091,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -3
+        "delta": -3.0,
+        "alcance": "nacional",
+        "campana": -3.0
       },
       {
         "ind": "capital",
@@ -1070,7 +1142,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -2.5
+        "delta": -2.5,
+        "alcance": "nacional",
+        "campana": -2.5
       },
       {
         "ind": "cohesion",
@@ -1123,7 +1197,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 4.0
+        "delta": 4.0,
+        "alcance": "nacional",
+        "campana": 4.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -1171,7 +1247,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -1193,7 +1271,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -1257,7 +1337,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "capital",
@@ -1293,7 +1375,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "capital",
@@ -1331,7 +1415,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       }
     ],
     "requisitos": {
@@ -1367,7 +1453,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -1420,7 +1508,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "capital",
@@ -1461,7 +1551,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 3.0,
+        "alcance": "nacional",
+        "campana": 3.0
       },
       {
         "ind": "cohesion",
@@ -1497,7 +1589,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -1528,7 +1622,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -1571,7 +1667,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -1607,7 +1705,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "capital",
@@ -1647,7 +1747,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1.5
+        "delta": -1.5,
+        "alcance": "nacional",
+        "campana": -1.5
       },
       {
         "ind": "capital",
@@ -1691,7 +1793,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 4.0
+        "delta": 4.0,
+        "alcance": "nacional",
+        "campana": 4.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -1735,7 +1839,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -1774,6 +1880,12 @@
       {
         "ind": "riesgo_ejecucion",
         "delta": 0.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.7,
+        "alcance": "regional",
+        "campana": 0.3
       }
     ],
     "requisitos": {
@@ -1795,7 +1907,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "capital",
@@ -1840,6 +1954,12 @@
       {
         "ind": "capital",
         "delta": 1.0
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.9,
+        "alcance": "regional",
+        "campana": 0.4
       }
     ],
     "requisitos": {
@@ -1870,6 +1990,12 @@
       {
         "ind": "capital",
         "delta": -0.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.7,
+        "alcance": "regional",
+        "campana": 0.3
       }
     ],
     "requisitos": {
@@ -1891,7 +2017,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -1933,7 +2061,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -1976,7 +2106,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -2017,7 +2149,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -2054,7 +2188,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -2094,7 +2230,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -2137,7 +2275,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -2190,6 +2330,12 @@
       {
         "ind": "riesgo_ejecucion",
         "delta": 0.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.7,
+        "alcance": "regional",
+        "campana": 0.3
       }
     ],
     "requisitos": {
@@ -2220,7 +2366,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -2274,7 +2422,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 6.6,
+        "alcance": "regional",
+        "campana": 3.0
       },
       {
         "ind": "cohesion",
@@ -2318,7 +2468,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -2363,7 +2515,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 4.0
+        "delta": 4.0,
+        "alcance": "nacional",
+        "campana": 4.0
       },
       {
         "ind": "fiscal",
@@ -2403,7 +2557,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -2433,7 +2589,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 6.6,
+        "alcance": "regional",
+        "campana": 3.0
       },
       {
         "ind": "fiscal",
@@ -2463,7 +2621,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -2
+        "delta": -2.0,
+        "alcance": "nacional",
+        "campana": -2.0
       },
       {
         "ind": "fiscal",
@@ -2517,7 +2677,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -2565,7 +2727,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -2595,7 +2759,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -2634,7 +2800,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "cohesion",
@@ -2665,7 +2833,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -2722,7 +2892,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -2783,7 +2955,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "fiscal",
@@ -2822,7 +2996,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 4.5
+        "delta": 4.0,
+        "alcance": "nacional",
+        "campana": 4.5
       },
       {
         "ind": "fiscal",
@@ -2853,7 +3029,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -2883,7 +3061,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -2918,7 +3098,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "cohesion",
@@ -2958,7 +3140,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -2.2,
+        "alcance": "regional",
+        "campana": -1.0
       },
       {
         "ind": "cohesion",
@@ -3011,7 +3195,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -3041,7 +3227,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -2
+        "delta": -2.0,
+        "alcance": "nacional",
+        "campana": -2.0
       },
       {
         "ind": "fiscal",
@@ -3095,7 +3283,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 4.0
+        "delta": 4.0,
+        "alcance": "nacional",
+        "campana": 4.0
       },
       {
         "ind": "fiscal",
@@ -3135,7 +3325,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -3169,7 +3361,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "capital",
@@ -3214,7 +3408,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -3244,7 +3440,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -3284,7 +3482,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "capital",
@@ -3314,7 +3514,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "cohesion",
@@ -3344,7 +3546,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -3378,7 +3582,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 3.0,
+        "alcance": "nacional",
+        "campana": 3.0
       },
       {
         "ind": "fiscal",
@@ -3422,7 +3628,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -3457,7 +3665,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -3497,7 +3707,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -3527,7 +3739,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "fiscal",
@@ -3585,7 +3799,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 5
+        "delta": 4.0,
+        "alcance": "nacional",
+        "campana": 5.0
       },
       {
         "ind": "fiscal",
@@ -3615,7 +3831,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "cohesion",
@@ -3646,7 +3864,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -3680,7 +3900,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       },
       {
         "ind": "fiscal",
@@ -3723,7 +3945,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 4.0
+        "delta": 4.0,
+        "alcance": "nacional",
+        "campana": 4.0
       },
       {
         "ind": "fiscal",
@@ -3777,7 +4001,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -3803,7 +4029,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 3.0,
+        "alcance": "nacional",
+        "campana": 3.0
       },
       {
         "ind": "fiscal",
@@ -3848,7 +4076,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 3.0,
+        "alcance": "nacional",
+        "campana": 3.0
       },
       {
         "ind": "fiscal",
@@ -3874,7 +4104,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "cohesion",
@@ -3908,7 +4140,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "fiscal",
@@ -3947,7 +4181,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -3995,7 +4231,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -4039,7 +4277,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -4073,7 +4313,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "cohesion",
@@ -4117,7 +4359,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -4147,7 +4391,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 4.0
+        "delta": 7.0,
+        "alcance": "regional",
+        "campana": 4.0
       },
       {
         "ind": "fiscal",
@@ -4194,7 +4440,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -4239,7 +4487,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -4273,7 +4523,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 6.6,
+        "alcance": "regional",
+        "campana": 3.0
       },
       {
         "ind": "fiscal",
@@ -4307,7 +4559,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -4337,7 +4591,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "cohesion",
@@ -4381,7 +4637,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "cohesion",
@@ -4411,7 +4669,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -4455,7 +4715,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -4499,7 +4761,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "capital",
@@ -4538,7 +4802,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 4.0
+        "delta": 7.0,
+        "alcance": "regional",
+        "campana": 4.0
       },
       {
         "ind": "fiscal",
@@ -4582,7 +4848,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -4616,7 +4884,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -4659,7 +4929,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "capital",
@@ -4689,7 +4961,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -4734,7 +5008,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       },
       {
         "ind": "fiscal",
@@ -4787,7 +5063,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -4861,7 +5139,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -4912,7 +5192,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -4956,7 +5238,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -5024,7 +5308,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 4.0
+        "delta": 4.0,
+        "alcance": "nacional",
+        "campana": 4.0
       },
       {
         "ind": "cohesion",
@@ -5075,7 +5361,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "fiscal",
@@ -5111,7 +5399,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -5141,7 +5431,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       },
       {
         "ind": "fiscal",
@@ -5206,7 +5498,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -0.5,
+        "alcance": "nacional",
+        "campana": -0.5
       },
       {
         "ind": "cohesion",
@@ -5243,7 +5537,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -5304,7 +5600,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -5352,7 +5650,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -5374,7 +5674,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "fiscal",
@@ -5419,7 +5721,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 4.0
+        "delta": 4.0,
+        "alcance": "nacional",
+        "campana": 4.0
       },
       {
         "ind": "fiscal",
@@ -5460,7 +5764,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -5578,7 +5884,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -5608,7 +5916,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -5642,7 +5952,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -5695,7 +6007,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -5739,7 +6053,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -5792,7 +6108,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -5827,7 +6145,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -5858,7 +6178,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -5892,7 +6214,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -5965,7 +6289,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
       },
       {
         "ind": "capital",
@@ -5996,7 +6322,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "capital",
@@ -6045,7 +6373,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1.5
+        "delta": -1.5,
+        "alcance": "nacional",
+        "campana": -1.5
       },
       {
         "ind": "capital",
@@ -6072,7 +6402,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -6125,7 +6457,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -6182,7 +6516,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -6222,7 +6558,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0
+        "delta": 6.6,
+        "alcance": "regional",
+        "campana": 3.0
       },
       {
         "ind": "fiscal",
@@ -6252,7 +6590,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -6286,7 +6626,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -6334,7 +6676,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -6364,7 +6708,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -2
+        "delta": -4.4,
+        "alcance": "regional",
+        "campana": -2.0
       },
       {
         "ind": "fiscal",
@@ -6409,7 +6755,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -6456,7 +6804,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -2.2,
+        "alcance": "regional",
+        "campana": -1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -6487,7 +6837,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -6538,7 +6890,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -6570,7 +6924,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -6604,7 +6960,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -6661,7 +7019,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "fiscal",
@@ -6695,7 +7055,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.5
+        "delta": 5.5,
+        "alcance": "regional",
+        "campana": 2.5
       },
       {
         "ind": "fiscal",
@@ -6725,7 +7087,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "fiscal",
@@ -6773,7 +7137,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -6803,7 +7169,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "cohesion",
@@ -6846,7 +7214,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -6884,7 +7254,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -1.1,
+        "alcance": "regional",
+        "campana": -0.5
       },
       {
         "ind": "riesgo_ejecucion",
@@ -6933,7 +7305,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.5
+        "delta": -1.1,
+        "alcance": "regional",
+        "campana": -0.5
       }
     ],
     "requisitos": {
@@ -6956,7 +7330,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "cohesion",
@@ -6986,7 +7362,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.0
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -7029,7 +7407,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 2.0
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
       },
       {
         "ind": "cohesion",
@@ -7071,7 +7451,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -7121,7 +7503,9 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3
+        "delta": 3.0,
+        "alcance": "nacional",
+        "campana": 3.0
       },
       {
         "ind": "capital",
@@ -7180,6 +7564,12 @@
       {
         "ind": "capital",
         "delta": -1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.5
       }
     ],
     "requisitos": {
@@ -7238,6 +7628,12 @@
       {
         "ind": "fiscal",
         "delta": 2
+      },
+      {
+        "ind": "aprobacion",
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       }
     ],
     "requisitos": {
@@ -7295,7 +7691,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -7353,7 +7751,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -7411,7 +7811,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -7581,7 +7983,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "riesgo_ejecucion",
@@ -7747,7 +8151,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1
+        "delta": -1.0,
+        "alcance": "nacional",
+        "campana": -1.0
       },
       {
         "ind": "capital",
@@ -7809,7 +8215,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       }
     ],
     "requisitos": {
@@ -7921,7 +8329,9 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
       }
     ],
     "requisitos": {

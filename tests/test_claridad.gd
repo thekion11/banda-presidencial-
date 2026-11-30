@@ -191,7 +191,7 @@ func _correr() -> void:
 		if not rm.is_empty():
 			(rm[0] as Button).pressed.emit()
 			await process_frame
-			_check(ps.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.begins_with("SECTRA no publica") and l.text.contains("Metro")), "la Metropolitana explica que su transporte se trabaja en el Comité")
+			_check(ps.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains("Batuco")), "la Metropolitana muestra sus proyectos (EFE y MTT, 30-nov-2026)")
 		ps.free()
 	var plan: Array = Datos.cargar_todo()["cartas"].filter(func(c: Dictionary) -> bool: return String(c["id"]) == "plan_afp_estatal")
 	if not plan.is_empty():  # cartas del Plan Estratégico (27-nov): texto propio y cifras rotuladas como ilustrativas

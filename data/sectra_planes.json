@@ -1,8 +1,8 @@
 {
  "fuente": "fuentes.json#sectra_planes",
- "fecha_corte": "2026-11-23",
+ "fecha_corte": "2026-11-30",
  "unidad_inversion": "UF",
- "nota": "Datos de SECTRA (Programa de Vialidad y Transporte Urbano, MTT). La Región Metropolitana de Santiago no publica contenido en el sitio.",
+ "nota": "Datos de SECTRA (Programa de Vialidad y Transporte Urbano, MTT). La página de la Región Metropolitana no publica proyectos: se completó con EFE y MTT (ver nota de la ciudad). La Región de Aysén se completó el 30-nov-2026 con su página de SECTRA.",
  "ciudades": [
   {
    "id": "ancud-castro-y-quellon-2",
@@ -1185,12 +1185,70 @@
    "titulo": "Región de Aysén del General Carlos Ibáñez del Campo",
    "url": "https://www.sectra.gob.cl/plan-y-proyecto/region-de-aysen-del-general-carlos-ibanez-del-campo/",
    "modificado": "2026-02-27",
-   "plazo": null,
+   "plazo": "Sin información",
    "cartera_musd_uf": null,
    "poblacion": null,
    "hogares": null,
-   "proyectos": [],
-   "vacia": true
+   "proyectos": [
+    {
+     "nombre": "Par 12 de Octubre (NS) - Arturo Prat (SN)",
+     "inversion_uf": null,
+     "tir_pct": 12.5,
+     "mandante": "SERVIU",
+     "estado": "Ejecución terminada",
+     "descripcion": "Mejora la operación de los ejes considerados y el acceso a la ciudad, no modifica al trazado actual de ninguno de los ejes. El proyecto está orientado a dar preferencia al transporte público. (La página de SECTRA no indica la unidad de la inversión «17.72»: no se usa como dato.)"
+    },
+    {
+     "nombre": "Prolongación Doble Calzada Av. Baquedano",
+     "inversion_uf": 359081.0,
+     "tir_pct": 6.1,
+     "mandante": "MOP",
+     "estado": "Diseño terminado",
+     "descripcion": "El proyecto consolida un sistema vial que bordea la ciudad por el norte prolongando el perfil de doble calzada de Av. Baquedano entre Victoria y Escuela Agrícola."
+    },
+    {
+     "nombre": "Prolongación Los Pilcheros",
+     "inversion_uf": 38599.0,
+     "tir_pct": 12.5,
+     "mandante": "MTT",
+     "estado": "Perfil terminado",
+     "descripcion": "El proyecto conecta al Sector Nororiente con el centro de la ciudad prolongando el eje Los Pilcheros entre Av. Baquedano y Héctor Monreal. Con un perfil de una pista por sentido."
+    },
+    {
+     "nombre": "Prolongación Héctor Monreal",
+     "inversion_uf": 77119.0,
+     "tir_pct": 12.5,
+     "mandante": "MTT",
+     "estado": "Perfil terminado",
+     "descripcion": "El proyecto comunica al Sector Nororiente con el área central de la ciudad. Se desarrolla entre Brasil y Canal Darwin y considera un perfil con calzada bidireccional de 7 metros."
+    },
+    {
+     "nombre": "Par Ignacio Serrano (NS) - Sargento Aldea (SN)",
+     "inversion_uf": 18562.0,
+     "tir_pct": 12.5,
+     "mandante": "SERVIU",
+     "estado": "Ejecución terminada",
+     "descripcion": "Se genera este par vial para mejorar la conectividad entre Av. Baquedano y Los Coigües. Ignacio Serrano operaría en sentido norte-sur y Sargento Aldea a la inversa"
+    },
+    {
+     "nombre": "Par Bilbao (OP)- Pdte. Errázuriz (PO), entre Magallanes y Victoria",
+     "inversion_uf": 30285.0,
+     "tir_pct": 12.5,
+     "mandante": "SERVIU",
+     "estado": "Ejecución terminada",
+     "descripcion": "El proyecto privilegia al transporte público. Se genera este par entre Magallanes y Victoria. Bilbao opera en dirección oriente – poniente y Errázuriz a la inversa."
+    },
+    {
+     "nombre": "Ampliación Perfil Almirante Simpson entre Av. Ogana y Victoria",
+     "inversion_uf": null,
+     "tir_pct": 7.1,
+     "mandante": "SERVIU",
+     "estado": "Diseño terminado",
+     "descripcion": "El proyecto mejora la conexión de la ciudad en el sentido oriente – poniente. Almirante Simpson se amplía a una doble calzada bidireccional entre Av. Ogana – Victoria. (La página de SECTRA no indica la unidad de la inversión «154.89»: no se usa como dato.)"
+    }
+   ],
+   "vacia": false,
+   "nota": "Proyectos de Coyhaique leídos de la página oficial de SECTRA (30-nov-2026); sin unidad ni fecha de actualización en la página."
   },
   {
    "id": "region-de-coquimbo",
@@ -4160,12 +4218,46 @@
    "titulo": "Región Metropolitana de Santiago",
    "url": "https://www.sectra.gob.cl/plan-y-proyecto/region-metropolitana-de-santiago/",
    "modificado": "2026-02-27",
-   "plazo": null,
+   "plazo": "Sin información",
    "cartera_musd_uf": null,
    "poblacion": null,
    "hogares": null,
-   "proyectos": [],
-   "vacia": true
+   "proyectos": [
+    {
+     "nombre": "Tren Santiago–Batuco (obras superficiales y soterradas)",
+     "inversion_uf": 23170732,
+     "tir_pct": null,
+     "mandante": "EFE",
+     "estado": "Ejecución (contrato del 25-ago-2025)",
+     "descripcion": "Tren de cercanías Mapocho–Batuco; servicio parcial 2028 y total 2030. Cifra original: US$ 950 millones en total, US$ 470 millones el contrato de obras superficiales (EFE, 25-ago-2025). Convertido a UF con un tipo de cambio ilustrativo del juego."
+    },
+    {
+     "nombre": "Tren Alameda–Melipilla",
+     "inversion_uf": 45780488,
+     "tir_pct": null,
+     "mandante": "EFE",
+     "estado": "Ejecución parcial (Melipilla–Lo Errázuriz); tramo a Estación Central en licitación",
+     "descripcion": "Línea de cercanías de Estación Central a Melipilla. Cifra original: US$ 1.877 millones estimados (EFE, página del proyecto); servicio Talagante–Lo Errázuriz 2028 y Melipilla 2029. Convertido a UF con un tipo de cambio ilustrativo del juego."
+    },
+    {
+     "nombre": "Señalización ferroviaria Batuco y Melipilla",
+     "inversion_uf": 4450000.0,
+     "tir_pct": null,
+     "mandante": "EFE",
+     "estado": "Adjudicado",
+     "descripcion": "Sistema de señalización de las líneas Santiago–Batuco y Alameda–Melipilla. Cifra original: 4,45 millones de UF (EFE, ofertas abiertas el 27-jun-2025)."
+    },
+    {
+     "nombre": "Reapertura del Eje Bandera (vía exclusiva de buses)",
+     "inversion_uf": 32067,
+     "tir_pct": null,
+     "mandante": "MTT",
+     "estado": "Reapertura anunciada, marcha blanca",
+     "descripcion": "Vía exclusiva de buses y paseo semipeatonal de 1,6 km entre San Diego y Bandera, Santiago centro. Cifra original: $ 1.249 millones (MTT, 2-oct-2026; unidad inferida del signo $). Convertido a UF con tipos de cambio ilustrativos del juego."
+    }
+   ],
+   "vacia": false,
+   "nota": "SECTRA no publica proyectos para la Región Metropolitana: se cargan los leídos en páginas oficiales de EFE y del MTT (fuentes efe_proyectos_2026 y mtt_eje_bandera_2026)."
   },
   {
    "id": "talca",

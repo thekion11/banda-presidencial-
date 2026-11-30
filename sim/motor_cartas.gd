@@ -179,7 +179,7 @@ func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:
 	var ef_apr := 0.0
 	for ef in carta["efectos"]:
 		if ef["ind"] == "aprobacion":
-			ef_apr += float(ef["delta"])
+			ef_apr += float(ef.get("campana", ef["delta"]))  # `campana`: valor de la aprobación en campaña (independiente del alcance y del tamaño que tiene en el gobierno)
 	var ya := _m.estado.promesas_campana.any(func(p: Dictionary) -> bool: return p["carta_id"] == carta["id"])
 	var delta := maxf(float(camp["piso_aprobacion_carta"]), (float(camp["aprobacion_base_por_carta"]) + ef_apr) * float(_m._h("bono_aprobacion_promesa")))
 	if ya:
@@ -269,7 +269,10 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 		var final: Array = []
 		for ef in carta["efectos"]:
 			if ef["ind"] == "aprobacion":
-				final.append({"ind": "aprobacion", "delta": float(ef["delta"]) * escala})
+				var fin := {"ind": "aprobacion", "delta": float(ef["delta"]) * escala}
+				if ef.has("alcance"):
+					fin["alcance"] = ef["alcance"]  # la obra conserva el alcance de su aprobación (solo si la carta lo declara)
+				final.append(fin)
 		_m.obras.iniciar(_m.estado, String(obra["nombre"]), int(obra["dias_totales"]), region_id, String(carta["id"]), final)
 	else:
 		_m.fx.marcar_cumplida(String(carta["id"]))
