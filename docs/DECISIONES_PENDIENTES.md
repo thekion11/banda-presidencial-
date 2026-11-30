@@ -109,6 +109,7 @@ Cuando decidas algo, dímelo con el número (p. ej. «D2 b») y se aplica, se mi
 - Recomendación: a) y b) ahora (solo interfaz, sin tocar balance), y decidir e) con 2 o 3 partidas más de testers antes de repartir la prueba.
 
 ## D26. Ritmo de la partida (27-nov-2026) — **D1 DECIDIDA: se mantienen las 208 semanas; «A» (avisos y saltar semanas vacías) queda como mejora barata por evaluar, sin tocar oros ni implementar todavía**
+## D26. Ritmo de la partida: ¿se pueden acortar las semanas sin contenido? (27-nov-2026; NO implementado, decide el usuario)
 - **Medición** (`tests/analisis_ritmo_d26.gd`, 12 mandatos del bot «humano», normal, semillas 8000-8011, 2.496 semanas; tiempos «típicos» de `docs/DURACION_SESION.md`, que son supuestos y no mediciones con personas): por semana 1,29 cartas con movimientos, 1,04 delegadas, 0,45 eventos informativos, 0,11 decisiones, 0,49 votaciones y 0,71 movimientos internos. El **44 % de las semanas no trae evento ni votación** y el **29 %** tampoco tiene una sola carta jugada por el bot (el bot «humano» salta el 20 % de las semanas por diseño: con una persona esa cifra sería menor). El **43 % de las cartas jugadas son «simples»** (efecto directo, sin riesgo, diferido, ley, obra ni propuesta).
 - **Minutos por mandato de 208 semanas** (con la misma tabla de tiempos; hoy ≈ 102 min con este bot, ≈ 5 sesiones de 20 min):
 
@@ -144,3 +145,11 @@ Cuando decidas algo, dímelo con el número (p. ej. «D2 b») y se aplica, se mi
 
 ### Piso nacional de aprobación (decisión del usuario, 27-nov-2026, vía la coordinadora)
 - **Piso nacional = 20 %** «si funciona, pudiendo romperse»; **si rompe el balance, se vuelve a 5 %.** El piso y la luna de miel viven en la rama `piso-luna` (calibración inicial: piso 5, ancla +3), **no están en `main`**: al fusionar hay que re-medir `test_balance` con 20 % y dejar el 5 % como valor de reserva en `data/`.
+## D25. Proyectos de transporte de la RM y Aysén en el panel SECTRA (27-nov-2026)
+- Investigación y propuesta en `docs/PROPUESTA_SECTRA_RM_AYSEN.md` (no se tocó `data/`). Resumen: Aysén sí tiene 7 proyectos en la página de SECTRA (hueco de la descarga); la RM no publica y habría que usar EFE/MTT/MOP/Metro (Metro da 403).
+- Decisión del usuario: autorizar o no descongelar `data/sectra_planes.json`. Recomendación: cargar solo lo leído en fuente oficial con unidad explícita, antes de la prueba cerrada; si no, dejar el mensaje «sin proyectos publicados».
+
+## D26. Ritmo de la partida: ≈ 4 veces más lento que lo estimado (27-nov-2026)
+- Dato real del teléfono del usuario: 9 semanas en 20 minutos; un mandato de 208 semanas serían ≈ 7,6 h ≈ 23 sesiones (`DURACION_SESION.md`, `PRUEBA_CERRADA_INFORMES.md`). Una sola partida, la primera.
+- Opciones sin mecánica nueva (ahorro estimado): a) avisos informativos que se cierran solos (≈ 11 %); b) saltar solas las semanas sin decisiones ni cartas (≈ 15 %); c) ambas (≈ 25–30 %). Con mecánica o escala nueva: d) auto-jugar las cartas obvias (necesita tu autorización), e) 1 turno = 2 semanas o 1 mes (D1 b; cambia `dias_por_turno` y rebalancea eventos, oros y cartas: costo alto, mejor opción para acercar un mandato a 4 h o 2 h).
+- Recomendación: a) y b) ahora (solo interfaz, sin tocar balance), y decidir e) con 2 o 3 partidas más de testers antes de repartir la prueba.

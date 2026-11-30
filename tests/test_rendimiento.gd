@@ -1,10 +1,10 @@
 extends SceneTree
-## Rendimiento de la simulación: 10 partidas completas (semillas distintas) jugadas por el bot y reproducidas desde su guardado.
+## Rendimiento de la simulación: 12 partidas completas (semillas distintas) jugadas por el bot y reproducidas desde su guardado.
 ## Metas del usuario (26-nov-2026): un turno del motor (cartas + cierre + amanecer + eventos) en menos de 1 ms y cargar un guardado de mandato completo
 ## en menos de 100 ms (con la instantánea de carga; si no sirve, se reproduce el historial: se mide aparte). Los topes de la prueba tienen margen para el equipo de CI, que es más lento y variable; el informe imprime los valores reales.
 ## Además: las cachés no deben dar resultados viejos al cambiar el gabinete y el replay debe ser idéntico.
 
-const PARTIDAS := 10
+const PARTIDAS := 12
 const TOPE_TURNO_MS := 1.0  # media de las partidas largas
 const TOPE_TURNO_PEOR_MS := 2.0
 const TOPE_CARGA_MS := 100.0  # media
