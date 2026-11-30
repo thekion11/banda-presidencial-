@@ -55,6 +55,24 @@
             },
             "delta": {
               "type": "number"
+            },
+            "alcance": {
+              "enum": [
+                "nacional",
+                "regional"
+              ]
+            }
+          },
+          "if": {
+            "required": [
+              "alcance"
+            ]
+          },
+          "then": {
+            "properties": {
+              "ind": {
+                "const": "aprobacion"
+              }
             }
           }
         }

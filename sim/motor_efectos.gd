@@ -33,6 +33,11 @@ func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 	## Aplica un efecto de carta o evento ({ind, delta}) escalado a un indicador o a la aprobación regional.
 	var delta := float(ef["delta"]) * escala
 	if ef["ind"] == "aprobacion":
+		var alcance := String(ef.get("alcance", ""))  # «nacional»: a todas las regiones, sea cual sea la elegida; «regional»: a la elegida (o la más débil si no hay); sin alcance: decide la región elegida
+		if alcance == "nacional":
+			region = ""
+		elif alcance == "regional" and region == "":
+			region = regiones.menor_aprobacion(estado)
 		delta_aprobacion(delta, region, true)
 	else:
 		sumar_ind(String(ef["ind"]), delta)

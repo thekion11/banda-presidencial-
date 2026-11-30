@@ -345,6 +345,7 @@
 - `inicializar(estado: EstadoSimulacion, aprobacion: float, bastion: String, bono_bastion: float, variacion: float = 0.0) -> void` — Fija la aprobación regional inicial (bastión y variación determinista por semilla) y recalcula la nacional.
 - `promedio(estado: EstadoSimulacion) -> float` — Aprobación nacional: promedio regional ponderado por población.
 - `recalcular(estado: EstadoSimulacion) -> void` — Pone la aprobación nacional igual al promedio regional.
+- `menor_aprobacion(estado: EstadoSimulacion) -> String` — Id de la región con menor aprobación (a igualdad, la primera del catálogo); "" si no hay regiones.
 - `aplicar_delta(estado: EstadoSimulacion, delta: float, region: String, derrame: float) -> void` — Si hay región objetivo, recibe el delta completo y el resto un derrame; si no, todas por igual. Actualiza y promedia en una sola pasada.
 - `revertir(estado: EstadoSimulacion, ancla: float, tasa: float, persistencia: float = 0.0) -> void` — Acerca cada región hacia un ancla (conservando su carácter) y recalcula la nacional.
 - `revertir_a_base(estado: EstadoSimulacion, tasa: float) -> void` — Acerca cada región a su aprobación base según la tasa dada.

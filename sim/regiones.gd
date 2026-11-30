@@ -81,6 +81,18 @@ func recalcular(estado: EstadoSimulacion) -> void:
 		estado.indicadores["aprobacion"] = clampf(promedio(estado), 0.0, 100.0)
 
 
+func menor_aprobacion(estado: EstadoSimulacion) -> String:
+	## Id de la región con menor aprobación (a igualdad, la primera del catálogo); "" si no hay regiones.
+	var peor := ""
+	var v_peor := INF
+	for id in _ids:
+		var v := float(estado.aprobacion_regional.get(id, 0.0))
+		if v < v_peor:
+			v_peor = v
+			peor = id
+	return peor
+
+
 func aplicar_delta(estado: EstadoSimulacion, delta: float, region: String, derrame: float) -> void:
 	## Si hay región objetivo, recibe el delta completo y el resto un derrame; si no, todas por igual. Actualiza y promedia en una sola pasada.
 	refrescar_pisos()

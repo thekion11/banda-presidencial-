@@ -18,7 +18,6 @@ DATA_DIR = ROOT / "data"
 INDICADORES = {"aprobacion", "capital", "cohesion", "fiscal", "riesgo_ejecucion", "viviendas_anio", "rival"}
 MAX_CARTAS_CAMPANA_PA = 16
 
-
 def fecha_referencia() -> date:
     env = os.environ.get("FECHA_REFERENCIA")
     return date.fromisoformat(env) if env else date.today()
@@ -419,6 +418,7 @@ def main() -> int:
         datos["cartas"] = datos["cartas"] + curadas
         print(f"[INFO] Cartas curadas: {len(curadas)}")
     validar_cartas(datos["cartas"], ids_fuentes, tipos, props)
+    __import__("validar_alcance").validar_alcance_aprobacion([c for c in datos["cartas"] if not c["id"].startswith("real_")], "carta")  # alcance de la aprobación (las reales, sin alcance, no entran)
     from validate_v2 import validar_v2
     validar_v2(datos, ids_fuentes)
     datos["eventos"] = datos["eventos"] + json.loads((DATA_DIR / "juego_eventos_reales.json").read_text(encoding="utf-8"))
