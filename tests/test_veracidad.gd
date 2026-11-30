@@ -39,6 +39,11 @@ func _hay(raiz: Node, texto: String) -> bool:
 
 func _cabecera(dia: PantallaDia, donde: String) -> void:
 	var est := dia.motor.estado
+	var lv := LunaDeMiel.vista(est, dia.motor.catalogo_leyes)  # luna de miel y piso ideológico: lo que dice el motor
+	var luna_on := bool(lv["activa"]) and est.etapa == "gobierno"
+	_check(dia._r["luna"].visible == luna_on and (not luna_on or dia._r["luna"].text == "Luna de miel · %d sem" % int(lv["semanas_restantes"])), "%s: la píldora de la luna de miel (%s) coincide con el motor" % [donde, dia._r["luna"].text])
+	var chip_ap: Control = dia._r["chips"]["aprobacion"].get_parent().get_parent()
+	_check(is_equal_approx(float(chip_ap.get_meta("piso", -1.0)), float(dia.motor.piso.resumen()["nacional"]) / 100.0), "%s: la marca del piso en la barra de aprobación es la del motor" % donde)
 	_check(dia._r["pa"].text == ManoUI.texto_pastilla(est, int(dia.motor.movimientos.ahorro_movimientos()["tope_efectivo"])) and dia._r["pa"].text.begins_with(str(est.pa_actual)), "%s: la pastilla dice «%s» y quedan %d movimientos" % [donde, dia._r["pa"].text, est.pa_actual])
 	var b := String(dia._btn_jugar.text)
 	_check(b == "Ir a las urnas" or (b == "Terminar semana" if est.pa_actual > 0 else b == "Siguiente semana"), "%s: el botón dice «%s» con %d movimientos" % [donde, b, est.pa_actual])
