@@ -91,7 +91,7 @@ Aplicadas solo en `game/` (pedido de la coordinadora; no tocan `data/` ni `sim/`
 | A1 | `barras.gd`: la píldora de luna de miel ya no usa `modulate.a`; el fondo pasa de oro a gris azulado según la intensidad, siempre opaco | Contraste mínimo 9,57:1 (antes 2,14) |
 | A2 | `panel_balas.gd`: cartas usadas con `modulate.a` 0,9 (antes 0,75) | 5,53:1 sobre panel y 6,86:1 sobre océano (antes 4,35) |
 | A3 | `barras.gd`: mientras la píldora está visible, su fila mide 44 px | Zona táctil cumplida; la cabecera crece unos px solo las primeras 13 semanas |
-| B1 | `pantalla_dia.gd`: el aviso de la luna de miel dice «cifras ilustrativas» | Hecho. La marca del piso en la barra no tiene texto propio: queda sin rótulo |
-| B2 | `panel_presupuesto.gd` y `panel_balas.gd`: «Cifras ilustrativas» en el texto de cabecera | Hecho |
+| B1 | Los avisos de la luna de miel y de las elecciones no llevan el rótulo dentro de la frase (regla del 30-nov: solo como nota al pie, `FilasUI.nota`) | Sin cambio de texto; la marca del piso en la barra queda sin rótulo |
+| B2 | `panel_presupuesto.gd` y `panel_balas.gd`: nota al pie «Cifras ilustrativas» (`FilasUI.nota`) | Hecho; `test_avisos_legales` pasa |
 
 Pendientes para decisión del usuario (tocan `data/`): C1 (5 fuentes de las intermedias) y C2 (verificación de fuentes constitucionales y electorales). Pendiente menor sin `data/`: prueba de contraste efectivo con `modulate`, y rótulo para la marca del piso.
