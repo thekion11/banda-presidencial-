@@ -38,7 +38,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -177,7 +177,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -308,7 +308,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 3.0,
         "alcance": "nacional"
       },
       {
@@ -381,7 +381,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -453,7 +453,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -560,7 +560,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1.5,
+        "delta": -2.0,
         "alcance": "nacional"
       },
       {
@@ -708,7 +708,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 3.0,
         "alcance": "nacional"
       },
       {
@@ -1014,7 +1014,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -1064,7 +1064,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1.5,
+        "delta": -3.0,
         "alcance": "nacional"
       },
       {
@@ -1114,7 +1114,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1.5,
+        "delta": -2.5,
         "alcance": "nacional"
       },
       {
@@ -1168,7 +1168,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 4.0,
         "alcance": "nacional"
       },
       {
@@ -1240,7 +1240,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -1342,7 +1342,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -1514,7 +1514,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 3.0,
         "alcance": "nacional"
       },
       {
@@ -1551,7 +1551,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -1750,7 +1750,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 4.0,
         "alcance": "nacional"
       },
       {
@@ -1795,7 +1795,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -1838,8 +1838,8 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 0.3,
-        "alcance": "nacional"
+        "delta": 0.8,
+        "alcance": "regional"
       }
     ],
     "requisitos": {
@@ -1861,7 +1861,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -1910,8 +1910,8 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 0.4,
-        "alcance": "nacional"
+        "delta": 1.0,
+        "alcance": "regional"
       }
     ],
     "requisitos": {
@@ -1945,8 +1945,8 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 0.3,
-        "alcance": "nacional"
+        "delta": 0.8,
+        "alcance": "regional"
       }
     ],
     "requisitos": {
@@ -1968,7 +1968,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -2011,7 +2011,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       }
     ],
@@ -2055,7 +2055,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       }
     ],
@@ -2097,7 +2097,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -2135,7 +2135,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -2176,7 +2176,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -2220,7 +2220,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -2277,8 +2277,8 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 0.3,
-        "alcance": "nacional"
+        "delta": 0.8,
+        "alcance": "regional"
       }
     ],
     "requisitos": {
@@ -2309,7 +2309,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -2364,7 +2364,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -2409,7 +2409,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -2455,7 +2455,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 4.0,
         "alcance": "nacional"
       },
       {
@@ -2496,7 +2496,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -2527,7 +2527,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -2558,7 +2558,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1.5,
+        "delta": -2.0,
         "alcance": "nacional"
       },
       {
@@ -2613,7 +2613,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -2693,7 +2693,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -2733,7 +2733,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -2765,7 +2765,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -2823,7 +2823,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -2925,7 +2925,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 4.0,
         "alcance": "nacional"
       },
       {
@@ -2988,7 +2988,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -3024,7 +3024,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -3065,7 +3065,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1.6,
+        "delta": -2.5,
         "alcance": "regional"
       },
       {
@@ -3119,7 +3119,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -3150,7 +3150,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -1.5,
+        "delta": -2.0,
         "alcance": "nacional"
       },
       {
@@ -3205,7 +3205,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 4.0,
         "alcance": "nacional"
       },
       {
@@ -3246,7 +3246,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -3358,7 +3358,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -3399,7 +3399,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -3430,7 +3430,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -3496,7 +3496,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 3.0,
         "alcance": "nacional"
       },
       {
@@ -3618,7 +3618,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -3708,7 +3708,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 4.0,
         "alcance": "nacional"
       },
       {
@@ -3739,7 +3739,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -3771,7 +3771,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -3850,7 +3850,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 4.0,
         "alcance": "nacional"
       },
       {
@@ -3932,7 +3932,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 3.0,
         "alcance": "nacional"
       },
       {
@@ -3978,7 +3978,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 3.0,
         "alcance": "nacional"
       },
       {
@@ -4005,7 +4005,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -4129,7 +4129,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -4209,7 +4209,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -4254,7 +4254,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -4285,7 +4285,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -4333,7 +4333,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -4379,7 +4379,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -4414,7 +4414,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -4449,7 +4449,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -4480,7 +4480,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -4525,7 +4525,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -4556,7 +4556,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -4601,7 +4601,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -4646,7 +4646,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -4686,7 +4686,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -4731,7 +4731,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -4766,7 +4766,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -4810,7 +4810,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -4941,7 +4941,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -5016,7 +5016,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -5182,7 +5182,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 4.0,
         "alcance": "nacional"
       },
       {
@@ -5468,7 +5468,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -5586,7 +5586,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 4.0,
         "alcance": "nacional"
       },
       {
@@ -5813,7 +5813,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -5867,7 +5867,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.5,
         "alcance": "nacional"
       },
       {
@@ -5912,7 +5912,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -6069,7 +6069,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -6143,7 +6143,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 2.0,
         "alcance": "nacional"
       },
       {
@@ -6307,7 +6307,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -6365,7 +6365,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -6406,7 +6406,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -6437,7 +6437,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -6472,7 +6472,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -6521,7 +6521,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -6552,7 +6552,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": -3.0,
+        "delta": -5.0,
         "alcance": "regional"
       },
       {
@@ -6598,7 +6598,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -6646,7 +6646,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -1.6,
+        "delta": -2.5,
         "alcance": "regional"
       },
       {
@@ -6678,7 +6678,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -6730,7 +6730,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       }
     ],
@@ -6763,7 +6763,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -6798,7 +6798,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -6856,7 +6856,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -6891,7 +6891,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 6.0,
         "alcance": "regional"
       },
       {
@@ -6922,7 +6922,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -6971,7 +6971,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -7002,7 +7002,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -7046,7 +7046,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -7085,7 +7085,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.8,
+        "delta": -1.2,
         "alcance": "regional"
       },
       {
@@ -7135,7 +7135,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": -0.8,
+        "delta": -1.2,
         "alcance": "regional"
       }
     ],
@@ -7159,7 +7159,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -7190,7 +7190,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       },
       {
@@ -7234,7 +7234,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 3.0,
+        "delta": 5.0,
         "alcance": "regional"
       },
       {
@@ -7328,7 +7328,7 @@
     "efectos": [
       {
         "ind": "aprobacion",
-        "delta": 1.5,
+        "delta": 3.0,
         "alcance": "nacional"
       },
       {
@@ -8032,7 +8032,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       }
     ],
@@ -8145,7 +8145,7 @@
       },
       {
         "ind": "aprobacion",
-        "delta": 1.6,
+        "delta": 2.5,
         "alcance": "regional"
       }
     ],
