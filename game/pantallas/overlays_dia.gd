@@ -53,6 +53,9 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 		leyenda.add_child(Icono.crear("dot", par[0], 12.0))
 		leyenda.add_child(Tema.etiqueta_corta(par[1], 11, Tema.TEXTO_SUAVE))
 	col.add_child(leyenda)
+	if dur > 0.0:  # el desglose aparece al terminar de caer los votos: nunca contradice la cifra que va contando
+		leyenda.modulate.a = 0.0
+		leyenda.create_tween().tween_property(leyenda, "modulate:a", 1.0, 0.25).set_delay(dur)
 	col.add_child(SelloVoto.crear(favor >= minimo, dur + 0.05))  # cae al terminar de llenarse el hemiciclo
 
 

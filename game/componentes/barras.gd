@@ -97,6 +97,11 @@ static func pintar_gobierno(refs: Dictionary, motor: MotorTurno) -> void:
 	refs["luna"].visible = bool(luna["activa"]) and est.etapa == "gobierno"
 	refs["luna"].text = "Luna de miel · %d sem" % int(luna["semanas_restantes"])
 	refs["luna"].modulate.a = 0.55 + 0.45 * clampf(float(luna["intensidad"]), 0.0, 1.0)  # la luna de miel se va apagando
+	var elec := IntermediasUI.aviso(motor)  # sin luna de miel, la misma píldora avisa las elecciones de mitad de mandato
+	if elec != "" and not refs["luna"].visible:
+		refs["luna"].visible = true
+		refs["luna"].text = elec
+		refs["luna"].modulate.a = 1.0
 	var chip_ap: Control = refs["chips"]["aprobacion"].get_parent().get_parent()
 	var piso := motor.piso.resumen()
 	chip_ap.set_meta("piso", float(piso["nacional"]) / 100.0)
