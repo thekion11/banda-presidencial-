@@ -150,7 +150,7 @@ static func cabecera(refs: Dictionary) -> Control:
 	titulo.add_theme_constant_override("separation", 6)
 	refs["dia"].size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titulo.add_child(refs["dia"])
-	var luna := Tema.etiqueta_corta("", 10, Tema.TINTA, true)
+	var luna := Tema.etiqueta_corta("", 10, Tema.TINTA, true)  # «Luna de miel · N sem»
 	luna.add_theme_stylebox_override("normal", Tema.caja(Tema.ORO, 8, Color(0, 0, 0, 0), 0))
 	(luna.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_left = 6.0
 	(luna.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_right = 6.0
@@ -158,11 +158,11 @@ static func cabecera(refs: Dictionary) -> Control:
 	luna.mouse_filter = Control.MOUSE_FILTER_STOP  # tocarla explica la luna de miel
 	luna.visible = false
 	refs["luna"] = luna
-	titulo.add_child(luna)
-	col.add_child(titulo)
+	col.add_child(titulo)  # la píldora va en la línea de la fecha: junto al baúl y al rayo no cabía y cortaba «Día 1» (visto en el video)
 	var linea := HBoxContainer.new()
 	linea.add_theme_constant_override("separation", 6)
 	linea.add_child(refs["fecha"])
+	linea.add_child(luna)
 	linea.add_child(refs["ev_cab"])
 	col.add_child(linea)
 	fila.add_child(col)

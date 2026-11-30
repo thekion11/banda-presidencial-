@@ -39,6 +39,8 @@ func _hay(raiz: Node, texto: String) -> bool:
 
 func _cabecera(dia: PantallaDia, donde: String) -> void:
 	var est := dia.motor.estado
+	var tit: Label = dia._r["dia"]  # el título del día entra entero (con baúl, rayo y luna de miel se cortaba en «Di»)
+	_check(tit.get_theme_font("font").get_string_size(tit.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tit.get_theme_font_size("font_size")).x <= tit.size.x + 1.0, "%s: el título «%s» se corta en la cabecera" % [donde, tit.text])
 	var lv := LunaDeMiel.vista(est, dia.motor.catalogo_leyes)  # luna de miel y piso ideológico: lo que dice el motor
 	var luna_on := bool(lv["activa"]) and est.etapa == "gobierno"
 	_check(dia._r["luna"].visible == luna_on and (not luna_on or dia._r["luna"].text == "Luna de miel · %d sem" % int(lv["semanas_restantes"])), "%s: la píldora de la luna de miel (%s) coincide con el motor" % [donde, dia._r["luna"].text])
