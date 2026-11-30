@@ -19,6 +19,9 @@ func _init() -> void:
 
 func mostrar(txt: String) -> void:
 	text = txt
+	var mal := txt.begins_with("Salió mal") or txt.begins_with("Falló") or txt.begins_with("Fracasó")  # malas noticias: rojo y crema (contraste 4,9:1), no oro
+	add_theme_color_override("font_color", Tema.CREMA if mal else Tema.TINTA)
+	add_theme_stylebox_override("normal", Tema.caja(Tema.ROJO if mal else Tema.ORO, 12))
 	size = Vector2(350, 30)  # se reajusta al alto del texto
 	visible = true
 	if _tween != null and _tween.is_valid():

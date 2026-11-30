@@ -127,6 +127,9 @@ func _actualizar_region() -> void:
 	_mapa.enlace = _riel.boton(_region)  # línea punteada región → su fila del riel
 
 
+static var _SIN_BOLETIN := RegEx.create_from_string("\\s*\\(\\d{4,6}(-\\d{1,2})?\\)\\s*$")
+
+
 func _pintar_mano() -> void:
 	var est := motor.estado
 	var n := est.mano.size()
@@ -138,7 +141,7 @@ func _pintar_mano() -> void:
 		return
 	var v := motor.vista_carta(_sel, "")
 	var c: Dictionary = est.mano[_sel]
-	var tit := String(c["titulo"])
+	var tit := _SIN_BOLETIN.sub(String(c["titulo"]), "")  # «… (18626)»: el número de boletín no se muestra
 	var cabeza := "[b]%s[/b] · cuesta %d · %s\n" % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", motor.costo_carta(c, ""), FichaCarta.linea(c, datos["leyes"])]
 	if est.pa_actual == 0:  # sin movimientos: qué se puede hacer todavía
 		var delega := est.etapa == "gobierno" and est.delegadas_turno < int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
@@ -147,8 +150,8 @@ func _pintar_mano() -> void:
 		_lbl_corrector.text = cabeza + "[b]Campaña:[/b] cada carta es una promesa: sube la aprobación de la región elegida y queda como meta de legado."
 	elif v["corrector"]["aplica"]:
 		_lbl_corrector.text = cabeza + "[b]Corrector:[/b] " + FichaCarta.caber(String(v["corrector"]["mensaje"]))
-	else:
-		_lbl_corrector.text = cabeza + "[b]Corrector:[/b] sin observaciones; la meta es viable."
+	else:  # sin observaciones del Corrector no se dice nada: el título va entero y se recuerda la ficha completa
+		_lbl_corrector.text = "[b]%s[/b]\ncuesta %d · %s · mantén presionada la carta para ver su ficha." % [tit if tit.length() <= 56 else tit.substr(0, 55) + "…", motor.costo_carta(c, ""), FichaCarta.linea(c, datos["leyes"])]
 
 
 func _actualizar_botones() -> void:
