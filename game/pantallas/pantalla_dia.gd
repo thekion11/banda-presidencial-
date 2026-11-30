@@ -41,12 +41,7 @@ func _ready() -> void:
 	raiz.add_child(Barras.cabecera(_r))
 	(_r["baul"] as Button).pressed.connect(_abrir_baul)
 	raiz.add_child(CuerpoDia.construir(self))  # mapa, mano, Corrector, botones y zona de paneles (cuerpo_dia.gd)
-	(_r["luna"] as Control).gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-			var lv := LunaDeMiel.vista(motor.estado, motor.catalogo_leyes)
-			if String(_r["luna"].text).begins_with("Elecciones"):  # la píldora avisa las elecciones de mitad de mandato
-				return _avisar("Elecciones regionales y municipales: tu aprobación en cada región decide gobernaciones y alcaldías.")
-			_avisar("%s. Quedan %d semanas: frena la caída de tu aprobación y se desvanece de a poco." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), int(lv["semanas_restantes"])]))
+	CabeceraGobierno.conectar_pildora(_r, motor, _avisar)  # tocar la píldora explica la luna de miel o las elecciones
 	(_r["ev_cab"] as Control).gui_input.connect(func(ev: InputEvent) -> void:  # el evento del día, completo
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and String(_r["ev_cab"].text) != "":
 			_avisar("%s · %s. %s" % [String(_r["ev_hora"].text).replace("• ", ""), _r["ev_titulo"].text, _r["ev_sub"].text]))
@@ -105,7 +100,7 @@ func _refrescar() -> void:
 	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
 	if est.etapa == "gobierno":
 		_r["baul_n"].text = str(motor.balas.usos_restantes())
-	Barras.pintar_gobierno(_r, motor)  # luna de miel y piso ideológico en la cabecera
+	CabeceraGobierno.pintar_gobierno(_r, motor)  # luna de miel y piso ideológico en la cabecera
 	var obras: Dictionary = {}
 	for o in est.obras_en_curso:
 		obras[o["region"]] = int(obras.get(o["region"], 0)) + 1
@@ -127,31 +122,12 @@ func _actualizar_region() -> void:
 	_mapa.enlace = _riel.boton(_region)  # línea punteada región → su fila del riel
 
 
-static var _SIN_BOLETIN := RegEx.create_from_string("\\s*\\(\\d{4,6}(-\\d{1,2})?\\)\\s*$")
-
-
 func _pintar_mano() -> void:
-	var est := motor.estado
-	var n := est.mano.size()
+	var n := motor.estado.mano.size()
 	_sel = clampi(_sel, 0, maxi(0, n - 1))
 	_mano.pintar(motor, _sel, "", _nuevas)  # la delegación va por PanelDelegar: aquí siempre sin ministro
 	_nuevas = []
-	if n == 0:
-		_lbl_corrector.text = "[b]Sin cartas:[/b] antes de terminar la semana puedes revisar el Comité, el Congreso o tu gabinete."
-		return
-	var v := motor.vista_carta(_sel, "")
-	var c: Dictionary = est.mano[_sel]
-	var tit := _SIN_BOLETIN.sub(String(c["titulo"]), "")  # «… (18626)»: el número de boletín no se muestra
-	var cabeza := "[b]%s[/b] · cuesta %d · %s\n" % [tit if tit.length() <= 22 else tit.substr(0, 21) + "…", motor.costo_carta(c, ""), FichaCarta.linea(c, datos["leyes"])]
-	if est.pa_actual == 0:  # sin movimientos: qué se puede hacer todavía
-		var delega := est.etapa == "gobierno" and est.delegadas_turno < int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
-		_lbl_corrector.text = cabeza + "[b]Sin movimientos:[/b] " + ("delega esta carta en un ministro (no gasta movimientos) o termina la semana." if delega else "termina la semana; se renuevan al empezar la próxima.")
-	elif est.etapa == "campana":
-		_lbl_corrector.text = cabeza + "[b]Campaña:[/b] cada carta es una promesa: sube la aprobación de la región elegida y queda como meta de legado."
-	elif v["corrector"]["aplica"]:
-		_lbl_corrector.text = cabeza + "[b]Corrector:[/b] " + FichaCarta.caber(String(v["corrector"]["mensaje"]))
-	else:  # sin observaciones del Corrector no se dice nada: el título va entero y se recuerda la ficha completa
-		_lbl_corrector.text = "[b]%s[/b]\ncuesta %d · %s · mantén presionada la carta para ver su ficha." % [tit if tit.length() <= 56 else tit.substr(0, 55) + "…", motor.costo_carta(c, ""), FichaCarta.linea(c, datos["leyes"])]
+	_lbl_corrector.text = LineaCarta.texto(motor, datos["leyes"], _sel)  # carta elegida: título, costo y Corrector (linea_carta.gd)
 
 
 func _actualizar_botones() -> void:
@@ -439,10 +415,5 @@ func _abrir_urbano() -> void:
 
 
 func _abrir_baul() -> void:
-	Feedback.sonar("toque")
-	if Movimiento.activo():
-		Movimiento.latido(_r["baul"], 1.18)  # el baúl se abre
-	_capa.add_child(PanelBalas.crear(motor, func(msg: String) -> void:
-		_avisar(msg)
-		accion_hecha.emit()
-		_refrescar(), Callable(), func() -> void: _abrir_panel("congreso")))  # «Presentar un proyecto» lleva a la agenda
+	PanelBalas.abrir(_capa, _r["baul"], motor, func(msg: String) -> void:
+		_avisar(msg); accion_hecha.emit(); _refrescar(), func() -> void: _abrir_panel("congreso"))  # «Presentar un proyecto» lleva a la agenda
