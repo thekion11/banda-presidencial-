@@ -95,3 +95,10 @@ Aplicadas solo en `game/` (pedido de la coordinadora; no tocan `data/` ni `sim/`
 | B2 | `panel_presupuesto.gd` y `panel_balas.gd`: nota al pie «Cifras ilustrativas» (`FilasUI.nota`) | Hecho; `test_avisos_legales` pasa |
 
 Pendientes para decisión del usuario (tocan `data/`): C1 (5 fuentes de las intermedias) y C2 (verificación de fuentes constitucionales y electorales). Pendiente menor sin `data/`: prueba de contraste efectivo con `modulate`, y rótulo para la marca del piso.
+
+## Estado final (30-nov-2026, tercer PR)
+
+- **Hecho en `main`:** A1, A2, A3, B1 y B2 (PR #23).
+- **Prueba agregada:** `tests/test_contraste_efectivo.gd` mide el contraste real de la píldora de luna de miel (21 intensidades) y de las cartas usadas del baúl; antes ninguna prueba lo veía.
+- **Marca del piso en la barra de aprobación:** es un trazo sin texto; no lleva rótulo (la regla del 30-nov exige nota al pie solo donde hay texto con cifras). Sin cambio.
+- **Para decisión del usuario:** C1 y C2 pasan a `docs/DECISIONES_PENDIENTES.md` como D28 y D29, con recomendación.
