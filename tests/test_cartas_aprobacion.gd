@@ -37,7 +37,7 @@ func _init() -> void:
 				tiene = true
 				var a := String(e.get("alcance", ""))
 				_check(a == "nacional" or a == "regional", "%s: el efecto de aprobación debe declarar alcance (tiene «%s»)" % [c["id"], a])
-				_check(e.has("campana") and (float(e["campana"]) > 0.0) == (float(e["delta"]) > 0.0), "%s: falta el valor de campaña o tiene otro signo (%s)" % [c["id"], str(e.get("campana"))])
+				_check(e.has("campana") and (is_zero_approx(float(e["campana"])) or (float(e["campana"]) > 0.0) == (float(e["delta"]) > 0.0)), "%s: falta el valor de campaña o tiene otro signo (%s; las cartas nuevas llevan 0,0)" % [c["id"], str(e.get("campana"))])
 				var d := absf(float(e["delta"]))
 				if a == "nacional":
 					nac += 1
