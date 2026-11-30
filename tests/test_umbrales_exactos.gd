@@ -22,6 +22,7 @@ func _fin_campana(datos: Dictionary, semilla: int) -> MotorTurno:
 	var m := Partida.crear(datos, semilla, _partido(datos))
 	m.catalogo_leyes["campana"]["ruido_eleccion"] = 0.0
 	m.catalogo_leyes["campana"]["penal_sin_promesas"] = 0.0  # el voto es exactamente la aprobación
+	m.catalogo_leyes["campana"]["ruido_eleccion_regional"] = 0.0  # sin ruido regional (con él el voto es la suma ponderada por población, no la aprobación)
 	for _s in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
 		m.terminar_turno()
 	return m
