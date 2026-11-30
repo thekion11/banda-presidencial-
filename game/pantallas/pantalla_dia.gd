@@ -44,6 +44,8 @@ func _ready() -> void:
 	(_r["luna"] as Control).gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			var lv := LunaDeMiel.vista(motor.estado, motor.catalogo_leyes)
+			if String(_r["luna"].text).begins_with("Elecciones"):  # la píldora avisa las elecciones de mitad de mandato
+				return _avisar("Elecciones regionales y municipales: tu aprobación en cada región decide gobernaciones y alcaldías (resultados ilustrativos).")
 			_avisar("%s. Quedan %d semanas: frena la caída de tu aprobación y se desvanece de a poco (cifras ilustrativas)." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), int(lv["semanas_restantes"])]))
 	(_r["ev_cab"] as Control).gui_input.connect(func(ev: InputEvent) -> void:  # el evento del día, completo
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and String(_r["ev_cab"].text) != "":
@@ -276,6 +278,7 @@ func _terminar_turno() -> void:
 	var antes := [String(_r["dia"].text), String(_r["fecha"].text)]
 	var ind_antes := est.indicadores.duplicate()
 	var guardados := int(motor.movimientos.ahorro_movimientos()["se_guardan"])
+	var t0 := est.turno_actual
 	var nuevos := motor.terminar_turno()
 	accion_hecha.emit()
 	if _panel_actual != "mapa":
@@ -295,6 +298,8 @@ func _terminar_turno() -> void:
 	elif not corte.is_empty() and int(corte["faltan"]) <= 4:  # se acerca el corte de legado: cuánto costarán las promesas pendientes
 		_avisar(String(corte["texto"]))
 	_cola_eventos.append_array(nuevos)
+	var ri := IntermediasUI.recien_resuelta(motor, t0)  # noche electoral de mitad de mandato (con el motor de intermedias)
+	if not ri.is_empty(): _cola_eventos.push_front({"intermedias": ri})
 	_refrescar()
 	TelonSemana.mostrar(_capa, antes, [String(_r["dia"].text), String(_r["fecha"].text)], ind_antes, est.indicadores, est.etapa == "oposicion", _siguiente_evento, est.encuestas if est.etapa in ["campana", "oposicion"] else [], datos["regiones"], sem, motor.motivos_semana(),
 			"Guardaste %d %s: esta semana tienes %d." % [guardados, "movimiento" if guardados == 1 else "movimientos", est.pa_actual] if guardados > 0 else "", guardados)
@@ -326,6 +331,8 @@ func _siguiente_evento() -> void:
 	if _cola_eventos.is_empty():
 		return
 	var ev: Dictionary = _cola_eventos.pop_front()
+	if ev.has("intermedias"):
+		return _capa.add_child(PantallaIntermedias.crear(motor, datos["regiones"], ev["intermedias"], _siguiente_evento, geo))
 	if ev.get("menor", false):  # consecuencia de una carta: un aviso, no una pantalla completa
 		_avisar(Barras.texto_consecuencia(ev))
 		_siguiente_evento()
