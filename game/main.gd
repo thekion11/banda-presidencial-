@@ -121,6 +121,8 @@ func _ready() -> void:
 	Feedback.iniciar(self)
 	Musica.iniciar(self)
 	AjustesEscritorio.iniciar()  # Windows: modo de ventana y volúmenes guardados (después de crear los buses)
+	if AjustesEscritorio.otra_instancia():  # dos ventanas sobre el mismo guardado se pisarían la partida
+		_avisar_atras.call_deferred("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas.")
 	get_tree().node_added.connect(_al_agregar)  # todo botón del juego se hunde y rebota al tocarlo (Movimiento.presion)
 	mostrar_menu()
 

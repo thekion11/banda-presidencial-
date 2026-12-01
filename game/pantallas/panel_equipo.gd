@@ -13,7 +13,7 @@ static func texto_efecto(ef: Dictionary, factor: float = 1.0) -> String:
 	if String(ef["tipo"]) == "categoria":
 		var pct := roundi(float(ef["mult"]) * 100.0 * factor)
 		return "%s %d %% en cartas de %s" % ["+" if pct >= 0 else "−", absi(pct), BloqueoCarta.nombre_cat(String(ef["categoria"]))]
-	return "%s %s por turno" % [IND.get(String(ef["ind"]), String(ef["ind"])), _num(float(ef["delta"]) * factor)]
+	return "%s %s por semana" % [IND.get(String(ef["ind"]), String(ef["ind"])), _num(float(ef["delta"]) * factor)]
 
 
 static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
@@ -22,7 +22,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	var col := FilasUI.col(8)
 	col.add_child(Tema.etiqueta("ASESORES · %d DE %d" % [est.asesores.size(), int(cfg["max"])], 10, Tema.ORO, true))
 	var aporte := est.asesores.size() * int(cfg["movimientos_extra"])
-	col.add_child(Tema.etiqueta("Cada asesor suma +%d movimiento por turno, desde el siguiente amanecer. Vigente hoy: +%d. Con tu equipo actual: +%d." % [
+	col.add_child(Tema.etiqueta("Cada asesor suma +%d movimiento por semana, desde el siguiente amanecer. Vigente hoy: +%d. Con tu equipo actual: +%d." % [
 			int(cfg["movimientos_extra"]), int(est.bono_mov.get("asesores", 0)), aporte], 12, Tema.TEXTO_SUAVE))
 	for id in motor.equipo.asesores.keys():
 		var a: Dictionary = motor.equipo.asesores[id]

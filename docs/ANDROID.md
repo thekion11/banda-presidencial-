@@ -3,7 +3,7 @@
 Estado: el APK de depuración se exporta y firma (≈ 30 MB, arm64-v8a). **No se ha probado en un teléfono real**: eso es el criterio de salida de la Fase 1 y sigue pendiente.
 
 ## Local (Linux)
-1. Godot 4.3 con plantillas de exportación (`Godot_v4.3-stable_export_templates.tpz`).
+1. Godot 4.7.2 con plantillas de exportación (`Godot_v4.7.2-stable_export_templates.tpz`); es la versión que usa el CI.
 2. JDK 17+ y Android SDK (`platform-tools`, `build-tools;34.0.0`, `platforms;android-34`) y, en Editor Settings, `export/android/android_sdk_path`, `java_sdk_path` y el keystore de depuración.
 3. `godot --headless --path . --export-debug "Android" build/presidente-debug.apk`
 4. Instalar: `adb install -r build/presidente-debug.apk`

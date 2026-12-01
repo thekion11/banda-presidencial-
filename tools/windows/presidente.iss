@@ -1,7 +1,10 @@
 ; Instalador de Presidente de Chile para Windows (Inno Setup 6).
-; Uso (lo hace el CI):  ISCC /DAppVersion=0.9.0-prueba1 /DOrigen=build\windows tools\windows\presidente.iss
+; Uso (lo hace el CI):  ISCC /DAppVersion=0.9.0-prueba1 /DAppVersionInfo=0.9.0.0 /DOrigen=build\windows tools\windows\presidente.iss
 #ifndef AppVersion
   #define AppVersion "0.0.0"
+#endif
+#ifndef AppVersionInfo
+  #define AppVersionInfo "0.0.0.0"
 #endif
 #ifndef Origen
   #define Origen "..\..\build\windows"
@@ -30,8 +33,10 @@ InfoBeforeFile=aviso.txt
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
+CloseApplications=yes
+RestartApplications=no
 PrivilegesRequiredOverridesAllowed=dialog
-VersionInfoVersion=0.9.0.0
+VersionInfoVersion={#AppVersionInfo}
 VersionInfoProductName={#AppNombre}
 VersionInfoDescription=Instalador de {#AppNombre}
 
