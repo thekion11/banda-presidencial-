@@ -43,12 +43,13 @@ func iniciar(estado: EstadoSimulacion, nombre: String, dias_totales: int, region
 
 
 func ajuste_gobernador(estado: EstadoSimulacion, region: String) -> float:
-	## Puntos de riesgo de ejecución que suma o resta el gobernador de la región tras las elecciones de mitad de mandato (V3):
-	## menos riesgo con uno del oficialismo, más con uno de la oposición; 0 antes de la elección, sin región o con la segunda votación pendiente.
+	## Puntos de riesgo de ejecución que el gobernador de la región suma o resta a las obras de esa región tras las elecciones de mitad de mandato del periodo en curso (V3).
+	## Menos riesgo con uno del oficialismo, más con uno de la oposición; 0 antes de la elección, en otro periodo, sin región o mientras la región espera la segunda votación.
 	for fila in estado.intermedias.get("regiones", []):
-		if String(fila["id"]) == region:
+		if String(fila.get("id", "")) == region:
 			var x := float(leyes["intermedias"]["riesgo_regional_gobernador"])
-			return -x if fila["gobernador"] == "oficialismo" else (x if fila["gobernador"] == "oposicion" else 0.0)
+			var gob := String(fila.get("gobernador", ""))
+			return -x if gob == "oficialismo" else (x if gob == "oposicion" else 0.0)
 	return 0.0
 
 
