@@ -77,8 +77,8 @@ jobs:
           fi
           echo "$PFX_B64" | base64 -d > cert.pfx
           signtool="$(ls /c/Program\ Files\ \(x86\)/Windows\ Kits/10/bin/*/x64/signtool.exe | sort | tail -n 1)"
-          "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Presidente de Chile" build/windows/presidente-de-chile.exe
-          "$signtool" verify /pa build/windows/presidente-de-chile.exe
+          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Presidente de Chile" build/windows/presidente-de-chile.exe
+          MSYS2_ARG_CONV_EXCL='*' "$signtool" verify /pa build/windows/presidente-de-chile.exe
           rm -f cert.pfx
           echo "firmado=si" >> "$GITHUB_OUTPUT"
 
@@ -87,7 +87,8 @@ jobs:
           choco install innosetup -y --no-progress > /dev/null
           ver=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
           echo "VERSION=$ver" >> "$GITHUB_ENV"
-          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/DAppVersion=$ver" "/DOrigen=$(cygpath -w "$PWD/build/windows")" tools/windows/presidente.iss
+          # Git Bash convierte los argumentos que empiezan con «/» en rutas: se desactiva para ISCC
+          MSYS2_ARG_CONV_EXCL='*' "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/DAppVersion=$ver" "/DOrigen=$(cygpath -w "$PWD/build/windows")" "$(cygpath -w "$PWD/tools/windows/presidente.iss")"
           ls -l build
 
       - name: Firmar el instalador (solo si hay certificado)
@@ -98,7 +99,7 @@ jobs:
         run: |
           echo "$PFX_B64" | base64 -d > cert.pfx
           signtool="$(ls /c/Program\ Files\ \(x86\)/Windows\ Kits/10/bin/*/x64/signtool.exe | sort | tail -n 1)"
-          "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Presidente de Chile" "build/Presidente-de-Chile-Setup-${VERSION}.exe"
+          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Presidente de Chile" "build/Presidente-de-Chile-Setup-${VERSION}.exe"
           rm -f cert.pfx
 
       - name: Portable y sumas de verificación
