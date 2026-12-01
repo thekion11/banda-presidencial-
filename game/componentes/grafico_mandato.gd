@@ -61,7 +61,7 @@ func _draw() -> void:
 	var yu := _y(umbral, r)
 	draw_dashed_line(Vector2(r.position.x, yu), Vector2(r.end.x, yu), Color(Tema.ORO, 0.8), 1.5, 5.0)
 	if puntos.size() < 2:
-		draw_string(f, r.position + Vector2(8, r.size.y * 0.5), "Sin semanas registradas en este periodo.", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Tema.TEXTO_SUAVE)
+		draw_string(f, r.position + Vector2(0, r.size.y * 0.69), "Sin semanas registradas en este periodo.", HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 11, Tema.TEXTO_SUAVE)  # centrado entre las guías del 50 y el 25 %: antes tachaba la línea del umbral
 		return
 	var n := puntos.size()
 	var paso := r.size.x / float(n - 1)
