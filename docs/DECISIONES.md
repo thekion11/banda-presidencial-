@@ -648,3 +648,10 @@ Las dos primeras variantes subían los avisos menores y sus rachas, como advirti
 **Balance medido (Monte Carlo, 150 partidas por bot, mismas semillas):** azar gana 42,7 % y cae en crisis 2,0 %; codicioso gana 96,7 %, crisis 7,3 %; codicioso>azar crisis 2,7 %. Dentro del ruido de la línea base previa (`docs/DECISIONES.md` §CJ).
 **Guardados:** el estado de la economía se reconstruye al reproducir las entradas (no hay entrada nueva ni cambio de versión), pero cambia `data/leyes.json` y con ello la huella: va agrupado con §CJ y §CK. Los oros se regeneraron.
 **Prueba:** `tests/test_economia.gd`.
+
+## CM. Noticiero de la semana: cortina animada de «última hora» (1-dic-2026, pedido directo del usuario)
+**Cita del usuario:** «falta indicadores economcios y noticias con animacion profesional».
+**Qué:** `game/componentes/noticiero.gd`. Al terminar la semana, después del telón y antes de los eventos, entra una cortina de noticiero: barrido diagonal rojo y dorado, sello «EN VIVO · ÚLTIMA HORA» de un canal ficticio («Noticiero Nacional»), los titulares de la semana en un tercio inferior que entran uno a uno (los eventos de pantalla completa, hasta 3) y una cinta dorada que corre con los avisos menores. Dura unos 2 a 4 segundos, se salta con un toque o con Atrás, y después siguen las pantallas de evento de siempre.
+**Qué no es:** no es una pantalla ni una mecánica nueva; no decide ni cambia nada (solo presentación, no toca `sim/`). Si la semana no trae eventos de pantalla completa, o las animaciones están apagadas (Ajustes) o se corre sin pantalla, no aparece y la semana sigue al instante. Con «Reducir movimiento» no vibra.
+**Paleta y letra:** océano, rojo, oro y crema de la paleta congelada; Space Grotesk para el sello y los titulares; nada bajo 10 pt.
+**Prueba:** `tests/test_noticiero.gd`.
