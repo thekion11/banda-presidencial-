@@ -63,7 +63,15 @@ static func _recorrido(linea: Dictionary) -> Control:
 	return caja
 
 
-static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_mapa: Callable, lineas_jugador: Array = []) -> Control:
+static func texto_gobernador(ajuste: float) -> String:
+	## V3: lo que el gobernador de la región cambia en esta obra (vacío sin ajuste: antes de la elección, sin región o con segunda votación pendiente).
+	if is_zero_approx(ajuste):
+		return ""
+	var p := Tema.dec(absf(ajuste), 0) if is_equal_approx(ajuste, roundf(ajuste)) else Tema.dec(absf(ajuste))
+	return "Gobernador regional %s: Riesgo de ejecución %s%s en esta obra." % ["tuyo" if ajuste < 0.0 else "opositor", "−" if ajuste < 0.0 else "+", p]
+
+
+static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_mapa: Callable, lineas_jugador: Array = [], ajuste_gobernador: float = 0.0) -> Control:
 	var capa := ColorRect.new()
 	capa.color = Tema.FONDO_CLARO
 	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -166,6 +174,11 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	chips.add_child(_chip("Aprobación local", Tema.signo(ap), Color("#F7E7C4"), Color("#6F500C")))
 	chips.add_child(_chip("Riesgo de retraso", "Bajo" if int(obra["retrasos"]) == 0 else "Medio", Color("#F7D9D5"), Color("#9A3026")))
 	tv.add_child(chips)
+	var gob := texto_gobernador(ajuste_gobernador)
+	if gob != "":
+		var lg := Tema.etiqueta(gob, 11, Tema.TINTA)
+		lg.name = "AjusteGobernador"
+		tv.add_child(lg)
 	tv.add_child(FilasUI.nota("Cifras ilustrativas"))
 	ficha.add_child(tv)
 	medio.add_child(ficha)
