@@ -29,7 +29,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	col.offset_left = 16
 	col.offset_right = -16
 	col.offset_top = Tema.margen_superior() + 8.0  # zona segura del teléfono (antes 40 fijos)
-	col.offset_bottom = 0
+	col.offset_bottom = -12.0 if Disposicion.activa() else 0.0
 	col.add_theme_constant_override("separation", 10)
 	capa.add_child(col)
 	var cab := HBoxContainer.new()
@@ -73,6 +73,21 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 		botones.append(b)
 		chips.add_child(b)
 	col.add_child(chips)
+	var izq: BoxContainer = col  # el mapa con su leyenda y notas
+	var der: BoxContainer = col  # el panel de obras
+	var horizontal := Disposicion.activa()
+	if horizontal:  # escritorio ancho: el mapa grande a la izquierda y las obras a la derecha
+		var cuerpo := HBoxContainer.new()
+		cuerpo.add_theme_constant_override("separation", 14)
+		cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		izq = VBoxContainer.new()
+		izq.add_theme_constant_override("separation", 6)
+		izq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		der = VBoxContainer.new()
+		der.custom_minimum_size = Vector2(400.0, 0)
+		cuerpo.add_child(izq)
+		cuerpo.add_child(der)
+		col.add_child(cuerpo)
 	UrbanoBase.propias = motor.estado.lineas_jugador
 	UrbanoBase.fecha_iso = Barras.fecha_iso(motor.catalogo_leyes, motor.estado.etapa, motor.estado.turno_actual, motor.estado.dia_actual, motor.estado.ciclo, motor.estado.dias_carrera)
 	var leyenda := LeyendaMetro.new()
@@ -81,22 +96,23 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	notas.add_theme_constant_override("separation", 0)
 	leyenda.notas_aparte = notas
 	leyenda.cambiado.connect(mapa.queue_redraw)
-	col.add_child(leyenda)
-	col.add_child(mapa)
-	col.add_child(notas)
+	izq.add_child(leyenda)
+	izq.add_child(mapa)
+	izq.add_child(notas)
 	var panel := PanelContainer.new()
 	var sb := Tema.caja(Color.WHITE, 22, Tema.BORDE_CLARO, 1)
 	sb.content_margin_bottom = 20
 	panel.add_theme_stylebox_override("panel", sb)
-	panel.size_flags_vertical = Control.SIZE_SHRINK_END
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL if horizontal else Control.SIZE_SHRINK_END
 	var sc_hoja := ScrollContainer.new()  # con letra grande o pantalla baja la lista se desplaza: el mapa conserva su alto y nada se sale
 	sc_hoja.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	hoja.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc_hoja.add_child(hoja)
+	sc_hoja.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel.add_child(sc_hoja)
-	col.add_child(panel)
+	der.add_child(panel)
 	var ajustar_alto := func() -> void:
-		sc_hoja.custom_minimum_size.y = minf(hoja.get_combined_minimum_size().y, Tema.alto_util() * 0.34)
+		sc_hoja.custom_minimum_size.y = 0.0 if horizontal else minf(hoja.get_combined_minimum_size().y, Tema.alto_util() * 0.34)
 	hoja.minimum_size_changed.connect(ajustar_alto)
 	vista.pressed.connect(func() -> void:  # alterna entre el mapa de calles y el plano esquemático del Metro
 		mapa.modo_esquema = not mapa.modo_esquema

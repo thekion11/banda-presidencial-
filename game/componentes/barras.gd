@@ -326,8 +326,16 @@ static func actualizar_evento(refs: Dictionary, motor: MotorTurno) -> void:
 		return
 	refs["ev_hora"].text = "• PRÓXIMO · %s · DÍA %d" % [String(prox["hora_etiqueta"]), int(prox["dia_objetivo"])]
 	refs["ev_titulo"].text = String(prox["titulo"])
+	refs["ev_sub"].text = sub_proximo(prox, motor)
+
+
+static func sub_proximo(prox: Dictionary, motor: MotorTurno) -> String:
+	## Segunda línea de la tarjeta «Próximo evento»: los votos firmes y el mínimo si la votación los trae fijos; si se calculan ese día
+	## (votos_firmes_base nulo, como la Ley de Presupuestos) o no hay votación, la descripción del evento.
 	var v: Variant = prox.get("votacion", null)
-	refs["ev_sub"].text = ("%d votos firmes · mínimo %d" % [int(v["votos_firmes_base"]), int(motor.legal.tipo(String(v["tipo_ley"]))["votos_minimos"])]) if v != null else String(prox["descripcion"])
+	if v == null or v.get("votos_firmes_base", null) == null:
+		return String(prox["descripcion"])
+	return "%d votos firmes · mínimo %d" % [int(v["votos_firmes_base"]), int(motor.legal.tipo(String(v["tipo_ley"])).get("votos_minimos", 0))]
 
 
 static func resumen_cambios(antes: Dictionary, despues: Dictionary) -> String:

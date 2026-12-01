@@ -352,6 +352,7 @@ func _poner_nav(nacion: bool, activo: String = "mapa") -> void:
 
 
 const ANCHO_LECTURA := 1000.0  # ancho máximo de los paneles de lectura en el formato horizontal
+const ANCHO_COMITE := 1200.0  # el Comité lleva el mapa a un lado y la decisión al otro: necesita más ancho
 
 
 func _abrir_panel(cual: String) -> void:
@@ -392,7 +393,7 @@ func _abrir_panel(cual: String) -> void:
 	m.add_theme_constant_override("margin_right", 16)
 	m.add_theme_constant_override("margin_top", 14)
 	if horizontal and cual != "nacion":  # escritorio ancho: el texto se lee en una columna centrada de hasta 1000 px, no a lo ancho de la ventana
-		var lado := maxi(16, int((get_viewport_rect().size.x - ANCHO_LECTURA) * 0.5))
+		var lado := maxi(16, int((get_viewport_rect().size.x - (ANCHO_COMITE if cual == "comite" else ANCHO_LECTURA)) * 0.5))
 		m.add_theme_constant_override("margin_left", lado)
 		m.add_theme_constant_override("margin_right", lado)
 	if cual == "nacion":
@@ -420,7 +421,7 @@ func _abrir_cartera() -> void:
 
 
 func _abrir_hito(obra: Dictionary) -> void:
-	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], func() -> void: pass, _abrir_urbano, motor.estado.lineas_jugador))
+	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], func() -> void: pass, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", "")))))
 
 
 func _abrir_urbano() -> void:

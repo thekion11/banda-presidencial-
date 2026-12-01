@@ -63,14 +63,22 @@ static func _recorrido(linea: Dictionary) -> Control:
 	return caja
 
 
-static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_mapa: Callable, lineas_jugador: Array = []) -> Control:
+static func texto_gobernador(ajuste: float) -> String:
+	## V3: lo que el gobernador de la región cambia en esta obra (vacío sin ajuste: antes de la elección, sin región o con segunda votación pendiente).
+	if is_zero_approx(ajuste):
+		return ""
+	var p := Tema.dec(absf(ajuste), 0) if is_equal_approx(ajuste, roundf(ajuste)) else Tema.dec(absf(ajuste))
+	return "Gobernador regional %s: Riesgo de ejecución %s%s en esta obra." % ["tuyo" if ajuste < 0.0 else "opositor", "−" if ajuste < 0.0 else "+", p]
+
+
+static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_mapa: Callable, lineas_jugador: Array = [], ajuste_gobernador: float = 0.0) -> Control:
 	var capa := ColorRect.new()
 	capa.color = Tema.FONDO_CLARO
 	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = Disposicion.lado(16.0, 900.0)
-	col.offset_right = -Disposicion.lado(16.0, 900.0)
+	col.offset_left = Disposicion.lado(16.0, 1200.0)
+	col.offset_right = -Disposicion.lado(16.0, 1200.0)
 	col.offset_top = Tema.margen_superior() + 8.0  # zona segura del teléfono (antes 40 fijos; en la maqueta el título casi toca el borde)
 	col.offset_bottom = -22
 	col.add_theme_constant_override("separation", 10)
@@ -83,10 +91,13 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	titulo.name = "TituloHito"
 	caja_titulo.add_child(titulo)
 	col.add_child(caja_titulo)
+	var horizontal := Disposicion.activa()
 	var medio := FilasUI.col(10)
+	var izq := FilasUI.col(10)  # en horizontal: la obra a la izquierda y el detalle a la derecha
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Color("#D6E6EF"), 18, Tema.BORDE_CLARO, 2))
 	tarjeta.custom_minimum_size = Vector2(0, 250)
+	tarjeta.size_flags_vertical = Control.SIZE_EXPAND_FILL if horizontal else Control.SIZE_FILL
 	var iso := Obra3D.new()
 	iso.fase = float(MotorObras.fase_de(obra))
 	tarjeta.add_child(iso)
@@ -105,10 +116,10 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	fase_pill.offset_right = -12.0
 	fase_pill.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pila.add_child(fase_pill)
-	medio.add_child(tarjeta)
+	izq.add_child(tarjeta)
 	for ln in lineas_jugador:  # obra de una línea del jugador: muestra su recorrido
 		if ln["id"] == String(obra.get("linea", "")):
-			medio.add_child(_recorrido(ln))
+			izq.add_child(_recorrido(ln))
 	var info := Tema.etiqueta("", 12, Color("#3C4A5A"))
 	var nom := Tema.etiqueta("", 16, Tema.TINTA, true)
 	var botones: Array[Button] = []
@@ -163,10 +174,28 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	chips.add_child(_chip("Aprobación local", Tema.signo(ap), Color("#F7E7C4"), Color("#6F500C")))
 	chips.add_child(_chip("Riesgo de retraso", "Bajo" if int(obra["retrasos"]) == 0 else "Medio", Color("#F7D9D5"), Color("#9A3026")))
 	tv.add_child(chips)
+	var gob := texto_gobernador(ajuste_gobernador)
+	if gob != "":
+		var lg := Tema.etiqueta(gob, 11, Tema.TINTA)
+		lg.name = "AjusteGobernador"
+		tv.add_child(lg)
 	tv.add_child(FilasUI.nota("Cifras ilustrativas"))
 	ficha.add_child(tv)
 	medio.add_child(ficha)
-	col.add_child(FilasUI.scroll(medio))  # con letra grande o pantalla baja el centro se desplaza; los botones quedan siempre al pie
+	if horizontal:
+		var dos := HBoxContainer.new()
+		dos.add_theme_constant_override("separation", 16)
+		izq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		izq.size_flags_stretch_ratio = 1.3
+		medio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dos.add_child(izq)
+		dos.add_child(FilasUI.scroll(medio))
+		dos.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		col.add_child(dos)
+	else:
+		medio.add_child(izq)
+		medio.move_child(izq, 0)
+		col.add_child(FilasUI.scroll(medio))  # con letra grande o pantalla baja el centro se desplaza; los botones quedan siempre al pie
 	var acciones := HBoxContainer.new()
 	acciones.add_theme_constant_override("separation", 8)
 	var rep := Tema.boton("Reproducir obra", Color.WHITE, Tema.TINTA, 14, 52)

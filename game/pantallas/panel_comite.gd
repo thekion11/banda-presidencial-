@@ -32,10 +32,26 @@ static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_ap
 	col.add_child(Tema.etiqueta("Presenta la " + String(prop["presenta"]).replace(" (personaje ficticio)", ""), 11, Tema.TEXTO_SUAVE))
 	col.add_child(FilasUI.nota("Personaje ficticio · cifras ilustrativas"))
 	var estado := {"v": prop["variantes"][0], "custom": {}, "nombre": "", "est": [], "abierto": false}
+	var izq: BoxContainer = col  # el mapa y su leyenda
+	var der: BoxContainer = col  # las variantes, la edición del trazado y la ficha
+	var ancho := Disposicion.activa()
+	if ancho:  # escritorio ancho: el mapa a la izquierda, más alto, y la decisión (variantes, cifras, aprobar) a la derecha
+		var dos := HBoxContainer.new()
+		dos.add_theme_constant_override("separation", 22)
+		izq = VBoxContainer.new()
+		izq.add_theme_constant_override("separation", 10)
+		izq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		izq.size_flags_stretch_ratio = 1.2
+		der = VBoxContainer.new()
+		der.add_theme_constant_override("separation", 10)
+		der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dos.add_child(izq)
+		dos.add_child(der)
+		col.add_child(dos)
 	var mapa := ComiteMapa.new()
 	mapa.semilla = hash(pid) % 1000
 	var pila := Control.new()
-	pila.custom_minimum_size = Vector2(0, 270)
+	pila.custom_minimum_size = Vector2(0, 430 if ancho else 270)
 	mapa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	pila.add_child(mapa)
 	var m3d := ComiteMapa3D.new()
@@ -83,8 +99,8 @@ static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_ap
 	tog.add_child(b2)
 	tog.add_child(b3)
 	pila.add_child(tog)
-	col.add_child(pila)
-	col.add_child(leyenda)
+	izq.add_child(pila)
+	izq.add_child(leyenda)
 	var detalle := VBoxContainer.new()
 	var edicion := VBoxContainer.new()
 	edicion.visible = false
@@ -103,9 +119,9 @@ static func _propuesta(col: VBoxContainer, motor: MotorTurno, pid: String, al_ap
 				m3d.poner_trazado(v["trazado"], bool(v["elevada"]))
 			_ficha(detalle, pid, v, prop, motor, al_aprobar, {}, func() -> void: _activar_edicion(mapa, edicion, detalle, pid, estado, prop, motor, al_aprobar), estado))
 		fila_v.add_child(b)
-	col.add_child(fila_v)
-	col.add_child(edicion)
-	col.add_child(detalle)
+	der.add_child(fila_v)
+	der.add_child(edicion)
+	der.add_child(detalle)
 	var v0: Dictionary = prop["variantes"][0]
 	mapa.trazado = v0["trazado"]
 	mapa.elevada = bool(v0["elevada"])
