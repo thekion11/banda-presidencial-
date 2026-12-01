@@ -67,11 +67,12 @@ Arreglos que pidió la coordinadora o encontró la revisión, no el usuario: ins
 | D24 | Esperar a la prueba cerrada |
 | D25 | Autorizada («descongela sectra», af111eb) |
 | D27 | Quórum calificado para 3 cartas del plan (c2c34b6) |
-| **D28** (fuentes Servel en `data/fuentes.json`) | **Hecha de hecho:** las 5 fuentes entraron con el motor de las intermedias (44f743f); la entrada de `DECISIONES_PENDIENTES.md` se marca como cerrada |
 
 ## 6. Decisiones abiertas
-- **D29:** verificar contra el texto oficial las 4 fuentes que sostienen reglas (`cpr_chile_2026`, `ley_18603_partidos`, `ley_19039_marcas`, `servel_elecciones_2025_zip`); BCN bloquea el acceso desde las sesiones. Recomendación: verificar antes de la prueba cerrada ampliada y rotular mientras tanto.
-- **«Propio +0,5»:** nivelar con una afiliación más: fundar partido queda ≈ 16 puntos bajo las otras en difícil. La coordinadora decidió **no aplicarlo**; queda como opción para el usuario.
+**El usuario dejó D28, D29 y «propio +0,5» como «pendiente a revisar por el usuario» (1-dic): no se aplica nada.**
+- **D28 — pendiente a revisar por el usuario:** las 5 fuentes de Servel ya están en `data/fuentes.json` (entraron con el motor de las intermedias, 44f743f; la de 2028 con `verificado_contra_texto: false`). *Recomendación:* dejarlas como están y marcarla cerrada.
+- **D29 — pendiente a revisar por el usuario:** verificar contra el texto oficial las 4 fuentes que sostienen reglas (`cpr_chile_2026`, `ley_18603_partidos`, `ley_19039_marcas`, `servel_elecciones_2025_zip`); BCN bloquea el acceso desde las sesiones. *Recomendación:* verificar las 4 antes de la prueba cerrada ampliada y rotular la regla como aproximada mientras tanto.
+- **«Propio +0,5» — pendiente a revisar por el usuario:** fundar partido queda ≈ 16 puntos bajo las otras afiliaciones en difícil. No se aplica. *Recomendación:* dejarlo así hasta tener datos de personas (fundar partido es la vía de más libertad ideológica).
 - **Retratos del gabinete** (D22, licencias del arte) y **Congreso por geografía** (D24, tras la prueba cerrada).
 - **Pruebas con jugadores reales:** todo el balance se midió con bots.
 - **Segundo mandato de las intermedias:** el motor solo tiene el primer mandato (ciclo 1); la fila de 2032 se agrega a `leyes.json › intermedias › elecciones` cuando se defina el reloj del segundo mandato.
