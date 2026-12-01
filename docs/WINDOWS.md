@@ -13,7 +13,16 @@ Cada ejecución del flujo **Windows (instalador y portable)** deja el artefacto 
 El `.exe` lleva icono, versión, descripción y copyright en sus Propiedades, y los datos del juego adentro.
 
 ## Cómo obtenerlo
-GitHub → **Actions** → «Windows (instalador y portable)» → **Run workflow** (o se genera solo con cada cambio relevante en `main`) → abre la ejecución y baja el artefacto.
+- **Versión publicada (permanente):** al crear una etiqueta `vX.Y.Z` (p. ej. `v0.9.0`), el flujo publica una versión en GitHub → **Releases** con el instalador, el portable y las sumas. Si el nombre trae un guion (`0.9.0-prueba1`) se marca como versión preliminar.
+- **Versión de prueba:** GitHub → **Actions** → «Windows (instalador y portable)» → **Run workflow** (o se genera sola con cada cambio relevante en `main`) → abre la ejecución y baja el artefacto (dura 30 días).
+
+## Qué trae para el jugador de escritorio
+- **Atajos de teclado:** `Esc` = botón Atrás de Android; `F11` o `Alt+Enter` = pantalla completa (`game/componentes/atajos_escritorio.gd`, prueba `tests/test_atajos_escritorio.gd`).
+- **Aviso en el instalador:** primera página con el aviso de ficción satírica, la privacidad (sin conexión, sin datos) y la edad recomendada (`tools/windows/aviso.txt`).
+- **Prueba de humo en el CI:** el `.exe` exportado debe arrancar y cerrar sin error o el flujo falla.
+
+## Verificado en el binario (1-dic-2026)
+Se descargó el artefacto del CI y se inspeccionó: ejecutable de 64 bits con icono, información de versión (FileVersion, ProductName, CompanyName, copyright), manifiesto y los datos del juego embebidos (128 MB el `.exe`, 41 MB el instalador). Falta probar el instalador en un Windows limpio.
 
 ## Para que sea realmente «oficial»: firma de código
 Sin firma, Windows SmartScreen muestra «Windows protegió su PC / editor desconocido». Es normal y no es un virus, pero no es un lanzamiento oficial. Opciones:

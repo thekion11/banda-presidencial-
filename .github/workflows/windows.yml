@@ -2,6 +2,7 @@ name: Windows (instalador y portable)
 on:
   workflow_dispatch:
   push:
+    tags: ['v*']          # una etiqueta vX.Y.Z publica una versión en GitHub Releases
     branches: [main]
     paths: ['game/**', 'sim/**', 'data/**', 'project.godot', 'export_presets.cfg', 'tools/windows/**', '.github/workflows/windows.yml']
   pull_request:
@@ -10,6 +11,9 @@ on:
 concurrency:
   group: windows-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: write         # solo para publicar la versión al crear una etiqueta
 
 defaults:
   run:
@@ -58,8 +62,7 @@ jobs:
           ls -l build/windows
           test -s build/windows/presidente-de-chile.exe
 
-      - name: Prueba de humo del .exe (no bloqueante)
-        continue-on-error: true
+      - name: Prueba de humo del .exe (arranca y cierra sin error)
         run: |
           timeout 90 build/windows/presidente-de-chile.exe --headless --quit-after 120
           echo "El .exe arrancó y cerró sin errores"
@@ -115,3 +118,15 @@ jobs:
           retention-days: 30
           if-no-files-found: error
           path: dist/*
+
+      - name: Publicar la versión (solo con etiqueta vX.Y.Z)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          flag=""
+          case "$VERSION" in *-*) flag="--prerelease";; esac
+          notes="Instalador y portable de Windows. Compruebe la descarga con SHA256SUMS.txt. Sin firma de código: Windows puede mostrar SmartScreen (ver docs/WINDOWS.md)."
+          [ "${{ steps.firma.outputs.firmado }}" = "si" ] && notes="Instalador y portable de Windows, firmados. Compruebe la descarga con SHA256SUMS.txt."
+          gh release create "$tag" dist/* --title "Presidente de Chile $VERSION" --notes "$notes" $flag
