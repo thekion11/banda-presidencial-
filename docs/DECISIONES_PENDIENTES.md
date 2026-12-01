@@ -154,3 +154,13 @@ Cuando decidas algo, dímelo con el número (p. ej. «D2 b») y se aplica, se mi
 - Dato real del teléfono del usuario: 9 semanas en 20 minutos; un mandato de 208 semanas serían ≈ 7,6 h ≈ 23 sesiones (`DURACION_SESION.md`, `PRUEBA_CERRADA_INFORMES.md`). Una sola partida, la primera.
 - Opciones sin mecánica nueva (ahorro estimado): a) avisos informativos que se cierran solos (≈ 11 %); b) saltar solas las semanas sin decisiones ni cartas (≈ 15 %); c) ambas (≈ 25–30 %). Con mecánica o escala nueva: d) auto-jugar las cartas obvias (necesita tu autorización), e) 1 turno = 2 semanas o 1 mes (D1 b; cambia `dias_por_turno` y rebalancea eventos, oros y cartas: costo alto, mejor opción para acercar un mandato a 4 h o 2 h).
 - Recomendación: a) y b) ahora (solo interfaz, sin tocar balance), y decidir e) con 2 o 3 partidas más de testers antes de repartir la prueba.
+
+## D28. Fuentes de las elecciones de mitad de mandato (PR-19) en `data/fuentes.json` (30-nov-2026; de la auditoría C1)
+- Hallazgo (`docs/AUDITORIA_CONTENIDO.md` §4): `docs/ELECCIONES_INTERMEDIAS.md` lista 5 fuentes por agregar (`servel_cartilla_regionales_2024`, `servel_cronograma_2024`, `servel_ro0156_concejales_2024`, `servel_segunda_gore_2024`, `calendario_2028_prensa`) y ninguna está en `data/fuentes.json`; las fechas, la regla del 40 % y las 345 alcaldías del motor quedan sin fuente citada.
+- Opciones: a) agregarlas con corte 2026-11-30 (`calendario_2028_prensa` con `verificado_contra_texto: false`, es prensa); b) dejarlas fuera hasta que Servel publique el calendario 2028.
+- **Recomendación:** a) ahora; la autorización del 30-nov ya descongela la fila `intermedias` y sus fuentes, y falta solo el commit.
+
+## D29. Fuentes sin verificar contra el texto oficial que sostienen reglas constitucionales o electorales (30-nov-2026; de la auditoría C2)
+- Hallazgo: 99 fuentes avisan «sin verificar contra el texto oficial» (`tools/validate_data.py`); las que respaldan reglas del juego son `cpr_chile_2026`, `ley_18603_partidos`, `ley_19039_marcas` y `servel_elecciones_2025_zip`. CLAUDE.md §6 exige verificar los artículos constitucionales antes de publicar. El resto (obras, prensa, `dipres_siap_*`, `curados_*`) no sostiene reglas.
+- Opciones: a) verificar esas 4 contra el texto oficial (BCN bloquea el acceso desde la sesión: lo haría una persona o un acceso nuevo) y marcarlas; b) rotular en la carta que la regla es aproximada, como ya hace `leyes.json` con la reelección; c) dejar el aviso.
+- **Recomendación:** a) para las 4 antes de la prueba cerrada ampliada; mientras tanto b) en lo que muestre la interfaz. Cambiar `data/fuentes.json` altera la huella (D17): requiere autorización.

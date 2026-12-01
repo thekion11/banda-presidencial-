@@ -14,6 +14,7 @@ var _mallas: Dictionary = {}  # id -> ArrayMesh pretriangulada
 var _banda_y: Dictionary = {}  # id -> Vector2(y_min, y_max)
 var _ancho_rel: float = 0.2
 var valores: Dictionary = {}
+var atenuadas: Dictionary = {}  # id -> true: región que no está en juego (segunda votación de gobernadores), en tono apagado
 var seleccion: String = "":
 	set(v):
 		if v != seleccion:
@@ -191,6 +192,8 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 	ci.draw_set_transform_matrix(base * cam)
 	for id in _piezas.keys():
 		var col := Tema.color_aprobacion(float(valores.get(id, 50.0)))
+		if atenuadas.has(id):
+			col = col.lerp(Color("#274A66"), 0.72)
 		if id == seleccion:
 			col = col.lightened(0.18)
 		if id == _destello_id and _destello > 0.0:
