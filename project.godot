@@ -22,6 +22,8 @@ window/size/viewport_height=844
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_width"
 window/handheld/orientation=1
+window/size/window_width_override.windows=450
+window/size/window_height_override.windows=974
 
 [rendering]
 renderer/rendering_method="gl_compatibility"

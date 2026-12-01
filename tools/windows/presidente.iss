@@ -1,0 +1,52 @@
+; Instalador de Presidente de Chile para Windows (Inno Setup 6).
+; Uso (lo hace el CI):  ISCC /DAppVersion=0.9.0-prueba1 /DOrigen=build\windows tools\windows\presidente.iss
+#ifndef AppVersion
+  #define AppVersion "0.0.0"
+#endif
+#ifndef Origen
+  #define Origen "..\..\build\windows"
+#endif
+#define AppNombre "Presidente de Chile"
+#define AppExe "presidente-de-chile.exe"
+
+[Setup]
+AppId={{6F1B5A3E-9C47-4E0B-8B1D-2C7A5D0E4F11}
+AppName={#AppNombre}
+AppVersion={#AppVersion}
+AppVerName={#AppNombre} {#AppVersion}
+AppPublisher={#AppNombre}
+DefaultDirName={autopf}\{#AppNombre}
+DefaultGroupName={#AppNombre}
+DisableProgramGroupPage=yes
+UninstallDisplayIcon={app}\{#AppExe}
+UninstallDisplayName={#AppNombre}
+SetupIconFile=..\..\game\arte\marca\icono.ico
+OutputDir=..\..\build
+OutputBaseFilename=Presidente-de-Chile-Setup-{#AppVersion}
+Compression=lzma2/max
+SolidCompression=yes
+WizardStyle=modern
+InfoBeforeFile=aviso.txt
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+PrivilegesRequired=lowest
+PrivilegesRequiredOverridesAllowed=dialog
+VersionInfoVersion=0.9.0.0
+VersionInfoProductName={#AppNombre}
+VersionInfoDescription=Instalador de {#AppNombre}
+
+[Languages]
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
+
+[Tasks]
+Name: "escritorio"; Description: "Crear un acceso directo en el escritorio"; GroupDescription: "Accesos directos:"
+
+[Files]
+Source: "{#Origen}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
+
+[Icons]
+Name: "{autoprograms}\{#AppNombre}"; Filename: "{app}\{#AppExe}"
+Name: "{autodesktop}\{#AppNombre}"; Filename: "{app}\{#AppExe}"; Tasks: escritorio
+
+[Run]
+Filename: "{app}\{#AppExe}"; Description: "Abrir {#AppNombre}"; Flags: nowait postinstall skipifsilent

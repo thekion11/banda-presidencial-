@@ -363,6 +363,14 @@ func _exit_tree() -> void:
 	Musica.pausar(false)
 
 
+func _unhandled_key_input(ev: InputEvent) -> void:  # escritorio: Esc = Atrás, F11 / Alt+Enter = pantalla completa (AtajosEscritorio)
+	match AtajosEscritorio.accion(ev):
+		AtajosEscritorio.ATRAS:
+			atras.call_deferred()
+		AtajosEscritorio.PANTALLA_COMPLETA:
+			AtajosEscritorio.alternar_pantalla_completa()
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		atras.call_deferred()  # fuera de la propagación de la notificación: durante ella Main no admite hijos nuevos (el aviso)
