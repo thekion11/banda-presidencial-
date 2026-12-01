@@ -3,6 +3,7 @@ extends SceneTree
 ## transición del gabinete y semanas de gobierno, todo con los mismos botones que toca un jugador. Mide por semana
 ## los nodos vivos, la memoria estática y el tiempo de la semana, y avisa si los nodos crecen semana a semana (fuga).
 ## Uso: godot --headless --path . -s tests/e2e_ui.gd -- [semilla] [semanas_de_gobierno] [letra] [alto]
+## Con «h» como tercer argumento (-- 7 8 h) corre en el formato horizontal de escritorio (1280×720) y audita contra ese lienzo.
 ## Con letra y alto (p. ej. 1.5 693 = 360×640 con letra grande) audita cada pantalla nueva que aparece: textos dentro de
 ## la pantalla (o en una zona desplazable) y toques de al menos 44 px.
 
@@ -10,6 +11,7 @@ var _pantallas := {}  # clase de pantalla -> veces que apareció
 var _auditadas := {}
 var _fallos: Array[String] = []
 var _alto := 844
+var _ancho := Tema.ANCHO  # ancho lógico contra el que se audita (1280 en el formato horizontal)
 
 
 func _en_scroll(n: Node) -> bool:
@@ -31,7 +33,7 @@ func _auditar(raiz: Node, donde: String) -> void:
 		if not c.is_visible_in_tree() or _en_scroll(c):
 			continue
 		var r := c.get_global_rect()
-		if (c is Label and String((c as Label).text).strip_edges() != "") and (r.end.y > _alto + 0.5 or r.end.x > Tema.ANCHO + 0.5 or r.position.x < -0.5):
+		if (c is Label and String((c as Label).text).strip_edges() != "") and (r.end.y > _alto + 0.5 or r.end.x > _ancho + 0.5 or r.position.x < -0.5):
 			_fallos.append("%s: «%s» se sale (%s)" % [donde, String((c as Label).text).left(30), r])
 		if c is Button and not (c as Button).disabled and (c as Button).text != "" and (r.size.x < Tema.TACTIL - 0.5 or r.size.y < Tema.TACTIL - 0.5):
 			_fallos.append("%s: botón «%s» chico (%s)" % [donde, (c as Button).text.left(20), r.size])
@@ -122,9 +124,16 @@ func _correr() -> void:
 	Tutorial.ruta = "user://preferencias_e2e.json"
 	Tutorial.marcar_visto()
 	var args := OS.get_cmdline_user_args()
+	if args.size() > 2 and args[2] == "h":  # escritorio horizontal
+		Disposicion.escritorio = true
+		root.size = Vector2i(1280, 720)
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+		root.content_scale_size = Vector2i(1280, 720)
+		_ancho = 1280
+		_alto = 720
 	var semilla := int(args[0]) if args.size() > 0 else 7
 	var gobierno := int(args[1]) if args.size() > 1 else 26
-	if args.size() > 3:  # letra grande y teléfono bajo
+	if args.size() > 3 and args[2] != "h":  # letra grande y teléfono bajo
 		Ajustes.escala_prueba = float(args[2])
 		_alto = int(args[3])
 		root.content_scale_size = Vector2i(390, _alto)
