@@ -3,7 +3,7 @@ extends RefCounted
 ## Paneles inferiores de la pantalla de día: Comité, Congreso y Gabinete. Construyen Controls a partir del motor.
 
 
-static func _scroll(contenido: VBoxContainer) -> ScrollContainer:
+static func _scroll(contenido: BoxContainer) -> ScrollContainer:
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -62,12 +62,25 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	var nombres: Dictionary = motor.catalogo_leyes["congreso"]["nombres"]
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
+	var der := col  # lo que va después de las cámaras: en el teléfono sigue en la misma columna
+	var raiz: BoxContainer = col
+	if Disposicion.activa():  # escritorio ancho: las cámaras a la izquierda y la tramitación, las obras y el legado a la derecha
+		var dos := HBoxContainer.new()
+		dos.add_theme_constant_override("separation", 24)
+		col.custom_minimum_size = Vector2(430, 0)
+		col.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		der = VBoxContainer.new()
+		der.add_theme_constant_override("separation", 10)
+		der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dos.add_child(col)
+		dos.add_child(der)
+		raiz = dos
 	col.add_child(Tema.etiqueta("CONGRESO NACIONAL · BICAMERAL", 10, Tema.ORO, true))
 	_camara_bloques(motor, true, String(nombres["camara"]), col)
 	_camara_bloques(motor, false, String(nombres["senado"]), col)
-	col.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
+	der.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
 	if est.proyectos_ley.is_empty():
-		col.add_child(Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
+		der.add_child(Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
 	for p in est.proyectos_ley:
 		var c: Dictionary = motor._cartas_por_id[p["carta_id"]]
 		var t := motor.legal.tipo(String(p["tipo_ley"]))
@@ -86,32 +99,32 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		v.add_child(Tema.etiqueta("%s\n%s · %s → %s" % [c["titulo"], t["nombre"], nombres[origen], nombres[revisora]], 12, Tema.TEXTO))
 		v.add_child(barra)
 		v.add_child(Tema.etiqueta("Hoy en la %s · votación el día %d · mínimo %d senadores y %d diputados" % [donde, int(p["dia_votacion"]), int(t["votos_minimos"]), int(t.get("votos_minimos_camara", 0))], 11, Tema.TEXTO_SUAVE))
-		col.add_child(_tarjeta(v))
+		der.add_child(_tarjeta(v))
 	if est.etapa == "gobierno" and al_presentar.is_valid():  # agenda legislativa del gobierno (docs/DECISIONES.md §BM)
-		col.add_child(PanelAgenda.tramite(motor))
-		col.add_child(PanelAgenda.presentar(motor, al_presentar, abierto))
-	col.add_child(Tema.etiqueta("Obras en curso", 15, Tema.TEXTO, true))
+		der.add_child(PanelAgenda.tramite(motor))
+		der.add_child(PanelAgenda.presentar(motor, al_presentar, abierto))
+	der.add_child(Tema.etiqueta("Obras en curso", 15, Tema.TEXTO, true))
 	if est.obras_en_curso.is_empty():
-		col.add_child(Tema.etiqueta("Sin obras en curso.", 12, Tema.TEXTO_SUAVE))
+		der.add_child(Tema.etiqueta("Sin obras en curso.", 12, Tema.TEXTO_SUAVE))
 	for o in est.obras_en_curso:
 		var fase := MotorObras.fase_de(o)
 		var bo := Tema.boton("%s\nFase %d de 5: %s · %d %% · ver hito" % [o["nombre"], fase, MotorObras.FASES[fase - 1], roundi(100.0 * float(o["dias_avanzados"]) / float(o["dias_totales"]))], Tema.PANEL, Tema.TEXTO, 12, 56)
 		bo.pressed.connect(func() -> void:
 			if al_abrir_obra.is_valid():
 				al_abrir_obra.call(o))
-		col.add_child(bo)
+		der.add_child(bo)
 	if not est.promesas_campana.is_empty():
-		col.add_child(Tema.etiqueta("Metas de legado (promesas de campaña)", 15, Tema.TEXTO, true))
+		der.add_child(Tema.etiqueta("Metas de legado (promesas de campaña)", 15, Tema.TEXTO, true))
 		var corte := Barras.legado(est, motor.catalogo_leyes["legado"])  # cuánto cuestan las pendientes en el próximo corte
 		if not corte.is_empty():
-			col.add_child(Tema.etiqueta(String(corte["texto"]), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
+			der.add_child(Tema.etiqueta(String(corte["texto"]), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
 		for pr in est.promesas_campana:
-			col.add_child(Tema.etiqueta(("Cumplida · " if pr["cumplida"] else "Pendiente · ") + String(pr["titulo"]), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
+			der.add_child(Tema.etiqueta(("Cumplida · " if pr["cumplida"] else "Pendiente · ") + String(pr["titulo"]), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
 	if al_cartera.is_valid():
 		var bc := Tema.boton("Cartera de proyectos reales", Tema.PANEL.lightened(0.1), Tema.TEXTO, 13, 48)
 		bc.pressed.connect(al_cartera)
-		col.add_child(bc)
-	return _scroll(col)
+		der.add_child(bc)
+	return _scroll(raiz)
 
 
 static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, _region: String) -> void:

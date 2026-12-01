@@ -9,10 +9,10 @@ const COLUMNA_H := 520  # ancho de la columna derecha en el formato horizontal
 
 
 static func construir(d: PantallaDia) -> Control:
-	var corto := Tema.pantalla_baja()  # teléfono bajo (360×640 → 390×693 lógicos): todo cabe y el botón principal queda en pantalla
+	var horizontal := Disposicion.activa()  # escritorio ancho: el mapa ocupa todo el alto a la izquierda y la mano, el Corrector y los botones van en una columna a la derecha
+	var corto := Tema.pantalla_baja() and not horizontal  # teléfono bajo (360×640 → 390×693 lógicos): todo cabe y el botón principal queda en pantalla (en horizontal 720 de alto no es «bajo»)
 	var cuerpo := Control.new()
 	cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var horizontal := Disposicion.activa()  # escritorio ancho: el mapa ocupa todo el alto a la izquierda y la mano, el Corrector y los botones van en una columna a la derecha
 	var vista: BoxContainer = HBoxContainer.new() if horizontal else VBoxContainer.new()
 	vista.set_anchors_preset(Control.PRESET_FULL_RECT)
 	vista.add_theme_constant_override("separation", 0)
@@ -102,7 +102,7 @@ static func construir(d: PantallaDia) -> Control:
 	d._lbl_corrector.add_theme_font_override("bold_font", Tema.fuente_texto(800))
 	d._lbl_corrector.add_theme_font_size_override("normal_font_size", 10)
 	d._lbl_corrector.add_theme_font_size_override("bold_font_size", 10)
-	corr.custom_minimum_size = Vector2(0, 50 if corto else (88 if horizontal else 66))  # alto fijo: el botón principal no se mueve
+	corr.custom_minimum_size = Vector2(0, 50 if corto else (72 if horizontal else 66))  # alto fijo: el botón principal no se mueve
 	corr.add_child(d._lbl_corrector)
 	var mc := MarginContainer.new()
 	mc.add_theme_constant_override("margin_left", 12)

@@ -59,6 +59,31 @@ func _correr() -> void:
 	_check(lienzo.encloses(boton) and lienzo.encloses(mano), "mano y botón principal quedan dentro de la ventana")
 	_check(boton.size.y >= 44.0, "el botón principal mantiene la zona táctil de 44 px")
 	_check(not mano.intersects(boton.grow(-2.0)), "la mano no tapa el botón principal")
+	# Congreso: en horizontal las cámaras van a la izquierda y la tramitación a la derecha, sin pasar del ancho de lectura.
+	dia._abrir_panel("congreso")
+	await _cuadros(4)
+	var etiquetas: Array = dia._zona_panel.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.is_visible_in_tree())
+	var camara := etiquetas.filter(func(l: Label) -> bool: return l.text.begins_with("Cámara"))
+	var tramita := etiquetas.filter(func(l: Label) -> bool: return l.text.begins_with("Proyectos en tramitación"))
+	_check(not camara.is_empty() and not tramita.is_empty(), "el panel de Congreso muestra las cámaras y los proyectos en tramitación")
+	if not camara.is_empty() and not tramita.is_empty():
+		_check((tramita[0] as Label).get_global_rect().position.x > (camara[0] as Label).get_global_rect().end.x - 60.0, "los proyectos en tramitación quedan a la derecha de las cámaras")
+	dia._abrir_panel("gabinete")
+	await _cuadros(4)
+	_check(not dia._mapa.get_parent().visible, "en horizontal el panel de Gabinete cubre toda la vista (no deja ver el mapa debajo)")
+	_check(Disposicion.margen_lateral(dia, 1280.0) == 0.0, "la pantalla del día ocupa todo el ancho")
+	dia._abrir_panel("mapa")
+	# Afiliación: tres opciones lado a lado y en una columna de lectura.
+	main.mostrar_afiliacion()
+	await _cuadros(4)
+	var af: Control = main._pantalla
+	var ops: Array = af.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("Fundar") or b.text.begins_with("Candidatura") or b.text.begins_with("Entrar"))
+	_check(ops.size() == 3, "la afiliación ofrece tres opciones (%d)" % ops.size())
+	if ops.size() == 3:
+		var r0: Rect2 = (ops[0] as Button).get_global_rect()
+		var r1: Rect2 = (ops[1] as Button).get_global_rect()
+		_check(absf(r0.position.y - r1.position.y) < 2.0 and r1.position.x > r0.end.x - 1.0, "las tres opciones de afiliación van en una fila")
+	_check(is_equal_approx(Disposicion.margen_lateral(af, 1280.0), 140.0), "la afiliación se lee en 1000 px centrados (margen %s)" % Disposicion.margen_lateral(af, 1280.0))
 	# Vertical: el mismo día vuelve al formato de teléfono.
 	Disposicion.escritorio = false
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_WIDTH

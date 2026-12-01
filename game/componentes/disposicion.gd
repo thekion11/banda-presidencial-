@@ -21,3 +21,16 @@ static func horizontal(ventana: Vector2i) -> bool:
 static func activa() -> bool:
 	var arbol := Engine.get_main_loop() as SceneTree
 	return arbol != null and horizontal(arbol.root.size)
+
+
+## Ancho máximo de lectura (px lógicos) de cada pantalla completa en el formato horizontal; 0 = ocupa todo el ancho.
+const ANCHOS := {"PantallaAfiliacion": 1000.0, "PantallaPartido": 900.0, "PantallaFin": 900.0, "PantallaGabinete": 1100.0}
+
+
+## Margen a cada lado de una pantalla completa para que quede en su ancho de lectura (0 en vertical y en las pantallas que ocupan todo el ancho).
+static func margen_lateral(pantalla: Control, ancho_ventana: float) -> float:
+	if not activa():
+		return 0.0
+	var nombre: String = pantalla.get_script().get_global_name() if pantalla.get_script() != null else ""
+	var ancho: float = float(ANCHOS.get(nombre, 0.0))
+	return maxf(0.0, (ancho_ventana - ancho) * 0.5) if ancho > 0.0 else 0.0

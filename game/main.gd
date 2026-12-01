@@ -107,6 +107,9 @@ func _cambiar(p: Control) -> void:
 	_pantalla = p
 	p.set_anchors_preset(Control.PRESET_FULL_RECT)
 	p.offset_bottom = -roundf(Tema.margen_inferior())  # barra de gestos de Android: ningún botón queda debajo
+	var lado := Disposicion.margen_lateral(p, get_viewport_rect().size.x)  # horizontal: las pantallas de formulario se leen en una columna centrada
+	p.offset_left = lado
+	p.offset_right = -lado
 	add_child(p)
 	Movimiento.entrar_pantalla(p)  # se funde y sube; el tween muere con la pantalla
 
