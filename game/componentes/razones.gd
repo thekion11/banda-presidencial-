@@ -61,6 +61,8 @@ const TEXTOS := {
 	"no_asignado": "Esa cuota no estaba asignada: elige una de las que ya entregaste.",
 	"recompensa_apagada": "Los videos con recompensa no están disponibles en esta versión: sigue jugando con normalidad.",
 	"recompensa_fuera_de_etapa": "En esta etapa no hay videos con recompensa: vuelve en campaña o en el gobierno.",
+	"recompensa_fuera_de_semana": "La campaña terminó y toca votar: los videos vuelven con la próxima semana.",
+	"recompensa_sin_efecto": "Tu aprobación ya está en el máximo: guarda el video para cuando sirva.",
 	"recompensa_tope_semana": "Ya viste el video de esta semana: termina la semana para tener otro.",
 	"recompensa_tope_periodo": "Ya usaste todos los videos de este periodo: sigue con tus cartas.",
 	"partida_terminada": "La partida ya terminó: empieza una nueva desde el menú.",

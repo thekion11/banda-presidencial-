@@ -32,12 +32,16 @@ func _init() -> void:
 	var delta := float(cfg["delta_aprobacion"])
 	var por_sem := int(cfg["max_por_semana"])
 	m = AyudaV2.gobierno(d2, 41, [])
+	for id_r in m.estado.aprobacion_regional.keys():  # todas las regiones lejos de 100 y de su piso: así el cambio es exactamente el anunciado
+		m.estado.aprobacion_regional[id_r] = 50.0
+	m.estado.indicadores["aprobacion"] = 50.0
 	var antes := m.estado.ind("aprobacion")
 	for i in range(por_sem):
 		r = m.recompensa.cobrar()
 		_check(bool(r["ok"]), "encendida: la recompensa %d de la semana se cobra" % (i + 1))
 	var sube := m.estado.ind("aprobacion") - antes
-	_check(sube > 0.0 and sube <= delta * por_sem + 0.001, "la aprobación sube, y no más de lo anunciado (%.3f de %.3f)" % [sube, delta * por_sem])
+	_check(absf(sube - delta * por_sem) < 0.001, "la aprobación sube exactamente lo anunciado (%.3f de %.3f)" % [sube, delta * por_sem])
+	_check(is_equal_approx(float(m.recompensa.estado()["delta"]), delta), "la interfaz anuncia la misma cifra")
 	_check(m.estado.entradas.back()["tipo"] == "recompensa", "queda como entrada del guardado")
 	huella = m.estado.calcular_huella()
 	r = m.recompensa.cobrar()
@@ -59,6 +63,16 @@ func _init() -> void:
 		m.terminar_turno()
 		r = m.recompensa.cobrar()
 		_check(not bool(r["ok"]) and String(r["razon"]) == "recompensa_tope_periodo", "tope del periodo: ni en una semana nueva (%s)" % str(r.get("razon", "")))
+	# 2b) Aprobación en el máximo: no se gasta un video por nada. Instantánea: conserva las recompensas.
+	var m3 := AyudaV2.gobierno(d2, 43, [])
+	_check(bool(m3.recompensa.cobrar()["ok"]), "partida auxiliar: primer cobro")
+	for id in m3.estado.aprobacion_regional.keys():
+		m3.estado.aprobacion_regional[id] = 100.0
+	m3.estado.indicadores["aprobacion"] = 100.0
+	m3.terminar_turno()
+	if m3.estado.ind("aprobacion") >= 100.0:
+		_check(String(m3.recompensa.verificar().get("razon", "")) == "recompensa_sin_efecto", "con la aprobación en 100 se rechaza sin gastar el uso")
+	m3.cerrar()
 	# 3) Etapa sin recompensa.
 	m.estado.etapa = "oposicion"
 	_check(String(m.recompensa.verificar().get("razon", "")) == "recompensa_fuera_de_etapa", "en oposición no se ofrece")
@@ -75,6 +89,12 @@ func _init() -> void:
 		_check(bool(a.recompensa.cobrar()["ok"]) == (s < int(cfg["max_por_periodo"]["campana"])), "campaña, semana %d: se cobra solo hasta el tope de campaña" % (s + 1))
 		Bots.jugar_turno(a, "codicioso", rng)
 		a.terminar_turno()
+	for s in range(2):  # hasta el final de la campaña
+		Bots.jugar_turno(a, "codicioso", rng)
+		a.terminar_turno()
+	_check(a.estado.eleccion_pendiente(int(d2["leyes"]["hemiciclo"]["semanas_campana"])), "la campaña terminó y la elección está pendiente")
+	var r_pend: Dictionary = a.recompensa.cobrar()
+	_check(not bool(r_pend["ok"]), "con la elección pendiente no se puede cobrar (%s)" % str(r_pend.get("razon", "")))
 	var guardado: Dictionary = JSON.parse_string(a.estado.exportar_json(""))
 	_check(ValidarGuardado.guardado_valido(guardado), "el guardado con recompensas pasa ValidarGuardado")
 	_check(int(guardado["version"]) == ValidarGuardado.VERSION and ValidarGuardado.VERSION >= 5, "el guardado lleva la versión nueva (%d)" % int(guardado["version"]))
