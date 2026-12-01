@@ -22,6 +22,27 @@
 | `ESTADO_FASES.md` | Historial por fases y estado de cada una |
 | `ESTADO_SISTEMAS.md` | Qué hace cada sistema hoy, dónde vive y qué lo prueba |
 
+## Registro del 27 al 30 de noviembre de 2026 (agregado al cerrar)
+| Documento | Qué es |
+|---|---|
+| `AUDITORIA_CONTENIDO.md` | Auditoría de contenido contra CLAUDE.md §2 (solo informe) |
+| `AUDITORIA_NUMEROS_27NOV.md` | Auditoría de los números del juego del 27-nov |
+| `DISENO_APROBACION_ALCANCE.md` | Alcance nacional o regional de la aprobación en las cartas: diseño, escala final y balance medido (30-nov) |
+| `ELECCIONES_INTERMEDIAS.md` | Elecciones regionales y municipales de mitad de mandato (PR-19) |
+| `ELECCION_POBLACION.md` | La elección presidencial por región, ponderada por población, con ruido regional |
+| `GABINETE_TRAS_ELECCION.md` | El gabinete se elige después de la elección (`gabinete.pendiente_confirmar()`) |
+| `INFORME_PLAN_CARTAS_AGENDA.md` | Informe de las 16 cartas del plan en la agenda legislativa |
+| `ORDEN_DE_MERGE.md` | Orden propuesto para fusionar los PR del 30-nov |
+| `PLAN_ESTRATEGICO_CARTAS.md` | Diseño de las 16 cartas `plan_*` del Plan Estratégico del usuario |
+| `PLAN_PRUEBAS_OPCION_A.md` | Plan de pruebas de la opción A (avisos y semanas tranquilas) |
+| `PROPUESTA_D1_D26.md` | Propuesta sobre la duración del mandato y el ritmo (D1, D26) |
+| `PROPUESTA_INTERMEDIAS.md` | Propuesta de las elecciones intermedias |
+| `PROPUESTA_SECTRA_RM_AYSEN.md` | Proyectos de transporte de la RM y Aysén leídos en fuentes oficiales (D25, aplicada) |
+| `PRUEBA_CERRADA_INFORMES.md` | Informes reales de teléfono de la prueba cerrada (primer informe del 27-nov) |
+| `RESUMEN_PARA_EL_USUARIO.md` | Resumen para el usuario (sesión de piso ideológico y luna de miel) |
+| `TRAZABILIDAD_PEDIDOS.md` | Cada pedido del usuario, con su cita, su commit y su prueba |
+| `VERIFICACION_PROYECTOS.md` | Verificación de fichas de proyectos por lotes (sin tocar `data/`) |
+
 ## Técnica
 | Documento | Qué es |
 |---|---|
