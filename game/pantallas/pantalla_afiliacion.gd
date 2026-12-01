@@ -32,7 +32,12 @@ func _tarjetas() -> void:
 		fila = HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 14)
 		_col.add_child(fila)
+	if fila != _col:
+		_col.alignment = BoxContainer.ALIGNMENT_CENTER  # escritorio: el grupo queda centrado en la ventana, no pegado arriba con la mitad vacía
 	for k in ["propio", "independiente", "existente"]:
+		if fila != _col:
+			fila.add_child(_tarjeta_horizontal(String(ops[k]["nombre"]), String(ops[k]["descripcion"]), k))
+			continue
 		var b := Tema.boton("%s\n%s" % [ops[k]["nombre"], ops[k]["descripcion"]], Tema.PANEL, Tema.TEXTO, 14 if fila == _col else 16, 104 if fila == _col else 190)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		Tema.estilo_tarjeta(b)
@@ -40,6 +45,32 @@ func _tarjetas() -> void:
 		b.pressed.connect(_elegir.bind(k))
 		fila.add_child(b)
 	Movimiento.escalonar(_col, 0.05, 0.07)
+
+
+func _tarjeta_horizontal(nombre: String, descripcion: String, k: String) -> Button:
+	## Escritorio: título dorado y descripción más suave debajo, con jerarquía (en la fila de 3 tarjetas).
+	var b := Tema.boton("", Tema.PANEL, Tema.TEXTO, 16, 260)
+	b.name = "OpcionAfiliacion_%s" % k
+	b.accessibility_name = "%s. %s" % [nombre, descripcion]
+	Tema.estilo_tarjeta(b)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := VBoxContainer.new()
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	v.offset_left = 20.0
+	v.offset_right = -20.0
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 10)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t := Tema.etiqueta(nombre, 20, Tema.ORO, true)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var d := Tema.etiqueta(descripcion, 14, Tema.TEXTO_SUAVE)
+	d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(t)
+	v.add_child(d)
+	b.add_child(v)
+	b.pressed.connect(_elegir.bind(k))
+	return b
 
 
 func _elegir(k: String) -> void:

@@ -116,15 +116,22 @@ func _mostrar_creditos() -> void:
 	sb.content_margin_bottom = 16
 	_creditos.add_theme_stylebox_override("panel", sb)
 	_creditos.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_creditos.offset_left = Disposicion.lado(12.0, 900.0)
-	_creditos.offset_right = -Disposicion.lado(12.0, 900.0)
-	_creditos.offset_top = 330
-	_creditos.offset_bottom = -12
+	var arriba := 330.0
+	if Disposicion.activa():  # escritorio: la hoja ocupa la zona derecha y deja visibles el título y los botones del menú
+		arriba = 40.0
+		_creditos.offset_left = 580.0
+		_creditos.offset_right = -32.0
+		_creditos.offset_bottom = -40.0
+	else:
+		_creditos.offset_left = Disposicion.lado(12.0, 900.0)
+		_creditos.offset_right = -Disposicion.lado(12.0, 900.0)
+		_creditos.offset_bottom = -12
+	_creditos.offset_top = arriba
 	_creditos.set_meta("atras", _mostrar_creditos)  # botón Atrás de Android: cierra los créditos
 	add_child(_creditos)
 	if Movimiento.activo():
 		_creditos.position.y += 520.0
-		_creditos.create_tween().tween_property(_creditos, "position:y", 330.0, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_creditos.create_tween().tween_property(_creditos, "position:y", arriba, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	_creditos.add_child(v)
