@@ -5,7 +5,7 @@ El juego guarda **solo lo que el jugador decidió**; todo lo demás se reconstru
 ## Archivo `user://guardado.json`
 | Clave | Tipo | Qué es |
 |---|---|---|
-| `version` | entero | Versión del formato (`ValidarGuardado.VERSION`, hoy 4). Un guardado con versión mayor que la del juego se rechaza. |
+| `version` | entero | Versión del formato (`ValidarGuardado.VERSION`, hoy 5; la 5 agrega la entrada `recompensa`, sin claves, del video voluntario: `docs/DECISIONES.md` §CK). Un guardado con versión mayor que la del juego se rechaza. |
 | `huella_datos` | texto | Huella de los datos (`Datos.huella_rapida`) con que se jugó. Si no coincide con la del juego, el guardado se descarta. |
 | `semilla` | entero | Semilla de la partida (todo el azar sale de ella). |
 | `partido` | diccionario | El partido creado o elegido (nombre, sigla, ejes, escaños, `indicadores_iniciales`, afiliación, dificultad, habilidad…). Los decimales se redondean a 6 cifras para que JSON los reproduzca exactos. |

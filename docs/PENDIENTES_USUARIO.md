@@ -15,7 +15,7 @@ Este archivo lo mantiene Claude. Lo que depende del usuario queda en «Necesito 
 | U6 | Licencias de uso comercial del arte: Gemini, Canva, Figma, Copernicus/OSM (atribuciones) | No se publica arte sin licencia confirmada | Pendiente |
 | U7 | Generar en Gemini las 13 categorías y la portada vertical cuando renueve el cupo (prompts en `docs/ARTE_PROMPTS.md`) | Estilo mezclado entre el arte antiguo y el nuevo | Pendiente (cupo) |
 | U8 | `main` ya existe (creada el 24-nov-2026 con todo el trabajo); falta ponerla como rama por defecto en GitHub (Settings → Branches) y decidir si se protege | Desde aquí no puedo cambiar ajustes del repositorio | Pendiente |
-| U9 | Elegir modelo de monetización (premium barato, anuncios recompensados, packs de escenarios) | Condiciona qué datos se recolectan (Ley 21.719) y la ficha de Play | Pendiente |
+| U9 | Modelo de monetización | **DECIDIDO el 1-dic-2026: video voluntario con recompensa** (+0,3 de aprobación por video, con topes; `docs/DECISIONES.md` §CK). La mecánica está hecha y **apagada**. Falta de tu lado: cuenta e identificadores del proveedor de anuncios (por ejemplo AdMob), exportar con Gradle, y actualizar la política de privacidad y la declaración de datos de Play (con anuncios la app pide Internet y usa un identificador de publicidad; revisar con el abogado) | Decidido; pendiente la parte del proveedor |
 | U10 | Google Play, prueba cerrada con 12+ testers y keystore de release | En pausa por instrucción del usuario | Pausado |
 
 ## Para hacer yo (actualizado tras tu «hazlo todo»)

@@ -11,3 +11,5 @@
 - **Contacto:** *(correo del desarrollador por definir)*
 
 Fecha de este borrador: 23 de noviembre de 2026.
+
+> **Nota interna (1-dic-2026, no forma parte de la política):** este borrador describe la app sin anuncios. Si se integra un proveedor de anuncios para los videos voluntarios (`docs/DECISIONES.md` §CK), hay que reescribirlo antes de publicar: qué datos trata el proveedor, con qué fin, cómo oponerse y quién es el responsable.

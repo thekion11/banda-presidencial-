@@ -27,6 +27,7 @@ var movimientos := MotorMovimientos.new(self)
 var agenda := MotorAgenda.new(self)
 var intermedias := MotorIntermedias.new(self)  # elecciones regionales y municipales de mitad de mandato (PR-19)
 var balas := MotorBalas.new(self)
+var recompensa := MotorRecompensa.new(self)  # recompensa voluntaria por video (D30)
 var presupuesto := MotorPresupuesto.new(self)
 var eventos := MotorEventos.new(self)
 var ultimos_eventos: Array[Dictionary] = []

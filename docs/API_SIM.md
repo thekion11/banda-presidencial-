@@ -286,6 +286,16 @@
 - `fijar_prioridades(slot: String, prioridades: Array) -> Dictionary` — Cambia las prioridades de un ministerio con extra en curso (mismo máximo).
 - `amanecer() -> void` — Cada semana de gobierno: cada ministerio con extra acelera obras y leyes de su sector (más las prioritarias, menos su agenda propia) y baja el riesgo de ejecución;
 
+## `MotorRecompensa` (`sim/motor_recompensa.gd`)
+
+- `activa() -> bool` — ¿Está encendida la recompensa en los datos? Con `activo` en false la interfaz no la ofrece y `cobrar` la rechaza.
+- `usadas_periodo() -> int` — Recompensas cobradas en el periodo actual (campaña o gobierno de este ciclo).
+- `usadas_semana() -> int` — Recompensas cobradas en la semana en curso.
+- `tope_periodo() -> int` — Tope de recompensas del periodo actual (0 si la etapa no las admite).
+- `estado() -> Dictionary` — Para la interfaz (solo lectura): {activa, delta, restantes_semana, restantes_periodo, ok, razon}; `ok` dice si hoy se puede cobrar una.
+- `verificar() -> Dictionary` — Comprueba sin cambiar nada si se puede cobrar una recompensa ahora; {ok} o {ok:false, razon}.
+- `cobrar() -> Dictionary` — Aplica la recompensa (aprobación nacional) y la registra en el guardado; {ok, delta} o {ok:false, razon} sin cambiar nada.
+
 ## `MotorSectra` (`sim/motor_sectra.gd`)
 
 - `static etapa_de(estado_txt: String) -> int` — Etapa del plan según el estado publicado por SECTRA. -1 = ya ejecutado o en ejecución (no se gestiona).
