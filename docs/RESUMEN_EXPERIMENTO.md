@@ -77,7 +77,7 @@ Ordenó cinco colas de trabajo (ver los mensajes en las sesiones) con foco en co
   - ampliadas: `test_veracidad` (baúl, gráfico, telón, ícono del capital, escenas de TV), `test_mapa_zoom` y `recorrido_ui` (paso de la noche electoral).
 - **Videos (se regeneran con Movie Maker; los MP4 no se suben al repositorio):** `tests/grabar_animaciones.gd` (animaciones nuevas), `tests/grabar_animaciones_2.gd` (lo que faltó en el primero) y `tests/grabar_intermedias.gd` (noche electoral con las dos vueltas). Cómo correrlos: en la cabecera de cada archivo.
 - **Sin trabajo abierto de la sesión visual.**
-- **Pendiente:**
+- **Pendiente** (registrado como V1, V2 y V3 en `PENDIENTES_USUARIO.md`):
   - frase y biografía de los candidatos a ministro en su ficha: los datos ya existen en `ministros.json` y falta mostrarlos;
   - informe nuevo del teléfono para confirmar los fps tras las mejoras (el último dio 34 de mínimo);
   - efecto regional de los gobernadores sobre las obras: hoy es nacional, ±2 de riesgo, porque las obras no tienen modificador por región.

@@ -1,4 +1,4 @@
-# Pendientes (actualizado el 25-nov-2026)
+# Pendientes (actualizado el 1-dic-2026)
 
 > Todo lo aceptado (del usuario y de Claude) está registrado en `docs/DECISIONES.md`.
 
@@ -21,6 +21,13 @@ Este archivo lo mantiene Claude. Lo que depende del usuario queda en «Necesito 
 ## Para hacer yo (actualizado tras tu «hazlo todo»)
 Hecho el 24-nov-2026: fuzzing en CI, mapa de Chile con caché, reglas de disponibilidad en un solo lugar, títulos cortos (P11), cartera con buscador, PR-01 (dificultad, afiliación, «como la última vez»), PR-05 (rellenar gabinete), PR-06c (continente y vecinos vivos), consecuencias visibles por carta, finales variados (9 epílogos) y hitos del mandato en la pantalla de fin. El tutorial ya es corto (5 pasos).
 En curso, en este orden: PR-09 estadísticas de cartas → PR-08 ministros con peticiones → PR-02 arrastrar cartas al mapa → PR-07 eventos externos → PR-11/12/13 cierre, reelección y oposición → PR-14 → PR-17 balas de plata → PR-18 presupuesto → PR-19 a PR-23 → PR-24 marco de actores. PR-10 (campaña narrativa), PR-15 y PR-16 (apariencia y habilidades) después. Medición D1/D7 espera tu decisión U9.
+
+## Pendientes registrados al cierre del 1-dic-2026 (sesión visual; pedido del usuario: «eso dejalo como pendintes registrados»)
+| # | Qué | Estado hoy | Para retomarlo |
+|---|---|---|---|
+| V1 | Mostrar la **frase y la biografía** de cada candidato a ministro en su ficha del gabinete | Los textos ya están en `data/ministros.json` (`frase`, `bio`; ficticios, sin citas de personas reales). La ficha todavía no los muestra | `game/pantallas/panel_gabinete.gd` y `game/componentes/tablero_gabinete.gd` (ficha del candidato); prueba en `tests/test_veracidad.gd` |
+| V2 | **Informe nuevo del teléfono** para confirmar los fps después de las mejoras de rendimiento (mapa con caché durante el gesto, vigía que apaga el MSAA del 3D) | El último informe (27-nov, V2248) dio 34 fps de mínimo, antes de las mejoras | El usuario pega un nuevo «Informe de prueba» desde el APK; guía en `docs/MEDICION_TELEFONO.md` |
+| V3 | **Efecto regional de los gobernadores sobre las obras** en las elecciones de mitad de mandato (el usuario pidió ±4 por región) | Hoy es nacional: riesgo de ejecución ±2 según la diferencia de gobernadores, porque las obras no tienen modificador por región | Lo haría la sesión del motor (`sim/motor_intermedias.gd` y `sim/motor_obras.gd`, con un mapa por región en `estado.intermedias`); toca balance y las pruebas de oro. Diseño en `docs/ELECCIONES_INTERMEDIAS.md` §5 |
 
 ## PR-01 Dificultad (implementada con valores por defecto, ajustable)
 - Fuente: `docs/PROPUESTAS.md` PR-01; presets en `data/leyes.json` bloque `dificultad` (umbral_delta, aprobacion_inicial, desgaste). Selector en la pantalla de fundación del partido; se guarda en `partido["dificultad"]` y se reproduce.
