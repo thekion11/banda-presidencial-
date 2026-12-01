@@ -105,6 +105,9 @@ func _partida(semilla: int, semanas: int) -> void:
 			if ant != "" and ant != String(p["etapa"]):
 				_check(SIGUIENTE.get(ant, []).has(String(p["etapa"])), "%s: la carta %s saltó de %s a %s" % [ctx, p["carta_id"], ant, p["etapa"]])
 			etapas_vistas[p["carta_id"]] = String(p["etapa"])
+		for id_visto in etapas_vistas.keys():  # un proyecto que salió de la agenda (promulgado, o caído en el Congreso o el TC) puede volver a presentarse desde el primer trámite
+			if not ids.has(id_visto):
+				etapas_vistas.erase(id_visto)
 		Bots.jugar_turno(m, "codicioso", rng)
 		var antes_cierre := e.agenda.map(func(p: Dictionary) -> String: return String(p["carta_id"]))
 		m.terminar_turno()
