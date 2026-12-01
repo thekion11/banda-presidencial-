@@ -1124,6 +1124,7 @@
 "/intermedias/nota": "texto",
 "/intermedias/parte_oposicion": "num",
 "/intermedias/peso_aprobacion_nacional": "num",
+"/intermedias/repetir_cada_gobierno": "bool",
 "/intermedias/riesgo_por_gobernador": "num",
 "/intermedias/riesgo_regional_gobernador": "num",
 "/intermedias/ronda_primera": "num",

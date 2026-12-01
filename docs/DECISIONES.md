@@ -655,3 +655,10 @@ Las dos primeras variantes subían los avisos menores y sus rachas, como advirti
 **Qué no es:** no es una pantalla ni una mecánica nueva; no decide ni cambia nada (solo presentación, no toca `sim/`). Si la semana no trae eventos de pantalla completa, o las animaciones están apagadas (Ajustes) o se corre sin pantalla, no aparece y la semana sigue al instante. Con «Reducir movimiento» no vibra.
 **Paleta y letra:** océano, rojo, oro y crema de la paleta congelada; Space Grotesk para el sello y los titulares; nada bajo 10 pt.
 **Prueba:** `tests/test_noticiero.gd`.
+
+## CN. Juego sin fin: elecciones de mitad de mandato en cada gobierno de la carrera (1-dic-2026, pedido directo del usuario)
+**Cita del usuario:** «la idea es que el juego pueda ser infinito».
+**Medido antes de tocar nada:** una carrera de 30 periodos con el bot codicioso (8 gobiernos, 1.918 semanas, de 2025 a 2062) corre sin trabarse: siempre hay mano y carta jugable, el guardado pesa 615 KB y la economía guarda una serie acotada. Lo que sí se agotaba: las elecciones regionales y municipales solo existían en el primer gobierno (la fila de fechas tenía `ciclo: 1`), y los gobiernos siguientes tienen unos 115 eventos distintos frente a 170 del primero (los de fecha real no se repiten).
+**Qué cambia:** `data/leyes.json › intermedias › repetir_cada_gobierno = true`. En el primer gobierno todo sigue igual (29-oct-2028 y 26-nov-2028, fechas de Servel). En los gobiernos siguientes la elección ocurre en la misma semana del mandato (138 y 142) y su fecha se calcula con el calendario de ese periodo (`MotorIntermedias._iso`), que sigue cayendo en domingo. Las fechas de los gobiernos posteriores son de la partida, no de Servel.
+**Lo que queda para el juego sin fin (anotado en el plan):** más eventos sin fecha para los gobiernos tardíos y algún incentivo de carrera larga (legado acumulado entre gobiernos).
+**Guardados:** cambia `data/leyes.json` (huella) y, en carreras de más de un gobierno, el resultado; va agrupado con §CL. **Prueba:** `tests/test_intermedias_carrera.gd`.
