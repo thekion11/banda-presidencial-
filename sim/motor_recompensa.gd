@@ -53,6 +53,10 @@ func verificar() -> Dictionary:
 		return {"ok": false, "razon": "recompensa_apagada"}
 	if tope_periodo() <= 0:
 		return {"ok": false, "razon": "recompensa_fuera_de_etapa"}
+	if m.estado.eleccion_pendiente(int(m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
+		return {"ok": false, "razon": "recompensa_fuera_de_semana"}  # la campaña terminó y toca votar: no hay semana en curso
+	if m.estado.ind("aprobacion") >= float(m.catalogo_leyes["limites_indicadores"]["max"]):
+		return {"ok": false, "razon": "recompensa_sin_efecto"}  # la aprobación ya está en su máximo: no se gasta un video por nada
 	if usadas_semana() >= int(_cfg()["max_por_semana"]):
 		return {"ok": false, "razon": "recompensa_tope_semana"}
 	if usadas_periodo() >= tope_periodo():
@@ -62,6 +66,7 @@ func verificar() -> Dictionary:
 
 func cobrar() -> Dictionary:
 	## Aplica la recompensa (aprobación nacional) y la registra en el guardado; {ok, delta} o {ok:false, razon} sin cambiar nada.
+	## `delta` es el cambio medido: lo anunciado, salvo que una región tope en 100 (menos) o estuviera bajo su piso (ese ajuste pendiente se suma).
 	var v := verificar()
 	if not bool(v["ok"]):
 		return v
@@ -69,6 +74,6 @@ func cobrar() -> Dictionary:
 	var antes := e.ind("aprobacion")
 	e.recompensas = {"ciclo": e.ciclo, "etapa": e.etapa, "total": usadas_periodo() + 1, "turno": e.turno_actual, "en_turno": usadas_semana() + 1}
 	e.registrar_entrada("recompensa", {})
-	m.fx.aplicar_efecto({"ind": "aprobacion", "delta": float(_cfg()["delta_aprobacion"])}, 1.0, "")
+	m.fx.delta_aprobacion(float(_cfg()["delta_aprobacion"]), "")  # lo anunciado, sin rendimientos decrecientes; respeta el máximo y el piso de cada región
 	e.registrar_accion("recompensa_video", {"total": int(e.recompensas["total"])})
 	return {"ok": true, "delta": e.ind("aprobacion") - antes}
