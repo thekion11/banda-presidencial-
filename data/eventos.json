@@ -7409,11 +7409,7 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": -1
-          },
-          {
-            "ind": "cohesion",
-            "delta": -1
+            "delta": -2
           }
         ]
       }
@@ -7480,8 +7476,8 @@
     "familia": "social",
     "contexto": [
       {
-        "ind": "fiscal",
-        "alto": 60,
+        "ind": "aprobacion",
+        "bajo": 35,
         "mult": 2.0
       }
     ]
@@ -7766,10 +7762,6 @@
         "texto": "Enviar al ministro con cifras",
         "efectos": [
           {
-            "ind": "capital",
-            "delta": -1
-          },
-          {
             "ind": "riesgo_ejecucion",
             "delta": -1
           }
@@ -7777,15 +7769,15 @@
         "relacion": 0
       },
       {
-        "texto": "Postergar la sesión",
+        "texto": "Pedir más plazo para responder",
         "efectos": [
           {
             "ind": "aprobacion",
             "delta": -1
           },
           {
-            "ind": "cohesion",
-            "delta": -1
+            "ind": "capital",
+            "delta": 1
           }
         ],
         "relacion": -1
@@ -7799,7 +7791,7 @@
     "contexto": [
       {
         "ind": "riesgo_ejecucion",
-        "alto": 12,
+        "alto": 25,
         "mult": 2.5
       }
     ]
@@ -7853,7 +7845,16 @@
             "delta": -2
           }
         ],
-        "relacion": -1
+        "relacion": -1,
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -1
+            }
+          ]
+        }
       }
     ],
     "actor": {
@@ -7875,15 +7876,15 @@
     "dia_objetivo": null,
     "hora_etiqueta": "10:00",
     "peso_sorteo": 0.03,
-    "titulo": "Parlamentarios llevan tu ley al Tribunal Constitucional",
-    "descripcion": "Un grupo de la oposición pide declarar inconstitucional una norma ya aprobada.",
+    "titulo": "Parlamentarios llevan tu proyecto al Tribunal Constitucional",
+    "descripcion": "Un grupo de la oposición pide declarar inconstitucional un proyecto ya despachado por el Congreso.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
     "opciones": [
       {
-        "texto": "Defenderla con un equipo jurídico",
+        "texto": "Defenderlo con un equipo jurídico",
         "efectos": [
           {
             "ind": "capital",
@@ -7897,8 +7898,12 @@
         "relacion": 1
       },
       {
-        "texto": "Ofrecer una ley corta que la ajuste",
+        "texto": "Ofrecer una ley corta que lo ajuste",
         "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 2
+          },
           {
             "ind": "capital",
             "delta": -1
@@ -7906,10 +7911,6 @@
           {
             "ind": "aprobacion",
             "delta": -1
-          },
-          {
-            "ind": "cohesion",
-            "delta": 1
           }
         ],
         "relacion": 0
@@ -7926,7 +7927,16 @@
             "delta": -2
           }
         ],
-        "relacion": -1
+        "relacion": -1,
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -2
+            }
+          ]
+        }
       }
     ],
     "actor": {
