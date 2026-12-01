@@ -20,9 +20,15 @@ jobs:
       GODOT_VERSION: "4.7.2-stable"   # misma versión que ci.yml y project.godot
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: 0. Saltar si ya hay un PR autónomo abierto
+      - name: 0. Chequeos previos (clave y PR autónomo abierto)
         id: guardia
+        env:
+          CLAVE: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          if [ -z "$CLAVE" ]; then
+            echo "::error title=Falta ANTHROPIC_API_KEY::Crea el secreto en Settings > Secrets and variables > Actions (ver docs/FABLE_AUTONOMO.md)"
+            exit 1
+          fi
           n=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[]|select(.head.ref|startswith("fable/auto-"))]|length')
           echo "abiertos=$n" >> "$GITHUB_OUTPUT"
 
@@ -71,6 +77,16 @@ jobs:
         if: steps.guardia.outputs.abiertos == '0' && steps.auditor.outputs.rc == '0'
         run: bash tools/run_all_tests.sh
 
+      - name: Guardar registros de las pruebas si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registros-fable
+          path: |
+            /tmp/*.log
+            ${{ runner.temp }}/fable_resumen.json
+          if-no-files-found: ignore
+
       - name: 6. Publicar en rama propia y abrir PR en borrador
         if: steps.guardia.outputs.abiertos == '0' && steps.auditor.outputs.rc == '0'
         run: |
@@ -84,7 +100,26 @@ jobs:
           git diff --cached --quiet && { echo "Nada que publicar"; exit 0; }
           git commit -m "auto: $titulo"
           git push origin "$rama"
-          gh pr create --draft --base main --head "$rama" --title "auto: $titulo" \
+          if url=$(gh pr create --draft --base main --head "$rama" --title "auto: $titulo" \
             --body "$cuerpo
 
-          Verificado por el ecosistema autónomo: auditor legal/contenido + validadores + todas las pruebas de Godot. Revisión humana pendiente."
+          Verificado por el ecosistema autónomo: auditor legal/contenido + validadores + todas las pruebas de Godot."); then
+            echo "PR: $url" | tee -a "$GITHUB_STEP_SUMMARY"
+            # Fusión automática: SOLO si defines la variable de repositorio FABLE_AUTOMERGE=true (apagada por defecto)
+            if [ "${{ vars.FABLE_AUTOMERGE }}" = "true" ]; then
+              gh pr ready "$url" && gh pr merge "$url" --squash --auto \
+                || echo "::warning::No se pudo activar la fusión automática (revisa Settings > General > Allow auto-merge)"
+            fi
+          else
+            echo "::warning::Rama $rama publicada, pero no se pudo abrir el PR. Activa 'Allow GitHub Actions to create pull requests' (Settings > Actions > General)."
+          fi
+
+      - name: Resumen del ciclo
+        if: always()
+        run: |
+          {
+            echo "## Ciclo Fable 5.2"
+            echo "- PR autónomo ya abierto: ${{ steps.guardia.outputs.abiertos }}"
+            echo "- Auditor (0 aprobado, 1 rechazado, 2 sin cambios): ${{ steps.auditor.outputs.rc }}"
+            echo "- Estado del job: ${{ job.status }}"
+          } >> "$GITHUB_STEP_SUMMARY"

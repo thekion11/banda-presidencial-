@@ -56,11 +56,13 @@ def listar(carpeta, ext=(".gd",)):
 def main():
     if not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("Falta ANTHROPIC_API_KEY")
+    hechas = fc.git("log", "--grep=^auto:", "--format=%s", "-n", "40", "origin/main", check=False).strip() or "(ninguna todavía)"
     contexto = (
         "# CLAUDE.md\n" + fc.leer("CLAUDE.md", 60000)
         + "\n\n# docs/ESTADO_SISTEMAS.md\n" + fc.leer("docs/ESTADO_SISTEMAS.md", 30000)
         + "\n\n# docs/PENDIENTES_USUARIO.md\n" + fc.leer("docs/PENDIENTES_USUARIO.md", 20000)
         + "\n\n# docs/COMPLIANCE_CHILE_ONU.md\n" + fc.leer("docs/COMPLIANCE_CHILE_ONU.md", 20000)
+        + "\n\n# Mejoras autónomas YA hechas (no repetir ni deshacer)\n" + hechas
         + "\n\n# Archivos de game/\n" + listar("game") + "\n\n# Archivos de tests/\n" + listar("tests")
     )
     carpetas = ", ".join(fc.PERMITIDAS)

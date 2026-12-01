@@ -84,4 +84,5 @@
 | `ARTE_PROMPTS.md` | Instrucciones para generar el arte de las cartas |
 | `GOOGLE_PLAY.md`, `POLITICA_PRIVACIDAD.md`, `PROMOCION.md`, `VIDEO_1.md` | Borradores de ficha, privacidad, promoción y video |
 | `PENDIENTES_USUARIO.md` | Verificaciones de datos y tareas que solo puede hacer una persona |
+| `FABLE_AUTONOMO.md` | Ecosistema autónomo Fable 5.2: puesta en marcha, límites y costo |
 | `documento_maestro.pdf`, `enmienda_de_cierre.pdf`, `guia_tecnica_fase_0.pdf` | Documentos originales del proyecto |
