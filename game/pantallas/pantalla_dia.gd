@@ -33,7 +33,13 @@ var _cola_eventos: Array[Dictionary] = []
 var _panel_actual := "mapa"  # pestaña abierta: se reconstruye al terminar la semana para no mostrar datos viejos
 
 
+var _horizontal := false  # el formato (Disposicion) y el alto con los que se armó el día: Main lo rearma si cambian
+var _baja := false
+
+
 func _ready() -> void:
+	_horizontal = Disposicion.activa()
+	_baja = Tema.pantalla_baja()
 	var raiz := VBoxContainer.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.add_theme_constant_override("separation", 0)

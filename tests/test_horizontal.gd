@@ -31,11 +31,14 @@ func _correr() -> void:
 	_check(Disposicion.horizontal(Vector2i(1280, 720)) and Disposicion.horizontal(Vector2i(2560, 1080)) and Disposicion.horizontal(Vector2i(1200, 1000)), "en Windows una ventana ancha es horizontal")
 	_check(not Disposicion.horizontal(Vector2i(450, 974)) and not Disposicion.horizontal(Vector2i(1000, 900)) and not Disposicion.horizontal(Vector2i(0, 0)), "una ventana vertical o casi cuadrada vuelve al formato de teléfono")
 	_check(M.aspecto_para(Vector2i(1920, 1080)) == Window.CONTENT_SCALE_ASPECT_EXPAND and M.base_para(Vector2i(1920, 1080)) == Disposicion.BASE, "el lienzo horizontal es 1280×720 y se expande")
+	_check(not Disposicion.horizontal(Vector2i(900, 600)) and not Disposicion.horizontal(Vector2i(1400, 500)), "una ventana bajo 960×540 no usa el formato horizontal (la interfaz saldría muy chica)")
+	var b1000 := Disposicion.base(Vector2i(1000, 800))
+	_check(1000.0 / float(b1000.x) >= 0.99 and 800.0 / float(b1000.y) >= 0.99, "una ventana ancha pero baja (1000×800) no se dibuja bajo escala 1 (lienzo %s)" % b1000)
 	var b720 := Disposicion.base(Vector2i(1280, 720))
 	var b768 := Disposicion.base(Vector2i(1366, 768))
 	_check(b720.y == 640 and b768.y == 668, "en una ventana chica el lienzo se reduce para ampliar la interfaz (720 -> %s, 768 -> %s)" % [b720, b768])
 	_check(1280.0 / float(b720.x) >= 1.1 and 720.0 / float(b720.y) >= 1.1, "a 1280×720 la interfaz se dibuja al menos un 10 %% más grande (escala %s)" % (720.0 / float(b720.y)))
-	_check(Disposicion.base(Vector2i(1920, 1080)) == Disposicion.BASE and Disposicion.base(Vector2i(3840, 2160)) == Disposicion.BASE and Disposicion.base(Vector2i(960, 540)).y == 640, "en pantallas grandes el lienzo es 1280×720 y nunca baja de 640 de alto")
+	_check(Disposicion.base(Vector2i(1920, 1080)) == Disposicion.BASE and Disposicion.base(Vector2i(3840, 2160)) == Disposicion.BASE and Disposicion.base(Vector2i(960, 540)).y >= 640, "en pantallas grandes el lienzo es 1280×720 y nunca baja de 640 de alto")
 	_check(M.base_para(Vector2i(450, 974)) == Vector2i(390, 844) or M.base_para(Vector2i(450, 974)).x == 390, "la ventana vertical de escritorio usa el lienzo de teléfono")
 	# Pantalla del día en horizontal.
 	root.size = Vector2i(1280, 720)
@@ -116,6 +119,42 @@ func _correr() -> void:
 	await _cuadros(4)
 	var nueva: Array = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Nueva partida")
 	_check(not nueva.is_empty() and (nueva[0] as Button).get_global_rect().size.x <= 540.0 and (nueva[0] as Button).get_global_rect().end.x < ancho_logico * 0.6, "en horizontal el menú va en una columna a la izquierda (no a todo el ancho)")
+	# Cruce de formato con la afiliación abierta: se rearma en el formato nuevo (antes quedaba con el margen y el diseño viejos).
+	main.mostrar_afiliacion()
+	await _cuadros(4)
+	Disposicion.escritorio = false
+	main._rehacer_otra_pantalla()
+	await _cuadros(4)
+	var ops2: Array = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("Fundar") or b.text.begins_with("Candidatura") or b.text.begins_with("Entrar"))
+	if ops2.size() == 3:
+		_check((ops2[1] as Button).get_global_rect().position.y > (ops2[0] as Button).get_global_rect().position.y + 20.0, "al volver a vertical la afiliación se rearma con las opciones en columna")
+	else:
+		_check(false, "la afiliación rearmada ofrece tres opciones (%d)" % ops2.size())
+	# El día se rearma al cruzar de formato aunque haya una capa abierta: reintenta hasta poder.
+	Disposicion.escritorio = false
+	root.size = Vector2i(390, 844)
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_WIDTH
+	root.content_scale_size = Vector2i(390, 844)
+	main.mostrar_dia()
+	await _cuadros(4)
+	var dia_v: PantallaDia = main._pantalla
+	for h in dia_v._capa.get_children():  # el tutorial del primer día no cuenta como capa del caso
+		if h != dia_v._toast:
+			h.queue_free()
+	await _cuadros(2)
+	var capa_extra := Control.new()
+	dia_v._capa.add_child(capa_extra)
+	Disposicion.escritorio = true
+	root.size = Vector2i(1280, 720)
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	root.content_scale_size = Disposicion.base(Vector2i(1280, 720))
+	var id_viejo := dia_v.get_instance_id()
+	main._rehacer_dia()
+	await _cuadros(2)
+	_check(main._pantalla.get_instance_id() == id_viejo, "con una capa abierta el día no se rearma todavía")
+	capa_extra.queue_free()
+	await create_timer(1.0).timeout
+	_check(main._pantalla.get_instance_id() != id_viejo and (main._pantalla as PantallaDia)._horizontal, "al cerrarse la capa el día se rearma en el formato horizontal (reintento)")
 	# Vertical: el mismo día vuelve al formato de teléfono.
 	Disposicion.escritorio = false
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_WIDTH

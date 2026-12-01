@@ -37,8 +37,8 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	hoja.anchor_right = 1.0
 	hoja.anchor_top = 1.0
 	hoja.anchor_bottom = 1.0
-	hoja.offset_left = 8.0
-	hoja.offset_right = -8.0
+	hoja.offset_left = Disposicion.lado(8.0, 640.0)  # horizontal: hoja centrada de 640 px
+	hoja.offset_right = -Disposicion.lado(8.0, 640.0)
 	hoja.offset_top = -minf(620.0, Tema.alto_util() - Tema.margen_superior() - 24.0)
 	hoja.offset_bottom = -8.0 - Tema.margen_inferior()
 	raiz.add_child(hoja)

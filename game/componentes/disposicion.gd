@@ -8,6 +8,8 @@ extends RefCounted
 const BASE := Vector2i(1280, 720)  # lienzo lógico del formato horizontal en una pantalla grande (se expande si la ventana es más ancha o más alta)
 const ESCALA_COMODA := 1.15  # tamaño mínimo cómodo de la interfaz (píxeles de pantalla por píxel lógico): la versión vertical de 450×974 usa 1,15
 const ALTO_MINIMO := 640  # alto lógico mínimo: con menos, la pantalla del día no cabe
+const ANCHO_MINIMO := 1000  # ancho lógico mínimo del formato horizontal (mapa + columna derecha)
+const VENTANA_MIN_HORIZONTAL := Vector2i(960, 540)  # ventana más chica que esto: vuelve al formato de teléfono (la interfaz saldría bajo la escala legible)
 const UMBRAL := 1.2  # relación ancho/alto desde la que la ventana se considera horizontal
 const MINIMO_VENTANA := Vector2i(360, 480)  # ventana mínima del escritorio (más angosta que alta, vuelve al formato vertical)
 
@@ -24,7 +26,7 @@ static var escritorio: bool = OS.get_name() == "Windows"
 
 ## ¿Esta ventana usa el formato horizontal? (solo en escritorio y con la ventana más ancha que alta).
 static func horizontal(ventana: Vector2i) -> bool:
-	return escritorio and ventana.x > 0 and ventana.y > 0 and float(ventana.x) / float(ventana.y) >= UMBRAL
+	return escritorio and ventana.x >= VENTANA_MIN_HORIZONTAL.x and ventana.y >= VENTANA_MIN_HORIZONTAL.y and float(ventana.x) / float(ventana.y) >= UMBRAL
 
 
 ## ¿La ventana actual usa el formato horizontal? Para las pantallas que se arman según el formato.
@@ -47,7 +49,9 @@ static func margen_lateral(pantalla: Control, ancho_ventana: float) -> float:
 
 
 ## Lienzo lógico del formato horizontal para una ventana: en una ventana chica (720 o 768 de alto) se reduce el lienzo para que la interfaz salga más
-## grande (escala mínima ESCALA_COMODA, sin bajar de ALTO_MINIMO); en una grande (1080 o más) es BASE. Proporción 16:9; con EXPAND se ensancha a la ventana.
+## grande (escala mínima ESCALA_COMODA, sin bajar de ANCHO_MINIMO × ALTO_MINIMO); en una grande (1080 o más) es BASE. Mira alto y ancho (una ventana ancha pero baja no se achica de más).
 static func base(ventana: Vector2i) -> Vector2i:
-	var alto := clampi(roundi(float(ventana.y) / ESCALA_COMODA), ALTO_MINIMO, BASE.y)
-	return Vector2i(roundi(float(alto) * 16.0 / 9.0), alto)
+	var ajuste := minf(float(ventana.x) / float(BASE.x), float(ventana.y) / float(BASE.y))  # escala a la que el lienzo 1280×720 llena la ventana
+	var tope := minf(float(ventana.x) / float(ANCHO_MINIMO), float(ventana.y) / float(ALTO_MINIMO))  # escala máxima que deja el lienzo lógico por encima de los mínimos
+	var escala := minf(maxf(ajuste, ESCALA_COMODA), tope)  # al menos cómoda cuando cabe; nunca tan grande que la interfaz no quepa
+	return Vector2i(roundi(float(ventana.x) / escala), roundi(float(ventana.y) / escala))

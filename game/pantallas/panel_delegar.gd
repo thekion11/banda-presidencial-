@@ -24,8 +24,8 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 	hoja.anchor_right = 1.0
 	hoja.anchor_top = 1.0
 	hoja.anchor_bottom = 1.0
-	hoja.offset_left = 8.0
-	hoja.offset_right = -8.0
+	hoja.offset_left = Disposicion.lado(8.0, 640.0)  # horizontal: hoja centrada de 640 px
+	hoja.offset_right = -Disposicion.lado(8.0, 640.0)
 	hoja.offset_top = -560.0
 	hoja.offset_bottom = -8.0
 	raiz.add_child(hoja)

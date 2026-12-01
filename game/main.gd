@@ -43,22 +43,50 @@ var _horiz_previa: bool = false  # el formato (Disposicion) con el que se armó 
 
 func _ajustar_aspecto() -> void:
 	var r := get_tree().root
+	if r.size.x <= 0 or r.size.y <= 0:  # ventana minimizada: no hay formato que decidir (al restaurarla vuelve a llegar el tamaño)
+		return
 	r.content_scale_aspect = aspecto_para(r.size)
 	if DisplayServer.get_name() != "headless":  # las pruebas headless simulan cada alto con content_scale_size
 		r.content_scale_size = base_para(r.size)
 		var baja := Tema.pantalla_baja()
 		var horiz := Disposicion.horizontal(r.size)
 		if baja != _baja_previa or horiz != _horiz_previa:  # pantalla dividida, plegable o ventana de escritorio que cruza vertical/horizontal: el día se armó para otro formato
+			var cruzo := horiz != _horiz_previa
 			_baja_previa = baja
 			_horiz_previa = horiz
 			_rehacer_dia.call_deferred()
+			if cruzo:
+				_rehacer_otra_pantalla.call_deferred()
+		_reaplicar_margen.call_deferred()
 
 
-func _rehacer_dia() -> void:
-	## Rearma el día con el alto nuevo, solo si no hay nada abierto encima (un evento o una votación no se pierden).
+func _rehacer_dia(intento: int = 0) -> void:
+	## Rearma el día si se armó para otro formato u otro alto, solo si no hay nada abierto encima (un evento o una votación no se pierden):
+	## si hay algo abierto reintenta cada medio segundo (hasta 10 min) hasta poder rearmarlo.
 	var dia := _pantalla as PantallaDia
-	if dia != null and motor != null and dia._capa.get_children().all(func(h: Node) -> bool: return h == dia._toast):
+	if dia == null or motor == null or (dia._horizontal == Disposicion.activa() and dia._baja == Tema.pantalla_baja()):
+		return
+	if dia._capa.get_children().all(func(h: Node) -> bool: return h == dia._toast):
 		mostrar_dia()
+	elif intento < 1200:  # 10 minutos: el tutorial o un evento pueden estar abiertos un buen rato
+		get_tree().create_timer(0.5).timeout.connect(_rehacer_dia.bind(intento + 1))
+
+
+func _rehacer_otra_pantalla() -> void:
+	## El formato cambió (vertical <-> horizontal) con una pantalla distinta del día abierta: el menú y la afiliación no guardan estado y se rearman.
+	if _pantalla is PantallaMenu:
+		mostrar_menu()
+	elif _pantalla is PantallaAfiliacion:
+		mostrar_afiliacion()
+
+
+func _reaplicar_margen() -> void:
+	## Las pantallas a pantalla completa se centran con un margen calculado al abrirlas: se recalcula si la ventana cambia de ancho.
+	if _pantalla == null or _pantalla is PantallaDia or not is_instance_valid(_pantalla):
+		return
+	var lado := Disposicion.margen_lateral(_pantalla, get_viewport_rect().size.x)
+	_pantalla.offset_left = lado
+	_pantalla.offset_right = -lado
 
 
 func _ready() -> void:

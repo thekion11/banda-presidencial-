@@ -71,6 +71,24 @@ func _correr() -> void:
 		if h is Control and h != dia._toast:
 			h.queue_free()
 	await process_frame
+	dia._delegar()
+	await _guardar("p_delegar", 1.0)
+	for h in dia._capa.get_children():
+		if h is Control and h != dia._toast:
+			h.queue_free()
+	await process_frame
+	dia._abrir_baul()
+	await _guardar("p_baul", 1.0)
+	for h in dia._capa.get_children():
+		if h is Control and h != dia._toast:
+			h.queue_free()
+	await process_frame
+	dia._abrir_urbano()
+	await _guardar("p_urbano", 2.0)
+	for h in dia._capa.get_children():
+		if h is Control and h != dia._toast:
+			h.queue_free()
+	await process_frame
 	var ev := {"titulo": "Ley de quórum calificado de energía", "hora": "16:00", "descripcion": "Requiere 26 votos de 50 senadores", "efectos": [{"ind": "capital", "delta": 4}, {"ind": "cohesion", "delta": 2}, {"ind": "fiscal", "delta": -2}],
 		"votacion": {"origen": "senado", "voto": {"aprobada": true, "senado": 29, "camara": 96, "min_senado": 26, "min_camara": 78, "total_senado": 50, "total_camara": 155, "abst_senado": 7, "abst_camara": 21, "contra_senado": 14, "contra_camara": 38}, "tc": {"recurso": true, "cae": false}, "aprobada": true}}
 	dia._capa.add_child(OverlaysDia.evento(ev, func() -> void: pass, _main.motor.catalogo_leyes["congreso"]["nombres"], 36))
