@@ -178,10 +178,13 @@ func _iniciar_campana(partido: Dictionary, _directo: bool = false) -> void:
 		f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
 	var semilla := int(Time.get_unix_time_from_system()) % 2000000000
+	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
 	UrbanoBase.reiniciar()  # líneas ocultas y líneas del jugador de la partida anterior no pasan a la nueva
 	guardar()
 	mostrar_dia()
+	if anterior != null:
+		anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
 
 
 func mostrar_gabinete() -> void:
@@ -222,11 +225,14 @@ func continuar_guardado() -> void:
 	var sha := FileAccess.get_sha256(RUTA_GUARDADO)
 	var snap := Instantanea.leer(FileAccess.get_file_as_bytes(RUTA_CACHE)) if FileAccess.file_exists(RUTA_CACHE) else {}
 	var rapida := Instantanea.vale_para(snap, _huella_datos, sha)
+	var anterior := motor
 	motor = Partida.cargar(datos, g, snap, _huella_datos, sha)
 	if not rapida:
 		guardar_instantanea()  # el próximo arranque ya no tendrá que simular el historial
 	UrbanoBase.reiniciar()
 	mostrar_dia()
+	if anterior != null:
+		anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
 	if _pantalla is PantallaDia:
 		(_pantalla as PantallaDia).retomar_decisiones()  # una decisión que quedó abierta al cerrarse la app
 	if recuperado and _pantalla is PantallaDia:

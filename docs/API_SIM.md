@@ -81,6 +81,10 @@
 - `static vale_para(d: Dictionary, huella_datos: String, sha_guardado: String) -> bool` — true si la instantánea es completa y coincide con la huella de datos y el SHA del guardado actuales.
 - `static restaurar(datos: Dictionary, semilla: int, d: Dictionary) -> MotorTurno` — Mismo motor que daría reproducir el historial, sin simularlo.
 
+## `LiberarMotor` (`sim/liberar_motor.gd`)
+
+- `static liberar(motor: RefCounted) -> void` — Corta los ciclos motor ↔ sub-motores (y el Callable de los pisos regionales) para que Godot libere la partida; el motor no se puede usar después.
+
 ## `LunaDeMiel` (`sim/luna_de_miel.gd`)
 
 - `static semana(estado: EstadoSimulacion) -> int` — Semana de gobierno (1 = primera); 0 si no se está gobernando.
@@ -300,6 +304,7 @@
 - `terminar_turno() -> Array[Dictionary]` — Cierra el turno y, si la partida sigue y no toca elección, inicia el siguiente.
 - `ejecutar_amanecer() -> void` — Paso 1: regenera movimientos y aplica la dinámica semanal de los indicadores (ancla de aprobación, desgaste, regeneraciones).
 - `cerrar_turno() -> void` — Pasos 7 y 8: votaciones, obras, crisis y avance del calendario; registra la entrada «cerrar».
+- `cerrar() -> void: LiberarMotor.liberar(self)` — Libera los ciclos de referencias al terminar con la partida (después el motor ya no se usa; no cambia el estado ni el guardado).
 - `motivos_semana() -> Array[Dictionary]` — Cambios de la semana con su causa (solo salida para la UI).
 - `resolver_eleccion_presidencial() -> Dictionary` — Vota la elección presidencial (puede dar segunda vuelta).
 - `continuar_carrera() -> Dictionary` — Tras un fin de periodo abre la oposición o la campaña de reelección.

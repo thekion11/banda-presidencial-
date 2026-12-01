@@ -26,6 +26,7 @@ func _init() -> void:
 				if e.etapa == "fin_mandato":
 					completos += 1
 					pts.append(int(e.resultado_final["puntaje"]))
+			m.cerrar()  # libera los ciclos de referencias de la partida (si no, cada una se queda en memoria)
 		pts.sort()
 		var med := pts[pts.size() / 2] if not pts.is_empty() else 0
 		print("%-16s n=%d | gana elección %5.1f%% | cae en crisis %5.1f%% | completa mandato %5.1f%% | aprob. final media %5.1f | puntaje mediano %d | promesas pend. media %.1f" % [
