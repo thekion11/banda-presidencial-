@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ejecuta TODO lo que ejecuta el CI (.github/workflows/ci.yml), en el mismo orden: validadores de datos, todas las tests/test_*.gd y el fuzz del núcleo.
+# Ejecuta TODO lo que ejecuta el CI (.github/workflows/ci.yml): validadores de datos, todas las tests/test_*.gd y todos los fuzz de tools/fuzz_lista.txt (la regresión visual del CI es aparte y no bloqueante).
 # Uso: tools/run_all_tests.sh [ruta_godot]    (por defecto `godot`; con GODOT=/ruta/godot también sirve)
 # Termina con código distinto de 0 si algo falla y lista al final lo que falló.
 cd "$(dirname "$0")/.." || exit 1
@@ -31,11 +31,15 @@ grep -q "SCRIPT ERROR" /tmp/import.log && fallos+=("import con errores de script
 for f in tests/test_*.gd; do
   t=$(basename "$f" .gd)
   echo "== $t"
-  aislado "$t" timeout 480 "$GODOT" --headless --path . -s "$f" 2>&1 | tee "/tmp/$t.log"
-  if [ "${PIPESTATUS[0]}" -ne 0 ] || grep -qE "SCRIPT ERROR|Parse Error|Could not find type" "/tmp/$t.log"; then fallos+=("$t"); fi
+  aislado "$t" tools/correr_prueba.sh 480 "/tmp/$t.log" "$GODOT" --headless --path . -s "$f" || fallos+=("$t")
 done
-echo "== fuzz_acciones"
-aislado fuzz_acciones "$GODOT" --headless --path . -s tests/fuzz_acciones.gd -- 60 7000 || fallos+=("fuzz_acciones")
+# Los fuzz salen de tools/fuzz_lista.txt, la misma lista que lee el CI
+while IFS= read -r linea; do
+  case "$linea" in ''|'#'*) continue;; esac
+  echo "== $linea"
+  nombre=$(basename "${linea%% *}" .gd)
+  aislado "$nombre" tools/correr_prueba.sh 900 "/tmp/$nombre.log" "$GODOT" --headless --path . -s $linea || fallos+=("$nombre")
+done < tools/fuzz_lista.txt
 [ "$(firma_real)" = "$FIRMA_ANTES" ] || fallos+=("la suite modificó el guardado real del usuario en $REAL_DATOS")
 if [ ${#fallos[@]} -gt 0 ]; then
   echo "FALLARON: ${fallos[*]}"

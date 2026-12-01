@@ -203,16 +203,16 @@ def rangos_leyes() -> int:
 def version_divergente() -> int:
     """El chequeo de versión debe detectar que las tres copias divergen."""
     from check_version import problemas  # noqa: E402
-    ok = {"project": "1.0", "preset": "1.0", "datos": "1.0", "codigo": 2}
+    ok = {"project": "1.0", "preset": "1.0", "datos": "1.0", "codigo": 2, "win_archivo": "1.0.0.0", "win_producto": "1.0.0.0"}
     fallos = 0
     if problemas(ok):
         print("FALLO: una versión coherente se rechazó")
         fallos += 1
-    for nombre, cambio in (("preset distinto", {"preset": "0.1.0"}), ("version.json distinto", {"datos": "0.9"}), ("código 0", {"codigo": 0}), ("sin versión", {"project": None})):
+    for nombre, cambio in (("preset distinto", {"preset": "0.1.0"}), ("version.json distinto", {"datos": "0.9"}), ("código 0", {"codigo": 0}), ("sin versión", {"project": None}), ("Windows distinto", {"win_archivo": "0.8.0.0", "win_producto": "1.0.0.0"})):
         if not problemas({**ok, **cambio}):
             print(f"FALLO: «{nombre}» no se detectó")
             fallos += 1
-    print(f"test_validate (versión): 4 divergencias probadas, {fallos} fallos")
+    print(f"test_validate (versión): 5 divergencias probadas, {fallos} fallos")
     return fallos
 
 
