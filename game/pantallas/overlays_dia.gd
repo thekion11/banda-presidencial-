@@ -213,6 +213,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		var cab := ("EVENTO · %s" % String(ev["hora"]))
 		if ev.has("escena"):  # debate o entrevista: cabecera de escena con el avance de las rondas
 			cab = "%s · RONDA %d DE %d" % [String(ev["escena"]["nombre"]).to_upper(), int(ev["escena"]["ronda"]), int(ev["escena"]["rondas"])]
+		if ev.has("informe"):
+			cab = "INFORME ECONÓMICO · %s" % String(ev["hora"])
 		if dia > 0:
 			cab += " · DÍA %d" % dia
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true))

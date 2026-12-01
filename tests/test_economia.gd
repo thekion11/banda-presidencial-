@@ -16,7 +16,12 @@ func _init() -> void:
 	var datos := Datos.cargar_todo()
 	var cfg: Dictionary = datos["leyes"]["economia"]
 	var ids: Array = (cfg["indicadores"] as Array).map(func(i: Dictionary) -> String: return String(i["id"]))
-	_check(ids == ["crecimiento", "inflacion", "tasa", "desempleo", "dolar", "cobre"], "seis indicadores, en el orden del informe")
+	_check(ids.slice(0, 6) == ["crecimiento", "inflacion", "tasa", "desempleo", "dolar", "cobre"] and ids.size() == 13, "trece indicadores; los seis primeros son los que mueven el juego")
+	var grupos: Array = (cfg["grupos"] as Array).map(func(g: Dictionary) -> String: return String(g["id"]))
+	for ind in cfg["indicadores"]:
+		_check(grupos.has(String(ind["grupo"])), "%s está en una sección del informe" % ind["id"])
+	for en in cfg["enlaces"]:
+		_check(ids.find(String(en["a"])) >= 6 or ids.find(String(en["de"])) < 6, "ningún indicador secundario mueve a uno principal (%s -> %s)" % [en["de"], en["a"]])
 	for en in cfg["enlaces"]:
 		_check(ids.has(String(en["de"])) and ids.has(String(en["a"])) and en["de"] != en["a"], "enlace %s -> %s entre indicadores que existen" % [en["de"], en["a"]])
 	for grupo in [cfg["eventos"], cfg["cartas"], {"apr": cfg["efectos"]["aprobacion"], "fis": cfg["efectos"]["fiscal"]}]:
@@ -38,7 +43,7 @@ func _init() -> void:
 	# 1) Valores iniciales e informe (antes del primer trimestre compara con el inicio).
 	var m := AyudaV2.gobierno(datos, 41, [])
 	var p: Array = m.economia.informe()["filas"]
-	_check(p.size() == 6, "el informe trae los seis indicadores")
+	_check(p.size() == ids.size(), "el informe trae todos los indicadores")
 	for i in range(p.size()):
 		var ind0: Dictionary = cfg["indicadores"][i]
 		_check(absf(float(p[i]["valor"]) - float(ind0["inicial"])) <= float(ind0["banda"]) and is_equal_approx(float(p[i]["anterior"]), float(ind0["inicial"])) and is_equal_approx(float(p[i]["valor"]) - float(p[i]["cambio"]), float(p[i]["anterior"])), "%s: al empezar está cerca de su valor inicial y el informe dice cuánto cambió" % ind0["id"])

@@ -138,7 +138,7 @@ func informe() -> Dictionary:
 		var grano := paso if id == "tasa" else 0.0  # la tasa se informa en múltiplos de su paso, como la fija un banco central
 		var ahora := snappedf(float(v[id]), grano)
 		var antes := snappedf(float(previo[id]), grano)
-		filas.append({"id": id, "nombre": String(ind["nombre"]), "unidad": String(ind["unidad"]), "decimales": int(ind["decimales"]), "valor": ahora,
+		filas.append({"id": id, "grupo": String(ind["grupo"]), "nombre": String(ind["nombre"]), "unidad": String(ind["unidad"]), "decimales": int(ind["decimales"]), "valor": ahora,
 				"anterior": antes, "cambio": ahora - antes, "meta": ind.get("meta", null), "proy_min": snappedf(float(p["min"]), grano), "proy_max": snappedf(float(p["max"]), grano),
 				"bueno_si_sube": ind.get("bueno_si_sube", null)})
 	var d_tasa := snappedf(float(v["tasa"]), paso) - snappedf(float(previo["tasa"]), paso)
@@ -146,7 +146,8 @@ func informe() -> Dictionary:
 	var meta_inf: Dictionary = _def("inflacion")["meta"]
 	var inf := float(v["inflacion"])
 	var clave := "en_meta" if inf >= float(meta_inf["min"]) and inf <= float(meta_inf["max"]) else ("sobre_meta" if inf > float(meta_inf["max"]) else "bajo_meta")
-	return {"semana": m.eventos.semana_abs(), "filas": filas, "tasa": {"valor": snappedf(float(v["tasa"]), paso), "anterior": snappedf(float(previo["tasa"]), paso), "cambio": d_tasa, "decision": decision},
+	var te: Dictionary = cfg["textos_estado"]
+	return {"semana": m.eventos.semana_abs(), "filas": filas, "grupos": cfg["grupos"], "inflacion": {"estado": clave, "texto": String(te[clave])}, "texto_tasa": String(te[decision]), "tasa": {"valor": snappedf(float(v["tasa"]), paso), "anterior": snappedf(float(previo["tasa"]), paso), "cambio": d_tasa, "decision": decision},
 			"comunicado": "%s %s" % [String(cfg["comunicados"]["tasa"][decision]), String(cfg["comunicados"]["inflacion"][clave])], "serie": serie.duplicate(true)}
 
 
