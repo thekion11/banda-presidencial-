@@ -12,7 +12,7 @@ Estado: borrador para revisión del dueño del proyecto. Nada de esto se ha subi
 ## Descripción corta (≤80)
 Funda tu partido, gana la elección y gobierna Chile cuatro años, una semana por turno.
 
-## Descripción larga (versión del 26-nov-2026)
+## Descripción larga (versión del 1-dic-2026)
 ¿Cuánto cuesta gobernar un país largo y angosto? En **Presidente de Chile** fundas tu propio partido (o te unes a uno de 15 partidos inventados), ganas una campaña de 8 semanas y gobiernas 208 semanas con el Congreso, los ministros y el Tribunal Constitucional frente a ti.
 
 **Empieza desde cero**
@@ -23,11 +23,15 @@ Funda tu partido, gana la elección y gobierna Chile cuatro años, una semana po
 **Una campaña, una elección**
 • 8 semanas de campaña sobre el mapa de Chile: cada carta es una promesa que después tendrás que cumplir. Encuestas semanales, debates y entrevistas.
 • Si no alcanzas la mayoría, puedes pasar a segunda vuelta… o perder y dar la pelea desde la oposición.
+• A mitad de mandato, las elecciones regionales y municipales miden tu gestión región por región.
 • Las promesas incumplidas pasan la cuenta a mitad y al final del mandato.
 
 **Gobierna con cartas**
-• Cada semana tienes 5 movimientos y una mano de cartas de vivienda, salud, educación, seguridad, energía, transporte y más: desliza la carta hacia arriba para jugarla.
+• Cada semana tienes 5 movimientos (los que no usas se guardan para la siguiente) y una mano de cartas de vivienda, salud, educación, seguridad, energía, transporte y más: desliza la carta hacia arriba para jugarla.
 • Delega en uno de tus 25 ministros (sin gastar movimientos, con riesgo de escándalo), contrata asesores y arma una coalición con partidos aliados que te piden ministerios y cargos.
+• Pide al Congreso que tramite tus leyes con urgencia simple, suma o discusión inmediata.
+• Guarda tus balas de plata (veto, decreto con fuerza de ley, plebiscito y otras): solo hay cuatro por mandato.
+• Dale presupuesto extra a un ministerio: avanzará más rápido, pero el ministro decide con autonomía.
 • El Corrector de Realismo nunca te dice solo "no": te propone una versión viable o construir por tramos.
 • Cientos de cartas están inspiradas en proyectos y leyes reales de Chile, con sus cifras rotuladas como ilustrativas.
 
@@ -51,6 +55,8 @@ Mapas: © colaboradores de OpenStreetMap (ODbL).
 | Icono | `icono_512.png` | 512×512 PNG |
 | Gráfico de funciones | `grafico_de_funciones_1024x500.png` | 1024×500 |
 | Capturas de teléfono (8) | `01_…jpg` a `08_…jpg` (780×1688) | 2 a 8, relación 9:16 aprox. |
+
+Las 8 capturas se regeneraron el 1-dic-2026 **desde el juego real** (antes mostraban la maqueta antigua, con «PA» y «Jugar»): `tests/captura_comparar.gd` a 780×1688 y `python3 tools/tienda_capturas.py <carpeta>`; `--verificar` revisa nombres y tamaños. Hay que repetirlo cada vez que cambie una de esas pantallas.
 
 Pendiente: capturas de tableta (opcional) y un video corto (YouTube) si se quiere.
 

@@ -77,7 +77,12 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	capa.add_child(col)
 	var variante := String(obra.get("variante", ""))
 	col.add_child(Tema.etiqueta("OBRA APROBADA%s" % ((" · VARIANTE " + variante) if variante != "" else ""), 10, Tema.GRIS_CLARO, false, 700))
-	col.add_child(Tema.etiqueta(String(obra["nombre"]), 24, Tema.TINTA, true))
+	var caja_titulo := MarginContainer.new()  # el título no pasa por debajo del botón de cerrar (×) de la esquina
+	caja_titulo.add_theme_constant_override("margin_right", 44)
+	var titulo := Tema.etiqueta(String(obra["nombre"]), 24, Tema.TINTA, true)
+	titulo.name = "TituloHito"
+	caja_titulo.add_child(titulo)
+	col.add_child(caja_titulo)
 	var medio := FilasUI.col(10)
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Color("#D6E6EF"), 18, Tema.BORDE_CLARO, 2))
@@ -180,6 +185,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 		al_ver_mapa.call())
 	var volver := Button.new()
 	volver.text = "×"
+	volver.name = "CerrarHito"
 	volver.flat = true
 	volver.add_theme_font_size_override("font_size", 26)
 	volver.add_theme_color_override("font_color", Tema.TINTA)

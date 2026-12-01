@@ -90,4 +90,35 @@ func _gabinete() -> Control:
 		_accion(), avisar, true)
 	sel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(sel)
+	var rel := texto_relaciones(motor)
+	if rel != "":
+		var l := Tema.etiqueta(rel, 11, Tema.TEXTO_SUAVE)
+		l.name = "RelacionesActores"
+		col.add_child(l)
 	return col
+
+
+const MAX_RELACIONES := 5  # cuántos actores caben en el pie del gabinete (los más tensos primero)
+
+
+static func texto_relaciones(p_motor: MotorTurno) -> String:
+	## PR-24: tu relación (0 a 100) con los actores con quienes ya decidiste algo, visible durante la partida y no solo al final.
+	## Avisa del ministro que renunciará con un desaire más y del que ya rinde más (umbrales de leyes.json › gabinete › identidad).
+	var actores := p_motor.eventos.relaciones_actores()
+	if actores.is_empty():
+		return ""
+	actores.reverse()  # vienen de mejor a peor: primero lo que pide atención
+	var ident: Dictionary = p_motor.catalogo_leyes["gabinete"]["identidad"]
+	var paso := float(p_motor.catalogo_leyes["actores"]["paso"])
+	var partes: Array[String] = []
+	for a in actores.slice(0, MAX_RELACIONES):
+		var r := float(a["relacion"])
+		var t := "%s %d" % [String(a["nombre"]).replace("Ministerio: ", ""), roundi(r)]
+		if p_motor.gabinete.de_ministerio(String(a["id"])) != "":
+			if r - paso <= float(ident["renuncia_bajo"]):
+				t += " (otro desaire y renuncia)"
+			elif r >= float(ident["estrella_sobre"]):
+				t += " (rinde más)"
+		partes.append(t)
+	var resto := actores.size() - partes.size()
+	return "Tu relación con los actores (0 a 100): %s%s." % [" · ".join(partes), (" y %d más" % resto) if resto > 0 else ""]

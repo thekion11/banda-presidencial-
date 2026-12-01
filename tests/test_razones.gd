@@ -1,9 +1,9 @@
 extends SceneTree
 ## Corrector de realismo (CLAUDE.md §4.6): ningún rechazo del motor llega al jugador como un «no» seco. Toda `razon` que devuelve sim/ tiene texto propio en
-## game/componentes/razones.gd, y los que el jugador puede provocar dicen qué hacer después.
+## game/componentes/razones.gd, y todos dicen qué hacer después.
 
-const SIN_PISTA := ["sin_efecto", "asesor_inexistente", "meta_inexistente", "region_invalida", "indice_invalido", "direccion_invalida", "opcion_invalida", "evento_sin_decision", "tipo_desconocido", "tipo_invalido", "partido_inexistente", "ministro_invalido", "partida_terminada", "ya_decidido", "ya_asignado", "ya_aliado", "ya_contratado", "no_aliado", "no_asignado", "no_contratado", "fuera_del_gabinete", "ministro_fuera_del_gabinete", "asesor_no_contratado", "ya_ejecutada", "meta_cumplida", "partido_propio", "carta_inexistente", "no_es_ley", "ya_inmediata", "etapa_sin_urgencia", "proyecto_no_en_tramite"]  # estados o datos inválidos: informan, no hay otra salida
-const PISTAS := ["une ", "termina", "espera", "elige", "usa", "vuelve", "revisa", "despide", "deja", "delega", "se renuevan", "se renueva", "antes", "primero", "necesitas", "solo ", "máximo", "intenta", "más adelante", "próxima"]
+const SIN_PISTA: Array[String] = []  # desde el 1-dic-2026 ninguna razón queda exenta: todas dicen qué hacer  # estados o datos inválidos: informan, no hay otra salida
+const PISTAS := ["une ", "termina", "espera", "elige", "usa", "vuelve", "revisa", "despide", "deja", "delega", "se renuevan", "se renueva", "antes", "primero", "necesitas", "solo ", "máximo", "intenta", "más adelante", "próxima", "toca", "empieza", "invita", "sigue", "juégala", "entrega"]
 
 var _fallos := 0
 
@@ -35,6 +35,11 @@ func _init() -> void:
 		if not SIN_PISTA.has(r) and not PISTAS.any(func(p: String) -> bool: return t.contains(p)):
 			secos.append(r)
 	_check(sin_texto.is_empty(), "razones sin texto propio (caen en «No se pudo realizar la acción»): %s" % str(sin_texto))
+	for r in Razones.TEXTOS.keys():  # también las razones que hoy no emite sim/ (interfaz): ninguna queda seca
+		var t2 := String(Razones.TEXTOS[r]).to_lower()
+		if not razones.has(r) and not PISTAS.any(func(p: String) -> bool: return t2.contains(p)):
+			secos.append(r)
+	_check(Razones.texto({"razon": "no_existe_esta_razon"}).contains(":"), "el texto por omisión también dice qué hacer")
 	_check(secos.is_empty(), "razones alcanzables sin indicación de qué hacer: %s" % str(secos))
 	print("test_razones: %d razones del motor" % razones.size())
 	print("test_razones: ", "OK" if _fallos == 0 else "FALLO")

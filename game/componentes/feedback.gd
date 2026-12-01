@@ -14,6 +14,9 @@ static func iniciar(raiz: Node) -> void:
 		var p := AudioStreamPlayer.new()
 		p.stream = load(ruta)
 		p.volume_db = -6.0
+		if Disposicion.escritorio:  # Windows: los efectos tienen su propio volumen (AjustesEscritorio)
+			AjustesEscritorio.asegurar_bus_efectos()
+			p.bus = AjustesEscritorio.BUS_EFECTOS
 		raiz.add_child(p)
 		_jugadores[n] = p
 

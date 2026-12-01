@@ -166,7 +166,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 				for k in a1.keys() + a0.keys():
 					dif[k] = float(a1.get(k, 0.0)) - float(a0.get(k, 0.0))
 				var ef2 := TableroGabinete.texto_efecto(dif)
-				previa.text = "«%s». Si lo nombras: %s. Tócalo otra vez para nombrarlo." % [motor.catalogo_ministros[id]["rasgo"], ef2 if ef2 != "" else "el efecto semanal no cambia"]
+				previa.text = TableroGabinete.texto_previa(motor.catalogo_ministros[id], ef2)
 				acciones["refrescar"].call())
 			baraja.add_child(c)
 	for slot in por_cargo.keys():

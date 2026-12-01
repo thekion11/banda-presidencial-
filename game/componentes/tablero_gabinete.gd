@@ -31,6 +31,15 @@ static func texto_efecto(ef: Dictionary, sufijo: String = "/sem") -> String:
 	return " · ".join(partes)
 
 
+static func texto_previa(ministro: Dictionary, efecto: String) -> String:
+	## Pie de la ficha del candidato elegido: rasgo, su frase y su biografía (ficticias, ministros.json) y qué cambia si lo nombras (V1).
+	var partes: Array[String] = ["«%s»." % String(ministro.get("rasgo", ""))]
+	for k in ["frase", "bio"]:
+		if String(ministro.get(k, "")) != "":
+			partes.append(String(ministro[k]))
+	return "%s\nSi lo nombras: %s. Tócalo otra vez para nombrarlo." % [" ".join(partes), efecto if efecto != "" else "el efecto semanal no cambia"]
+
+
 static func volar(raiz: Control, origen: Rect2, puesto: Control, alias: String) -> void:
 	## Al nombrar: una ficha dorada con el alias sale de la carta del candidato y vuela a su puesto, que late al recibirla.
 	if origen.size == Vector2.ZERO or not puesto.is_inside_tree():

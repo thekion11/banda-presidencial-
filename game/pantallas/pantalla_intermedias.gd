@@ -88,6 +88,23 @@ static func texto_efectos(res: Dictionary) -> String:
 	return " · ".join(partes)
 
 
+static func _n_regiones(n: int) -> String:
+	return "%d %s" % [n, "región" if n == 1 else "regiones"]
+
+
+static func texto_obras(res: Dictionary, puntos: float) -> String:
+	## V3: qué cambia en las obras de cada región según su gobernador (vacío mientras ninguna región lo tenga definido).
+	var propios := 0
+	var ajenos := 0
+	for fila in res.get("regiones", []):
+		propios += 1 if fila.get("gobernador", "") == "oficialismo" else 0
+		ajenos += 1 if fila.get("gobernador", "") == "oposicion" else 0
+	if propios + ajenos == 0 or puntos <= 0.0:
+		return ""
+	var p := Tema.dec(puntos, 0) if is_equal_approx(puntos, roundf(puntos)) else Tema.dec(puntos)
+	return "Obras por región: Riesgo de ejecución −%s en %s con gobernador tuyo y +%s en %s con gobernador opositor." % [p, _n_regiones(propios), p, _n_regiones(ajenos)]
+
+
 static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_continuar: Callable, geo: Dictionary = {}) -> Control:
 	var vuelta := int(res.get("vuelta", 1))
 	var ver := veredicto(res)
@@ -116,6 +133,11 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	var lbl_ef := Tema.etiqueta(ef, 12, ver[1], false, 600)
 	lbl_ef.visible = ef != ""
 	tarjeta.add_child(lbl_ef)
+	var obras := texto_obras(res, float(motor.catalogo_leyes["intermedias"]["riesgo_regional_gobernador"]))
+	if obras != "":
+		var lbl_obras := Tema.etiqueta(obras, 11, Tema.TEXTO_SUAVE)
+		lbl_obras.name = "ObrasPorRegion"
+		tarjeta.add_child(lbl_obras)
 	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel: gobernador con 40 % o segunda vuelta (art. 111 CPR).", 11, Tema.TEXTO_SUAVE))
 	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
 	var panel_cifras := FilasUI.tarjeta(tarjeta)

@@ -29,6 +29,15 @@ func _input(ev: InputEvent) -> void:
 	if ev is InputEventMouseMotion or ev is InputEventScreenDrag:
 		_dedo = ev.position
 		return
+	if Disposicion.escritorio and ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_RIGHT:  # Windows: clic derecho mantenido = ficha completa
+		if ev.pressed:
+			var sobre_c := get_viewport().gui_get_hovered_control()
+			if is_visible_in_tree() and get_global_rect().has_point(ev.position) and (sobre_c == null or sobre_c == self or is_ancestor_of(sobre_c)):
+				_abrir_ficha_en(ev.position)
+		elif _ficha != null:
+			_ficha.queue_free()
+			_ficha = null
+		return
 	if not (ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT):
 		return
 	if ev.pressed:
@@ -73,14 +82,22 @@ func _pulsacion_larga(n: int) -> void:
 	var pos := _dedo
 	if pos.distance_to(_inicio) > 14.0:
 		return
+	_abrir_ficha_en(pos)
+
+
+func _abrir_ficha_en(pos: Vector2) -> bool:
+	## Abre la ficha ampliada de la carta que está en `pos` (la de encima primero: la elegida se dibuja al final). Devuelve si abrió alguna.
+	if _motor == null or not is_inside_tree() or _ficha != null:
+		return false
 	var hijos := get_children()
-	hijos.reverse()  # la de encima primero (la elegida se dibuja al final)
+	hijos.reverse()
 	for c in hijos:
 		if c is CartaUI and not c.is_queued_for_deletion() and (c as CartaUI).get_global_rect().has_point(pos):
 			_ficha = FichaAmpliada.crear((c as CartaUI).carta, (c as CartaUI).costo, _motor.catalogo_leyes)
 			get_tree().root.add_child(_ficha)
 			Feedback.vibrar(15)
-			return
+			return true
+	return false
 
 
 static func texto_movimientos(est: EstadoSimulacion) -> String:

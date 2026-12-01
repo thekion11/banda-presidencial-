@@ -44,6 +44,9 @@ func configurar(p_carta: Dictionary, p_costo: int) -> void:
 	carta = p_carta
 	costo = p_costo
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	if Disposicion.escritorio:  # Windows: cursor de mano y una pista al pasar el ratón; el clic derecho abre la ficha completa (ManoUI)
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		tooltip_text = "%s · cuesta %d\nClic derecho (mantenido): ver la ficha completa" % [String(carta.get("titulo", "")), costo]
 	_preparar_arte()
 	queue_redraw()
 
