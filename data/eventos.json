@@ -7290,5 +7290,762 @@
         ]
       }
     ]
+  },
+  {
+    "id": "evt_soc_paro_portuario",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Paro en los puertos",
+    "descripcion": "Los trabajadores portuarios detienen la carga y piden una mesa con el gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Abrir una mesa de diálogo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Aplicar la ley y despejar los accesos",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Esperar a que el paro se desgaste",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "contexto": [
+      {
+        "ind": "aprobacion",
+        "bajo": 35,
+        "mult": 2.0
+      }
+    ]
+  },
+  {
+    "id": "evt_soc_toma_terrenos",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Una toma de terrenos crece en la periferia",
+    "descripcion": "Cientos de familias se instalan en un terreno fiscal y piden una solución de vivienda.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Plan de vivienda de emergencia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Desalojo con orden judicial",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Dejarlo en manos del municipio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "social"
+  },
+  {
+    "id": "evt_soc_deudores_educacion",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Deudores educacionales piden condonación",
+    "descripcion": "Miles de egresados marchan para pedir que el Estado asuma sus deudas de estudio.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Condonar por tramos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Reprogramar sin condonar",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Negarse por responsabilidad fiscal",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "contexto": [
+      {
+        "ind": "fiscal",
+        "alto": 60,
+        "mult": 2.0
+      }
+    ]
+  },
+  {
+    "id": "evt_soc_pensionados",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Marcha de pensionados",
+    "descripcion": "Organizaciones de adultos mayores llenan la Alameda y piden un alza de las pensiones.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Entregar un bono de invierno",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Mesa técnica con plazos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Pedir paciencia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "contexto": [
+      {
+        "ind": "aprobacion",
+        "bajo": 35,
+        "mult": 2.0
+      }
+    ]
+  },
+  {
+    "id": "evt_soc_corte_agua",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Vecinos cortan una ruta por falta de agua",
+    "descripcion": "Una comuna rural lleva semanas abastecida por camiones aljibe y bloquea la carretera.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Obras de emergencia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Reforzar los camiones aljibe",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Despejar la ruta",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "social"
+  },
+  {
+    "id": "evt_comision_educacion",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "La Comisión de Educación pide cambios a tu agenda",
+    "descripcion": "Su presidenta condiciona el apoyo a que se sumen indicaciones de la oposición.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Aceptar las indicaciones",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Negociar un punto medio",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "relacion": 0
+      },
+      {
+        "texto": "Insistir en tu texto",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "comision_educacion",
+      "nombre": "Comisión de Educación"
+    },
+    "familia": "comision"
+  },
+  {
+    "id": "evt_comision_seguridad",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "La Comisión de Seguridad exige un informe reservado",
+    "descripcion": "Quieren conocer el plan contra el crimen organizado antes de votar más recursos.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Entregar el informe completo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Entregar una versión resumida",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ],
+        "relacion": 0
+      },
+      {
+        "texto": "Negarse por reserva",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "comision_seguridad",
+      "nombre": "Comisión de Seguridad"
+    },
+    "familia": "comision"
+  },
+  {
+    "id": "evt_comision_obras",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "La Comisión de Obras Públicas fiscaliza los retrasos",
+    "descripcion": "Citan a tu gobierno a explicar por qué las obras no avanzan al ritmo prometido.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Ir con un calendario público",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Enviar al ministro con cifras",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -1
+          }
+        ],
+        "relacion": 0
+      },
+      {
+        "texto": "Postergar la sesión",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "comision_obras",
+      "nombre": "Comisión de Obras Públicas"
+    },
+    "familia": "comision",
+    "contexto": [
+      {
+        "ind": "riesgo_ejecucion",
+        "alto": 12,
+        "mult": 2.5
+      }
+    ]
+  },
+  {
+    "id": "evt_bcentral_advertencia",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "El Banco Central advierte sobre el gasto fiscal",
+    "descripcion": "Su informe dice que el ritmo de gasto presiona la inflación.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Anunciar un ajuste gradual",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Agradecer el informe sin cambios",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "relacion": 0
+      },
+      {
+        "texto": "Cuestionar al Banco en público",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -2
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "bcentral",
+      "nombre": "Banco Central"
+    },
+    "familia": "institucion",
+    "contexto": [
+      {
+        "ind": "fiscal",
+        "bajo": 40,
+        "mult": 2.5
+      }
+    ]
+  },
+  {
+    "id": "evt_tc_requerimiento",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Parlamentarios llevan tu ley al Tribunal Constitucional",
+    "descripcion": "Un grupo de la oposición pide declarar inconstitucional una norma ya aprobada.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Defenderla con un equipo jurídico",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Ofrecer una ley corta que la ajuste",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ],
+        "relacion": 0
+      },
+      {
+        "texto": "Acusar al Tribunal de frenar los cambios",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -2
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "tc",
+      "nombre": "Tribunal Constitucional"
+    },
+    "familia": "institucion"
+  },
+  {
+    "id": "evt_medios_filtracion",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Se filtra un borrador de tu gobierno",
+    "descripcion": "Un documento interno aparece en la prensa antes de estar terminado.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Publicar el documento completo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ],
+        "relacion": 1
+      },
+      {
+        "texto": "Explicar que es solo un borrador",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ],
+        "relacion": 0
+      },
+      {
+        "texto": "Buscar al responsable de la filtración",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ],
+        "relacion": -1
+      }
+    ],
+    "actor": {
+      "id": "medios",
+      "nombre": "Medios de comunicación"
+    },
+    "familia": "medios"
+  },
+  {
+    "id": "evt_eco_combustibles",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Sube el precio de los combustibles",
+    "descripcion": "El alza internacional llega a las bombas de bencina y a las cuentas de la luz.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Inyectar recursos al fondo de estabilización",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Subsidio solo al transporte público",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "No intervenir",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "economia"
   }
 ]
