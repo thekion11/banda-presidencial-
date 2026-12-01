@@ -20,8 +20,9 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	var b := motor.balas.baul()
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var h := Disposicion.activa()  # escritorio ancho: cuadro centrado con las balas en dos columnas
 	var velo := ColorRect.new()
-	velo.color = Color(0, 0, 0, 0.62)
+	velo.color = Color(0, 0, 0, 0.74 if h else 0.62)
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.add_child(velo)
 	var cerrar := func() -> void:
@@ -33,14 +34,30 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 		if ev is InputEventMouseButton and not ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			cerrar.call())
 	var hoja := PanelContainer.new()
-	hoja.add_theme_stylebox_override("panel", Tema.caja(Tema.OCEANO, 22, Tema.ORO, 2))
-	hoja.anchor_right = 1.0
-	hoja.anchor_top = 1.0
-	hoja.anchor_bottom = 1.0
-	hoja.offset_left = Disposicion.lado(8.0, 640.0)  # horizontal: hoja centrada de 640 px
-	hoja.offset_right = -Disposicion.lado(8.0, 640.0)
-	hoja.offset_top = -minf(620.0, Tema.alto_util() - Tema.margen_superior() - 24.0)
-	hoja.offset_bottom = -8.0 - Tema.margen_inferior()
+	var caja := Tema.caja(Tema.OCEANO, 22, Tema.ORO, 2)
+	if h:
+		caja.shadow_size = 28
+		caja.shadow_color = Color(0, 0, 0, 0.55)
+		caja.content_margin_left = 22.0
+		caja.content_margin_right = 22.0
+		caja.content_margin_top = 18.0
+		caja.content_margin_bottom = 18.0
+	hoja.add_theme_stylebox_override("panel", caja)
+	if h:
+		var alto := minf(560.0, Disposicion.lienzo().y - 48.0)
+		hoja.set_anchors_preset(Control.PRESET_CENTER)
+		hoja.offset_left = -460.0
+		hoja.offset_right = 460.0
+		hoja.offset_top = -alto * 0.5
+		hoja.offset_bottom = alto * 0.5
+	else:
+		hoja.anchor_right = 1.0
+		hoja.anchor_top = 1.0
+		hoja.anchor_bottom = 1.0
+		hoja.offset_left = 8.0
+		hoja.offset_right = -8.0
+		hoja.offset_top = -minf(620.0, Tema.alto_util() - Tema.margen_superior() - 24.0)
+		hoja.offset_bottom = -8.0 - Tema.margen_inferior()
 	raiz.add_child(hoja)
 	var v := FilasUI.col(8)
 	hoja.add_child(v)
@@ -58,10 +75,18 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	x.pressed.connect(cerrar)
 	cab.add_child(x)
 	v.add_child(cab)
-	var lista := FilasUI.col(8)
+	var lista: Container = FilasUI.col(8)
+	if h:  # dos columnas de balas
+		var grilla := GridContainer.new()
+		grilla.columns = 2
+		grilla.add_theme_constant_override("h_separation", 12)
+		grilla.add_theme_constant_override("v_separation", 12)
+		lista = grilla
 	var confirmar := {"id": ""}
 	for it: Dictionary in b["items"]:
-		lista.add_child(_tarjeta(motor, it, confirmar, al_usar, cerrar, al_agenda))
+		var tarjeta := _tarjeta(motor, it, confirmar, al_usar, cerrar, al_agenda)
+		tarjeta.size_flags_horizontal = Control.SIZE_EXPAND_FILL  # en la grilla de dos columnas cada tarjeta toma la mitad del ancho
+		lista.add_child(tarjeta)
 	v.add_child(FilasUI.scroll(lista))
 	if Movimiento.activo():  # el baúl se abre: la hoja sube desde abajo y las balas entran de a una
 		Movimiento.aparecer(hoja, 0.0, Movimiento.BASE)

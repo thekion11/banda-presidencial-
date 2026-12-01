@@ -13,12 +13,17 @@ const VENTANA_MIN_HORIZONTAL := Vector2i(960, 540)  # ventana más chica que est
 const UMBRAL := 1.2  # relación ancho/alto desde la que la ventana se considera horizontal
 const MINIMO_VENTANA := Vector2i(360, 480)  # ventana mínima del escritorio (más angosta que alta, vuelve al formato vertical)
 
+## Tamaño lógico del lienzo (la ventana ya escalada). Sirve a las capas que se arman antes de entrar al árbol, donde `get_viewport_rect()` aún no existe.
+static func lienzo() -> Vector2:
+	var arbol := Engine.get_main_loop() as SceneTree
+	return arbol.root.get_visible_rect().size if arbol != null else Vector2(BASE)
+
+
 ## Margen lateral (px lógicos) para que el contenido de una capa quede en `ancho` px de lectura en el formato horizontal; en vertical es `base`.
 static func lado(base: float, ancho: float) -> float:
 	if not activa():
 		return base
-	var arbol := Engine.get_main_loop() as SceneTree
-	return maxf(base, (arbol.root.get_visible_rect().size.x - ancho) * 0.5)
+	return maxf(base, (lienzo().x - ancho) * 0.5)
 
 
 static var escritorio: bool = OS.get_name() == "Windows"
