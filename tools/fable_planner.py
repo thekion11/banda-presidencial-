@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Cerebro planificador: elige UNA mejora de alto impacto y escribe los archivos (Godot 4.7, GDScript).
+
+Dos llamadas a Fable 5.2 (esfuerzo medio):
+  1) Elegir: lee CLAUDE.md, estado, pendientes y cumplimiento; devuelve la tarea y qué archivos leer/escribir.
+  2) Escribir: recibe el contenido real de esos archivos y devuelve los archivos completos modificados.
+Nada se confirma aquí: el auditor (fable_gatekeeper.py), las pruebas y el flujo deciden si se publica.
+Uso: python3 tools/fable_planner.py        (variable ANTHROPIC_API_KEY)
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fable_common as fc
+
+SISTEMA = """Eres un ingeniero senior de Godot 4.7 (GDScript) que mejora un simulador político satírico para Android.
+Reglas innegociables:
+- Obedece CLAUDE.md al pie de la letra: la maqueta manda, alcance congelado (sin mecánicas ni pantallas nuevas fuera de los documentos),
+  máximo 450 líneas por archivo, ningún número de balance en el código, sin emojis, paleta congelada, zonas táctiles >= 44 px.
+- Obedece docs/COMPLIANCE_CHILE_ONU.md: sátira con alias, sin imputar delitos reales, sin discriminación, apto 12+.
+- Una sola mejora pequeña, verificable y con su prueba nueva en tests/ (archivo nuevo test_*.gd que termine con código de salida != 0 si falla).
+- No toques data/, tools/, .github/, CLAUDE.md ni project.godot. Entrega archivos COMPLETOS, no parches.
+- Prefiere mejoras de rendimiento, claridad de interfaz, accesibilidad y pulido visual de game/ sobre cambios del núcleo sim/."""
+
+ESQUEMA_ELEGIR = {
+    "type": "object", "additionalProperties": False,
+    "required": ["tarea", "justificacion", "archivos_a_leer", "archivos_a_escribir"],
+    "properties": {
+        "tarea": {"type": "string"}, "justificacion": {"type": "string"},
+        "archivos_a_leer": {"type": "array", "items": {"type": "string"}},
+        "archivos_a_escribir": {"type": "array", "items": {"type": "string"}},
+    },
+}
+ESQUEMA_ESCRIBIR = {
+    "type": "object", "additionalProperties": False,
+    "required": ["titulo", "resumen", "archivos"],
+    "properties": {
+        "titulo": {"type": "string"}, "resumen": {"type": "string"},
+        "archivos": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["ruta", "contenido"],
+            "properties": {"ruta": {"type": "string"}, "contenido": {"type": "string"}}}},
+    },
+}
+
+
+def listar(carpeta, ext=(".gd",)):
+    filas = []
+    for p in sorted((fc.ROOT / carpeta).rglob("*")):
+        if p.is_file() and p.suffix in ext:
+            filas.append(f"{p.relative_to(fc.ROOT)} ({len(p.read_text(errors='replace').splitlines())} líneas)")
+    return "\n".join(filas)
+
+
+def main():
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        sys.exit("Falta ANTHROPIC_API_KEY")
+    hechas = fc.git("log", "--grep=^auto:", "--format=%s", "-n", "40", "origin/main", check=False).strip() or "(ninguna todavía)"
+    contexto = (
+        "# CLAUDE.md\n" + fc.leer("CLAUDE.md", 60000)
+        + "\n\n# docs/ESTADO_SISTEMAS.md\n" + fc.leer("docs/ESTADO_SISTEMAS.md", 30000)
+        + "\n\n# docs/PENDIENTES_USUARIO.md\n" + fc.leer("docs/PENDIENTES_USUARIO.md", 20000)
+        + "\n\n# docs/COMPLIANCE_CHILE_ONU.md\n" + fc.leer("docs/COMPLIANCE_CHILE_ONU.md", 20000)
+        + "\n\n# Mejoras autónomas YA hechas (no repetir ni deshacer)\n" + hechas
+        + "\n\n# Archivos de game/\n" + listar("game") + "\n\n# Archivos de tests/\n" + listar("tests")
+    )
+    carpetas = ", ".join(fc.PERMITIDAS)
+    # 1) Elegir
+    plan = fc.llamar_modelo(
+        SISTEMA,
+        contexto + f"\n\nElige UNA tarea de alto impacto y bajo riesgo (relieve 3D, FPS, pulido para Play Store, accesibilidad, cartas/textos "
+        f"revisados contra el cumplimiento). Carpetas donde puedes escribir: {carpetas}. Máximo {fc.MAX_ARCHIVOS} archivos a escribir, "
+        "uno de ellos una prueba nueva en tests/. Indica las rutas exactas (existentes) que necesitas leer.",
+        ESQUEMA_ELEGIR, max_tokens=8000)
+    print("Tarea elegida:", plan["tarea"])
+    leer = [r for r in plan["archivos_a_leer"] if (fc.ROOT / r).is_file()][:12]
+    fuentes = "\n\n".join(f"## {r}\n```\n{fc.leer(r, 40000)}\n```" for r in leer)
+    # 2) Escribir
+    obra = fc.llamar_modelo(
+        SISTEMA,
+        f"Tarea: {plan['tarea']}\nJustificación: {plan['justificacion']}\n\nArchivos actuales:\n{fuentes}\n\n"
+        f"Entrega los archivos COMPLETOS a crear o reemplazar (máx. {fc.MAX_ARCHIVOS}, cada uno <= {fc.MAX_LINEAS_ARCHIVO} líneas), "
+        f"solo en {carpetas}, con una prueba nueva en tests/. No incluyas texto fuera del JSON.",
+        ESQUEMA_ESCRIBIR, max_tokens=48000)
+    archivos = obra["archivos"]
+    if not archivos or len(archivos) > fc.MAX_ARCHIVOS:
+        sys.exit(f"Cantidad de archivos inválida: {len(archivos)}")
+    for a in archivos:  # validar TODO antes de escribir algo
+        ok, motivo = fc.ruta_valida(a["ruta"])
+        if not ok:
+            sys.exit("Planificador rechazado por política de rutas: " + motivo)
+        if len(a["contenido"].splitlines()) > fc.MAX_LINEAS_ARCHIVO:
+            sys.exit(f"{a['ruta']} supera {fc.MAX_LINEAS_ARCHIVO} líneas")
+    for a in archivos:
+        p = fc.ROOT / a["ruta"]
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(a["contenido"] if a["contenido"].endswith("\n") else a["contenido"] + "\n", encoding="utf-8")
+        print("escrito:", a["ruta"])
+    salida = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "fable_resumen.json"
+    salida.write_text(json.dumps({"titulo": obra["titulo"], "resumen": obra["resumen"], "tarea": plan["tarea"]}, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
