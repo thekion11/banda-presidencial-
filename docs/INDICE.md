@@ -55,7 +55,7 @@
 | `REVISION_CODIGO.md`, `REVISION_PR8.md` | Revisión de código de `sim/` y revisión cruzada de las pruebas del PR #8 |
 | `HIGIENE_REPO.md` | Archivos huérfanos, documentos antiguos y ramas |
 | `ANDROID.md` | Cómo compilar para Android |
-| `WINDOWS.md` | Versión de prueba para Windows: cómo bajar o compilar el .exe |
+| `WINDOWS.md` | Versión para Windows: instalador, portable, firma de código y cómo publicarla |
 | `RENDERIZADORES.md` | Vulkan («mobile») frente a OpenGL («gl_compatibility»): qué se pudo medir y qué se recomienda |
 | `MEDICION_TELEFONO.md` | Pasos con `adb` para medir fps y RAM en un teléfono real y comprobar el determinismo |
 

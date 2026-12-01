@@ -1,46 +1,116 @@
-name: Windows (prueba de escritorio)
+name: Windows (instalador y portable)
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['game/**', 'sim/**', 'data/**', 'project.godot', 'export_presets.cfg', '.github/workflows/windows.yml']
-
+    paths: ['game/**', 'sim/**', 'data/**', 'project.godot', 'export_presets.cfg', 'tools/windows/**', '.github/workflows/windows.yml']
   pull_request:
-    paths: ['export_presets.cfg', '.github/workflows/windows.yml']
+    paths: ['export_presets.cfg', 'tools/windows/**', '.github/workflows/windows.yml']
 
 concurrency:
   group: windows-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  exe:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
     env:
       GODOT_VERSION: "4.7.2-stable"
       GODOT_TPL: "4.7.2.stable"
+      RCEDIT_VERSION: "v2.0.0"
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar Godot y plantillas de exportación
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Godot, plantillas de Windows y rcedit (icono y metadatos del .exe)
         run: |
-          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
-          curl -fsSL -o tpl.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
-          unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
-          mkdir -p ~/.local/share/godot/export_templates/${GODOT_TPL}
-          unzip -q tpl.tpz -d tpl && cp -r tpl/templates/* ~/.local/share/godot/export_templates/${GODOT_TPL}/
-      - name: Exportar para Windows (un solo .exe con los datos adentro)
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}"
+          curl -fsSL -o godot.zip "$base/Godot_v${GODOT_VERSION}_win64.exe.zip"
+          curl -fsSL -o tpl.tpz "$base/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          curl -fsSL -o rcedit.exe "https://github.com/electron/rcedit/releases/download/${RCEDIT_VERSION}/rcedit-x64.exe"
+          7z x -y godot.zip -otools_godot > /dev/null
+          7z x -y tpl.tpz -otpl > /dev/null
+          tpl_dir="$APPDATA/Godot/export_templates/${GODOT_TPL}"
+          mkdir -p "$tpl_dir"
+          cp tpl/templates/version.txt "$tpl_dir/"
+          cp tpl/templates/windows_* "$tpl_dir/"
+          GODOT="$PWD/tools_godot/Godot_v${GODOT_VERSION}_win64_console.exe"
+          echo "GODOT=$GODOT" >> "$GITHUB_ENV"
+          "$GODOT" --headless --import --path . || true
+          es="$APPDATA/Godot/editor_settings-4.7.tres"
+          mkdir -p "$APPDATA/Godot"
+          if [ ! -f "$es" ]; then printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n' > "$es"; fi
+          echo "export/windows/rcedit = \"$(cygpath -m "$PWD/rcedit.exe")\"" >> "$es"
+
+      - name: Exportar (un solo .exe con icono, versión y datos adentro)
         run: |
           mkdir -p build/windows
-          python3 tools/generar_version.py
-          godot --headless --import --path . || true
-          godot --headless --path . --export-release "Windows" build/windows/presidente-de-chile.exe
+          python tools/generar_version.py
+          "$GODOT" --headless --import --path . || true
+          "$GODOT" --headless --path . --export-release "Windows" build/windows/presidente-de-chile.exe
           ls -l build/windows
           test -s build/windows/presidente-de-chile.exe
-      - name: Empaquetar
-        run: cd build/windows && zip -q ../presidente-windows.zip presidente-de-chile.exe
+
+      - name: Prueba de humo del .exe (no bloqueante)
+        continue-on-error: true
+        run: |
+          timeout 90 build/windows/presidente-de-chile.exe --headless --quit-after 120
+          echo "El .exe arrancó y cerró sin errores"
+
+      - name: Firma de código (solo si hay certificado)
+        id: firma
+        env:
+          PFX_B64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          PFX_PASS: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          if [ -z "$PFX_B64" ]; then
+            echo "firmado=no" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Sin firma::No hay secreto WINDOWS_CERT_PFX_BASE64: el .exe sale sin firmar (Windows mostrará SmartScreen). Ver docs/WINDOWS.md"
+            exit 0
+          fi
+          echo "$PFX_B64" | base64 -d > cert.pfx
+          signtool="$(ls /c/Program\ Files\ \(x86\)/Windows\ Kits/10/bin/*/x64/signtool.exe | sort | tail -n 1)"
+          "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Presidente de Chile" build/windows/presidente-de-chile.exe
+          "$signtool" verify /pa build/windows/presidente-de-chile.exe
+          rm -f cert.pfx
+          echo "firmado=si" >> "$GITHUB_OUTPUT"
+
+      - name: Crear el instalador (Inno Setup)
+        run: |
+          choco install innosetup -y --no-progress > /dev/null
+          ver=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
+          echo "VERSION=$ver" >> "$GITHUB_ENV"
+          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/DAppVersion=$ver" "/DOrigen=$(cygpath -w "$PWD/build/windows")" tools/windows/presidente.iss
+          ls -l build
+
+      - name: Firmar el instalador (solo si hay certificado)
+        if: steps.firma.outputs.firmado == 'si'
+        env:
+          PFX_B64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          PFX_PASS: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          echo "$PFX_B64" | base64 -d > cert.pfx
+          signtool="$(ls /c/Program\ Files\ \(x86\)/Windows\ Kits/10/bin/*/x64/signtool.exe | sort | tail -n 1)"
+          "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Presidente de Chile" "build/Presidente-de-Chile-Setup-${VERSION}.exe"
+          rm -f cert.pfx
+
+      - name: Portable y sumas de verificación
+        run: |
+          mkdir -p dist
+          cp "build/Presidente-de-Chile-Setup-${VERSION}.exe" dist/
+          (cd build/windows && 7z a -tzip "../../dist/Presidente-de-Chile-${VERSION}-portable.zip" presidente-de-chile.exe > /dev/null)
+          (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
       - uses: actions/upload-artifact@v4
         with:
           name: presidente-windows
           retention-days: 30
           if-no-files-found: error
-          path: build/presidente-windows.zip
+          path: dist/*
