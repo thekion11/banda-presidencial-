@@ -42,13 +42,29 @@ func iniciar(estado: EstadoSimulacion, nombre: String, dias_totales: int, region
 	return obra
 
 
+func ajuste_gobernador(estado: EstadoSimulacion, region: String) -> float:
+	## Puntos de riesgo de ejecución que el gobernador de la región suma o resta a las obras de esa región tras las elecciones de mitad de mandato del periodo en curso (V3).
+	## Menos riesgo con uno del oficialismo, más con uno de la oposición; 0 antes de la elección, en otro periodo, sin región o mientras la región espera la segunda votación.
+	for fila in estado.intermedias.get("regiones", []):
+		if String(fila.get("id", "")) == region:
+			var x := float(leyes["intermedias"]["riesgo_regional_gobernador"])
+			var gob := String(fila.get("gobernador", ""))
+			return -x if gob == "oficialismo" else (x if gob == "oposicion" else 0.0)
+	return 0.0
+
+
+func prob_retraso(estado: EstadoSimulacion, region: String) -> float:
+	## Probabilidad de que una obra de esa región se retrase esta semana: riesgo nacional más el ajuste de su gobernador.
+	var riesgo := estado.ind("riesgo_ejecucion") + ajuste_gobernador(estado, region)
+	return clampf(riesgo * float(leyes["obras"]["prob_retraso_por_riesgo"]), 0.0, float(leyes["obras"]["tope_prob_retraso"]))
+
+
 func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marcar_cumplida: Callable) -> Array[Dictionary]:
 	## Avanza todas las obras los días dados; devuelve las terminadas y aplica sus efectos.
 	var terminadas: Array[Dictionary] = []
-	var p_retraso := clampf(estado.ind("riesgo_ejecucion") * float(leyes["obras"]["prob_retraso_por_riesgo"]), 0.0, float(leyes["obras"]["tope_prob_retraso"]))
 	var restantes: Array[Dictionary] = []
 	for obra in estado.obras_en_curso:
-		if rng.randf() < p_retraso:
+		if rng.randf() < prob_retraso(estado, String(obra["region"])):
 			obra["retrasos"] = int(obra["retrasos"]) + 1
 		else:
 			obra["dias_avanzados"] = int(obra["dias_avanzados"]) + dias

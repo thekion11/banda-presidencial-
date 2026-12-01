@@ -91,7 +91,7 @@ Verificación: contrasté la lista con el OCR de la RO 0156 de Servel. Coincide 
 ## 5. Estado (1-dic-2026)
 - **Motor:** `sim/motor_intermedias.gd`, de Leyes+ahorro. La elección de gobernador es fragmentada (`fragmentacion_gobernador` 0,8) para que haya segunda vuelta.
 - **API:** `resultado()` trae `turno`, `aprobacion_nacional` y `gobernadores_total`.
-- **Ejecución:** el efecto sobre las obras es nacional (riesgo de ejecución ±2) y no por región, porque las obras no tienen modificador regional. El usuario fue informado.
+- **Ejecución:** el efecto nacional sobre las obras (riesgo de ejecución ±2) se mantiene y, desde el 1-dic-2026 (V3, `docs/DECISIONES.md` §CH), cada obra suma además el ajuste del gobernador de su región: −4 puntos de riesgo si es del oficialismo y +4 si es de la oposición (`leyes.json › intermedias › riesgo_regional_gobernador`; `MotorObras.prob_retraso`).
 - **Pantalla:** `game/pantallas/pantalla_intermedias.gd`, con el puente `game/componentes/intermedias_ui.gd`.
   - La noche electoral se abre al cerrar la semana 138 (y la 142 si hay segunda vuelta), antes del resumen de la semana.
   - La píldora de la fecha avisa 8 semanas antes.
