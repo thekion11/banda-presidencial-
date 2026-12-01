@@ -179,8 +179,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		capa.add_child(EscenaTV.crear({"nombre": "Franja electoral", "tipo": "franja"}))
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = 16
-	col.offset_right = -16
+	col.offset_left = Disposicion.lado(16.0, 760.0)  # horizontal: el evento se lee en una columna centrada
+	col.offset_right = -Disposicion.lado(16.0, 760.0)
 	col.offset_top = Tema.margen_superior() + 18.0  # zona segura del teléfono: en la maqueta el título casi toca el borde
 	if ev.has("escena") or String(ev.get("id", "")).contains("franja"):
 		col.offset_top += 30.0  # la insignia EN VIVO / FRANJA ELECTORAL (y = 14 a 36) no tapa la cabecera de la escena

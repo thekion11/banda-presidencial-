@@ -33,7 +33,13 @@ var _cola_eventos: Array[Dictionary] = []
 var _panel_actual := "mapa"  # pestaña abierta: se reconstruye al terminar la semana para no mostrar datos viejos
 
 
+var _horizontal := false  # el formato (Disposicion) y el alto con los que se armó el día: Main lo rearma si cambian
+var _baja := false
+
+
 func _ready() -> void:
+	_horizontal = Disposicion.activa()
+	_baja = Tema.pantalla_baja()
 	var raiz := VBoxContainer.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.add_theme_constant_override("separation", 0)
@@ -345,16 +351,20 @@ func _poner_nav(nacion: bool, activo: String = "mapa") -> void:
 	_nav = nuevo
 
 
+const ANCHO_LECTURA := 1000.0  # ancho máximo de los paneles de lectura en el formato horizontal
+
+
 func _abrir_panel(cual: String) -> void:
 	_panel_actual = cual
 	_poner_nav(cual == "nacion", cual)
 	for h in _zona_panel.get_children():
 		h.queue_free()
 	_zona_panel.visible = cual != "mapa"
-	_mapa.get_parent().visible = cual in ["mapa", "gabinete"]  # el panel opaco tapa la vista: no se dibuja debajo (Gabinete deja ver la fila de botones)
+	var horizontal := Disposicion.activa()
+	_mapa.get_parent().visible = cual == "mapa" or (cual == "gabinete" and not horizontal)  # el panel opaco tapa la vista: no se dibuja debajo (Gabinete deja ver la fila de botones; en horizontal también la cubre)
 	if cual == "mapa":
 		return
-	_zona_panel.offset_bottom = -66.0 if cual == "gabinete" else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
+	_zona_panel.offset_bottom = -66.0 if cual == "gabinete" and not horizontal else 0.0  # con Gabinete, la fila de Jugar/avanzar queda en su sitio
 	var contenido: Control
 	match cual:
 		"comite":
@@ -381,6 +391,10 @@ func _abrir_panel(cual: String) -> void:
 	m.add_theme_constant_override("margin_left", 16)
 	m.add_theme_constant_override("margin_right", 16)
 	m.add_theme_constant_override("margin_top", 14)
+	if horizontal and cual != "nacion":  # escritorio ancho: el texto se lee en una columna centrada de hasta 1000 px, no a lo ancho de la ventana
+		var lado := maxi(16, int((get_viewport_rect().size.x - ANCHO_LECTURA) * 0.5))
+		m.add_theme_constant_override("margin_left", lado)
+		m.add_theme_constant_override("margin_right", lado)
 	if cual == "nacion":
 		m.add_theme_constant_override("margin_left", 0)
 		m.add_theme_constant_override("margin_right", 0)

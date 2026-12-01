@@ -84,7 +84,7 @@ static func capa_opaca() -> Control:
 	return raiz
 
 
-static func boton_pie(texto: String) -> Button:
+static func boton_pie(texto: String, ancho_lectura: float = 0.0) -> Button:
 	## Botón principal de las pantallas a pantalla completa: mismo rectángulo que el de fundación y gabinete (16, 739, 358 × 52).
 	var b := Barras.boton_jugar()
 	b.text = texto
@@ -92,8 +92,8 @@ static func boton_pie(texto: String) -> Button:
 	b.anchor_top = 1.0
 	b.anchor_bottom = 1.0
 	b.anchor_right = 1.0
-	b.offset_left = 16.0
-	b.offset_right = -16.0
+	b.offset_left = 16.0 if ancho_lectura <= 0.0 else Disposicion.lado(16.0, ancho_lectura)  # horizontal: queda bajo la columna de lectura
+	b.offset_right = -b.offset_left
 	b.offset_top = -105.0
 	b.offset_bottom = -53.0
 	Movimiento.halo(b, Tema.ORO, 26)  # halo del botón principal (no cambia su rectángulo)

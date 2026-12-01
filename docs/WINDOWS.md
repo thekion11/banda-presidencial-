@@ -1,6 +1,6 @@
 # Versión para Windows
 
-Segunda plataforma del juego (ampliación autorizada el 1-dic-2026, `docs/DECISIONES.md` §CE). Android sigue siendo la plataforma principal y la referencia de rendimiento y de la maqueta (U1). La ventana de escritorio abre con proporciones de teléfono (450×974) y se puede redimensionar.
+Segunda plataforma del juego (ampliación autorizada el 1-dic-2026, `docs/DECISIONES.md` §CE). Android sigue siendo la plataforma principal y la referencia de rendimiento y de la maqueta (U1). En escritorio el juego usa un **formato horizontal** (ventana de 1280×720 por defecto, redimensionable; `docs/DECISIONES.md` §CF): con la ventana ancha ve el mapa grande a la izquierda y las cartas a la derecha; si la ventana queda más alta que ancha, vuelve al formato de teléfono. Las pantallas se rediseñan por etapas.
 
 ## Qué se genera
 Cada ejecución del flujo **Windows (instalador y portable)** deja el artefacto `presidente-windows` con:
@@ -44,3 +44,6 @@ godot --headless --import --path .
 godot --headless --path . --export-release "Windows" build/windows/presidente-de-chile.exe
 ```
 Para el instalador: Inno Setup 6 y `ISCC /DAppVersion=<versión> tools\windows\presidente.iss`.
+
+## Pendientes
+Lo que falta de la versión de escritorio (rediseño de pantallas, ajustes, firma, pruebas en un PC real) está registrado en `docs/PENDIENTES_USUARIO.md` (E1 a E16). La investigación de qué consideran los desarrolladores al pasar un juego de móvil a PC está en `docs/INVESTIGACION_PORT_PC.md`.

@@ -4,6 +4,10 @@ extends RefCounted
 ## y ejecuta la carta sin gastar movimientos. Máximo `leyes.delegacion.max_por_turno` por turno.
 
 
+const MANO_ANCHO := 104.0  # tamaño de una carta de la mano (ManoUI.ANCHO y ALTO)
+const MANO_ALTO := 170.0
+
+
 static func color_riesgo(p: float) -> Color:
 	return Tema.bien() if p <= 0.25 else (Tema.ORO if p <= 0.45 else FilasUI.ROJO_TEXTO)
 
@@ -14,26 +18,68 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 	var maximo := int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var h := Disposicion.activa()  # escritorio ancho: cuadro centrado de dos columnas (la carta y el riesgo a la izquierda, los ministros a la derecha)
 	var velo := ColorRect.new()
-	velo.color = Color(0, 0, 0, 0.62)
+	velo.color = Color(0, 0, 0, 0.74 if h else 0.62)
 	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.add_child(velo)
 	var hoja := PanelContainer.new()
-	hoja.add_theme_stylebox_override("panel", Tema.caja(Tema.OCEANO, 22, Color("#4C84AE"), 2))
-	hoja.anchor_left = 0.0
-	hoja.anchor_right = 1.0
-	hoja.anchor_top = 1.0
-	hoja.anchor_bottom = 1.0
-	hoja.offset_left = 8.0
-	hoja.offset_right = -8.0
-	hoja.offset_top = -560.0
-	hoja.offset_bottom = -8.0
+	var caja := Tema.caja(Tema.OCEANO, 22, Color("#4C84AE"), 2)
+	if h:
+		caja.shadow_size = 28  # el cuadro se despega del fondo
+		caja.shadow_color = Color(0, 0, 0, 0.55)
+		caja.content_margin_left = 22.0
+		caja.content_margin_right = 22.0
+		caja.content_margin_top = 18.0
+		caja.content_margin_bottom = 18.0
+	hoja.add_theme_stylebox_override("panel", caja)
+	if h:
+		var alto := minf(520.0, Disposicion.lienzo().y - 48.0)
+		hoja.set_anchors_preset(Control.PRESET_CENTER)
+		hoja.offset_left = -440.0
+		hoja.offset_right = 440.0
+		hoja.offset_top = -alto * 0.5
+		hoja.offset_bottom = alto * 0.5
+	else:
+		hoja.anchor_left = 0.0
+		hoja.anchor_right = 1.0
+		hoja.anchor_top = 1.0
+		hoja.anchor_bottom = 1.0
+		hoja.offset_left = 8.0
+		hoja.offset_right = -8.0
+		hoja.offset_top = -560.0
+		hoja.offset_bottom = -8.0
 	raiz.add_child(hoja)
-	var v := FilasUI.col(8)
+	var v := FilasUI.col(10 if h else 8)
 	hoja.add_child(v)
-	v.add_child(Tema.etiqueta("DELEGAR EN UN MINISTRO · %d de %d hoy" % [est.delegadas_turno, maximo], 10, Tema.ORO, true))
-	v.add_child(Tema.etiqueta(String(carta["titulo"]), 16, Tema.TEXTO, true))
-	v.add_child(Tema.etiqueta("No gasta movimientos, pero puede salir mal: si falla, el efecto se reduce a la mitad y puede haber polémica.", 11, Tema.TEXTO_SUAVE))
+	var izq: BoxContainer = v  # donde van la carta y el resumen
+	var der: BoxContainer = v  # donde va la lista de ministros
+	if h:
+		var cuerpo := HBoxContainer.new()
+		cuerpo.add_theme_constant_override("separation", 22)
+		cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		izq = FilasUI.col(10)
+		izq.custom_minimum_size = Vector2(290, 0)
+		der = FilasUI.col(8)
+		der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cuerpo.add_child(izq)
+		cuerpo.add_child(der)
+		v.add_child(cuerpo)
+	izq.add_child(Tema.etiqueta("DELEGAR EN UN MINISTRO · %d de %d hoy" % [est.delegadas_turno, maximo], 11 if h else 10, Tema.ORO, true))
+	izq.add_child(Tema.etiqueta(String(carta["titulo"]), 20 if h else 16, Tema.TEXTO, true))
+	if h:  # la carta que se delega, a la vista
+		var marco := Control.new()
+		marco.custom_minimum_size = Vector2(146.0, 238.0)
+		var cu := CartaUI.new()
+		cu.configurar(carta, motor.costo_carta(carta, ""))
+		cu.size = Vector2(MANO_ANCHO, MANO_ALTO)
+		cu.scale = Vector2(1.4, 1.4)
+		cu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		marco.add_child(cu)
+		izq.add_child(marco)
+	izq.add_child(Tema.etiqueta("No gasta movimientos, pero puede salir mal: si falla, el efecto se reduce a la mitad y puede haber polémica.", 12 if h else 11, Tema.TEXTO_SUAVE))
+	if h:
+		der.add_child(Tema.etiqueta("Elige quién la ejecuta", 13, Tema.TEXTO, true))
 	var cerrar := func() -> void:
 		raiz.queue_free()
 		if al_cerrar.is_valid():
@@ -45,7 +91,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		motivo = Razones.texto({"razon": "limite_delegaciones"})
 	var lista := FilasUI.col(6)
 	var elegido := [""]
-	var detalle := Tema.etiqueta("", 12, Tema.TEXTO, false, 600)
+	var detalle := Tema.etiqueta("", 15 if h else 12, Tema.TEXTO, h, 600)
 	var confirmar := Tema.boton("Delegar", Tema.ROJO, Tema.TEXTO, 15, 48)
 	var botones := {}
 	var elegir := func(id: String) -> void:
@@ -73,24 +119,34 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 			mejor = id
 		var afin: bool = mi["categoria_afin"] == carta["categoria"]
 		var b := FilasUI.fila_boton([["%s%s" % [mi["alias"], " · de su área" if afin else ""], 13, Tema.TEXTO, true],
-				[mi["cartera"], 11, Tema.TEXTO_SUAVE], ["Probabilidad de fallo: %d %%" % roundi(p * 100.0), 11, color_riesgo(p)]], Tema.PANEL, 62.0)
+				[mi["cartera"], 11, Tema.TEXTO_SUAVE], ["Probabilidad de fallo: %d %%" % roundi(p * 100.0), 11, color_riesgo(p)]], Tema.PANEL, 68.0 if h else 62.0)
 		botones[id] = b
 		b.pressed.connect(elegir.bind(id))
 		lista.add_child(b)
 	var sc := FilasUI.scroll(lista)
 	sc.custom_minimum_size = Vector2(0, 290)
-	v.add_child(sc)
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	der.add_child(sc)
 	if motivo != "":
-		v.add_child(Tema.etiqueta(motivo, 12, Tema.ORO, true))
-	v.add_child(detalle)
+		izq.add_child(Tema.etiqueta(motivo, 12, Tema.ORO, true))
+	izq.add_child(detalle)
 	confirmar.pressed.connect(func() -> void:
 		var r := motor.delegar_carta(idx, String(elegido[0]), region)
 		cerrar.call()
 		al_terminar.call(r))
-	v.add_child(confirmar)
 	var cancelar := Tema.boton("Cancelar", Tema.PANEL, Tema.TEXTO, 14, 44)
 	cancelar.pressed.connect(cerrar)
-	v.add_child(cancelar)
+	if h:  # los dos botones en una fila al pie del cuadro
+		var pie := HBoxContainer.new()
+		pie.add_theme_constant_override("separation", 12)
+		cancelar.custom_minimum_size = Vector2(170.0, 48.0)
+		confirmar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pie.add_child(cancelar)
+		pie.add_child(confirmar)
+		v.add_child(pie)
+	else:
+		v.add_child(confirmar)
+		v.add_child(cancelar)
 	if mejor != "":
 		elegir.call(mejor)
 	raiz.set_meta("atras", cerrar)  # botón Atrás de Android: cierra la hoja

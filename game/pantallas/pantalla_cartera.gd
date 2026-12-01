@@ -127,8 +127,8 @@ func _ready() -> void:
 	add_child(raiz)
 	var m := MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	m.add_theme_constant_override("margin_left", 16)
-	m.add_theme_constant_override("margin_right", 16)
+	m.add_theme_constant_override("margin_left", roundi(Disposicion.lado(16.0, 960.0)))
+	m.add_theme_constant_override("margin_right", roundi(Disposicion.lado(16.0, 960.0)))
 	m.add_theme_constant_override("margin_top", 24)
 	m.add_theme_constant_override("margin_bottom", 172)  # pie: paginación y botón Volver
 	add_child(m)
@@ -164,8 +164,8 @@ func _ready() -> void:
 	pie.anchor_top = 1.0
 	pie.anchor_bottom = 1.0
 	pie.anchor_right = 1.0
-	pie.offset_left = 16.0
-	pie.offset_right = -16.0
+	pie.offset_left = Disposicion.lado(16.0, 960.0)
+	pie.offset_right = -Disposicion.lado(16.0, 960.0)
 	pie.offset_top = -161.0
 	pie.offset_bottom = -113.0
 	pie.add_theme_constant_override("separation", 8)
@@ -187,7 +187,7 @@ func _ready() -> void:
 	pie.add_child(_lbl_pag)
 	pie.add_child(sig)
 	add_child(pie)
-	var volver := FilasUI.boton_pie("Volver")
+	var volver := FilasUI.boton_pie("Volver", 960.0)
 	volver.pressed.connect(func() -> void:
 		cerrada.emit()
 		queue_free())

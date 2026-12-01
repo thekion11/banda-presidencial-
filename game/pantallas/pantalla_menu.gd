@@ -21,6 +21,10 @@ func _ready() -> void:
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
 	col.offset_left = 24
 	col.offset_right = -24
+	if Disposicion.activa():  # horizontal: título y botones en una columna a la izquierda y la portada a la vista a la derecha
+		col.anchor_right = 0.0
+		col.offset_left = 64.0
+		col.offset_right = 64.0 + 520.0
 	col.offset_top = 60.0 if Tema.pantalla_baja() else 84.0  # teléfono bajo con letra grande: el pie legal no cabía
 	col.offset_bottom = -40
 	col.add_theme_constant_override("separation", 12)
@@ -112,8 +116,8 @@ func _mostrar_creditos() -> void:
 	sb.content_margin_bottom = 16
 	_creditos.add_theme_stylebox_override("panel", sb)
 	_creditos.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_creditos.offset_left = 12
-	_creditos.offset_right = -12
+	_creditos.offset_left = Disposicion.lado(12.0, 900.0)
+	_creditos.offset_right = -Disposicion.lado(12.0, 900.0)
 	_creditos.offset_top = 330
 	_creditos.offset_bottom = -12
 	_creditos.set_meta("atras", _mostrar_creditos)  # botón Atrás de Android: cierra los créditos

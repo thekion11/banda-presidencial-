@@ -5,29 +5,53 @@ extends RefCounted
 ## referencias de la pantalla y conecta sus señales a los métodos de la pantalla.
 
 
+const COLUMNA_H := 520  # ancho de la columna derecha en el formato horizontal
+const ALTO_COMPACTO := 700.0  # en horizontal, por debajo de este alto lógico la columna usa la disposición compacta (sin la fila «Tu mano», mano y Corrector más bajos)
+
+
 static func construir(d: PantallaDia) -> Control:
-	var corto := Tema.pantalla_baja()  # teléfono bajo (360×640 → 390×693 lógicos): todo cabe y el botón principal queda en pantalla
+	var horizontal := Disposicion.activa()  # escritorio ancho: el mapa ocupa todo el alto a la izquierda y la mano, el Corrector y los botones van en una columna a la derecha
+	var corto := (Tema.pantalla_baja() and not horizontal) or (horizontal and d.get_viewport_rect().size.y < ALTO_COMPACTO)  # teléfono bajo (360×640 → 390×693 lógicos) o ventana de escritorio chica: todo cabe y el botón principal queda en pantalla
 	var cuerpo := Control.new()
 	cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var vista := VBoxContainer.new()
+	var vista: BoxContainer = HBoxContainer.new() if horizontal else VBoxContainer.new()
 	vista.set_anchors_preset(Control.PRESET_FULL_RECT)
 	vista.add_theme_constant_override("separation", 0)
 	cuerpo.add_child(vista)
 	d._mapa = MapaChile.new()
-	d._mapa.custom_minimum_size = Vector2(0, 150 if corto else 290)
+	d._mapa.custom_minimum_size = Vector2(420, 300) if horizontal else Vector2(0, 150 if corto else 290)
 	d._mapa.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	d._mapa.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	d._mapa.cargar_geo(d.geo)
 	for r in d.datos["regiones"]:  # al acercar el mapa se rotulan las regiones
 		d._mapa.nombres[String(r["id"])] = String(r["nombre"])
 	d._mapa.region_tocada.connect(d._on_region)
 	vista.add_child(d._mapa)
+	var col: BoxContainer = vista  # donde van la mano, el Corrector y los botones
+	if horizontal:
+		col = VBoxContainer.new()
+		col.custom_minimum_size = Vector2(COLUMNA_H, 0)
+		col.add_theme_constant_override("separation", 4)
+		vista.add_child(col)
+		var info := VBoxContainer.new()  # lo que en el teléfono queda oculto por falta de espacio: el evento del día y la región elegida
+		info.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		info.add_theme_constant_override("separation", 8)
+		var mi := MarginContainer.new()
+		mi.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		for lado in ["left", "right", "top"]:
+			mi.add_theme_constant_override("margin_" + lado, 12)
+		mi.add_child(info)
+		info.add_child(Barras.tarjeta_evento(d._r))
+		info.add_child(Barras.tarjeta_region(d._r))
+		col.add_child(mi)
 	d._mapa.x_centro_rel = 0.29
 	d._mapa.estirar_x = 2.7  # más ancho que antes (2,3): las regiones se ven y se tocan mejor (pedido del usuario, 27-nov)
-	var col_tarjetas := VBoxContainer.new()  # las tarjetas de evento y región siguen armadas (textos para Nación y el telón), ocultas
-	col_tarjetas.visible = false
-	col_tarjetas.add_child(Barras.tarjeta_evento(d._r))
-	col_tarjetas.add_child(Barras.tarjeta_region(d._r))
-	d._mapa.add_child(col_tarjetas)
+	if not horizontal:
+		var col_tarjetas := VBoxContainer.new()  # las tarjetas de evento y región siguen armadas (textos para Nación y el telón), ocultas
+		col_tarjetas.visible = false
+		col_tarjetas.add_child(Barras.tarjeta_evento(d._r))
+		col_tarjetas.add_child(Barras.tarjeta_region(d._r))
+		d._mapa.add_child(col_tarjetas)
 	d._mapa.leyenda = false  # el riel ya dice el porcentaje y el color de cada región
 	d._riel = RielRegiones.new()  # riel de las 16 regiones (pedido del usuario del 27-nov, «Mapa A + riel»)
 	d._riel.construir(d.datos["regiones"])
@@ -58,14 +82,14 @@ static func construir(d: PantallaDia) -> Control:
 	d._lbl_mov.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	cab_mano.add_child(d._lbl_mov)
 	mm.visible = not corto  # teléfono bajo: sin la fila «Tu mano» (los movimientos siguen en la pastilla) y el mapa supera el tercio (§5)
-	vista.add_child(mm)
+	col.add_child(mm)
 	d._mano = ManoUI.new()
 	d._mano.custom_minimum_size = Vector2(0, 198 if corto else 214)
 	d._mano.arriba = 30.0 if corto else 46.0  # en pantalla baja, menos aire sobre las cartas
 	d._mano.clip_contents = false
 	d._mano.tocada.connect(d._on_carta)
 	d._mano.arrastrada.connect(d._gesto_mano)  # deslizar hacia el mapa juega; soltar sobre el ícono izquierdo delega (PR-02)
-	vista.add_child(d._mano)
+	col.add_child(d._mano)
 	var corr := PanelContainer.new()
 	corr.add_theme_stylebox_override("panel", Tema.caja(Tema.CREMA, 10, Color("#E8D9A8"), 1))
 	d._lbl_corrector = RichTextLabel.new()
@@ -79,13 +103,13 @@ static func construir(d: PantallaDia) -> Control:
 	d._lbl_corrector.add_theme_font_override("bold_font", Tema.fuente_texto(800))
 	d._lbl_corrector.add_theme_font_size_override("normal_font_size", 10)
 	d._lbl_corrector.add_theme_font_size_override("bold_font_size", 10)
-	corr.custom_minimum_size = Vector2(0, 50 if corto else 66)  # alto fijo: el botón principal no se mueve
+	corr.custom_minimum_size = Vector2(0, 50 if corto else (72 if horizontal else 66))  # alto fijo: el botón principal no se mueve
 	corr.add_child(d._lbl_corrector)
 	var mc := MarginContainer.new()
 	mc.add_theme_constant_override("margin_left", 12)
 	mc.add_theme_constant_override("margin_right", 12)
 	mc.add_child(corr)
-	vista.add_child(mc)
+	col.add_child(mc)
 	var acciones := HBoxContainer.new()
 	acciones.add_theme_constant_override("separation", 8)
 	d._btn_deleg = Barras.boton_redondo("person")
@@ -109,7 +133,7 @@ static func construir(d: PantallaDia) -> Control:
 	ma.add_theme_constant_override("margin_top", 2 if corto else 6)
 	ma.add_theme_constant_override("margin_bottom", 2 if corto else 6)
 	ma.add_child(acciones)
-	vista.add_child(ma)
+	col.add_child(ma)
 	d._zona_panel = PanelContainer.new()
 	d._zona_panel.add_theme_stylebox_override("panel", Tema.caja(Tema.OCEANO, 0))
 	d._zona_panel.set_anchors_preset(Control.PRESET_FULL_RECT)

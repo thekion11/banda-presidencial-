@@ -13,6 +13,8 @@ const PULSACION_LARGA_MS := 450  # mantener el dedo sobre una carta abre su fich
 
 var _pos_prev: Dictionary = {}  # id de carta -> última posición de reposo
 var _sel_prev: int = -1
+var _ancho_pintado: float = -1.0  # ancho con el que se pintó el abanico (horizontal): solo se repinta si cambia
+var _pendiente: Array = []  # horizontal: argumentos de la primera pintada, aplazada hasta que la mano tenga su ancho
 var _inicio: Vector2 = Vector2.ZERO
 var _activo: bool = false
 var _motor: MotorTurno
@@ -102,7 +104,23 @@ static func texto_pastilla(est: EstadoSimulacion, tope: int = 0) -> String:
 	return ("%d · tope" % est.pa_actual) if tope > 0 and est.pa_actual >= tope else str(est.pa_actual)
 
 
+func _al_cambiar_tamano() -> void:
+	if not is_inside_tree():
+		return
+	if not _pendiente.is_empty():  # primera pintada aplazada hasta tener tamaño: con su entrada completa
+		var p := _pendiente
+		_pendiente = []
+		pintar(p[0], p[1], p[2], p[3])
+	elif _motor != null and not _activo and absf(size.x - _ancho_pintado) > 1.0:  # no mientras se arrastra una carta
+		pintar(_motor, _sel_prev, _ministro)  # la ventana cambió de ancho: las cartas se deslizan a su nuevo lugar
+
+
 func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = []) -> void:
+	if Disposicion.activa() and size.x <= 0.0 and not motor.estado.mano.is_empty():  # horizontal: sin ancho real el abanico saldría mal; se espera al tamaño
+		_pendiente = [motor, sel, ministro, nuevas]
+		if not resized.is_connected(_al_cambiar_tamano):
+			resized.connect(_al_cambiar_tamano)
+		return
 	_motor = motor
 	_ministro = ministro
 	for h in get_children():
@@ -119,8 +137,14 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		vacio.offset_right = -24.0
 		add_child(vacio)
 		return
-	var paso := 0.0 if n < 2 else minf(ANCHO * 0.8, (Tema.ANCHO - 20.0 - ANCHO) / float(n - 1))
-	var x0 := (Tema.ANCHO - (ANCHO + paso * float(n - 1))) * 0.5
+	if not Disposicion.activa():
+		_pendiente = []  # el formato volvió a vertical antes de recibir tamaño: no se repinta con argumentos viejos
+	var zona := size.x if Disposicion.activa() and size.x > 0.0 else Tema.ANCHO
+	_ancho_pintado = zona  # horizontal: el abanico usa el ancho real de la columna
+	if Disposicion.activa() and not resized.is_connected(_al_cambiar_tamano):
+		resized.connect(_al_cambiar_tamano)  # la primera vez se pinta antes de tener tamaño: se repinta al recibirlo
+	var paso := 0.0 if n < 2 else minf(ANCHO * 0.8, (zona - 20.0 - ANCHO) / float(n - 1))
+	var x0 := (zona - (ANCHO + paso * float(n - 1))) * 0.5
 	var anima_sel := sel != _sel_prev
 	_sel_prev = sel
 	var orden: Array[int] = []

@@ -27,12 +27,18 @@ func _tarjetas() -> void:
 		h.queue_free()
 	_col.add_child(Tema.etiqueta("¿Cómo entras a la política?", 22, Tema.TEXTO, true))
 	var ops: Dictionary = datos["leyes"]["afiliacion"]["opciones"]
+	var fila: BoxContainer = _col
+	if Disposicion.activa():  # escritorio ancho: las tres opciones lado a lado
+		fila = HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 14)
+		_col.add_child(fila)
 	for k in ["propio", "independiente", "existente"]:
-		var b := Tema.boton("%s\n%s" % [ops[k]["nombre"], ops[k]["descripcion"]], Tema.PANEL, Tema.TEXTO, 14, 104)
+		var b := Tema.boton("%s\n%s" % [ops[k]["nombre"], ops[k]["descripcion"]], Tema.PANEL, Tema.TEXTO, 14 if fila == _col else 16, 104 if fila == _col else 190)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		Tema.estilo_tarjeta(b)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(_elegir.bind(k))
-		_col.add_child(b)
+		fila.add_child(b)
 	Movimiento.escalonar(_col, 0.05, 0.07)
 
 

@@ -22,13 +22,14 @@ window/size/viewport_height=844
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_width"
 window/handheld/orientation=1
-window/size/window_width_override.windows=450
-window/size/window_height_override.windows=974
+window/size/window_width_override.windows=1280
+window/size/window_height_override.windows=720
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=true
 
 [gui]
 

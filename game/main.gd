@@ -20,6 +20,8 @@ static func aspecto_para(ventana: Vector2i) -> Window.ContentScaleAspect:
 	## Teléfonos (hasta 16:9): ancho lógico 390 y el alto que dé el teléfono (keep_width con la base de base_para: 360×640 -> 390×693).
 	## Más anchos (tablet 4:3, plegable abierto): con keep_width quedarían menos de 693 de alto y no cabe la pantalla del día,
 	## así que se muestra el 390×844 completo, centrado, con bandas de color océano a los lados (keep).
+	if Disposicion.horizontal(ventana):  # escritorio con la ventana ancha: lienzo horizontal que se expande (Disposicion)
+		return Window.CONTENT_SCALE_ASPECT_EXPAND
 	if ventana.x <= 0 or ventana.y <= 0:
 		return Window.CONTENT_SCALE_ASPECT_KEEP_WIDTH
 	return Window.CONTENT_SCALE_ASPECT_KEEP if float(ventana.x) / float(ventana.y) > 0.565 else Window.CONTENT_SCALE_ASPECT_KEEP_WIDTH
@@ -29,31 +31,68 @@ static func base_para(ventana: Vector2i) -> Vector2i:
 	## Tamaño lógico base. En un teléfono es 390 de ancho por el alto que dé su proporción (360×640 -> 390×693): con la
 	## base fija de 390×844, keep_width solo crece hacia abajo, y un 16:9 (más ancho que 390:844) quedaba en 390×844
 	## achicado al 82 % con bandas a los lados, con la letra bajo el mínimo. Tablet y plegable abierto: 390×844 (keep).
+	if Disposicion.horizontal(ventana):
+		return Disposicion.base(ventana)  # ventana chica: lienzo más pequeño, interfaz más grande
 	if ventana.x <= 0 or ventana.y <= 0 or float(ventana.x) / float(ventana.y) > 0.565:
 		return Vector2i(390, 844)
 	return Vector2i(390, roundi(390.0 * float(ventana.y) / float(ventana.x)))
 
 
+var _horiz_previa: bool = false  # el formato (Disposicion) con el que se armó el día
+
+
 func _ajustar_aspecto() -> void:
 	var r := get_tree().root
+	if r.size.x <= 0 or r.size.y <= 0:  # ventana minimizada: no hay formato que decidir (al restaurarla vuelve a llegar el tamaño)
+		return
 	r.content_scale_aspect = aspecto_para(r.size)
 	if DisplayServer.get_name() != "headless":  # las pruebas headless simulan cada alto con content_scale_size
 		r.content_scale_size = base_para(r.size)
 		var baja := Tema.pantalla_baja()
-		if baja != _baja_previa:  # pantalla dividida o plegable: el día se armó para otro alto (mano, mapa, Corrector)
+		var horiz := Disposicion.horizontal(r.size)
+		if baja != _baja_previa or horiz != _horiz_previa:  # pantalla dividida, plegable o ventana de escritorio que cruza vertical/horizontal: el día se armó para otro formato
+			var cruzo := horiz != _horiz_previa
 			_baja_previa = baja
+			_horiz_previa = horiz
 			_rehacer_dia.call_deferred()
+			if cruzo:
+				_rehacer_otra_pantalla.call_deferred()
+		_reaplicar_margen.call_deferred()
 
 
-func _rehacer_dia() -> void:
-	## Rearma el día con el alto nuevo, solo si no hay nada abierto encima (un evento o una votación no se pierden).
+func _rehacer_dia(intento: int = 0) -> void:
+	## Rearma el día si se armó para otro formato u otro alto, solo si no hay nada abierto encima (un evento o una votación no se pierden):
+	## si hay algo abierto reintenta cada medio segundo (hasta 10 min) hasta poder rearmarlo.
 	var dia := _pantalla as PantallaDia
-	if dia != null and motor != null and dia._capa.get_children().all(func(h: Node) -> bool: return h == dia._toast):
+	if dia == null or motor == null or (dia._horizontal == Disposicion.activa() and dia._baja == Tema.pantalla_baja()):
+		return
+	if dia._capa.get_children().all(func(h: Node) -> bool: return h == dia._toast):
 		mostrar_dia()
+	elif intento < 1200:  # 10 minutos: el tutorial o un evento pueden estar abiertos un buen rato
+		get_tree().create_timer(0.5).timeout.connect(_rehacer_dia.bind(intento + 1))
+
+
+func _rehacer_otra_pantalla() -> void:
+	## El formato cambió (vertical <-> horizontal) con una pantalla distinta del día abierta: el menú y la afiliación no guardan estado y se rearman.
+	if _pantalla is PantallaMenu:
+		mostrar_menu()
+	elif _pantalla is PantallaAfiliacion:
+		mostrar_afiliacion()
+
+
+func _reaplicar_margen() -> void:
+	## Las pantallas a pantalla completa se centran con un margen calculado al abrirlas: se recalcula si la ventana cambia de ancho.
+	if _pantalla == null or _pantalla is PantallaDia or not is_instance_valid(_pantalla):
+		return
+	var lado := Disposicion.margen_lateral(_pantalla, get_viewport_rect().size.x)
+	_pantalla.offset_left = lado
+	_pantalla.offset_right = -lado
 
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Tema.OCEANO)  # bandas laterales en tablet o plegable abierto
+	if Disposicion.escritorio and DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_min_size(Disposicion.MINIMO_VENTANA)  # ni tan chica que no quepa la interfaz
 	_ajustar_aspecto()
 	get_tree().root.size_changed.connect(_ajustar_aspecto)  # el plegable cambia de tamaño al abrirse
 	Ajustes.cargar()
@@ -96,6 +135,9 @@ func _cambiar(p: Control) -> void:
 	_pantalla = p
 	p.set_anchors_preset(Control.PRESET_FULL_RECT)
 	p.offset_bottom = -roundf(Tema.margen_inferior())  # barra de gestos de Android: ningún botón queda debajo
+	var lado := Disposicion.margen_lateral(p, get_viewport_rect().size.x)  # horizontal: las pantallas de formulario se leen en una columna centrada
+	p.offset_left = lado
+	p.offset_right = -lado
 	add_child(p)
 	Movimiento.entrar_pantalla(p)  # se funde y sube; el tween muere con la pantalla
 

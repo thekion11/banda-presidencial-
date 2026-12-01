@@ -56,6 +56,7 @@
 | `HIGIENE_REPO.md` | Archivos huérfanos, documentos antiguos y ramas |
 | `ANDROID.md` | Cómo compilar para Android |
 | `WINDOWS.md` | Versión para Windows: instalador, portable, firma de código y cómo publicarla |
+| `INVESTIGACION_PORT_PC.md` | Investigación del port móvil→PC (qué consideran los desarrolladores, relieve del mapa en alta resolución y revisión del formato horizontal) |
 | `RENDERIZADORES.md` | Vulkan («mobile») frente a OpenGL («gl_compatibility»): qué se pudo medir y qué se recomienda |
 | `MEDICION_TELEFONO.md` | Pasos con `adb` para medir fps y RAM en un teléfono real y comprobar el determinismo |
 
