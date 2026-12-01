@@ -23,7 +23,7 @@ var _cd_decision: bool = false  # hubo una decisión hace menos de cooldown_deci
 
 func exportar_memoria() -> Dictionary:
 	## Historial incremental tal como está (para la instantánea): reconstruirlo desde `eventos_ocurridos` no da lo mismo cuando las semanas de la campaña y del gobierno se mezclan.
-	return {"ult_fam": _ult_fam.duplicate(), "ult_dec": _ult_dec, "dec_sem": _dec_sem.duplicate(), "ultima": _ultima, "n_visto": _n_visto}
+	return {"ult_fam": _ult_fam.duplicate(), "ult_dec": _ult_dec, "dec_sem": _dec_sem.duplicate(), "ultima": _ultima, "ultima_mayor": _ultima_mayor, "n_visto": _n_visto}
 
 
 func importar_memoria(d: Dictionary) -> void:
@@ -33,6 +33,7 @@ func importar_memoria(d: Dictionary) -> void:
 	_ult_dec = int(d["ult_dec"])
 	_dec_sem = (d["dec_sem"] as Dictionary).duplicate()
 	_ultima = int(d["ultima"])
+	_ultima_mayor = int(d.get("ultima_mayor", d["ultima"]))
 	_n_visto = int(d["n_visto"])
 
 
@@ -43,6 +44,7 @@ func reconstruir() -> void:
 	_ult_dec = -1000
 	_dec_sem.clear()
 	_ultima = -1000
+	_ultima_mayor = -1000
 	var oc: Dictionary = m.estado.eventos_ocurridos
 	for id in oc.keys():
 		var evt: Dictionary = m.eventos._por_id.get(String(id), {})
@@ -50,6 +52,8 @@ func reconstruir() -> void:
 			continue
 		var sem := int(oc[id])
 		_ultima = maxi(_ultima, sem)
+		if not es_menor(evt):
+			_ultima_mayor = maxi(_ultima_mayor, sem)
 		_ult_fam[String(evt.get("familia", ""))] = maxi(int(_ult_fam.get(String(evt.get("familia", "")), -1000)), sem)
 		if evt.has("opciones"):
 			_ult_dec = maxi(_ult_dec, sem)
@@ -65,6 +69,7 @@ func _sincronizar() -> void:
 		_ult_dec = -1000
 		_dec_sem.clear()
 		_ultima = -1000
+		_ultima_mayor = -1000
 	_n_visto = m.estado.eventos_ocurridos.size()
 
 
@@ -96,7 +101,18 @@ func _peso_efectivo(evt: Dictionary, cfg: Dictionary, mes: int) -> float:
 	return w
 
 
+var _ultima_mayor: int = -1000  # semana del último evento de pantalla completa (no menor); -1000 si no hubo ninguno en el periodo
 var _ultima: int = -1000  # semana del último evento ocurrido (se actualiza en aplicar_evento; con lo ocurrido vacío no vale)
+
+
+func es_menor(evt: Dictionary) -> bool:
+	## Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
+	if evt["tipo"] != "aleatorio_semilla" or evt.has("opciones") or evt["votacion"] != null:
+		return false
+	var suma := 0.0
+	for ef in evt["efectos_base"]:
+		suma += absf(float(ef["delta"]))
+	return suma <= float(m.catalogo_leyes["director_eventos"]["umbral_menor"])
 
 
 func _silencio(ahora: int) -> int:
@@ -126,19 +142,21 @@ func _elegir(grupo: Dictionary) -> Dictionary:
 	var ahora := m.eventos.semana_abs()
 	var silencio := _silencio(ahora)
 	var p := minf(float(cfg["prob_max"]), float(cfg["prob_semana"]) + float(cfg["ajuste_silencio"]) * float(maxi(0, silencio - int(cfg["silencio_libre"]))))
-	if silencio < int(cfg["silencio_max"]) and _m.rng.randf() >= p:
+	var forzado := not m.estado.eventos_ocurridos.is_empty() and _ultima_mayor > -1000 and ahora - _ultima_mayor >= int(cfg["silencio_max"])  # demasiadas semanas sin nada de pantalla completa
+	if silencio < int(cfg["silencio_max"]) and not forzado and _m.rng.randf() >= p:
 		return {}  # la mayoría de las semanas no pasa nada: se sale antes de preparar nada (pasada la espera máxima, el evento es seguro)
 	_preparar_cooldowns(cfg, ahora)
 	var quiere_decision := _m.rng.randf() < _prob_decision(cfg, ahora)
 	var dec := ["alea_dec", "reg_dec", true]
 	var sin := ["alea_sin", "reg_sin", false]
 	var orden := [dec, sin] if quiere_decision else [sin, dec]  # si no hay del tipo pedido, se prueba el otro
-	for par in orden:
-		if par[2] and _cd_decision:
-			continue  # una decisión reciente: ninguna decisión esta semana
-		var evt := _sortear(grupo, par, cfg, ahora)
-		if not evt.is_empty():
-			return evt
+	for sin_menores in ([true, false] if forzado else [false]):  # si no hay ninguno de pantalla completa disponible, vale un aviso
+		for par in orden:
+			if par[2] and _cd_decision:
+				continue  # una decisión reciente: ninguna decisión esta semana
+			var evt := _sortear(grupo, par, cfg, ahora, sin_menores)
+			if not evt.is_empty():
+				return evt
 	return {}
 
 
@@ -153,7 +171,7 @@ func _prob_decision(cfg: Dictionary, ahora: int) -> float:
 	return p_dec
 
 
-func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int) -> Dictionary:
+func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_menores: bool = false) -> Dictionary:
 	## Sortea un evento del grupo `par` entre los candidatos fuera de cooldown y con requisitos cumplidos, ponderados por su peso efectivo.
 	var oc: Dictionary = m.estado.eventos_ocurridos
 	var cd_evento := int(cfg["cooldown_evento"])
@@ -176,6 +194,8 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int) -> Dic
 			continue
 		var f := flags[i]
 		if f & 1 and not m.eventos._cumple_requisitos(pool[i]):
+			continue
+		if sin_menores and es_menor(pool[i]):
 			continue
 		var w := base[i]
 		if f & 2:
@@ -202,6 +222,8 @@ func registrar(evt: Dictionary, ahora: int) -> void:
 	m.estado.eventos_ocurridos[String(evt["id"])] = ahora
 	_n_visto = m.estado.eventos_ocurridos.size()
 	_ultima = ahora
+	if not es_menor(evt):  # reloj aparte: semanas sin un evento de pantalla completa (un aviso breve no lo reinicia)
+		_ultima_mayor = ahora
 	_ult_fam[String(evt.get("familia", ""))] = ahora
 	if evt.has("opciones"):
 		_ult_dec = ahora
