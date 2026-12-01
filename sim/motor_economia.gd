@@ -5,8 +5,18 @@ extends RefCounted
 ## hacia su media con un ruido propio (derivado de la semilla y la semana: no consume el azar de la partida), se influyen entre sí por los
 ## enlaces de los datos, reciben el choque de los eventos económicos y el empuje de las cartas, y en gobierno mueven un poco la aprobación y la
 ## caja fiscal. No se muestran siempre: cada trimestre sale un informe con cifras, metas y proyección. Cifras en data/leyes.json › economia.
-## Estado: estado.economia = {semana: n, valores: {id: x}, serie: [{semana, valores}]}. `semana` es un contador propio (no se reinicia entre periodos).
+## Estado: estado.economia = {semana: n, acum: [aprobación, fiscal], valores: {id: x}, serie: [{semana, valores}]}. `semana` es un contador propio (no se reinicia entre periodos).
 
+var _ids: Array[String] = []  # tablas del paso semanal (ver _preparar)
+var _media := PackedFloat64Array()
+var _rev := PackedFloat64Array()
+var _ruido := PackedFloat64Array()
+var _min := PackedFloat64Array()
+var _max := PackedFloat64Array()
+var _p_apr := PackedFloat64Array()
+var _p_fis := PackedFloat64Array()
+var _enlaces: Array[Array] = []  # [de, a, peso] con índices
+var _azar := RandomNumberGenerator.new()  # ruido propio de la economía
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
 	get:
@@ -27,7 +37,7 @@ func _asegurar() -> Dictionary:
 		var v := {}
 		for ind in _cfg()["indicadores"]:
 			v[String(ind["id"])] = float(ind["inicial"])
-		e.economia = {"semana": 0, "valores": v, "serie": [{"semana": 0, "valores": v.duplicate()}]}
+		e.economia = {"semana": 0, "acum": [0.0, 0.0], "valores": v, "serie": [{"semana": 0, "valores": v.duplicate()}]}
 	return e.economia["valores"]
 
 
@@ -48,11 +58,12 @@ func valor(id: String) -> float:
 
 
 func _empujar(deltas: Dictionary, escala: float = 1.0) -> void:
+	if _ids.is_empty():
+		_preparar()
 	var v := _asegurar()
-	for ind in _cfg()["indicadores"]:
-		var id := String(ind["id"])
-		if deltas.has(id):
-			v[id] = clampf(float(v[id]) + float(deltas[id]) * escala, float(ind["min"]), float(ind["max"]))
+	for id in deltas:
+		var i := _ids.find(String(id))
+		v[id] = clampf(float(v[id]) + float(deltas[id]) * escala, _min[i], _max[i])
 
 
 func choque_evento(evento_id: String) -> void:
@@ -69,25 +80,56 @@ func carta_jugada(categoria: String, escala: float = 1.0) -> void:
 		_empujar(c[categoria], escala)
 
 
+func _preparar() -> void:
+	## Tablas del paso semanal, armadas una vez por partida a partir de los datos (el paso corre cada semana y debe costar microsegundos).
+	var cfg := _cfg()
+	var pos := {}
+	for ind in cfg["indicadores"]:
+		pos[String(ind["id"])] = _ids.size()
+		_ids.append(String(ind["id"]))
+		_media.append(float(ind["media"]))
+		_rev.append(float(ind["reversion"]))
+		_ruido.append(float(ind["ruido"]))
+		_min.append(float(ind["min"]))
+		_max.append(float(ind["max"]))
+	for en in cfg["enlaces"]:
+		_enlaces.append([int(pos[String(en["de"])]), int(pos[String(en["a"])]), float(en["peso"])])
+	_p_apr.resize(_ids.size())
+	_p_fis.resize(_ids.size())
+	for i in range(_ids.size()):
+		_p_apr[i] = float(cfg["efectos"]["aprobacion"].get(_ids[i], 0.0))
+		_p_fis[i] = float(cfg["efectos"]["fiscal"].get(_ids[i], 0.0))
+
+
 func amanecer() -> void:
 	## Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
 	## cada `semanas_informe` guarda un punto de la serie; en gobierno, la economía mueve la aprobación y la caja fiscal dentro de sus topes.
+	if _ids.is_empty():
+		_preparar()
 	var cfg := _cfg()
 	var e := m.estado
 	var v := _asegurar()
-	var antes: Dictionary = v.duplicate()
+	var n := _ids.size()
 	var semana := int(e.economia["semana"]) + 1  # contador propio: el calendario de la partida reinicia la semana al pasar de campaña a gobierno
 	e.economia["semana"] = semana
-	var medias := {}
-	for ind in cfg["indicadores"]:
-		var id := String(ind["id"])
-		medias[id] = float(ind["media"])
-		var eps := VotoRegional.ruido(e.semilla, semana, 0, "economia:" + id, float(ind["ruido"]))  # mismo generador sin estado que el voto regional
-		v[id] = float(antes[id]) + (float(ind["media"]) - float(antes[id])) * float(ind["reversion"]) + eps
-	for en in cfg["enlaces"]:  # p. ej. más inflación empuja la tasa; menos crecimiento, más desempleo
-		v[String(en["a"])] = float(v[String(en["a"])]) + float(en["peso"]) * (float(antes[String(en["de"])]) - float(medias[String(en["de"])]))
-	for ind in cfg["indicadores"]:
-		v[String(ind["id"])] = clampf(float(v[String(ind["id"])]), float(ind["min"]), float(ind["max"]))
+	_azar.seed = Huella.fnv32("%d:%d:economia" % [e.semilla, semana])  # generador propio, sembrado por semilla y semana: no consume el azar de la partida
+	var antes := PackedFloat64Array()
+	var ahora := PackedFloat64Array()
+	antes.resize(n)
+	ahora.resize(n)
+	for i in range(n):
+		var x := float(v[_ids[i]])
+		antes[i] = x
+		ahora[i] = x + (_media[i] - x) * _rev[i] + _azar.randf_range(-_ruido[i], _ruido[i])
+	for en in _enlaces:  # p. ej. más inflación empuja la tasa; menos crecimiento, más desempleo
+		ahora[en[1]] += float(en[2]) * (antes[en[0]] - _media[en[0]])
+	var apr := 0.0
+	var fis := 0.0
+	for i in range(n):
+		var x := clampf(ahora[i], _min[i], _max[i])
+		v[_ids[i]] = x
+		apr += (x - _media[i]) * _p_apr[i]
+		fis += (x - _media[i]) * _p_fis[i]
 	var serie: Array = e.economia["serie"]
 	if semana - int(serie.back()["semana"]) >= int(cfg["semanas_informe"]):
 		serie.append({"semana": semana, "valores": v.duplicate()})
@@ -96,14 +138,14 @@ func amanecer() -> void:
 	if e.etapa != "gobierno":
 		return
 	var ef: Dictionary = cfg["efectos"]
-	var apr := 0.0
-	var fis := 0.0
-	for id in v.keys():
-		var brecha := float(v[id]) - float(medias[id])
-		apr += brecha * float(ef["aprobacion"].get(id, 0.0))
-		fis += brecha * float(ef["fiscal"].get(id, 0.0))
-	apr = clampf(apr, -float(ef["tope_aprobacion"]), float(ef["tope_aprobacion"]))
-	fis = clampf(fis, -float(ef["tope_fiscal"]), float(ef["tope_fiscal"]))
+	var ac: Array = e.economia["acum"]  # se acumula cada semana (acotado) y se aplica cada `cada_semanas`: mover la aprobación recorre las 16 regiones
+	ac[0] = float(ac[0]) + clampf(apr, -float(ef["tope_aprobacion"]), float(ef["tope_aprobacion"]))
+	ac[1] = float(ac[1]) + clampf(fis, -float(ef["tope_fiscal"]), float(ef["tope_fiscal"]))
+	if semana % int(ef["cada_semanas"]) != 0:
+		return
+	apr = float(ac[0])
+	fis = float(ac[1])
+	e.economia["acum"] = [0.0, 0.0]
 	if not is_zero_approx(apr):
 		var a0 := e.ind("aprobacion")
 		m.fx.delta_aprobacion(apr, "")
