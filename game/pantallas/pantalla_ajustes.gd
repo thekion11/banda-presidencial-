@@ -15,7 +15,7 @@ func _ready() -> void:
 	var mc := MarginContainer.new()
 	mc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for lado in ["left", "right"]:
-		mc.add_theme_constant_override("margin_" + lado, roundi(Disposicion.lado(20.0, 640.0)))
+		mc.add_theme_constant_override("margin_" + lado, roundi(Disposicion.lado(20.0, 1000.0 if Disposicion.escritorio else 640.0)))
 	mc.add_theme_constant_override("margin_top", roundi(maxf(56.0, Tema.margen_superior() + 8.0)))  # muesca o cámara
 	mc.add_theme_constant_override("margin_bottom", 28)
 	add_child(mc)
@@ -30,7 +30,19 @@ func _ready() -> void:
 	var filas := VBoxContainer.new()
 	filas.add_theme_constant_override("separation", 12)
 	filas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(filas)
+	var der: VBoxContainer = null  # Windows: la sección «Escritorio» va en una segunda columna a la derecha
+	if Disposicion.escritorio:
+		var dos := HBoxContainer.new()
+		dos.add_theme_constant_override("separation", 44)
+		dos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(dos)
+		dos.add_child(filas)
+		der = VBoxContainer.new()
+		der.add_theme_constant_override("separation", 12)
+		der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dos.add_child(der)
+	else:
+		sc.add_child(filas)
 	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Reducir movimiento", "reducir"], ["Texto grande", "texto_grande"], ["Colores para daltonismo", "daltonico"]]:
 		var cb := CheckButton.new()
 		cb.text = fila[0]
@@ -43,9 +55,20 @@ func _ready() -> void:
 			Feedback.sonar("toque"))
 		filas.add_child(cb)
 	filas.add_child(Tema.etiqueta("El texto grande se aplica al abrir cada pantalla; los colores para daltonismo pasan a azul y naranja la escala de aprobación y todo lo que sube o baja (votos, cambios, mapa).", 11, Tema.TEXTO_SUAVE))
+	if Disposicion.escritorio:  # solo Windows: ventana, volúmenes, carpeta de guardados y borrar partida
+		FilasEscritorio.agregar(der, _al_borrar_partida)
 	Movimiento.escalonar(filas, 0.0, 0.05)
 	var b := Tema.boton("Cerrar", Tema.ROJO, Tema.TEXTO, 15, 52)
 	b.pressed.connect(func() -> void:
 		cerrada.emit()
 		queue_free())
 	col.add_child(b)
+
+
+func _al_borrar_partida() -> void:
+	## Tras borrar la partida el menú debe dejar de ofrecer «Continuar partida»: se vuelve a armar.
+	var principal := get_tree().current_scene
+	cerrada.emit()
+	queue_free()
+	if principal != null and principal.has_method("mostrar_menu"):
+		principal.mostrar_menu.call_deferred()
