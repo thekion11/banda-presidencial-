@@ -38,7 +38,7 @@ Calidad: la última suite completa que corrí pasó en verde en 6e4d86d; despué
 
 ## 3. Riesgos que conozco
 - **Ritmo:** probablemente demasiado lento para «sesiones de 20 minutos» (ver 1). `CLAUDE.md` §2 y varias páginas aún dicen 20 minutos y «5 movimientos»: lista en `AUDITORIA_NUMEROS_27NOV.md`; no toqué `CLAUDE.md` sin tu autorización.
-- **Balance solo medido con bots.** Un jugador activo cae en crisis ≈ 20 % de las veces (con o sin ahorro; 150 partidas por celda). Nada se midió con muchos jugadores reales.
+- **Balance solo medido con bots** (150 partidas por celda, 3 afiliaciones × 3 dificultades × 4 bots, sobre `main` con intermedias, piso, luna de miel y afiliaciones ajustadas, 30-nov). Elecciones ganadas por el bot «codicioso»: fácil 100 % en las tres afiliaciones; normal 96 % (fundar partido), 99 % (independiente), 100 % (entrar a un partido); difícil 51 %, 67 % y 67 %. El bot «humano» (el más parecido a un jugador sin optimizar) gana 81–93 % en normal y 29–45 % en difícil. Caída por crisis del gobierno entre quienes ganan: «codicioso» 9–21 % (máximo 21 %: entrar a un partido en fácil), «humano» 7–12 %, «estratega» 8–12 %, «completo» 0 % en todas. Ninguna celda queda fuera de las bandas de `test_balance`. Nada se midió con jugadores reales.
 - **Guardados:** los cambios de datos y reglas de hoy descartan las partidas guardadas anteriores (huella de datos). Sin testers aún, no hay pérdida real.
 - **Lo constitucional no está verificado:** `bcn.cl` bloquea el acceso; Art. 25/66 y 229 proyectos reales siguen sin verificar (`VERIFICACION_CONSTITUCIONAL.md`).
 - **Rendimiento en teléfono no medido** (30 fps y 800 MB son de un PC).
