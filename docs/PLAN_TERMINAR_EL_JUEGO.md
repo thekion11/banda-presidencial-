@@ -18,9 +18,15 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 | A3 | PR-24: la relación con los actores se ve durante la partida (las consecuencias ya existían en el motor: renuncia, ministro estrella, lealtad, balas) | `game/pantallas/panel_gestion.gd`, `tests/test_relaciones_visibles.gd` | Hecho (#43) | 1-dic |
 | A4 | Razones de rechazo: todas dicen qué hacer | `game/componentes/razones.gd`, `tests/test_razones.gd` | Hecho (#39) | 1-dic |
 | A5 | Audiencia por ronda en debates y entrevistas (hoy sin efecto) | `data/eventos.json`, `sim/motor_eventos.gd` | Pendiente | 1-dic |
-| A6 | Más eventos por familia: 12 decisiones nuevas (social, comisiones, instituciones, medios, economía) | `data/eventos.json`, `tests/test_eventos_diciembre.gd`, `docs/DECISIONES.md` §CI | En PR #46 (revisión independiente hecha y corregida; CI en curso) | 1-dic |
+| A6 | Más eventos por familia: 12 decisiones nuevas (social, comisiones, instituciones, medios, economía) | `data/eventos.json`, `tests/test_eventos_diciembre.gd`, `docs/DECISIONES.md` §CI | Hecho (#46) #46 (revisión independiente hecha y corregida; CI en curso) | 1-dic |
 | A7 | PR-17: reglas finas de las balas (materias vedadas del DFL, plebiscito que puede salir mal) | `sim/motor_balas.gd` | Pendiente: revisar qué quedó sin hacer tras D21 | 1-dic |
 | A8 | PR-05: que «Máxima eficacia» tenga un costo | `sim/motor_gabinete.gd` | Pendiente (decisión de balance; medir antes) | 1-dic |
+| A9 | Monetización: video voluntario con recompensa (+0,3 de aprobación, con topes), apagado hasta tener proveedor | `sim/motor_recompensa.gd`, `data/leyes.json › recompensa_video`, `tests/test_recompensa_video.gd` | En PR (#58); falta el botón y el puente con el proveedor | 1-dic |
+| A10 | Indicadores económicos (13) e informe económico trimestral al estilo de un banco central, que no está siempre a la vista | `sim/motor_economia.gd`, `game/componentes/informe_economico.gd`, `tests/test_economia.gd` | En PR (§CL) | 1-dic |
+| A11 | Noticiero de la semana: cortina animada de «última hora» con titulares y cinta | `game/componentes/noticiero.gd`, `tests/test_noticiero.gd` | En PR (§CM) | 1-dic |
+| A12 | Juego sin fin: elecciones de mitad de mandato en cada gobierno de la carrera | `sim/motor_intermedias.gd`, `tests/test_intermedias_carrera.gd` | En PR (§CN) | 1-dic |
+| A13 | Juego sin fin: más eventos sin fecha para los gobiernos tardíos (hoy unos 115 distintos frente a 170 del primero) e incentivo de carrera larga | `data/eventos.json` | Pendiente | 1-dic |
+| A14 | Lista de la auditoría de mecánicas a medio hacer: 16 eventos regionales, eventos de leyes reales pobres, fechas de `evt_elecciones_a2/a4` y `evt_presupuesto_a4`, exigencias de la coalición para más ministerios, cartas para ministerios con pocas, tutorial de mecánicas tardías, duplicados y campos sin uso, `data/version.json` | `data/` | Pendiente (un PR de datos agrupado) | 1-dic |
 
 ## B. Lo que encontré revisando el juego
 | # | Qué | Evidencia | Estado | Fecha |
@@ -30,7 +36,7 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 | B3 | El codicioso gana el 100 % de las elecciones en normal | Coherente con `test_dificultad` (22 de 24) y con la matriz n=150 | Cerrado sin cambio | 1-dic |
 | B4 | `docs/ESTADO_ACTUAL.md` es del 27-nov y `docs/ESTADO_SISTEMAS.md` del 26-nov | Fechas de los archivos | Pendiente: regenerar al cerrar cada tanda | 1-dic |
 | B6 | El título del hito de obra quedaba debajo de la «×» con nombres largos | Visto en las capturas | Hecho (#40) | 1-dic |
-| B7 | Puede haber hasta unas 13 semanas sin un evento de pantalla completa: los avisos menores cuentan para el reloj de silencio del director | Medido con 30 semillas (`docs/DECISIONES.md` §CI) | Pendiente: decidir si se corrige en el director | 1-dic |
+| B7 | Puede haber hasta unas 13 semanas sin un evento de pantalla completa: los avisos menores cuentan para el reloj de silencio del director | Medido con 30 semillas (`docs/DECISIONES.md` §CI) | En PR (#56): reloj aparte para eventos mayores; silencio máximo 10 -> 7 | 1-dic |
 | B8 | `tests/test_relieve_alta.gd.uid` no está en el repositorio (lo genera la importación) | `git status` tras importar | Resuelto (ya está en `main`) | 1-dic |
 | B5 | `docs/INFORME_BALANCE.md` describe mediciones del 23 y 25-nov, anteriores a balas, presupuesto, piso, luna de miel e intermedias | Fecha del informe | Pendiente: repetir la ablación con todo | 1-dic |
 
