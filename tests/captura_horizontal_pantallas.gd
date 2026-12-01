@@ -71,6 +71,22 @@ func _correr() -> void:
 		if h is Control and h != dia._toast:
 			h.queue_free()
 	await process_frame
+	_main.motor.estado.propuestas_abiertas.append("prop_metro_suroriente")
+	dia._refrescar()
+	dia._abrir_panel("comite")
+	await _guardar("p_comite", 1.5)
+	var vars_btn: Array = dia._zona_panel.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.visible and (b.text.begins_with("Aprobar") or b.text.begins_with("Ver") or b.text.begins_with("Elegir") or b.text.begins_with("Variante")))
+	print("botones comité: ", vars_btn.map(func(b: Button) -> String: return b.text))
+	var r: Dictionary = _main.motor.aprobar_propuesta("prop_metro_suroriente", "A", "metropolitana")
+	print("aprobar: ", r.get("ok"), " obras: ", _main.motor.estado.obras_en_curso.size())
+	dia._abrir_panel("mapa")
+	if not _main.motor.estado.obras_en_curso.is_empty():
+		dia._abrir_hito(_main.motor.estado.obras_en_curso[0])
+		await _guardar("p_hito", 2.0)
+		for h in dia._capa.get_children():
+			if h is Control and h != dia._toast:
+				h.queue_free()
+		await process_frame
 	dia._delegar()
 	await _guardar("p_delegar", 1.0)
 	for h in dia._capa.get_children():

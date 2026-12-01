@@ -44,3 +44,6 @@ godot --headless --import --path .
 godot --headless --path . --export-release "Windows" build/windows/presidente-de-chile.exe
 ```
 Para el instalador: Inno Setup 6 y `ISCC /DAppVersion=<versión> tools\windows\presidente.iss`.
+
+## Pendientes
+Lo que falta de la versión de escritorio (rediseño de pantallas, ajustes, firma, pruebas en un PC real) está registrado en `docs/PENDIENTES_USUARIO.md` (E1 a E16). La investigación de qué consideran los desarrolladores al pasar un juego de móvil a PC está en `docs/INVESTIGACION_PORT_PC.md`.
