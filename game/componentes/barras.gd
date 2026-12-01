@@ -382,7 +382,7 @@ static func texto_consecuencia(ev: Dictionary) -> String:
 	return cabeza + ((" " + c + ".") if c != "" else "")
 
 
-static func pintar_chips(refs: Dictionary, est: EstadoSimulacion) -> void:
+static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico: float = 0.0) -> void:
 	## Indicadores de la cabecera. En oposición el chip de Fiscal pasa a mostrar la aprobación del gobierno rival.
 	for k in refs["chips"].keys():
 		var oposicion: bool = est.etapa == "oposicion" and k == "fiscal"
@@ -395,7 +395,10 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion) -> void:
 		l.set_meta("ind", ind)
 		Movimiento.contar(l, nuevo, func(x: float) -> String: return str(roundi(x)), previo, 0.55)  # la cifra cuenta hasta su valor
 		var chip: Control = l.get_parent().get_parent()
-		chip.set_meta("tinta", Tema.color_aprobacion(nuevo + 12.0) if k == "aprobacion" or oposicion else Tema.ORO)
+		var fiscal_malo: bool = k == "fiscal" and not oposicion and fiscal_critico > 0.0 and nuevo < fiscal_critico  # bajo el umbral la caja resta aprobación cada semana
+		chip.set_meta("tinta", Tema.mal() if fiscal_malo else (Tema.color_aprobacion(nuevo + 12.0) if k == "aprobacion" or oposicion else Tema.ORO))
+		if k == "fiscal":
+			chip.tooltip_text = "Caja fiscal bajo %d: resta aprobación cada semana." % roundi(fiscal_critico) if fiscal_malo else ""
 		if Movimiento.activo():
 			chip.create_tween().tween_method(func(f: float) -> void:
 				chip.set_meta("frac", f)

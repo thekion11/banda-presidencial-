@@ -172,10 +172,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	if evt.has("escena"):
 		res["escena"] = evt["escena"]  # debate o entrevista de varias rondas: la interfaz muestra el avance
 	var aplicar := true
-	var abs_ef := 0.0
-	for ef in evt["efectos_base"]:
-		abs_ef += absf(float(ef["delta"]))
-	res["menor"] = evt["tipo"] == "aleatorio_semilla" and not evt.has("opciones") and evt["votacion"] == null and abs_ef <= float(_m.catalogo_leyes["director_eventos"]["umbral_menor"])  # aviso breve, no pantalla completa
+	res["menor"] = director.es_menor(evt)  # aviso breve, no pantalla completa
 	var opciones: Variant = evt.get("opciones", null)
 	if opciones != null:  # evento con decisión (PR-07/PR-08): los efectos dependen de la respuesta del jugador (decidir)
 		res["opciones"] = opciones

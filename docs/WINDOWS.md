@@ -17,7 +17,7 @@ El `.exe` lleva icono, versión, descripción y copyright en sus Propiedades, y 
 - **Versión de prueba:** GitHub → **Actions** → «Windows (instalador y portable)» → **Run workflow** (o se genera sola con cada cambio relevante en `main`) → abre la ejecución y baja el artefacto (dura 30 días).
 
 ## Qué trae para el jugador de escritorio
-- **Atajos de teclado:** `Esc` = botón Atrás de Android; `F11` o `Alt+Enter` = pantalla completa (se recuerda para la próxima vez; si ya hay otra ventana abierta con el mismo guardado, el juego lo avisa) (`game/componentes/atajos_escritorio.gd`, prueba `tests/test_atajos_escritorio.gd`).
+- **Atajos de teclado:** `Esc` = botón Atrás de Android; `F11` o `Alt+Enter` = pantalla completa (se recuerda para la próxima vez; si ya hay otra ventana abierta con el mismo guardado, el juego lo avisa) (`game/componentes/atajos_escritorio.gd`, prueba `tests/test_atajos_escritorio.gd`). En la pantalla del día: `1` a `5` eligen carta, `←` y `→` la cambian, `Enter` la juega, `D` la delega y `Espacio` termina la semana; no actúan con un evento, votación, tutorial o panel abierto (`game/componentes/atajos_dia.gd`, prueba `tests/test_atajos_dia.gd`).
 - **Aviso en el instalador:** primera página con el aviso de ficción satírica, la privacidad (sin conexión, sin datos) y la edad recomendada (`tools/windows/aviso.txt`).
 - **Prueba de humo en el CI:** el `.exe` exportado debe arrancar y cerrar sin error o el flujo falla.
 
