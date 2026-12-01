@@ -764,6 +764,7 @@
 "/intermedias/parte_oposicion": "num",
 "/intermedias/peso_aprobacion_nacional": "num",
 "/intermedias/riesgo_por_gobernador": "num",
+"/intermedias/riesgo_regional_gobernador": "num",
 "/intermedias/ronda_primera": "num",
 "/intermedias/ronda_segunda": "num",
 "/intermedias/ruido": "num",

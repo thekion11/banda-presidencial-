@@ -88,6 +88,18 @@ static func texto_efectos(res: Dictionary) -> String:
 	return " · ".join(partes)
 
 
+static func texto_obras(res: Dictionary, puntos: float) -> String:
+	## V3: qué cambia en las obras de cada región según su gobernador (vacío mientras ninguna región lo tenga definido).
+	var propios := 0
+	var ajenos := 0
+	for fila in res.get("regiones", []):
+		propios += 1 if fila["gobernador"] == "oficialismo" else 0
+		ajenos += 1 if fila["gobernador"] == "oposicion" else 0
+	if propios + ajenos == 0 or puntos <= 0.0:
+		return ""
+	return "Obras por región: riesgo de retraso −%s donde el gobernador es tuyo (%d) y +%s donde es opositor (%d)." % [Tema.dec(puntos, 0), propios, Tema.dec(puntos, 0), ajenos]
+
+
 static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_continuar: Callable, geo: Dictionary = {}) -> Control:
 	var vuelta := int(res.get("vuelta", 1))
 	var ver := veredicto(res)
@@ -116,6 +128,9 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	var lbl_ef := Tema.etiqueta(ef, 12, ver[1], false, 600)
 	lbl_ef.visible = ef != ""
 	tarjeta.add_child(lbl_ef)
+	var obras := texto_obras(res, float(motor.catalogo_leyes["intermedias"]["riesgo_regional_gobernador"]))
+	if obras != "":
+		tarjeta.add_child(Tema.etiqueta(obras, 11, Tema.TEXTO_SUAVE))
 	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel: gobernador con 40 % o segunda vuelta (art. 111 CPR).", 11, Tema.TEXTO_SUAVE))
 	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
 	var panel_cifras := FilasUI.tarjeta(tarjeta)
