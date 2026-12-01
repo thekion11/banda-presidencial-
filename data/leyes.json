@@ -550,10 +550,11 @@
     "tope_bono_efecto": 0.3
   },
   "economia": {
-    "nota": "§CL (1-dic-2026, pedidos del usuario: «falta indicadores economcios», «lo de la economi no debe aparcer siempre, y el detalle debe ser como lo hace el banco central»). Indicadores económicos ILUSTRATIVOS (grupo: sección del informe, en el orden de `grupos`; los indicadores agregados después de los seis primeros solo reciben enlaces, no mueven a los demás ni a la aprobación): no son cifras oficiales ni un pronóstico, y el informe del juego no es un documento del Banco Central de Chile. Cada semana, sobre los valores de la semana anterior: x += reversion × (media − x) + ruido propio (uniforme en ±ruido, derivado de la semilla y la semana) + Σ enlaces (peso × (valor del indicador «de» − su media)), acotado a [min, max]. eventos: choque único al ocurrir el evento. cartas: empuje al ejecutar una carta de esa categoría en gobierno. efectos (solo en gobierno): cada semana la aprobación y la caja fiscal se mueven Σ peso × (valor − media), acotado a ±tope_aprobacion y ±tope_fiscal. Cada semanas_informe semanas se guarda un punto de la serie (hasta puntos_serie) y se publica el informe: valor, cambio desde el informe anterior, meta (la inflación usa meta 3 % con tolerancia de 2 a 4, como la meta que el Banco Central de Chile declara públicamente) y proyección a semanas_proyeccion semanas = vuelta a la media ± banda. decimales: cifras tras la coma al mostrarlo. paso_tasa: la decisión de tasa se comunica en múltiplos de ese paso.",
+    "nota": "§CL (1-dic-2026, pedidos del usuario: «falta indicadores economcios», «lo de la economi no debe aparcer siempre, y el detalle debe ser como lo hace el banco central»). Indicadores económicos ILUSTRATIVOS (grupo: sección del informe, en el orden de `grupos`; los indicadores agregados después de los seis primeros solo reciben enlaces, no mueven a los demás ni a la aprobación): no son cifras oficiales ni un pronóstico, y el informe del juego no es un documento del Banco Central de Chile. Cada semana, sobre los valores de la semana anterior: x += reversion × (media − x) + ruido propio (uniforme en ±ruido, derivado de la semilla y la semana) + Σ enlaces (peso × (valor del indicador «de» − su media)), acotado a [min, max]. eventos: choque único al ocurrir el evento. cartas: empuje al ejecutar una carta de esa categoría en gobierno (con costo: el gasto en obras, vivienda y transportes presiona la inflación y el ajuste de hacienda frena el crecimiento). La tasa no recibe choques de eventos: la decide la regla (enlace inflación -> tasa) y el informe la comunica. efectos (solo en gobierno): cada semana la aprobación y la caja fiscal se mueven Σ peso × (valor − media), acotado a ±tope_aprobacion y ±tope_fiscal. Cada semanas_informe semanas se guarda un punto de la serie (hasta puntos_serie) y se publica el informe: valor, cambio desde el informe anterior, meta (la inflación usa meta 3 % con tolerancia de 2 a 4, como la meta que el Banco Central de Chile declara públicamente) y proyección a semanas_proyeccion semanas = vuelta a la media ± banda. decimales: cifras tras la coma al mostrarlo. paso_tasa: la decisión de tasa se comunica en múltiplos de ese paso.",
     "texto_motivo": "La economía",
     "texto_motivo_fiscal": "Recaudación según la economía",
-    "titulo_informe": "Informe trimestral de política monetaria",
+    "titulo_informe": "Informe económico del trimestre",
+    "texto_ilustrativo": "Cifras ilustrativas del juego: no es un informe oficial ni un pronóstico.",
     "hora_informe": "08:30",
     "semanas_informe": 13,
     "semanas_proyeccion": 52,
@@ -631,16 +632,15 @@
       "evt_ext_paro": {"crecimiento": -0.2, "inflacion": 0.2},
       "evt_terremoto": {"crecimiento": -0.5},
       "evt_ext_terremoto": {"crecimiento": -0.5},
-      "evt_sequia_norte": {"crecimiento": -0.2, "inflacion": 0.2},
-      "evt_bcentral_tasa": {"tasa": 0.25}
+      "evt_sequia_norte": {"crecimiento": -0.2, "inflacion": 0.2}
     },
     "cartas": {
-      "economia": {"crecimiento": 0.06, "desempleo": -0.04},
-      "hacienda": {"inflacion": -0.04},
-      "obras": {"crecimiento": 0.04, "desempleo": -0.05},
-      "vivienda": {"desempleo": -0.04},
-      "energia": {"crecimiento": 0.03},
-      "transportes": {"crecimiento": 0.03, "desempleo": -0.03}
+      "economia": {"crecimiento": 0.04, "desempleo": -0.02},
+      "hacienda": {"inflacion": -0.03, "crecimiento": -0.01},
+      "obras": {"crecimiento": 0.03, "desempleo": -0.03, "inflacion": 0.02},
+      "vivienda": {"desempleo": -0.02, "inflacion": 0.01},
+      "energia": {"crecimiento": 0.02},
+      "transportes": {"crecimiento": 0.02, "desempleo": -0.02, "inflacion": 0.01}
     }
   },
   "recompensa_video": {

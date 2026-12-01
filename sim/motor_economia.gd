@@ -1,11 +1,11 @@
 class_name MotorEconomia
 extends RefCounted
 ## Indicadores económicos ilustrativos (docs/DECISIONES.md §CL; pedidos del usuario del 1-dic-2026: «falta indicadores economicos» y «el detalle
-## debe ser como lo hace el banco central»): crecimiento, inflación, tasa de política monetaria, desempleo, dólar y cobre. Cada semana vuelven
+## debe ser como lo hace el banco central»): los de data/leyes.json › economia › indicadores, por secciones. Cada semana vuelven
 ## hacia su media con un ruido propio (derivado de la semilla y la semana: no consume el azar de la partida), se influyen entre sí por los
 ## enlaces de los datos, reciben el choque de los eventos económicos y el empuje de las cartas, y en gobierno mueven un poco la aprobación y la
 ## caja fiscal. No se muestran siempre: cada trimestre sale un informe con cifras, metas y proyección. Cifras en data/leyes.json › economia.
-## Estado: estado.economia = {valores: {id: x}, previos: {id: x}, serie: [{semana, valores}]}.
+## Estado: estado.economia = {semana: n, valores: {id: x}, serie: [{semana, valores}]}. `semana` es un contador propio (no se reinicia entre periodos).
 
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
@@ -27,7 +27,7 @@ func _asegurar() -> Dictionary:
 		var v := {}
 		for ind in _cfg()["indicadores"]:
 			v[String(ind["id"])] = float(ind["inicial"])
-		e.economia = {"valores": v, "previos": v.duplicate(), "serie": [{"semana": m.eventos.semana_abs(), "valores": v.duplicate()}]}
+		e.economia = {"semana": 0, "valores": v, "serie": [{"semana": 0, "valores": v.duplicate()}]}
 	return e.economia["valores"]
 
 
@@ -36,6 +36,10 @@ func _def(id: String) -> Dictionary:
 		if String(ind["id"]) == id:
 			return ind
 	return {}
+
+
+func _visible(x: float, decimales: int) -> float:
+	return ("%.*f" % [decimales, x]).to_float()
 
 
 func valor(id: String) -> float:
@@ -72,8 +76,8 @@ func amanecer() -> void:
 	var e := m.estado
 	var v := _asegurar()
 	var antes: Dictionary = v.duplicate()
-	e.economia["previos"] = antes
-	var semana := m.eventos.semana_abs()
+	var semana := int(e.economia["semana"]) + 1  # contador propio: el calendario de la partida reinicia la semana al pasar de campaña a gobierno
+	e.economia["semana"] = semana
 	var medias := {}
 	for ind in cfg["indicadores"]:
 		var id := String(ind["id"])
@@ -112,7 +116,7 @@ func toca_informe() -> bool:
 	## ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
 	_asegurar()
 	var serie: Array = m.estado.economia["serie"]
-	return serie.size() > 1 and int(serie.back()["semana"]) == m.eventos.semana_abs()
+	return serie.size() > 1 and int(serie.back()["semana"]) == int(m.estado.economia["semana"])
 
 
 func proyeccion(id: String) -> Dictionary:
@@ -136,18 +140,18 @@ func informe() -> Dictionary:
 		var id := String(ind["id"])
 		var p := proyeccion(id)
 		var grano := paso if id == "tasa" else 0.0  # la tasa se informa en múltiplos de su paso, como la fija un banco central
-		var ahora := snappedf(float(v[id]), grano)
-		var antes := snappedf(float(previo[id]), grano)
+		var ahora := _visible(snappedf(float(v[id]), grano), int(ind["decimales"]))  # lo que se informa es lo que se ve: el cambio y la meta se miden con las cifras mostradas
+		var antes := _visible(snappedf(float(previo[id]), grano), int(ind["decimales"]))
 		filas.append({"id": id, "grupo": String(ind["grupo"]), "nombre": String(ind["nombre"]), "unidad": String(ind["unidad"]), "decimales": int(ind["decimales"]), "valor": ahora,
 				"anterior": antes, "cambio": ahora - antes, "meta": ind.get("meta", null), "proy_min": snappedf(float(p["min"]), grano), "proy_max": snappedf(float(p["max"]), grano),
 				"bueno_si_sube": ind.get("bueno_si_sube", null)})
 	var d_tasa := snappedf(float(v["tasa"]), paso) - snappedf(float(previo["tasa"]), paso)
 	var decision := "mantiene" if is_zero_approx(d_tasa) else ("sube" if d_tasa > 0.0 else "baja")
 	var meta_inf: Dictionary = _def("inflacion")["meta"]
-	var inf := float(v["inflacion"])
+	var inf := _visible(float(v["inflacion"]), int(_def("inflacion")["decimales"]))
 	var clave := "en_meta" if inf >= float(meta_inf["min"]) and inf <= float(meta_inf["max"]) else ("sobre_meta" if inf > float(meta_inf["max"]) else "bajo_meta")
 	var te: Dictionary = cfg["textos_estado"]
-	return {"semana": m.eventos.semana_abs(), "filas": filas, "grupos": cfg["grupos"], "inflacion": {"estado": clave, "texto": String(te[clave])}, "texto_tasa": String(te[decision]), "tasa": {"valor": snappedf(float(v["tasa"]), paso), "anterior": snappedf(float(previo["tasa"]), paso), "cambio": d_tasa, "decision": decision},
+	return {"semana": int(m.estado.economia["semana"]), "filas": filas, "grupos": cfg["grupos"], "inflacion": {"estado": clave, "texto": String(te[clave])}, "texto_tasa": String(te[decision]), "tasa": {"valor": snappedf(float(v["tasa"]), paso), "anterior": snappedf(float(previo["tasa"]), paso), "cambio": d_tasa, "decision": decision},
 			"comunicado": "%s %s" % [String(cfg["comunicados"]["tasa"][decision]), String(cfg["comunicados"]["inflacion"][clave])], "serie": serie.duplicate(true)}
 
 
@@ -156,5 +160,6 @@ func evento_informe() -> Dictionary:
 	if not toca_informe():
 		return {}
 	var cfg := _cfg()
-	return {"id": "eco_informe", "titulo": String(cfg["titulo_informe"]), "descripcion": String(informe()["comunicado"]), "hora": String(cfg["hora_informe"]), "votacion": null, "efectos": [],
-			"menor": false, "informe": informe()}
+	var inf := informe()
+	return {"id": "eco_informe", "titulo": String(cfg["titulo_informe"]), "descripcion": "%s %s" % [String(inf["comunicado"]), String(cfg["texto_ilustrativo"])], "hora": String(cfg["hora_informe"]),
+			"votacion": null, "efectos": [], "menor": false, "informe": inf}
