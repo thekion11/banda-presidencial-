@@ -94,8 +94,8 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	var raiz := FilasUI.capa_opaca()
 	var m := MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	m.add_theme_constant_override("margin_left", 24)
-	m.add_theme_constant_override("margin_right", 24)
+	m.add_theme_constant_override("margin_left", roundi(Disposicion.lado(24.0, 900.0)))
+	m.add_theme_constant_override("margin_right", roundi(Disposicion.lado(24.0, 900.0)))
 	m.add_theme_constant_override("margin_top", roundi(maxf(36.0, Tema.margen_superior())))
 	m.add_theme_constant_override("margin_bottom", 113)  # deja libre el botón principal del pie
 	raiz.add_child(m)
@@ -143,7 +143,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	_recuento(raiz, mapa, gob, alc, orden, res, ver, [lbl_porque, lbl_ef], panel_cifras)
 	Movimiento.escalonar(v, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.45, 0.035, 18)
-	var b := FilasUI.boton_pie("Seguir gobernando")
+	var b := FilasUI.boton_pie("Seguir gobernando", 900.0)
 	b.pressed.connect(func() -> void:
 		raiz.queue_free()
 		al_continuar.call())

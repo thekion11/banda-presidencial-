@@ -51,8 +51,8 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	var raiz := FilasUI.capa_opaca()
 	var m := MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	m.add_theme_constant_override("margin_left", 24)
-	m.add_theme_constant_override("margin_right", 24)
+	m.add_theme_constant_override("margin_left", roundi(Disposicion.lado(24.0, 900.0)))
+	m.add_theme_constant_override("margin_right", roundi(Disposicion.lado(24.0, 900.0)))
 	m.add_theme_constant_override("margin_top", roundi(maxf(36.0, Tema.margen_superior())))  # muesca o cámara
 	m.add_theme_constant_override("margin_bottom", 113)  # deja libre el botón principal del pie
 	raiz.add_child(m)
@@ -119,7 +119,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		conf.cantidad = 46
 		raiz.add_child(conf)  # oro, rojo y crema al ganar
 		raiz.move_child(conf, 1)  # sobre el fondo y bajo el contenido: el confeti no tapa el título ni las cifras
-	var b := FilasUI.boton_pie(String(ver[2]))
+	var b := FilasUI.boton_pie(String(ver[2]), 900.0)
 	b.pressed.connect(func() -> void:
 		raiz.queue_free()
 		al_continuar.call())

@@ -69,8 +69,8 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = 16
-	col.offset_right = -16
+	col.offset_left = Disposicion.lado(16.0, 900.0)
+	col.offset_right = -Disposicion.lado(16.0, 900.0)
 	col.offset_top = Tema.margen_superior() + 8.0  # zona segura del teléfono (antes 40 fijos; en la maqueta el título casi toca el borde)
 	col.offset_bottom = -22
 	col.add_theme_constant_override("separation", 10)

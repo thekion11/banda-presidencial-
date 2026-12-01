@@ -15,7 +15,7 @@ func _ready() -> void:
 	var mc := MarginContainer.new()
 	mc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for lado in ["left", "right"]:
-		mc.add_theme_constant_override("margin_" + lado, 20)
+		mc.add_theme_constant_override("margin_" + lado, roundi(Disposicion.lado(20.0, 640.0)))
 	mc.add_theme_constant_override("margin_top", roundi(maxf(56.0, Tema.margen_superior() + 8.0)))  # muesca o cámara
 	mc.add_theme_constant_override("margin_bottom", 28)
 	add_child(mc)

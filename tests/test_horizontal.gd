@@ -105,6 +105,17 @@ func _correr() -> void:
 		var r1: Rect2 = (ops[1] as Button).get_global_rect()
 		_check(absf(r0.position.y - r1.position.y) < 2.0 and r1.position.x > r0.end.x - 1.0, "las tres opciones de afiliación van en una fila")
 	_check(is_equal_approx(Disposicion.margen_lateral(af, 1280.0), 140.0), "la afiliación se lee en 1000 px centrados (margen %s)" % Disposicion.margen_lateral(af, 1280.0))
+	# Capas y menú: el contenido se centra en un ancho de lectura y el botón de pie queda bajo esa columna.
+	var ancho_logico := root.get_visible_rect().size.x
+	_check(is_equal_approx(Disposicion.lado(16.0, 760.0), (ancho_logico - 760.0) * 0.5), "en horizontal el margen deja el contenido en 760 px (%s)" % Disposicion.lado(16.0, 760.0))
+	_check(Disposicion.lado(16.0, 5000.0) == 16.0, "si la ventana es más angosta que el ancho de lectura el margen no baja de su base")
+	var pie := FilasUI.boton_pie("Volver", 760.0)
+	_check(is_equal_approx(pie.offset_left, Disposicion.lado(16.0, 760.0)) and is_equal_approx(pie.offset_right, -pie.offset_left), "el botón de pie queda bajo la columna de lectura")
+	pie.free()
+	main.mostrar_menu()
+	await _cuadros(4)
+	var nueva: Array = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Nueva partida")
+	_check(not nueva.is_empty() and (nueva[0] as Button).get_global_rect().size.x <= 540.0 and (nueva[0] as Button).get_global_rect().end.x < ancho_logico * 0.6, "en horizontal el menú va en una columna a la izquierda (no a todo el ancho)")
 	# Vertical: el mismo día vuelve al formato de teléfono.
 	Disposicion.escritorio = false
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_WIDTH
@@ -113,6 +124,7 @@ func _correr() -> void:
 	main.mostrar_dia()
 	await _cuadros(4)
 	dia = main._pantalla
+	_check(Disposicion.lado(16.0, 760.0) == 16.0 and FilasUI.boton_pie("x", 760.0).offset_left == 16.0, "en vertical los márgenes de las capas no cambian")
 	_check(dia._mano.get_global_rect().position.x < 60.0 and dia._mapa.get_global_rect().size.x >= 300.0, "sin formato horizontal el día conserva la columna de teléfono")
 	if _fallos == 0:
 		print("HORIZONTAL OK")

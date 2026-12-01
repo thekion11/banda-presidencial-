@@ -11,6 +11,14 @@ const ALTO_MINIMO := 640  # alto lógico mínimo: con menos, la pantalla del dí
 const UMBRAL := 1.2  # relación ancho/alto desde la que la ventana se considera horizontal
 const MINIMO_VENTANA := Vector2i(360, 480)  # ventana mínima del escritorio (más angosta que alta, vuelve al formato vertical)
 
+## Margen lateral (px lógicos) para que el contenido de una capa quede en `ancho` px de lectura en el formato horizontal; en vertical es `base`.
+static func lado(base: float, ancho: float) -> float:
+	if not activa():
+		return base
+	var arbol := Engine.get_main_loop() as SceneTree
+	return maxf(base, (arbol.root.get_visible_rect().size.x - ancho) * 0.5)
+
+
 static var escritorio: bool = OS.get_name() == "Windows"
 
 

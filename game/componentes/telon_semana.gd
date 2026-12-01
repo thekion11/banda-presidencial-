@@ -94,8 +94,8 @@ func _ready() -> void:
 	_panel.add_child(filo)
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)
-	col.offset_left = 28
-	col.offset_right = -28
+	col.offset_left = Disposicion.lado(28.0, 760.0)
+	col.offset_right = -Disposicion.lado(28.0, 760.0)
 	col.offset_top = maxf(Tema.margen_superior() + 40.0, 210.0 - maxf(0.0, 760.0 - Tema.alto_util()))  # en teléfono bajo sube: caben encuesta y motivos
 	col.add_theme_constant_override("separation", 12)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
