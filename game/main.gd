@@ -120,6 +120,7 @@ func _ready() -> void:
 	add_child(fondo)
 	Feedback.iniciar(self)
 	Musica.iniciar(self)
+	AjustesEscritorio.iniciar()  # Windows: modo de ventana y volúmenes guardados (después de crear los buses)
 	get_tree().node_added.connect(_al_agregar)  # todo botón del juego se hunde y rebota al tocarlo (Movimiento.presion)
 	mostrar_menu()
 
