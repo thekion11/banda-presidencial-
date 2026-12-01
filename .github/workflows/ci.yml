@@ -1,18 +1,19 @@
 name: CI
 on:
   push:
+    branches: [main]  # una rama con PR ya corre por pull_request: sin este filtro corría dos veces (auditoría del 1-dic-2026)
   pull_request:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
+# Tres trabajos en paralelo con las mismas pruebas de antes (el CI era un solo trabajo secuencial de ~25-30 min):
+#   validar (validadores de Python y estado del proyecto), pruebas (tests/test_*.gd repartidas en 4 tramos) y fuzz (fuzzing y regresión visual).
 jobs:
-  pruebas:
+  validar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45  # la corrida verde de d4c4ae5 tardó 25,4 min (pruebas 13,9 + fuzz 2,6 + 7,8) y con la CI cargada pasa de 30; 45 deja margen para la regresión visual y los fuzz nuevos
-    env:
-      GODOT_VERSION: "4.7.2-stable"
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,26 +34,6 @@ jobs:
           python3 tools/test_validate.py
           python3 tools/validar_metro.py --verificar
           python3 tools/informe_alcanzabilidad.py
-      - name: Instalar Godot
-        run: |
-          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
-          unzip -q godot.zip
-          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
-      - name: Importar proyecto
-        run: |
-          godot --headless --import --path . 2>&1 | tee import.log || true
-          if grep -q "SCRIPT ERROR" import.log; then echo "El import tiene errores de script"; exit 1; fi
-      - name: "Todas las pruebas (tests/test_*.gd: oro, balance, instantánea, rendimiento y humo de UI)"
-        run: |
-          # se recorren todas, no una lista a mano: una prueba nueva entra sola al CI (hallazgo de «Búsqueda infinita de fallas»: 10 de 41 no se ejecutaban)
-          for f in tests/test_*.gd; do
-            t=$(basename "$f" .gd)
-            echo "== $t"
-            # una prueba que no compila sale con código 0: se guarda la salida y se falla ante errores de script o si se cuelga (300 s)
-            XDG_DATA_HOME="$(mktemp -d)" timeout 480 godot --headless --path . -s "$f" 2>&1 | tee "/tmp/$t.log"
-            [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "FALLO: $t"; exit 1; }
-            if grep -qE "SCRIPT ERROR|Parse Error|Could not find type" "/tmp/$t.log"; then echo "FALLO: $t tiene errores de script"; exit 1; fi
-          done
       - name: "Estado del proyecto (no bloqueante)"
         continue-on-error: true
         env:
@@ -65,45 +46,199 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
           path: docs/ESTADO_ACTUAL.md
-      - name: Fuzzing del núcleo (acciones aleatorias e inválidas, replay idéntico)
+
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        tramo: [0, 1, 2, 3]
+    env:
+      GODOT_VERSION: "4.7.2-stable"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Godot
         run: |
-          godot --headless --path . -s tests/fuzz_acciones.gd -- 60 7000 2>&1 | tee /tmp/fz.log
-          [ "${PIPESTATUS[0]}" -eq 0 ] && ! grep -qE "SCRIPT ERROR|Parse Error" /tmp/fz.log
-      - name: "Fuzzing de carrera, instantáneas, propiedades, flujo de la interfaz, Congreso, calendario, guardado, obras y coalición (acotado)"
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+      - name: Importar proyecto
+        run: |
+          godot --headless --import --path . 2>&1 | tee import.log || true
+          if grep -q "SCRIPT ERROR" import.log; then echo "El import tiene errores de script"; exit 1; fi
+      - name: "Pruebas del tramo ${{ matrix.tramo }} de 4 (tests/test_*.gd: oro, balance, instantánea, rendimiento y humo de UI)"
+        run: |
+          # se recorren todas, no una lista a mano: una prueba nueva entra sola al CI; cada tramo toma una de cada 4 (por orden alfabético)
+          i=0
+          for f in tests/test_*.gd; do
+            n=$i; i=$((i+1))
+            [ $((n % 4)) -eq ${{ matrix.tramo }} ] || continue
+            t=$(basename "$f" .gd)
+            echo "== $t"
+            # una prueba que no compila sale con código 0 y seguía colgada hasta el límite: tools/correr_prueba.sh la corta al ver el error de script (o a los 480 s)
+            XDG_DATA_HOME="$(mktemp -d)" tools/correr_prueba.sh 480 "/tmp/$t.log" godot --headless --path . -s "$f" || { echo "FALLO: $t"; exit 1; }
+          done
+
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: "4.7.2-stable"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Godot
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+      - name: Importar proyecto
+        run: |
+          godot --headless --import --path . 2>&1 | tee import.log || true
+          if grep -q "SCRIPT ERROR" import.log; then echo "El import tiene errores de script"; exit 1; fi
+      - name: "Fuzzing (núcleo, carrera, instantáneas, interfaz, Congreso, calendario, guardado, obras y coalición; lista en tools/fuzz_lista.txt)"
         run: |
           # cada fuzz corre con su user:// propio y falla ante cualquier rc != 0 o «SCRIPT ERROR» (un error de script no cambia el código de salida de godot)
-          fz() { XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . -s "$@" 2>&1 | tee /tmp/fz.log; [ "${PIPESTATUS[0]}" -eq 0 ] && ! grep -qE "SCRIPT ERROR|Parse Error" /tmp/fz.log; }
-          fz tests/fuzz_carrera.gd -- 4 700
-          fz tests/fuzz_instantanea.gd -- 100 31
-          fz tests/fuzz_propiedades.gd -- 1 800
-          fz tests/fuzz_flujo_ui.gd -- 9 2100
-          fz tests/fuzz_congreso.gd -- 1500 12
-          fz tests/fuzz_calendario.gd -- 12 1500
-          fz tests/fuzz_guardado.gd -- 300 77
-          fz tests/fuzz_obras.gd -- 6 2600
-          fz tests/fuzz_coalicion.gd -- 5 1700
-          fz tests/fuzz_ultima_config.gd -- 300 5
-          fz tests/fuzz_semillas_extremas.gd
-          fz tests/fuzz_mono.gd -- 500 4100
-          fz tests/fuzz_toque_real.gd -- 60 9100
-          fz tests/fuzz_plan_cartas.gd -- 10 6100 60
-          fz tests/fuzz_zoom_mapa.gd -- 100 9500
-          fz tests/fuzz_voto_regional.gd -- 300 16 8800
-          fz tests/fuzz_ahorro.gd -- 8 7700 60
-          fz tests/fuzz_tablero_gabinete.gd -- 2 30 3300
-          fz tests/fuzz_agenda.gd -- 9 5500 60
-          fz tests/fuzz_congreso_ui.gd -- 3 40 2600
-          fz tests/fuzz_balas_presupuesto.gd -- 9 3700 80
-          fz tests/fuzz_ruido_eleccion.gd -- 12 6600
-          fz tests/fuzz_transicion.gd
-          fz tests/fuzz_carga_mixta.gd -- 8 9200 200
-          fz tests/fuzz_partida_completa.gd -- 8100 1
-          fz tests/fuzz_piso_luna.gd -- 8 4400 40
-          fz tests/fuzz_ui_total.gd -- 600 7300
-          fz tests/fuzz_intermedias.gd -- 24 8800
-          fz tests/fuzz_partido_antiguo.gd -- 40 9100
-      - name: "Regresión visual con ventana real (no bloqueante; guía en docs/CONTRIBUIR.md)"
+          fz() { XDG_DATA_HOME="$(mktemp -d)" tools/correr_prueba.sh 900 /tmp/fz.log godot --headless --path . -s "$@"; }
+          while IFS= read -r linea; do
+            case "$linea" in ''|'#'*) continue;; esac
+            echo "== $linea"
+            fz $linea || { echo "FALLO: $linea"; exit 1; }
+          done < tools/fuzz_lista.txt
+name: CI
+on:
+  push:
+    branches: [main]  # una rama con PR ya corre por pull_request: sin este filtro corría dos veces (auditoría del 1-dic-2026)
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+# Tres trabajos en paralelo con las mismas pruebas de antes (el CI era un solo trabajo secuencial de ~25-30 min):
+#   validar (validadores de Python y estado del proyecto), pruebas (tests/test_*.gd repartidas en 4 tramos) y fuzz (fuzzing y regresión visual).
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar datos y límites
+        run: |
+          pip install jsonschema
+          python3 tools/validate_data.py
+          python3 tools/check_limits.py
+          python3 tools/check_constantes.py
+          python3 tools/validate_tipos.py
+          python3 tools/check_presupuesto.py
+          python3 tools/validar_textos.py
+          python3 tools/check_entradas.py
+          python3 tools/check_version.py
+          python3 tools/generar_api.py --verificar
+          python3 tools/test_validate.py
+          python3 tools/validar_metro.py --verificar
+          python3 tools/informe_alcanzabilidad.py
+      - name: "Estado del proyecto (no bloqueante)"
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/estado_proyecto.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-actual
+          retention-days: 14
+          if-no-files-found: ignore
+          path: docs/ESTADO_ACTUAL.md
+
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        tramo: [0, 1, 2, 3]
+    env:
+      GODOT_VERSION: "4.7.2-stable"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Godot
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+      - name: Importar proyecto
+        run: |
+          godot --headless --import --path . 2>&1 | tee import.log || true
+          if grep -q "SCRIPT ERROR" import.log; then echo "El import tiene errores de script"; exit 1; fi
+      - name: "Pruebas del tramo ${{ matrix.tramo }} de 4 (tests/test_*.gd: oro, balance, instantánea, rendimiento y humo de UI)"
+        run: |
+          # se recorren todas, no una lista a mano: una prueba nueva entra sola al CI; cada tramo toma una de cada 4 (por orden alfabético)
+          i=0
+          for f in tests/test_*.gd; do
+            n=$i; i=$((i+1))
+            [ $((n % 4)) -eq ${{ matrix.tramo }} ] || continue
+            t=$(basename "$f" .gd)
+            echo "== $t"
+            # una prueba que no compila sale con código 0 y seguía colgada hasta el límite: tools/correr_prueba.sh la corta al ver el error de script (o a los 480 s)
+            XDG_DATA_HOME="$(mktemp -d)" tools/correr_prueba.sh 480 "/tmp/$t.log" godot --headless --path . -s "$f" || { echo "FALLO: $t"; exit 1; }
+          done
+
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GODOT_VERSION: "4.7.2-stable"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Godot
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+      - name: Importar proyecto
+        run: |
+          godot --headless --import --path . 2>&1 | tee import.log || true
+          if grep -q "SCRIPT ERROR" import.log; then echo "El import tiene errores de script"; exit 1; fi
+      - name: "Fuzzing (núcleo, carrera, instantáneas, interfaz, Congreso, calendario, guardado, obras y coalición; lista en tools/fuzz_lista.txt)"
+        run: |
+          # cada fuzz corre con su user:// propio y falla ante cualquier rc != 0 o «SCRIPT ERROR» (un error de script no cambia el código de salida de godot)
+          fz() { XDG_DATA_HOME="$(mktemp -d)" tools/correr_prueba.sh 900 /tmp/fz.log godot --headless --path . -s "$@"; }
+          while IFS= read -r linea; do
+            case "$linea" in ''|'#'*) continue;; esac
+            echo "== $linea"
+            fz $linea || { echo "FALLO: $linea"; exit 1; }
+          done < tools/fuzz_lista.txt
+
+  regresion_visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true  # no bloqueante (guía en docs/CONTRIBUIR.md)
+    env:
+      GODOT_VERSION: "4.7.2-stable"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar Godot
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+      - name: Importar proyecto
+        run: |
+          godot --headless --import --path . 2>&1 | tee import.log || true
+      - name: "Regresión visual con ventana real"
         run: |
           pip install pillow > /dev/null
           command -v xvfb-run > /dev/null || sudo apt-get install -y xvfb > /dev/null
