@@ -612,9 +612,18 @@ Se compara `main` (piso nacional 20 %, margen de crisis 1,5) con la misma base y
 **Revisión independiente (1-dic-2026):** sin hallazgos graves de contenido ni de integración; confirmó la medición del ritmo con 30 semillas y que la tasa de crisis no cambia (11 de 94 con el bot codicioso antes y después, 100 semillas). Corregido tras ella: tres opciones que quedaban dominadas (Comisión de Obras, Tribunal Constitucional, toma de terrenos), el evento del Tribunal habla de un proyecto despachado y no de una ley vigente (el requerimiento parlamentario es previo a la promulgación), criticar en público al Tribunal o al Banco Central lleva un riesgo del 40 % como en `evt_tc_fallo`, y dos contextos que casi nunca se activaban. Queda igual que su modelo `evt_comision_hacienda`: en la Comisión de Educación aceptar las indicaciones solo se distingue de negociar por la relación.
 **Prueba:** `tests/test_eventos_diciembre.gd`.
 
-## CJ. El reloj de silencio del director cuenta solo los eventos de pantalla completa (1-dic-2026, segunda sesión)
-**Contexto:** al medir el paquete de eventos (§CI) apareció un rasgo previo: hasta 13 semanas seguidas sin un evento de pantalla completa, aunque `director_eventos.silencio_max` es 8. La causa: un aviso menor (evento informativo con efectos de a lo más `umbral_menor`) reiniciaba el reloj de silencio, así que el director creía haber roto el silencio con algo que el jugador apenas ve.
-**Qué:** `DirectorEventos.es_menor(evt)` (la misma regla que ya marcaba `menor` para la interfaz) y el reloj `_ultima` solo avanza con eventos que no son menores, tanto al registrar como al reconstruir tras una instantánea. Los descansos por evento, familia y decisión no cambian. Sin cambios en `data/`.
-**Medición (30 semillas, bot codicioso):** silencio máximo 13 → 9 semanas; eventos por semana 0,50 → 0,51; decisiones por mandato 32 → 32; máximo de decisiones en 52 semanas 11 → 12 (el tope de datos es 12). El tope de `test_ritmo` vuelve a 12 (§CI lo había subido a 14).
-**Guardados:** cambia el orden del azar desde la primera semana con aviso menor, así que los oros se regeneran; va junto con §CH y §CI para invalidar los guardados una sola vez.
-**Prueba:** `tests/test_ritmo.gd` (tope 12) y `tests/test_director_silencio.gd`.
+## CJ. El director garantiza un evento de pantalla completa tras el silencio máximo (1-dic-2026, segunda sesión)
+**Contexto:** al medir el paquete de eventos (§CI) apareció un rasgo previo: hasta 10 semanas seguidas (13 en una versión anterior de los datos) sin un evento de pantalla completa, aunque `director_eventos.silencio_max` es 8. La causa: un aviso menor (evento informativo con efectos de a lo más `umbral_menor`) contaba como evento para el reloj de silencio.
+**Qué:** el director lleva un segundo reloj, `_ultima_mayor`, que solo avanza con eventos que no son avisos menores (`DirectorEventos.es_menor`, la misma regla que ya marcaba `menor` para la interfaz). Cuando pasan `silencio_max` semanas sin ninguno, esa semana hay evento seguro y se sortea primero entre los que no son menores (si no queda ninguno disponible, vale un aviso). El reloj general, que hace subir la probabilidad semanal, no cambia. Los descansos por evento, familia y decisión tampoco. Sin cambios en `data/`.
+**Variantes medidas (30 semillas, bot codicioso, 27 mandatos):**
+
+| Variante | Silencio máximo | Semanas sobre el máximo + 1 | Eventos de pantalla completa por semana | Avisos menores por semana | Rachas de 3 o más semanas solo con aviso | Mandatos que no llegan a la semana 208 |
+|---|---|---|---|---|---|---|
+| Sin cambio | 10 | 4 | 0,381 | 0,260 | 26 | 4 |
+| Los avisos no reinician el reloj general (primera versión, descartada) | 9 | 0 | 0,396 | 0,283 | 48 | 7 |
+| Lo anterior más preferir pantalla completa (descartada) | 7 | 0 | 0,400 | 0,286 | 45 | 9 |
+| **Reloj aparte y garantía (elegida)** | 7 | 0 | 0,385 | 0,265 | 26 | 6 |
+
+Las dos primeras variantes subían los avisos menores y sus rachas, como advirtió la revisión independiente; la elegida deja la frecuencia casi igual. La columna de mandatos cortos es una muestra chica: el balance se comprueba con `test_balance` y Monte Carlo (ver el PR).
+**Pruebas:** `tests/test_director_silencio.gd` (los dos relojes, memoria antigua y nueva, y 40 sorteos forzados que nunca dan un aviso menor) y `tests/test_ritmo.gd`, cuyo tope pasa a `silencio_max + 1` (antes 12 fijo; §CI lo había subido a 14).
+**Guardados:** cambia el azar en las semanas forzadas, así que los oros se regeneran; va junto con §CH y §CI. La memoria del director gana la clave `ultima_mayor`; una instantánea anterior se lee tomando el reloj general.
