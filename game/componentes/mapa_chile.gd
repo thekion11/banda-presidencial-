@@ -27,6 +27,7 @@ var _este: PackedVector2Array = PackedVector2Array()  # borde oriental (Cordille
 var propuestas: Dictionary = {}
 var _decor: Control
 var animar: bool = true
+const RELIEVE_ALTA := "res://game/arte/relieve_2x.png"  # 1120×2400, generado con tools/geo/relieve.py 8 2 game/arte/relieve_2x.png
 var _relieve: Texture2D
 var x_centro_rel: float = 0.5
 var leyenda: bool = true
@@ -62,8 +63,12 @@ var _fuegos: Array[Dictionary] = []  # {pos, inicio, color}: obra terminada (dir
 func cargar_geo(geo: Dictionary) -> void:
 	_ancho_rel = float(geo["ancho_rel"])
 	_ciudades = geo.get("ciudades", [])
-	if ResourceLoader.exists("res://data/geo/relieve.png"):
-		_relieve = load("res://data/geo/relieve.png")
+	var ruta_relieve := "res://data/geo/relieve.png"
+	if Disposicion.escritorio and ResourceLoader.exists(RELIEVE_ALTA):  # Windows: relieve al doble de resolución (E1); Android conserva la imagen de siempre
+		ruta_relieve = RELIEVE_ALTA
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS  # la imagen se reduce al dibujarla: con mipmaps no se dentan los bordes
+	if ResourceLoader.exists(ruta_relieve):
+		_relieve = load(ruta_relieve)
 	if _cache.has("piezas"):
 		_piezas = _cache["piezas"]
 		_mallas = _cache["mallas"]

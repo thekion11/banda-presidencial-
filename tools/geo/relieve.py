@@ -3,7 +3,9 @@
 
 Fuente: AWS Terrain Tiles (Mapzen, formato terrarium; derivados de SRTM y otros modelos públicos).
 Salida: PNG RGBA (negro/blanco con alfa) para superponer sobre el color de cada región.
-Uso   : python3 tools/geo/relieve.py [zoom=7]
+Uso   : python3 tools/geo/relieve.py [zoom=7] [factor=1] [salida=data/geo/relieve.png]
+        factor multiplica la resolución (560×1200 por factor); con factor 2 conviene zoom 8 (más detalle real de la fuente).
+        Ej.: python3 tools/geo/relieve.py 8 2 game/arte/relieve_2x.png
 """
 import io
 import json
@@ -19,7 +21,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 LON0, LON1, LAT0, LAT1 = -76.9, -65.9, -17.3, -56.7  # caja de Chile continental
-H, W = 1200, 560
+H0, W0 = 1200, 560  # resolución base (factor 1)
 
 
 def tile_xy(lon, lat, z):
@@ -42,6 +44,9 @@ def bajar(args):
 
 def main() -> int:
     z = int(sys.argv[1]) if len(sys.argv) > 1 else 7
+    k = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    destino = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT / "data/geo/relieve.png"
+    H, W = H0 * k, W0 * k
     xa, ya = tile_xy(LON0, LAT0, z)
     xb, yb = tile_xy(LON1, LAT1, z)
     xs = range(int(xa), int(xb) + 1)
@@ -95,7 +100,7 @@ def main() -> int:
     rgba[nv, 3] = nieve[nv]
     rgba[el <= 1.0, 3] = 0.0
     img = Image.fromarray((rgba * 255).astype(np.uint8), "RGBA")
-    destino = ROOT / "data/geo/relieve.png"
+    destino.parent.mkdir(parents=True, exist_ok=True)
     img.save(destino, optimize=True)
     print(f"OK: {destino} ({destino.stat().st_size // 1024} KB, {W}x{H})")
     return 0
