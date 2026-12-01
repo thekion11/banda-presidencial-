@@ -73,14 +73,22 @@ func _init() -> void:
 	for ind in cfg["indicadores"]:
 		var x := m.economia.valor(String(ind["id"]))
 		_check(x >= float(ind["min"]) and x <= float(ind["max"]), "%s dentro de sus límites tras 100 choques (%.2f)" % [ind["id"], x])
-	# 5) Efecto sobre el gobierno: acotado por semana y con el signo correcto (economía muy mala baja la aprobación y la caja).
+	# 5) Efecto sobre el gobierno: se acumula por semana (acotado) y se aplica cada `cada_semanas`; con economía muy mala bajan la aprobación y la caja.
+	var cada := int(cfg["efectos"]["cada_semanas"])
 	m.estado.indicadores["fiscal"] = 50.0
 	var apr0 := m.estado.ind("aprobacion")
-	m.economia.amanecer()
+	var aplicaciones := 0
+	for _i in range(cada * 2):
+		var a_antes := m.estado.ind("aprobacion")
+		m.economia.amanecer()
+		if m.estado.ind("aprobacion") != a_antes:
+			aplicaciones += 1
+			_check(int(m.estado.economia["semana"]) % cada == 0, "el efecto solo se aplica cada %d semanas" % cada)
 	var d_apr := m.estado.ind("aprobacion") - apr0
 	var d_fis := m.estado.ind("fiscal") - 50.0
-	_check(d_apr < 0.0 and d_apr >= -float(cfg["efectos"]["tope_aprobacion"]) - 0.001, "economía muy mala: la aprobación baja, dentro del tope semanal (%.3f)" % d_apr)
-	_check(d_fis < 0.0 and d_fis >= -float(cfg["efectos"]["tope_fiscal"]) - 0.001, "y la caja fiscal también, dentro de su tope (%.3f)" % d_fis)
+	_check(aplicaciones == 2, "en %d semanas el efecto se aplica dos veces (%d)" % [cada * 2, aplicaciones])
+	_check(d_apr < 0.0 and d_apr >= -float(cfg["efectos"]["tope_aprobacion"]) * cada * 2 - 0.001, "economía muy mala: la aprobación baja, dentro del tope por semana (%.3f)" % d_apr)
+	_check(d_fis < 0.0 and d_fis >= -float(cfg["efectos"]["tope_fiscal"]) * cada * 2 - 0.001, "y la caja fiscal también, dentro de su tope (%.3f)" % d_fis)
 	# 6) Fuera del gobierno la economía se mueve, pero no toca tus indicadores.
 	m.estado.etapa = "campana"
 	apr0 = m.estado.ind("aprobacion")

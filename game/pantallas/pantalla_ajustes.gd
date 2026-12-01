@@ -54,7 +54,7 @@ func _ready() -> void:
 			Ajustes.guardar()
 			Feedback.sonar("toque"))
 		filas.add_child(cb)
-	filas.add_child(Tema.etiqueta("El texto grande se aplica al abrir cada pantalla; los colores para daltonismo pasan a azul y naranja la escala de aprobación y todo lo que sube o baja (votos, cambios, mapa).", 11, Tema.TEXTO_SUAVE))
+	filas.add_child(Tema.etiqueta("El texto grande se aplica al abrir cada pantalla. Daltonismo: la escala de aprobación y lo que sube o baja pasan a azul y naranja.", 11, Tema.TEXTO_SUAVE))
 	if Disposicion.escritorio:  # solo Windows: ventana, volúmenes, carpeta de guardados y borrar partida
 		FilasEscritorio.agregar(der, _al_borrar_partida)
 	Movimiento.escalonar(filas, 0.0, 0.05)
