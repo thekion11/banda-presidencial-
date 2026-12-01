@@ -33,12 +33,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: La etiqueta coincide con la versión del proyecto
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          ver=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
+          [ "v$ver" = "$GITHUB_REF_NAME" ] || { echo "La etiqueta $GITHUB_REF_NAME no coincide con la versión del proyecto v$ver"; exit 1; }
+
       - name: Instalar Godot, plantillas de Windows y rcedit (icono y metadatos del .exe)
         run: |
           base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}"
           curl -fsSL -o godot.zip "$base/Godot_v${GODOT_VERSION}_win64.exe.zip"
           curl -fsSL -o tpl.tpz "$base/Godot_v${GODOT_VERSION}_export_templates.tpz"
           curl -fsSL -o rcedit.exe "https://github.com/electron/rcedit/releases/download/${RCEDIT_VERSION}/rcedit-x64.exe"
+          # las descargas de Godot se comprueban contra la lista de sumas SHA-512 que publica el propio proyecto (auditoría del 1-dic-2026)
+          curl -fsSL -o sumas.txt "$base/SHA512-SUMS.txt"
+          for par in "godot.zip:Godot_v${GODOT_VERSION}_win64.exe.zip" "tpl.tpz:Godot_v${GODOT_VERSION}_export_templates.tpz"; do
+            archivo="${par%%:*}"; nombre="${par##*:}"
+            esperado=$(grep -F " ${nombre}" sumas.txt | awk '{print $1}' | head -n 1)
+            [ -n "$esperado" ] || { echo "No hay suma SHA-512 de $nombre en la lista de Godot"; exit 1; }
+            real=$(sha512sum "$archivo" | awk '{print $1}')
+            [ "$esperado" = "$real" ] || { echo "La suma de $archivo no coincide con la publicada"; exit 1; }
+            echo "SHA-512 de $nombre verificada"
+          done
           7z x -y godot.zip -otools_godot > /dev/null
           7z x -y tpl.tpz -otpl > /dev/null
           tpl_dir="$APPDATA/Godot/export_templates/${GODOT_TPL}"
@@ -90,9 +106,30 @@ jobs:
           choco install innosetup -y --no-progress > /dev/null
           ver=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
           echo "VERSION=$ver" >> "$GITHUB_ENV"
+          vinfo=$(python tools/check_version.py --numerica "$ver")
+          echo "VINFO=$vinfo" >> "$GITHUB_ENV"
           # Git Bash convierte los argumentos que empiezan con «/» en rutas: se desactiva para ISCC
-          MSYS2_ARG_CONV_EXCL='*' "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/DAppVersion=$ver" "/DOrigen=$(cygpath -w "$PWD/build/windows")" "$(cygpath -w "$PWD/tools/windows/presidente.iss")"
+          MSYS2_ARG_CONV_EXCL='*' "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/DAppVersion=$ver" "/DAppVersionInfo=$vinfo" "/DOrigen=$(cygpath -w "$PWD/build/windows")" "$(cygpath -w "$PWD/tools/windows/presidente.iss")"
           ls -l build
+
+      - name: Probar el instalador (ruta con espacios y tildes, metadatos del .exe y desinstalación)
+        run: |
+          destino="$RUNNER_TEMP/Presidente de Chile ñandú"
+          destino_w="$(cygpath -w "$destino")"
+          setup_w="$(cygpath -w "$PWD/build/Presidente-de-Chile-Setup-${VERSION}.exe")"
+          powershell.exe -NoProfile -Command "Start-Process -FilePath '$setup_w' -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=\"$destino_w\"' -Wait"
+          test -f "$destino/presidente-de-chile.exe" || { echo "El instalador no dejó el .exe en $destino"; exit 1; }
+          exe_w="$(cygpath -w "$destino/presidente-de-chile.exe")"
+          archivo=$(powershell.exe -NoProfile -Command "(Get-Item '$exe_w').VersionInfo.FileVersion" | tr -d '\r')
+          producto=$(powershell.exe -NoProfile -Command "(Get-Item '$exe_w').VersionInfo.ProductName" | tr -d '\r')
+          echo "Metadatos del .exe instalado: versión «$archivo», producto «$producto»"
+          [ "$archivo" = "$VINFO" ] || { echo "La versión del .exe ($archivo) no es la esperada ($VINFO): rcedit no aplicó los metadatos"; exit 1; }
+          [ "$producto" = "Presidente de Chile" ] || { echo "El producto del .exe es «$producto»"; exit 1; }
+          test -f "$destino/unins000.exe" || { echo "No hay desinstalador"; exit 1; }
+          powershell.exe -NoProfile -Command "Start-Process -FilePath '$(cygpath -w "$destino/unins000.exe")' -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait"
+          for i in $(seq 1 30); do [ -f "$destino/presidente-de-chile.exe" ] || break; sleep 1; done
+          [ ! -f "$destino/presidente-de-chile.exe" ] || { echo "La desinstalación no quitó el .exe"; exit 1; }
+          echo "Instalación, metadatos y desinstalación correctos"
 
       - name: Firmar el instalador (solo si hay certificado)
         if: steps.firma.outputs.firmado == 'si'

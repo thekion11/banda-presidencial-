@@ -18,7 +18,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		avisar.call(ok_txt if bool(r["ok"]) else Razones.texto(r))
 		cambio.call()
 	col.add_child(Tema.etiqueta("MOVIMIENTOS INTERNOS · COALICIÓN", 10, Tema.ORO, true))
-	col.add_child(Tema.etiqueta("Movimientos internos: %d de %d este turno" % [est.internos_actual, int(cfg["por_turno"])], 15, Tema.ORO, true))
+	col.add_child(Tema.etiqueta("Movimientos internos: %d de %d esta semana" % [est.internos_actual, int(cfg["por_turno"])], 15, Tema.ORO, true))
 	if est.etapa != "gobierno":
 		col.add_child(Tema.etiqueta("Solo se pueden usar en gobierno. En campaña los movimientos son los de tus cartas.", 12, Tema.TEXTO_SUAVE))
 	# Metas
