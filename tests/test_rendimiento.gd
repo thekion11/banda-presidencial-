@@ -45,10 +45,13 @@ func _init() -> void:
 		var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))
 		var t0 := Time.get_ticks_usec()
 		var re := Partida.reproducir(datos, g)
-		var ms := float(Time.get_ticks_usec() - t0) / 1000.0
-		t0 = Time.get_ticks_usec()
-		Partida.reproducir(datos, g)  # segunda pasada: se toma la mejor, para que un tropiezo del equipo (CI) no dé un falso rojo
-		ms = minf(ms, float(Time.get_ticks_usec() - t0) / 1000.0)
+		var tiempos: Array[float] = [float(Time.get_ticks_usec() - t0) / 1000.0]
+		for _rep in range(2):  # 3 repeticiones en total: se toma la MEDIANA (decisión del usuario del 30-nov-2026: «la mediana 3»), así un tropiezo del equipo no da un falso rojo ni un golpe de suerte un falso verde; el umbral no cambia
+			t0 = Time.get_ticks_usec()
+			Partida.reproducir(datos, g)
+			tiempos.append(float(Time.get_ticks_usec() - t0) / 1000.0)
+		tiempos.sort()
+		var ms: float = tiempos[1]
 		_check(re.estado.calcular_huella() == m.estado.calcular_huella(), "el replay de la partida %d es idéntico" % sd)
 		# con instantánea (lo que hace el juego al continuar): leer + restaurar, incluida la creación del motor
 		var bytes := Instantanea.tomar(m, huella_datos, "sha")  # se toma en el cierre de la semana; aquí solo se mide cargarla
