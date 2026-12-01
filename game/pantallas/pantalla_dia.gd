@@ -24,6 +24,7 @@ var _mano: ManoUI
 var _lbl_corrector: RichTextLabel
 var _btn_jugar: Button
 var _confirmar_fin: bool = false
+var _fiscal_bajo: bool = false  # la caja fiscal ya está bajo el umbral crítico (el aviso sale solo al cruzarlo)
 var _mano_tocada: bool = false  # ya hay una carta elegida por toque (el siguiente toque sobre ella la juega)
 var _btn_deleg: Button
 var _zona_panel: Control
@@ -102,7 +103,11 @@ func _refrescar() -> void:
 	Movimiento.movimientos((_r["pa"] as Control).get_parent().get_parent(), _btn_jugar, est.pa_actual, _r["pa"].text != "" and _r["pa"].text != pa_txt)
 	_r["pa"].text = pa_txt
 	_lbl_mov.text = ManoUI.texto_movimientos(est)
-	Barras.pintar_chips(_r, est)
+	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]))
+	var fiscal_bajo := est.etapa == "gobierno" and est.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])
+	if fiscal_bajo and not _fiscal_bajo:
+		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere.")
+	_fiscal_bajo = fiscal_bajo
 	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
 	if est.etapa == "gobierno":
 		_r["baul_n"].text = str(motor.balas.usos_restantes())
@@ -144,6 +149,7 @@ func _actualizar_botones() -> void:
 	_btn_jugar.disabled = false
 	var max_deleg := int(motor.catalogo_leyes["delegacion"]["max_por_turno"])
 	_btn_deleg.disabled = est.etapa != "gobierno" or n == 0 or est.delegadas_turno >= max_deleg
+	_btn_jugar.tooltip_text = AtajosDia.AYUDA if Disposicion.escritorio else ""
 	_btn_deleg.tooltip_text = "Delegar la carta elegida en un ministro (suelta la carta aquí)"
 	_badge.text = str(max_deleg - est.delegadas_turno) if est.etapa == "gobierno" else ""
 
@@ -172,6 +178,10 @@ func _avanzar() -> void:
 	_terminar_turno()
 	if not urnas and int(ah["se_guardan"]) > 0 and not Movimiento.activo():  # con animaciones lo dice el telón
 		_avisar("Se guardan %d %s para la próxima semana." % [int(ah["se_guardan"]), "movimiento" if int(ah["se_guardan"]) == 1 else "movimientos"])
+
+
+func _unhandled_key_input(ev: InputEvent) -> void:
+	AtajosDia.ejecutar(self, ev)  # escritorio: teclas para elegir, jugar, delegar y terminar la semana
 
 
 func _on_carta(i: int) -> void:
