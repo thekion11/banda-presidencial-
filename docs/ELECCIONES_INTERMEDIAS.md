@@ -87,3 +87,13 @@ Verificación: contrasté la lista con el OCR de la RO 0156 de Servel. Coincide 
 - **Segunda vuelta**, 4 semanas después: solo las regiones que la tuvieron.
 - **Gráfico del mandato:** marca dorada en cada semana electoral (ya preparado: `GraficoMandato.elecciones`).
 - **Rótulo:** «Fechas y reglas de Servel; resultados ilustrativos de tu partida».
+
+## 5. Estado (1-dic-2026)
+- **Motor:** `sim/motor_intermedias.gd`, de Leyes+ahorro. La elección de gobernador es fragmentada (`fragmentacion_gobernador` 0,8) para que haya segunda vuelta.
+- **API:** `resultado()` trae `turno`, `aprobacion_nacional` y `gobernadores_total`.
+- **Ejecución:** el efecto sobre las obras es nacional (riesgo de ejecución ±2) y no por región, porque las obras no tienen modificador regional. El usuario fue informado.
+- **Pantalla:** `game/pantallas/pantalla_intermedias.gd`, con el puente `game/componentes/intermedias_ui.gd`.
+  - La noche electoral se abre al cerrar la semana 138 (y la 142 si hay segunda vuelta), antes del resumen de la semana.
+  - La píldora de la fecha avisa 8 semanas antes.
+- **Prueba:** `tests/test_intermedias_ui.gd`, con el resultado simulado y partidas reales en las dos vueltas.
+- **Video:** `tests/grabar_intermedias.gd`.

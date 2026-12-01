@@ -47,15 +47,40 @@ Ordenó cinco colas de trabajo (ver los mensajes en las sesiones) con foco en co
 
 **Cola 11 y 12 (noche del 26-nov):** contenido muerto (ningún evento ni carta es inalcanzable), guía no técnica del probador, coherencia numérica de `data/`, estado generado del proyecto (`ESTADO_ACTUAL.md`), auditoría del manifiesto del APK (`tools/auditar_apk.py`: vertical, sin permisos, pero `targetSdk` 34 y Vulkan requerido), guía `adb` para medir fps y RAM en un teléfono (`MEDICION_TELEFONO.md`), revisión de código independiente (`REVISION_CODIGO.md`: sin errores lógicos nuevos; propuesta de respaldo del guardado), ficha de Play actualizada. «Diseño visual» implementa el botón Atrás de Android y el aviso del corte de legado de la semana 104.
 
-## Estado de la sesión del núcleo (para retomarla tras una compactación; 27-nov-2026)
-- **Quién:** sesión «núcleo y datos» (sim/, data/, tools/, tests del núcleo, docs de decisiones). Coordinadora: «Mejora continua de sesiones» (session_015HWWmjyoDn2WhXyMEjWds8); visual: session_015HWWmkqdrhteNyoiHrGmho; fallas: session_015HWWmizUsLrvZ9tRgvzTm3. Orden vigente del dueño: seguir de forma autónoma, aceptar las colas de la coordinadora si respetan CLAUDE.md (sin mecánicas ni pantallas nuevas), no terminar el turno hasta recibir PARAR (entonces dejar todo commiteado y subido y no empezar nada).
-- **Flujo de entrega:** `git fetch && git merge origin/main`, suite verde (`tools/run_all_tests.sh /tmp/g472/Godot_v4.7.2-stable_linux.x86_64`, ≈ 5 min), `git push origin ccr-ec102a3c-giitie ccr-ec102a3c-giitie:refs/heads/main`. Godot 4.7.2 en `/tmp/g472/` (si no está: descargarlo del release de GitHub como en `android.yml`). Tras agregar clases nuevas: `godot --headless --import --path .`.
-- **Hecho (colas 1 a 14):** ver `docs/DECISIONES.md` (secciones AF a BH) y `docs/CHANGELOG.md`. Lo último: verificación constitucional y de fichas (`VERIFICACION_CONSTITUCIONAL.md`), auditoría del APK del CI (targetSdk 36, Vulkan no requerido), versión única `0.9.0-prueba1`, respaldo del guardado, revisión del PR #8, `AyudaTardio`.
-- **Pendiente del lado del núcleo (sin tarea abierta):** esperar la cola 15 o PARAR; ciclo de auditoría autónomo (cobertura, mutación con `tools/mutar.py`, Monte Carlo con `tests/informe_dificultad.gd`).
-- **Pendiente de otros:** visual (aviso del legado en la semana 104 y «Atrás» ya en main; tendencia de cohesión y capital perdido en el sello); fallas (tanda 4 de mutantes de pantallas; PR #8 en borrador esperando al dueño).
-- **Pendiente del dueño (nuevo, D18):** regenerar o no `data/cartas_reales.json` (102 cartas cambiarían de `disponibilidad`; tocaría los oros `ORO` de `test_prueba_oro_completa` y `tests/oro/huellas.json`, repetir el Monte Carlo e invalidaría guardados anteriores); recomendación: no hacerlo antes de la prueba cerrada.
-- **Pendiente del dueño:** `RESUMEN_DECISIONES.md` y `DECISIONES_PENDIENTES.md` (arriba están las 5 clave); keystore, licencias, renderizador (recomendado `gl_compatibility`), Art. 25 y texto del Art. 66.
-- **Cuidados aprendidos:** correr TODA la suite tras tocar el guardado; no commitear mientras corre `tools/mutar.py` (modifica `sim/` en la copia o el árbol); regenerar los oros (`ORO` de `test_prueba_oro_completa`, `tests/oro/huellas.json`) solo con el motivo explicado.
+## Estado de la sesión del núcleo (cierre del 30-nov / 1-dic-2026)
+- **Quién:** sesión «núcleo y datos» (sim/, data/, tools/, tests del núcleo, docs de decisiones). Coordinadora: «Mejora continua de sesiones» (session_015HWWmjyoDn2WhXyMEjWds8).
+- **Flujo de entrega:** `git fetch && git merge origin/main`, suite verde (`tools/run_all_tests.sh`, ≈ 10 min; ahora cuenta como fallo cualquier «SCRIPT ERROR» incluido el fuzz), push a la rama y a `main` en lotes (máximo uno cada ~30 min por la regla de la coordinadora), PR fusionados por el usuario.
+- **Hecho el 27 al 30-nov (todo en `main`; ver `DECISIONES.md` §BI a §CC y `ENTREGA_27NOV.md`):** 16 cartas del Plan Estratégico; elección por población con ruido regional = 6; gabinete tras la elección; `motivos_semana`, fichas y efecto de nombrar a cada candidato; instantánea con la memoria del director de eventos; `ValidarGuardado` con `version < 1`; textos del gabinete (D22) y quórum de 3 cartas (D27); SECTRA con Aysén y la RM (D25); cartas de aprobación con alcance nacional o regional; balance de las afiliaciones; vigilante de `main` (`tools/vigilante_main.sh`); informes reales de teléfono; `ENTREGA_27NOV.md` y el índice al día.
+- **Sin trabajo abierto del núcleo.** PR #12, #21, #24 y #25 fusionados; ninguno abierto.
+- **Pendiente del dueño:** Art. 25, Art. 66 y Art. 19 N° 21 sin verificar contra el texto oficial (solo hay una transcripción); keystore, licencias, firma; métricas con consentimiento (sin diseño); Congreso por geografía (D24, esperar); proyectos reales sin verificar (`VERIFICACION_PROYECTOS.md`, `data/` congelado salvo autorización); D14, D2/D16 y el resto de `DECISIONES_PENDIENTES.md`.
+- **Cuidados aprendidos:** correr TODA la suite tras tocar el guardado o los datos; `godot --headless --import` tras traer clases nuevas de `main`; no empujar a `main` por cada commit (cada push cancela la CI en curso); pruebas de oro: regenerar solo con el motivo escrito; una autorización de `data/` debe venir directa del usuario en la sesión.
+
+## Estado de la sesión de diseño visual (cierre del 30-nov / 1-dic-2026)
+- **Quién:** sesión «Diseño visual» (game/, escenografía, animaciones, pruebas de interfaz y videos). Coordinadora: «Mejora continua de sesiones».
+- **Flujo de entrega:** rama local `para-main` que sigue a `main`; antes de cada push, `godot --headless --import` y las pruebas de interfaz que toca el cambio. Después `git fetch && git merge origin/main`, push a `main` con avance rápido (fast-forward) y a la rama `ccr-d93c03f2-ag1f7o`, en lotes de máximo uno cada ~30 min, salvo pedido directo del usuario.
+- **Hecho del 27 al 30-nov, todo en `main`:**
+  - **Gabinete:** ficha del puesto como ventana y alias con guiño y retrato caricaturesco (DECISIONES §BN). Transición después de la elección: la ficha vuela al puesto y aparece la foto «Tu gabinete jura».
+  - **Elección presidencial:** recuento animado región por región y sello.
+  - **Agenda y baúl:** agenda por etapas, baúl de balas de plata (desde el que se presenta un proyecto), fondos a ministerios con los refuerzos en una fila. Ahorro de movimientos con rayos.
+  - **Cabecera y resumen semanal:** píldora de la luna de miel en la línea de la fecha y rebote del piso ideológico. El resumen semanal muestra el valor de partida («100 → 98»).
+  - **Escenas de TV:** debate, entrevista y franja en TV, con caras ilustradas, cronómetro y reacciones del público.
+  - **Noche electoral de mitad de mandato (PR-19):** con Servel y el motor de Leyes+ahorro, en las dos vueltas. Va antes del resumen de la semana; el recuento no contradice las cifras; el sello está en la caja de cifras; en la segunda vuelta el mapa atenúa las regiones que ya no están en juego. Diseño en `ELECCIONES_INTERMEDIAS.md`.
+  - **Gráfico del mandato:** años y marca de la elección.
+  - **Eventos con decisión:** «Qué implica cada opción», con flechas de dirección, sin cifras.
+  - **Línea de la carta elegida:** sin «Corrector: sin observaciones» y sin el número de boletín.
+  - **Ícono propio del capital político:** una columna, en el chip superior, el baúl y la agenda (decisión del usuario).
+  - **Avisos legales:** el aviso completo en el menú y los créditos; en la partida, notas al pie (decisión del usuario). Prueba: `test_avisos_legales`.
+  - **Arreglos:** el pellizco del mapa ya no llama a un mapa liberado, la insignia EN VIVO no tapa la cabecera y la votación del Congreso no muestra cifras contradictorias.
+  - **Margen de líneas:** `pantalla_dia` en 418 y `barras` en 395. Componentes nuevos: `CabeceraGobierno`, `LineaCarta`, `IntermediasUI`.
+- **Pruebas nuevas o ampliadas:**
+  - nuevas: `test_intermedias_ui` (simulado y motor real, dos vueltas, 390×844 y 360×640, letra ×1 y ×1,5, con y sin animaciones) y `test_avisos_legales`;
+  - ampliadas: `test_veracidad` (baúl, gráfico, telón, ícono del capital, escenas de TV), `test_mapa_zoom` y `recorrido_ui` (paso de la noche electoral).
+- **Videos (se regeneran con Movie Maker; los MP4 no se suben al repositorio):** `tests/grabar_animaciones.gd` (animaciones nuevas), `tests/grabar_animaciones_2.gd` (lo que faltó en el primero) y `tests/grabar_intermedias.gd` (noche electoral con las dos vueltas). Cómo correrlos: en la cabecera de cada archivo.
+- **Sin trabajo abierto de la sesión visual.**
+- **Pendiente:**
+  - frase y biografía de los candidatos a ministro en su ficha: los datos ya existen en `ministros.json` y falta mostrarlos;
+  - informe nuevo del teléfono para confirmar los fps tras las mejoras (el último dio 34 de mínimo);
+  - efecto regional de los gobernadores sobre las obras: hoy es nacional, ±2 de riesgo, porque las obras no tienen modificador por región.
 
 ## Pendiente del usuario (no decidido por ninguna sesión)
 Ver `docs/DECISIONES_PENDIENTES.md` (D1 a D16, U4 a U10) y `docs/PENDIENTES_USUARIO.md`. Lo más importante:
