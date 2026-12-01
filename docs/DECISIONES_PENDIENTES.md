@@ -155,7 +155,7 @@ Cuando decidas algo, dímelo con el número (p. ej. «D2 b») y se aplica, se mi
 - Opciones sin mecánica nueva (ahorro estimado): a) avisos informativos que se cierran solos (≈ 11 %); b) saltar solas las semanas sin decisiones ni cartas (≈ 15 %); c) ambas (≈ 25–30 %). Con mecánica o escala nueva: d) auto-jugar las cartas obvias (necesita tu autorización), e) 1 turno = 2 semanas o 1 mes (D1 b; cambia `dias_por_turno` y rebalancea eventos, oros y cartas: costo alto, mejor opción para acercar un mandato a 4 h o 2 h).
 - Recomendación: a) y b) ahora (solo interfaz, sin tocar balance), y decidir e) con 2 o 3 partidas más de testers antes de repartir la prueba.
 
-## D28. Fuentes de las elecciones de mitad de mandato (PR-19) en `data/fuentes.json` (30-nov-2026; de la auditoría C1)
+## D28. Fuentes de las elecciones de mitad de mandato (PR-19) en `data/fuentes.json` — PENDIENTE A REVISAR POR EL USUARIO (las 5 fuentes ya están en `data/fuentes.json` desde 44f743f; no se aplica nada más) (30-nov-2026; de la auditoría C1)
 - Hallazgo (`docs/AUDITORIA_CONTENIDO.md` §4): `docs/ELECCIONES_INTERMEDIAS.md` lista 5 fuentes por agregar (`servel_cartilla_regionales_2024`, `servel_cronograma_2024`, `servel_ro0156_concejales_2024`, `servel_segunda_gore_2024`, `calendario_2028_prensa`) y ninguna está en `data/fuentes.json`; las fechas, la regla del 40 % y las 345 alcaldías del motor quedan sin fuente citada.
 - Opciones: a) agregarlas con corte 2026-11-30 (`calendario_2028_prensa` con `verificado_contra_texto: false`, es prensa); b) dejarlas fuera hasta que Servel publique el calendario 2028.
 - **Recomendación:** a) ahora; la autorización del 30-nov ya descongela la fila `intermedias` y sus fuentes, y falta solo el commit.
