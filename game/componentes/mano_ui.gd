@@ -102,6 +102,11 @@ static func texto_pastilla(est: EstadoSimulacion, tope: int = 0) -> String:
 	return ("%d · tope" % est.pa_actual) if tope > 0 and est.pa_actual >= tope else str(est.pa_actual)
 
 
+func _al_cambiar_tamano() -> void:
+	if _motor != null and is_inside_tree():
+		pintar(_motor, _sel_prev, _ministro)
+
+
 func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = []) -> void:
 	_motor = motor
 	_ministro = ministro
@@ -119,8 +124,11 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		vacio.offset_right = -24.0
 		add_child(vacio)
 		return
-	var paso := 0.0 if n < 2 else minf(ANCHO * 0.8, (Tema.ANCHO - 20.0 - ANCHO) / float(n - 1))
-	var x0 := (Tema.ANCHO - (ANCHO + paso * float(n - 1))) * 0.5
+	var zona := size.x if Disposicion.activa() and size.x > 0.0 else Tema.ANCHO  # horizontal: el abanico usa el ancho real de la columna
+	if Disposicion.activa() and not resized.is_connected(_al_cambiar_tamano):
+		resized.connect(_al_cambiar_tamano)  # la primera vez se pinta antes de tener tamaño: se repinta al recibirlo
+	var paso := 0.0 if n < 2 else minf(ANCHO * 0.8, (zona - 20.0 - ANCHO) / float(n - 1))
+	var x0 := (zona - (ANCHO + paso * float(n - 1))) * 0.5
 	var anima_sel := sel != _sel_prev
 	_sel_prev = sel
 	var orden: Array[int] = []

@@ -1,6 +1,6 @@
 # Versión para Windows
 
-Segunda plataforma del juego (ampliación autorizada el 1-dic-2026, `docs/DECISIONES.md` §CE). Android sigue siendo la plataforma principal y la referencia de rendimiento y de la maqueta (U1). La ventana de escritorio abre con proporciones de teléfono (450×974) y se puede redimensionar.
+Segunda plataforma del juego (ampliación autorizada el 1-dic-2026, `docs/DECISIONES.md` §CE). Android sigue siendo la plataforma principal y la referencia de rendimiento y de la maqueta (U1). En escritorio el juego usa un **formato horizontal** (ventana de 1280×720 por defecto, redimensionable; `docs/DECISIONES.md` §CF): con la ventana ancha ve el mapa grande a la izquierda y las cartas a la derecha; si la ventana queda más alta que ancha, vuelve al formato de teléfono. Las pantallas se rediseñan por etapas.
 
 ## Qué se genera
 Cada ejecución del flujo **Windows (instalador y portable)** deja el artefacto `presidente-windows` con:
