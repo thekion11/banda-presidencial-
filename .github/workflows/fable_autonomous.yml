@@ -1,0 +1,90 @@
+name: Fable 5.2 Autonomous Game Dev
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # cada 6 horas
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: fable-autonomous
+  cancel-in-progress: false
+
+jobs:
+  autonomous-cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75   # la suite completa tarda ~25-30 min (ver ci.yml)
+    env:
+      GODOT_VERSION: "4.7.2-stable"   # misma versión que ci.yml y project.godot
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 0. Saltar si ya hay un PR autónomo abierto
+        id: guardia
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[]|select(.head.ref|startswith("fable/auto-"))]|length')
+          echo "abiertos=$n" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.guardia.outputs.abiertos == '0'
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        if: steps.guardia.outputs.abiertos == '0'
+        with:
+          python-version: "3.12"
+
+      - name: 1. Dependencias (IA y validadores)
+        if: steps.guardia.outputs.abiertos == '0'
+        run: pip install anthropic jsonschema
+
+      - name: 2. Planificador y constructor (Fable 5.2, esfuerzo medio)
+        if: steps.guardia.outputs.abiertos == '0'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 tools/fable_planner.py
+
+      - name: "3. Auditor (rutas, secretos, legal y contenido por IA)"
+        id: auditor
+        if: steps.guardia.outputs.abiertos == '0'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set +e
+          python3 tools/fable_gatekeeper.py
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          [ $rc -eq 2 ] && exit 0   # sin cambios: no es error
+          exit $rc
+
+      - name: 4. Instalar Godot
+        if: steps.guardia.outputs.abiertos == '0' && steps.auditor.outputs.rc == '0'
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+
+      - name: "5. Puerta técnica (validadores, import y TODAS las pruebas)"
+        if: steps.guardia.outputs.abiertos == '0' && steps.auditor.outputs.rc == '0'
+        run: bash tools/run_all_tests.sh
+
+      - name: 6. Publicar en rama propia y abrir PR en borrador
+        if: steps.guardia.outputs.abiertos == '0' && steps.auditor.outputs.rc == '0'
+        run: |
+          rama="fable/auto-${{ github.run_id }}"
+          titulo=$(python3 -c "import json;print(json.load(open('${RUNNER_TEMP}/fable_resumen.json'))['titulo'])")
+          cuerpo=$(python3 -c "import json;d=json.load(open('${RUNNER_TEMP}/fable_resumen.json'));print(d['resumen'])")
+          git config user.name "Fable-5.2-Bot"
+          git config user.email "fable-bot@users.noreply.github.com"
+          git checkout -b "$rama"
+          git add -A -- game tests docs sim
+          git diff --cached --quiet && { echo "Nada que publicar"; exit 0; }
+          git commit -m "auto: $titulo"
+          git push origin "$rama"
+          gh pr create --draft --base main --head "$rama" --title "auto: $titulo" \
+            --body "$cuerpo
+
+          Verificado por el ecosistema autónomo: auditor legal/contenido + validadores + todas las pruebas de Godot. Revisión humana pendiente."
