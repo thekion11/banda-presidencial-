@@ -13,12 +13,12 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 ## A. Pendientes registrados que no dependen del dueño
 | # | Qué | Dónde | Estado | Fecha |
 |---|---|---|---|---|
-| A1 | V1: frase y biografía del candidato en su ficha del gabinete | `game/componentes/tablero_gabinete.gd`, `game/pantallas/panel_gabinete.gd`, `tests/test_ficha_ministro.gd` | En PR | 1-dic |
-| A2 | V3: efecto de los gobernadores sobre las obras por región (el dueño pidió ±4 por región; hoy es nacional ±2) | `sim/motor_intermedias.gd`, `sim/motor_obras.gd`, `data/leyes.json › intermedias` | Pendiente | 1-dic |
-| A3 | PR-24: que la relación con cada actor tenga consecuencias y se vea durante la partida, no solo al final | `sim/motor_eventos.gd`, `data/leyes.json › actores` | Pendiente | 1-dic |
-| A4 | Razones de rechazo con indicación de qué hacer | `game/componentes/razones.gd` | Pendiente | 1-dic |
+| A1 | V1: frase y biografía del candidato en su ficha del gabinete | `game/componentes/tablero_gabinete.gd`, `tests/test_ficha_ministro.gd` | En PR #38 (CI en verde) | 1-dic |
+| A2 | V3: el gobernador de cada región mueve el riesgo de sus obras (±4) | `sim/motor_obras.gd`, `data/leyes.json › intermedias`, `tests/test_gobernadores_obras.gd` | En PR #42 (revisión independiente hecha y corregida; CI en curso) | 1-dic |
+| A3 | PR-24: la relación con los actores se ve durante la partida (las consecuencias ya existían en el motor: renuncia, ministro estrella, lealtad, balas) | `game/pantallas/panel_gestion.gd`, `tests/test_relaciones_visibles.gd` | En PR #43 | 1-dic |
+| A4 | Razones de rechazo: todas dicen qué hacer | `game/componentes/razones.gd`, `tests/test_razones.gd` | En PR #39 (CI en verde) | 1-dic |
 | A5 | Audiencia por ronda en debates y entrevistas (hoy sin efecto) | `data/eventos.json`, `sim/motor_eventos.gd` | Pendiente | 1-dic |
-| A6 | Más eventos por familia (las familias con menos contenido primero) | `data/eventos.json` | Pendiente | 1-dic |
+| A6 | Más eventos por familia: 12 decisiones nuevas (social, comisiones, instituciones, medios, economía) | `data/eventos.json`, `tests/test_eventos_diciembre.gd`, `docs/DECISIONES.md` §CI | En curso (rama `fable/eventos-diciembre`, sobre #42) | 1-dic |
 | A7 | PR-17: reglas finas de las balas (materias vedadas del DFL, plebiscito que puede salir mal) | `sim/motor_balas.gd` | Pendiente: revisar qué quedó sin hacer tras D21 | 1-dic |
 | A8 | PR-05: que «Máxima eficacia» tenga un costo | `sim/motor_gabinete.gd` | Pendiente (decisión de balance; medir antes) | 1-dic |
 
@@ -26,16 +26,19 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 | # | Qué | Evidencia | Estado | Fecha |
 |---|---|---|---|---|
 | B1 | Una prueba de interfaz con error de script no termina nunca (el árbol sigue corriendo): cuesta 8 minutos de CI por prueba y oculta la causa | Lo vi al escribir `test_ficha_ministro` | Pendiente: revisar si `run_all_tests.sh` puede cortar antes sin tocar `.github/` | 1-dic |
-| B2 | Curva de la caja fiscal y de la aprobación a lo largo del mandato con el bot «humano» (¿se siente como una caída inevitable?) | `informe_partida` semilla 7 | Pendiente: medir con 30 semillas por dificultad antes de tocar nada | 1-dic |
-| B3 | El codicioso gana el 100 % de las elecciones en normal | Monte Carlo n=60 | Pendiente: contrastar con `test_dificultad` (22 de 24) y decidir si es un problema | 1-dic |
+| B2 | Curva de la caja fiscal y de la aprobación a lo largo del mandato | Ya medido por sesiones anteriores con n=150 por celda (`docs/DECISIONES.md`, piso y crisis); no repito la medición | Cerrado sin cambio | 1-dic |
+| B3 | El codicioso gana el 100 % de las elecciones en normal | Coherente con `test_dificultad` (22 de 24) y con la matriz n=150 | Cerrado sin cambio | 1-dic |
 | B4 | `docs/ESTADO_ACTUAL.md` es del 27-nov y `docs/ESTADO_SISTEMAS.md` del 26-nov | Fechas de los archivos | Pendiente: regenerar al cerrar cada tanda | 1-dic |
+| B6 | El título del hito de obra quedaba debajo de la «×» con nombres largos | Visto en las capturas | En PR #40 (CI en verde) | 1-dic |
+| B7 | Puede haber hasta unas 13 semanas sin un evento de pantalla completa: los avisos menores cuentan para el reloj de silencio del director | Medido con 30 semillas (`docs/DECISIONES.md` §CI) | Pendiente: decidir si se corrige en el director | 1-dic |
+| B8 | `tests/test_relieve_alta.gd.uid` no está en el repositorio (lo genera la importación) | `git status` tras importar | Pendiente menor (archivo de la sesión de escritorio) | 1-dic |
 | B5 | `docs/INFORME_BALANCE.md` describe mediciones del 23 y 25-nov, anteriores a balas, presupuesto, piso, luna de miel e intermedias | Fecha del informe | Pendiente: repetir la ablación con todo | 1-dic |
 
 ## C. Android y Google Play (lo que se puede hacer sin el dueño)
 | # | Qué | Estado | Fecha |
 |---|---|---|---|
-| C1 | Capturas de la tienda regeneradas desde el juego real (las de `docs/tienda/` son de la maqueta y Play exige la app real) | Pendiente | 1-dic |
-| C2 | Repasar la ficha (`docs/GOOGLE_PLAY.md`) contra lo que hoy existe: balas, presupuesto, agenda, intermedias, Windows | Pendiente | 1-dic |
+| C1 | Capturas de la tienda regeneradas desde el juego real (`tools/tienda_capturas.py`) | En PR #41 (CI en verde; va después de #40) | 1-dic |
+| C2 | Ficha de Play al día con balas, presupuesto, agenda, ahorro e intermedias | En PR #45 | 1-dic |
 | C3 | Política de privacidad y declaración de datos coherentes con el binario actual (`tools/auditar_apk.py`) | Pendiente: releer | 1-dic |
 | C4 | AAB con Gradle, `versionCode`, páginas de 16 KB | Dueño para la firma; el parche está en `docs/parches/` (no puedo tocar `.github/`) | 1-dic |
 | C5 | Rendimiento en gama baja: revisar llamadas de dibujo y memoria con las mediciones de escritorio tras los cambios de diciembre | Pendiente | 1-dic |
@@ -45,7 +48,7 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 |---|---|---|---|
 | D1 | Jugar la primera hora por la interfaz (`tests/e2e_ui.gd`) y revisar tutorial, avisos y textos con ojos de jugador nuevo | Pendiente | 1-dic |
 | D2 | Sonido: revisar que cada acción importante tenga su efecto y que la música no se corte | Pendiente | 1-dic |
-| D3 | Textos de la interfaz: exportar con `tools/textos_ui.py` y corregir erratas, tuteo y frases largas | Pendiente | 1-dic |
+| D3 | Textos de la interfaz: sin plurales entre paréntesis (`Tema.cuantos`); revisión de los 378 textos sin otras erratas a la vista | En PR #44 | 1-dic |
 
 ## E. Calidad
 | # | Qué | Estado | Fecha |
@@ -55,6 +58,9 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 
 ## F. Solo el dueño (no se hace aquí; ver `docs/PENDIENTES_USUARIO.md`)
 U1 y V2 (probar en un teléfono real), U3 (dos reglas de diseño), U4 (abogado), U5 (Metro S.A.), U6 (licencias del arte), U7 (arte con cupo), U8 (rama por defecto), U9 (monetización), U10 (Play, testers, keystore), E6 a E11 (PC real, firma, editor, Steam, políticas de tiendas), texto oficial de los artículos 25 y 66 (`bcn.cl` responde 401 desde aquí) y los 229 proyectos públicos sin verificar que exigen leer la ficha primaria.
+
+## Bloqueo actual (1-dic-2026, 16:15 UTC)
+La fusión de mis PR desde esta sesión fue **denegada por el sistema de permisos** de Claude Code (no por GitHub). Los PR #37 a #41 tienen el CI en verde y no tienen conflictos ni comentarios; quedan en borrador hasta que el dueño los fusione o habilite ese permiso. No busqué otra vía.
 
 ## Reglas de trabajo de esta sesión
 - Un PR pequeño por tarea, con su prueba; se fusiona con el CI en verde, sin conflictos y sin comentarios pendientes. Los cambios de `sim/`, `data/` o guardado pasan antes por una revisión independiente.
