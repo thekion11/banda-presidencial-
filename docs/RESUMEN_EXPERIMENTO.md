@@ -55,6 +55,33 @@ Ordenó cinco colas de trabajo (ver los mensajes en las sesiones) con foco en co
 - **Pendiente del dueño:** Art. 25, Art. 66 y Art. 19 N° 21 sin verificar contra el texto oficial (solo hay una transcripción); keystore, licencias, firma; métricas con consentimiento (sin diseño); Congreso por geografía (D24, esperar); proyectos reales sin verificar (`VERIFICACION_PROYECTOS.md`, `data/` congelado salvo autorización); D14, D2/D16 y el resto de `DECISIONES_PENDIENTES.md`.
 - **Cuidados aprendidos:** correr TODA la suite tras tocar el guardado o los datos; `godot --headless --import` tras traer clases nuevas de `main`; no empujar a `main` por cada commit (cada push cancela la CI en curso); pruebas de oro: regenerar solo con el motivo escrito; una autorización de `data/` debe venir directa del usuario en la sesión.
 
+## Estado de la sesión de diseño visual (cierre del 30-nov / 1-dic-2026)
+- **Quién:** sesión «Diseño visual» (game/, escenografía, animaciones, pruebas de interfaz y videos). Coordinadora: «Mejora continua de sesiones».
+- **Flujo de entrega:** rama local `para-main` que sigue a `main`; antes de cada push, `godot --headless --import` y las pruebas de interfaz que toca el cambio. Después `git fetch && git merge origin/main`, push a `main` con avance rápido (fast-forward) y a la rama `ccr-d93c03f2-ag1f7o`, en lotes de máximo uno cada ~30 min, salvo pedido directo del usuario.
+- **Hecho del 27 al 30-nov, todo en `main`:**
+  - **Gabinete:** ficha del puesto como ventana y alias con guiño y retrato caricaturesco (DECISIONES §BN). Transición después de la elección: la ficha vuela al puesto y aparece la foto «Tu gabinete jura».
+  - **Elección presidencial:** recuento animado región por región y sello.
+  - **Agenda y baúl:** agenda por etapas, baúl de balas de plata (desde el que se presenta un proyecto), fondos a ministerios con los refuerzos en una fila. Ahorro de movimientos con rayos.
+  - **Cabecera y resumen semanal:** píldora de la luna de miel en la línea de la fecha y rebote del piso ideológico. El resumen semanal muestra el valor de partida («100 → 98»).
+  - **Escenas de TV:** debate, entrevista y franja en TV, con caras ilustradas, cronómetro y reacciones del público.
+  - **Noche electoral de mitad de mandato (PR-19):** con Servel y el motor de Leyes+ahorro, en las dos vueltas. Va antes del resumen de la semana; el recuento no contradice las cifras; el sello está en la caja de cifras; en la segunda vuelta el mapa atenúa las regiones que ya no están en juego. Diseño en `ELECCIONES_INTERMEDIAS.md`.
+  - **Gráfico del mandato:** años y marca de la elección.
+  - **Eventos con decisión:** «Qué implica cada opción», con flechas de dirección, sin cifras.
+  - **Línea de la carta elegida:** sin «Corrector: sin observaciones» y sin el número de boletín.
+  - **Ícono propio del capital político:** una columna, en el chip superior, el baúl y la agenda (decisión del usuario).
+  - **Avisos legales:** el aviso completo en el menú y los créditos; en la partida, notas al pie (decisión del usuario). Prueba: `test_avisos_legales`.
+  - **Arreglos:** el pellizco del mapa ya no llama a un mapa liberado, la insignia EN VIVO no tapa la cabecera y la votación del Congreso no muestra cifras contradictorias.
+  - **Margen de líneas:** `pantalla_dia` en 418 y `barras` en 395. Componentes nuevos: `CabeceraGobierno`, `LineaCarta`, `IntermediasUI`.
+- **Pruebas nuevas o ampliadas:**
+  - nuevas: `test_intermedias_ui` (simulado y motor real, dos vueltas, 390×844 y 360×640, letra ×1 y ×1,5, con y sin animaciones) y `test_avisos_legales`;
+  - ampliadas: `test_veracidad` (baúl, gráfico, telón, ícono del capital, escenas de TV), `test_mapa_zoom` y `recorrido_ui` (paso de la noche electoral).
+- **Videos (se regeneran con Movie Maker; los MP4 no se suben al repositorio):** `tests/grabar_animaciones.gd` (animaciones nuevas), `tests/grabar_animaciones_2.gd` (lo que faltó en el primero) y `tests/grabar_intermedias.gd` (noche electoral con las dos vueltas). Cómo correrlos: en la cabecera de cada archivo.
+- **Sin trabajo abierto de la sesión visual.**
+- **Pendiente:**
+  - frase y biografía de los candidatos a ministro en su ficha: los datos ya existen en `ministros.json` y falta mostrarlos;
+  - informe nuevo del teléfono para confirmar los fps tras las mejoras (el último dio 34 de mínimo);
+  - efecto regional de los gobernadores sobre las obras: hoy es nacional, ±2 de riesgo, porque las obras no tienen modificador por región.
+
 ## Pendiente del usuario (no decidido por ninguna sesión)
 Ver `docs/DECISIONES_PENDIENTES.md` (D1 a D16, U4 a U10) y `docs/PENDIENTES_USUARIO.md`. Lo más importante:
 1. **Duración de la partida** (semanas silenciosas, turno = mes o capítulos de 20 minutos).
