@@ -32,7 +32,7 @@ Publicación en pausa por decisión del usuario. Esta lista no es asesoría lega
 
 ## 6. Texto de la ficha
 - Corregido el 26-nov: ya no dice «un turno por sesión de 3 a 8 minutos» (`docs/GOOGLE_PLAY.md`). Revisar que no prometa funciones que no estén (por ejemplo «cinco corredores» frente a lo que hoy se juega) y que declare «ficción y sátira».
-- Capturas: deben mostrar la app real (reglas de metadatos de Play); las de `docs/tienda/` son de la maqueta y hay que regenerarlas desde el juego.
+- Capturas: deben mostrar la app real (reglas de metadatos de Play). **Resuelto el 1-dic-2026:** las de `docs/tienda/` se regeneran desde el juego con `tools/tienda_capturas.py` (ver `docs/GOOGLE_PLAY.md`). El gráfico de funciones (1024×500) sigue siendo el anterior.
 
 ## 7. Auditoría de `export_presets.cfg` y del APK (26-nov-2026)
 Hecha con `tools/auditar_apk.py` sobre el APK de depuración local del 24-nov (plantilla anterior a la actual del CI: **repetirla sobre el APK que genere el CI**, ahora automática y no bloqueante en `android.yml`; el resultado queda en el registro del trabajo).
