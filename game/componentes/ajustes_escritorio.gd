@@ -116,3 +116,25 @@ static func borrar_partida() -> int:
 ## Abre la carpeta donde el juego guarda sus datos en el explorador del sistema.
 static func abrir_carpeta_de_guardados() -> void:
 	OS.shell_open(ProjectSettings.globalize_path("user://"))
+
+
+## Avisa si ya hay otra ventana del juego abierta con el mismo guardado (el portable y el instalado, o dos ventanas): las dos se pisarían la partida.
+## Deja en user://instancia.lock el número de proceso propio; un número de un proceso que ya no existe no cuenta. Solo en escritorio y con ventana.
+static func otra_instancia() -> bool:
+	if not Disposicion.escritorio or DisplayServer.get_name() == "headless":
+		return false
+	var ruta := prefijo + "instancia.lock"
+	var otra := false
+	if FileAccess.file_exists(ruta):
+		otra = bloqueo_ajeno(FileAccess.get_file_as_string(ruta), OS.get_process_id(), OS.is_process_running)
+	if not otra:
+		var f := FileAccess.open(ruta, FileAccess.WRITE)
+		if f != null:
+			f.store_string(str(OS.get_process_id()))
+	return otra
+
+
+## ¿El contenido del archivo de bloqueo es el de otro proceso que sigue vivo? (función pura: `esta_vivo` recibe el número de proceso.)
+static func bloqueo_ajeno(texto: String, propio: int, esta_vivo: Callable) -> bool:
+	var pid := int(texto.strip_edges())
+	return pid > 0 and pid != propio and bool(esta_vivo.call(pid))

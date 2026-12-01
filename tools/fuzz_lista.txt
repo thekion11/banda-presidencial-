@@ -1,0 +1,34 @@
+# Fuzzers del núcleo y de la interfaz: una línea por fuzz (ruta y argumentos). Los leen .github/workflows/ci.yml y tools/run_all_tests.sh, así el script local
+# corre lo mismo que el CI. Un fuzz nuevo entra aquí y en los dos sitios a la vez.
+tests/fuzz_acciones.gd -- 60 7000
+tests/fuzz_carrera.gd -- 4 700
+tests/fuzz_instantanea.gd -- 100 31
+tests/fuzz_propiedades.gd -- 1 800
+tests/fuzz_flujo_ui.gd -- 9 2100
+tests/fuzz_congreso.gd -- 1500 12
+tests/fuzz_calendario.gd -- 12 1500
+tests/fuzz_guardado.gd -- 300 77
+tests/fuzz_obras.gd -- 6 2600
+tests/fuzz_coalicion.gd -- 5 1700
+tests/fuzz_ultima_config.gd -- 300 5
+tests/fuzz_semillas_extremas.gd
+tests/fuzz_mono.gd -- 500 4100
+tests/fuzz_toque_real.gd -- 60 9100
+tests/fuzz_plan_cartas.gd -- 10 6100 60
+tests/fuzz_zoom_mapa.gd -- 100 9500
+tests/fuzz_voto_regional.gd -- 300 16 8800
+tests/fuzz_ahorro.gd -- 8 7700 60
+tests/fuzz_tablero_gabinete.gd -- 2 30 3300
+tests/fuzz_agenda.gd -- 9 5500 60
+tests/fuzz_congreso_ui.gd -- 3 40 2600
+tests/fuzz_balas_presupuesto.gd -- 9 3700 80
+tests/fuzz_ruido_eleccion.gd -- 12 6600
+tests/fuzz_transicion.gd
+tests/fuzz_carga_mixta.gd -- 8 9200 200
+tests/fuzz_partida_completa.gd -- 8100 1
+tests/fuzz_piso_luna.gd -- 8 4400 40
+tests/fuzz_ui_total.gd -- 600 7300
+tests/fuzz_intermedias.gd -- 24 8800
+tests/fuzz_partido_antiguo.gd -- 40 9100
+tests/fuzz_decisiones.gd
+tests/fuzz_grafo.gd

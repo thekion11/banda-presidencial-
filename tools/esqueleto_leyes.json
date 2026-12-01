@@ -544,6 +544,7 @@
 "/economia/efectos/aprobacion/crecimiento": "num",
 "/economia/efectos/aprobacion/desempleo": "num",
 "/economia/efectos/aprobacion/inflacion": "num",
+"/economia/efectos/cada_semanas": "num",
 "/economia/efectos/fiscal": "dic",
 "/economia/efectos/fiscal/cobre": "num",
 "/economia/efectos/fiscal/crecimiento": "num",

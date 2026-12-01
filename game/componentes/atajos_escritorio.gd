@@ -20,5 +20,6 @@ static func accion(ev: InputEvent) -> String:
 
 
 static func alternar_pantalla_completa() -> void:
-	var completa := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if completa else DisplayServer.WINDOW_MODE_FULLSCREEN)
+	var completa := AjustesEscritorio.modo_actual() == AjustesEscritorio.MODO_COMPLETA  # también la pantalla completa exclusiva
+	AjustesEscritorio.poner_modo(AjustesEscritorio.MODO_VENTANA if completa else AjustesEscritorio.MODO_COMPLETA)
+	AjustesEscritorio.guardar()  # la próxima vez el juego abre como se quedó
