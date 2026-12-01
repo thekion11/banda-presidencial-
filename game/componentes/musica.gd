@@ -51,7 +51,8 @@ static func atenuar(on: bool) -> void:
 	atenuada = on
 	var i := AudioServer.get_bus_index(BUS)
 	if i >= 0:
-		AudioServer.set_bus_volume_db(i, ATENUACION if on else 0.0)
+		var base := AjustesEscritorio.db(AjustesEscritorio.musica) if Disposicion.escritorio else 0.0  # el volumen elegido en Ajustes (Windows)
+		AudioServer.set_bus_volume_db(i, base + (ATENUACION if on else 0.0))
 
 
 static func _activa() -> bool:
