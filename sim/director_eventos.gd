@@ -49,7 +49,8 @@ func reconstruir() -> void:
 		if evt.is_empty():
 			continue
 		var sem := int(oc[id])
-		_ultima = maxi(_ultima, sem)
+		if not es_menor(evt):
+			_ultima = maxi(_ultima, sem)
 		_ult_fam[String(evt.get("familia", ""))] = maxi(int(_ult_fam.get(String(evt.get("familia", "")), -1000)), sem)
 		if evt.has("opciones"):
 			_ult_dec = maxi(_ult_dec, sem)
@@ -97,6 +98,16 @@ func _peso_efectivo(evt: Dictionary, cfg: Dictionary, mes: int) -> float:
 
 
 var _ultima: int = -1000  # semana del último evento ocurrido (se actualiza en aplicar_evento; con lo ocurrido vacío no vale)
+
+
+func es_menor(evt: Dictionary) -> bool:
+	## Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
+	if evt["tipo"] != "aleatorio_semilla" or evt.has("opciones") or evt["votacion"] != null:
+		return false
+	var suma := 0.0
+	for ef in evt["efectos_base"]:
+		suma += absf(float(ef["delta"]))
+	return suma <= float(m.catalogo_leyes["director_eventos"]["umbral_menor"])
 
 
 func _silencio(ahora: int) -> int:
@@ -201,7 +212,8 @@ func registrar(evt: Dictionary, ahora: int) -> void:
 	_sincronizar()
 	m.estado.eventos_ocurridos[String(evt["id"])] = ahora
 	_n_visto = m.estado.eventos_ocurridos.size()
-	_ultima = ahora
+	if not es_menor(evt):  # un aviso breve no interrumpe el silencio: el reloj cuenta las semanas sin un evento de pantalla completa
+		_ultima = ahora
 	_ult_fam[String(evt.get("familia", ""))] = ahora
 	if evt.has("opciones"):
 		_ult_dec = ahora

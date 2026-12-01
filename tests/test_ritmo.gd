@@ -87,9 +87,8 @@ func _init() -> void:
 	_check(dec_mand >= 25.0 and dec_mand <= 70.0, "decisiones por mandato entre 25 y 70 (%.0f)" % dec_mand)
 	_check(vistos.size() >= 40, "variedad: al menos 40 eventos distintos (%d)" % vistos.size())
 	print("silencio máximo %d semanas · máximo de decisiones en 52 semanas %d" % [max_silencio, max_dec_anio])
-	# Tope 14 (antes 12): medido el 1-dic-2026 con 30 semillas, 4 de 27 mandatos tienen algún silencio de 10 o más semanas tanto antes como después del paquete de
-	# eventos de diciembre (máximos 12 y 13); el 12 anterior era justo el máximo de la muestra de 6 semillas. docs/DECISIONES.md §CI.
-	_check(max_silencio <= 14, "sin silencios largos (%d semanas)" % max_silencio)
+	# Tope 12: los avisos menores ya no reinician el reloj de silencio del director (docs/DECISIONES.md §CJ); con 30 semillas el máximo medido es 9.
+	_check(max_silencio <= 12, "sin silencios largos (%d semanas)" % max_silencio)
 	_check(max_dec_anio <= int(cfg["decisiones_max_anio"]) + 1, "tope anual de decisiones (%d)" % max_dec_anio)
 	print("test_ritmo: ", "OK" if _fallos == 0 else "FALLO")
 	quit(1 if _fallos > 0 else 0)
