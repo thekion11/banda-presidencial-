@@ -1,0 +1,46 @@
+name: Windows (prueba de escritorio)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['game/**', 'sim/**', 'data/**', 'project.godot', 'export_presets.cfg', '.github/workflows/windows.yml']
+
+  pull_request:
+    paths: ['export_presets.cfg', '.github/workflows/windows.yml']
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GODOT_VERSION: "4.7.2-stable"
+      GODOT_TPL: "4.7.2.stable"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Godot y plantillas de exportación
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl -fsSL -o tpl.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_TPL}
+          unzip -q tpl.tpz -d tpl && cp -r tpl/templates/* ~/.local/share/godot/export_templates/${GODOT_TPL}/
+      - name: Exportar para Windows (un solo .exe con los datos adentro)
+        run: |
+          mkdir -p build/windows
+          python3 tools/generar_version.py
+          godot --headless --import --path . || true
+          godot --headless --path . --export-release "Windows" build/windows/presidente-de-chile.exe
+          ls -l build/windows
+          test -s build/windows/presidente-de-chile.exe
+      - name: Empaquetar
+        run: cd build/windows && zip -q ../presidente-windows.zip presidente-de-chile.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: presidente-windows
+          retention-days: 30
+          if-no-files-found: error
+          path: build/presidente-windows.zip
