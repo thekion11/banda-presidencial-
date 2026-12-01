@@ -1,0 +1,55 @@
+class_name PanelPausa
+extends RefCounted
+## Menú de pausa de la versión de escritorio (solo Windows; E5 de docs/PENDIENTES_USUARIO.md): Continuar, Opciones, Guardar y volver al menú, y Salir del juego.
+## Se abre con Esc cuando el día está a la vista y nada lo tapa. Esc de nuevo (o «Continuar») lo cierra. En el teléfono no existe: allí Atrás pide un segundo toque.
+
+
+static func crear(al_opciones: Callable, al_menu: Callable, al_salir: Callable) -> Control:
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.set_meta("pausa", true)
+	var velo := ColorRect.new()
+	velo.color = Color(0, 0, 0, 0.74)
+	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(velo)
+	var cerrar := func() -> void: raiz.queue_free()
+	raiz.set_meta("atras", cerrar)  # Esc o Atrás cierran la pausa
+	var caja := Tema.caja(Tema.OCEANO, 22, Color("#4C84AE"), 2)
+	caja.shadow_size = 28
+	caja.shadow_color = Color(0, 0, 0, 0.55)
+	for lado in ["left", "right"]:
+		caja.set("content_margin_" + lado, 26.0)
+	caja.content_margin_top = 22.0
+	caja.content_margin_bottom = 22.0
+	var hoja := PanelContainer.new()
+	hoja.add_theme_stylebox_override("panel", caja)
+	hoja.set_anchors_preset(Control.PRESET_CENTER)
+	hoja.offset_left = -210.0
+	hoja.offset_right = 210.0
+	hoja.offset_top = -168.0
+	hoja.offset_bottom = 168.0
+	raiz.add_child(hoja)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	hoja.add_child(v)
+	v.add_child(Tema.etiqueta("PAUSA", 11, Tema.ORO, true))
+	v.add_child(Tema.etiqueta("Tu partida se guarda sola", 13, Tema.TEXTO_SUAVE))
+	var seguir := Barras.boton_jugar()
+	seguir.text = "Continuar"
+	seguir.custom_minimum_size = Vector2(0, 52)
+	seguir.pressed.connect(cerrar)
+	v.add_child(seguir)
+	var opciones := Tema.boton("Opciones", Tema.PANEL, Tema.TEXTO, 15, 50)
+	opciones.pressed.connect(func() -> void: al_opciones.call(raiz))
+	v.add_child(opciones)
+	var menu := Tema.boton("Guardar y volver al menú", Tema.PANEL, Tema.TEXTO, 15, 50)
+	menu.pressed.connect(func() -> void:
+		raiz.queue_free()
+		al_menu.call())
+	v.add_child(menu)
+	var salir := Tema.boton("Guardar y salir del juego", Tema.PANEL, Tema.TEXTO, 15, 50)
+	salir.pressed.connect(func() -> void:
+		raiz.queue_free()
+		al_salir.call())
+	v.add_child(salir)
+	return raiz
