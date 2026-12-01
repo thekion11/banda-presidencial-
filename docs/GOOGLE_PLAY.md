@@ -64,6 +64,7 @@ Pendiente: capturas de tableta (opcional) y un video corto (YouTube) si se quier
 - **Clasificación de contenido (IARC):** sin violencia, sin apuestas, sin compras. Tema: política (sátira). Responder el cuestionario con cuidado en "contenido político".
 - **Política de contenido político:** la app no sugiere votar por candidatos reales ni difunde información electoral engañosa. Las menciones a políticos reales, si las hubiera, son con alias satíricos (decisión abierta del Documento Maestro: nombres definitivos).
 - **Contenido generado por IA:** las ilustraciones de las cartas se generaron con IA. Declararlo donde Play lo pida (ver `docs/DATOS.md`).
+- **Aviso (1-dic-2026):** el dueño decidió monetizar con videos voluntarios con recompensa (`docs/DECISIONES.md` §CK). Mientras la recompensa siga apagada y no haya SDK de anuncios, lo de abajo es cierto. **El día que se integre un SDK de anuncios, estas respuestas cambian** (Internet, identificador de publicidad, datos compartidos con el proveedor) y hay que declarar «Contiene anuncios».
 - **Seguridad de los datos** (formulario de Play Console; respuestas propuestas):
   - ¿La app recopila o comparte alguno de los tipos de datos requeridos? **No.**
   - ¿Todos los datos del usuario se cifran en tránsito? **No aplica** (no se transmite nada).

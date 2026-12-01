@@ -549,6 +549,16 @@
     "penal_efecto_rechazada": 0.10,
     "tope_bono_efecto": 0.3
   },
+  "recompensa_video": {
+    "nota": "D30 (1-dic-2026, decisión del usuario: «lo de monetizar seria con anuncios pero que sea voluntario. ejemplo que suba la aprobacion 0.3% por cada video»; «dale hazlo»). Recompensa voluntaria por ver un video: delta_aprobacion puntos de aprobación nacional por video, con tope max_por_semana por semana de juego y max_por_periodo por periodo según la etapa (sin clave = no se ofrece en esa etapa). activo=false la deja apagada: la interfaz no la ofrece y el motor la rechaza; se enciende cuando exista un proveedor real de anuncios (docs/DECISIONES.md §CK). Cifras ilustrativas de balance.",
+    "activo": false,
+    "delta_aprobacion": 0.3,
+    "max_por_semana": 1,
+    "max_por_periodo": {
+      "campana": 3,
+      "gobierno": 20
+    }
+  },
   "balas_plata": {
     "nota": "PR-17 / D21 (27-nov-2026, pedido literal del usuario: «falta poder usar las balas de plata»). Reserva aparte de la mano: recursos extraordinarios de un solo uso por mandato, que cuestan CAPITAL (no movimientos), con condiciones de disponibilidad por tipo y riesgo propio. usos_max: tope de balas por mandato (cada tipo una vez); usos_iniciales: disponibles al comenzar el gobierno; anio_uso_extra: desde ese año de gobierno se habilitan todos los usos hasta usos_max; enfriamiento_semanas: espera mínima entre dos balas; semanas_reciente: ventana de «evento reciente»; ratio_reducida_min: versión reducida cuando falta capital (fracción del costo y de los efectos). Riesgo: prob = clamp(prob_base + peso*(centro - valor del indicador), min, max) (sube cuando el indicador está bajo el centro). Cifras ilustrativas de balance.",
     "usos_max": 4,
