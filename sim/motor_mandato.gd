@@ -179,6 +179,15 @@ func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 	e.decisiones.clear()
 	e.semanas_en_crisis = 0
 	e.legado_evaluado.clear()
+	for p in e.proyectos_ley + e.agenda:  # el trámite legislativo muere con el periodo: la ley puede volver a presentarse en otro gobierno
+		e.cartas_ejecutadas.erase(String(p["carta_id"]))
+	e.proyectos_ley.clear()
+	e.agenda.clear()
+	e.presupuesto = {}  # los extras y sus esperas se medían en semanas del periodo cerrado
+	e.pendientes.clear()  # las consecuencias programadas eran del periodo cerrado
+	for st in e.sectra.values():  # un estudio o una obra de SECTRA en curso termina al empezar el periodo (su plazo era del calendario anterior)
+		if int(st["hasta"]) > 0:
+			st["hasta"] = e.dia_actual
 	e.intermedias.clear()  # los gobernadores de un periodo no pesan en el siguiente (V3): sin elección nueva no hay ajuste regional ni noche electoral repetida
 	if etapa == "campana":  # el ahorro de movimientos se conserva al cambiar de periodo (BL)  # nueva campaña: la aprobación vuelve a la base del partido, con parte de lo ganado antes
 		var base := float(e.partido["indicadores_iniciales"]["aprobacion"]) + float(nivel()["aprobacion_inicial"])
