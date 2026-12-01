@@ -128,6 +128,8 @@ func _ready() -> void:
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
 		Movimiento.presion(n)
+		if Disposicion.escritorio:  # Windows: el cursor se vuelve mano sobre todo lo que se puede pulsar
+			(n as BaseButton).mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 
 func _cambiar(p: Control) -> void:
@@ -373,6 +375,8 @@ func atras() -> void:
 		var dia := _pantalla as PantallaDia
 		if dia._zona_panel.visible:
 			dia._abrir_panel("mapa")
+		elif Disposicion.escritorio:  # Windows: Esc abre el menú de pausa (PanelPausa) en vez de pedir un segundo Atrás
+			_abrir_pausa(dia)
 		elif _confirmar_atras("Pulsa Atrás otra vez para ir al menú. Tu partida se guarda sola."):
 			guardar()
 			mostrar_menu()
@@ -381,6 +385,17 @@ func atras() -> void:
 			get_tree().quit()
 	elif _pantalla != null:
 		mostrar_menu()
+
+
+func _abrir_pausa(dia: PantallaDia) -> void:
+	dia._capa.add_child(PanelPausa.crear(
+		func(raiz: Control) -> void: raiz.add_child(PantallaAjustes.new()),  # Opciones: Ajustes encima de la pausa
+		func() -> void:
+			guardar()
+			mostrar_menu(),
+		func() -> void:
+			guardar()
+			get_tree().quit()))
 
 
 func _confirmar_atras(aviso: String) -> bool:

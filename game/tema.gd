@@ -390,6 +390,11 @@ static func dec(x: float, decimales: int = 1) -> String:
 	return (("%." + str(decimales) + "f") % x).replace(".", ",")
 
 
+static func cuantos(n: int, singular: String, plural: String) -> String:
+	## «1 carta», «3 cartas»: concuerda el número con el sustantivo (sin «carta(s)»).
+	return "%d %s" % [n, singular if n == 1 else plural]
+
+
 static func pct(v: float) -> String:
 	return "%d %%" % roundi(v)
 
