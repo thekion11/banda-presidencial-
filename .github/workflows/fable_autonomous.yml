@@ -1,7 +1,8 @@
 name: Fable 5.2 Autonomous Game Dev
 on:
-  schedule:
-    - cron: '0 */6 * * *'   # cada 6 horas
+  # Programación apagada: requiere el secreto ANTHROPIC_API_KEY (API de pago). Para activarla, descomenta:
+  # schedule:
+  #   - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
