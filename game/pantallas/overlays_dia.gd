@@ -225,6 +225,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cuerpo.add_child(_centrada(descripcion_limpia(String(ev["titulo"]), String(ev["descripcion"])), 13, Tema.TEXTO_SUAVE))
 			if ef != null and not ef.is_empty() and decide:
 				cuerpo.add_child(_fila_efectos(ef))
+			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección
+				cuerpo.add_child(InformeEconomico.crear(ev["informe"]))
 			if decide and not ev.has("escena") and not String(ev.get("id", "")).contains("franja"):
 				cuerpo.add_child(impacto_opciones(ev["opciones"]))  # qué implica cada opción: no se elige a ciegas
 		else:

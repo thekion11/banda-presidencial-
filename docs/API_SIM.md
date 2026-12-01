@@ -147,6 +147,17 @@
 - `mult_carta(carta: Dictionary) -> float` — Multiplicador del efecto de una carta de gobierno: un aliado satisfecho potencia las cartas de las categorías que pide;
 - `amanecer() -> void` — Cada turno de gobierno: la satisfacción converge a su objetivo y se aplican cohesión, votos y movimientos internos.
 
+## `MotorEconomia` (`sim/motor_economia.gd`)
+
+- `valor(id: String) -> float` — Valor actual de un indicador económico (ids en leyes.json › economia › indicadores).
+- `choque_evento(evento_id: String) -> void` — Un evento con efecto económico (leyes.json › economia › eventos) mueve los indicadores una vez, al ocurrir.
+- `carta_jugada(categoria: String, escala: float = 1.0) -> void` — Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
+- `amanecer() -> void` — Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
+- `toca_informe() -> bool` — ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
+- `proyeccion(id: String) -> Dictionary` — Rango proyectado a un año para un indicador: el valor esperado por la vuelta a la media, más y menos su banda. {min, max}.
+- `informe() -> Dictionary` — Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,
+- `evento_informe() -> Dictionary` — Si esta semana toca informe, el aviso que acompaña a los eventos de la semana (no entra al catálogo ni al reloj del director); si no, {}.
+
 ## `MotorEfectos` (`sim/motor_efectos.gd`)
 
 - `configurar(p_estado: EstadoSimulacion, p_leyes: Dictionary, p_regiones: Regiones) -> void` — Enlaza el estado, las leyes y las regiones y fija los límites y parámetros de los efectos.

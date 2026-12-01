@@ -27,6 +27,7 @@ var movimientos := MotorMovimientos.new(self)
 var agenda := MotorAgenda.new(self)
 var intermedias := MotorIntermedias.new(self)  # elecciones regionales y municipales de mitad de mandato (PR-19)
 var balas := MotorBalas.new(self)
+var economia := MotorEconomia.new(self)  # crecimiento, inflación y desempleo (§CL)
 var recompensa := MotorRecompensa.new(self)  # recompensa voluntaria por video (D30)
 var presupuesto := MotorPresupuesto.new(self)
 var eventos := MotorEventos.new(self)
@@ -114,6 +115,7 @@ func terminar_turno() -> Array[Dictionary]:
 # ---------------------------------------------------------------- Paso 1
 func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la dinámica semanal de los indicadores (ancla de aprobación, desgaste, regeneraciones).
 	movimientos.amanecer()  # el ahorro de la semana anterior queda en pa_actual; fijar_movimientos le suma el ingreso
+	economia.amanecer()
 	if estado.etapa == "campana":
 		regiones.revertir_a_base(estado, float(catalogo_leyes["campana"]["reversion_semanal"]))
 	if estado.etapa != "gobierno":

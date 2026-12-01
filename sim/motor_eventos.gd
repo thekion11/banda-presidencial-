@@ -96,6 +96,9 @@ func procesar_semana() -> Array[Dictionary]:
 	var elegido := director.elegir_evento(grupo)
 	if not elegido.is_empty():
 		ocurridos.append(aplicar_evento(elegido))
+	var inf := _m.economia.evento_informe()  # informe trimestral de la economía (§CL): un aviso más de la semana, fuera del catálogo
+	if not inf.is_empty():
+		ocurridos.append(inf)
 	return ocurridos
 
 
@@ -167,6 +170,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	## Aplica un evento (efectos, votación y TC si los tiene), lo registra y desbloquea cartas ligadas; devuelve lo que muestra la interfaz.
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var res := {"id": evt["id"], "titulo": evt["titulo"], "descripcion": evt["descripcion"], "hora": evt["hora_etiqueta"], "votacion": null, "efectos": evt["efectos_base"]}
+	_m.economia.choque_evento(String(evt["id"]))
 	if evt.has("opciones") and (evt["opciones"] as Array).any(func(o: Dictionary) -> bool: return o.has("congreso")):
 		res["descripcion"] = "%s Con tu bancada y tus aliados, tu postura prospera con un %d %% de probabilidad." % [String(evt["descripcion"]), roundi(100.0 * prob_bloqueo())]
 	if evt.has("escena"):
