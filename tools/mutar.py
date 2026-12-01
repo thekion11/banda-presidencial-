@@ -16,7 +16,11 @@ GODOT = sys.argv[1] if len(sys.argv) > 1 else "godot"
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 30
 random.seed(int(sys.argv[3]) if len(sys.argv) > 3 else 1)
 PRUEBAS = ["test_prueba_oro_4_semanas", "test_prueba_oro_30_dias", "test_prueba_oro_completa", "test_unidades_sim", "test_rechazos_legales", "test_puntaje_tc",
-           "test_finales_limite", "test_congreso_invariantes", "test_coalicion", "test_delegacion", "test_movimientos", "test_gabinete"]
+           "test_finales_limite", "test_congreso_invariantes", "test_coalicion", "test_delegacion", "test_movimientos", "test_gabinete",
+           # pruebas propias de cada subsistema: sin ellas, un mutante de balas, presupuesto, agenda, grafo, intermedias, carrera o director sobrevivía solo porque nadie lo miraba
+           "test_balas_plata", "test_balas_bordes", "test_presupuesto_ministerial", "test_agenda_legislativa", "test_agenda_limites", "test_grafo", "test_metro_lineas",
+           "test_intermedias", "test_gobernadores_obras", "test_carrera", "test_director_invariantes", "test_decisiones", "test_piso_ideologico", "test_luna_de_miel",
+           "test_cerrar_motor", "test_determinismo"]
 OPS = [(" >= ", " > "), (" > ", " >= "), (" <= ", " < "), (" < ", " <= "), (" == ", " != "), (" and ", " or "), (" + ", " - "), (" - ", " + ")]
 
 

@@ -148,5 +148,5 @@ Contexto: Windows pasó a ser segunda plataforma (`docs/DECISIONES.md` §CE) y s
 | E12 | **Opción «tamaño de interfaz» en Ajustes** | La ampliación automática en ventanas chicas está hecha (`Disposicion.base`); la opción manual no | Solo si hace falta tras E6 |
 | E13 | **Animaciones de las pantallas horizontales** | Pasan `test_animaciones_completas`, `test_movimiento`, `test_segundo_plano` y `test_ciclo_vida`; se corrigió la entrada de las cartas. No se revisaron a ojo las de cada pantalla horizontal | Revisión visual en el PC |
 | E14 | **Tarea diaria autónoma**: primera ejecución 1-dic-2026 03:23 (Chile) | No se sabe si la sesión automática podrá fusionar con `gh api`; si no puede, dejará el PR en borrador | Usuario: mirar el resultado (notificación push); `docs/FABLE_AUTONOMO.md` |
-| E15 | **Atribución de la fuente del relieve** (Terrarium, AWS Terrain Tiles) | `docs/LICENCIAS.md` dice «Abierto: listar cada fuente» | Completar al cerrar licencias (U6) |
-| E16 | **PR #32 (formato horizontal)**: CI y fusión | Abierto en borrador; el CI corre sobre cada subida | Se fusiona cuando el CI esté en verde y el usuario lo confirme |
+| E15 | **Atribución de la fuente del relieve** (Terrarium, AWS Terrain Tiles) | `docs/LICENCIAS.md` ya nombra la fuente y los archivos (incluido `relieve_2x.png`) y lista las fuentes probables, marcadas sin verificar | Confirmar la lista contra la página oficial de atribución (U6) |
+| E16 | **PR #32 (formato horizontal)**: CI y fusión | **Hecho**: fusionado con el CI en verde, 1-dic-2026 | — |
