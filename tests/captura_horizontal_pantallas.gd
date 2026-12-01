@@ -71,6 +71,16 @@ func _correr() -> void:
 		if h is Control and h != dia._toast:
 			h.queue_free()
 	await process_frame
+	for h in dia._capa.get_children():
+		if h is Control and h != dia._toast:
+			h.queue_free()
+	await process_frame
+	_main.atras()
+	await _guardar("p_pausa", 1.0)
+	for h in dia._capa.get_children():
+		if h is Control and h != dia._toast:
+			h.queue_free()
+	await process_frame
 	_main.motor.estado.propuestas_abiertas.append("prop_metro_suroriente")
 	dia._refrescar()
 	dia._abrir_panel("comite")
