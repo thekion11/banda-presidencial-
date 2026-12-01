@@ -68,6 +68,11 @@ func _ready() -> void:
 	col.offset_right = -20
 	col.offset_top = 210
 	col.offset_bottom = -113
+	var horizontal := Disposicion.activa()  # escritorio: el titular y el botón a la izquierda; el resumen en su propia columna a la derecha
+	if horizontal:
+		col.anchor_right = 0.4
+		col.offset_right = -12
+		col.offset_top = 90
 	col.add_theme_constant_override("separation", 8)
 	add_child(col)
 	var titulos := {"fin_mandato": "Fin del mandato", "crisis": "Caída del gobierno", "derrota_electoral": "Derrota electoral"}
@@ -104,7 +109,11 @@ func _ready() -> void:
 	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
 	var bo := Tema.boton("Postularte a la reelección" if reelige else "Seguir tu carrera: pasar a la oposición", Tema.ROJO, Tema.TEXTO, 14, 48)
 	bo.pressed.connect(func() -> void: continuar.emit())
-	lista.add_child(bo)
+	var resumen: Control = null
+	if horizontal:
+		col.add_child(bo)
+	else:
+		lista.add_child(bo)
 	if not est.carrera.is_empty():
 		lista.add_child(FilasUI.titulo("Tu carrera política"))
 		for c in est.carrera:
@@ -157,7 +166,18 @@ func _ready() -> void:
 		v.add_child(Tema.etiqueta("Fuente: " + _fuente_texto(String(e.get("fuente", ""))), 10, Tema.TEXTO_SUAVE))
 		lista.add_child(FilasUI.tarjeta(v, Tema.PANEL))
 	lista.add_child(Tema.etiqueta("Huella de la partida (para reproducirla): " + est.calcular_huella().substr(0, 16), 10, Tema.TEXTO_SUAVE))
-	col.add_child(FilasUI.scroll(lista))
+	if horizontal:
+		var der := FilasUI.scroll(lista)
+		resumen = der
+		der.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		der.anchor_left = 0.4
+		der.offset_left = 12
+		der.offset_right = -20
+		der.offset_top = 40
+		der.offset_bottom = -113
+		add_child(der)
+	else:
+		col.add_child(FilasUI.scroll(lista))
 	Movimiento.escalonar(col, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.3, 0.04, 10)
 	var derrota := est.etapa == "derrota_electoral"
@@ -166,6 +186,8 @@ func _ready() -> void:
 	add_child(b)
 	if derrota:
 		col.offset_bottom = -163.0
+		if horizontal:
+			resumen.offset_bottom = -163.0  # la columna del resumen
 		var sec := Tema.boton("Volver al inicio", Color.TRANSPARENT, Tema.TEXTO, 13, 44)
 		for e in ["normal", "hover", "pressed", "focus"]:
 			sec.add_theme_stylebox_override(e, Tema.caja(Color(0, 0, 0, 0), 22, Color("#5D7A94"), 1))
