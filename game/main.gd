@@ -32,7 +32,7 @@ static func base_para(ventana: Vector2i) -> Vector2i:
 	## base fija de 390×844, keep_width solo crece hacia abajo, y un 16:9 (más ancho que 390:844) quedaba en 390×844
 	## achicado al 82 % con bandas a los lados, con la letra bajo el mínimo. Tablet y plegable abierto: 390×844 (keep).
 	if Disposicion.horizontal(ventana):
-		return Disposicion.BASE
+		return Disposicion.base(ventana)  # ventana chica: lienzo más pequeño, interfaz más grande
 	if ventana.x <= 0 or ventana.y <= 0 or float(ventana.x) / float(ventana.y) > 0.565:
 		return Vector2i(390, 844)
 	return Vector2i(390, roundi(390.0 * float(ventana.y) / float(ventana.x)))

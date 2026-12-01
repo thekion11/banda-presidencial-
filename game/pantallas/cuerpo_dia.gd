@@ -6,11 +6,12 @@ extends RefCounted
 
 
 const COLUMNA_H := 520  # ancho de la columna derecha en el formato horizontal
+const ALTO_COMPACTO := 700.0  # en horizontal, por debajo de este alto lógico la columna usa la disposición compacta (sin la fila «Tu mano», mano y Corrector más bajos)
 
 
 static func construir(d: PantallaDia) -> Control:
 	var horizontal := Disposicion.activa()  # escritorio ancho: el mapa ocupa todo el alto a la izquierda y la mano, el Corrector y los botones van en una columna a la derecha
-	var corto := Tema.pantalla_baja() and not horizontal  # teléfono bajo (360×640 → 390×693 lógicos): todo cabe y el botón principal queda en pantalla (en horizontal 720 de alto no es «bajo»)
+	var corto := (Tema.pantalla_baja() and not horizontal) or (horizontal and d.get_viewport_rect().size.y < ALTO_COMPACTO)  # teléfono bajo (360×640 → 390×693 lógicos) o ventana de escritorio chica: todo cabe y el botón principal queda en pantalla
 	var cuerpo := Control.new()
 	cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var vista: BoxContainer = HBoxContainer.new() if horizontal else VBoxContainer.new()

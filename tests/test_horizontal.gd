@@ -31,11 +31,16 @@ func _correr() -> void:
 	_check(Disposicion.horizontal(Vector2i(1280, 720)) and Disposicion.horizontal(Vector2i(2560, 1080)) and Disposicion.horizontal(Vector2i(1200, 1000)), "en Windows una ventana ancha es horizontal")
 	_check(not Disposicion.horizontal(Vector2i(450, 974)) and not Disposicion.horizontal(Vector2i(1000, 900)) and not Disposicion.horizontal(Vector2i(0, 0)), "una ventana vertical o casi cuadrada vuelve al formato de teléfono")
 	_check(M.aspecto_para(Vector2i(1920, 1080)) == Window.CONTENT_SCALE_ASPECT_EXPAND and M.base_para(Vector2i(1920, 1080)) == Disposicion.BASE, "el lienzo horizontal es 1280×720 y se expande")
+	var b720 := Disposicion.base(Vector2i(1280, 720))
+	var b768 := Disposicion.base(Vector2i(1366, 768))
+	_check(b720.y == 640 and b768.y == 668, "en una ventana chica el lienzo se reduce para ampliar la interfaz (720 -> %s, 768 -> %s)" % [b720, b768])
+	_check(1280.0 / float(b720.x) >= 1.1 and 720.0 / float(b720.y) >= 1.1, "a 1280×720 la interfaz se dibuja al menos un 10 %% más grande (escala %s)" % (720.0 / float(b720.y)))
+	_check(Disposicion.base(Vector2i(1920, 1080)) == Disposicion.BASE and Disposicion.base(Vector2i(3840, 2160)) == Disposicion.BASE and Disposicion.base(Vector2i(960, 540)).y == 640, "en pantallas grandes el lienzo es 1280×720 y nunca baja de 640 de alto")
 	_check(M.base_para(Vector2i(450, 974)) == Vector2i(390, 844) or M.base_para(Vector2i(450, 974)).x == 390, "la ventana vertical de escritorio usa el lienzo de teléfono")
 	# Pantalla del día en horizontal.
 	root.size = Vector2i(1280, 720)
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND  # en headless Main no fija el lienzo (las pruebas lo simulan): se hace aquí
-	root.content_scale_size = Disposicion.BASE
+	root.content_scale_size = Disposicion.base(Vector2i(1280, 720))
 	var main: Node = load("res://game/main.tscn").instantiate()
 	root.add_child(main)
 	await _cuadros(2)
@@ -49,7 +54,7 @@ func _correr() -> void:
 	main.mostrar_dia()
 	await _cuadros(4)
 	var dia: PantallaDia = main._pantalla
-	var lienzo := Rect2(Vector2.ZERO, Vector2(root.size))
+	var lienzo := Rect2(Vector2.ZERO, root.get_visible_rect().size)  # coordenadas lógicas (el lienzo ya no es la ventana en píxeles)
 	var mapa := dia._mapa.get_global_rect()
 	var mano := dia._mano.get_global_rect()
 	var boton := dia._btn_jugar.get_global_rect()
@@ -59,6 +64,22 @@ func _correr() -> void:
 	_check(lienzo.encloses(boton) and lienzo.encloses(mano), "mano y botón principal quedan dentro de la ventana")
 	_check(boton.size.y >= 44.0, "el botón principal mantiene la zona táctil de 44 px")
 	_check(not mano.intersects(boton.grow(-2.0)), "la mano no tapa el botón principal")
+	_check(boton.end.y <= dia._nav.get_global_rect().position.y + 1.0, "el botón principal no queda bajo la barra de navegación (%s / %s)" % [boton.end.y, dia._nav.get_global_rect().position.y])
+	for ventana in [Vector2i(1366, 768), Vector2i(960, 540), Vector2i(1920, 1080)]:  # alturas con y sin la disposición compacta
+		root.size = ventana
+		root.content_scale_size = Disposicion.base(ventana)
+		main.mostrar_dia()
+		await _cuadros(4)
+		var d2: PantallaDia = main._pantalla
+		var l2 := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+		var b2 := d2._btn_jugar.get_global_rect()
+		_check(l2.encloses(b2) and b2.end.y <= d2._nav.get_global_rect().position.y + 1.0 and b2.size.y >= 44.0, "con la ventana %s el botón principal cabe y no queda bajo la barra (%s)" % [ventana, b2])
+		_check(l2.encloses(d2._mano.get_global_rect()), "con la ventana %s la mano cabe en el lienzo" % ventana)
+	root.size = Vector2i(1280, 720)
+	root.content_scale_size = Disposicion.base(Vector2i(1280, 720))
+	main.mostrar_dia()
+	await _cuadros(4)
+	dia = main._pantalla
 	# Congreso: en horizontal las cámaras van a la izquierda y la tramitación a la derecha, sin pasar del ancho de lectura.
 	dia._abrir_panel("congreso")
 	await _cuadros(4)

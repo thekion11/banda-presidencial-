@@ -5,7 +5,9 @@ extends RefCounted
 ## 1-dic-2026, `docs/DECISIONES.md` §CF) y se activa cuando la ventana es al menos un 20 % más ancha que alta.
 ## Las pruebas fuerzan `escritorio` para ejercitar los dos formatos sin depender del sistema operativo.
 
-const BASE := Vector2i(1280, 720)  # lienzo lógico del formato horizontal (se expande si la ventana es más ancha o más alta)
+const BASE := Vector2i(1280, 720)  # lienzo lógico del formato horizontal en una pantalla grande (se expande si la ventana es más ancha o más alta)
+const ESCALA_COMODA := 1.15  # tamaño mínimo cómodo de la interfaz (píxeles de pantalla por píxel lógico): la versión vertical de 450×974 usa 1,15
+const ALTO_MINIMO := 640  # alto lógico mínimo: con menos, la pantalla del día no cabe
 const UMBRAL := 1.2  # relación ancho/alto desde la que la ventana se considera horizontal
 const MINIMO_VENTANA := Vector2i(360, 480)  # ventana mínima del escritorio (más angosta que alta, vuelve al formato vertical)
 
@@ -34,3 +36,10 @@ static func margen_lateral(pantalla: Control, ancho_ventana: float) -> float:
 	var nombre: String = pantalla.get_script().get_global_name() if pantalla.get_script() != null else ""
 	var ancho: float = float(ANCHOS.get(nombre, 0.0))
 	return maxf(0.0, (ancho_ventana - ancho) * 0.5) if ancho > 0.0 else 0.0
+
+
+## Lienzo lógico del formato horizontal para una ventana: en una ventana chica (720 o 768 de alto) se reduce el lienzo para que la interfaz salga más
+## grande (escala mínima ESCALA_COMODA, sin bajar de ALTO_MINIMO); en una grande (1080 o más) es BASE. Proporción 16:9; con EXPAND se ensancha a la ventana.
+static func base(ventana: Vector2i) -> Vector2i:
+	var alto := clampi(roundi(float(ventana.y) / ESCALA_COMODA), ALTO_MINIMO, BASE.y)
+	return Vector2i(roundi(float(alto) * 16.0 / 9.0), alto)
