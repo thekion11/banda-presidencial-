@@ -110,13 +110,13 @@ func _init() -> void:
 			if primero < 0:
 				primero = w
 			var inf: Dictionary = ev["informe"]
-			_check(String(ev["titulo"]) == String(cfg["titulo_informe"]) and not bool(ev["menor"]) and (ev["efectos"] as Array).is_empty() and String(ev["descripcion"]) == String(inf["comunicado"]), "el aviso del informe trae su título y su comunicado, sin efectos")
+			_check(String(ev["titulo"]) == String(cfg["titulo_informe"]) and not bool(ev["menor"]) and (ev["efectos"] as Array).is_empty() and String(ev["descripcion"]) == "%s %s" % [String(inf["comunicado"]), String(cfg["texto_ilustrativo"])] and String(ev["descripcion"]).contains("ilustrativas"), "el aviso del informe trae su título, su comunicado y el rótulo de cifras ilustrativas, sin efectos")
 			var t: Dictionary = inf["tasa"]
 			_check(["sube", "baja", "mantiene"].has(String(t["decision"])) and is_equal_approx(fmod(absf(float(t["cambio"])) + 0.0001, float(cfg["paso_tasa"])), 0.0001), "la decisión de tasa se comunica en múltiplos del paso (%s, %.2f)" % [t["decision"], float(t["cambio"])])
 			_check(String(inf["comunicado"]).begins_with(String(cfg["comunicados"]["tasa"][String(t["decision"])])), "el comunicado empieza con la decisión de tasa")
 		for id in suma:
 			suma[id] += m.economia.valor(id)
-	_check(informes == (207 - primero) / int(cfg["semanas_informe"]) + 1 and primero <= int(cfg["semanas_informe"]), "un informe cada %d semanas (%d en el mandato)" % [int(cfg["semanas_informe"]), informes])
+	_check(informes == 208 / int(cfg["semanas_informe"]) and primero < int(cfg["semanas_informe"]), "un informe cada %d semanas (%d en el mandato)" % [int(cfg["semanas_informe"]), informes])
 	_check((m.estado.economia["serie"] as Array).size() <= int(cfg["puntos_serie"]), "la serie guardada no pasa de %d puntos" % int(cfg["puntos_serie"]))
 	for ind in cfg["indicadores"]:
 		var media := float(suma[String(ind["id"])]) / 208.0
@@ -124,6 +124,9 @@ func _init() -> void:
 		var x := m.economia.valor(String(ind["id"]))
 		_check(x >= float(ind["min"]) and x <= float(ind["max"]), "%s dentro de sus límites al final" % ind["id"])
 	m.cerrar()
+	# 7b) Las cartas tienen costo: ninguna categoría mejora todo, y el gasto presiona la inflación.
+	_check(float(cfg["cartas"]["obras"]["inflacion"]) > 0.0 and float(cfg["cartas"]["hacienda"]["crecimiento"]) < 0.0, "obras presiona la inflación y el ajuste de hacienda frena el crecimiento")
+	_check(not (cfg["eventos"] as Dictionary).values().any(func(d: Dictionary) -> bool: return d.has("tasa")), "ningún evento mueve la tasa: la decide la regla y la comunica el informe")
 	# 8) El informe llega con los eventos de la semana y no entra al registro de eventos ocurridos.
 	m = AyudaV2.gobierno(datos, 9, [])
 	var visto := false

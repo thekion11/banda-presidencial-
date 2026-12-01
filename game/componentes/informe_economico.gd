@@ -1,7 +1,8 @@
 class_name InformeEconomico
 extends RefCounted
 ## Informe trimestral de la economía (docs/DECISIONES.md §CL): tabla con el valor de cada indicador, su cambio desde el informe anterior y la
-## proyección a un año; la inflación frente a su meta y su rango de tolerancia, con la serie de los últimos informes. Cifras ilustrativas.
+## proyección a un año; la inflación frente a su meta y su rango de tolerancia, con la serie de los últimos informes. Cifras ilustrativas
+## (el aviso lo dice en su texto, arriba).
 ## No vive en ninguna pantalla fija: aparece con el aviso trimestral (MotorEconomia.evento_informe).
 
 
@@ -71,9 +72,6 @@ static func crear(informe: Dictionary) -> Control:
 			if String(f["grupo"]) == String(g["id"]):
 				cc.add_child(_fila(f, informe["serie"]))
 		col.add_child(caja)
-	var pie := Tema.etiqueta("Cifras ilustrativas del juego. No es un informe oficial ni un pronóstico.", 10, Tema.TEXTO_SUAVE)
-	pie.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	col.add_child(pie)
 	return col
 
 
@@ -162,7 +160,7 @@ static func _puntos(serie: Array, f: Dictionary) -> Array[float]:
 	for p in serie:
 		if (p["valores"] as Dictionary).has(String(f["id"])):
 			pts.append(float(p["valores"][String(f["id"])]))
-	if pts.is_empty() or not is_equal_approx(pts.back(), float(f["valor"])):
+	if pts.is_empty() or absf(pts.back() - float(f["valor"])) >= maxf(absf(float(f["proy_max"]) - float(f["proy_min"])) / 8.0, 0.0001):  # el informe redondea: no es un punto nuevo
 		pts.append(float(f["valor"]))
 	return pts
 
