@@ -52,6 +52,8 @@ Mapas: © colaboradores de OpenStreetMap (ODbL).
 | Gráfico de funciones | `grafico_de_funciones_1024x500.png` | 1024×500 |
 | Capturas de teléfono (8) | `01_…jpg` a `08_…jpg` (780×1688) | 2 a 8, relación 9:16 aprox. |
 
+Las 8 capturas se regeneraron el 1-dic-2026 **desde el juego real** (antes mostraban la maqueta antigua, con «PA» y «Jugar»): `tests/captura_comparar.gd` a 780×1688 y `python3 tools/tienda_capturas.py <carpeta>`; `--verificar` revisa nombres y tamaños. Hay que repetirlo cada vez que cambie una de esas pantallas.
+
 Pendiente: capturas de tableta (opcional) y un video corto (YouTube) si se quiere.
 
 ## Declaraciones y contenido (verificar en Play Console)
