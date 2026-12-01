@@ -56,6 +56,7 @@ func finalizar(motivo: String) -> void:
 	## Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	_m.estado.etapa = motivo
+	caducar_tramites()  # lo que quedó sin votar no cuenta: ni para el puntaje ni para la reelección
 	_m.estado.resultado_final = {"motivo": motivo, "puntaje": calcular_puntaje(), "turnos": _m.estado.turno_actual,
 			"aprobacion": snappedf(_m.estado.ind("aprobacion"), 0.01), "obras": _m.estado.obras_terminadas.size(),
 			"promesas_pendientes": _m.estado.promesas_pendientes().size()}
@@ -164,6 +165,16 @@ func e_dias_oposicion() -> int:
 	return (m.estado.turno_actual - 1) * m.estado.dias_por_turno
 
 
+func caducar_tramites() -> void:
+	## El trámite legislativo muere con el periodo: los proyectos sin votar dejan de contar como ejecutados (una reforma en trámite no es una
+	## reforma aprobada) y sus consecuencias programadas se anulan; la ley puede volver a presentarse en otro gobierno.
+	var e := m.estado
+	for p in e.proyectos_ley + e.agenda:
+		m.agenda.anular_carta(String(p["carta_id"]))
+	e.proyectos_ley.clear()
+	e.agenda.clear()
+
+
 func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var e := _m.estado
@@ -179,12 +190,10 @@ func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 	e.decisiones.clear()
 	e.semanas_en_crisis = 0
 	e.legado_evaluado.clear()
-	for p in e.proyectos_ley + e.agenda:  # el trámite legislativo muere con el periodo: la ley puede volver a presentarse en otro gobierno
-		e.cartas_ejecutadas.erase(String(p["carta_id"]))
-	e.proyectos_ley.clear()
-	e.agenda.clear()
+	caducar_tramites()
 	e.presupuesto = {}  # los extras y sus esperas se medían en semanas del periodo cerrado
-	e.pendientes.clear()  # las consecuencias programadas eran del periodo cerrado
+	if etapa == "oposicion":
+		e.pendientes.clear()  # las consecuencias programadas en el gobierno (o la campaña perdida) no caen en la oposición
 	for st in e.sectra.values():  # un estudio o una obra de SECTRA en curso termina al empezar el periodo (su plazo era del calendario anterior)
 		if int(st["hasta"]) > 0:
 			st["hasta"] = e.dia_actual

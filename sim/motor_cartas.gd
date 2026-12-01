@@ -153,6 +153,8 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
 	if _m.estado.etapa == "gobierno" and es_unica(carta) and _m.estado.cartas_ejecutadas.has(String(carta["id"])):
 		return {"ok": false, "razon": "ya_ejecutada"}
+	if _m.estado.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
+		return {"ok": false, "razon": "en_espera_tras_rechazo"}
 	_m.estado.registrar_entrada("jugar", {"idx": idx, "ministro": ministro_id, "region": region_id, "delegada": delegada})
 	_m.estado.pa_actual -= costo
 	_m.estado.delegadas_turno += 1 if delegada else 0

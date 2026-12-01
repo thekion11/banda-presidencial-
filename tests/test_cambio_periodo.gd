@@ -26,10 +26,15 @@ func _init() -> void:
 	e.pendientes.append({"tipo": "efecto", "semana": 400, "origen": "x"})
 	e.sectra["proyecto_x"] = {"etapa": 1, "hasta": 1460}
 	e.sectra["proyecto_listo"] = {"etapa": 3, "hasta": 0}
-	e.etapa = "fin_mandato"
+	e.cartas_ejecutadas["reforma_reeleccion"] = true  # presentada tarde: sigue en trámite cuando termina el mandato
+	e.proyectos_ley.append({"carta_id": "reforma_reeleccion", "tipo_ley": "reforma_constitucional", "dia_votacion": 1499, "escala": 1.0, "region": ""})
+	e.pendientes.append({"tipo": "efecto", "semana": 400, "origen": "ley_en_tramite", "efectos": [], "texto": "", "carta": true})
 	e.turno_actual = 209
+	m.mandato.finalizar("fin_mandato")
+	_check(not e.cartas_ejecutadas.has("reforma_reeleccion") and e.proyectos_ley.is_empty(), "al terminar el mandato, una reforma sin votar no cuenta como aprobada")
+	_check(not e.pendientes.any(func(p: Dictionary) -> bool: return String(p["origen"]) == "ley_en_tramite"), "y la consecuencia que programó una ley sin votar se anula")
 	_check(bool(m.continuar_carrera().get("ok", false)), "la carrera continúa")
-	_check(e.etapa == "oposicion" and e.dia_actual == 1, "empieza el periodo siguiente en su día 1")
+	_check(e.etapa == "oposicion" and e.dia_actual == 1, "empieza el periodo siguiente en su día 1, en la oposición: una reelección en trámite no da derecho a reelegirse")
 	_check(e.proyectos_ley.is_empty() and e.agenda.is_empty(), "no queda ningún proyecto de ley en trámite")
 	_check(not e.cartas_ejecutadas.has("ley_en_tramite") and not e.cartas_ejecutadas.has("ley_en_agenda"), "las leyes que estaban en trámite se pueden volver a presentar")
 	_check(e.cartas_ejecutadas.has("ley_ya_aprobada"), "las leyes ya aprobadas siguen ejecutadas")
