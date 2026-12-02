@@ -21,6 +21,9 @@ var _region: OptionButton
 var _dificultad: OptionButton
 var _habilidad: OptionButton
 var _color: String = ""
+var _simbolo: String = ""
+var _lema: LineEdit
+var _base_social: OptionButton
 
 
 func _ready() -> void:
@@ -214,6 +217,8 @@ func _mostrar_fundacion() -> void:
 	var nombre_prev := Tema.etiqueta("", 16, Tema.TEXTO, true)
 	fv.add_child(nombre_prev)
 	fv.add_child(Tema.etiqueta(GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"]), 12, Tema.ORO, false, 700))
+	var lema_prev := Tema.etiqueta("", 11, Tema.TEXTO_SUAVE)
+	fv.add_child(lema_prev)
 	fh.add_child(fv)
 	ficha.add_child(fh)
 	_contenido.add_child(ficha)
@@ -293,6 +298,7 @@ func _mostrar_fundacion() -> void:
 			emblema.add_theme_stylebox_override("normal", Tema.caja_degradada(Color(_color).lightened(0.25), Color(_color).darkened(0.15), 36, Color("#FFF0B8"), 3)))
 		fila_col.add_child(bc)
 	form.add_child(fila_col)
+	_personalizar(form, emblema, lema_prev)
 	form.add_child(Tema.etiqueta("Dificultad", 12, Tema.TEXTO_SUAVE))
 	_dificultad = OptionButton.new()
 	_dificultad.custom_minimum_size = Vector2(0, 48)
@@ -326,4 +332,75 @@ func _fundar() -> void:
 	var partido := GeneradorPartido.construir_partido_afiliado(afiliacion, base, nombre, sigla, region, _respuestas, datos["ideologia"], datos["leyes"]["afiliacion"])
 	partido["dificultad"] = String(_dificultad.get_item_metadata(_dificultad.selected))
 	GeneradorPartido.aplicar_habilidad(partido, String(_habilidad.get_item_metadata(_habilidad.selected)), _color, datos["leyes"]["habilidades"])
+	if afiliacion != "existente":  # quien entra a un partido existente no cambia su símbolo, su lema ni su base
+		GeneradorPartido.aplicar_personalizacion(partido, _simbolo, _lema.text, String(_base_social.get_item_metadata(_base_social.selected)), datos["leyes"]["personalizacion_partido"])
 	fundado.emit(partido)
+
+
+func _personalizar(form: VBoxContainer, emblema: Label, lema_prev: Label) -> void:
+	## §CU: símbolo del emblema, lema y base social. No se ofrece a quien entra a un partido existente.
+	if afiliacion == "existente":
+		return
+	var cfg: Dictionary = datos["leyes"]["personalizacion_partido"]
+	form.add_child(Tema.etiqueta("Símbolo de tu emblema", 12, Tema.TEXTO_SUAVE))
+	var fila := HBoxContainer.new()
+	fila.name = "Simbolos"
+	fila.add_theme_constant_override("separation", 6)
+	var marca := Icono.crear(String(cfg["simbolos"][0]["id"]), Tema.TINTA, 16.0)  # el símbolo va sobre la sigla, en el emblema
+	marca.position = Vector2(28, 6)
+	emblema.add_child(marca)
+	_simbolo = String(cfg["simbolos"][0]["id"])
+	for s in cfg["simbolos"]:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(44, 44)
+		b.tooltip_text = String(s["nombre"])
+		b.add_theme_stylebox_override("normal", Tema.caja(Tema.PANEL, 12))
+		b.add_theme_stylebox_override("hover", Tema.caja(Tema.PANEL.lightened(0.1), 12))
+		b.add_theme_stylebox_override("pressed", Tema.caja(Tema.PANEL, 12, Tema.ORO, 2))
+		b.focus_mode = Control.FOCUS_NONE
+		var ic := Icono.crear(String(s["id"]), Tema.TEXTO, 24.0)
+		ic.position = Vector2(11, 11)
+		b.add_child(ic)
+		b.pressed.connect(func() -> void:
+			_simbolo = String(s["id"])
+			var nuevo := Icono.crear(_simbolo, Tema.TINTA, 16.0)
+			nuevo.position = Vector2(28, 6)
+			for h in emblema.get_children():
+				h.queue_free()
+			emblema.add_child(nuevo))
+		fila.add_child(b)
+	form.add_child(fila)
+	form.add_child(Tema.etiqueta("Lema (elige uno o escribe el tuyo)", 12, Tema.TEXTO_SUAVE))
+	var lemas := OptionButton.new()
+	lemas.custom_minimum_size = Vector2(0, 48)
+	for l in cfg["lemas"]:
+		lemas.add_item(String(l))
+	form.add_child(lemas)
+	_lema = LineEdit.new()
+	_lema.name = "Lema"
+	_lema.text = String(cfg["lemas"][0])
+	_lema.max_length = int(cfg["largo_lema"])
+	_lema.custom_minimum_size = Vector2(0, 48)
+	Tema.subir_al_enfocar(_lema)
+	form.add_child(_lema)
+	lema_prev.text = "«%s»" % _lema.text
+	_lema.text_changed.connect(func(t: String) -> void: lema_prev.text = "«%s»" % t)
+	lemas.item_selected.connect(func(i: int) -> void:
+		_lema.text = lemas.get_item_text(i)
+		lema_prev.text = "«%s»" % _lema.text)
+	form.add_child(Tema.etiqueta("Tu base social", 12, Tema.TEXTO_SUAVE))
+	_base_social = OptionButton.new()
+	_base_social.name = "BaseSocial"
+	_base_social.custom_minimum_size = Vector2(0, 48)
+	var bases: Dictionary = cfg["bases"]["opciones"]
+	for k in bases:
+		_base_social.add_item(String(bases[k]["nombre"]))
+		_base_social.set_item_metadata(_base_social.item_count - 1, String(k))
+		if k == cfg["bases"]["defecto"]:
+			_base_social.select(_base_social.item_count - 1)
+	form.add_child(_base_social)
+	var desc := Tema.etiqueta("", 11, Tema.TEXTO_SUAVE)
+	var ver := func(_i: int = 0) -> void: desc.text = String(bases[String(_base_social.get_item_metadata(_base_social.selected))]["descripcion"])
+	_base_social.item_selected.connect(ver)
+	ver.call()
+	form.add_child(desc)

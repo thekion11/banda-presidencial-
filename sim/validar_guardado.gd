@@ -41,7 +41,7 @@ static func partido_valido(p: Variant) -> bool:
 			return false
 	if p.has("escanos_propios") and (not _numero(p["escanos_propios"]) or float(p["escanos_propios"]) < 0.0):
 		return false
-	for k in ["region_bastion", "partido_base", "dificultad"]:
+	for k in ["region_bastion", "partido_base", "dificultad", "simbolo", "lema", "base_social"]:
 		if p.has(k) and not (p[k] is String):
 			return false
 	return true

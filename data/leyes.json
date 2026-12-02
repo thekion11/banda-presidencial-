@@ -283,6 +283,83 @@
     },
     "colores": ["#C23B2E", "#F2C14E", "#4CC38A", "#3D7EA6", "#7E6BB0", "#E8705A"]
   },
+  "personalizacion_partido": {
+    "nota": "§CU (2-dic-2026, pedido del usuario: «mejor y mayor personalizacion del partido»). Al fundar un partido o una candidatura independiente eliges además: símbolo del emblema (solo apariencia; ids de game/componentes/icono.gd), lema (uno de la lista o uno propio de hasta largo_lema caracteres; solo apariencia) y base social (suma a los indicadores iniciales: cada una gana en algo y cede en otra cosa). Cifras ilustrativas.",
+    "largo_lema": 40,
+    "simbolos": [
+      {
+        "id": "star",
+        "nombre": "Estrella"
+      },
+      {
+        "id": "people",
+        "nombre": "Gente"
+      },
+      {
+        "id": "home",
+        "nombre": "Casa"
+      },
+      {
+        "id": "building",
+        "nombre": "República"
+      },
+      {
+        "id": "train",
+        "nombre": "Progreso"
+      },
+      {
+        "id": "bolt",
+        "nombre": "Energía"
+      }
+    ],
+    "lemas": [
+      "Un país que cumple",
+      "Primero la gente",
+      "Orden para crecer",
+      "De las regiones al país",
+      "Trabajo, casa y futuro",
+      "Cambiar para estar mejor"
+    ],
+    "bases": {
+      "defecto": "transversal",
+      "opciones": {
+        "transversal": {
+          "nombre": "Transversal",
+          "descripcion": "Sin un grupo dominante: empiezas equilibrado."
+        },
+        "trabajadores": {
+          "nombre": "Trabajadores y sindicatos",
+          "descripcion": "Partido disciplinado, con menos margen en la caja.",
+          "cohesion": 5.0,
+          "fiscal": -3.0
+        },
+        "clase_media": {
+          "nombre": "Clase media de las ciudades",
+          "descripcion": "Más aprobación de partida, militancia menos fiel.",
+          "aprobacion": 2.0,
+          "cohesion": -4.0
+        },
+        "emprendedores": {
+          "nombre": "Emprendedores y pymes",
+          "descripcion": "Caja más sana, menos cercanía con la calle.",
+          "fiscal": 5.0,
+          "aprobacion": -1.5
+        },
+        "regiones": {
+          "nombre": "Dirigentes de regiones",
+          "descripcion": "Más capital político, menos unidad interna.",
+          "capital": 5.0,
+          "cohesion": -3.0
+        },
+        "jovenes": {
+          "nombre": "Jóvenes y estudiantes",
+          "descripcion": "Entusiasmo en la calle, poca experiencia en el poder.",
+          "aprobacion": 2.5,
+          "capital": -5.0
+        }
+      }
+    }
+  },
   "afiliacion": {
     "defecto": "propio",
     "nota": "PR-01: cómo entra el jugador a la política. aprobacion y cohesion se suman a los indicadores iniciales; escanos: independiente = escaños del test * factor (mínimo); existente = escaños del partido * multiplicador (mínimo). peso_postura: cuánto desplaza al partido existente lo que respondes en las preguntas de confirmación.",
