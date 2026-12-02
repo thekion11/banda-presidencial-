@@ -261,6 +261,8 @@ func _consecuencias_carta(carta: Dictionary, res: Dictionary) -> void:
 func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> void:
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var obra: Variant = carta.get("obra", null)
+	if _m.estado.etapa == "gobierno":
+		_m.economia.carta_jugada(String(carta["categoria"]), escala)  # lo ejecutado empuja la economía según su categoría (§CL)
 	for ef in carta["efectos"]:
 		if obra != null and ef["ind"] == "aprobacion":
 			continue  # la aprobación de una obra llega con la inauguración

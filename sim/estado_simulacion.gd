@@ -40,6 +40,7 @@ var apoyo_coalicion: Dictionary = {"senado": 0, "camara": 0}  # escaños aliados
 var delegadas_turno: int = 0  # cartas delegadas en el turno (máximo en leyes.json › delegacion)
 var internos_actual: int = 0  # movimientos internos disponibles en el turno (solo gobierno)
 var presupuesto: Dictionary = {}  # presupuesto extra a ministerios: {activos, gasto, libre} (sim/motor_presupuesto.gd)
+var economia: Dictionary = {}  # indicadores económicos ilustrativos: {semana, valores, serie} (sim/motor_economia.gd)
 var recompensas: Dictionary = {}  # recompensas por video cobradas: {ciclo, etapa, total, turno, en_turno} (sim/motor_recompensa.gd)
 var balas: Dictionary = {}  # balas de plata usadas: {usadas: {id: [ciclo, turno]}} (sim/motor_balas.gd)
 
@@ -103,6 +104,7 @@ func configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {})
 	internos_actual = 0
 	balas = {}
 	recompensas = {}
+	economia = {}
 	presupuesto = {}
 	aprobacion_regional.clear()
 	aprobacion_base.clear()

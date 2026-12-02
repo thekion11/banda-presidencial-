@@ -549,6 +549,101 @@
     "penal_efecto_rechazada": 0.10,
     "tope_bono_efecto": 0.3
   },
+  "economia": {
+    "nota": "§CL (1-dic-2026, pedidos del usuario: «falta indicadores economcios», «lo de la economi no debe aparcer siempre, y el detalle debe ser como lo hace el banco central»). Indicadores económicos ILUSTRATIVOS (grupo: sección del informe, en el orden de `grupos`; los indicadores agregados después de los seis primeros solo reciben enlaces, no mueven a los demás ni a la aprobación): no son cifras oficiales ni un pronóstico, y el informe del juego no es un documento del Banco Central de Chile. Cada semana, sobre los valores de la semana anterior: x += reversion × (media − x) + ruido propio (uniforme en ±ruido, derivado de la semilla y la semana) + Σ enlaces (peso × (valor del indicador «de» − su media)), acotado a [min, max]. eventos: choque único al ocurrir el evento. cartas: empuje al ejecutar una carta de esa categoría en gobierno (con costo: el gasto en obras, vivienda y transportes presiona la inflación y el ajuste de hacienda frena el crecimiento). La tasa no recibe choques de eventos: la decide la regla (enlace inflación -> tasa) y el informe la comunica. efectos (solo en gobierno): cada semana la aprobación y la caja fiscal se mueven Σ peso × (valor − media), acotado a ±tope_aprobacion y ±tope_fiscal por semana; el efecto se acumula y se aplica cada `cada_semanas` semanas (como el dato mensual de un indicador). Cada semanas_informe semanas se guarda un punto de la serie (hasta puntos_serie) y se publica el informe: valor, cambio desde el informe anterior, meta (la inflación usa meta 3 % con tolerancia de 2 a 4, como la meta que el Banco Central de Chile declara públicamente) y proyección a semanas_proyeccion semanas = vuelta a la media ± banda. decimales: cifras tras la coma al mostrarlo. paso_tasa: la decisión de tasa se comunica en múltiplos de ese paso.",
+    "texto_motivo": "La economía",
+    "texto_motivo_fiscal": "Recaudación según la economía",
+    "titulo_informe": "Informe económico del trimestre",
+    "texto_ilustrativo": "Cifras ilustrativas del juego: no es un informe oficial ni un pronóstico.",
+    "hora_informe": "08:30",
+    "semanas_informe": 13,
+    "semanas_proyeccion": 52,
+    "puntos_serie": 17,
+    "paso_tasa": 0.25,
+    "grupos": [
+      {"id": "precios", "nombre": "Precios y tasa"},
+      {"id": "actividad", "nombre": "Actividad"},
+      {"id": "empleo", "nombre": "Empleo y salarios"},
+      {"id": "externo", "nombre": "Sector externo"}
+    ],
+    "textos_estado": {"sobre_meta": "Sobre la meta", "en_meta": "En la meta", "bajo_meta": "Bajo la meta", "sube": "Sube", "baja": "Baja", "mantiene": "Se mantiene"},
+    "indicadores": [
+      {"id": "crecimiento", "grupo": "actividad", "nombre": "Crecimiento del PIB", "unidad": "% anual", "decimales": 1, "inicial": 2.2, "media": 2.0, "reversion": 0.04, "ruido": 0.12, "banda": 0.5, "min": -6.0, "max": 8.0, "bueno_si_sube": true},
+      {"id": "inflacion", "grupo": "precios", "nombre": "Inflación (IPC)", "unidad": "% anual", "decimales": 1, "inicial": 3.8, "media": 3.0, "reversion": 0.03, "ruido": 0.08, "banda": 0.5, "min": 0.0, "max": 15.0, "bueno_si_sube": false, "meta": {"centro": 3.0, "min": 2.0, "max": 4.0}},
+      {"id": "tasa", "grupo": "precios", "nombre": "Tasa de política monetaria", "unidad": "%", "decimales": 2, "inicial": 4.75, "media": 4.0, "reversion": 0.03, "ruido": 0.0, "banda": 0.5, "min": 0.5, "max": 12.0},
+      {"id": "desempleo", "grupo": "empleo", "nombre": "Desempleo", "unidad": "%", "decimales": 1, "inicial": 8.4, "media": 8.0, "reversion": 0.03, "ruido": 0.06, "banda": 0.6, "min": 4.0, "max": 16.0, "bueno_si_sube": false},
+      {"id": "dolar", "grupo": "externo", "nombre": "Dólar", "unidad": "pesos", "decimales": 0, "inicial": 950.0, "media": 930.0, "reversion": 0.03, "ruido": 8.0, "banda": 50.0, "min": 600.0, "max": 1400.0, "bueno_si_sube": false},
+      {"id": "cobre", "grupo": "externo", "nombre": "Cobre", "unidad": "US$ la libra", "decimales": 2, "inicial": 4.3, "media": 4.2, "reversion": 0.03, "ruido": 0.06, "banda": 0.4, "min": 2.0, "max": 7.0, "bueno_si_sube": true},
+      {"id": "subyacente", "grupo": "precios", "nombre": "Inflación subyacente", "unidad": "% anual", "decimales": 1, "inicial": 3.6, "media": 3.0, "reversion": 0.03, "ruido": 0.04, "banda": 0.4, "min": 0.0, "max": 12.0, "bueno_si_sube": false},
+      {"id": "consumo", "grupo": "actividad", "nombre": "Consumo de los hogares", "unidad": "% anual", "decimales": 1, "inicial": 2.0, "media": 2.2, "reversion": 0.04, "ruido": 0.1, "banda": 0.6, "min": -8.0, "max": 10.0, "bueno_si_sube": true},
+      {"id": "inversion", "grupo": "actividad", "nombre": "Inversión", "unidad": "% anual", "decimales": 1, "inicial": 1.5, "media": 2.5, "reversion": 0.04, "ruido": 0.25, "banda": 1.5, "min": -15.0, "max": 18.0, "bueno_si_sube": true},
+      {"id": "salarios", "grupo": "empleo", "nombre": "Salarios reales", "unidad": "% anual", "decimales": 1, "inicial": 1.2, "media": 1.5, "reversion": 0.04, "ruido": 0.06, "banda": 0.5, "min": -5.0, "max": 7.0, "bueno_si_sube": true},
+      {"id": "petroleo", "grupo": "externo", "nombre": "Petróleo", "unidad": "US$ el barril", "decimales": 0, "inicial": 72.0, "media": 75.0, "reversion": 0.03, "ruido": 1.5, "banda": 10.0, "min": 30.0, "max": 150.0, "bueno_si_sube": false},
+      {"id": "riesgo", "grupo": "externo", "nombre": "Riesgo país", "unidad": "puntos base", "decimales": 0, "inicial": 125.0, "media": 120.0, "reversion": 0.04, "ruido": 2.0, "banda": 15.0, "min": 40.0, "max": 500.0, "bueno_si_sube": false},
+      {"id": "cuenta", "grupo": "externo", "nombre": "Cuenta corriente", "unidad": "% del PIB", "decimales": 1, "inicial": -2.4, "media": -2.5, "reversion": 0.03, "ruido": 0.05, "banda": 0.6, "min": -9.0, "max": 4.0, "bueno_si_sube": true}
+    ],
+    "enlaces": [
+      {"de": "crecimiento", "a": "desempleo", "peso": -0.02},
+      {"de": "inflacion", "a": "tasa", "peso": 0.05},
+      {"de": "tasa", "a": "inflacion", "peso": -0.01},
+      {"de": "tasa", "a": "crecimiento", "peso": -0.01},
+      {"de": "cobre", "a": "crecimiento", "peso": 0.04},
+      {"de": "cobre", "a": "dolar", "peso": -6.0},
+      {"de": "dolar", "a": "inflacion", "peso": 0.0006},
+      {"de": "inflacion", "a": "subyacente", "peso": 0.02},
+      {"de": "crecimiento", "a": "consumo", "peso": 0.05},
+      {"de": "tasa", "a": "consumo", "peso": -0.02},
+      {"de": "crecimiento", "a": "inversion", "peso": 0.08},
+      {"de": "tasa", "a": "inversion", "peso": -0.05},
+      {"de": "cobre", "a": "inversion", "peso": 0.1},
+      {"de": "inflacion", "a": "salarios", "peso": -0.03},
+      {"de": "desempleo", "a": "salarios", "peso": -0.02},
+      {"de": "dolar", "a": "riesgo", "peso": 0.01},
+      {"de": "cobre", "a": "cuenta", "peso": 0.05},
+      {"de": "petroleo", "a": "cuenta", "peso": -0.004}
+    ],
+    "efectos": {
+      "aprobacion": {"crecimiento": 0.03, "inflacion": -0.03, "desempleo": -0.03},
+      "fiscal": {"crecimiento": 0.05, "cobre": 0.08},
+      "cada_semanas": 4,
+      "tope_aprobacion": 0.15,
+      "tope_fiscal": 0.2
+    },
+    "comunicados": {
+      "tasa": {
+        "sube": "El Consejo sube la tasa de política monetaria.",
+        "baja": "El Consejo baja la tasa de política monetaria.",
+        "mantiene": "El Consejo mantiene la tasa de política monetaria."
+      },
+      "inflacion": {
+        "sobre_meta": "La inflación está sobre el rango de tolerancia y la política monetaria seguirá contractiva hasta que converja a la meta.",
+        "en_meta": "La inflación está dentro del rango de tolerancia en torno a la meta de 3 %.",
+        "bajo_meta": "La inflación está bajo el rango de tolerancia y hay espacio para un mayor impulso monetario."
+      }
+    },
+    "eventos": {
+      "evt_alza_cobre": {"cobre": 0.4, "crecimiento": 0.2},
+      "evt_ext_cobre": {"cobre": -0.5, "crecimiento": -0.2},
+      "evt_huelga_mineria": {"crecimiento": -0.3},
+      "evt_inflacion_baja": {"inflacion": -0.5},
+      "evt_dolar_alto": {"dolar": 60.0, "inflacion": 0.2, "riesgo": 15.0},
+      "evt_eco_combustibles": {"inflacion": 0.4, "petroleo": 12.0},
+      "evt_inversion_privada": {"crecimiento": 0.3, "desempleo": -0.2, "inversion": 2.0},
+      "evt_paro_transporte": {"crecimiento": -0.2, "inflacion": 0.2},
+      "evt_ext_paro": {"crecimiento": -0.2, "inflacion": 0.2},
+      "evt_terremoto": {"crecimiento": -0.5},
+      "evt_ext_terremoto": {"crecimiento": -0.5},
+      "evt_sequia_norte": {"crecimiento": -0.2, "inflacion": 0.2}
+    },
+    "cartas": {
+      "economia": {"crecimiento": 0.04, "desempleo": -0.02},
+      "hacienda": {"inflacion": -0.03, "crecimiento": -0.01},
+      "obras": {"crecimiento": 0.03, "desempleo": -0.03, "inflacion": 0.02},
+      "vivienda": {"desempleo": -0.02, "inflacion": 0.01},
+      "energia": {"crecimiento": 0.02},
+      "transportes": {"crecimiento": 0.02, "desempleo": -0.02, "inflacion": 0.01}
+    }
+  },
   "recompensa_video": {
     "nota": "D30 (1-dic-2026, decisión del usuario: «lo de monetizar seria con anuncios pero que sea voluntario. ejemplo que suba la aprobacion 0.3% por cada video»; «dale hazlo»). Recompensa voluntaria por ver un video: delta_aprobacion puntos de aprobación nacional por video, con tope max_por_semana por semana de juego y max_por_periodo por periodo según la etapa (sin clave = no se ofrece en esa etapa). activo=false la deja apagada: la interfaz no la ofrece y el motor la rechaza; se enciende cuando exista un proveedor real de anuncios (docs/DECISIONES.md §CK). Cifras ilustrativas de balance.",
     "activo": false,

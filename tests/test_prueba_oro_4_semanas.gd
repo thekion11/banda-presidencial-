@@ -2,7 +2,7 @@ extends SceneTree
 ## Prueba de oro de Fase 0: misma semilla + mismas jugadas = misma huella SHA-256.
 
 
-const ORO := "0c9255420e4e57bf41d3ff374f422247bc77f4ff1313e637f667d47941d967ca"  # idéntica en Godot 4.3 y 4.7.2; si el cambio es intencional, actualízala
+const ORO := "5b0cca73ade0c25d74c5aa156d6966f3bb11bb3d24611961a36271043d371b85"  # idéntica en Godot 4.3 y 4.7.2; si el cambio es intencional, actualízala
 
 
 func _init() -> void:

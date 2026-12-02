@@ -213,6 +213,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		var cab := ("EVENTO · %s" % String(ev["hora"]))
 		if ev.has("escena"):  # debate o entrevista: cabecera de escena con el avance de las rondas
 			cab = "%s · RONDA %d DE %d" % [String(ev["escena"]["nombre"]).to_upper(), int(ev["escena"]["ronda"]), int(ev["escena"]["rondas"])]
+		if ev.has("informe"):
+			cab = "INFORME ECONÓMICO · %s" % String(ev["hora"])
 		if dia > 0:
 			cab += " · DÍA %d" % dia
 		cuerpo.add_child(_centrada(cab, 11, Tema.ORO, true))
@@ -225,6 +227,8 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			cuerpo.add_child(_centrada(descripcion_limpia(String(ev["titulo"]), String(ev["descripcion"])), 13, Tema.TEXTO_SUAVE))
 			if ef != null and not ef.is_empty() and decide:
 				cuerpo.add_child(_fila_efectos(ef))
+			if ev.has("informe"):  # informe trimestral de la economía (§CL): tabla, meta de inflación y proyección
+				cuerpo.add_child(InformeEconomico.crear(ev["informe"]))
 			if decide and not ev.has("escena") and not String(ev.get("id", "")).contains("franja"):
 				cuerpo.add_child(impacto_opciones(ev["opciones"]))  # qué implica cada opción: no se elige a ciegas
 		else:
