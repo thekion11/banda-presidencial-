@@ -77,6 +77,22 @@ static func aplicar_habilidad(partido: Dictionary, habilidad: String, color: Str
 	partido["color_emblema"] = color if (cfg["colores"] as Array).has(color) else String(cfg["colores"][0])
 
 
+static func aplicar_personalizacion(partido: Dictionary, simbolo: String, lema: String, base_social: String, cfg: Dictionary) -> void:
+	## §CU: símbolo y lema del partido (solo apariencia; el lema se limpia y se acorta) y base social, que suma a los indicadores iniciales
+	## (datos en leyes.json › personalizacion_partido). Un valor que no está en los datos cae en el primero o en el defecto.
+	var ids: Array = (cfg["simbolos"] as Array).map(func(s: Dictionary) -> String: return String(s["id"]))
+	partido["simbolo"] = simbolo if ids.has(simbolo) else String(ids[0])
+	var limpio := MotorCartas.limpiar_nombre(lema, int(cfg["largo_lema"]))
+	partido["lema"] = limpio if limpio != "" else String(cfg["lemas"][0])
+	var bases: Dictionary = cfg["bases"]["opciones"]
+	var b := base_social if bases.has(base_social) else String(cfg["bases"]["defecto"])
+	partido["base_social"] = b
+	var ind: Dictionary = partido["indicadores_iniciales"]
+	for k in ["aprobacion", "capital", "cohesion", "fiscal"]:
+		if (bases[b] as Dictionary).has(k):
+			ind[k] = clampf(float(ind[k]) + float(bases[b][k]), 0.0, 100.0)
+
+
 static func construir_partido(
 		nombre: String,
 		sigla: String,

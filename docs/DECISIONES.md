@@ -720,3 +720,9 @@ Hallazgos de la auditoría de contenido de la sesión de escritorio. Cambios en 
 **Reemplaza:** la «Enmienda de Cierre» («Test Ideológico (8 preguntas)») y D19 (test rápido de 3 con botón al completo).
 **Pruebas adaptadas a la decisión:** `tests/test_enmienda.gd` (6 preguntas, 5 alternativas ordenadas), `tests/test_afiliacion.gd`, `tests/test_ui_humo.gd`, `tests/test_teclado.gd`, `tools/validate_data.py` y el esquema `data/schemas/ideologia.schema.json`.
 **Guardados:** cambia `data/` (huella) y los partidos de las pruebas, así que los oros se regeneran. Capturas revisadas en 390×844 y 360×640: las cinco alternativas caben sin desplazar.
+
+## CU. Personalización del partido: símbolo, lema y base social (2-dic-2026, pedido directo del usuario)
+**Cita del usuario:** «mejor y mayor personalizacion del partido».
+**Qué:** al fundar un partido o una candidatura independiente, además de nombre, sigla, región bastión, habilidad, color y dificultad, eliges: **símbolo del emblema** (6, dibujado sobre la sigla), **lema** (6 de una lista o uno propio de hasta 40 caracteres, que se ve en la ficha del partido) y **base social** (transversal, trabajadores, clase media, emprendedores, regiones o jóvenes). El símbolo y el lema son apariencia; la base social suma a los indicadores iniciales y cada una gana en algo y cede en otra cosa (por ejemplo, trabajadores: +5 de cohesión y −3 de caja fiscal). Cifras en `data/leyes.json › personalizacion_partido`; `GeneradorPartido.aplicar_personalizacion`.
+**Cuidados:** un símbolo o una base desconocidos caen en el defecto, el lema se limpia y se acorta, y el guardado rechaza un lema que no sea texto. Quien entra a un partido existente no los cambia. Sin pantalla nueva: va en el formulario «Identidad».
+**Prueba:** `tests/test_personalizacion_partido.gd`. Captura revisada en 390×844.

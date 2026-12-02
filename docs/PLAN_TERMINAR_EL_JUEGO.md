@@ -35,7 +35,7 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 | A20 | Informe económico como el real: resumen escrito, tabla de proyecciones a tres años, gráficos de abanico, corredor de la tasa y escenarios | `game/componentes/informe_economico.gd`, `sim/motor_economia.gd` | Pendiente (el usuario dijo que sí) | 2-dic |
 | A21 | Campañas más reales y franja de TV armable: crear el spot uniendo partes predeterminadas | `data/eventos.json`, nuevo | Pendiente | 2-dic |
 | A22 | Test ideológico de 6 preguntas con 5 alternativas | `data/ideologia.json`, `game/pantallas/pantalla_partido.gd`, `tests/test_enmienda.gd` | En PR (§CT) | 2-dic |
-| A23 | Mejor y mayor personalización del partido | pantalla de creación de partido | Pendiente | 2-dic |
+| A23 | Personalización del partido: símbolo, lema y base social | `sim/generador_partido.gd`, `game/pantallas/pantalla_partido.gd`, `tests/test_personalizacion_partido.gd` | En PR (§CU) | 2-dic |
 
 ## B. Lo que encontré revisando el juego
 | # | Qué | Evidencia | Estado | Fecha |
