@@ -692,6 +692,432 @@
       ]
     }
   },
+  "diplomacia": {
+    "nota": "§CY (2-dic-2026, pedido del usuario: «el consejo de la onu, organisaciones internacionales que este chile o que pueda estarlo»). Diplomacia multilateral. La situación real de Chile en cada organismo y las reglas del Consejo de Seguridad están en data/mundo.json con su fuente; TODO lo de este bloque es mecánica ILUSTRATIVA del juego. ingresos: una gestión a la vez, cuesta costo_capital y dura semanas_gestion; al cerrarla, la probabilidad es exito_base + exito_por_relacion × (relación media con paises_clave − relacion_neutral del mundo), entre exito_min y exito_max; si resulta, Chile pasa a miembro en la partida, se aplican «efectos» y se mueven las «relaciones»; paises_clave es criterio de diseño, no la lista de miembros. consejo: la candidatura a un asiento no permanente cuesta costo_capital_candidatura y dura semanas_campana; en la votación cada uno de los demás Estados vota a favor si su relación con Chile + apoyo_por_gestion × gestiones de su grupo + ruido (±ruido_voto) llega a umbral_voto; Chile suma su voto y se necesitan dos tercios de `votantes` (regla real: Carta, art. 18.2; se supone que todos están presentes y votan). gestion_grupo: una por semana, hasta max_por_grupo por grupo regional. Con el asiento (semanas_asiento) hay una votación del Consejo cada semanas_entre_votos: resoluciones genéricas inventadas, sin países reales; cada opción mueve la relación con los miembros permanentes de cada bloque. Al terminar, semanas_sin_reeleccion sin poder postular (regla real: art. 23.2).",
+    "ingresos": {
+      "semanas_gestion": 12,
+      "costo_capital": 4.0,
+      "exito_por_relacion": 0.015,
+      "exito_min": 0.1,
+      "exito_max": 0.85,
+      "candidatos": [
+        {
+          "id": "mercosur",
+          "meta": "Pasar de Estado asociado a miembro pleno",
+          "paises_clave": [
+            "ARG",
+            "BRA",
+            "PRY",
+            "URY"
+          ],
+          "exito_base": 0.45,
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": 3.0
+            },
+            {
+              "ind": "cohesion",
+              "delta": -2.0
+            }
+          ],
+          "relaciones": {
+            "ARG": 5,
+            "BRA": 5,
+            "USA": -2
+          }
+        },
+        {
+          "id": "comunidad_andina",
+          "meta": "Pasar de miembro asociado a miembro pleno",
+          "paises_clave": [
+            "BOL",
+            "COL",
+            "ECU",
+            "PER"
+          ],
+          "exito_base": 0.5,
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": 1.5
+            },
+            {
+              "ind": "cohesion",
+              "delta": -1.0
+            }
+          ],
+          "relaciones": {
+            "PER": 4,
+            "BOL": 4,
+            "COL": 3,
+            "ECU": 3
+          }
+        },
+        {
+          "id": "aie",
+          "meta": "Completar la adhesión",
+          "paises_clave": [
+            "USA",
+            "FRA",
+            "DEU",
+            "JPN"
+          ],
+          "exito_base": 0.5,
+          "efectos": [
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": -3.0
+            },
+            {
+              "ind": "capital",
+              "delta": 1.0
+            }
+          ],
+          "relaciones": {
+            "USA": 2,
+            "FRA": 2
+          }
+        },
+        {
+          "id": "g20",
+          "meta": "Conseguir un lugar como país invitado",
+          "paises_clave": [
+            "USA",
+            "CHN",
+            "DEU",
+            "BRA",
+            "IND"
+          ],
+          "exito_base": 0.25,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.5
+            },
+            {
+              "ind": "capital",
+              "delta": 3.0
+            }
+          ],
+          "relaciones": {}
+        },
+        {
+          "id": "brics",
+          "meta": "Ingresar al grupo",
+          "paises_clave": [
+            "BRA",
+            "RUS",
+            "IND",
+            "CHN",
+            "ZAF"
+          ],
+          "exito_base": 0.4,
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": 3.0
+            },
+            {
+              "ind": "cohesion",
+              "delta": -3.0
+            }
+          ],
+          "relaciones": {
+            "CHN": 8,
+            "RUS": 6,
+            "IND": 3,
+            "USA": -10,
+            "GBR": -4,
+            "DEU": -3
+          }
+        },
+        {
+          "id": "unasur",
+          "meta": "Volver al organismo",
+          "paises_clave": [
+            "ARG",
+            "BRA",
+            "BOL",
+            "COL"
+          ],
+          "exito_base": 0.55,
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -2.0
+            },
+            {
+              "ind": "capital",
+              "delta": 1.0
+            }
+          ],
+          "relaciones": {
+            "BRA": 4,
+            "ARG": 3,
+            "BOL": 4,
+            "VEN": 6,
+            "USA": -2
+          }
+        }
+      ]
+    },
+    "consejo": {
+      "costo_capital_candidatura": 5.0,
+      "semanas_campana": 26,
+      "votantes": 193,
+      "mayoria": [
+        2,
+        3
+      ],
+      "umbral_voto": 54.0,
+      "ruido_voto": 8.0,
+      "gestion_grupo": {
+        "costo_capital": 3.0,
+        "apoyo_por_gestion": 6.0,
+        "max_por_grupo": 2
+      },
+      "semanas_asiento": 104,
+      "semanas_sin_reeleccion": 104,
+      "semanas_entre_votos": 13,
+      "efectos_eleccion": [
+        {
+          "ind": "capital",
+          "delta": 4.0
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 1.0
+        }
+      ],
+      "efectos_derrota": [
+        {
+          "ind": "capital",
+          "delta": -2.0
+        }
+      ],
+      "bloques": {
+        "occidente": [
+          "USA",
+          "GBR",
+          "FRA"
+        ],
+        "oriente": [
+          "CHN",
+          "RUS"
+        ]
+      },
+      "resoluciones": [
+        {
+          "id": "mision_paz",
+          "titulo": "Renovar una misión de paz",
+          "descripcion": "El Consejo vota la renovación de una misión de paz en un país que sale de un conflicto.",
+          "opciones": {
+            "favor": {
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.4
+                },
+                {
+                  "ind": "fiscal",
+                  "delta": -0.5
+                }
+              ],
+              "bloques": {
+                "occidente": 2,
+                "oriente": 1
+              }
+            },
+            "abstencion": {
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -0.5
+                }
+              ],
+              "bloques": {}
+            },
+            "contra": {
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.4
+                },
+                {
+                  "ind": "fiscal",
+                  "delta": 0.5
+                }
+              ],
+              "bloques": {
+                "occidente": -2,
+                "oriente": -1
+              }
+            }
+          }
+        },
+        {
+          "id": "sanciones",
+          "titulo": "Sanciones económicas",
+          "descripcion": "Se propone sancionar a un gobierno acusado de violar una resolución anterior.",
+          "opciones": {
+            "favor": {
+              "efectos": [
+                {
+                  "ind": "cohesion",
+                  "delta": -0.5
+                }
+              ],
+              "bloques": {
+                "occidente": 4,
+                "oriente": -4
+              }
+            },
+            "abstencion": {
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -0.5
+                }
+              ],
+              "bloques": {}
+            },
+            "contra": {
+              "efectos": [
+                {
+                  "ind": "cohesion",
+                  "delta": 0.5
+                }
+              ],
+              "bloques": {
+                "occidente": -4,
+                "oriente": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "ayuda",
+          "titulo": "Corredor de ayuda humanitaria",
+          "descripcion": "El Consejo vota abrir un corredor para llevar ayuda a la población civil de una zona en guerra.",
+          "opciones": {
+            "favor": {
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.6
+                }
+              ],
+              "bloques": {
+                "occidente": 2,
+                "oriente": -1
+              }
+            },
+            "abstencion": {
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.3
+                }
+              ],
+              "bloques": {}
+            },
+            "contra": {
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.8
+                }
+              ],
+              "bloques": {
+                "occidente": -3,
+                "oriente": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "alto_fuego",
+          "titulo": "Llamado a un alto el fuego",
+          "descripcion": "Una resolución pide el cese inmediato de las hostilidades entre dos Estados.",
+          "opciones": {
+            "favor": {
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.5
+                }
+              ],
+              "bloques": {
+                "occidente": -2,
+                "oriente": 3
+              }
+            },
+            "abstencion": {
+              "efectos": [
+                {
+                  "ind": "capital",
+                  "delta": -0.5
+                }
+              ],
+              "bloques": {}
+            },
+            "contra": {
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": -0.5
+                }
+              ],
+              "bloques": {
+                "occidente": 2,
+                "oriente": -3
+              }
+            }
+          }
+        },
+        {
+          "id": "clima",
+          "titulo": "Seguridad y cambio climático",
+          "descripcion": "Se propone que el Consejo trate el cambio climático como una amenaza para la paz.",
+          "opciones": {
+            "favor": {
+              "efectos": [
+                {
+                  "ind": "aprobacion",
+                  "delta": 0.3
+                },
+                {
+                  "ind": "cohesion",
+                  "delta": 0.3
+                }
+              ],
+              "bloques": {
+                "occidente": 2,
+                "oriente": -2
+              }
+            },
+            "abstencion": {
+              "efectos": [],
+              "bloques": {}
+            },
+            "contra": {
+              "efectos": [
+                {
+                  "ind": "cohesion",
+                  "delta": -0.3
+                }
+              ],
+              "bloques": {
+                "occidente": -2,
+                "oriente": 2
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
   "oposicion_activa": {
     "nota": "§CS (2-dic-2026, pedido del usuario: «negociar leyes, interacion con el gobierno,controlar tu bancada negociar comisiones. poder crticar el gobierno» y «todas»). Oposición activa. posturas: mult multiplica, por indicador, los efectos de tus cartas de categoría «oposicion»; cambiar de postura cuesta costo_cambio_postura de capital (la primera elección es gratis). duraciones: semanas del periodo de oposición, a elegir en las primeras semanas_para_elegir_duracion semanas (sin elegir vale oposicion.semanas). comisiones: negociar la presidencia de una cuesta costo_comision de capital y resulta con probabilidad negociacion.base + peso_bloqueo × (probabilidad de que tu postura prospere en el Congreso), acotada; una negociación por semana y max_comisiones a la vez; cada comisión da su efecto «semanal» o suma «prob_bloqueo» a tus votaciones. mesa: negociación con el gobierno, hasta max_por_periodo veces y con semanas_entre de separación; si fracasa aplica «mal». criticar: una vez por semana; con la probabilidad «riesgo» (multiplicada si la aprobación del gobierno rival pasa de rival_fuerte) sale mal. bancada: una vez por semana. Cifras ilustrativas.",
     "posturas": [

@@ -150,3 +150,10 @@ Contexto: Windows pasó a ser segunda plataforma (`docs/DECISIONES.md` §CE) y s
 | E14 | **Tarea diaria autónoma**: primera ejecución 1-dic-2026 03:23 (Chile) | No se sabe si la sesión automática podrá fusionar con `gh api`; si no puede, dejará el PR en borrador | Usuario: mirar el resultado (notificación push); `docs/FABLE_AUTONOMO.md` |
 | E15 | **Atribución de la fuente del relieve** (Terrarium, AWS Terrain Tiles) | `docs/LICENCIAS.md` ya nombra la fuente y los archivos (incluido `relieve_2x.png`) y lista las fuentes probables, marcadas sin verificar | Confirmar la lista contra la página oficial de atribución (U6) |
 | E16 | **PR #32 (formato horizontal)**: CI y fusión | **Hecho**: fusionado con el CI en verde, 1-dic-2026 | — |
+
+## Datos del mundo por revisar (2-dic-2026, `docs/DECISIONES.md` §CX y §CY)
+| # | Qué | Estado | Quién |
+|---|---|---|---|
+| M1 | **Situación de Chile en 20 organismos internacionales** con fuente secundaria (Wikipedia), porque el sitio oficial rechazó la consulta automática: OEA, OCDE, APEC, CELAC, BID, CAF, Mercosur, OIT, FAO, OIEA, Interpol, Corte IDH, CEPAL, BAII, AIE, G20, BRICS, OPEP, Prosur y Unasur (lista exacta: entradas `org_*` de `data/fuentes.json` con `verificado_contra_texto: false`) | Cargados en `data/mundo.json`; falta contrastarlos con el sitio oficial o con Cancillería | Usuario o revisor |
+| M2 | **Años de ingreso vacíos** (FMI, CAF, CPTPP, OMS, OPS, FAO, Corte IDH, CEPAL, G77, BAII): no se verificaron y no se muestran | Se pueden completar con fuente. La membresía del FMI se verificó de forma indirecta (página del Banco Mundial) | Usuario o revisor |
+| M3 | **Nombres cortos de los países** (criterio editorial, p. ej. «Rusia», «Corea del Sur») y relaciones iniciales con Chile (cifras ilustrativas del juego) | Revisar si alguno incomoda o conviene cambiarlo | Usuario |

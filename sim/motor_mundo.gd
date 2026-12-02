@@ -131,6 +131,15 @@ func visitar(iso: String, objetivo: String) -> Dictionary:
 	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso)["nombre"]))}
 
 
+func sumar_relacion(iso: String, delta: float) -> void:
+	## Mueve la relación con un país (lo usan las gestiones de diplomacia); ignora países que no existen.
+	if pais(iso).is_empty():
+		return
+	var st: Dictionary = _st().duplicate(true)
+	st["rel"][iso] = float(st["rel"].get(iso, 0.0)) + delta
+	m.estado.extra["mundo"] = st
+
+
 func reproducir(ent: Dictionary) -> void:
 	## Replay de una entrada «ext» del módulo mundo.
 	if String(ent["accion"]) == "visita":
