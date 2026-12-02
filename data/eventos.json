@@ -320,6 +320,29 @@
     "familia": "politica"
   },
   {
+    "id": "evt_presupuesto_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1299,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Se presenta la Ley de Presupuestos",
+    "descripcion": "Se abre el debate anual del gasto público.",
+    "votacion": null,
+    "efectos_base": [
+      {
+        "ind": "fiscal",
+        "delta": -1
+      },
+      {
+        "ind": "capital",
+        "delta": -1
+      }
+    ],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "politica"
+  },
+  {
     "id": "evt_cuenta_publica_a4",
     "tipo": "programado",
     "dia_objetivo": 1177,
@@ -1307,6 +1330,10 @@
           {
             "ind": "fiscal",
             "delta": -3
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -1547,7 +1574,7 @@
     "hora_etiqueta": "09:00",
     "peso_sorteo": 0.04,
     "titulo": "Salud pide más presupuesto",
-    "descripcion": "La ministra de Salud advierte por listas de espera.",
+    "descripcion": "El Ministerio de Salud advierte por las listas de espera.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",
@@ -1630,7 +1657,7 @@
     "hora_etiqueta": "09:00",
     "peso_sorteo": 0.04,
     "titulo": "Educación pide respaldo ante un paro docente",
-    "descripcion": "El ministro quiere tu apoyo público frente al conflicto.",
+    "descripcion": "El ministerio quiere tu apoyo público frente al conflicto.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",
@@ -1701,7 +1728,7 @@
     "hora_etiqueta": "09:00",
     "peso_sorteo": 0.04,
     "titulo": "Seguridad pide facultades especiales",
-    "descripcion": "El ministro de Seguridad plantea medidas más duras tras una ola de delitos.",
+    "descripcion": "El Ministerio de Seguridad plantea medidas más duras tras una ola de delitos.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",
@@ -1868,7 +1895,7 @@
     "hora_etiqueta": "09:00",
     "peso_sorteo": 0.04,
     "titulo": "Energía pide aprobar una nueva línea de transmisión",
-    "descripcion": "El ministro quiere apoyo político para un proyecto sensible.",
+    "descripcion": "El ministerio quiere apoyo político para un proyecto sensible.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",
@@ -2180,11 +2207,11 @@
   {
     "id": "evt_elecciones_a2",
     "tipo": "programado",
-    "dia_objetivo": 640,
+    "dia_objetivo": 936,
     "hora_etiqueta": "09:00",
     "peso_sorteo": 1.0,
-    "titulo": "Elecciones del año 2: cómo participas",
-    "descripcion": "Se acerca una elección y tu partido te pide definir su estrategia.",
+    "titulo": "Elecciones regionales y municipales: cómo participas",
+    "descripcion": "En cuatro semanas se eligen gobernadores y alcaldes, y tu partido te pide definir su estrategia.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",
@@ -2235,11 +2262,11 @@
   {
     "id": "evt_elecciones_a4",
     "tipo": "programado",
-    "dia_objetivo": 1370,
+    "dia_objetivo": 1321,
     "hora_etiqueta": "09:00",
     "peso_sorteo": 1.0,
-    "titulo": "Elecciones del año 4: cómo participas",
-    "descripcion": "Se acerca una elección y tu partido te pide definir su estrategia.",
+    "titulo": "Elección presidencial: cómo participa tu sector",
+    "descripcion": "En cuatro semanas se elige a quien te sucede, y tu partido te pide definir su estrategia.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",
@@ -2948,6 +2975,10 @@
           {
             "ind": "aprobacion",
             "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -2999,6 +3030,10 @@
           {
             "ind": "aprobacion",
             "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -3105,6 +3140,10 @@
           {
             "ind": "aprobacion",
             "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -3118,7 +3157,7 @@
     "hora_etiqueta": "09:00",
     "peso_sorteo": 0.03,
     "titulo": "Interior pide respaldo ante una protesta masiva",
-    "descripcion": "El ministro advierte desórdenes en varias ciudades.",
+    "descripcion": "El ministerio advierte desórdenes en varias ciudades.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",
@@ -4067,7 +4106,7 @@
     "dia_objetivo": null,
     "hora_etiqueta": "09:00",
     "peso_sorteo": 0.03,
-    "titulo": "La ministra de la Mujer pide respaldo a su agenda de equidad",
+    "titulo": "Mujer y Equidad pide respaldo a su agenda",
     "descripcion": "Plantea un proyecto polémico en el Congreso.",
     "votacion": null,
     "efectos_base": [],
@@ -4326,7 +4365,7 @@
           },
           {
             "ind": "capital",
-            "delta": -1
+            "delta": 1
           }
         ]
       },
@@ -4348,6 +4387,10 @@
         "efectos": [
           {
             "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
             "delta": 1
           }
         ]
@@ -4396,6 +4439,10 @@
           {
             "ind": "cohesion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       },
@@ -4405,6 +4452,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       }
@@ -4494,7 +4545,7 @@
           },
           {
             "ind": "capital",
-            "delta": -1
+            "delta": 1
           }
         ]
       },
@@ -4508,6 +4559,10 @@
           {
             "ind": "cohesion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       },
@@ -4567,6 +4622,10 @@
           {
             "ind": "cohesion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       },
@@ -4576,6 +4635,10 @@
           {
             "ind": "aprobacion",
             "delta": 0
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -4606,6 +4669,10 @@
           {
             "ind": "cohesion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       },
@@ -4738,7 +4805,7 @@
           },
           {
             "ind": "capital",
-            "delta": -1
+            "delta": 1
           }
         ]
       },
@@ -4751,7 +4818,7 @@
           },
           {
             "ind": "capital",
-            "delta": 1
+            "delta": 2
           }
         ]
       }
@@ -4784,12 +4851,12 @@
             "delta": 1
           },
           {
-            "ind": "capital",
+            "ind": "rival",
             "delta": -1
           },
           {
-            "ind": "rival",
-            "delta": -1
+            "ind": "capital",
+            "delta": 1
           }
         ]
       },
@@ -4811,7 +4878,7 @@
         "efectos": [
           {
             "ind": "capital",
-            "delta": 1
+            "delta": 2
           }
         ]
       }
@@ -4834,7 +4901,7 @@
     "id": "evt_opo_debate_parlamentario_r2",
     "hora_etiqueta": "09:15",
     "titulo": "Réplica",
-    "descripcion": "El ministro defiende el proyecto y te acusa de bloquear por política.",
+    "descripcion": "El gobierno defiende el proyecto y te acusa de bloquear por política.",
     "opciones": [
       {
         "texto": "Responder con cifras alternativas",
@@ -4867,7 +4934,7 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
           },
           {
             "ind": "cohesion",
@@ -4927,6 +4994,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       }
@@ -4994,6 +5065,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       }
@@ -5269,6 +5344,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       }
@@ -5321,6 +5400,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -5769,12 +5852,12 @@
         "texto": "Responder atacando de vuelta",
         "efectos": [
           {
-            "ind": "aprobacion",
-            "delta": 0
-          },
-          {
             "ind": "cohesion",
             "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       },
@@ -5784,6 +5867,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -5825,7 +5912,7 @@
           },
           {
             "ind": "capital",
-            "delta": 1
+            "delta": 2
           }
         ]
       },
@@ -5833,11 +5920,11 @@
         "texto": "Buscar un acuerdo de último minuto",
         "efectos": [
           {
-            "ind": "capital",
-            "delta": -1
+            "ind": "cohesion",
+            "delta": 1
           },
           {
-            "ind": "cohesion",
+            "ind": "capital",
             "delta": 1
           }
         ]
@@ -5894,6 +5981,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -5945,6 +6036,10 @@
           {
             "ind": "aprobacion",
             "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -5998,6 +6093,10 @@
           {
             "ind": "aprobacion",
             "delta": 0
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -6016,7 +6115,7 @@
     "hora_etiqueta": "09:00",
     "peso_sorteo": 0.5,
     "titulo": "Hacienda amenaza con renunciar",
-    "descripcion": "Tu relación con el ministro de Hacienda está muy deteriorada.",
+    "descripcion": "Tu relación con Hacienda está muy deteriorada.",
     "votacion": null,
     "efectos_base": [],
     "etapa": "gobierno",
@@ -6272,6 +6371,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 3
           }
         ]
       }
@@ -6327,6 +6430,10 @@
           {
             "ind": "aprobacion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       }
@@ -6376,6 +6483,10 @@
           {
             "ind": "cohesion",
             "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
           }
         ]
       },
@@ -6534,7 +6645,7 @@
           },
           {
             "ind": "capital",
-            "delta": 1
+            "delta": 2
           },
           {
             "ind": "rival",
@@ -6648,6 +6759,10 @@
           {
             "ind": "cohesion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
           }
         ]
       }
@@ -6748,7 +6863,7 @@
           },
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
           }
         ]
       },
