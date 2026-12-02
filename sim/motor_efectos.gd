@@ -58,6 +58,11 @@ func sumar_ind(nombre: String, delta: float, causa: String = "") -> void:
 	## Suma al indicador respetando sus mínimos y máximos; con `causa` (frase corta para el jugador) anota el cambio real en los motivos de la semana.
 	var ind: Dictionary = estado.indicadores
 	var antes := float(ind.get(nombre, 0.0))
+	if nombre == "aprobacion" and not regiones.pesos.is_empty():  # con regiones, la aprobación siempre se mueve por regiones: si solo cambiara la cifra nacional, el promedio regional la pisaría
+		regiones.aplicar_delta(estado, delta, "", _derrame)
+		if causa != "":
+			anotar(nombre, causa, float(ind[nombre]) - antes)
+		return
 	ind[nombre] = clampf(antes + delta, _min, _max_viv if nombre == "viviendas_anio" else _max)
 	if nombre == "aprobacion" and regiones.proveedor_pisos.is_valid():  # el piso ideológico también frena la aprobación nacional
 		regiones.refrescar_pisos()
