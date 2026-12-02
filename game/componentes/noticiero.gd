@@ -133,7 +133,7 @@ func _ready() -> void:
 	banda.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(banda)
 	var corre := Tema.etiqueta_corta(texto_cinta, 12, Tema.TINTA, false, 600)
-	corre.position = Vector2(Tema.ANCHO, 8)
+	corre.position = Vector2(maxf(float(Tema.ANCHO), Disposicion.lienzo().x), 8)  # parte del borde derecho también en la banda ancha de escritorio
 	banda.add_child(corre)
 	# Coreografía.
 	modulate.a = 0.0

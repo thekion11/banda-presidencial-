@@ -262,4 +262,5 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 	raiz.add_child(boton)
 	raiz.add_child(velo)  # al final: encima de todo, también del botón principal
 	acciones["refrescar"].call()
+	raiz.tree_exited.connect(func() -> void: acciones.clear())  # las lambdas se llaman entre sí por `acciones` (ciclo de referencias): al cerrar el panel se rompe
 	return raiz
