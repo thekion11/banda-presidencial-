@@ -4361,11 +4361,11 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 2
+            "delta": 1
           },
           {
             "ind": "capital",
-            "delta": -1
+            "delta": 1
           }
         ]
       },
@@ -4434,11 +4434,15 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 2
+            "delta": 1
           },
           {
             "ind": "cohesion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       },
@@ -4613,11 +4617,15 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 3
+            "delta": 1
           },
           {
             "ind": "cohesion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       },
@@ -4656,11 +4664,15 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 2
+            "delta": 1
           },
           {
             "ind": "cohesion",
             "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       },
@@ -4789,11 +4801,11 @@
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 3
+            "delta": 2
           },
           {
             "ind": "capital",
-            "delta": -1
+            "delta": 1
           }
         ]
       },
@@ -4806,7 +4818,7 @@
           },
           {
             "ind": "capital",
-            "delta": 1
+            "delta": 2
           }
         ]
       }
@@ -5840,12 +5852,12 @@
         "texto": "Responder atacando de vuelta",
         "efectos": [
           {
-            "ind": "aprobacion",
-            "delta": 2
-          },
-          {
             "ind": "cohesion",
             "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": 2
           }
         ]
       },
