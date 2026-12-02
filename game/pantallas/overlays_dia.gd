@@ -42,7 +42,7 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 		req.add_theme_color_override("font_color", Tema.mal())
 	col.add_child(req)
 	var h := Hemiciclo.new()
-	h.custom_minimum_size = Vector2(0, clampf(170.0 - (693.0 - Tema.alto_util()), 90.0, 170.0) if Tema.pantalla_baja() else 205.0)  # con muesca y barra de gestos se achica más
+	h.custom_minimum_size = Vector2(0, 230.0 if Disposicion.activa() else (clampf(170.0 - (693.0 - Tema.alto_util()), 90.0, 170.0) if Tema.pantalla_baja() else 205.0))  # con muesca y barra de gestos se achica más; en escritorio horizontal es más grande
 	h.configurar_votos(total, favor, abst, contra)
 	col.add_child(h)
 	var dur := h.animar_votacion(minimo, favor)  # los votos caen; ajustada = más lenta

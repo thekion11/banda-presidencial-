@@ -152,6 +152,7 @@ static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial
 			acc["pintar"].call())
 		chips.add_child(b)
 	acc["pintar"].call()
+	col.tree_exited.connect(func() -> void: acc.clear())  # la lambda de «pintar» guarda `acc` (ciclo de referencias) y el catálogo: al cerrar el panel se rompe el ciclo (fuga de ~1,5 MB por apertura de Congreso)
 	return col
 
 

@@ -123,7 +123,7 @@ func _correr() -> void:
 	main.mostrar_afiliacion()
 	await _cuadros(4)
 	var af: Control = main._pantalla
-	var ops: Array = af.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("Fundar") or b.text.begins_with("Candidatura") or b.text.begins_with("Entrar"))
+	var ops: Array = af.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("Fundar") or b.text.begins_with("Candidatura") or b.text.begins_with("Entrar") or String(b.name).begins_with("OpcionAfiliacion_"))
 	_check(ops.size() == 3, "la afiliación ofrece tres opciones (%d)" % ops.size())
 	if ops.size() == 3:
 		var r0: Rect2 = (ops[0] as Button).get_global_rect()
@@ -147,7 +147,7 @@ func _correr() -> void:
 	Disposicion.escritorio = false
 	main._rehacer_otra_pantalla()
 	await _cuadros(4)
-	var ops2: Array = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("Fundar") or b.text.begins_with("Candidatura") or b.text.begins_with("Entrar"))
+	var ops2: Array = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with("Fundar") or b.text.begins_with("Candidatura") or b.text.begins_with("Entrar") or String(b.name).begins_with("OpcionAfiliacion_"))
 	if ops2.size() == 3:
 		_check((ops2[1] as Button).get_global_rect().position.y > (ops2[0] as Button).get_global_rect().position.y + 20.0, "al volver a vertical la afiliación se rearma con las opciones en columna")
 	else:

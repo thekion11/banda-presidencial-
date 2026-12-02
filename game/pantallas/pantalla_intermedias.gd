@@ -111,8 +111,8 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	var raiz := FilasUI.capa_opaca()
 	var m := MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	m.add_theme_constant_override("margin_left", roundi(Disposicion.lado(24.0, 900.0)))
-	m.add_theme_constant_override("margin_right", roundi(Disposicion.lado(24.0, 900.0)))
+	m.add_theme_constant_override("margin_left", roundi(Disposicion.lado(24.0, 1200.0)))
+	m.add_theme_constant_override("margin_right", roundi(Disposicion.lado(24.0, 1200.0)))
 	m.add_theme_constant_override("margin_top", roundi(maxf(36.0, Tema.margen_superior())))
 	m.add_theme_constant_override("margin_bottom", 113)  # deja libre el botón principal del pie
 	raiz.add_child(m)
@@ -141,10 +141,12 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	tarjeta.add_child(Tema.etiqueta("Fechas y reglas de Servel: gobernador con 40 % o segunda vuelta (art. 111 CPR).", 11, Tema.TEXTO_SUAVE))
 	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
 	var panel_cifras := FilasUI.tarjeta(tarjeta)
+	var horizontal := Disposicion.activa()  # escritorio: las cifras a la izquierda; el mapa y la lista de regiones a la derecha, sin desplazamiento doble
+	var der := FilasUI.col(8)
 	cuerpo.add_child(panel_cifras)
 	var lista := FilasUI.col(5)
 	var visibles := filas(res)
-	cuerpo.add_child(FilasUI.titulo("Por región, de la más poblada a la menos" if vuelta == 1 else "Regiones con segunda votación"))
+	(der if horizontal else cuerpo).add_child(FilasUI.titulo("Por región, de la más poblada a la menos" if vuelta == 1 else "Regiones con segunda votación"))
 	var poblacion := {}
 	for r in regiones:
 		poblacion[String(r["id"])] = float(r.get("poblacion_miles", 0.0))
@@ -154,18 +156,34 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 		lista.add_child(_fila(regiones, r, vuelta))
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 10)
-	fila.custom_minimum_size.y = maxf(300.0, Tema.alto_util() - 480.0)
+	fila.custom_minimum_size.y = 300.0 if horizontal else maxf(300.0, Tema.alto_util() - 480.0)
+	fila.size_flags_vertical = Control.SIZE_EXPAND_FILL if horizontal else Control.SIZE_FILL
 	var mapa: MapaChile = null
 	if not geo.is_empty():
 		mapa = _mapa(geo, regiones, res)
 		fila.add_child(mapa)
 	fila.add_child(FilasUI.scroll(lista))
-	cuerpo.add_child(fila)
-	v.add_child(FilasUI.scroll(cuerpo))
+	if horizontal:
+		der.add_child(fila)
+		der.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		der.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		panel_cifras.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		var dos := HBoxContainer.new()
+		dos.add_theme_constant_override("separation", 16)
+		dos.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		cuerpo.custom_minimum_size.x = 440.0
+		cuerpo.size_flags_horizontal = Control.SIZE_FILL
+		dos.add_child(FilasUI.scroll(cuerpo))
+		der.size_flags_stretch_ratio = 1.4
+		dos.add_child(der)
+		v.add_child(dos)
+	else:
+		cuerpo.add_child(fila)
+		v.add_child(FilasUI.scroll(cuerpo))
 	_recuento(raiz, mapa, gob, alc, orden, res, ver, [lbl_porque, lbl_ef], panel_cifras)
 	Movimiento.escalonar(v, 0.05, 0.05)
 	Movimiento.escalonar(lista, 0.45, 0.035, 18)
-	var b := FilasUI.boton_pie("Seguir gobernando", 900.0)
+	var b := FilasUI.boton_pie("Seguir gobernando", 1200.0)
 	b.pressed.connect(func() -> void:
 		raiz.queue_free()
 		al_continuar.call())
