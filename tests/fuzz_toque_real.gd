@@ -240,10 +240,10 @@ func _modo(emulacion: bool, n: int, semilla: int) -> void:
 				await _cuadros(4)
 				_check(is_instance_valid(main._pantalla), "%s op %d: sin pantalla tras Atrás a mitad de un arrastre" % [ctx, i])
 				_check(est.entradas.size() - e0 <= 1, "%s op %d: Atrás a mitad de un arrastre generó %d entradas" % [ctx, i, est.entradas.size() - e0])
-				if not (main._pantalla is PantallaDia):  # volvió al menú: la partida sigue en el motor; se retoma el día
+				if not (main._pantalla is PantallaDia):  # volvió al menú: el menú suelta la partida en memoria; se retoma el día desde el guardado, como el botón «Continuar partida»
 					var g10: Variant = Datos.leer_json("user://guardado.json")
 					_check(g10 is Dictionary and ValidarGuardado.guardado_valido(g10), "%s op %d: tras Atrás al menú el guardado no es válido" % [ctx, i])
-					main.mostrar_dia()
+					main.continuar_guardado()
 					await _cuadros(3)
 					capa0 = (main._pantalla as PantallaDia)._capa.get_child_count()
 			11:  # pausa de la aplicación en medio de un toque o arrastre: el guardado en disco es válido y reproduce el motor en vivo
