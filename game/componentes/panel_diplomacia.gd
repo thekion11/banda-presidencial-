@@ -4,7 +4,7 @@ extends RefCounted
 ## ingreso, y el Consejo de Seguridad (reglas reales, candidatura, gestiones por grupo, votación y resoluciones). Lo usa PanelMundo.
 ## Solo presentación: todo lo decide MotorDiplomacia.
 
-const ESTADOS := {"miembro": "Miembro", "asociado": "Asociado", "observador": "Observador", "socio": "Socio", "no_miembro": "No es miembro"}
+const ESTADOS := {"miembro": "Miembro", "asociado": "Asociado", "observador": "Observador", "socio": "Socio", "no_miembro": "No es miembro", "en_adhesion": "En proceso de adhesión"}
 const GRUPOS := {"GRULAC": "América Latina y el Caribe", "África": "África", "Asia-Pacífico": "Asia-Pacífico", "Europa Oriental": "Europa Oriental", "Europa Occidental y otros": "Europa Occidental y otros"}
 const POSTURAS := [["favor", "A favor"], ["abstencion", "Abstención"], ["contra", "En contra"]]
 
