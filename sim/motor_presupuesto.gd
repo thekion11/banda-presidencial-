@@ -54,7 +54,7 @@ func _sector(slot: String) -> Array[Dictionary]:
 	var res: Array[Dictionary] = []
 	var e := m.estado
 	var vistos := {}
-	var fuentes := [["obra", e.obras_en_curso], ["ley", e.proyectos_ley]]
+	var fuentes := [["obra", e.obras_en_curso], ["ley", e.proyectos_ley], ["ley", e.agenda]]  # también las leyes presentadas por la agenda legislativa
 	for par in fuentes:
 		for x in par[1]:
 			var cid := String(x["carta_id"])
@@ -258,6 +258,10 @@ func amanecer() -> void:
 			if _es_del_sector(String(p["carta_id"]), String(slot)):
 				var dl: int = int(ef["dias_ley_prioridad"]) if prio.has(String(p["carta_id"])) else int(ef["dias_ley_propia"])
 				p["dia_votacion"] = maxi(e.dia_actual, int(p["dia_votacion"]) - dl)
+		for p in e.agenda:  # las leyes de la agenda avanzan por etapas: el presupuesto adelanta el fin de la etapa en curso
+			if String(p["etapa"]) != "" and _es_del_sector(String(p["carta_id"]), String(slot)):
+				var da: int = int(ef["dias_ley_prioridad"]) if prio.has(String(p["carta_id"])) else int(ef["dias_ley_propia"])
+				p["dia_etapa_fin"] = maxi(e.dia_actual, int(p["dia_etapa_fin"]) - da)
 		m.fx.sumar_ind("riesgo_ejecucion", float(ef["riesgo_ejecucion"]), "presupuesto extra bien dirigido")
 		if m.rng.randf() < (1.0 - f) * float(c["desvio"]["prob_base"]):
 			_incidente(String(slot), f)
