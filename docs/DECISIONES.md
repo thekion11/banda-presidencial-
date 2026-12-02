@@ -805,3 +805,9 @@ En difícil el filtro es la elección: la pierden 78 de 100 casuales y 56 de 100
 **No se aplicó (el informe lo marca como no abierto en fuente oficial o de confianza media):** los años de ingreso a FMI, OMS, OPS, FAO, Corte IDH, CEPAL y G77; quién nombra al Defensor Nacional; cómo se eligen los presidentes del Senado, la Cámara y el Tribunal Constitucional; el quórum del Senado para los consejeros del Banco Central (la ficha ya dice solo «previo acuerdo del Senado», que es lo que dice la ley); y la suspensión de Prosur sigue con fuente de prensa.
 **Revisión legal (U4):** el dueño la dio por zanjada el 2-dic-2026 («dalo por zanjado esta todo en orden»).
 
+## DE. El presupuesto extra ve y acelera las leyes de la agenda (2-dic-2026, fallo M6 de la auditoría del motor)
+**Fallo:** las leyes presentadas por la agenda legislativa viven en `estado.agenda`, y el presupuesto extra a ministerios solo miraba `estado.proyectos_ley` (leyes nacidas de cartas). Resultado: no las contaba como proyectos del sector, no se podían priorizar y no se aceleraban.
+**Arreglo:** `MotorPresupuesto._sector` incluye las leyes de la agenda, y el amanecer adelanta el fin de su etapa en curso con los mismos días que ya usaba para las demás leyes (`dias_ley_prioridad` y `dias_ley_propia`), sin pasar de hoy. No cambia `data/`.
+**Prueba:** `tests/test_presupuesto_agenda.gd`; el reproductor de la sesión de escritorio (`tests/repro_sim_auditoria.gd`) pasa de PRESENTE a CORREGIDO.
+**Queda sin tocar M7:** `control_preventivo_tc` sigue sin uso. Hacer obligatorio el paso por el Tribunal Constitucional para las leyes orgánicas e interpretativas cambia el balance de la agenda; es una decisión de diseño para el dueño.
+
