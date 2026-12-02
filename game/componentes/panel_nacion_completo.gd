@@ -9,7 +9,7 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	pn.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 240.0, 300.0, 470.0))  # crece con EXPAND; el mínimo cede en teléfonos bajos o con barra de gestos
 	var vn := VBoxContainer.new()
 	vn.add_theme_constant_override("separation", 8)
-	vn.add_child(_selector(pn, motor, al_cambiar))
+	vn.add_child(_selector(pn, motor, al_cambiar, regiones))
 	var banner := PanelContainer.new()
 	banner.add_theme_stylebox_override("panel", Tema.caja(Color("#12395A"), 12, Color("#2B5D86"), 1))
 	banner.add_child(Tema.etiqueta(texto_evento, 12, Tema.TEXTO))
@@ -25,8 +25,8 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	return vn
 
 
-static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable) -> Control:
-	## PR-06c: «Chile» (regiones) o «Continente» (Sudamérica con relaciones); §CR: «Redes» (el muro de la semana).
+static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, regiones: Array) -> Control:
+	## PR-06c: «Chile» (regiones) o «Continente» (Sudamérica con relaciones); §CR: «Redes» (el muro de la semana); §CV: «Campaña» (spot y terreno).
 	var caja := VBoxContainer.new()
 	caja.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var fila := HBoxContainer.new()
@@ -36,7 +36,10 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable) 
 	var b_redes := Tema.boton("Redes", Tema.PANEL, Tema.TEXTO, 13, 44)
 	b_redes.name = "BotonRedes"
 	b_redes.visible = motor.redes.activa()
-	for b in [b_chile, b_cont, b_redes]:
+	var b_camp := Tema.boton("Campaña", Tema.PANEL, Tema.TEXTO, 13, 44)
+	b_camp.name = "BotonCampana"
+	b_camp.visible = motor.estado.etapa == "campana"
+	for b in [b_chile, b_cont, b_redes, b_camp]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(b)
 	var cont := MapaContinente.new()
@@ -55,23 +58,28 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable) 
 		info.text = "%s · relación %d/100 · %s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", ""))])
 	var redes := PanelRedes.crear(motor, al_cambiar)
 	redes.visible = false
-	var botones := [b_chile, b_cont, b_redes]
-	var mostrar := func(vista: int) -> void:  # 0 Chile, 1 Continente, 2 Redes
+	var camp := PanelCampana.crear(motor, regiones, al_cambiar) if b_camp.visible else Control.new()
+	camp.visible = false
+	var botones := [b_chile, b_cont, b_redes, b_camp]
+	var mostrar := func(vista: int) -> void:  # 0 Chile, 1 Continente, 2 Redes, 3 Campaña
 		pn.visible = vista == 0
 		cont.visible = vista == 1
 		info.visible = vista == 1
 		redes.visible = vista == 2
+		camp.visible = vista == 3
 		for k in range(botones.size()):
 			botones[k].add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if k == vista else Tema.PANEL, 14))
 			botones[k].add_theme_color_override("font_color", Tema.TINTA if k == vista else Tema.TEXTO)
 	b_chile.pressed.connect(mostrar.bind(0))
 	b_cont.pressed.connect(mostrar.bind(1))
 	b_redes.pressed.connect(mostrar.bind(2))
+	b_camp.pressed.connect(mostrar.bind(3))
 	caja.add_child(fila)
 	caja.add_child(pn)
 	caja.add_child(cont)
 	caja.add_child(info)
 	caja.add_child(redes)
+	caja.add_child(camp)
 	return caja
 
 
