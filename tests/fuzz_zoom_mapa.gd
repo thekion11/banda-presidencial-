@@ -175,8 +175,11 @@ func _correr() -> void:
 				_toque(pt + Vector2(60.0, 0.0), false, 1)
 				_toque(pt, false, 0)
 				await _cuadros(4)
+		var en_redes := 0  # un toque que cae en un botón visible del muro de redes (panel «Nación» › «Redes») es una interacción legítima, no una carta
+		for k in range(e0, est.entradas.size()):
+			en_redes += 1 if String(est.entradas[k]["tipo"]) == "red" else 0
 		if op != 6:
-			_check(est.entradas.size() == e0 and est.pa_actual == pa0, "%s (op %d): un gesto sobre el mapa jugó una carta o gastó movimientos (entradas +%d, pa %d->%d; última entrada %s)" % [ctx, op, est.entradas.size() - e0, pa0, est.pa_actual, str(est.entradas.back()) if not est.entradas.is_empty() else "-"])
+			_check(est.entradas.size() - en_redes == e0 and est.pa_actual == pa0, "%s (op %d): un gesto sobre el mapa jugó una carta o gastó movimientos (entradas +%d, pa %d->%d; última entrada %s)" % [ctx, op, est.entradas.size() - e0, pa0, est.pa_actual, str(est.entradas.back()) if not est.entradas.is_empty() else "-"])
 		if is_instance_valid(mapa):
 			_vista_ok(mapa, "%s (op %d)" % [ctx, op])
 			_zoom_max = maxf(_zoom_max, mapa._zoom.zoom)
