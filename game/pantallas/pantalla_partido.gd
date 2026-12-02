@@ -127,14 +127,16 @@ func _mostrar_pregunta() -> void:
 	_contenido.add_child(tarjeta)
 	var i := 0
 	for op in p["opciones"]:
-		var b := _boton_opcion(["A", "B", "C"][i], String(op["etiqueta"]))
+		var b := _boton_opcion(["A", "B", "C", "D", "E"][i], String(op["etiqueta"]))
 		b.pressed.connect(_responder.bind(op))
 		_contenido.add_child(b)
 		Movimiento.aparecer(b, 0.12 + 0.07 * float(i))
 		i += 1
-	if afiliacion != "existente" and _paso == 0:
+	var n_rapido: int = (datos["ideologia"]["rapido"]["preguntas"] as Array).size()
+	var n_todas: int = (datos["ideologia"]["preguntas"] as Array).size()
+	if afiliacion != "existente" and _paso == 0 and n_rapido < n_todas:  # solo si los datos traen un test corto además del completo
 		var alt := Button.new()
-		alt.text = "Hacer el test completo (8 preguntas)" if _rapido else "Volver al test rápido (3 preguntas)"
+		alt.text = ("Hacer el test completo (%d preguntas)" % n_todas) if _rapido else ("Volver al test rápido (%d preguntas)" % n_rapido)
 		alt.flat = true
 		alt.custom_minimum_size = Vector2(0, 44)
 		alt.add_theme_font_size_override("font_size", 12)

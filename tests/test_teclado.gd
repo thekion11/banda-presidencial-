@@ -35,7 +35,7 @@ func _correr() -> void:
 		main.mostrar_partido("propio")
 		await process_frame
 		var pp: Node = main._pantalla
-		for i in range(3):
+		for i in range((pp._preguntas() as Array).size()):
 			pp._responder(main.datos["ideologia"]["preguntas"][i]["opciones"][0])
 			await process_frame
 		await _cuadros(3)

@@ -223,8 +223,8 @@ def validar_eventos(eventos: list, ids_fuentes: set, tipos: set, dias_mandato: i
 def validar_ideologia(ide: dict) -> None:
     unicos(ide["preguntas"], "preguntas")
     for p in ide["preguntas"]:
-        if len(p["opciones"]) != 3:
-            raise ValueError(f"pregunta {p['id']}: debe tener 3 opciones")
+        if len(p["opciones"]) != 5:  # decisión del usuario del 2-dic-2026 (§CT): 6 preguntas con 5 alternativas
+            raise ValueError(f"pregunta {p['id']}: debe tener 5 opciones")
         for o in p["opciones"]:
             for k in ("delta_eco", "delta_inst"):
                 if not -1.0 <= o[k] <= 1.0:

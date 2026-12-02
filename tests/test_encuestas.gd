@@ -72,6 +72,15 @@ func _init() -> void:
 	_check(qo["etapa"] == "oposicion" and qo["umbral"] == null and qo["rival"] != null, "la encuesta de oposición trae al rival y no trae umbral")
 	# la encuesta es honesta: la última de campaña queda a menos de margen + ruido de la elección de verdad (en partidas distintas y con distinto juego)
 	var ruido := float(datos["leyes"]["campana"]["ruido_eleccion"])
+	# la elección suma además un ruido por región (BT) que la encuesta no puede conocer: su agregado nacional, ponderado por población, tiene
+	# desviación r/√3 × √Σw²; se admiten 2,5 desviaciones (antes la cota lo omitía y pasaba por el partido usado en la prueba)
+	var pob_total := 0.0
+	var suma_w2 := 0.0
+	for rg in datos["regiones"]:
+		pob_total += float(rg["poblacion_miles"])
+	for rg in datos["regiones"]:
+		suma_w2 += pow(float(rg["poblacion_miles"]) / pob_total, 2.0)
+	var ruido_regional := 2.5 * float(datos["leyes"]["campana"]["ruido_eleccion_regional"]) / sqrt(3.0) * sqrt(suma_w2)
 	for sd in range(60, 70):
 		var b := Partida.crear(datos, sd, partido)
 		var rb := RandomNumberGenerator.new()
@@ -81,7 +90,7 @@ func _init() -> void:
 			b.terminar_turno()
 		var ultima: Dictionary = b.estado.encuestas.back()
 		var res := b.resolver_eleccion_presidencial()
-		_check(abs(float(res["voto_final"]) - float(ultima["intencion"])) <= float(ultima["margen"]) + ruido + 0.2, "semilla %d: la encuesta final (%.1f) anticipa la elección (%.1f)" % [sd, float(ultima["intencion"]), float(res["voto_final"])])
+		_check(abs(float(res["voto_final"]) - float(ultima["intencion"])) <= float(ultima["margen"]) + ruido + ruido_regional + 0.2, "semilla %d: la encuesta final (%.1f) anticipa la elección (%.1f)" % [sd, float(ultima["intencion"]), float(res["voto_final"])])
 		_check(absf(float(ultima["umbral"]) - float(res["umbral"])) < 0.06, "el umbral de la encuesta es el de la elección")
 	# una sola encuesta por semana, también con segunda vuelta (antes la semana 9 quedaba dos veces)
 	var vistas := 0

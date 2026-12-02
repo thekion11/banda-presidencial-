@@ -10,9 +10,19 @@
           "delta_inst": -0.15
         },
         {
+          "etiqueta": "Vivienda pública con arriendo protegido y apoyo a cooperativas",
+          "delta_eco": -0.15,
+          "delta_inst": -0.02
+        },
+        {
           "etiqueta": "Alianza público-privada con subsidio focalizado",
           "delta_eco": 0.05,
           "delta_inst": 0.1
+        },
+        {
+          "etiqueta": "Subsidio a la demanda y concesión de suelo fiscal a privados",
+          "delta_eco": 0.2,
+          "delta_inst": 0.12
         },
         {
           "etiqueta": "Desregulación de permisos e incentivos tributarios",
@@ -32,9 +42,19 @@
           "delta_inst": -0.1
         },
         {
+          "etiqueta": "Se financia con deuda acotada y una reforma tributaria gradual",
+          "delta_eco": -0.1,
+          "delta_inst": 0.07
+        },
+        {
           "etiqueta": "Se implementa por tramos según crecimiento real",
           "delta_eco": 0.1,
           "delta_inst": 0.25
+        },
+        {
+          "etiqueta": "Se recorta otro gasto para financiarla sin subir impuestos",
+          "delta_eco": 0.22,
+          "delta_inst": 0.23
         },
         {
           "etiqueta": "Se posterga hasta lograr superávit estructural",
@@ -54,9 +74,19 @@
           "delta_inst": -0.35
         },
         {
+          "etiqueta": "Presionar con urgencias y campaña pública hasta que cedan",
+          "delta_eco": -0.05,
+          "delta_inst": -0.1
+        },
+        {
           "etiqueta": "Negociar indicaciones con bancadas moderadas",
           "delta_eco": 0.0,
           "delta_inst": 0.15
+        },
+        {
+          "etiqueta": "Reformularla en una ley corta que sí tenga los votos",
+          "delta_eco": 0.05,
+          "delta_inst": 0.25
         },
         {
           "etiqueta": "Acotar la medida a decretos dentro del marco vigente",
@@ -76,9 +106,19 @@
           "delta_inst": -0.1
         },
         {
+          "etiqueta": "Mixto con un pilar solidario fuerte financiado por el Estado",
+          "delta_eco": -0.1,
+          "delta_inst": 0.0
+        },
+        {
           "etiqueta": "Sistema mixto con garantías mínimas",
           "delta_eco": 0.05,
           "delta_inst": 0.1
+        },
+        {
+          "etiqueta": "Capitalización individual con un seguro social acotado",
+          "delta_eco": 0.15,
+          "delta_inst": 0.08
         },
         {
           "etiqueta": "Capitalización individual con incentivos al ahorro",
@@ -98,9 +138,19 @@
           "delta_inst": -0.15
         },
         {
+          "etiqueta": "Policía de proximidad y recuperación de barrios",
+          "delta_eco": -0.05,
+          "delta_inst": 0.03
+        },
+        {
           "etiqueta": "Inteligencia, coordinación y más policías",
           "delta_eco": 0.05,
           "delta_inst": 0.2
+        },
+        {
+          "etiqueta": "Más cárceles y facultades a las policías, con control civil",
+          "delta_eco": 0.08,
+          "delta_inst": 0.25
         },
         {
           "etiqueta": "Mano dura y penas más altas",
@@ -120,9 +170,19 @@
           "delta_inst": -0.25
         },
         {
+          "etiqueta": "Elegir más autoridades regionales y traspasar tributos",
+          "delta_eco": -0.05,
+          "delta_inst": -0.07
+        },
+        {
           "etiqueta": "Traspaso gradual de competencias",
           "delta_eco": 0.0,
           "delta_inst": 0.1
+        },
+        {
+          "etiqueta": "Delegar la gestión, pero con el presupuesto definido en Santiago",
+          "delta_eco": 0.03,
+          "delta_inst": 0.17
         },
         {
           "etiqueta": "Un Estado unitario con gestión eficiente central",
@@ -131,50 +191,6 @@
         }
       ],
       "arte": "descentralizacion"
-    },
-    {
-      "id": "preg_energia",
-      "texto": "Para la matriz energética del país:",
-      "opciones": [
-        {
-          "etiqueta": "Inversión estatal fuerte en renovables",
-          "delta_eco": -0.25,
-          "delta_inst": -0.1
-        },
-        {
-          "etiqueta": "Transición con licitaciones privadas",
-          "delta_eco": 0.15,
-          "delta_inst": 0.05
-        },
-        {
-          "etiqueta": "Mercado libre, el precio decide",
-          "delta_eco": 0.25,
-          "delta_inst": 0.05
-        }
-      ],
-      "arte": "energia"
-    },
-    {
-      "id": "preg_educacion",
-      "texto": "En educación, el foco debe ser:",
-      "opciones": [
-        {
-          "etiqueta": "Gratuidad universal y fortalecimiento de lo público",
-          "delta_eco": -0.25,
-          "delta_inst": -0.15
-        },
-        {
-          "etiqueta": "Financiamiento por resultados y diversidad de proveedores",
-          "delta_eco": 0.1,
-          "delta_inst": 0.1
-        },
-        {
-          "etiqueta": "Libertad de elección y vouchers",
-          "delta_eco": 0.2,
-          "delta_inst": 0.1
-        }
-      ],
-      "arte": "educacion"
     }
   ],
   "arquetipos": [
@@ -247,8 +263,25 @@
       "inst_max": 1.0
     }
   ],
-  "escanos": {"base": 18.0, "pendiente": 6.0, "min": 6, "max": 22, "nota": "Escaños propios del Senado de un partido nuevo: base - pendiente x distancia al centro ideológico, entre min y max (ilustrativo)."},
-  "rapido": {"preguntas": ["preg_rol_estado", "preg_regla_fiscal", "preg_quorum_reformas"], "escala": 1.8, "nota": "Test rápido (arranque corto, Fase A): 3 preguntas que separan los dos ejes; sus deltas se multiplican por escala para cubrir el mismo rango que las 8. El test completo sigue disponible."},
+  "escanos": {
+    "base": 18.0,
+    "pendiente": 6.0,
+    "min": 6,
+    "max": 22,
+    "nota": "Escaños propios del Senado de un partido nuevo: base - pendiente x distancia al centro ideológico, entre min y max (ilustrativo)."
+  },
+  "rapido": {
+    "preguntas": [
+      "preg_rol_estado",
+      "preg_regla_fiscal",
+      "preg_quorum_reformas",
+      "preg_pensiones",
+      "preg_seguridad",
+      "preg_regiones"
+    ],
+    "escala": 1.0,
+    "nota": "Decisión del usuario del 2-dic-2026 (§CT): el test ideológico es uno solo, de 6 preguntas con 5 alternativas. `rapido` queda con las seis y escala 1 (ya no hay un test corto y otro largo); quien entra a un partido existente sigue confirmando solo las primeras de la lista (leyes.json › afiliacion)."
+  },
   "inicio": {
     "nota": "Indicadores iniciales del partido: base + k * (eje o distancia al centro). Antes vivían en sim/generador_partido.gd.",
     "cohesion": {

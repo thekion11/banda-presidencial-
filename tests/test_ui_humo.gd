@@ -54,10 +54,11 @@ func _una(semilla: int, idx: int = 0) -> void:
 	main.mostrar_partido()
 	await process_frame
 	var pp: Node = main._pantalla
-	_check(pp._preguntas().size() == 3, "el test ideológico empieza en modo rápido (3 preguntas)")
+	var n_preg: int = (main.datos["ideologia"]["preguntas"] as Array).size()
+	_check(pp._preguntas().size() == n_preg and n_preg == 6, "el test ideológico tiene 6 preguntas (§CT; ya no hay modo rápido de 3)")
 	for p in pp._preguntas():
 		pp._responder(p["opciones"][1])
-	_check(pp._respuestas.size() == 3, "el test rápido se completa en 3 toques")
+	_check(pp._respuestas.size() == n_preg, "el test se completa con una respuesta por pregunta")
 	for _k in range(4):
 		await process_frame
 	var r_fundar := Rect2()

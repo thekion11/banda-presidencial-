@@ -53,7 +53,7 @@ func _init() -> void:
 	var visto := {}
 	while m.estado.etapa == "gobierno" and m.estado.turno_actual <= t2 + 2:
 		var antes := m.estado.turno_actual
-		Bots.jugar_turno(m, "codicioso", rng)
+		Bots.jugar_turno(m, "completo", rng)  # el bot completo no cae en crisis antes de la elección (el codicioso sí, según el partido de la prueba)
 		var apr_antes := m.estado.ind("aprobacion")
 		m.terminar_turno()
 		var r := m.intermedias.resultado()
