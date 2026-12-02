@@ -358,7 +358,7 @@ func _personalizar(form: VBoxContainer, emblema: Label, lema_prev: Label) -> voi
 		b.add_theme_stylebox_override("hover", Tema.caja(Tema.PANEL.lightened(0.1), 12))
 		b.add_theme_stylebox_override("pressed", Tema.caja(Tema.PANEL, 12, Tema.ORO, 2))
 		b.focus_mode = Control.FOCUS_NONE
-		var ic := Icono.crear(String(s["id"]), Tema.TEXTO, 22.0)
+		var ic := Icono.crear(String(s["id"]), Tema.TEXTO, 24.0)
 		ic.position = Vector2(11, 11)
 		b.add_child(ic)
 		b.pressed.connect(func() -> void:
