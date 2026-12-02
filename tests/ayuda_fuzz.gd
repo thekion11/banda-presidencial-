@@ -33,6 +33,11 @@ static func accion(m: MotorTurno, rng: RandomNumberGenerator) -> void:
 			var opo_acc: Array = ["postura", "duracion", "comision", "mesa", "criticar", "bancada"] + basura  # oposición activa (§CS): válidas e inválidas
 			var opo_ids: Array = ["dura", "dialogante", "propositiva", "corta", "larga", "hacienda", "constitucion", "seguridad", "apoyo_condicionado", "levantarse", "economia", "probidad", "ordenar", "libertad"] + basura
 			m.oposicion.actuar(String(opo_acc[rng.randi_range(0, opo_acc.size() - 1)]), String(opo_ids[rng.randi_range(0, opo_ids.size() - 1)]))
+			var partes: Array = ["familia", "amanecer", "calle", "equipo", "propuesta", "historia", "futuro", "contraste", "lema", "himno", "plan", "ataque"] + basura  # campaña activa (§CV): válidas e inválidas
+			if rng.randf() < 0.5:
+				m.mod.campana.grabar_spot(String(partes[rng.randi_range(0, 3)]), String(partes[rng.randi_range(4, partes.size() - 1)]), String(partes[rng.randi_range(8, partes.size() - 1)]))
+			else:
+				m.mod.campana.terreno(String((["puerta", "acto", "radio"] + basura)[rng.randi_range(0, 4)]), String(m.regiones.catalogo[rng.randi_range(0, m.regiones.catalogo.size() - 1)]["id"]) if rng.randf() < 0.8 else "")
 		8:
 			m.acelerar_proyecto(rng.randi_range(-1, 4))
 		9:

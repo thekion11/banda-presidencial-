@@ -374,6 +374,177 @@
     "pequeno": 3.0,
     "mediano": 4.5
   },
+  "campana_activa": {
+    "nota": "§CV (2-dic-2026, pedido del usuario: «que las campañas sean mas reales, igual que lo de las campañas de tv poder crear el spont uniendo partes predeterminadas»). Campaña activa. fondo_inicial: presupuesto de cada campaña en puntos ILUSTRATIVOS (no son pesos ni el límite de gasto electoral real). spot: se arma con una apertura, un mensaje y un cierre; cuesta costo_fondo, hasta max_por_campana por campaña y uno por semana; el efecto del mensaje se multiplica por coherencia[n], con n = cuántas de las tres partes comparten tono (3, 2 o 1); un cierre con «riesgo» puede salir mal y aplica «mal». terreno: una acción por semana; las regionales suben la aprobación de la región elegida. Cifras ilustrativas.",
+    "fondo_inicial": 100.0,
+    "spot": {
+      "max_por_campana": 2,
+      "costo_fondo": 25.0,
+      "coherencia": {
+        "3": 1.5,
+        "2": 1.1,
+        "1": 0.7
+      },
+      "mal": [
+        {
+          "ind": "aprobacion",
+          "delta": -0.8
+        },
+        {
+          "ind": "cohesion",
+          "delta": -1.0
+        }
+      ],
+      "aperturas": [
+        {
+          "id": "familia",
+          "nombre": "Una familia en su casa",
+          "tono": "cercania"
+        },
+        {
+          "id": "amanecer",
+          "nombre": "Amanecer sobre la cordillera",
+          "tono": "esperanza"
+        },
+        {
+          "id": "calle",
+          "nombre": "Una calle con problemas reales",
+          "tono": "cambio"
+        },
+        {
+          "id": "equipo",
+          "nombre": "Tu equipo trabajando",
+          "tono": "orden"
+        }
+      ],
+      "mensajes": [
+        {
+          "id": "propuesta",
+          "nombre": "Tu propuesta más concreta",
+          "tono": "orden",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.0
+            },
+            {
+              "ind": "capital",
+              "delta": 1.0
+            }
+          ]
+        },
+        {
+          "id": "historia",
+          "nombre": "Tu historia personal",
+          "tono": "cercania",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 2.0
+            },
+            {
+              "ind": "cohesion",
+              "delta": 0.5
+            }
+          ]
+        },
+        {
+          "id": "futuro",
+          "nombre": "El país que viene",
+          "tono": "esperanza",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 2.0
+            }
+          ]
+        },
+        {
+          "id": "contraste",
+          "nombre": "Lo que hay que cambiar",
+          "tono": "cambio",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.0
+            },
+            {
+              "ind": "cohesion",
+              "delta": 1.0
+            }
+          ]
+        }
+      ],
+      "cierres": [
+        {
+          "id": "lema",
+          "nombre": "Tu lema y tu rostro",
+          "tono": "cercania"
+        },
+        {
+          "id": "himno",
+          "nombre": "Música y multitud",
+          "tono": "esperanza"
+        },
+        {
+          "id": "plan",
+          "nombre": "Tres compromisos en pantalla",
+          "tono": "orden"
+        },
+        {
+          "id": "ataque",
+          "nombre": "Un golpe al favorito",
+          "tono": "cambio",
+          "riesgo": 0.3
+        }
+      ]
+    },
+    "terreno": [
+      {
+        "id": "puerta",
+        "nombre": "Puerta a puerta",
+        "descripcion": "Voluntarios recorren los barrios de la región.",
+        "regional": true,
+        "costo_fondo": 10.0,
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 3.0
+          }
+        ]
+      },
+      {
+        "id": "acto",
+        "nombre": "Acto masivo",
+        "descripcion": "Un acto grande en la capital regional.",
+        "regional": true,
+        "costo_fondo": 16.0,
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 4.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1.0
+          }
+        ]
+      },
+      {
+        "id": "radio",
+        "nombre": "Radios locales",
+        "descripcion": "Avisos en radios de todo el país.",
+        "regional": false,
+        "costo_fondo": 15.0,
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ]
+  },
   "oposicion_activa": {
     "nota": "§CS (2-dic-2026, pedido del usuario: «negociar leyes, interacion con el gobierno,controlar tu bancada negociar comisiones. poder crticar el gobierno» y «todas»). Oposición activa. posturas: mult multiplica, por indicador, los efectos de tus cartas de categoría «oposicion»; cambiar de postura cuesta costo_cambio_postura de capital (la primera elección es gratis). duraciones: semanas del periodo de oposición, a elegir en las primeras semanas_para_elegir_duracion semanas (sin elegir vale oposicion.semanas). comisiones: negociar la presidencia de una cuesta costo_comision de capital y resulta con probabilidad negociacion.base + peso_bloqueo × (probabilidad de que tu postura prospere en el Congreso), acotada; una negociación por semana y max_comisiones a la vez; cada comisión da su efecto «semanal» o suma «prob_bloqueo» a tus votaciones. mesa: negociación con el gobierno, hasta max_por_periodo veces y con semanas_entre de separación; si fracasa aplica «mal». criticar: una vez por semana; con la probabilidad «riesgo» (multiplicada si la aprobación del gobierno rival pasa de rival_fuerte) sale mal. bancada: una vez por semana. Cifras ilustrativas.",
     "posturas": [

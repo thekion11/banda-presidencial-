@@ -77,6 +77,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				motor.eventos.decidir(String(e["evento"]), int(e["idx"]))
 			"recompensa":
 				motor.recompensa.cobrar()
+			"camp":
+				motor.mod.campana.reproducir(e)
 			"opo":
 				motor.oposicion.actuar(String(e["accion"]), String(e["id"]))
 			"red":

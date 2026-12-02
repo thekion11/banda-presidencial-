@@ -28,6 +28,7 @@ var agenda := MotorAgenda.new(self)
 var intermedias := MotorIntermedias.new(self)  # elecciones regionales y municipales de mitad de mandato (PR-19)
 var balas := MotorBalas.new(self)
 var economia := MotorEconomia.new(self)  # indicadores económicos e informe trimestral (§CL)
+var mod := ModulosExtra.new(self)  # sub-motores añadidos (campaña activa…): fuera de este archivo por su tope de líneas
 var oposicion := MotorOposicion.new(self)  # oposición activa (§CS)
 var redes := MotorRedes.new(self)  # redes sociales interactivas (§CR)
 var recompensa := MotorRecompensa.new(self)  # recompensa voluntaria por video (D30)
@@ -188,7 +189,6 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 
 func cerrar() -> void: LiberarMotor.liberar(self)  # Libera los ciclos de referencias al terminar con la partida (después el motor ya no se usa; no cambia el estado ni el guardado).
 func motivos_semana() -> Array[Dictionary]: return fx.motivos_semana()  # Cambios de la semana con su causa (solo salida para la UI).
-
 func resolver_eleccion_presidencial() -> Dictionary: return mandato.resolver_eleccion()  # Vota la elección presidencial (puede dar segunda vuelta).
 func continuar_carrera() -> Dictionary: return mandato.continuar_carrera()  # Tras un fin de periodo abre la oposición o la campaña de reelección.
 

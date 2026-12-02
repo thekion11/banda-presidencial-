@@ -1,0 +1,147 @@
+class_name MotorCampana
+extends RefCounted
+## Campaña activa (docs/DECISIONES.md §CV; pedido del usuario del 2-dic-2026: «que las campañas sean mas reales, igual que lo de las campañas
+## de tv poder crear el spont uniendo partes predeterminadas»). Durante la campaña tienes un presupuesto de campaña (cifra ilustrativa) que
+## gastas en: grabar spots de la franja de TV, armados con tres partes —apertura, mensaje y cierre—, donde la coherencia de tono entre las
+## partes cambia cuánto rinde el mensaje; y trabajo en terreno en una región (puerta a puerta, acto, radio local). Cifras en
+## data/leyes.json › campana_activa. El azar es propio (semilla, semana y acción). Estado: estado.extra["campana"] = {ciclo, fondo, spots, usos}.
+
+var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
+var _azar := RandomNumberGenerator.new()
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func _cfg() -> Dictionary:
+	return m.catalogo_leyes["campana_activa"]
+
+
+func _st() -> Dictionary:
+	## Estado de la campaña en curso (solo lectura: se escribe al actuar; cada campaña parte con su presupuesto completo).
+	var st: Dictionary = m.estado.extra.get("campana", {})
+	if int(st.get("ciclo", -1)) == m.estado.ciclo:
+		return st
+	return {"ciclo": m.estado.ciclo, "fondo": float(_cfg()["fondo_inicial"]), "spots": 0, "usos": {}}
+
+
+func _item(lista: Array, id: String) -> Dictionary:
+	for x in lista:
+		if String(x["id"]) == id:
+			return x
+	return {}
+
+
+func coherencia(apertura: String, mensaje: String, cierre: String) -> float:
+	## Multiplicador del mensaje según cuántas de las tres partes comparten tono (3, 2 o ninguna). 0 si alguna parte no existe.
+	var s: Dictionary = _cfg()["spot"]
+	var tonos: Array[String] = []
+	for par in [[s["aperturas"], apertura], [s["mensajes"], mensaje], [s["cierres"], cierre]]:
+		var it := _item(par[0], String(par[1]))
+		if it.is_empty():
+			return 0.0
+		tonos.append(String(it["tono"]))
+	var iguales := 3 if tonos[0] == tonos[1] and tonos[1] == tonos[2] else (2 if tonos[0] == tonos[1] or tonos[1] == tonos[2] or tonos[0] == tonos[2] else 1)
+	return float(s["coherencia"][str(iguales)])
+
+
+func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary:
+	## ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
+	if m.estado.etapa != "campana" or m.estado.eleccion_pendiente(int(m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
+		return {"ok": false, "razon": "camp_fuera_de_etapa"}
+	var s: Dictionary = _cfg()["spot"]
+	var st := _st()
+	var c := coherencia(apertura, mensaje, cierre)
+	if c <= 0.0:
+		return {"ok": false, "razon": "camp_opcion_invalida"}
+	if int(st["spots"]) >= int(s["max_por_campana"]):
+		return {"ok": false, "razon": "camp_tope_spots"}
+	if int(st["usos"].get("spot", -1)) == m.estado.turno_actual:
+		return {"ok": false, "razon": "camp_ya_esta_semana"}
+	if float(st["fondo"]) < float(s["costo_fondo"]):
+		return {"ok": false, "razon": "camp_sin_fondo"}
+	return {"ok": true, "costo": float(s["costo_fondo"]), "coherencia": c}
+
+
+func verificar_terreno(accion: String, region: String) -> Dictionary:
+	## ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
+	if m.estado.etapa != "campana" or m.estado.eleccion_pendiente(int(m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
+		return {"ok": false, "razon": "camp_fuera_de_etapa"}
+	var a := _item(_cfg()["terreno"], accion)
+	if a.is_empty() or (bool(a["regional"]) and not m.estado.aprobacion_regional.has(region)):
+		return {"ok": false, "razon": "camp_opcion_invalida"}
+	var st := _st()
+	if int(st["usos"].get("terreno", -1)) == m.estado.turno_actual:
+		return {"ok": false, "razon": "camp_ya_esta_semana"}
+	if float(st["fondo"]) < float(a["costo_fondo"]):
+		return {"ok": false, "razon": "camp_sin_fondo"}
+	return {"ok": true, "costo": float(a["costo_fondo"])}
+
+
+func _aplicar(efectos: Array, escala: float, region: String) -> Array:
+	var hechos: Array = []
+	for ef in efectos:
+		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"]) * escala}
+		if String(ef["ind"]) == "aprobacion":
+			e2["alcance"] = "regional" if region != "" else "nacional"
+		m.fx.aplicar_efecto(e2, 1.0, region)
+		hechos.append({"ind": ef["ind"], "delta": float(e2["delta"])})
+	return hechos
+
+
+func grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary:
+	## Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
+	## Se registra en el guardado. {ok, coherencia, salio_mal, efectos} o {ok:false, razon} sin cambiar nada.
+	var v := verificar_spot(apertura, mensaje, cierre)
+	if not bool(v["ok"]):
+		return v
+	var e := m.estado
+	var s: Dictionary = _cfg()["spot"]
+	var st := _st()
+	e.registrar_entrada("camp", {"accion": "spot", "a": apertura, "b": mensaje, "c": cierre})
+	st["fondo"] = float(st["fondo"]) - float(v["costo"])
+	st["spots"] = int(st["spots"]) + 1
+	st["usos"]["spot"] = e.turno_actual
+	e.extra["campana"] = st
+	var ci := _item(s["cierres"], cierre)
+	_azar.seed = Huella.fnv32("%d:%d:camp:spot:%s%s%s" % [e.semilla, m.eventos.semana_abs(), apertura, mensaje, cierre])
+	var mal := _azar.randf() < float(ci.get("riesgo", 0.0))
+	var efectos := _aplicar(s["mal"] if mal else _item(s["mensajes"], mensaje)["efectos"], 1.0 if mal else float(v["coherencia"]), "")
+	e.registrar_accion("spot_campana", {"apertura": apertura, "mensaje": mensaje, "cierre": cierre, "mal": mal})
+	return {"ok": true, "coherencia": float(v["coherencia"]), "salio_mal": mal, "efectos": efectos}
+
+
+func terreno(accion: String, region: String) -> Dictionary:
+	## Trabajo en terreno (una vez por semana): gasta presupuesto y sube la aprobación de la región elegida (o la nacional si la acción no es regional).
+	var v := verificar_terreno(accion, region)
+	if not bool(v["ok"]):
+		return v
+	var e := m.estado
+	var a := _item(_cfg()["terreno"], accion)
+	var st := _st()
+	e.registrar_entrada("camp", {"accion": accion, "a": region, "b": "", "c": ""})
+	st["fondo"] = float(st["fondo"]) - float(v["costo"])
+	st["usos"]["terreno"] = e.turno_actual
+	e.extra["campana"] = st
+	var efectos := _aplicar(a["efectos"], 1.0, region if bool(a["regional"]) else "")
+	e.registrar_accion("terreno_campana", {"accion": accion, "region": region})
+	return {"ok": true, "efectos": efectos}
+
+
+func reproducir(ent: Dictionary) -> void:
+	## Replay de una entrada «camp» del guardado.
+	if String(ent["accion"]) == "spot":
+		grabar_spot(String(ent["a"]), String(ent["b"]), String(ent["c"]))
+	else:
+		terreno(String(ent["accion"]), String(ent["a"]))
+
+
+func vista() -> Dictionary:
+	## Para la interfaz (solo lectura): {fondo, spots_restantes, spot_esta_semana, terreno_esta_semana}.
+	var st := _st()
+	return {"fondo": float(st["fondo"]), "spots_restantes": maxi(0, int(_cfg()["spot"]["max_por_campana"]) - int(st["spots"])),
+			"spot_esta_semana": int(st["usos"].get("spot", -1)) == m.estado.turno_actual, "terreno_esta_semana": int(st["usos"].get("terreno", -1)) == m.estado.turno_actual}
