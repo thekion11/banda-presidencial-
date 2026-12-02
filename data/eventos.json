@@ -8846,13 +8846,13 @@
   "familia": "economia"
  },
  {
-  "id": "evt_eco_paro_puertos",
+  "id": "evt_eco_paro_camioneros",
   "tipo": "aleatorio_semilla",
   "dia_objetivo": null,
   "hora_etiqueta": "06:30",
   "peso_sorteo": 0.03,
-  "titulo": "Paro en los puertos",
-  "descripcion": "Los trabajadores portuarios paralizan y la carga se acumula en los muelles.",
+  "titulo": "Paro de camioneros",
+  "descripcion": "Los camioneros bloquean rutas por el precio del diésel y los peajes.",
   "votacion": null,
   "efectos_base": [],
   "etapa": "gobierno",
@@ -8872,7 +8872,7 @@
     ]
    },
    {
-    "texto": "Aplicar la ley para reabrir los puertos",
+    "texto": "Aplicar la ley para despejar las rutas",
     "efectos": [
      {
       "ind": "fiscal",
@@ -9070,20 +9070,20 @@
   "familia": "social"
  },
  {
-  "id": "evt_soc_pensionados_marcha",
+  "id": "evt_soc_cuidadoras",
   "tipo": "aleatorio_semilla",
   "dia_objetivo": null,
   "hora_etiqueta": "11:30",
   "peso_sorteo": 0.03,
-  "titulo": "Marcha de pensionados",
-  "descripcion": "Miles de jubilados marchan por el centro pidiendo un reajuste.",
+  "titulo": "Las cuidadoras piden reconocimiento",
+  "descripcion": "Quienes cuidan a familiares dependientes piden apoyo del Estado en una jornada nacional.",
   "votacion": null,
   "efectos_base": [],
   "etapa": "gobierno",
   "fuente": "fuentes.json#ficticio_2026",
   "opciones": [
    {
-    "texto": "Adelantar el reajuste",
+    "texto": "Crear un pago mensual para cuidadoras",
     "efectos": [
      {
       "ind": "aprobacion",
@@ -9096,7 +9096,7 @@
     ]
    },
    {
-    "texto": "Bono de invierno ampliado",
+    "texto": "Ampliar los centros de respiro",
     "efectos": [
      {
       "ind": "aprobacion",
@@ -9109,7 +9109,7 @@
     ]
    },
    {
-    "texto": "Recibirlos y explicar las cuentas",
+    "texto": "Recibirlas y comprometer un estudio",
     "efectos": [
      {
       "ind": "cohesion",
