@@ -157,6 +157,7 @@ func _correr() -> void:
 	root.size = Vector2i(390, 844)
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_WIDTH
 	root.content_scale_size = Vector2i(390, 844)
+	main.motor = Partida.crear(d, 20260415, partido)  # el menú soltó la partida anterior: se arma otra, como al continuar
 	main.mostrar_dia()
 	await _cuadros(4)
 	var dia_v: PantallaDia = main._pantalla
