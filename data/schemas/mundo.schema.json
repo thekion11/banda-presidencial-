@@ -4,7 +4,9 @@
   "required": [
     "nota",
     "fuentes",
-    "paises"
+    "paises",
+    "organismos",
+    "consejo"
   ],
   "additionalProperties": false,
   "properties": {
@@ -65,6 +67,84 @@
           }
         }
       }
+    },
+    "organismos": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sigla",
+          "nombre",
+          "tipo",
+          "estado_chile",
+          "desde",
+          "que_hace",
+          "fuente"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "sigla": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "tipo": {
+            "enum": [
+              "universal",
+              "regional",
+              "economico",
+              "comercial",
+              "seguridad",
+              "financiero",
+              "tecnico"
+            ]
+          },
+          "estado_chile": {
+            "enum": [
+              "miembro",
+              "asociado",
+              "observador",
+              "socio",
+              "no_miembro"
+            ]
+          },
+          "desde": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "que_hace": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "fuente": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "consejo": {
+      "type": "object",
+      "required": [
+        "permanentes",
+        "no_permanentes",
+        "duracion_anios",
+        "votos_para_decidir",
+        "regla_eleccion",
+        "regla_reeleccion",
+        "regla_veto",
+        "asientos_por_grupo",
+        "periodos_chile",
+        "fuentes"
+      ]
     }
   }
 }

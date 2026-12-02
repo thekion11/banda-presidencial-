@@ -35,6 +35,9 @@ static func accion(m: MotorTurno, rng: RandomNumberGenerator) -> void:
 			m.oposicion.actuar(String(opo_acc[rng.randi_range(0, opo_acc.size() - 1)]), String(opo_ids[rng.randi_range(0, opo_ids.size() - 1)]))
 			var destinos: Array = ["ARG", "USA", "CHN", "ESP", "BOL", "JPN", "ZAF", "CHL"] + basura  # visitas de Estado (§CX): válidas e inválidas
 			m.mod.mundo.visitar(String(destinos[rng.randi_range(0, destinos.size() - 1)]), String((["comercio", "cooperacion", "gesto"] + basura)[rng.randi_range(0, 4)]))
+			var dip_acc: Array = ["ingreso", "cerrar_ingreso", "candidatura", "gestion", "votacion", "voto"] + basura  # diplomacia (§CY): válidas e inválidas
+			var dip_a: Array = ["mercosur", "brics", "aie", "ocde", "África", "Asia-Pacífico", "GRULAC", "favor", "abstencion", "contra"] + basura
+			m.mod.diplomacia.actuar(String(dip_acc[rng.randi_range(0, dip_acc.size() - 1)]), String(dip_a[rng.randi_range(0, dip_a.size() - 1)]))
 			var partes: Array = ["familia", "amanecer", "calle", "equipo", "propuesta", "historia", "futuro", "contraste", "lema", "himno", "plan", "ataque"] + basura  # campaña activa (§CV): válidas e inválidas
 			if rng.randf() < 0.5:
 				m.mod.campana.grabar_spot(String(partes[rng.randi_range(0, 3)]), String(partes[rng.randi_range(4, partes.size() - 1)]), String(partes[rng.randi_range(8, partes.size() - 1)]))

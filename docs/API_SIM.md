@@ -174,6 +174,23 @@
 - `mult_carta(carta: Dictionary) -> float` — Multiplicador del efecto de una carta de gobierno: un aliado satisfecho potencia las cartas de las categorías que pide;
 - `amanecer() -> void` — Cada turno de gobierno: la satisfacción converge a su objetivo y se aplican cohesión, votos y movimientos internos.
 
+## `MotorDiplomacia` (`sim/motor_diplomacia.gd`)
+
+- `estado_organismo(id: String) -> String` — Situación de Chile en el organismo en esta partida: la real del catálogo, o «miembro» si ya ganó el ingreso. "" si no existe.
+- `prob_ingreso(id: String) -> float` — Probabilidad de que la gestión de ingreso resulte: depende de la relación media con los países clave. 0 si no es un candidato.
+- `verificar_ingreso(id: String) -> Dictionary` — ¿Se puede abrir una gestión de ingreso a este organismo? {ok, costo_capital, semanas, prob} o {ok:false, razon}.
+- `semanas_gestion() -> int` — Semanas que faltan para poder cerrar la gestión abierta (0 = lista para cerrar); -1 si no hay gestión.
+- `actuar(accion: String, a: String = "") -> Dictionary` — Acción de diplomacia: «ingreso» (a = organismo), «cerrar_ingreso», «candidatura», «gestion» (a = grupo regional), «votacion» (la elección
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo de diplomacia.
+- `fase_consejo() -> String` — "" (sin candidatura), «campana», «asiento» o «espera» (no se puede postular todavía). El asiento y la espera vencen solos por calendario.
+- `votos_necesarios() -> int` — Dos tercios de los Estados que votan (regla real; se supone que todos están presentes y votan).
+- `votos_estimados() -> int` — Votos que se esperan hoy (valor esperado, sin azar): cada país aporta su probabilidad de votar a favor; incluye el voto de Chile.
+- `semanas_para_votacion() -> int` — Semanas de campaña que faltan para la votación en la Asamblea General (0 = ya se puede votar); -1 si no hay candidatura.
+- `verificar_candidatura() -> Dictionary` — ¿Se puede lanzar la candidatura al Consejo de Seguridad? {ok, costo_capital} o {ok:false, razon}.
+- `verificar_gestion(grupo: String) -> Dictionary` — ¿Se puede hacer una gestión de apoyo con este grupo regional esta semana? {ok, costo_capital} o {ok:false, razon}.
+- `resolucion_pendiente() -> Dictionary` — La resolución que el Consejo vota ahora, si Chile tiene asiento y ya pasó el plazo desde la anterior; si no, {}.
+- `vista() -> Dictionary` — Para la interfaz (solo lectura): {gestion: {id, semanas} o {}, fase, semanas_votacion, estimado, necesarios, apoyo, semanas_asiento}.
+
 ## `MotorEconomia` (`sim/motor_economia.gd`)
 
 - `valor(id: String) -> float` — Valor actual de un indicador económico (ids en leyes.json › economia › indicadores).
@@ -315,6 +332,7 @@
 - `semanas_para_visita() -> int` — Semanas que faltan para poder hacer otra visita de Estado (0 = ya se puede).
 - `verificar_visita(iso: String, objetivo: String) -> Dictionary` — ¿Se puede hacer esta visita ahora? {ok, costo, costo_capital, prob} o {ok:false, razon}.
 - `visitar(iso: String, objetivo: String) -> Dictionary` — Visita de Estado: gasta movimientos y capital; según la relación cumple o no su objetivo, aplica sus efectos y mueve la relación.
+- `sumar_relacion(iso: String, delta: float) -> void` — Mueve la relación con un país (lo usan las gestiones de diplomacia); ignora países que no existen.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo mundo.
 
 ## `MotorObras` (`sim/motor_obras.gd`)
