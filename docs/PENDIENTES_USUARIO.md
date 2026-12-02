@@ -6,6 +6,7 @@ Este archivo lo mantiene Claude. Lo que depende del usuario queda en «Necesito 
 
 ## Necesito del usuario (no bloquea nada de lo demás)
 > Resumen de cierre de la segunda sesión (2-dic-2026): `docs/ENTREGA_FINAL.md`. Lo nuevo por revisar está en la tabla «Datos del mundo por revisar» (M1 a M4), al final.
+
 | # | Qué | Por qué lo necesito | Estado |
 |---|---|---|---|
 | U1 | Probar el APK en el teléfono: fps, RAM, toques (zoom, arrastre y pulsación larga del mapa), teclado en los campos de nombre | Es lo único que no se puede medir aquí (hitos de las fases 1 y 2) | Pendiente |
