@@ -783,3 +783,9 @@ En difícil el filtro es la elección: la pierden 78 de 100 casuales y 56 de 100
 **Conclusión:** esas perillas globales castigan a quien menos domina el juego y casi no tocan a quien usa las mecánicas avanzadas, que es justo al revés de lo que se busca. **No se cambió ningún número.** Si se quiere endurecer la partida del jugador competente hay que hacerlo en lo que solo él usa (rendimientos decrecientes de asesores, coalición y movimientos internos, o un costo real para «Máxima eficacia», A8), con su propia medición; queda como decisión de diseño para el dueño.
 **Otra observación:** con el bot al azar gobernando, el puntaje mediano (2.064) supera al del codicioso (1.520): el puntaje premia el volumen de cartas jugadas más que el resultado. No se tocó.
 
+## DC. En oposición, la aprobación se ajusta por regiones (2-dic-2026, fallo M2 de la auditoría del motor)
+**Fallo:** cada semana de oposición la aprobación convergía a su ancla cambiando solo la cifra nacional; las regiones quedaban donde estaban. La siguiente carta con efecto en aprobación recalculaba la nacional desde las regiones y el ajuste acumulado se perdía de golpe. Medido en una partida de prueba: hasta 14,8 puntos de diferencia entre la cifra nacional y el promedio regional.
+**Arreglo:** `MotorMandato.amanecer_oposicion` usa la misma reversión por regiones que el gobierno (`Regiones.revertir`), conservando el carácter de cada región.
+**Efecto en el balance:** ninguno en la elección siguiente (40 semillas: 37 de 40 victorias y 57,16 % de voto antes y después), porque la campaña que sigue a la oposición parte de su propia base (`oposicion.herencia_campana` = 0). Cambia lo que el jugador ve durante la oposición: ya no hay saltos.
+**Prueba:** `tests/test_oposicion_regiones.gd` (falla sin el arreglo).
+

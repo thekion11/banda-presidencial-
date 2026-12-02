@@ -152,7 +152,10 @@ func amanecer_oposicion() -> void:
 	var rival := _m.estado.ind("rival")
 	_m.fx.sumar_ind("rival", (float(o["rival_media"]) - rival) * float(o["rival_reversion"]) + _m.rng.randf_range(-float(o["rival_ruido"]), float(o["rival_ruido"])))
 	var ancla := float(o["ancla_base"]) + float(o["peso_rival"]) * (50.0 - _m.estado.ind("rival"))
-	_m.fx.sumar_ind("aprobacion", (ancla - _m.estado.ind("aprobacion")) * float(o["reversion_aprobacion"]))
+	if _m.regiones.pesos.is_empty():
+		_m.fx.sumar_ind("aprobacion", (ancla - _m.estado.ind("aprobacion")) * float(o["reversion_aprobacion"]))
+	else:  # por regiones, como en el gobierno: si solo se moviera la cifra nacional, la siguiente carta la recalcularía desde las regiones y el ajuste se perdería
+		_m.regiones.revertir(_m.estado, ancla, float(o["reversion_aprobacion"]), float(_m.catalogo_leyes["dinamica"].get("sesgo_regional_persistente", 0.0)))
 	_m.oposicion.amanecer()
 
 
