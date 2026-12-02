@@ -331,14 +331,9 @@ func mostrar_fin() -> void:
 func guardar() -> void:
 	if motor == null:
 		return
-	var tmp := RUTA_GUARDADO + ".tmp"  # se escribe aparte y se renombra: un corte a mitad de la escritura no deja el guardado truncado
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
-	if f != null:
-		f.store_string(motor.estado.exportar_json(_huella_datos))
-		f.close()
-		if FileAccess.file_exists(RUTA_GUARDADO):  # el guardado anterior (bueno) queda como respaldo antes de reemplazarlo
-			DirAccess.copy_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO), ProjectSettings.globalize_path(RUTA_RESPALDO))
-		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_GUARDADO))
+	if not GuardadoPartida.escribir(motor.estado.exportar_json(_huella_datos), RUTA_GUARDADO, RUTA_RESPALDO):  # se escribe aparte, se comprueba y se renombra
+		_avisar_atras.call_deferred("No se pudo guardar la partida (¿disco lleno?). Tu avance anterior sigue a salvo.")
+	else:
 		var ult: Array[Dictionary] = motor.estado.entradas
 		if not ult.is_empty() and ["cerrar", "eleccion", "continuar"].has(String(ult.back()["tipo"])):
 			guardar_instantanea()  # al cerrar la semana (~10 ms): continuar después no simula el historial
