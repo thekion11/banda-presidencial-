@@ -1,0 +1,126 @@
+class_name InformeSecciones
+extends RefCounted
+## Secciones largas del informe económico (docs/DECISIONES.md §CW), al estilo de un informe de política monetaria: resumen por temas, corredor
+## de la tasa, tabla de proyecciones a uno, dos y tres años, escenarios de sensibilidad y balance de riesgos. Solo presentación: las cifras y
+## los textos vienen de MotorEconomia.informe() (InformeEconomia.ampliar).
+
+
+static func texto_resumen(p: Dictionary) -> String:
+	## Rellena la plantilla del párrafo con sus cifras, con coma decimal.
+	var t := String(p["plantilla"])
+	for clave in p["cifras"].keys():
+		t = t.replace("{%s}" % clave, InformeEconomico._num(float(p["cifras"][clave][0]), int(p["cifras"][clave][1])))
+	return t
+
+
+static func texto_rango(r: Dictionary, decimales: int) -> String:
+	return "%s a %s" % [InformeEconomico._num(float(r["min"]), decimales), InformeEconomico._num(float(r["max"]), decimales)]
+
+
+static func resumen(informe: Dictionary) -> Control:
+	var caja := InformeEconomico._tarjeta()
+	caja.name = "ResumenInforme"
+	var v: VBoxContainer = caja.get_child(0)
+	v.add_child(InformeEconomico._encabezado("Resumen"))
+	for p in informe["resumen"]:
+		v.add_child(Tema.etiqueta_corta(String(p["titulo"]), 11, Tema.TEXTO, false, 600))
+		var parrafo := Tema.etiqueta(texto_resumen(p), 12, Tema.TEXTO_SUAVE)
+		parrafo.set_meta("tema", String(p["tema"]))
+		v.add_child(parrafo)
+	return caja
+
+
+static func corredor(informe: Dictionary) -> Control:
+	## Corredor de la tasa: la trayectoria central por trimestre y la banda que se abre con el tiempo.
+	var caja := InformeEconomico._tarjeta()
+	caja.name = "CorredorTasa"
+	var v: VBoxContainer = caja.get_child(0)
+	v.add_child(InformeEconomico._encabezado("Corredor de la tasa a dos años"))
+	var pts: Array = informe["corredor"]
+	var hoy := float(informe["tasa"]["valor"])
+	var lo := hoy
+	var hi := hoy
+	for p in pts:
+		lo = minf(lo, float(p["min"]))
+		hi = maxf(hi, float(p["max"]))
+	lo -= 0.25
+	hi += 0.25
+	var g := Control.new()
+	g.custom_minimum_size = Vector2(0, 96)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fuente := Tema.fuente_texto(600)
+	g.draw.connect(func() -> void:
+		var eje := 30.0
+		var w := g.size.x - eje - 4.0
+		var h := g.size.y
+		var y := func(x: float) -> float: return h - (x - lo) / (hi - lo) * h
+		var n := pts.size()
+		var arriba := PackedVector2Array([Vector2(eje, y.call(hoy))])
+		var abajo := PackedVector2Array([Vector2(eje, y.call(hoy))])
+		var centro := PackedVector2Array([Vector2(eje, y.call(hoy))])
+		for i in range(n):
+			var x := eje + w * float(i + 1) / float(n)
+			arriba.append(Vector2(x, y.call(float(pts[i]["max"]))))
+			abajo.append(Vector2(x, y.call(float(pts[i]["min"]))))
+			centro.append(Vector2(x, y.call(float(pts[i]["centro"]))))
+			if (i + 1) % 4 == 0:  # una marca por año
+				g.draw_line(Vector2(x, 0), Vector2(x, h), Color(Tema.TEXTO_SUAVE, 0.2), 1.0)
+		var banda := arriba.duplicate()
+		for i in range(abajo.size() - 1, 0, -1):
+			banda.append(abajo[i])
+		g.draw_colored_polygon(banda, Color(Tema.ORO, 0.2))
+		g.draw_polyline(centro, Tema.ORO, 2.5, true)
+		g.draw_circle(centro[0], 3.5, Tema.ORO)
+		for marca in [lo + 0.25, hi - 0.25]:
+			g.draw_string(fuente, Vector2(0, clampf(y.call(marca) + 4.0, 10.0, h)), InformeEconomico._num(marca, 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE))
+	v.add_child(g)
+	var fin: Dictionary = pts.back()
+	v.add_child(Tema.etiqueta("Hoy %s %% · en dos años %s %% (entre %s y %s)" % [InformeEconomico._num(hoy, 2), InformeEconomico._num(float(fin["centro"]), 2), InformeEconomico._num(float(fin["min"]), 2), InformeEconomico._num(float(fin["max"]), 2)], 10, Tema.TEXTO_SUAVE))
+	return caja
+
+
+static func tabla(informe: Dictionary) -> Control:
+	var caja := InformeEconomico._tarjeta()
+	caja.name = "TablaProyecciones"
+	var v: VBoxContainer = caja.get_child(0)
+	v.add_child(InformeEconomico._encabezado("Proyecciones"))
+	var rej := GridContainer.new()
+	rej.columns = 1 + (informe["horizontes"] as Array).size()
+	rej.add_theme_constant_override("h_separation", 6)
+	rej.add_theme_constant_override("v_separation", 6)
+	var vacio := Control.new()
+	vacio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rej.add_child(vacio)
+	for i in range((informe["horizontes"] as Array).size()):
+		rej.add_child(_celda("A %s" % Tema.cuantos(i + 1, "año", "años"), Tema.ORO))
+	for f in informe["tabla"]:
+		var nombre := Tema.etiqueta("%s\n%s" % [String(f["nombre"]), String(f["unidad"])], 10, Tema.TEXTO)
+		nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rej.add_child(nombre)
+		for r in f["rangos"]:
+			rej.add_child(_celda(texto_rango(r, int(f["decimales"])), Tema.TEXTO_SUAVE))
+	v.add_child(rej)
+	return caja
+
+
+static func _celda(texto: String, color: Color) -> Label:
+	var l := Tema.etiqueta_corta(texto, 10, color, false, 600)
+	l.custom_minimum_size = Vector2(68, 0)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return l
+
+
+static func escenarios(informe: Dictionary) -> Control:
+	var caja := InformeEconomico._tarjeta()
+	caja.name = "EscenariosRiesgos"
+	var v: VBoxContainer = caja.get_child(0)
+	v.add_child(InformeEconomico._encabezado("Escenarios y riesgos"))
+	for es in informe["escenarios"]:
+		v.add_child(Tema.etiqueta_corta(String(es["nombre"]), 11, Tema.TEXTO, false, 600))
+		v.add_child(Tema.etiqueta("%s Tasa en dos años: %s %% · inflación: %s %%." % [String(es["texto"]), InformeEconomico._num(float(es["tasa"]), 2), InformeEconomico._num(float(es["inflacion"]), 1)], 12, Tema.TEXTO_SUAVE))
+	var sesgo := String(informe["riesgos"]["sesgo"])
+	var riesgo := Tema.etiqueta(String(informe["riesgos"]["texto"]), 12, Tema.TEXTO if sesgo == "equilibrado" else Tema.ORO)
+	riesgo.name = "BalanceRiesgos"
+	v.add_child(riesgo)
+	return caja

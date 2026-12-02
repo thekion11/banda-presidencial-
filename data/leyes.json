@@ -1746,6 +1746,120 @@
       {"id": "externo", "nombre": "Sector externo"}
     ],
     "textos_estado": {"sobre_meta": "Sobre la meta", "en_meta": "En la meta", "bajo_meta": "Bajo la meta", "sube": "Sube", "baja": "Baja", "mantiene": "Se mantiene"},
+    "informe_real": {
+      "nota": "§CW (2-dic-2026, pedido del usuario: «el inform me gustaria que sea mas como el real»). Secciones largas del informe trimestral, al estilo de un informe de política monetaria: resumen por temas (plantilla según el estado; {valor}, {min} y {max} se reemplazan por la cifra de hoy y el rango proyectado a un año; en política, {fin} es la tasa al final del corredor), tabla de proyecciones a los horizontes_semanas, corredor de la tasa por trimestre (la tasa cierra cada trimestre la fracción reversion_trimestral de su distancia a la tasa neutral; banda = banda_inicial + banda_por_trimestre × trimestre), escenarios de sensibilidad (deltas sobre el fin del corredor) y balance de riesgos (suma de desvíos en bandas por su peso; fuera de ±umbral hay sesgo). umbral_tramo: desvío, en bandas, desde el que un indicador está «sobre» o «bajo» lo habitual. Textos y cifras ILUSTRATIVOS de la partida: no son proyecciones del Banco Central de Chile.",
+      "horizontes_semanas": [
+        52,
+        104,
+        156
+      ],
+      "umbral_tramo": 0.5,
+      "tabla": [
+        "crecimiento",
+        "consumo",
+        "inversion",
+        "inflacion",
+        "subyacente",
+        "desempleo",
+        "cuenta",
+        "cobre",
+        "petroleo"
+      ],
+      "corredor": {
+        "trimestres": 8,
+        "semanas_trimestre": 13,
+        "reversion_trimestral": 0.15,
+        "banda_inicial": 0.25,
+        "banda_por_trimestre": 0.15
+      },
+      "escenarios": [
+        {
+          "id": "alto",
+          "nombre": "Escenario de mayor inflación",
+          "texto": "Si el dólar y el petróleo suben más de lo previsto, la inflación tardaría más en volver a la meta y la tasa terminaría más arriba.",
+          "delta_tasa": 0.75,
+          "delta_inflacion": 0.6
+        },
+        {
+          "id": "bajo",
+          "nombre": "Escenario de menor actividad",
+          "texto": "Si el consumo y la inversión se debilitan más de lo previsto, la inflación cedería antes y habría espacio para una tasa más baja.",
+          "delta_tasa": -0.75,
+          "delta_inflacion": -0.5
+        }
+      ],
+      "riesgos": {
+        "pesos": {
+          "dolar": 1.0,
+          "petroleo": 1.0,
+          "salarios": 0.5,
+          "consumo": 0.5
+        },
+        "umbral": 1.0,
+        "textos": {
+          "alza": "El balance de riesgos para la inflación está sesgado al alza: el dólar, los combustibles o los salarios empujan los precios más de lo habitual.",
+          "baja": "El balance de riesgos para la inflación está sesgado a la baja: la demanda y los precios externos empujan menos de lo habitual.",
+          "equilibrado": "El balance de riesgos para la inflación está equilibrado."
+        }
+      },
+      "resumen": {
+        "temas": [
+          {
+            "id": "actividad",
+            "titulo": "Actividad",
+            "indicador": "crecimiento",
+            "textos": {
+              "sobre": "La economía crece {valor} % anual, por sobre su ritmo de tendencia. Para el próximo año se proyecta un crecimiento de entre {min} y {max} %.",
+              "en": "La economía crece {valor} % anual, en torno a su ritmo de tendencia. Para el próximo año se proyecta un crecimiento de entre {min} y {max} %.",
+              "bajo": "La economía crece {valor} % anual, por debajo de su ritmo de tendencia. Para el próximo año se proyecta un crecimiento de entre {min} y {max} %."
+            }
+          },
+          {
+            "id": "inflacion",
+            "titulo": "Inflación",
+            "indicador": "inflacion",
+            "textos": {
+              "sobre_meta": "La inflación anual está en {valor} %, sobre el rango de tolerancia. Se proyecta que en un año se ubique entre {min} y {max} %.",
+              "en_meta": "La inflación anual está en {valor} %, dentro del rango de tolerancia en torno a la meta. Se proyecta que en un año se ubique entre {min} y {max} %.",
+              "bajo_meta": "La inflación anual está en {valor} %, bajo el rango de tolerancia. Se proyecta que en un año se ubique entre {min} y {max} %."
+            }
+          },
+          {
+            "id": "empleo",
+            "titulo": "Mercado laboral",
+            "indicador": "desempleo",
+            "textos": {
+              "sobre": "El desempleo está en {valor} %, más alto de lo habitual: el mercado laboral muestra holguras. A un año se espera entre {min} y {max} %.",
+              "en": "El desempleo está en {valor} %, cerca de lo habitual. A un año se espera entre {min} y {max} %.",
+              "bajo": "El desempleo está en {valor} %, más bajo de lo habitual: el mercado laboral está estrecho. A un año se espera entre {min} y {max} %."
+            }
+          },
+          {
+            "id": "externo",
+            "titulo": "Escenario externo",
+            "indicador": "cobre",
+            "textos": {
+              "sobre": "El precio del cobre está en {valor}, por sobre su promedio: el escenario externo favorece los ingresos del país. A un año se espera entre {min} y {max}.",
+              "en": "El precio del cobre está en {valor}, cerca de su promedio. A un año se espera entre {min} y {max}.",
+              "bajo": "El precio del cobre está en {valor}, por debajo de su promedio: el escenario externo resta ingresos al país. A un año se espera entre {min} y {max}."
+            }
+          }
+        ],
+        "politica": {
+          "titulo": "Política monetaria",
+          "decision": {
+            "sube": "El Consejo subió la tasa de política monetaria a {valor} %.",
+            "baja": "El Consejo bajó la tasa de política monetaria a {valor} %.",
+            "mantiene": "El Consejo mantuvo la tasa de política monetaria en {valor} %."
+          },
+          "trayectoria": {
+            "al_alza": "El corredor apunta a una tasa más alta en los próximos dos años, en torno a {fin} %.",
+            "a_la_baja": "El corredor apunta a una tasa más baja en los próximos dos años, en torno a {fin} %.",
+            "estable": "El corredor apunta a una tasa estable en los próximos dos años, en torno a {fin} %."
+          }
+        }
+      }
+    },
     "indicadores": [
       {"id": "crecimiento", "grupo": "actividad", "nombre": "Crecimiento del PIB", "unidad": "% anual", "decimales": 1, "inicial": 2.2, "media": 2.0, "reversion": 0.04, "ruido": 0.12, "banda": 0.5, "min": -6.0, "max": 8.0, "bueno_si_sube": true},
       {"id": "inflacion", "grupo": "precios", "nombre": "Inflación (IPC)", "unidad": "% anual", "decimales": 1, "inicial": 3.8, "media": 3.0, "reversion": 0.03, "ruido": 0.08, "banda": 0.5, "min": 0.0, "max": 15.0, "bueno_si_sube": false, "meta": {"centro": 3.0, "min": 2.0, "max": 4.0}},

@@ -161,12 +161,16 @@ func toca_informe() -> bool:
 	return serie.size() > 1 and int(serie.back()["semana"]) == int(m.estado.economia["semana"])
 
 
-func proyeccion(id: String) -> Dictionary:
-	## Rango proyectado a un año para un indicador: el valor esperado por la vuelta a la media, más y menos su banda. {min, max}.
+func proyeccion(id: String, semanas: int = 0) -> Dictionary:
+	## Rango proyectado para un indicador a `semanas` (por defecto, un año): el valor esperado por la vuelta a la media, más y menos su banda,
+	## que se abre con la raíz del horizonte. {min, max}.
 	var ind := _def(id)
 	var x := valor(id)
-	var esperado := float(ind["media"]) + (x - float(ind["media"])) * pow(1.0 - float(ind["reversion"]), float(_cfg()["semanas_proyeccion"]))
-	return {"min": maxf(float(ind["min"]), esperado - float(ind["banda"])), "max": minf(float(ind["max"]), esperado + float(ind["banda"]))}
+	var base := float(_cfg()["semanas_proyeccion"])
+	var h := base if semanas <= 0 else float(semanas)
+	var esperado := float(ind["media"]) + (x - float(ind["media"])) * pow(1.0 - float(ind["reversion"]), h)
+	var banda := float(ind["banda"]) * sqrt(h / base)
+	return {"min": maxf(float(ind["min"]), esperado - banda), "max": minf(float(ind["max"]), esperado + banda)}
 
 
 func informe() -> Dictionary:
@@ -193,8 +197,10 @@ func informe() -> Dictionary:
 	var inf := _visible(float(v["inflacion"]), int(_def("inflacion")["decimales"]))
 	var clave := "en_meta" if inf >= float(meta_inf["min"]) and inf <= float(meta_inf["max"]) else ("sobre_meta" if inf > float(meta_inf["max"]) else "bajo_meta")
 	var te: Dictionary = cfg["textos_estado"]
-	return {"semana": int(m.estado.economia["semana"]), "filas": filas, "grupos": cfg["grupos"], "inflacion": {"estado": clave, "texto": String(te[clave])}, "texto_tasa": String(te[decision]), "tasa": {"valor": snappedf(float(v["tasa"]), paso), "anterior": snappedf(float(previo["tasa"]), paso), "cambio": d_tasa, "decision": decision},
+	var inf_base := {"semana": int(m.estado.economia["semana"]), "filas": filas, "grupos": cfg["grupos"], "inflacion": {"estado": clave, "texto": String(te[clave])}, "texto_tasa": String(te[decision]), "tasa": {"valor": snappedf(float(v["tasa"]), paso), "anterior": snappedf(float(previo["tasa"]), paso), "cambio": d_tasa, "decision": decision},
 			"comunicado": "%s %s" % [String(cfg["comunicados"]["tasa"][decision]), String(cfg["comunicados"]["inflacion"][clave])], "serie": serie.duplicate(true)}
+	inf_base.merge(InformeEconomia.ampliar(self, cfg, inf_base))  # resumen, tabla a tres años, corredor de la tasa, escenarios y riesgos
+	return inf_base
 
 
 func evento_informe() -> Dictionary:

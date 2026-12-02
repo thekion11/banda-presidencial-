@@ -55,6 +55,7 @@ static func crear(informe: Dictionary) -> Control:
 	var fi: Dictionary = por_id["inflacion"]
 	tit.add_child(_titular("INFLACIÓN ANUAL", "%s %%" % texto_valor(fi), String(informe["inflacion"]["texto"]), Tema.bien() if String(informe["inflacion"]["estado"]) == "en_meta" else Tema.mal()))
 	col.add_child(tit)
+	col.add_child(InformeSecciones.resumen(informe))  # §CW: como un informe de política monetaria, parte por el resumen
 	# Gráfico de la inflación con su meta, su rango de tolerancia y la proyección a un año.
 	var tarjeta := _tarjeta()
 	var m: Dictionary = fi["meta"]
@@ -63,6 +64,7 @@ static func crear(informe: Dictionary) -> Control:
 	var nota := Tema.etiqueta("Meta %s %% · tolerancia %s a %s · proyección %s" % [_num(float(m["centro"]), 1), _num(float(m["min"]), 1), _num(float(m["max"]), 1), texto_proyeccion(fi)], 10, Tema.TEXTO_SUAVE)
 	tarjeta.get_child(0).add_child(nota)
 	col.add_child(tarjeta)
+	col.add_child(InformeSecciones.corredor(informe))
 	# Una tarjeta por sección: nombre y unidad, tendencia, valor de hoy, cambio y proyección.
 	for g in informe["grupos"]:
 		var caja := _tarjeta()
@@ -72,6 +74,8 @@ static func crear(informe: Dictionary) -> Control:
 			if String(f["grupo"]) == String(g["id"]):
 				cc.add_child(_fila(f, informe["serie"]))
 		col.add_child(caja)
+	col.add_child(InformeSecciones.tabla(informe))
+	col.add_child(InformeSecciones.escenarios(informe))
 	return col
 
 
