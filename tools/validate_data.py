@@ -366,6 +366,7 @@ def main() -> int:
         validar_schema(f"{n}.json", d)
     ids_fuentes = validar_fuentes(datos["fuentes"])
     validar_mundo.validar(cargar_json("mundo.json"), ids_fuentes, datos["leyes"], validar_schema)
+    validar_mundo.validar_instituciones(cargar_json("instituciones.json"), ids_fuentes, datos["leyes"], validar_schema)
     tipos = validar_leyes(datos["leyes"], ids_fuentes)
     props = unicos(datos["propuestas"], "propuestas")
     reales = json.loads((DATA_DIR / "cartas_reales.json").read_text(encoding="utf-8"))

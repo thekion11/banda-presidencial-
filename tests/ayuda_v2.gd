@@ -12,6 +12,7 @@ static func gobierno(datos: Dictionary, semilla: int, cartas_extra: Array = []) 
 	motor.inicializar(estado, Array(datos["cartas"]) + cartas_extra, datos["eventos"], datos["leyes"], datos["ministros"],
 			{"regiones": datos["regiones"], "propuestas": datos["propuestas"], "metas": datos["metas"], "asesores": datos["asesores"], "coalicion": datos["coalicion"]})
 	motor.mod.mundo.catalogo = datos.get("mundo", {})
+	motor.mod.instituciones.catalogo = datos.get("instituciones", [])
 	motor.regiones.inicializar(estado, estado.ind("aprobacion"), "", 0.0)
 	motor.iniciar_turno()
 	return motor

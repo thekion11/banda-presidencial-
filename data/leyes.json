@@ -1118,6 +1118,312 @@
       ]
     }
   },
+  "instituciones": {
+    "nota": "§CZ (2-dic-2026, pedido del usuario: «crear todas las intituciones del estado con sus funciones y poder modificarlas»; «principales por ahora»). Las fichas reales de las instituciones están en data/instituciones.json con su fuente. Este bloque es mecánica ILUSTRATIVA: cada reforma se propone desde el gobierno (costo_movimientos y costo_capital, con semanas_entre_reformas de espera) y se vota en el Senado y la Cámara con el quórum real de su tipo_ley (tipos_ley de este archivo); aprobada, queda vigente y aplica «efectos»; rechazada, aplica efectos_rechazo. Las reformas, el tipo de norma que se les asigna y sus efectos son invención del juego: no describen proyectos reales ni la posición de nadie.",
+    "costo_movimientos": 2,
+    "costo_capital": 3.0,
+    "semanas_entre_reformas": 8,
+    "efectos_rechazo": [
+      {
+        "ind": "capital",
+        "delta": -2.0
+      }
+    ],
+    "reformas": [
+      {
+        "id": "iniciativa_gasto",
+        "institucion": "presidencia",
+        "nombre": "Compartir la iniciativa de gasto",
+        "descripcion": "El Congreso podría proponer gasto en ciertas materias, hoy reservado al Presidente.",
+        "tipo_ley": "reforma_constitucional",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 3.0
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          }
+        ]
+      },
+      {
+        "id": "urgencias_acotadas",
+        "institucion": "presidencia",
+        "nombre": "Acotar las urgencias legislativas",
+        "descripcion": "El gobierno renuncia a parte de su control de la agenda del Congreso.",
+        "tipo_ley": "reforma_constitucional",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 2.0
+          },
+          {
+            "ind": "capital",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "id": "senado_asistencia",
+        "institucion": "senado",
+        "nombre": "Descuento por inasistencia",
+        "descripcion": "Dieta ligada a la asistencia a sala y comisiones.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.0
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "id": "camara_regiones",
+        "institucion": "camara",
+        "nombre": "Sesiones en regiones",
+        "descripcion": "La Cámara sesiona parte del año fuera de Valparaíso.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.8
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.8
+          }
+        ]
+      },
+      {
+        "id": "nombramientos_judiciales",
+        "institucion": "cortesuprema",
+        "nombre": "Nuevo sistema de nombramientos judiciales",
+        "descripcion": "Un órgano técnico propone a los jueces, con menos peso de la negociación política.",
+        "tipo_ley": "reforma_constitucional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "capital",
+            "delta": -2.0
+          }
+        ]
+      },
+      {
+        "id": "tc_sin_preventivo",
+        "institucion": "tribunalconstitucional",
+        "nombre": "Limitar el control preventivo",
+        "descripcion": "El Tribunal revisaría menos proyectos antes de que sean ley.",
+        "tipo_ley": "reforma_constitucional",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 2.0
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2.0
+          }
+        ]
+      },
+      {
+        "id": "tc_nombramientos",
+        "institucion": "tribunalconstitucional",
+        "nombre": "Cambiar cómo se nombra a sus ministros",
+        "descripcion": "Nombramientos con concurso público y audiencias abiertas.",
+        "tipo_ley": "reforma_constitucional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.0
+          },
+          {
+            "ind": "capital",
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "id": "contraloria_auditoria",
+        "institucion": "contraloria",
+        "nombre": "Más atribuciones de auditoría",
+        "descripcion": "La Contraloría podría auditar en línea las compras y obras públicas.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -3.0
+          },
+          {
+            "ind": "capital",
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "id": "fiscalia_crimen_organizado",
+        "institucion": "ministeriopublico",
+        "nombre": "Fiscalía contra el crimen organizado",
+        "descripcion": "Una fiscalía especializada con equipos propios en todo el país.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "id": "bc_mandato_dual",
+        "institucion": "bancocentral",
+        "nombre": "Mandato dual: precios y empleo",
+        "descripcion": "El Banco tendría que considerar también el empleo al fijar la tasa.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.0
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.0
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "id": "voto_anticipado",
+        "institucion": "servel",
+        "nombre": "Voto anticipado",
+        "descripcion": "Se podría votar algunos días antes en locales habilitados.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.8
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "id": "rentas_regionales",
+        "institucion": "gobiernosregionales",
+        "nombre": "Rentas regionales",
+        "descripcion": "Parte de los impuestos se queda en la región donde se generan.",
+        "tipo_ley": "ley_simple",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.0
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1.0
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          }
+        ]
+      },
+      {
+        "id": "traspaso_competencias",
+        "institucion": "gobiernosregionales",
+        "nombre": "Traspaso de competencias",
+        "descripcion": "Los gobiernos regionales reciben programas que hoy maneja el nivel central.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1.2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "id": "fondo_comun",
+        "institucion": "municipalidades",
+        "nombre": "Reforzar el Fondo Común Municipal",
+        "descripcion": "Más recursos para las comunas con menos ingresos propios.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.0
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2.0
+          }
+        ]
+      },
+      {
+        "id": "carrera_militar",
+        "institucion": "fuerzasarmadas",
+        "nombre": "Nueva carrera militar",
+        "descripcion": "Carrera más larga y escalafón único de ingreso.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1.0
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.0
+          }
+        ]
+      },
+      {
+        "id": "reforma_policial",
+        "institucion": "carabineros",
+        "nombre": "Reforma a las policías",
+        "descripcion": "Nueva formación, control civil y especialización territorial.",
+        "tipo_ley": "ley_organica_constitucional",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "capital",
+            "delta": -2.0
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.0
+          }
+        ]
+      }
+    ]
+  },
   "oposicion_activa": {
     "nota": "§CS (2-dic-2026, pedido del usuario: «negociar leyes, interacion con el gobierno,controlar tu bancada negociar comisiones. poder crticar el gobierno» y «todas»). Oposición activa. posturas: mult multiplica, por indicador, los efectos de tus cartas de categoría «oposicion»; cambiar de postura cuesta costo_cambio_postura de capital (la primera elección es gratis). duraciones: semanas del periodo de oposición, a elegir en las primeras semanas_para_elegir_duracion semanas (sin elegir vale oposicion.semanas). comisiones: negociar la presidencia de una cuesta costo_comision de capital y resulta con probabilidad negociacion.base + peso_bloqueo × (probabilidad de que tu postura prospere en el Congreso), acotada; una negociación por semana y max_comisiones a la vez; cada comisión da su efecto «semanal» o suma «prob_bloqueo» a tus votaciones. mesa: negociación con el gobierno, hasta max_por_periodo veces y con semanas_entre de separación; si fracasa aplica «mal». criticar: una vez por semana; con la probabilidad «riesgo» (multiplicada si la aprobación del gobierno rival pasa de rival_fuerte) sale mal. bancada: una vez por semana. Cifras ilustrativas.",
     "posturas": [

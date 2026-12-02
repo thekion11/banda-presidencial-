@@ -126,6 +126,8 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		var bc := Tema.boton("Cartera de proyectos reales", Tema.PANEL.lightened(0.1), Tema.TEXTO, 13, 48)
 		bc.pressed.connect(al_cartera)
 		der.add_child(bc)
+	if not motor.mod.instituciones.catalogo.is_empty():  # instituciones del Estado y sus reformas (docs/DECISIONES.md §CZ)
+		der.add_child(PanelInstituciones.crear(motor, al_presentar))
 	return _scroll(raiz)
 
 

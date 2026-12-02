@@ -6,12 +6,14 @@ extends RefCounted
 var campana: MotorCampana
 var mundo: MotorMundo
 var diplomacia: MotorDiplomacia
+var instituciones: MotorInstituciones
 
 
 func _init(p_motor: MotorTurno) -> void:
 	campana = MotorCampana.new(p_motor)
 	mundo = MotorMundo.new(p_motor)
 	diplomacia = MotorDiplomacia.new(p_motor)
+	instituciones = MotorInstituciones.new(p_motor)
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -20,3 +22,5 @@ func reproducir(ent: Dictionary) -> void:
 		mundo.reproducir(ent)
 	elif String(ent["modulo"]) == "dip":
 		diplomacia.reproducir(ent)
+	elif String(ent["modulo"]) == "inst":
+		instituciones.reproducir(ent)

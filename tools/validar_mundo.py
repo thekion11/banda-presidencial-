@@ -58,3 +58,30 @@ def validar(mundo: dict, ids_fuentes: set, leyes: dict, validar_schema) -> None:
                 if b not in cs["bloques"]:
                     raise ValueError(f"leyes.json diplomacia: bloque desconocido en la resolución {r['id']} ({b})")
     print(f"[INFO] Mundo: {len(isos)} países, {len(ids)} objetivos de visita, {len(orgs)} organismos")
+
+
+def validar_instituciones(inst: list, ids_fuentes: set, leyes: dict, validar_schema) -> None:
+    """Instituciones del Estado: ids únicos, fuente existente, y cada reforma de leyes.json apunta a una institución y a un tipo de ley reales."""
+    validar_schema("instituciones.json", inst)
+    ids = [i["id"] for i in inst]
+    if len(set(ids)) != len(ids):
+        raise ValueError("instituciones.json: ids repetidos")
+    for i in inst:
+        if i["fuente"] not in ids_fuentes:
+            raise ValueError(f"instituciones.json: la fuente {i['fuente']} no está en fuentes.json")
+        if i["rango"] == "constitucional" and (not i["capitulo"] or not i["articulos"]):
+            raise ValueError(f"instituciones.json: {i['id']} es constitucional y no cita capítulo ni artículos")
+        if i["rango"] == "legal" and not i["ley"]:
+            raise ValueError(f"instituciones.json: {i['id']} es de rango legal y no cita su ley")
+    tipos = {t["id"] for t in leyes["tipos_ley"] if t.get("requiere_votacion", True)}
+    vistos = set()
+    for r in leyes["instituciones"]["reformas"]:
+        if r["id"] in vistos:
+            raise ValueError(f"leyes.json instituciones: reforma repetida ({r['id']})")
+        vistos.add(r["id"])
+        if r["institucion"] not in ids:
+            raise ValueError(f"leyes.json instituciones: la reforma {r['id']} nombra una institución desconocida")
+        if r["tipo_ley"] not in tipos:
+            raise ValueError(f"leyes.json instituciones: la reforma {r['id']} usa un tipo de ley sin votación o desconocido")
+    print(f"[INFO] Instituciones: {len(ids)} fichas, {len(vistos)} reformas")
+
