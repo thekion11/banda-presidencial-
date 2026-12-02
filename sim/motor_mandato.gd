@@ -200,7 +200,8 @@ func _abrir_periodo(etapa: String, dias_cerrados: int) -> void:
 	e.intermedias.clear()  # los gobernadores de un periodo no pesan en el siguiente (V3): sin elección nueva no hay ajuste regional ni noche electoral repetida
 	if etapa == "campana":  # el ahorro de movimientos se conserva al cambiar de periodo (BL)  # nueva campaña: la aprobación vuelve a la base del partido, con parte de lo ganado antes
 		var base := float(e.partido["indicadores_iniciales"]["aprobacion"]) + float(nivel()["aprobacion_inicial"])
-		e.indicadores["aprobacion"] = clampf(base + float(_m.catalogo_leyes["oposicion"]["herencia_campana"]) * (e.ind("aprobacion") - base), 0.0, 100.0)
+		var legado := float(LegadoCarrera.resumen(e.carrera, _m.catalogo_leyes["legado_carrera"])["bono"])  # lo que dejaron tus gobiernos anteriores (§CQ)
+		e.indicadores["aprobacion"] = clampf(base + legado + float(_m.catalogo_leyes["oposicion"]["herencia_campana"]) * (e.ind("aprobacion") - base), 0.0, 100.0)
 		for k in ["capital", "cohesion", "fiscal", "riesgo_ejecucion"]:  # el resto de los indicadores también vuelve a su punto de partida
 			e.indicadores[k] = float(e.partido["indicadores_iniciales"][k])
 		var camp: Dictionary = _m.catalogo_leyes["campana"]

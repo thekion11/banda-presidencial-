@@ -27,6 +27,12 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 | A12 | Juego sin fin: elecciones de mitad de mandato en cada gobierno de la carrera | `sim/motor_intermedias.gd`, `tests/test_intermedias_carrera.gd` | En PR (§CN) | 1-dic |
 | A13 | Juego sin fin: más eventos sin fecha para los gobiernos tardíos (hoy unos 115 distintos frente a 170 del primero) e incentivo de carrera larga | `data/eventos.json` | Pendiente | 1-dic |
 | A14 | Lista de la auditoría de mecánicas a medio hacer: 16 eventos regionales, eventos de leyes reales pobres, fechas de `evt_elecciones_a2/a4` y `evt_presupuesto_a4`, exigencias de la coalición para más ministerios, cartas para ministerios con pocas, tutorial de mecánicas tardías, duplicados y campos sin uso, `data/version.json` | `data/` | Pendiente (un PR de datos agrupado) | 1-dic |
+| A15 | Legado acumulado de la carrera (tramos por gobierno, bono en la campaña siguiente, nivel) | `sim/legado_carrera.gd`, `tests/test_legado_carrera.gd` | En PR (§CQ) | 2-dic |
+| A16 | Oposición más jugable (pedido del usuario del 2-dic; falta que precise qué le falta) | `sim/motor_mandato.gd`, `data/cartas.json` | Pendiente | 2-dic |
+| A17 | Redes sociales interactivas: muro de publicaciones ficticias que reaccionan a lo que haces; responder, ignorar o publicar | nuevo | Pendiente | 2-dic |
+| A18 | Mundo: ficha y relación con todos los países; organizaciones internacionales donde Chile está o puede entrar; Consejo de Seguridad de la ONU; visitas de Estado como misiones | nuevo (varios PR) | Pendiente | 2-dic |
+| A19 | Instituciones del Estado con sus funciones, reformables con el quórum que corresponda | nuevo (varios PR) | Pendiente | 2-dic |
+| A20 | Informe económico «más como el real» (resumen escrito, proyecciones a varios años, abanicos): falta que el usuario precise | `game/componentes/informe_economico.gd` | Pendiente | 2-dic |
 
 ## B. Lo que encontré revisando el juego
 | # | Qué | Evidencia | Estado | Fecha |
