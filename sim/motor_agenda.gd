@@ -313,12 +313,30 @@ func _final(p: Dictionary, aprobada: bool, voto: Dictionary, tc: Dictionary) -> 
 	return {"carta_id": p["carta_id"], "aprobada": aprobada, "voto": voto, "tc": tc, "origen": String(p["origen"]), "agenda": true, "etapa": p["etapa"], "urgencia": p["urgencia"]}
 
 
+func liberar_rechazada(carta_id: String) -> void:
+	## Una ley que cayó (Congreso, Tribunal Constitucional o un DFL fallido) no queda quemada: deja de contar como ejecutada y puede volver a
+	## presentarse después de la espera de `agenda › cooldown_rechazo_semanas`.
+	m.estado.agenda_rechazos[carta_id] = m.eventos.semana_abs() + int(_cfg()["cooldown_rechazo_semanas"])
+	anular_carta(carta_id)
+
+
+func en_espera(carta_id: String) -> bool:
+	## true si la ley fue rechazada hace poco y todavía no puede volver a presentarse (ni por la agenda ni desde la mano).
+	return _semana_rechazo(carta_id) > m.eventos.semana_abs()
+
+
+func anular_carta(carta_id: String) -> void:
+	## La ley no llegó a regir: deja de contar como ejecutada y se anula la consecuencia que programó al presentarse (si se presenta de nuevo, la programa otra vez).
+	var e := m.estado
+	e.cartas_ejecutadas.erase(carta_id)
+	e.pendientes.assign(e.pendientes.filter(func(p: Dictionary) -> bool: return not (bool(p.get("carta", false)) and String(p["origen"]) == carta_id)))
+
+
 func _rechazar(p: Dictionary, voto: Dictionary, tc: Dictionary, penal: bool = true) -> Dictionary:
 	## El proyecto cae: pierde capital (si lo rechazó el Congreso), queda en espera unas semanas y la carta puede volver a presentarse después.
 	var _m := m
 	if penal:
 		_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Congreso rechazó un proyecto")
-	_m.estado.agenda_rechazos[String(p["carta_id"])] = _m.eventos.semana_abs() + int(_cfg()["cooldown_rechazo_semanas"])
-	_m.estado.cartas_ejecutadas.erase(String(p["carta_id"]))
+	liberar_rechazada(String(p["carta_id"]))
 	_m.estado.registrar_accion("votacion", {"carta": p["carta_id"], "aprobada": false, "agenda": true, "etapa": p["etapa"], "tc": bool(tc["recurso"])})
 	return _final(p, false, voto, tc)

@@ -108,7 +108,7 @@ func _cumple(cond: Dictionary, def: Dictionary) -> bool:
 			return e.ind(String(cond["ind"])) <= float(cond["valor"])
 		"evento_reciente":
 			for id in cond["ids"]:
-				if e.eventos_ocurridos.has(String(id)) and e.turno_actual - int(e.eventos_ocurridos[String(id)]) <= int(_cfg()["semanas_reciente"]):
+				if e.eventos_ocurridos.has(String(id)) and m.eventos.semana_abs() - int(e.eventos_ocurridos[String(id)]) <= int(_cfg()["semanas_reciente"]):
 					return true
 			return false
 		"oposicion_mayoritaria":
@@ -238,6 +238,8 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 				e.agenda.remove_at(int(t2["pos"]))
 			if not mal:
 				m.cartas._ejecutar_carta(m._cartas_por_id[String(p["carta_id"])], float(p["escala"]), String(p["region"]))
+			else:
+				m.agenda.liberar_rechazada(String(p["carta_id"]))  # el decreto fallido no quema la ley
 		"anular_pendiente_negativo":
 			resultado["anulado"] = _anular_pendiente_negativo()
 	if not anula:
