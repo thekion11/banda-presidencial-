@@ -62,6 +62,8 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	var nombres: Dictionary = motor.catalogo_leyes["congreso"]["nombres"]
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
+	if est.etapa == "oposicion":  # oposición activa (§CS): postura, comisiones, mesa con el gobierno, crítica y bancada
+		col.add_child(PanelOposicion.crear(motor, al_presentar))
 	var der := col  # lo que va después de las cámaras: en el teléfono sigue en la misma columna
 	var raiz: BoxContainer = col
 	if Disposicion.activa():  # escritorio ancho: las cámaras a la izquierda y la tramitación, las obras y el legado a la derecha

@@ -30,6 +30,9 @@ static func accion(m: MotorTurno, rng: RandomNumberGenerator) -> void:
 			m.reducir_errores()
 			var acc: Array = ["datos", "humor", "agradecer", "confrontar", "logro", "cercania", "equipo"] + basura  # redes sociales (§CR): válidas e inválidas
 			m.redes.interactuar(rng.randi_range(-2, 4), String(acc[rng.randi_range(0, acc.size() - 1)]))
+			var opo_acc: Array = ["postura", "duracion", "comision", "mesa", "criticar", "bancada"] + basura  # oposición activa (§CS): válidas e inválidas
+			var opo_ids: Array = ["dura", "dialogante", "propositiva", "corta", "larga", "hacienda", "constitucion", "seguridad", "apoyo_condicionado", "levantarse", "economia", "probidad", "ordenar", "libertad"] + basura
+			m.oposicion.actuar(String(opo_acc[rng.randi_range(0, opo_acc.size() - 1)]), String(opo_ids[rng.randi_range(0, opo_ids.size() - 1)]))
 		8:
 			m.acelerar_proyecto(rng.randi_range(-1, 4))
 		9:

@@ -28,6 +28,7 @@ var agenda := MotorAgenda.new(self)
 var intermedias := MotorIntermedias.new(self)  # elecciones regionales y municipales de mitad de mandato (PR-19)
 var balas := MotorBalas.new(self)
 var economia := MotorEconomia.new(self)  # indicadores económicos e informe trimestral (§CL)
+var oposicion := MotorOposicion.new(self)  # oposición activa (§CS)
 var redes := MotorRedes.new(self)  # redes sociales interactivas (§CR)
 var recompensa := MotorRecompensa.new(self)  # recompensa voluntaria por video (D30)
 var presupuesto := MotorPresupuesto.new(self)
@@ -177,7 +178,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 		return
 	estado.turno_actual += 1
 	estado.dia_actual += estado.dias_por_turno
-	if estado.etapa == "oposicion" and estado.turno_actual > int(catalogo_leyes["oposicion"]["semanas"]):
+	if estado.etapa == "oposicion" and estado.turno_actual > oposicion.semanas():
 		mandato.cerrar_oposicion()
 	if estado.etapa == "gobierno" and estado.turno_actual > turnos_mandato():
 		mandato.finalizar("fin_mandato")

@@ -295,6 +295,17 @@
 - `prob_retraso(estado: EstadoSimulacion, region: String) -> float` — Probabilidad de que una obra de esa región se retrase esta semana: riesgo nacional más el ajuste de su gobernador.
 - `avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marcar_cumplida: Callable) -> Array[Dictionary]` — Avanza todas las obras los días dados; devuelve las terminadas y aplica sus efectos.
 
+## `MotorOposicion` (`sim/motor_oposicion.gd`)
+
+- `semanas() -> int` — Cuántas semanas dura este periodo de oposición (la duración elegida, o la corta por defecto).
+- `multiplicador(carta: Dictionary, ef: Dictionary) -> float` — Cuánto rinde un efecto de una carta de oposición según tu postura (1 si no elegiste, no es carta de oposición o no estás en oposición).
+- `prob_negociar() -> float` — Probabilidad de éxito al negociar una comisión o una mesa con el gobierno: sale de tu peso en el Congreso (bancada, aliados y cohesión).
+- `bono_bloqueo() -> float` — Lo que suman tus comisiones a la probabilidad de que tu postura prospere en las votaciones del gobierno.
+- `verificar(accion: String, id: String) -> Dictionary` — ¿Se puede hacer ahora? {ok[, costo]} o {ok:false, razon}. Acciones: postura, duracion, comision, mesa, criticar, bancada.
+- `actuar(accion: String, id: String) -> Dictionary` — Ejecuta una acción de oposición y la registra en el guardado. {ok, exito, efectos, texto} o {ok:false, razon} sin cambiar nada.
+- `amanecer() -> void` — Cada semana de oposición: el beneficio de las comisiones que presides.
+- `vista() -> Dictionary` — Para la interfaz (solo lectura): {postura, semanas, semanas_restantes, comisiones, mesas_restantes, prob_negociar, usada: {negociar, criticar, bancada}}.
+
 ## `MotorPresupuesto` (`sim/motor_presupuesto.gd`)
 
 - `gastado_anio() -> float` — Fiscal ya comprometido en extras este año de gobierno (se compara con el tope anual de la regla fiscal).

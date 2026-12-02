@@ -268,7 +268,7 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 	for ef in carta["efectos"]:
 		if obra != null and ef["ind"] == "aprobacion":
 			continue  # la aprobación de una obra llega con la inauguración
-		_m.fx.aplicar_efecto(ef, escala, region_id)
+		_m.fx.aplicar_efecto(ef, escala * _m.oposicion.multiplicador(carta, ef), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
 	if obra != null:
 		var final: Array = []
 		for ef in carta["efectos"]:

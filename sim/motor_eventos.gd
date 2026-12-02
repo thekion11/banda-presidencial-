@@ -261,7 +261,7 @@ func prob_bloqueo() -> float:
 	var c: Dictionary = _m.catalogo_leyes["oposicion"]["congreso"]
 	var propios := float(_m.estado.partido.get("escanos_propios", _m.catalogo_leyes["congreso"]["escanos_propios_defecto"])) + float(_m.estado.apoyo_coalicion["senado"])
 	var p := float(c["base"]) + float(c["peso_escanos"]) * propios / float(_m.catalogo_leyes["hemiciclo"]["total_senadores"]) + float(c["peso_cohesion"]) * (_m.estado.ind("cohesion") - 50.0)
-	return clampf(p, float(c["min"]), float(c["max"]))
+	return clampf(p + _m.oposicion.bono_bloqueo(), float(c["min"]), float(c["max"]))
 
 
 func relaciones_actores() -> Array[Dictionary]:
