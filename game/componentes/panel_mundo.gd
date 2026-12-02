@@ -4,10 +4,7 @@ extends RefCounted
 ## de Estado como misiones con objetivo. Vive en el panel «Nación» (vista «Mundo»). Solo presentación: todo lo decide MotorMundo.
 
 const CONTINENTES := ["América", "Europa", "Asia", "África", "Oceanía"]
-<<<<<<< HEAD
 const MODOS := [["paises", "Países"], ["organismos", "Organismos"], ["consejo", "Consejo ONU"]]
-=======
->>>>>>> origin/main
 
 
 static func color_relacion(v: float) -> Color:
@@ -34,11 +31,7 @@ static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sc := FilasUI.scroll(col)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
-<<<<<<< HEAD
 	_armar(col, motor, al_cambiar, {"continente": "América", "pais": "", "modo": "paises"})
-=======
-	_armar(col, motor, al_cambiar, {"continente": "América", "pais": ""})
->>>>>>> origin/main
 	return sc
 
 
@@ -53,7 +46,6 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	if String(sel["pais"]) != "":
 		_ficha(col, motor, al_cambiar, sel, rearmar)
 		return
-<<<<<<< HEAD
 	var modos := HBoxContainer.new()
 	modos.add_theme_constant_override("separation", 6)
 	for par in MODOS:
@@ -78,8 +70,6 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		else:
 			PanelDiplomacia.consejo(col, motor, avisar)
 		return
-=======
->>>>>>> origin/main
 	var chips := HFlowContainer.new()
 	chips.add_theme_constant_override("h_separation", 6)
 	chips.add_theme_constant_override("v_separation", 6)
