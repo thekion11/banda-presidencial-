@@ -24,7 +24,7 @@ Este documento cierra el encargo del dueño a la segunda sesión («sin parar, t
 | Instituciones del Estado | 20 fichas reales y 16 reformas votadas en el Congreso | §CZ | #84 |
 | Tutorial y balance | Pasos nuevos del tutorial; medición de balance sin cambio de números | §DA | #85 |
 | Eventos tardíos | 24 eventos nuevos sin fecha | §DB | #86 |
-| Aprobación por regiones | La aprobación ya no se pierde en oposición, redes, intermedias ni estilo del gabinete | §DC | #87 (ver estado abajo) |
+| Aprobación por regiones | La aprobación ya no se pierde en oposición, redes, intermedias ni estilo del gabinete | §DC | #87 |
 
 El formato del guardado quedó en la **versión 9**. Cada cambio de `data/` descarta los guardados anteriores de los testers (`docs/FORMATO_GUARDADO.md`).
 
