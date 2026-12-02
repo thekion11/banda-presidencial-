@@ -25,6 +25,7 @@ static func de(e: EstadoSimulacion) -> Dictionary:
 		"balas": e.balas.duplicate(true),
 		"recompensas": e.recompensas.duplicate(true),
 		"redes": e.redes.duplicate(true),
+		"opo": e.opo.duplicate(true),
 		"economia": e.economia.duplicate(true),
 		"presupuesto": e.presupuesto.duplicate(true),
 		"indicadores": e.indicadores.duplicate(true),

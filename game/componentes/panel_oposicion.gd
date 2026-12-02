@@ -1,0 +1,104 @@
+class_name PanelOposicion
+extends RefCounted
+## Oposición activa (docs/DECISIONES.md §CS): tu postura, cuánto dura el periodo, las comisiones que presides, la mesa con el gobierno, la
+## crítica de la semana y tu bancada. Va al comienzo de la pestaña «Congreso» mientras estás en la oposición. Solo presentación.
+
+const NOMBRES_IND := {"aprobacion": "Aprobación", "capital": "Capital", "cohesion": "Cohesión", "fiscal": "Fiscal", "rival": "Gobierno"}
+
+
+static func texto_efectos(efectos: Array) -> String:
+	## «Capital +3 · Gobierno +1 · Cohesión −1».
+	var partes: Array[String] = []
+	for ef in efectos:
+		var d := float(ef["delta"])
+		partes.append("%s %s%s" % [String(NOMBRES_IND.get(ef["ind"], ef["ind"])), "+" if d >= 0.0 else "−", Tema.dec(absf(d))])
+	return " · ".join(partes)
+
+
+static func texto_mult(mult: Dictionary) -> String:
+	## «Gobierno ×1,4 · Capital ×0,7»: cuánto rinden tus cartas de oposición con esa postura.
+	var partes: Array[String] = []
+	for k in mult:
+		partes.append("%s ×%s" % [String(NOMBRES_IND.get(k, k)), Tema.dec(float(mult[k]), 2)])
+	return " · ".join(partes)
+
+
+static func texto_resultado(accion: String, r: Dictionary) -> String:
+	if not bool(r.get("ok", false)):
+		return Razones.texto(r)
+	var hecho := {"postura": "Postura definida.", "duracion": "Duración definida.", "bancada": "Hecho."}
+	if hecho.has(accion):
+		var ef: Array = r["efectos"]
+		return String(hecho[accion]) + ((" " + texto_efectos(ef) + ".") if not ef.is_empty() else "")
+	if accion == "comision":
+		return "Conseguiste la presidencia de la comisión." if bool(r["exito"]) else "La negociación fracasó: no conseguiste la comisión."
+	var cab := {"mesa": ["Hubo acuerdo:", "La mesa fracasó:"], "criticar": ["La crítica caló:", "La crítica se devolvió:"]}
+	return "%s %s." % [String(cab[accion][0 if bool(r["exito"]) else 1]), texto_efectos(r["efectos"])]
+
+
+static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
+	var col := FilasUI.col(8)
+	col.name = "PanelOposicion"
+	var cfg: Dictionary = motor.catalogo_leyes["oposicion_activa"]
+	var v := motor.oposicion.vista()
+	var hacer := func(accion: String, id: String) -> void:
+		var r := motor.oposicion.actuar(accion, id)
+		Feedback.sonar("decision")
+		if al_cambiar.is_valid():
+			al_cambiar.call(texto_resultado(accion, r))
+	var boton := func(titulo: String, detalle: String, accion: String, id: String, marcado: bool = false) -> Button:
+		var ok := bool(motor.oposicion.verificar(accion, id)["ok"])
+		var b := Tema.boton("%s\n%s" % [titulo, detalle], Tema.ORO if marcado else Color("#0F3150"), Tema.TINTA if marcado else Tema.TEXTO, 12, 52)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.disabled = not ok and not marcado
+		b.set_meta("accion", accion + ":" + id)
+		if ok:
+			b.pressed.connect(hacer.bind(accion, id))
+		return b
+	col.add_child(FilasUI.titulo("Tu oposición"))
+	col.add_child(FilasUI.nota("Quedan %s de oposición. Probabilidad de que una negociación resulte: %s." % [Tema.cuantos(int(v["semanas_restantes"]), "semana", "semanas"), Tema.pct(100.0 * float(v["prob_negociar"]))]))
+	# Postura.
+	var c_post := FilasUI.col(6)
+	c_post.add_child(Tema.etiqueta_corta("POSTURA", 10, Tema.ORO, true))
+	for p in cfg["posturas"]:
+		var es := String(p["id"]) == String(v["postura"])
+		var costo := "" if String(v["postura"]) == "" or es else " · cambiar cuesta %s de capital" % Tema.dec(float(cfg["costo_cambio_postura"]), 0)
+		c_post.add_child(boton.call(String(p["nombre"]) + (" (la tuya)" if es else ""), "%s%s" % [texto_mult(p["mult"]), costo], "postura", String(p["id"]), es))
+	col.add_child(FilasUI.tarjeta(c_post))
+	# Duración (solo al principio).
+	if motor.estado.turno_actual <= int(cfg["semanas_para_elegir_duracion"]):
+		var c_dur := FilasUI.col(6)
+		c_dur.add_child(Tema.etiqueta_corta("DURACIÓN", 10, Tema.ORO, true))
+		for id in cfg["duraciones"]:
+			var d: Dictionary = cfg["duraciones"][id]
+			c_dur.add_child(boton.call(String(d["nombre"]), "%d semanas antes de la próxima campaña" % int(d["semanas"]), "duracion", String(id), int(d["semanas"]) == int(v["semanas"])))
+		col.add_child(FilasUI.tarjeta(c_dur))
+	# Comisiones.
+	var c_com := FilasUI.col(6)
+	c_com.add_child(Tema.etiqueta_corta("COMISIONES (%d DE %d)" % [(v["comisiones"] as Array).size(), int(cfg["max_comisiones"])], 10, Tema.ORO, true))
+	for c in cfg["comisiones"]:
+		var tuya := (v["comisiones"] as Array).has(String(c["id"]))
+		c_com.add_child(boton.call(String(c["nombre"]) + (" (la presides)" if tuya else ""), "%s%s" % [String(c["descripcion"]), "" if tuya else " Negociarla cuesta %s de capital." % Tema.dec(float(cfg["costo_comision"]), 0)], "comision", String(c["id"]), tuya))
+	col.add_child(FilasUI.tarjeta(c_com))
+	# Mesa con el gobierno.
+	var c_mesa := FilasUI.col(6)
+	c_mesa.add_child(Tema.etiqueta_corta("MESA CON EL GOBIERNO (QUEDAN %d)" % int(v["mesas_restantes"]), 10, Tema.ORO, true))
+	for o in cfg["mesa"]["opciones"]:
+		c_mesa.add_child(boton.call(String(o["nombre"]), texto_efectos(o["efectos"]), "mesa", String(o["id"])))
+	c_mesa.add_child(FilasUI.nota("Si fracasa: %s." % texto_efectos(cfg["mesa"]["mal"])))
+	col.add_child(FilasUI.tarjeta(c_mesa))
+	# Criticar y bancada.
+	var c_cri := FilasUI.col(6)
+	c_cri.add_child(Tema.etiqueta_corta("CRITICAR AL GOBIERNO (UNA VEZ POR SEMANA)", 10, Tema.ORO, true))
+	for t in cfg["criticar"]["temas"]:
+		c_cri.add_child(boton.call(String(t["nombre"]), "%s · %d %% de riesgo" % [texto_efectos(t["efectos"]), roundi(100.0 * float(t["riesgo"]))], "criticar", String(t["id"])))
+	if motor.estado.ind("rival") >= float(cfg["criticar"]["rival_fuerte"]):
+		c_cri.add_child(FilasUI.nota("El gobierno está fuerte: criticar ahora tiene el doble de riesgo."))
+	col.add_child(FilasUI.tarjeta(c_cri))
+	var c_ban := FilasUI.col(6)
+	c_ban.add_child(Tema.etiqueta_corta("TU BANCADA (UNA VEZ POR SEMANA)", 10, Tema.ORO, true))
+	for b in cfg["bancada"]:
+		var costo_b := float(b["costo_capital"])
+		c_ban.add_child(boton.call(String(b["nombre"]), "%s%s" % [texto_efectos(b["efectos"]), (" · cuesta %s de capital" % Tema.dec(costo_b, 0)) if costo_b > 0.0 else ""], "bancada", String(b["id"])))
+	col.add_child(FilasUI.tarjeta(c_ban))
+	return col

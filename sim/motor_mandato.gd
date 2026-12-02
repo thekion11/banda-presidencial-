@@ -153,6 +153,7 @@ func amanecer_oposicion() -> void:
 	_m.fx.sumar_ind("rival", (float(o["rival_media"]) - rival) * float(o["rival_reversion"]) + _m.rng.randf_range(-float(o["rival_ruido"]), float(o["rival_ruido"])))
 	var ancla := float(o["ancla_base"]) + float(o["peso_rival"]) * (50.0 - _m.estado.ind("rival"))
 	_m.fx.sumar_ind("aprobacion", (ancla - _m.estado.ind("aprobacion")) * float(o["reversion_aprobacion"]))
+	_m.oposicion.amanecer()
 
 
 func cerrar_oposicion() -> void:

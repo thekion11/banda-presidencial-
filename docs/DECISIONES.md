@@ -699,3 +699,16 @@ Hallazgos de la auditoría de contenido de la sesión de escritorio. Cambios en 
 **Estable y reproducible:** al empezar la semana se guarda una foto de la situación, así que el muro no cambia a mitad de semana ni al reproducir el guardado; el muro y el riesgo usan un generador propio (no consumen el azar de la partida). Solo las interacciones entran al guardado: entrada `red` (idx, accion), versión 6 del formato.
 **Balance medido:** 60 partidas con el bot completo, con y sin publicar un logro cada semana: aprobación final 57,8 frente a 56,0, voto en la elección 57,7 frente a 57,3, puntaje igual, sin crisis en ninguno de los dos casos. Efecto pequeño, como se buscaba.
 **Prueba:** `tests/test_redes.gd`; las interacciones (válidas e inválidas) entran al fuzz de acciones.
+
+## CS. Oposición activa: postura, duración, comisiones, mesa con el gobierno, crítica y bancada (2-dic-2026, pedido directo del usuario)
+**Citas del usuario:** «lo de ser oposicon» y, al preguntarle qué le faltaba, «negociar leyes, interacion con el gobierno,controlar tu bancada negociar comisiones. poder crticar el gobierno» y «1) todas» (más cosas que hacer, poder ser oposición más tiempo y elegir qué oposición eres).
+**Qué:** `sim/motor_oposicion.gd` (`motor.oposicion`) y `game/componentes/panel_oposicion.gd`, al comienzo de la pestaña «Congreso» mientras estás en la oposición (sin pantalla nueva). Cifras en `data/leyes.json › oposicion_activa`.
+- **Postura:** dura, dialogante o propositiva. Cambia cuánto rinde cada efecto de tus cartas de oposición (la dura desgasta más al gobierno y gana menos capital; la dialogante, al revés; la propositiva sube aprobación y cohesión). La primera elección es gratis; cambiarla cuesta 3 de capital.
+- **Duración:** en las dos primeras semanas eliges oposición breve (26 semanas, la de siempre) o larga (52).
+- **Comisiones:** negociar la presidencia de una cuesta 2 de capital y resulta según tu peso en el Congreso (bancada, aliados y cohesión). Hasta 2 a la vez; cada una da un beneficio semanal pequeño o mejora tus votaciones contra el gobierno.
+- **Mesa con el gobierno:** hasta 4 por periodo, con 4 semanas entre una y otra: apoyar una ley a cambio de una concesión, pedir que tramiten un proyecto tuyo o levantarte de la mesa. Puede fracasar.
+- **Criticar al gobierno:** una vez por semana, en economía, seguridad o probidad; si el gobierno está fuerte (50 o más de aprobación) el riesgo se duplica.
+- **Tu bancada:** una vez por semana, ordenarla (cuesta capital, sube cohesión) o dar libertad de acción (ganas capital, pierdes orden).
+**Reproducible:** el azar de las negociaciones es propio (semilla, semana y acción); mirar la pantalla no cambia el estado. Entrada `opo` (accion, id) en el guardado, versión 7.
+**Balance medido:** 40 partidas que pierden la primera elección y pasan por la oposición, con y sin usar todas las acciones cada semana: ganan la elección siguiente 39 frente a 37, con 59,0 frente a 57,5 de voto. Efecto moderado.
+**Prueba:** `tests/test_oposicion_activa.gd`; las acciones (válidas e inválidas) entran al fuzz de acciones.

@@ -91,7 +91,7 @@ func _refrescar() -> void:
 	if est.etapa == "campana":
 		_r["dia"].text = "Campaña · Sem. %d/%d" % [mini(est.turno_actual, sem_camp), sem_camp]
 	elif est.etapa == "oposicion":
-		_r["dia"].text = "Oposición · Sem. %d/%d" % [est.turno_actual, int(datos["leyes"]["oposicion"]["semanas"])]
+		_r["dia"].text = "Oposición · Sem. %d/%d" % [est.turno_actual, motor.oposicion.semanas()]
 	else:
 		_r["dia"].text = "Día %d" % est.dia_actual
 	_r["fecha"].text = Barras.fecha_texto(datos["leyes"], est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera)

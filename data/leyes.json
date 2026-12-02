@@ -297,6 +297,308 @@
     "pequeno": 3.0,
     "mediano": 4.5
   },
+  "oposicion_activa": {
+    "nota": "§CS (2-dic-2026, pedido del usuario: «negociar leyes, interacion con el gobierno,controlar tu bancada negociar comisiones. poder crticar el gobierno» y «todas»). Oposición activa. posturas: mult multiplica, por indicador, los efectos de tus cartas de categoría «oposicion»; cambiar de postura cuesta costo_cambio_postura de capital (la primera elección es gratis). duraciones: semanas del periodo de oposición, a elegir en las primeras semanas_para_elegir_duracion semanas (sin elegir vale oposicion.semanas). comisiones: negociar la presidencia de una cuesta costo_comision de capital y resulta con probabilidad negociacion.base + peso_bloqueo × (probabilidad de que tu postura prospere en el Congreso), acotada; una negociación por semana y max_comisiones a la vez; cada comisión da su efecto «semanal» o suma «prob_bloqueo» a tus votaciones. mesa: negociación con el gobierno, hasta max_por_periodo veces y con semanas_entre de separación; si fracasa aplica «mal». criticar: una vez por semana; con la probabilidad «riesgo» (multiplicada si la aprobación del gobierno rival pasa de rival_fuerte) sale mal. bancada: una vez por semana. Cifras ilustrativas.",
+    "posturas": [
+      {
+        "id": "dura",
+        "nombre": "Oposición dura",
+        "descripcion": "Fiscalizas y golpeas: desgastas más al gobierno, pero negociar te rinde menos.",
+        "mult": {
+          "rival": 1.4,
+          "capital": 0.7
+        }
+      },
+      {
+        "id": "dialogante",
+        "nombre": "Oposición dialogante",
+        "descripcion": "Negocias y acuerdas: ganas más capital, pero desgastas menos al gobierno.",
+        "mult": {
+          "capital": 1.4,
+          "rival": 0.6
+        }
+      },
+      {
+        "id": "propositiva",
+        "nombre": "Oposición propositiva",
+        "descripcion": "Muestras programa: tu aprobación y tu cohesión rinden más; el capital y el desgaste, algo menos.",
+        "mult": {
+          "aprobacion": 1.25,
+          "cohesion": 1.25,
+          "capital": 0.85,
+          "rival": 0.85
+        }
+      }
+    ],
+    "costo_cambio_postura": 3.0,
+    "semanas_para_elegir_duracion": 2,
+    "duraciones": {
+      "corta": {
+        "nombre": "Oposición breve",
+        "semanas": 26
+      },
+      "larga": {
+        "nombre": "Oposición larga",
+        "semanas": 52
+      }
+    },
+    "negociacion": {
+      "base": 0.3,
+      "peso_bloqueo": 0.6,
+      "min": 0.15,
+      "max": 0.85
+    },
+    "max_comisiones": 2,
+    "costo_comision": 2.0,
+    "comisiones": [
+      {
+        "id": "hacienda",
+        "nombre": "Comisión de Hacienda",
+        "descripcion": "Cada semana ganas algo de capital político.",
+        "semanal": [
+          {
+            "ind": "capital",
+            "delta": 0.3
+          }
+        ]
+      },
+      {
+        "id": "constitucion",
+        "nombre": "Comisión de Constitución",
+        "descripcion": "Tus posturas prosperan más en las votaciones del gobierno.",
+        "prob_bloqueo": 0.06
+      },
+      {
+        "id": "seguridad",
+        "nombre": "Comisión de Seguridad",
+        "descripcion": "Cada semana desgastas un poco al gobierno.",
+        "semanal": [
+          {
+            "ind": "rival",
+            "delta": -0.2
+          }
+        ]
+      },
+      {
+        "id": "educacion",
+        "nombre": "Comisión de Educación",
+        "descripcion": "Cada semana ganas algo de aprobación.",
+        "semanal": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.1
+          }
+        ]
+      },
+      {
+        "id": "salud",
+        "nombre": "Comisión de Salud",
+        "descripcion": "Cada semana ganas algo de aprobación.",
+        "semanal": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.1
+          }
+        ]
+      },
+      {
+        "id": "trabajo",
+        "nombre": "Comisión de Trabajo",
+        "descripcion": "Cada semana tu partido se ordena un poco.",
+        "semanal": [
+          {
+            "ind": "cohesion",
+            "delta": 0.2
+          }
+        ]
+      }
+    ],
+    "mesa": {
+      "max_por_periodo": 4,
+      "semanas_entre": 4,
+      "mal": [
+        {
+          "ind": "capital",
+          "delta": -1.0
+        },
+        {
+          "ind": "cohesion",
+          "delta": -1.0
+        }
+      ],
+      "opciones": [
+        {
+          "id": "apoyo_condicionado",
+          "nombre": "Apoyar una ley a cambio de una concesión",
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 3.0
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 0.5
+            },
+            {
+              "ind": "rival",
+              "delta": 1.0
+            },
+            {
+              "ind": "cohesion",
+              "delta": -1.0
+            }
+          ]
+        },
+        {
+          "id": "proyecto_propio",
+          "nombre": "Pedir que tramiten un proyecto tuyo",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1.0
+            },
+            {
+              "ind": "cohesion",
+              "delta": 1.0
+            },
+            {
+              "ind": "capital",
+              "delta": -1.0
+            },
+            {
+              "ind": "rival",
+              "delta": 0.5
+            }
+          ]
+        },
+        {
+          "id": "levantarse",
+          "nombre": "Levantarte de la mesa con ruido",
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": 2.0
+            },
+            {
+              "ind": "rival",
+              "delta": -1.0
+            },
+            {
+              "ind": "capital",
+              "delta": -1.0
+            }
+          ]
+        }
+      ]
+    },
+    "criticar": {
+      "rival_fuerte": 50.0,
+      "mult_riesgo_rival_fuerte": 2.0,
+      "temas": [
+        {
+          "id": "economia",
+          "nombre": "Criticar el manejo de la economía",
+          "riesgo": 0.15,
+          "efectos": [
+            {
+              "ind": "rival",
+              "delta": -1.0
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 0.3
+            }
+          ],
+          "mal": [
+            {
+              "ind": "aprobacion",
+              "delta": -0.5
+            }
+          ]
+        },
+        {
+          "id": "seguridad",
+          "nombre": "Criticar la seguridad",
+          "riesgo": 0.2,
+          "efectos": [
+            {
+              "ind": "rival",
+              "delta": -1.2
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 0.2
+            }
+          ],
+          "mal": [
+            {
+              "ind": "aprobacion",
+              "delta": -0.5
+            },
+            {
+              "ind": "cohesion",
+              "delta": -0.5
+            }
+          ]
+        },
+        {
+          "id": "probidad",
+          "nombre": "Denunciar faltas a la probidad",
+          "riesgo": 0.3,
+          "efectos": [
+            {
+              "ind": "rival",
+              "delta": -1.6
+            },
+            {
+              "ind": "capital",
+              "delta": -0.5
+            }
+          ],
+          "mal": [
+            {
+              "ind": "aprobacion",
+              "delta": -0.8
+            },
+            {
+              "ind": "capital",
+              "delta": -1.0
+            }
+          ]
+        }
+      ]
+    },
+    "bancada": [
+      {
+        "id": "ordenar",
+        "nombre": "Ordenar a tu bancada",
+        "descripcion": "Reunión de comité: alineas los votos.",
+        "costo_capital": 2.0,
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 3.0
+          }
+        ]
+      },
+      {
+        "id": "libertad",
+        "nombre": "Dar libertad de acción",
+        "descripcion": "Cada parlamentario decide: ganas capital, pierdes orden.",
+        "costo_capital": 0.0,
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2.0
+          }
+        ]
+      }
+    ]
+  },
   "redes": {
     "nota": "§CR (2-dic-2026, pedido del usuario: «agregar redes sociales interativas»). Muro semanal de publicaciones FICTICIAS: autores, usuarios y textos inventados; no representan a personas ni cuentas reales. Cada semana se eligen `publicaciones_por_semana` plantillas que cumplen su condición `cuando` (etapas, un indicador bajo o alto según la foto del inicio de la semana, o que haya un evento de pantalla completa: {evento} se reemplaza por su título) con un autor de uno de los tipos de la plantilla. El jugador puede hacer `max_interacciones_semana` interacciones por semana: responder a una publicación (respuestas: el efecto depende del tono de la publicación) o publicar algo propio (publicar). Con probabilidad `riesgo` sale mal y se aplica `mal` en vez del efecto. indicadores_foto: los que mira el muro. Cifras ilustrativas, pequeñas a propósito.",
     "activo": true,
