@@ -10,6 +10,8 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 - `tools/informe_partida.gd -- 7 humano normal`: 208 semanas sin errores; aprobación de 43 a 27, caja fiscal de 80 a 19, cohesión de 94 a 65. La caja fiscal baja durante todo el mandato (ver B2).
 - No se corrió la suite completa en esta línea base (la corre el CI en cada PR).
 
+> **Cierre del 2-dic-2026:** el resumen de lo hecho, lo no verificado y lo que queda está en `docs/ENTREGA_FINAL.md`.
+
 ## A. Pendientes registrados que no dependen del dueño
 | # | Qué | Dónde | Estado | Fecha |
 |---|---|---|---|---|
@@ -17,15 +19,15 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 | A2 | V3: el gobernador de cada región mueve el riesgo de sus obras (±4) | `sim/motor_obras.gd`, `data/leyes.json › intermedias`, `tests/test_gobernadores_obras.gd` | Hecho (#42, con revisión independiente) | 1-dic |
 | A3 | PR-24: la relación con los actores se ve durante la partida (las consecuencias ya existían en el motor: renuncia, ministro estrella, lealtad, balas) | `game/pantallas/panel_gestion.gd`, `tests/test_relaciones_visibles.gd` | Hecho (#43) | 1-dic |
 | A4 | Razones de rechazo: todas dicen qué hacer | `game/componentes/razones.gd`, `tests/test_razones.gd` | Hecho (#39) | 1-dic |
-| A5 | Audiencia por ronda en debates y entrevistas (hoy sin efecto) | `data/eventos.json`, `sim/motor_eventos.gd` | Pendiente | 1-dic |
+| A5 | Audiencia por ronda en debates y entrevistas (hoy sin efecto) | `data/eventos.json`, `sim/motor_eventos.gd` | Sin hacer: decisión de diseño o de balance; ver `docs/ENTREGA_FINAL.md` §4 | 1-dic |
 | A6 | Más eventos por familia: 12 decisiones nuevas (social, comisiones, instituciones, medios, economía) | `data/eventos.json`, `tests/test_eventos_diciembre.gd`, `docs/DECISIONES.md` §CI | Hecho (#46) #46 (revisión independiente hecha y corregida; CI en curso) | 1-dic |
-| A7 | PR-17: reglas finas de las balas (materias vedadas del DFL, plebiscito que puede salir mal) | `sim/motor_balas.gd` | Pendiente: revisar qué quedó sin hacer tras D21 | 1-dic |
-| A8 | PR-05: que «Máxima eficacia» tenga un costo | `sim/motor_gabinete.gd` | Pendiente (decisión de balance; medir antes) | 1-dic |
+| A7 | PR-17: reglas finas de las balas (materias vedadas del DFL, plebiscito que puede salir mal) | `sim/motor_balas.gd` | Sin hacer: decisión de diseño o de balance; ver `docs/ENTREGA_FINAL.md` §4 | 1-dic |
+| A8 | PR-05: que «Máxima eficacia» tenga un costo | `sim/motor_gabinete.gd` | Sin hacer: decisión de diseño o de balance; ver `docs/ENTREGA_FINAL.md` §4 | 1-dic |
 | A9 | Monetización: video voluntario con recompensa (+0,3 de aprobación, con topes), apagado hasta tener proveedor | `sim/motor_recompensa.gd`, `data/leyes.json › recompensa_video`, `tests/test_recompensa_video.gd` | Motor hecho (§CK, #58), apagado; falta el botón y el puente con un proveedor real de anuncios (decisión del dueño) | 1-dic |
 | A10 | Indicadores económicos (13) e informe económico trimestral al estilo de un banco central, que no está siempre a la vista | `sim/motor_economia.gd`, `game/componentes/informe_economico.gd`, `tests/test_economia.gd` | Hecho (§CL) | 1-dic |
 | A11 | Noticiero de la semana: cortina animada de «última hora» con titulares y cinta | `game/componentes/noticiero.gd`, `tests/test_noticiero.gd` | Hecho (§CM) | 1-dic |
 | A12 | Juego sin fin: elecciones de mitad de mandato en cada gobierno de la carrera | `sim/motor_intermedias.gd`, `tests/test_intermedias_carrera.gd` | Hecho (§CN) | 1-dic |
-| A13 | Juego sin fin: más eventos sin fecha para los gobiernos tardíos (hoy unos 115 distintos frente a 170 del primero) e incentivo de carrera larga | `data/eventos.json` | Eventos: en PR (§DB, 24 eventos nuevos). El incentivo de carrera larga quedó cubierto por el legado acumulado (§CQ) | 1-dic |
+| A13 | Juego sin fin: más eventos sin fecha para los gobiernos tardíos (hoy unos 115 distintos frente a 170 del primero) e incentivo de carrera larga | `data/eventos.json` | Hecho (§DB, #86: 24 eventos nuevos). El incentivo de carrera larga quedó cubierto por el legado acumulado (§CQ) | 1-dic |
 | A14 | Lista de la auditoría de mecánicas a medio hacer: 16 eventos regionales, eventos de leyes reales pobres, fechas de `evt_elecciones_a2/a4` y `evt_presupuesto_a4`, exigencias de la coalición para más ministerios, cartas para ministerios con pocas, tutorial de mecánicas tardías, duplicados y campos sin uso, `data/version.json` | `data/` | Pendiente (un PR de datos agrupado) | 1-dic |
 | A15 | Legado acumulado de la carrera (tramos por gobierno, bono en la campaña siguiente, nivel) | `sim/legado_carrera.gd`, `tests/test_legado_carrera.gd` | Hecho (§CQ) | 2-dic |
 | A16 | Oposición activa: postura, duración, comisiones, mesa con el gobierno, crítica y bancada | `sim/motor_oposicion.gd`, `game/componentes/panel_oposicion.gd`, `tests/test_oposicion_activa.gd` | Hecho (§CS) | 2-dic |
