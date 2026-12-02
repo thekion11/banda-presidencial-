@@ -5,12 +5,10 @@ Uso: python3 tools/validate_data.py   (código 0 = OK)
 Si 'jsonschema' está instalado, además valida contra data/schemas/*.schema.json.
 """
 from datetime import date, timedelta
-import json
-import math
-import os
-import re
+import json, math, os, re
 from pathlib import Path
 import sys
+import validar_mundo
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_GAME = Path(__file__).resolve().parents[1] / "game" / "arte" / "cartas"
@@ -367,6 +365,7 @@ def main() -> int:
     for n, d in datos.items():
         validar_schema(f"{n}.json", d)
     ids_fuentes = validar_fuentes(datos["fuentes"])
+    validar_mundo.validar(cargar_json("mundo.json"), ids_fuentes, datos["leyes"], validar_schema)
     tipos = validar_leyes(datos["leyes"], ids_fuentes)
     props = unicos(datos["propuestas"], "propuestas")
     reales = json.loads((DATA_DIR / "cartas_reales.json").read_text(encoding="utf-8"))

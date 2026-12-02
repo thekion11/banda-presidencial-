@@ -106,6 +106,10 @@
 - `static vista(estado: EstadoSimulacion, leyes: Dictionary) -> Dictionary` — Solo lectura para la interfaz: {activa, semana, semanas_restantes, intensidad, termina_ahora}. termina_ahora = es la primera semana sin luna de miel («Se acabó la luna de miel»).
 - `static amanecer(estado: EstadoSimulacion, leyes: Dictionary) -> void` — Deja constancia en el registro de acciones del inicio y del fin de la luna de miel (solo gobierno).
 
+## `ModulosExtra` (`sim/modulos_extra.gd`)
+
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
+
 ## `MotorAgenda` (`sim/motor_agenda.gd`)
 
 - `urgencia(id: String) -> Dictionary` — Definición de una urgencia (simple, suma, inmediata); {} si no existe.
@@ -300,6 +304,18 @@
 - `ajustar_sector(sector: String, direccion: int) -> Dictionary` — Movimiento interno: sube o baja el énfasis de un sector (dirección ±1); devuelve {ok, razon}.
 - `reducir_errores() -> Dictionary` — Movimiento interno: baja el riesgo de ejecución; devuelve {ok, razon}.
 - `acelerar_proyecto(idx: int) -> Dictionary` — Movimiento interno: adelanta la obra en curso indicada; devuelve {ok, razon}.
+
+## `MotorMundo` (`sim/motor_mundo.gd`)
+
+- `pais(iso: String) -> Dictionary` — Ficha del catálogo ({iso, nombre, continente, subregion, grupo_onu}) o {} si no existe.
+- `relacion(iso: String) -> float` — Relación de Chile con el país (0 a 100, ilustrativa): la inicial, más los eventos con vecinos ya ocurridos, más lo ganado o perdido en visitas.
+- `tramo(valor: float) -> String` — Texto del tramo de relación («Aliado cercano», «Relación fría»…).
+- `paises(continente: String = "") -> Array[Dictionary]` — Todos los países menos Chile (o los de un continente), con su relación: [{iso, nombre, continente, subregion, grupo_onu, relacion}].
+- `prob_exito(iso: String, objetivo: String) -> float` — Probabilidad de que la visita cumpla su objetivo: sube con la relación. 0 si el país o el objetivo no existen.
+- `semanas_para_visita() -> int` — Semanas que faltan para poder hacer otra visita de Estado (0 = ya se puede).
+- `verificar_visita(iso: String, objetivo: String) -> Dictionary` — ¿Se puede hacer esta visita ahora? {ok, costo, costo_capital, prob} o {ok:false, razon}.
+- `visitar(iso: String, objetivo: String) -> Dictionary` — Visita de Estado: gasta movimientos y capital; según la relación cumple o no su objetivo, aplica sus efectos y mueve la relación.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo mundo.
 
 ## `MotorObras` (`sim/motor_obras.gd`)
 

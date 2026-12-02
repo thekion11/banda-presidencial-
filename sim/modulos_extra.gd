@@ -4,7 +4,15 @@ extends RefCounted
 ## líneas. Cada uno guarda una referencia débil al motor y su estado va en estado.extra[<clave>].
 
 var campana: MotorCampana
+var mundo: MotorMundo
 
 
 func _init(p_motor: MotorTurno) -> void:
 	campana = MotorCampana.new(p_motor)
+	mundo = MotorMundo.new(p_motor)
+
+
+func reproducir(ent: Dictionary) -> void:
+	## Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
+	if String(ent["modulo"]) == "mundo":
+		mundo.reproducir(ent)

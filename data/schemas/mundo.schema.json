@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "nota",
+    "fuentes",
+    "paises"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "nota": {
+      "type": "string"
+    },
+    "fuentes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "paises": {
+      "type": "array",
+      "minItems": 193,
+      "maxItems": 193,
+      "items": {
+        "type": "object",
+        "required": [
+          "iso",
+          "nombre",
+          "continente",
+          "subregion",
+          "grupo_onu"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "iso": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "nombre": {
+            "type": "string",
+            "minLength": 2
+          },
+          "continente": {
+            "enum": [
+              "América",
+              "Europa",
+              "África",
+              "Asia",
+              "Oceanía"
+            ]
+          },
+          "subregion": {
+            "type": "string",
+            "minLength": 3
+          },
+          "grupo_onu": {
+            "enum": [
+              "GRULAC",
+              "África",
+              "Asia-Pacífico",
+              "Europa Oriental",
+              "Europa Occidental y otros"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
