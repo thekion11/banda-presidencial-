@@ -201,4 +201,5 @@ func _correr() -> void:
 		print("AVISO: los nodos crecieron más de 25 % desde la semana 3: posible fuga")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(main.RUTA_GUARDADO))
-	quit()
+	var fuga := nodos0 > 0 and nodos_fin > nodos0 * 1.25  # nodos que crecen más de 25 %: fuga
+	quit(1 if (not _fallos.is_empty() or fuga) else 0)  # sale con error si alguna pantalla desborda, un botón es chico o hay fuga de nodos (ahora lo corre el CI)
