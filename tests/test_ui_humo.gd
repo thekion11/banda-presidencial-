@@ -218,7 +218,7 @@ func _tutorial(dia: Node, idx: int) -> void:
 			if paso == 0:
 				rect_sig = b.get_global_rect()
 			_check(b.get_global_rect() == rect_sig, "el botón principal del tutorial debe quedar en el mismo sitio (paso %d)" % (paso + 1))
-			_check(_textos(t).contains("PASO %d DE 5" % (paso + 1)), "el tutorial debe indicar el paso %d de 5" % (paso + 1))
+			_check(_textos(t).contains("PASO %d DE %d" % [paso + 1, Tutorial.PASOS.size()]), "el tutorial debe indicar el paso %d de %d" % [paso + 1, Tutorial.PASOS.size()])
 			_check(t._marco.visible and t._marco.size.x > 20.0, "el paso %d debe resaltar su elemento" % (paso + 1))
 			b.pressed.emit()
 			await process_frame
