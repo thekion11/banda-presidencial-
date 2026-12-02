@@ -39,7 +39,10 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var b_camp := Tema.boton("Campaña", Tema.PANEL, Tema.TEXTO, 13, 44)
 	b_camp.name = "BotonCampana"
 	b_camp.visible = motor.estado.etapa == "campana"
-	for b in [b_chile, b_cont, b_redes, b_camp]:
+	var b_mundo := Tema.boton("Mundo", Tema.PANEL, Tema.TEXTO, 13, 44)  # §CX: en campaña su lugar lo ocupa «Campaña»
+	b_mundo.name = "BotonMundo"
+	b_mundo.visible = not b_camp.visible
+	for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(b)
 	var cont := MapaContinente.new()
@@ -60,13 +63,16 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	redes.visible = false
 	var camp := PanelCampana.crear(motor, regiones, al_cambiar) if b_camp.visible else Control.new()
 	camp.visible = false
-	var botones := [b_chile, b_cont, b_redes, b_camp]
-	var mostrar := func(vista: int) -> void:  # 0 Chile, 1 Continente, 2 Redes, 3 Campaña
+	var mundo := PanelMundo.crear(motor, al_cambiar) if b_mundo.visible else Control.new()
+	mundo.visible = false
+	var botones := [b_chile, b_cont, b_redes, b_camp, b_mundo]
+	var mostrar := func(vista: int) -> void:  # 0 Chile, 1 Continente, 2 Redes, 3 Campaña, 4 Mundo
 		pn.visible = vista == 0
 		cont.visible = vista == 1
 		info.visible = vista == 1
 		redes.visible = vista == 2
 		camp.visible = vista == 3
+		mundo.visible = vista == 4
 		for k in range(botones.size()):
 			botones[k].add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if k == vista else Tema.PANEL, 14))
 			botones[k].add_theme_color_override("font_color", Tema.TINTA if k == vista else Tema.TEXTO)
@@ -74,12 +80,14 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	b_cont.pressed.connect(mostrar.bind(1))
 	b_redes.pressed.connect(mostrar.bind(2))
 	b_camp.pressed.connect(mostrar.bind(3))
+	b_mundo.pressed.connect(mostrar.bind(4))
 	caja.add_child(fila)
 	caja.add_child(pn)
 	caja.add_child(cont)
 	caja.add_child(info)
 	caja.add_child(redes)
 	caja.add_child(camp)
+	caja.add_child(mundo)
 	return caja
 
 

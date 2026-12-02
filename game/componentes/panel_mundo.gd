@@ -1,0 +1,119 @@
+class_name PanelMundo
+extends RefCounted
+## El mundo (docs/DECISIONES.md §CX): los 193 Estados Miembros de la ONU por continente, con la relación de cada uno con Chile, y las visitas
+## de Estado como misiones con objetivo. Vive en el panel «Nación» (vista «Mundo»). Solo presentación: todo lo decide MotorMundo.
+
+const CONTINENTES := ["América", "Europa", "Asia", "África", "Oceanía"]
+
+
+static func color_relacion(v: float) -> Color:
+	return Tema.bien() if v >= 55.0 else (Tema.ORO if v >= 40.0 else Tema.mal())
+
+
+static func texto_cupo(motor: MotorTurno) -> String:
+	if motor.estado.etapa != "gobierno":
+		return "Las visitas de Estado se hacen desde el gobierno. Aquí puedes ver la relación de Chile con cada país."
+	var s := motor.mod.mundo.semanas_para_visita()
+	var v: Dictionary = motor.catalogo_leyes["mundo"]["visita"]
+	return "Puedes hacer una visita de Estado: cuesta %s y %s de capital. Elige un país." % [Tema.cuantos(int(v["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(v["costo_capital"]))] if s == 0 else "Próxima visita de Estado en %s." % Tema.cuantos(s, "semana", "semanas")
+
+
+static func texto_resultado(r: Dictionary) -> String:
+	if not bool(r.get("ok", false)):
+		return Razones.texto(r)
+	return "%s %s · relación %d/100." % [String(r["texto"]), PanelRedes.texto_efectos(r["efectos"]), roundi(float(r["relacion"]))]
+
+
+static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
+	var col := FilasUI.col(8)
+	col.name = "PanelMundo"
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sc := FilasUI.scroll(col)
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_armar(col, motor, al_cambiar, {"continente": "América", "pais": ""})
+	return sc
+
+
+static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, sel: Dictionary) -> void:
+	for h in col.get_children():
+		col.remove_child(h)
+		h.queue_free()
+	var rearmar := func() -> void: _armar(col, motor, al_cambiar, sel)
+	var cupo := Tema.etiqueta(texto_cupo(motor), 12, Tema.ORO if motor.estado.etapa == "gobierno" and motor.mod.mundo.semanas_para_visita() == 0 else Tema.TEXTO_SUAVE, false, 600)
+	cupo.name = "Cupo"
+	col.add_child(cupo)
+	if String(sel["pais"]) != "":
+		_ficha(col, motor, al_cambiar, sel, rearmar)
+		return
+	var chips := HFlowContainer.new()
+	chips.add_theme_constant_override("h_separation", 6)
+	chips.add_theme_constant_override("v_separation", 6)
+	for c in CONTINENTES:
+		var elegido: bool = String(sel["continente"]) == String(c)
+		var b := Tema.boton(c, Tema.ORO if elegido else Tema.PANEL, Tema.TINTA if elegido else Tema.TEXTO, 12, 44)
+		b.set_meta("continente", c)
+		b.pressed.connect(func() -> void:
+			sel["continente"] = c
+			rearmar.call())
+		chips.add_child(b)
+	col.add_child(chips)
+	var lista := motor.mod.mundo.paises(String(sel["continente"]))
+	col.add_child(Tema.etiqueta("%s · %s" % [String(sel["continente"]), Tema.cuantos(lista.size(), "país", "países")], 11, Tema.TEXTO_SUAVE))
+	for p in lista:
+		var rel := float(p["relacion"])
+		var b := FilasUI.fila_boton([[String(p["nombre"]), 13, Tema.TEXTO, true], ["%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], Color("#0F3150"), 52.0)
+		b.set_meta("pais", String(p["iso"]))
+		var cifra := Tema.etiqueta_corta("%d" % roundi(rel), 15, color_relacion(rel), true)
+		cifra.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+		cifra.offset_left = -44.0
+		cifra.offset_right = -12.0
+		cifra.offset_top = -10.0
+		cifra.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		cifra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(cifra)
+		b.pressed.connect(func() -> void:
+			sel["pais"] = String(p["iso"])
+			rearmar.call())
+		col.add_child(b)
+	col.add_child(FilasUI.nota("Países y grupos: Naciones Unidas. La relación con Chile (0 a 100) es una cifra ilustrativa del juego."))
+
+
+static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, sel: Dictionary, rearmar: Callable) -> void:
+	var mundo := motor.mod.mundo
+	var iso := String(sel["pais"])
+	var p := mundo.pais(iso)
+	var rel := mundo.relacion(iso)
+	var volver := Tema.boton("Volver a la lista", Tema.PANEL, Tema.TEXTO, 12, 44)
+	volver.name = "VolverLista"
+	volver.pressed.connect(func() -> void:
+		sel["pais"] = ""
+		rearmar.call())
+	col.add_child(volver)
+	var cuerpo := FilasUI.col(6)
+	cuerpo.add_child(Tema.etiqueta(String(p["nombre"]), 18, Tema.TEXTO, true))
+	cuerpo.add_child(Tema.etiqueta("%s · %s · grupo de la ONU: %s" % [String(p["continente"]), String(p["subregion"]), String(p["grupo_onu"]).replace("GRULAC", "América Latina y el Caribe")], 11, Tema.TEXTO_SUAVE))
+	var barra := FilasUI.chip_barra(rel, color_relacion(rel))
+	cuerpo.add_child(barra)
+	var estado := Tema.etiqueta("Relación con Chile: %d/100 · %s" % [roundi(rel), mundo.tramo(rel)], 13, color_relacion(rel), false, 600)
+	estado.name = "RelacionPais"
+	cuerpo.add_child(estado)
+	col.add_child(FilasUI.tarjeta(cuerpo))
+	if motor.estado.etapa != "gobierno":
+		return
+	col.add_child(FilasUI.titulo("Visita de Estado"))
+	for o in motor.catalogo_leyes["mundo"]["visita"]["objetivos"]:
+		var v := mundo.verificar_visita(iso, String(o["id"]))
+		var b := Tema.boton("%s · %d %% de éxito\n%s %s" % [String(o["nombre"]), roundi(100.0 * mundo.prob_exito(iso, String(o["id"]))), String(o["descripcion"]), PanelRedes.texto_efectos(o["exito"])], Color("#0F3150"), Tema.TEXTO, 12, 64)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.set_meta("objetivo", String(o["id"]))
+		b.disabled = not bool(v["ok"])
+		b.pressed.connect(func() -> void:
+			var r := mundo.visitar(iso, String(o["id"]))
+			Feedback.sonar("decision")
+			if al_cambiar.is_valid():
+				al_cambiar.call(texto_resultado(r))
+			rearmar.call())
+		col.add_child(b)
+	var primero := mundo.verificar_visita(iso, String(motor.catalogo_leyes["mundo"]["visita"]["objetivos"][0]["id"]))
+	if not bool(primero["ok"]):
+		col.add_child(Tema.etiqueta(Razones.texto(primero), 11, Tema.TEXTO_SUAVE))

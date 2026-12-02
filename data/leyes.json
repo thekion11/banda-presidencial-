@@ -545,6 +545,153 @@
       }
     ]
   },
+  "mundo": {
+    "nota": "§CX (2-dic-2026, pedido del usuario: «poder ver todos los demas paises, visitas de estado como misiones»). Relaciones de Chile con los 193 Estados Miembros de la ONU (catálogo real en data/mundo.json) y visitas de Estado. TODAS las cifras de relación son ILUSTRATIVAS del juego, de 0 a 100: relacion_base_grupo según el grupo regional de la ONU y relaciones_iniciales para algunos países (las de los vecinos son las mismas de data/vecinos.json). visita: solo en gobierno, cuesta movimientos y capital, con semanas_entre_visitas de espera; la probabilidad de éxito de cada objetivo es exito_base + exito_por_relacion × (relación − relacion_neutral), entre exito_min y exito_max; con éxito aplica «exito» y suma relacion_exito a la relación; si falla aplica «fracaso» y suma relacion_fracaso.",
+    "relacion_base_grupo": {
+      "GRULAC": 58,
+      "Europa Occidental y otros": 60,
+      "Asia-Pacífico": 52,
+      "África": 50,
+      "Europa Oriental": 50
+    },
+    "relacion_neutral": 50,
+    "relaciones_iniciales": {
+      "ARG": 62,
+      "BOL": 38,
+      "PER": 55,
+      "BRA": 66,
+      "URY": 74,
+      "PRY": 58,
+      "COL": 64,
+      "ECU": 60,
+      "VEN": 30,
+      "GUY": 50,
+      "SUR": 48,
+      "USA": 63,
+      "CHN": 59,
+      "ESP": 70,
+      "DEU": 68,
+      "FRA": 68,
+      "ITA": 66,
+      "GBR": 66,
+      "JPN": 66,
+      "KOR": 64,
+      "CAN": 68,
+      "MEX": 66,
+      "AUS": 64,
+      "NZL": 66,
+      "IND": 56,
+      "RUS": 42
+    },
+    "tramos_relacion": [
+      {
+        "desde": 70,
+        "texto": "Aliado cercano"
+      },
+      {
+        "desde": 55,
+        "texto": "Buena relación"
+      },
+      {
+        "desde": 40,
+        "texto": "Relación correcta"
+      },
+      {
+        "desde": 25,
+        "texto": "Relación fría"
+      },
+      {
+        "desde": 0,
+        "texto": "Relación tensa"
+      }
+    ],
+    "visita": {
+      "costo_movimientos": 2,
+      "costo_capital": 2.0,
+      "semanas_entre_visitas": 4,
+      "exito_min": 0.15,
+      "exito_max": 0.9,
+      "objetivos": [
+        {
+          "id": "comercio",
+          "nombre": "Abrir mercados",
+          "descripcion": "Una gira con empresas para vender más y atraer inversión.",
+          "exito_base": 0.5,
+          "exito_por_relacion": 0.012,
+          "exito": [
+            {
+              "ind": "fiscal",
+              "delta": 2.0
+            },
+            {
+              "ind": "capital",
+              "delta": 1.0
+            }
+          ],
+          "fracaso": [
+            {
+              "ind": "capital",
+              "delta": -1.0
+            }
+          ],
+          "relacion_exito": 6,
+          "relacion_fracaso": 1,
+          "texto_exito": "La visita a {pais} cerró con anuncios de comercio e inversión.",
+          "texto_fracaso": "La visita a {pais} terminó sin anuncios: las conversaciones siguen."
+        },
+        {
+          "id": "cooperacion",
+          "nombre": "Acuerdo de cooperación",
+          "descripcion": "Un acuerdo en ciencia, energía o seguridad que ayuda a ejecutar mejor en casa.",
+          "exito_base": 0.55,
+          "exito_por_relacion": 0.012,
+          "exito": [
+            {
+              "ind": "riesgo_ejecucion",
+              "delta": -2.0
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 0.5
+            }
+          ],
+          "fracaso": [
+            {
+              "ind": "capital",
+              "delta": -1.0
+            }
+          ],
+          "relacion_exito": 8,
+          "relacion_fracaso": 1,
+          "texto_exito": "Chile y {pais} firmaron un acuerdo de cooperación.",
+          "texto_fracaso": "El acuerdo con {pais} quedó para más adelante."
+        },
+        {
+          "id": "gesto",
+          "nombre": "Gesto político",
+          "descripcion": "Una visita para acercar posiciones: casi siempre mejora la relación, sin anuncios.",
+          "exito_base": 0.8,
+          "exito_por_relacion": 0.006,
+          "exito": [
+            {
+              "ind": "cohesion",
+              "delta": 0.5
+            }
+          ],
+          "fracaso": [
+            {
+              "ind": "aprobacion",
+              "delta": -0.3
+            }
+          ],
+          "relacion_exito": 12,
+          "relacion_fracaso": -2,
+          "texto_exito": "La visita a {pais} acercó a los dos gobiernos.",
+          "texto_fracaso": "La visita a {pais} dejó una polémica y pocas fotos."
+        }
+      ]
+    }
+  },
   "oposicion_activa": {
     "nota": "§CS (2-dic-2026, pedido del usuario: «negociar leyes, interacion con el gobierno,controlar tu bancada negociar comisiones. poder crticar el gobierno» y «todas»). Oposición activa. posturas: mult multiplica, por indicador, los efectos de tus cartas de categoría «oposicion»; cambiar de postura cuesta costo_cambio_postura de capital (la primera elección es gratis). duraciones: semanas del periodo de oposición, a elegir en las primeras semanas_para_elegir_duracion semanas (sin elegir vale oposicion.semanas). comisiones: negociar la presidencia de una cuesta costo_comision de capital y resulta con probabilidad negociacion.base + peso_bloqueo × (probabilidad de que tu postura prospere en el Congreso), acotada; una negociación por semana y max_comisiones a la vez; cada comisión da su efecto «semanal» o suma «prob_bloqueo» a tus votaciones. mesa: negociación con el gobierno, hasta max_por_periodo veces y con semanas_entre de separación; si fracasa aplica «mal». criticar: una vez por semana; con la probabilidad «riesgo» (multiplicada si la aprobación del gobierno rival pasa de rival_fuerte) sale mal. bancada: una vez por semana. Cifras ilustrativas.",
     "posturas": [

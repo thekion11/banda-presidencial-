@@ -1288,5 +1288,8 @@
     "vigencia_dias": 365,
     "es_ilustrativa": false,
     "verificado_contra_texto": false
-  }
+  },
+  {"id": "onu_estados_miembros", "institucion": "Naciones Unidas", "titulo": "Estados Miembros de las Naciones Unidas (193)", "url": "https://www.un.org/es/about-us/member-states", "fecha_corte": "2026-12-02", "vigencia_dias": 365, "es_ilustrativa": false},
+  {"id": "onu_m49", "institucion": "División de Estadística de las Naciones Unidas", "titulo": "Códigos uniformes de país o de zona para uso estadístico (M49): regiones, subregiones y códigos ISO alfa-3", "url": "https://unstats.un.org/unsd/methodology/m49/overview/", "fecha_corte": "2026-12-02", "vigencia_dias": 365, "es_ilustrativa": false},
+  {"id": "onu_grupos_regionales", "institucion": "Naciones Unidas, Departamento de la Asamblea General y de Gestión de Conferencias", "titulo": "Grupos regionales de los Estados Miembros", "url": "https://www.un.org/dgacm/es/content/regional-groups", "fecha_corte": "2026-12-02", "vigencia_dias": 365, "es_ilustrativa": false}
 ]

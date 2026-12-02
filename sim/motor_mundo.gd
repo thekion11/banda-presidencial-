@@ -1,0 +1,137 @@
+class_name MotorMundo
+extends RefCounted
+## El mundo (docs/DECISIONES.md §CX; pedido del usuario: «poder ver todos los demas paises, visitas de estado como misiones»). Relación de
+## Chile con cada Estado Miembro de la ONU (catálogo real en data/mundo.json; las cifras de relación son ilustrativas, de 0 a 100) y visitas
+## de Estado: una misión con un objetivo (abrir mercados, acuerdo de cooperación o gesto político) que puede resultar o no según la relación.
+## Cifras en data/leyes.json › mundo. Azar propio (semilla, semana, país y objetivo). Estado: estado.extra["mundo"] = {rel, ultima, visitas}.
+
+var catalogo: Dictionary = {}  # data/mundo.json (lo entrega Partida.armar)
+var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
+var _azar := RandomNumberGenerator.new()
+var _por_iso: Dictionary = {}
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func _cfg() -> Dictionary:
+	return m.catalogo_leyes["mundo"]
+
+
+func _st() -> Dictionary:
+	## Estado del mundo (solo lectura: se escribe al actuar).
+	return m.estado.extra.get("mundo", {"rel": {}, "ultima": -1000, "visitas": 0})
+
+
+func pais(iso: String) -> Dictionary:
+	## Ficha del catálogo ({iso, nombre, continente, subregion, grupo_onu}) o {} si no existe.
+	if _por_iso.is_empty():
+		for p in catalogo.get("paises", []):
+			_por_iso[String(p["iso"])] = p
+	return _por_iso.get(iso, {})
+
+
+func relacion(iso: String) -> float:
+	## Relación de Chile con el país (0 a 100, ilustrativa): la inicial, más los eventos con vecinos ya ocurridos, más lo ganado o perdido en visitas.
+	var p := pais(iso)
+	if p.is_empty():
+		return 0.0
+	var cfg := _cfg()
+	var base := float(cfg["relaciones_iniciales"].get(iso, cfg["relacion_base_grupo"][String(p["grupo_onu"])]))
+	return clampf(m.eventos.relacion_exterior(iso, base) + float(_st()["rel"].get(iso, 0.0)), 0.0, 100.0)
+
+
+func tramo(valor: float) -> String:
+	## Texto del tramo de relación («Aliado cercano», «Relación fría»…).
+	for t in _cfg()["tramos_relacion"]:
+		if valor >= float(t["desde"]):
+			return String(t["texto"])
+	return ""
+
+
+func paises(continente: String = "") -> Array[Dictionary]:
+	## Todos los países menos Chile (o los de un continente), con su relación: [{iso, nombre, continente, subregion, grupo_onu, relacion}].
+	var lista: Array[Dictionary] = []
+	for p in catalogo.get("paises", []):
+		if String(p["iso"]) != "CHL" and (continente == "" or String(p["continente"]) == continente):
+			var f: Dictionary = p.duplicate()
+			f["relacion"] = relacion(String(p["iso"]))
+			lista.append(f)
+	return lista
+
+
+func _objetivo(id: String) -> Dictionary:
+	for o in _cfg()["visita"]["objetivos"]:
+		if String(o["id"]) == id:
+			return o
+	return {}
+
+
+func prob_exito(iso: String, objetivo: String) -> float:
+	## Probabilidad de que la visita cumpla su objetivo: sube con la relación. 0 si el país o el objetivo no existen.
+	var o := _objetivo(objetivo)
+	if o.is_empty() or pais(iso).is_empty():
+		return 0.0
+	var v: Dictionary = _cfg()["visita"]
+	return clampf(float(o["exito_base"]) + float(o["exito_por_relacion"]) * (relacion(iso) - float(_cfg()["relacion_neutral"])), float(v["exito_min"]), float(v["exito_max"]))
+
+
+func semanas_para_visita() -> int:
+	## Semanas que faltan para poder hacer otra visita de Estado (0 = ya se puede).
+	return maxi(0, int(_cfg()["visita"]["semanas_entre_visitas"]) - (m.eventos.semana_abs() - int(_st()["ultima"])))
+
+
+func verificar_visita(iso: String, objetivo: String) -> Dictionary:
+	## ¿Se puede hacer esta visita ahora? {ok, costo, costo_capital, prob} o {ok:false, razon}.
+	var e := m.estado
+	var v: Dictionary = _cfg()["visita"]
+	if e.etapa != "gobierno":
+		return {"ok": false, "razon": "mundo_fuera_de_etapa"}
+	if iso == "CHL" or pais(iso).is_empty() or _objetivo(objetivo).is_empty():
+		return {"ok": false, "razon": "mundo_opcion_invalida"}
+	if semanas_para_visita() > 0:
+		return {"ok": false, "razon": "mundo_muy_pronto"}
+	if e.pa_actual < int(v["costo_movimientos"]):
+		return {"ok": false, "razon": "pa_insuficiente", "costo": int(v["costo_movimientos"])}
+	if e.ind("capital") < float(v["costo_capital"]):
+		return {"ok": false, "razon": "mundo_sin_capital"}
+	return {"ok": true, "costo": int(v["costo_movimientos"]), "costo_capital": float(v["costo_capital"]), "prob": prob_exito(iso, objetivo)}
+
+
+func visitar(iso: String, objetivo: String) -> Dictionary:
+	## Visita de Estado: gasta movimientos y capital; según la relación cumple o no su objetivo, aplica sus efectos y mueve la relación.
+	## Se registra en el guardado. {ok, exito, efectos, relacion, texto} o {ok:false, razon} sin cambiar nada.
+	var v := verificar_visita(iso, objetivo)
+	if not bool(v["ok"]):
+		return v
+	var e := m.estado
+	var o := _objetivo(objetivo)
+	e.registrar_entrada("ext", {"modulo": "mundo", "accion": "visita", "a": iso, "b": objetivo})
+	_azar.seed = Huella.fnv32("%d:%d:mundo:%s:%s" % [e.semilla, m.eventos.semana_abs(), iso, objetivo])
+	var exito := _azar.randf() < float(v["prob"])
+	e.pa_actual -= int(v["costo"])
+	m.fx.sumar_ind("capital", -float(v["costo_capital"]))
+	var st: Dictionary = _st().duplicate(true)
+	st["rel"][iso] = float(st["rel"].get(iso, 0.0)) + float(o["relacion_exito" if exito else "relacion_fracaso"])
+	st["ultima"] = m.eventos.semana_abs()
+	st["visitas"] = int(st["visitas"]) + 1
+	e.extra["mundo"] = st
+	var hechos: Array = []
+	for ef in o["exito" if exito else "fracaso"]:
+		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
+		if String(ef["ind"]) == "aprobacion":
+			e2["alcance"] = "nacional"
+		m.fx.aplicar_efecto(e2, 1.0, "")
+		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
+	e.registrar_accion("visita_estado", {"pais": iso, "objetivo": objetivo, "exito": exito})
+	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso)["nombre"]))}
+
+
+func reproducir(ent: Dictionary) -> void:
+	## Replay de una entrada «ext» del módulo mundo.
+	if String(ent["accion"]) == "visita":
+		visitar(String(ent["a"]), String(ent["b"]))
