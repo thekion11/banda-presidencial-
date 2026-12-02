@@ -770,3 +770,16 @@ Hallazgos de la auditoría de contenido de la sesión de escritorio. Cambios en 
 **Dónde:** al final de la pestaña «Congreso» (`game/componentes/panel_instituciones.gd`): instituciones por poder del Estado; al tocar una se abre su ficha con funciones y reformas. Motor `sim/motor_instituciones.gd` (`motor.mod.instituciones`), estado en `estado.extra["inst"]`, entrada genérica `ext` (sin cambio de versión del guardado). `data/instituciones.json` entra en la huella de datos.
 **De paso:** las esperas de visitas de Estado y de reformas se dan por cumplidas si el contador de semanas de la partida llegara a retroceder (defensa; no se observó).
 **Prueba:** `tests/test_instituciones.gd`; fuzz de acciones con reformas válidas e inválidas; `tools/validar_mundo.py › validar_instituciones`.
+
+## DA. Balance del gobierno: medición de los ajustes propuestos por la auditoría, sin cambio (2-dic-2026)
+**Qué se midió** (100 semillas por celda, partida completa, dificultad normal salvo que se diga): cómo termina cada partida según quién juega.
+| Jugador simulado | Termina el mandato | Cae en crisis | Pierde la elección | Aprobación final | Cohesión final |
+|---|---|---|---|---|---|
+| Casual («humano») | 79 | 10 | 11 | 29,1 | 80,7 |
+| Codicioso (solo cartas) | 90 | 9 | 1 | 27,4 | 93,2 |
+| Competente («completo»: asesores, coalición, delegación, movimientos internos) | 99 | 0 | 1 | 57,1 | 99,4 |
+En difícil el filtro es la elección: la pierden 78 de 100 casuales y 56 de 100 competentes; el que llega a gobernar casi no cae en crisis.
+**Ajustes probados y descartados:** (a) `delegacion.prob_fallo_base` 0,40 → 0,50, `coalicion.cohesion_por_aliado` 0,6 → 0,4 y `dinamica.penal_fiscal_critico` 0,6 → 1,0: la crisis del casual sube de 10 a 28 de 100 y la del codicioso de 9 a 34, y el competente sigue en 0 (aprobación final 51,1). (b) Lo mismo sin el castigo fiscal: casual 23, codicioso 23, competente 0 (aprobación 54,0).
+**Conclusión:** esas perillas globales castigan a quien menos domina el juego y casi no tocan a quien usa las mecánicas avanzadas, que es justo al revés de lo que se busca. **No se cambió ningún número.** Si se quiere endurecer la partida del jugador competente hay que hacerlo en lo que solo él usa (rendimientos decrecientes de asesores, coalición y movimientos internos, o un costo real para «Máxima eficacia», A8), con su propia medición; queda como decisión de diseño para el dueño.
+**Otra observación:** con el bot al azar gobernando, el puntaje mediano (2.064) supera al del codicioso (1.520): el puntaje premia el volumen de cartas jugadas más que el resultado. No se tocó.
+
