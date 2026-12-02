@@ -85,6 +85,7 @@ func _correr() -> void:
 	_check(main._pantalla is PantallaMenu and FileAccess.file_exists(main.RUTA_GUARDADO), "«Guardar y volver al menú» guarda y muestra el menú")
 	# Android: sin pausa; el primer Atrás avisa y el segundo vuelve al menú
 	Disposicion.escritorio = false
+	main.motor = Partida.crear(d, 20260415, partido)  # el menú soltó la partida anterior: se arma otra, como al continuar
 	main.mostrar_dia()
 	await _cuadros(4)
 	dia = main._pantalla
