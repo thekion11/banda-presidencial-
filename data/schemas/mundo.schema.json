@@ -112,7 +112,8 @@
               "asociado",
               "observador",
               "socio",
-              "no_miembro"
+              "no_miembro",
+              "en_adhesion"
             ]
           },
           "desde": {
