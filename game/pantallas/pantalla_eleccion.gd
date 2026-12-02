@@ -6,28 +6,45 @@ extends RefCounted
 
 
 static func _barra_umbral(valor: float, umbral: float, piso: float) -> Control:
+	## Barra del voto nacional con las marcas del umbral y del piso. Ocupa todo el ancho de su tarjeta (en escritorio horizontal la tarjeta es más ancha que en el teléfono).
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(0, 34)
-	var w := 342.0 - 32.0
 	var fondo := ColorRect.new()
 	fondo.color = Color("#274A66")
 	fondo.position = Vector2(0, 10)
-	fondo.size = Vector2(w, 14)
+	fondo.size = Vector2(310.0, 14)
 	c.add_child(fondo)
 	var relleno := ColorRect.new()
 	relleno.color = Tema.color_aprobacion(valor + 12.0)
 	relleno.position = Vector2(0, 10)
-	relleno.size = Vector2(w * clampf(valor, 0.0, 100.0) / 100.0, 14)
+	relleno.size = Vector2(0, 14)
 	c.add_child(relleno)
-	Movimiento.ancho(relleno, relleno.size.x, 0.25, 1.1)  # la barra se llena; las marcas de umbral quedan fijas
+	var marcas: Array = []
 	for par in [[umbral, Tema.ORO, 4.0], [piso, Tema.TEXTO_SUAVE, 2.0]]:
 		if float(par[0]) <= 0.0:
 			continue
 		var m := ColorRect.new()
 		m.color = par[1]
-		m.position = Vector2(w * float(par[0]) / 100.0 - float(par[2]) * 0.5, 2)
 		m.size = Vector2(float(par[2]), 30)
+		m.position.y = 2
 		c.add_child(m)
+		marcas.append([m, float(par[0]), float(par[2])])
+	var colocar := func(primera: bool) -> void:
+		var w := maxf(c.size.x, 1.0)
+		fondo.size.x = w
+		for mk in marcas:
+			(mk[0] as ColorRect).position.x = w * float(mk[1]) / 100.0 - float(mk[2]) * 0.5
+		var lleno := w * clampf(valor, 0.0, 100.0) / 100.0
+		if primera:
+			Movimiento.ancho(relleno, lleno, 0.25, 1.1)  # la barra se llena; las marcas de umbral quedan fijas
+		else:
+			relleno.size.x = lleno
+	var estado := {"primera": true}
+	c.resized.connect(func() -> void:
+		if c.size.x <= 0.0:
+			return
+		colocar.call(bool(estado["primera"]))
+		estado["primera"] = false)
 	return c
 
 
