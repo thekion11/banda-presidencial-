@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "nota": "Los 193 Estados Miembros de la ONU con su código ISO 3166-1 alfa-3, continente y subregión (clasificación M49 de la División de Estadística de la ONU) y grupo regional de la ONU. Datos reales con fecha de corte 2-dic-2026; «nombre» es el nombre corto usual en Chile (criterio editorial). Casos de grupo: Estados Unidos no pertenece a ningún grupo y se cuenta en «Europa Occidental y otros» para las elecciones; Turquía participa en dos grupos y para las elecciones cuenta en «Europa Occidental y otros». Las relaciones con Chile NO están aquí: son cifras ilustrativas del juego (data/leyes.json › mundo). «organismos»: organismos y foros internacionales con la situación real de Chile en cada uno (miembro, asociado o no miembro) y su fuente; cuando el sitio oficial no se pudo consultar, la fuente es secundaria y así queda dicho en data/fuentes.json. «consejo»: reglas del Consejo de Seguridad verificadas en la Carta y periodos en que Chile fue miembro no permanente.",
   "fuentes": ["onu_estados_miembros", "onu_m49", "onu_grupos_regionales"],
   "consejo": {
@@ -89,6 +90,10 @@
     {"id": "prosur", "sigla": "Prosur", "nombre": "Foro para el Progreso de América del Sur", "tipo": "regional", "estado_chile": "no_miembro", "desde": null, "que_hace": "Foro sudamericano creado en 2019 como reemplazo de Unasur; hoy con poca actividad.", "fuente": "org_prosur"},
     {"id": "unasur", "sigla": "Unasur", "nombre": "Unión de Naciones Suramericanas", "tipo": "regional", "estado_chile": "no_miembro", "desde": null, "que_hace": "Organismo de integración sudamericana, debilitado desde los retiros de 2018 y 2019.", "fuente": "org_unasur"}
   ],
+=======
+  "nota": "Los 193 Estados Miembros de la ONU con su código ISO 3166-1 alfa-3, continente y subregión (clasificación M49 de la División de Estadística de la ONU) y grupo regional de la ONU. Datos reales con fecha de corte 2-dic-2026; «nombre» es el nombre corto usual en Chile (criterio editorial). Casos de grupo: Estados Unidos no pertenece a ningún grupo y se cuenta en «Europa Occidental y otros» para las elecciones; Turquía participa en dos grupos y para las elecciones cuenta en «Europa Occidental y otros». Las relaciones con Chile NO están aquí: son cifras ilustrativas del juego (data/leyes.json › mundo).",
+  "fuentes": ["onu_estados_miembros", "onu_m49", "onu_grupos_regionales"],
+>>>>>>> origin/main
   "paises": [
     {"iso": "AFG", "nombre": "Afganistán", "continente": "Asia", "subregion": "Asia meridional", "grupo_onu": "Asia-Pacífico"},
     {"iso": "ALB", "nombre": "Albania", "continente": "Europa", "subregion": "Europa meridional", "grupo_onu": "Europa Oriental"},

@@ -4,9 +4,13 @@
   "required": [
     "nota",
     "fuentes",
+<<<<<<< HEAD
     "paises",
     "organismos",
     "consejo"
+=======
+    "paises"
+>>>>>>> origin/main
   ],
   "additionalProperties": false,
   "properties": {
@@ -67,6 +71,7 @@
           }
         }
       }
+<<<<<<< HEAD
     },
     "organismos": {
       "type": "array",
@@ -145,6 +150,8 @@
         "periodos_chile",
         "fuentes"
       ]
+=======
+>>>>>>> origin/main
     }
   }
 }

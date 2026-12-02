@@ -24,6 +24,7 @@ def validar(mundo: dict, ids_fuentes: set, leyes: dict, validar_schema) -> None:
     ids = [o["id"] for o in cfg["visita"]["objetivos"]]
     if len(set(ids)) != len(ids):
         raise ValueError("leyes.json mundo: objetivos de visita repetidos")
+<<<<<<< HEAD
     orgs = {o["id"]: o for o in mundo["organismos"]}
     if len(orgs) != len(mundo["organismos"]):
         raise ValueError("mundo.json: organismos repetidos")
@@ -58,3 +59,6 @@ def validar(mundo: dict, ids_fuentes: set, leyes: dict, validar_schema) -> None:
                 if b not in cs["bloques"]:
                     raise ValueError(f"leyes.json diplomacia: bloque desconocido en la resolución {r['id']} ({b})")
     print(f"[INFO] Mundo: {len(isos)} países, {len(ids)} objetivos de visita, {len(orgs)} organismos")
+=======
+    print(f"[INFO] Mundo: {len(isos)} países, {len(ids)} objetivos de visita")
+>>>>>>> origin/main
