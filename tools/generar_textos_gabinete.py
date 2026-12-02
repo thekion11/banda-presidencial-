@@ -35,9 +35,36 @@ FOCO = {
     "min_ciencia": "Apuesta a la investigación, los datos y la innovación aplicada",
     "min_seguridad": "Enfrenta el crimen organizado, las policías y el miedo en las calles",
 }
+FRASES = {  # tres por cartera (titular, _b y _c): cada candidato tiene la suya; hablan del cargo en el juego, no de personas reales
+    "min_interior": ["Duerme con el teléfono en la almohada.", "Sabe qué alcalde llama antes de que suene.", "Apaga incendios que todavía no empiezan."],
+    "min_exteriores": ["Tiene más millas que discursos.", "Sonríe en cuatro idiomas.", "Lee los tratados hasta la letra chica."],
+    "min_defensa": ["Pasa revista también al presupuesto.", "Habla poco y anota todo.", "Conoce la frontera kilómetro a kilómetro."],
+    "min_hacienda": ["Dice que no antes de oír la pregunta.", "Cuenta cada peso dos veces.", "Sueña con planillas que cuadran."],
+    "min_segegob": ["Tiene una cuña lista para cada día.", "Lee las encuestas antes del desayuno.", "Nunca deja un micrófono solo."],
+    "min_economia": ["Pregunta por las pymes en cada reunión.", "Celebra cada décima de crecimiento.", "Odia los trámites tanto como tú."],
+    "min_social": ["Revisa que la ayuda llegue a la puerta.", "Conoce las ferias mejor que los salones.", "Ordena las filas con paciencia."],
+    "min_educacion": ["Todavía corrige con lápiz rojo.", "Sabe cuánto cuesta abrir una sala.", "Escucha a los profesores hasta el timbre."],
+    "min_justicia": ["Lee los fallos completos.", "Cuenta las plazas de cada cárcel.", "No firma nada sin leerlo tres veces."],
+    "min_trabajo": ["Se sienta entre sindicatos y empresas.", "Calcula pensiones de memoria.", "Cierra la mesa cuando todos están cansados."],
+    "min_obras": ["Mide el éxito en kilómetros pavimentados.", "Visita las obras con casco propio.", "Prefiere la obra lenta a la obra mal hecha."],
+    "min_salud": ["Se sabe las listas de espera de memoria.", "Recorre los hospitales sin avisar.", "Prefiere prevenir antes que inaugurar."],
+    "min_vivienda": ["Cuenta las llaves que entrega.", "Quiere barrios, no solo casas.", "Camina los campamentos antes de opinar."],
+    "min_agricultura": ["Mira el cielo antes que la agenda.", "Sabe cuánto vale la fruta en el puerto.", "Defiende el riego gota a gota."],
+    "min_mineria": ["Sigue el precio del cobre cada mañana.", "Baja a la mina antes de hablar de ella.", "Pide el estudio antes que el titular."],
+    "min_transportes": ["Llega a las reuniones en transporte público.", "Sabe a qué hora pasa cada recorrido.", "Piensa la ciudad a veinte años."],
+    "min_bienes": ["Tiene el mapa del suelo fiscal en la cabeza.", "Recupera terrenos que nadie recordaba.", "Abre al público las playas cerradas."],
+    "min_energia": ["Revisa la cuenta de la luz como todos.", "Apuesta por el sol y el viento.", "No deja que se apague una ciudad."],
+    "min_ambiente": ["Lee cada estudio de impacto completo.", "Planta árboles y también plazos.", "Busca que la industria firme el acuerdo."],
+    "min_segpres": ["Cuenta los votos antes de dormir.", "Sabe en qué comisión se traba cada ley.", "Maneja las urgencias con calendario en mano."],
+    "min_deporte": ["Quiere una cancha en cada barrio.", "Celebra los goles y cuida el presupuesto.", "Ordena las federaciones sin pitar faltas."],
+    "min_mujer": ["Pone los cuidados en cada tabla.", "Convoca primero y discute después.", "Avanza con acuerdos, paso a paso."],
+    "min_cultura": ["Va al teatro también los lunes.", "Defiende el patrimonio con presupuesto en mano.", "Llena las salas y pide más fondos."],
+    "min_ciencia": ["Pide la evidencia antes de la decisión.", "Explica lo difícil en palabras simples.", "Junta laboratorios con empresas."],
+    "min_seguridad": ["Revisa las cifras de delitos cada mañana.", "Coordina a las policías sin levantar la voz.", "Prefiere prevenir antes que perseguir."],
+}
 ESTILO = {
     "tecnico": ("Prefiere los números a los discursos.", "Trabaja con datos y plazos, y cumple lo que promete en el papel."),
-    "politico": ("Conoce los pasillos del Congreso.", "Es hombre o mujer de partido: abre puertas y cobra favores."),
+    "politico": ("Conoce los pasillos del Congreso.", "Viene de la política de partido: abre puertas y cobra favores."),
     "comunicador": ("Gana la conversación pública.", "Es buen vocero: convierte una medida difícil en una historia que se entiende."),
     "negociador": ("Baja la tensión antes de que explote.", "Es hábil para el acuerdo: sienta a todos a la mesa y cierra trato."),
 }
@@ -53,8 +80,8 @@ def tramo(v, tabla):
 
 
 def textos(m):
-    est = ESTILO.get(m["estilo"], ESTILO["tecnico"])
-    frase = est[0]
+    sufijo = m["id"][len(m["ministerio"]):]  # "", "_b" o "_c"
+    frase = FRASES[m["ministerio"]][{"": 0, "_b": 1, "_c": 2}[sufijo]]
     ideo = f'{tramo(m["perfil"]["eco"], ECO)} {tramo(m["perfil"]["inst"], INST)}'
     bio = f'{FOCO[m["ministerio"]]}. {ideo[0].upper()}{ideo[1:]}.'
     return frase, bio
