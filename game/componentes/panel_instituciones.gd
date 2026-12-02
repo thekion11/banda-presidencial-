@@ -1,0 +1,86 @@
+class_name PanelInstituciones
+extends RefCounted
+## Instituciones del Estado (docs/DECISIONES.md §CZ): las instituciones principales agrupadas por poder, con sus funciones reales y cómo se
+## nombra su cabeza, y las reformas que puedes proponer a cada una (se votan en el Congreso con su quórum). Vive en la pestaña «Congreso».
+## Solo presentación: todo lo decide MotorInstituciones.
+
+const PODERES := [["ejecutivo", "Ejecutivo"], ["legislativo", "Legislativo"], ["judicial", "Judicial"], ["autonomo", "Órganos autónomos"], ["defensa_seguridad", "Defensa y seguridad"], ["territorial", "Regiones y comunas"]]
+const TIPOS := {"reforma_constitucional": "Reforma constitucional", "ley_organica_constitucional": "Ley orgánica constitucional", "quorum_calificado": "Ley de quórum calificado", "ley_simple": "Ley simple"}
+
+
+static func texto_voto(r: Dictionary) -> String:
+	## «Aprobada: Senado 30 de 29 necesarios, Cámara 90 de 89.»
+	if not bool(r.get("ok", false)):
+		return Razones.texto(r)
+	var v: Dictionary = r["voto"]
+	return "%s Senado %d de %d necesarios, Cámara %d de %d. %s." % ["Reforma aprobada:" if bool(r["aprobada"]) else "Reforma rechazada:", int(v["senado"]), int(v["min_senado"]), int(v["camara"]), int(v["min_camara"]), PanelRedes.texto_efectos(r["efectos"])]
+
+
+static func crear(motor: MotorTurno, al_cambiar: Callable) -> Control:
+	var col := FilasUI.col(8)
+	col.name = "PanelInstituciones"
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_armar(col, motor, al_cambiar, {"abierta": ""})
+	return col
+
+
+static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, sel: Dictionary) -> void:
+	for h in col.get_children():
+		col.remove_child(h)
+		h.queue_free()
+	var inst := motor.mod.instituciones
+	var cfg: Dictionary = motor.catalogo_leyes["instituciones"]
+	var rearmar := func() -> void: _armar(col, motor, al_cambiar, sel)
+	col.add_child(FilasUI.titulo("Instituciones del Estado"))
+	var gobierno := motor.estado.etapa == "gobierno"
+	var espera := inst.semanas_para_reforma()
+	var cupo := Tema.etiqueta("Las reformas se proponen desde el gobierno." if not gobierno else ("Puedes proponer una reforma: cuesta %s y %s de capital, y se vota en el Congreso." % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))] if espera == 0 else "Próxima reforma institucional en %s." % Tema.cuantos(espera, "semana", "semanas")), 12, Tema.ORO if gobierno and espera == 0 else Tema.TEXTO_SUAVE, false, 600)
+	cupo.name = "CupoInstituciones"
+	col.add_child(cupo)
+	for par in PODERES:
+		var del_poder: Array = inst.catalogo.filter(func(i: Dictionary) -> bool: return String(i["poder"]) == String(par[0]))
+		if del_poder.is_empty():
+			continue
+		col.add_child(Tema.etiqueta_corta(String(par[1]).to_upper(), 10, Tema.ORO, true))
+		for i in del_poder:
+			var id := String(i["id"])
+			var abierta: bool = String(sel["abierta"]) == id
+			var n_vig := inst.reformas_de(id).filter(func(r: Dictionary) -> bool: return bool(r["vigente"])).size()
+			var b := FilasUI.fila_boton([[String(i["nombre"]), 13, Tema.TEXTO, true], ["%s%s" % [String(i["cabeza"]), "" if n_vig == 0 else " · %s" % Tema.cuantos(n_vig, "reforma vigente", "reformas vigentes")], 11, Tema.ORO if n_vig > 0 else Tema.TEXTO_SUAVE]], Color("#0F3150") if not abierta else Tema.PANEL, 52.0)
+			b.set_meta("institucion", id)
+			b.pressed.connect(func() -> void:
+				sel["abierta"] = "" if abierta else id
+				rearmar.call())
+			col.add_child(b)
+			if abierta:
+				col.add_child(_ficha(motor, i, al_cambiar, rearmar))
+	col.add_child(FilasUI.nota("Funciones y nombramientos: Constitución y leyes vigentes (corte 2-dic-2026). Las reformas y sus efectos son ilustrativos del juego."))
+
+
+static func _ficha(motor: MotorTurno, i: Dictionary, al_cambiar: Callable, rearmar: Callable) -> Control:
+	var inst := motor.mod.instituciones
+	var cuerpo := FilasUI.col(6)
+	var base := String(i["capitulo"]) if i["capitulo"] != null else String(i["ley"]) if i["ley"] != null else ""
+	if base != "":
+		cuerpo.add_child(Tema.etiqueta(base, 10, Tema.TEXTO_SUAVE))
+	cuerpo.add_child(Tema.etiqueta("Cómo se nombra: %s" % String(i["como_se_nombra"]), 11, Tema.TEXTO_SUAVE))
+	for f in i["funciones"]:
+		cuerpo.add_child(Tema.etiqueta("· %s" % String(f), 12, Tema.TEXTO))
+	for r in inst.reformas_de(String(i["id"])):
+		if bool(r["vigente"]):
+			cuerpo.add_child(Tema.etiqueta("Vigente: %s" % String(r["nombre"]), 12, Tema.bien(), false, 600))
+			continue
+		var b := Tema.boton("%s\n%s · %s\nSenado %d %% · Cámara %d %% · %s" % [String(r["nombre"]), String(r["descripcion"]), String(TIPOS.get(r["tipo_ley"], r["tipo_ley"])), roundi(100.0 * float(r["prob_senado"])), roundi(100.0 * float(r["prob_camara"])), PanelRedes.texto_efectos(r["efectos"])], Color("#0F3150"), Tema.TEXTO, 12, 84)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.set_meta("reforma", String(r["id"]))
+		b.disabled = not bool(inst.verificar(String(r["id"]))["ok"])
+		b.pressed.connect(func() -> void:
+			var res := inst.proponer(String(r["id"]))
+			Feedback.sonar("decision")
+			if al_cambiar.is_valid():
+				al_cambiar.call(texto_voto(res))
+			rearmar.call())
+		cuerpo.add_child(b)
+	var t := FilasUI.tarjeta(cuerpo)
+	t.set_meta("ficha", String(i["id"]))
+	return t

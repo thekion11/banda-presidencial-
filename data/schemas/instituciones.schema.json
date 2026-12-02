@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "minItems": 12,
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "nombre",
+      "poder",
+      "rango",
+      "capitulo",
+      "articulos",
+      "ley",
+      "cabeza",
+      "como_se_nombra",
+      "funciones",
+      "fuente"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "nombre": {
+        "type": "string"
+      },
+      "poder": {
+        "enum": [
+          "ejecutivo",
+          "legislativo",
+          "judicial",
+          "autonomo",
+          "territorial",
+          "defensa_seguridad"
+        ]
+      },
+      "rango": {
+        "enum": [
+          "constitucional",
+          "legal"
+        ]
+      },
+      "capitulo": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "articulos": {
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "ley": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "cabeza": {
+        "type": "string"
+      },
+      "como_se_nombra": {
+        "type": "string"
+      },
+      "funciones": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 5,
+        "items": {
+          "type": "string",
+          "maxLength": 110
+        }
+      },
+      "fuente": {
+        "type": "string"
+      }
+    }
+  }
+}

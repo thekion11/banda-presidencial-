@@ -82,7 +82,8 @@ func prob_exito(iso: String, objetivo: String) -> float:
 
 func semanas_para_visita() -> int:
 	## Semanas que faltan para poder hacer otra visita de Estado (0 = ya se puede).
-	return maxi(0, int(_cfg()["visita"]["semanas_entre_visitas"]) - (m.eventos.semana_abs() - int(_st()["ultima"])))
+	var pasadas := m.eventos.semana_abs() - int(_st()["ultima"])
+	return 0 if pasadas < 0 else maxi(0, int(_cfg()["visita"]["semanas_entre_visitas"]) - pasadas)  # si el contador de semanas retrocediera, la espera se da por cumplida
 
 
 func verificar_visita(iso: String, objetivo: String) -> Dictionary:

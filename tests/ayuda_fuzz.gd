@@ -38,6 +38,7 @@ static func accion(m: MotorTurno, rng: RandomNumberGenerator) -> void:
 			var dip_acc: Array = ["ingreso", "cerrar_ingreso", "candidatura", "gestion", "votacion", "voto"] + basura  # diplomacia (§CY): válidas e inválidas
 			var dip_a: Array = ["mercosur", "brics", "aie", "ocde", "África", "Asia-Pacífico", "GRULAC", "favor", "abstencion", "contra"] + basura
 			m.mod.diplomacia.actuar(String(dip_acc[rng.randi_range(0, dip_acc.size() - 1)]), String(dip_a[rng.randi_range(0, dip_a.size() - 1)]))
+			m.mod.instituciones.proponer(String((["contraloria_auditoria", "iniciativa_gasto", "voto_anticipado", "bc_mandato_dual", "rentas_regionales"] + basura)[rng.randi_range(0, 9)]))  # reformas institucionales (§CZ)
 			var partes: Array = ["familia", "amanecer", "calle", "equipo", "propuesta", "historia", "futuro", "contraste", "lema", "himno", "plan", "ataque"] + basura  # campaña activa (§CV): válidas e inválidas
 			if rng.randf() < 0.5:
 				m.mod.campana.grabar_spot(String(partes[rng.randi_range(0, 3)]), String(partes[rng.randi_range(4, partes.size() - 1)]), String(partes[rng.randi_range(8, partes.size() - 1)]))

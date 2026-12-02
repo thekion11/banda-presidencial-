@@ -263,6 +263,17 @@
 - `prob_fallo(carta: Dictionary, ministro_id: String) -> float` — Probabilidad de que el ministro falle al ejecutar la carta delegada.
 - `resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary` — Sortea con la semilla si el ministro lo hace bien. Si falla: efecto reducido y posible escándalo.
 
+## `MotorInstituciones` (`sim/motor_instituciones.gd`)
+
+- `institucion(id: String) -> Dictionary` — Ficha del catálogo o {} si no existe.
+- `reforma(id: String) -> Dictionary` — Definición de una reforma ({id, institucion, nombre, descripcion, tipo_ley, efectos}) o {} si no existe.
+- `reformas_de(institucion_id: String) -> Array[Dictionary]` — Reformas posibles de una institución, con su situación: [{…definición, vigente, prob_senado, prob_camara}].
+- `vigentes() -> Array[String]` — Ids de las reformas aprobadas en esta partida, en orden alfabético.
+- `semanas_para_reforma() -> int` — Semanas que faltan para poder proponer otra reforma institucional (0 = ya se puede).
+- `verificar(id: String) -> Dictionary` — ¿Se puede proponer esta reforma ahora? {ok, costo, costo_capital, tipo_ley} o {ok:false, razon}.
+- `proponer(id: String) -> Dictionary` — Propone la reforma: gasta movimientos y capital y se vota en el Senado y la Cámara con el quórum de su tipo de norma. Si se aprueba queda
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo de instituciones.
+
 ## `MotorIntermedias` (`sim/motor_intermedias.gd`)
 
 - `turno_de(iso: String) -> int` — Semana de gobierno (1 = primera) que contiene esa fecha ISO.
