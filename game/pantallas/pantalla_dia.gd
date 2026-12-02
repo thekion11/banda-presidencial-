@@ -31,6 +31,7 @@ var _zona_panel: Control
 var _capa: Control
 var _toast: Toast
 var _cola_eventos: Array[Dictionary] = []
+var reabrir: bool = false  # el día se rearmó por un cambio de formato: no repite los eventos ya vistos
 var _panel_actual := "mapa"  # pestaña abierta: se reconstruye al terminar la semana para no mostrar datos viejos
 
 
@@ -67,7 +68,9 @@ func _ready() -> void:
 	add_child(_capa)
 	_toast = Toast.new()
 	_capa.add_child(_toast)
-	_cola_eventos = motor.ultimos_eventos.duplicate()
+	if not reabrir:
+		_cola_eventos = motor.ultimos_eventos.duplicate()
+	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
 	_siguiente_evento()
 	if Tutorial.debe_mostrar() and motor.estado.etapa == "campana" and motor.estado.turno_actual == 1:

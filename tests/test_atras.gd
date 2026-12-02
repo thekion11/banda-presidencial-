@@ -97,6 +97,7 @@ func _correr() -> void:
 	var g: Variant = Datos.leer_json(main.RUTA_GUARDADO)
 	_check(g is Dictionary and ValidarGuardado.guardado_valido(g), "al ir al menú la partida queda guardada y válida")
 	# el aviso real de Android: llega a Main y el juego no se cierra
+	main.motor = Partida.crear(main.datos, 17, GeneradorPartido.construir_partido("A", "A", "metropolitana", resp, main.datos["ideologia"]))  # volver al menú suelta la partida: se arma otra, como al continuar
 	main.mostrar_dia()
 	await _cuadros(2)
 	main._aviso_atras.free()  # el aviso se crea dentro del camino real de la notificación (antes fallaba add_child)
