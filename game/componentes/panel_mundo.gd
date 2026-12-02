@@ -84,6 +84,15 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	col.add_child(chips)
 	var lista := motor.mod.mundo.paises(String(sel["continente"]))
 	col.add_child(Tema.etiqueta("%s · %s" % [String(sel["continente"]), Tema.cuantos(lista.size(), "país", "países")], 11, Tema.TEXTO_SUAVE))
+	var destino: Container = col
+	if Disposicion.activa():  # escritorio: la lista de países en dos columnas (filas de 600 px en vez de 1240)
+		var grilla := GridContainer.new()
+		grilla.columns = 2
+		grilla.add_theme_constant_override("h_separation", 8)
+		grilla.add_theme_constant_override("v_separation", 6)
+		grilla.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(grilla)
+		destino = grilla
 	for p in lista:
 		var rel := float(p["relacion"])
 		var b := FilasUI.fila_boton([[String(p["nombre"]), 13, Tema.TEXTO, true], ["%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], Color("#0F3150"), 52.0)
@@ -99,7 +108,8 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		b.pressed.connect(func() -> void:
 			sel["pais"] = String(p["iso"])
 			rearmar.call())
-		col.add_child(b)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		destino.add_child(b)
 	col.add_child(FilasUI.nota("Países y grupos: Naciones Unidas. La relación con Chile (0 a 100) es una cifra ilustrativa del juego."))
 
 
