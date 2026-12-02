@@ -19,10 +19,21 @@ func _entrada() -> Dictionary:
 	## Fila de fechas del ciclo en curso ({} si no hay elección de mitad de mandato en este periodo).
 	if m.estado.etapa != "gobierno":
 		return {}
-	for f in _cfg()["elecciones"]:
+	var filas: Array = _cfg()["elecciones"]
+	for f in filas:
 		if int(f["ciclo"]) == m.estado.ciclo:
 			return f
+	if bool(_cfg()["repetir_cada_gobierno"]) and not filas.is_empty():  # carrera larga: cada gobierno tiene su elección, en la misma semana del mandato
+		return filas[0]
 	return {}
+
+
+func _iso(f: Dictionary, clave: String) -> String:
+	## Fecha de la votación en el calendario del periodo: la de los datos en su ciclo; en los gobiernos siguientes, la misma semana del mandato en curso.
+	var e := m.estado
+	if int(f["ciclo"]) == e.ciclo:
+		return String(f[clave])
+	return Time.get_date_string_from_unix_time(Time.get_unix_time_from_datetime_string(String(f[clave]) + "T00:00:00") + e.dias_carrera * 86400)
 
 
 func turno_de(iso: String) -> int:
@@ -42,9 +53,9 @@ func proxima() -> Dictionary:
 	var t2 := turno_de(String(f["fecha_segunda"]))
 	var vuelta := int(e.intermedias.get("vuelta", 0))
 	if vuelta == 0 and e.turno_actual <= t1:
-		return {"fecha_iso": String(f["fecha"]), "turno": t1, "semanas_restantes": t1 - e.turno_actual, "segunda_iso": String(f["fecha_segunda"]), "turno_segunda": t2}
+		return {"fecha_iso": _iso(f, "fecha"), "turno": t1, "semanas_restantes": t1 - e.turno_actual, "segunda_iso": _iso(f, "fecha_segunda"), "turno_segunda": t2}
 	if vuelta == 1 and bool(e.intermedias.get("segunda_pendiente", false)) and e.turno_actual <= t2:
-		return {"fecha_iso": String(f["fecha_segunda"]), "turno": t2, "semanas_restantes": t2 - e.turno_actual, "segunda_iso": String(f["fecha_segunda"]), "turno_segunda": t2}
+		return {"fecha_iso": _iso(f, "fecha_segunda"), "turno": t2, "semanas_restantes": t2 - e.turno_actual, "segunda_iso": _iso(f, "fecha_segunda"), "turno_segunda": t2}
 	return {}
 
 
@@ -103,7 +114,7 @@ func _primera(f: Dictionary) -> void:
 		alc_tot += total
 	var frac := float(alc_ofi) / float(alc_tot)
 	var veredicto := "ganada" if frac >= float(c["umbral_ganada"]) else ("castigo" if frac <= float(c["umbral_castigo"]) else "empate")
-	var res := {"fecha_iso": String(f["fecha"]), "vuelta": 1, "turno": e.turno_actual, "aprobacion_nacional": aprobacion, "regiones": filas, "alcaldias_oficialismo": alc_ofi, "alcaldias_total": alc_tot, "veredicto": veredicto, "efectos": []}
+	var res := {"fecha_iso": _iso(f, "fecha"), "vuelta": 1, "turno": e.turno_actual, "aprobacion_nacional": aprobacion, "regiones": filas, "alcaldias_oficialismo": alc_ofi, "alcaldias_total": alc_tot, "veredicto": veredicto, "efectos": []}
 	_contar(res)
 	res["segunda_pendiente"] = int(res["gobernadores_en_segunda"]) > 0
 	e.intermedias = res
@@ -176,7 +187,7 @@ func _segunda(f: Dictionary) -> void:
 	res["vuelta"] = 2
 	res["turno"] = m.estado.turno_actual
 	res["aprobacion_nacional"] = m.estado.ind("aprobacion")
-	res["fecha_iso"] = String(f["fecha_segunda"])
+	res["fecha_iso"] = _iso(f, "fecha_segunda")
 	res["segunda_pendiente"] = false
 	_contar(res)
 	_efecto_gobernadores(res)
