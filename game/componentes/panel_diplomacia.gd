@@ -55,6 +55,15 @@ static func organismos(col: VBoxContainer, motor: MotorTurno, avisar: Callable) 
 		caja.add_child(Tema.etiqueta("Lista para cerrar." if lista else "Faltan %s." % Tema.cuantos(int(g["semanas"]), "semana", "semanas"), 12, Tema.TEXTO_SUAVE))
 		caja.add_child(_accion("Cerrar la gestión · %d %% de éxito" % roundi(100.0 * dip.prob_ingreso(String(g["id"]))), "cerrar_ingreso", lista and motor.estado.etapa == "gobierno", func() -> void: avisar.call("cerrar_ingreso", dip.actuar("cerrar_ingreso")), 44.0))
 		col.add_child(FilasUI.tarjeta(caja))
+	var destino: Container = col
+	if Disposicion.activa():  # escritorio: los organismos en dos columnas
+		var grilla := GridContainer.new()
+		grilla.columns = 2
+		grilla.add_theme_constant_override("h_separation", 8)
+		grilla.add_theme_constant_override("v_separation", 8)
+		grilla.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.add_child(grilla)
+		destino = grilla
 	for o in motor.mod.mundo.catalogo.get("organismos", []):
 		var id := String(o["id"])
 		var estado := dip.estado_organismo(id)
@@ -73,7 +82,8 @@ static func organismos(col: VBoxContainer, motor: MotorTurno, avisar: Callable) 
 					"ingreso:" + id, bool(ver["ok"]), func() -> void: avisar.call("ingreso", dip.actuar("ingreso", id)), 64.0))
 		var tarjeta := FilasUI.tarjeta(cuerpo)
 		tarjeta.set_meta("organismo", id)
-		col.add_child(tarjeta)
+		tarjeta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		destino.add_child(tarjeta)
 	col.add_child(FilasUI.nota("Situación de Chile en cada organismo: dato real con fuente (corte 2-dic-2026). Las gestiones de ingreso y sus efectos son ilustrativos del juego."))
 
 
