@@ -690,3 +690,11 @@ Hallazgos de la auditoría de contenido de la sesión de escritorio. Cambios en 
 **Dónde se ve:** en la pantalla de fin de cada periodo, bajo «Tu carrera política»: el tramo del gobierno que cierra, el total acumulado con su nivel y con cuánta aprobación parte tu próxima campaña. Sin pantallas nuevas.
 **Referencia de puntajes (Monte Carlo):** mediana de 2.100 con el bot al azar y 3.100 con el que juega completo, así que «recordado» pide jugar bien y «correcto» está al alcance de un gobierno normal.
 **Guardados:** cambia `data/leyes.json` (huella) y la aprobación inicial de las campañas posteriores a un gobierno. **Prueba:** `tests/test_legado_carrera.gd`.
+
+## CR. Redes sociales interactivas (2-dic-2026, pedido directo del usuario)
+**Cita del usuario:** «agregar redes sociales interativas».
+**Qué:** `sim/motor_redes.gd` (`motor.redes`) y `game/componentes/panel_redes.gd`. Cada semana hay un muro de tres publicaciones **ficticias** (13 cuentas y 26 plantillas inventadas en `data/leyes.json › redes`; no representan a personas ni cuentas reales) que reaccionan a tu situación: aprobación baja o alta, caja fiscal en rojo, coalición quebrada, el evento de la semana, y si estás en campaña, gobierno u oposición. Puedes hacer una interacción por semana: responder a una publicación (con datos, con humor, agradecer o contestar duro; el efecto depende del tono de la publicación) o publicar algo tuyo (un logro, un momento cercano, destacar a tu equipo). Cada opción muestra su efecto y su riesgo; si sale mal, pasa lo contrario.
+**Dónde se ve:** tercera vista del panel «Nación» («Chile», «Continente», «Redes»). Sin pantalla nueva en la navegación.
+**Estable y reproducible:** al empezar la semana se guarda una foto de la situación, así que el muro no cambia a mitad de semana ni al reproducir el guardado; el muro y el riesgo usan un generador propio (no consumen el azar de la partida). Solo las interacciones entran al guardado: entrada `red` (idx, accion), versión 6 del formato.
+**Balance medido:** 60 partidas con el bot completo, con y sin publicar un logro cada semana: aprobación final 57,8 frente a 56,0, voto en la elección 57,7 frente a 57,3, puntaje igual, sin crisis en ninguno de los dos casos. Efecto pequeño, como se buscaba.
+**Prueba:** `tests/test_redes.gd`; las interacciones (válidas e inválidas) entran al fuzz de acciones.

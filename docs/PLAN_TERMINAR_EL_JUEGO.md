@@ -28,11 +28,14 @@ Estados: **Hecho** (fusionado en `main`), **En PR** (abierto, falta CI o fusión
 | A13 | Juego sin fin: más eventos sin fecha para los gobiernos tardíos (hoy unos 115 distintos frente a 170 del primero) e incentivo de carrera larga | `data/eventos.json` | Pendiente | 1-dic |
 | A14 | Lista de la auditoría de mecánicas a medio hacer: 16 eventos regionales, eventos de leyes reales pobres, fechas de `evt_elecciones_a2/a4` y `evt_presupuesto_a4`, exigencias de la coalición para más ministerios, cartas para ministerios con pocas, tutorial de mecánicas tardías, duplicados y campos sin uso, `data/version.json` | `data/` | Pendiente (un PR de datos agrupado) | 1-dic |
 | A15 | Legado acumulado de la carrera (tramos por gobierno, bono en la campaña siguiente, nivel) | `sim/legado_carrera.gd`, `tests/test_legado_carrera.gd` | En PR (§CQ) | 2-dic |
-| A16 | Oposición más jugable (pedido del usuario del 2-dic; falta que precise qué le falta) | `sim/motor_mandato.gd`, `data/cartas.json` | Pendiente | 2-dic |
-| A17 | Redes sociales interactivas: muro de publicaciones ficticias que reaccionan a lo que haces; responder, ignorar o publicar | nuevo | Pendiente | 2-dic |
+| A16 | Oposición más jugable: negociar leyes con el gobierno, controlar tu bancada, negociar comisiones, criticar al gobierno; poder ser oposición más tiempo y elegir qué oposición eres | `sim/motor_mandato.gd`, `data/cartas.json`, nuevo | Pendiente | 2-dic |
+| A17 | Redes sociales interactivas: muro semanal ficticio, una interacción por semana | `sim/motor_redes.gd`, `game/componentes/panel_redes.gd`, `tests/test_redes.gd` | En PR (§CR) | 2-dic |
 | A18 | Mundo: ficha y relación con todos los países; organizaciones internacionales donde Chile está o puede entrar; Consejo de Seguridad de la ONU; visitas de Estado como misiones | nuevo (varios PR) | Pendiente | 2-dic |
-| A19 | Instituciones del Estado con sus funciones, reformables con el quórum que corresponda | nuevo (varios PR) | Pendiente | 2-dic |
-| A20 | Informe económico «más como el real» (resumen escrito, proyecciones a varios años, abanicos): falta que el usuario precise | `game/componentes/informe_economico.gd` | Pendiente | 2-dic |
+| A19 | Instituciones del Estado (las principales primero: Congreso, tribunales, Contraloría, Banco Central, Fiscalía, Fuerzas Armadas, gobiernos regionales) con sus funciones, reformables con el quórum que corresponda | nuevo (varios PR) | Pendiente | 2-dic |
+| A20 | Informe económico como el real: resumen escrito, tabla de proyecciones a tres años, gráficos de abanico, corredor de la tasa y escenarios | `game/componentes/informe_economico.gd`, `sim/motor_economia.gd` | Pendiente (el usuario dijo que sí) | 2-dic |
+| A21 | Campañas más reales y franja de TV armable: crear el spot uniendo partes predeterminadas | `data/eventos.json`, nuevo | Pendiente | 2-dic |
+| A22 | Test ideológico de 6 preguntas con 5 alternativas | `data/ideologia.json`, `sim/generador_partido.gd`, pantalla del test | Pendiente | 2-dic |
+| A23 | Mejor y mayor personalización del partido | pantalla de creación de partido | Pendiente | 2-dic |
 
 ## B. Lo que encontré revisando el juego
 | # | Qué | Evidencia | Estado | Fecha |

@@ -316,6 +316,16 @@
 - `verificar() -> Dictionary` — Comprueba sin cambiar nada si se puede cobrar una recompensa ahora; {ok} o {ok:false, razon}.
 - `cobrar() -> Dictionary` — Aplica la recompensa (aprobación nacional) y la registra en el guardado; {ok, delta} o {ok:false, razon} sin cambiar nada.
 
+## `MotorRedes` (`sim/motor_redes.gd`)
+
+- `activa() -> bool` — ¿Hay redes en esta etapa? (campaña, gobierno y oposición, si los datos las tienen encendidas).
+- `foto(eventos: Array) -> void` — Al empezar la semana (ya con sus eventos): guarda la situación que verán las publicaciones y reinicia las interacciones de la semana.
+- `muro() -> Array[Dictionary]` — Publicaciones de la semana (solo lectura): [{idx, autor, usuario, tipo, tono, texto, respondida}]. Las mismas para la misma semilla, semana y
+- `usadas_semana() -> int` — Interacciones hechas en la semana en curso.
+- `restantes() -> int` — Interacciones que quedan esta semana.
+- `verificar(idx: int, accion_id: String) -> Dictionary` — ¿Se puede hacer esta interacción ahora? `idx` = publicación del muro a la que respondes, o −1 para publicar algo tuyo. {ok} o {ok:false, razon}.
+- `interactuar(idx: int, accion_id: String) -> Dictionary` — Responde a una publicación (idx ≥ 0) o publica algo tuyo (idx = −1). Aplica el efecto de los datos; con la probabilidad de `riesgo` sale
+
 ## `MotorSectra` (`sim/motor_sectra.gd`)
 
 - `static etapa_de(estado_txt: String) -> int` — Etapa del plan según el estado publicado por SECTRA. -1 = ya ejecutado o en ejecución (no se gestiona).

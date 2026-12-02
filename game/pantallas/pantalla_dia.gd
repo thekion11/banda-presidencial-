@@ -387,7 +387,10 @@ func _abrir_panel(cual: String) -> void:
 			contenido = PanelNacionCompleto.crear(motor, geo, datos["regiones"], "%s · %s" % [_r["ev_hora"].text.replace("• ", ""), _r["ev_titulo"].text],
 					func() -> void:
 						_abrir_panel("mapa")
-						_terminar_turno())
+						_terminar_turno(),
+					func(t: String) -> void:
+						_refrescar()
+						_avisar(t))
 		"congreso":
 			contenido = PanelesDia.congreso(motor, _abrir_hito, _abrir_cartera, func(msg: String) -> void:
 					_avisar(msg)
