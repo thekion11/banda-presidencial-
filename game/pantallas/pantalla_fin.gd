@@ -118,6 +118,8 @@ func _ready() -> void:
 		lista.add_child(FilasUI.titulo("Tu carrera política"))
 		for c in est.carrera:
 			lista.add_child(Tema.etiqueta("· Periodo %d: %s (aprobación %.0f %%)" % [int(c["ciclo"]), String({"fin_mandato": "mandato completo", "crisis": "gobierno caído", "derrota_electoral": "derrota electoral"}.get(c["resultado"], c["resultado"])), float(c["aprobacion"])], 12, Tema.TEXTO))
+	for linea in lineas_legado(motor):
+		lista.add_child(Tema.etiqueta(linea, 12, Tema.ORO))
 	var total_prom := est.promesas_campana.size()
 	var leyes := leyes_aprobadas()
 	var fila1 := HBoxContainer.new()
@@ -200,3 +202,21 @@ func _ready() -> void:
 		sec.offset_bottom = -113.0
 		sec.pressed.connect(func() -> void: otra_vez.emit())
 		add_child(sec)
+
+
+static func lineas_legado(motor: MotorTurno) -> Array[String]:
+	## Legado acumulado de la carrera, contando el periodo que acaba de cerrar: total de puntos y nivel, y con cuánta aprobación parte tu
+	## próxima campaña. Vacío si todavía no has cerrado ningún gobierno.
+	var est := motor.estado
+	var carrera: Array = est.carrera.duplicate()
+	if est.etapa in ["fin_mandato", "crisis"]:  # el periodo recién cerrado todavía no está en la lista
+		carrera.append({"ciclo": est.ciclo, "resultado": est.etapa, "puntaje": int(est.resultado_final.get("puntaje", 0))})
+	var r := LegadoCarrera.resumen(carrera, motor.catalogo_leyes["legado_carrera"])
+	if int(r["gobiernos"]) == 0:
+		return []
+	var ultimo: Dictionary = r["filas"][int(r["gobiernos"]) - 1]
+	var res: Array[String] = ["%s. Legado acumulado: %s puntos en %s · %s" % [String(ultimo["nombre"]), Tema.miles(int(r["puntaje_total"])), Tema.cuantos(int(r["gobiernos"]), "gobierno", "gobiernos"), String(r["nivel"])]]
+	var b := float(r["bono"])
+	if not is_zero_approx(b):
+		res.append("Tu próxima campaña parte con %s%s de aprobación por tu legado." % ["+" if b > 0.0 else "−", Tema.dec(absf(b))])
+	return res

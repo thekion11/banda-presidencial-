@@ -297,6 +297,23 @@
     "pequeno": 3.0,
     "mediano": 4.5
   },
+  "legado_carrera": {
+    "nota": "§CQ (2-dic-2026, pedido del usuario: «si lo del legado acumulado»). Cada gobierno cerrado cae en un tramo según su puntaje final (tramos, de mayor a menor min_puntaje) o en «caido» si terminó en crisis; una derrota electoral no deja legado. Al empezar cada campaña siguiente tu aprobación inicial suma los bonos de todos tus gobiernos, acotados a ±tope_bono. niveles: nombre de tu lugar en la carrera según el total de puntos de tus gobiernos (de mayor a menor min_total). Cifras ilustrativas.",
+    "tope_bono": 4.0,
+    "texto_motivo": "El legado de tus gobiernos",
+    "tramos": [
+      {"id": "recordado", "nombre": "Gobierno recordado", "min_puntaje": 3000, "bono": 2.0},
+      {"id": "correcto", "nombre": "Gobierno correcto", "min_puntaje": 2000, "bono": 1.0},
+      {"id": "sin_huella", "nombre": "Gobierno sin huella", "min_puntaje": 0, "bono": 0.0}
+    ],
+    "caido": {"nombre": "Gobierno caído", "bono": -1.5},
+    "niveles": [
+      {"min_total": 9000, "nombre": "Estadista"},
+      {"min_total": 5000, "nombre": "Figura nacional"},
+      {"min_total": 2000, "nombre": "Ex Presidente"},
+      {"min_total": 0, "nombre": "Ex gobernante"}
+    ]
+  },
   "sucesion": {
     "nota": "PR-11: resultado de la sucesión al terminar el mandato (solo texto). Se evalúa con la aprobación final: gana tu sector si aprobacion >= umbral_gana; reñida entre ambos umbrales; si no, gana la oposición. legado_bono: puntos de bono ilustrativos para una próxima partida (no implementado: solo se muestra).",
     "umbral_gana": 55.0,
