@@ -134,6 +134,13 @@ static func otra_instancia() -> bool:
 	return otra
 
 
+## Al salir: quita el bloqueo de ventana única si es el de este proceso.
+static func liberar_instancia() -> void:
+	var ruta := prefijo + "instancia.lock"
+	if FileAccess.file_exists(ruta) and int(FileAccess.get_file_as_string(ruta).strip_edges()) == OS.get_process_id():
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
+
+
 ## ¿El contenido del archivo de bloqueo es el de otro proceso que sigue vivo? (función pura: `esta_vivo` recibe el número de proceso.)
 static func bloqueo_ajeno(texto: String, propio: int, esta_vivo: Callable) -> bool:
 	var pid := int(texto.strip_edges())

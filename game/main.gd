@@ -67,7 +67,7 @@ func _rehacer_dia(intento: int = 0) -> void:
 	if dia == null or motor == null or (dia._horizontal == Disposicion.activa() and dia._baja == Tema.pantalla_baja()):
 		return
 	if dia._capa.get_children().all(func(h: Node) -> bool: return h == dia._toast):
-		mostrar_dia()
+		mostrar_dia(false)
 	elif intento < 1200:  # 10 minutos: el tutorial o un evento pueden estar abiertos un buen rato
 		get_tree().create_timer(0.5).timeout.connect(_rehacer_dia.bind(intento + 1))
 
@@ -169,6 +169,10 @@ func mostrar_error_datos(faltan: Array) -> void:
 
 
 func mostrar_menu(aviso: String = "") -> void:
+	if motor != null:  # sin partida activa, cerrar o pasar a segundo plano no reescribe el guardado (borrar la partida y «Otra vez» resucitaban)
+		var viejo := motor
+		motor = null
+		viejo.cerrar.call_deferred()
 	Musica.etapa("gobierno")  # el menú suena solemne
 	var m := PantallaMenu.new()
 	m.aviso = aviso
@@ -286,7 +290,7 @@ func continuar_guardado() -> void:
 		(_pantalla as PantallaDia)._avisar("Recuperamos tu partida de hace un momento: el último guardado estaba dañado.")
 
 
-func mostrar_dia() -> void:
+func mostrar_dia(repetir_eventos: bool = true) -> void:
 	if not MotorTurno.ETAPAS_JUEGO.has(motor.estado.etapa) and not motor.estado.eleccion_pendiente(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
 		mostrar_fin()
 		return
@@ -298,6 +302,7 @@ func mostrar_dia() -> void:
 	d.motor = motor
 	d.datos = datos
 	d.geo = geo
+	d.reabrir = not repetir_eventos  # rearmado por cambio de formato: no vuelve a pasar los eventos de la semana ya vistos
 	d.accion_hecha.connect(guardar)
 	d.terminado.connect(mostrar_fin)
 	d.transicion.connect(func() -> void:
@@ -414,6 +419,7 @@ func _avisar_atras(txt: String) -> void:
 
 
 func _exit_tree() -> void:
+	AjustesEscritorio.liberar_instancia()  # el bloqueo de ventana única no sobrevive a un reinicio de Windows con un número de proceso reutilizado
 	get_tree().paused = false  # si Main se va estando en segundo plano (pruebas del ciclo de vida), el árbol no queda en pausa
 	Musica.pausar(false)
 
