@@ -297,6 +297,618 @@
     "pequeno": 3.0,
     "mediano": 4.5
   },
+  "redes": {
+    "nota": "§CR (2-dic-2026, pedido del usuario: «agregar redes sociales interativas»). Muro semanal de publicaciones FICTICIAS: autores, usuarios y textos inventados; no representan a personas ni cuentas reales. Cada semana se eligen `publicaciones_por_semana` plantillas que cumplen su condición `cuando` (etapas, un indicador bajo o alto según la foto del inicio de la semana, o que haya un evento de pantalla completa: {evento} se reemplaza por su título) con un autor de uno de los tipos de la plantilla. El jugador puede hacer `max_interacciones_semana` interacciones por semana: responder a una publicación (respuestas: el efecto depende del tono de la publicación) o publicar algo propio (publicar). Con probabilidad `riesgo` sale mal y se aplica `mal` en vez del efecto. indicadores_foto: los que mira el muro. Cifras ilustrativas, pequeñas a propósito.",
+    "activo": true,
+    "publicaciones_por_semana": 3,
+    "max_interacciones_semana": 1,
+    "texto_motivo": "Redes sociales",
+    "indicadores_foto": [
+      "aprobacion",
+      "fiscal",
+      "cohesion",
+      "capital"
+    ],
+    "autores": [
+      {
+        "nombre": "Vecina de la Villa",
+        "usuario": "@vecina_villa",
+        "tipo": "ciudadano"
+      },
+      {
+        "nombre": "El Colectivero",
+        "usuario": "@colectivero_ruta5",
+        "tipo": "ciudadano"
+      },
+      {
+        "nombre": "Mamá de Tres",
+        "usuario": "@mama_x3",
+        "tipo": "ciudadano"
+      },
+      {
+        "nombre": "Estudiante con CAE",
+        "usuario": "@debo_hasta_el_alma",
+        "tipo": "ciudadano"
+      },
+      {
+        "nombre": "Radio El Faro",
+        "usuario": "@radioelfaro",
+        "tipo": "medio"
+      },
+      {
+        "nombre": "Diario El Meridiano",
+        "usuario": "@elmeridiano",
+        "tipo": "medio"
+      },
+      {
+        "nombre": "Panel de Domingo",
+        "usuario": "@paneldedomingo",
+        "tipo": "medio"
+      },
+      {
+        "nombre": "Diputado Opositor",
+        "usuario": "@dip_firme",
+        "tipo": "opositor"
+      },
+      {
+        "nombre": "Senadora de Enfrente",
+        "usuario": "@senadora_enfrente",
+        "tipo": "opositor"
+      },
+      {
+        "nombre": "Militante Fiel",
+        "usuario": "@con_la_camiseta",
+        "tipo": "aliado"
+      },
+      {
+        "nombre": "Alcalde Amigo",
+        "usuario": "@alcalde_amigo",
+        "tipo": "aliado"
+      },
+      {
+        "nombre": "Memes de La Moneda",
+        "usuario": "@memesdelamoneda",
+        "tipo": "humor"
+      },
+      {
+        "nombre": "El Tío del Asado",
+        "usuario": "@tio_del_asado",
+        "tipo": "humor"
+      }
+    ],
+    "plantillas": [
+      {
+        "id": "apr_baja_1",
+        "tono": "critica",
+        "autores": [
+          "ciudadano",
+          "opositor"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "bajo": 40
+        },
+        "texto": "Prometieron cambios y seguimos esperando. ¿Hasta cuándo?"
+      },
+      {
+        "id": "apr_baja_2",
+        "tono": "critica",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "bajo": 40
+        },
+        "texto": "La aprobación sigue cayendo y en palacio dicen que no gobiernan con encuestas."
+      },
+      {
+        "id": "apr_baja_3",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "bajo": 40
+        },
+        "texto": "La aprobación bajó tanto que ya pide permiso para entrar."
+      },
+      {
+        "id": "apr_alta_1",
+        "tono": "apoyo",
+        "autores": [
+          "ciudadano",
+          "aliado"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "alto": 55
+        },
+        "texto": "Por fin alguien que hace lo que dijo. Sigan así."
+      },
+      {
+        "id": "apr_alta_2",
+        "tono": "apoyo",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "alto": 55
+        },
+        "texto": "Las encuestas le sonríen: su mejor momento hasta ahora."
+      },
+      {
+        "id": "apr_alta_3",
+        "tono": "critica",
+        "autores": [
+          "opositor"
+        ],
+        "cuando": {
+          "ind": "aprobacion",
+          "alto": 55
+        },
+        "texto": "Las encuestas no pagan las cuentas. Veremos cuánto dura la fiesta."
+      },
+      {
+        "id": "fis_baja_1",
+        "tono": "critica",
+        "autores": [
+          "medio",
+          "opositor"
+        ],
+        "cuando": {
+          "ind": "fiscal",
+          "bajo": 40,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "La caja fiscal está en rojo y nadie explica de dónde saldrá la plata."
+      },
+      {
+        "id": "fis_baja_2",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "ind": "fiscal",
+          "bajo": 40,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Pregunta seria: ¿quién va a pagar todo esto?"
+      },
+      {
+        "id": "coh_baja_1",
+        "tono": "critica",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "ind": "cohesion",
+          "bajo": 40,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Fuentes de la coalición hablan de quiebre: «Así no se puede seguir»."
+      },
+      {
+        "id": "coh_baja_2",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "ind": "cohesion",
+          "bajo": 40,
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "La coalición está tan unida como un asado con un solo carbón."
+      },
+      {
+        "id": "evento_1",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "evento": true
+        },
+        "texto": "Vi lo de «{evento}». ¿Alguien me explica qué va a pasar ahora?"
+      },
+      {
+        "id": "evento_2",
+        "tono": "critica",
+        "autores": [
+          "opositor"
+        ],
+        "cuando": {
+          "evento": true
+        },
+        "texto": "«{evento}»: otra muestra de que improvisan."
+      },
+      {
+        "id": "evento_3",
+        "tono": "apoyo",
+        "autores": [
+          "aliado"
+        ],
+        "cuando": {
+          "evento": true
+        },
+        "texto": "Sobre «{evento}»: calma, hay un plan y se está cumpliendo."
+      },
+      {
+        "id": "evento_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "evento": true
+        },
+        "texto": "«{evento}». Yo solo vine por los memes."
+      },
+      {
+        "id": "evento_5",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "evento": true
+        },
+        "texto": "«{evento}»: pedimos una declaración y seguimos esperando respuesta."
+      },
+      {
+        "id": "camp_1",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "campana"
+          ]
+        },
+        "texto": "Todos prometen. ¿Qué van a hacer distinto ustedes?"
+      },
+      {
+        "id": "camp_2",
+        "tono": "critica",
+        "autores": [
+          "opositor"
+        ],
+        "cuando": {
+          "etapas": [
+            "campana"
+          ]
+        },
+        "texto": "Mucho afiche y poca propuesta. Así cualquiera."
+      },
+      {
+        "id": "camp_3",
+        "tono": "apoyo",
+        "autores": [
+          "aliado"
+        ],
+        "cuando": {
+          "etapas": [
+            "campana"
+          ]
+        },
+        "texto": "Puerta a puerta todo el fin de semana. Se siente el cariño."
+      },
+      {
+        "id": "camp_4",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "campana"
+          ]
+        },
+        "texto": "Época de campaña: de pronto todos saben cuánto vale el pan."
+      },
+      {
+        "id": "opo_1",
+        "tono": "pregunta",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "oposicion"
+          ]
+        },
+        "texto": "Desde la oposición, ¿van a colaborar o a fiscalizar?"
+      },
+      {
+        "id": "opo_2",
+        "tono": "critica",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "oposicion"
+          ]
+        },
+        "texto": "Cuando gobernaron tampoco lo arreglaron. Menos críticas y más ideas."
+      },
+      {
+        "id": "opo_3",
+        "tono": "apoyo",
+        "autores": [
+          "aliado"
+        ],
+        "cuando": {
+          "etapas": [
+            "oposicion"
+          ]
+        },
+        "texto": "Se les echa de menos. Vuelvan pronto."
+      },
+      {
+        "id": "gen_1",
+        "tono": "pregunta",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "¿Y la obra que anunciaron para mi comuna? Pregunto con respeto."
+      },
+      {
+        "id": "gen_2",
+        "tono": "humor",
+        "autores": [
+          "humor"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Conferencia de prensa de 40 minutos para decir que están evaluando."
+      },
+      {
+        "id": "gen_3",
+        "tono": "apoyo",
+        "autores": [
+          "ciudadano"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Hoy me atendieron rápido en el consultorio. Lo cuento porque lo bueno también se dice."
+      },
+      {
+        "id": "gen_4",
+        "tono": "critica",
+        "autores": [
+          "medio"
+        ],
+        "cuando": {
+          "etapas": [
+            "gobierno"
+          ]
+        },
+        "texto": "Editorial: el gobierno confunde anunciar con hacer."
+      }
+    ],
+    "respuestas": [
+      {
+        "id": "datos",
+        "texto": "Responder con datos",
+        "riesgo": 0.15,
+        "mal": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.3
+          }
+        ],
+        "efectos": {
+          "critica": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.2
+            }
+          ],
+          "pregunta": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.3
+            }
+          ],
+          "apoyo": [
+            {
+              "ind": "capital",
+              "delta": 0.3
+            }
+          ],
+          "humor": [
+            {
+              "ind": "capital",
+              "delta": 0.2
+            }
+          ]
+        }
+      },
+      {
+        "id": "humor",
+        "texto": "Responder con humor",
+        "riesgo": 0.3,
+        "mal": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.4
+          },
+          {
+            "ind": "capital",
+            "delta": -0.3
+          }
+        ],
+        "efectos": {
+          "critica": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.3
+            }
+          ],
+          "humor": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.4
+            }
+          ],
+          "pregunta": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.1
+            }
+          ],
+          "apoyo": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.2
+            }
+          ]
+        }
+      },
+      {
+        "id": "agradecer",
+        "texto": "Agradecer y compartir",
+        "riesgo": 0.05,
+        "mal": [
+          {
+            "ind": "capital",
+            "delta": -0.2
+          }
+        ],
+        "efectos": {
+          "apoyo": [
+            {
+              "ind": "cohesion",
+              "delta": 0.3
+            },
+            {
+              "ind": "aprobacion",
+              "delta": 0.1
+            }
+          ]
+        }
+      },
+      {
+        "id": "confrontar",
+        "texto": "Contestar duro",
+        "riesgo": 0.4,
+        "mal": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.6
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.3
+          }
+        ],
+        "efectos": {
+          "critica": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.3
+            },
+            {
+              "ind": "cohesion",
+              "delta": 0.3
+            }
+          ],
+          "humor": [
+            {
+              "ind": "cohesion",
+              "delta": 0.2
+            }
+          ]
+        }
+      }
+    ],
+    "publicar": [
+      {
+        "id": "logro",
+        "texto": "Publicar un logro",
+        "riesgo": 0.2,
+        "mal": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.3
+          }
+        ],
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.3
+          }
+        ]
+      },
+      {
+        "id": "cercania",
+        "texto": "Publicar un momento cercano",
+        "riesgo": 0.25,
+        "mal": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.4
+          }
+        ],
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.2
+          }
+        ]
+      },
+      {
+        "id": "equipo",
+        "texto": "Destacar a tu equipo",
+        "riesgo": 0.1,
+        "mal": [
+          {
+            "ind": "cohesion",
+            "delta": -0.2
+          }
+        ],
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 0.3
+          },
+          {
+            "ind": "capital",
+            "delta": 0.2
+          }
+        ]
+      }
+    ]
+  },
   "legado_carrera": {
     "nota": "§CQ (2-dic-2026, pedido del usuario: «si lo del legado acumulado»). Cada gobierno cerrado cae en un tramo según su puntaje final (tramos, de mayor a menor min_puntaje) o en «caido» si terminó en crisis; una derrota electoral no deja legado. Al empezar cada campaña siguiente tu aprobación inicial suma los bonos de todos tus gobiernos, acotados a ±tope_bono. niveles: nombre de tu lugar en la carrera según el total de puntos de tus gobiernos (de mayor a menor min_total). Cifras ilustrativas.",
     "tope_bono": 4.0,

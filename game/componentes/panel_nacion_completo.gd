@@ -3,13 +3,13 @@ extends RefCounted
 ## Pantalla "Chile por regiones" completa: mapa con lista, banner del evento y botón central para avanzar el turno.
 
 
-static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_evento: String, al_avanzar: Callable) -> Control:
+static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_evento: String, al_avanzar: Callable, al_cambiar: Callable = Callable()) -> Control:
 	var pn := PanelNacion.new()
 	pn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	pn.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 240.0, 300.0, 470.0))  # crece con EXPAND; el mínimo cede en teléfonos bajos o con barra de gestos
 	var vn := VBoxContainer.new()
 	vn.add_theme_constant_override("separation", 8)
-	vn.add_child(_selector(pn, motor))
+	vn.add_child(_selector(pn, motor, al_cambiar))
 	var banner := PanelContainer.new()
 	banner.add_theme_stylebox_override("panel", Tema.caja(Color("#12395A"), 12, Color("#2B5D86"), 1))
 	banner.add_child(Tema.etiqueta(texto_evento, 12, Tema.TEXTO))
@@ -25,15 +25,18 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	return vn
 
 
-static func _selector(pn: PanelNacion, motor: MotorTurno) -> Control:
-	## PR-06c: «Chile» (regiones) o «Continente» (Sudamérica con relaciones). Un solo mapa con dos niveles.
+static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable) -> Control:
+	## PR-06c: «Chile» (regiones) o «Continente» (Sudamérica con relaciones); §CR: «Redes» (el muro de la semana).
 	var caja := VBoxContainer.new()
 	caja.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
 	var b_chile := Tema.boton("Chile", Tema.ORO, Tema.TINTA, 13, 44)
 	var b_cont := Tema.boton("Continente", Tema.PANEL, Tema.TEXTO, 13, 44)
-	for b in [b_chile, b_cont]:
+	var b_redes := Tema.boton("Redes", Tema.PANEL, Tema.TEXTO, 13, 44)
+	b_redes.name = "BotonRedes"
+	b_redes.visible = motor.redes.activa()
+	for b in [b_chile, b_cont, b_redes]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(b)
 	var cont := MapaContinente.new()
@@ -50,20 +53,25 @@ static func _selector(pn: PanelNacion, motor: MotorTurno) -> Control:
 	cont.pais_tocado.connect(func(iso: String) -> void:
 		var d: Dictionary = vec["paises"].get(iso, {})
 		info.text = "%s · relación %d/100 · %s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", ""))])
-	var mostrar := func(continente: bool) -> void:
-		pn.visible = not continente
-		cont.visible = continente
-		info.visible = continente
-		b_chile.add_theme_stylebox_override("normal", Tema.caja(Tema.PANEL if continente else Tema.ORO, 14))
-		b_cont.add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if continente else Tema.PANEL, 14))
-		b_chile.add_theme_color_override("font_color", Tema.TEXTO if continente else Tema.TINTA)
-		b_cont.add_theme_color_override("font_color", Tema.TINTA if continente else Tema.TEXTO)
-	b_chile.pressed.connect(mostrar.bind(false))
-	b_cont.pressed.connect(mostrar.bind(true))
+	var redes := PanelRedes.crear(motor, al_cambiar)
+	redes.visible = false
+	var botones := [b_chile, b_cont, b_redes]
+	var mostrar := func(vista: int) -> void:  # 0 Chile, 1 Continente, 2 Redes
+		pn.visible = vista == 0
+		cont.visible = vista == 1
+		info.visible = vista == 1
+		redes.visible = vista == 2
+		for k in range(botones.size()):
+			botones[k].add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if k == vista else Tema.PANEL, 14))
+			botones[k].add_theme_color_override("font_color", Tema.TINTA if k == vista else Tema.TEXTO)
+	b_chile.pressed.connect(mostrar.bind(0))
+	b_cont.pressed.connect(mostrar.bind(1))
+	b_redes.pressed.connect(mostrar.bind(2))
 	caja.add_child(fila)
 	caja.add_child(pn)
 	caja.add_child(cont)
 	caja.add_child(info)
+	caja.add_child(redes)
 	return caja
 
 

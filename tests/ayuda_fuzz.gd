@@ -28,6 +28,8 @@ static func accion(m: MotorTurno, rng: RandomNumberGenerator) -> void:
 			m.ajustar_sector(String(sectores[rng.randi_range(0, sectores.size() - 1)]), rng.randi_range(-2, 2))
 		7:
 			m.reducir_errores()
+			var acc: Array = ["datos", "humor", "agradecer", "confrontar", "logro", "cercania", "equipo"] + basura  # redes sociales (§CR): válidas e inválidas
+			m.redes.interactuar(rng.randi_range(-2, 4), String(acc[rng.randi_range(0, acc.size() - 1)]))
 		8:
 			m.acelerar_proyecto(rng.randi_range(-1, 4))
 		9:

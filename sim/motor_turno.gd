@@ -28,6 +28,7 @@ var agenda := MotorAgenda.new(self)
 var intermedias := MotorIntermedias.new(self)  # elecciones regionales y municipales de mitad de mandato (PR-19)
 var balas := MotorBalas.new(self)
 var economia := MotorEconomia.new(self)  # indicadores económicos e informe trimestral (§CL)
+var redes := MotorRedes.new(self)  # redes sociales interactivas (§CR)
 var recompensa := MotorRecompensa.new(self)  # recompensa voluntaria por video (D30)
 var presupuesto := MotorPresupuesto.new(self)
 var eventos := MotorEventos.new(self)
@@ -97,6 +98,7 @@ func aplicar_partido_inicial(datos_partido: Dictionary) -> void:  # Aplica el pa
 func iniciar_turno() -> Array[Dictionary]:  # Pasos 1 y 2 del turno: amanecer y eventos; devuelve los eventos de la semana.
 	ejecutar_amanecer()
 	var evs := procesar_eventos_semana()
+	redes.foto(evs)
 	mazo.refiltrar_mano()  # las cartas cuya ventana (año, evento, dinero) terminó vuelven al descarte y entran otras
 	ultimos_eventos = evs
 	return evs
