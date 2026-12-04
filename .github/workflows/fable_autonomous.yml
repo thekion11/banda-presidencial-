@@ -22,8 +22,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - agente: opus
-            modelo: claude-opus-5-5
+          - agente: sonnet2
+            modelo: claude-sonnet-5-5
             enfoque: terminar
           - agente: sonnet
             modelo: claude-sonnet-5-5
