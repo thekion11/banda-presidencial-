@@ -361,8 +361,7 @@ func _poner_nav(nacion: bool, activo: String = "mapa") -> void:
 	var i := _nav.get_index()
 	_raiz.remove_child(_nav)  # se saca antes de poner la nueva: con las dos a la vez el mapa se encogía un cuadro y repintaba su capa base
 	_nav.queue_free()
-	_raiz.add_child(nuevo)
-	_raiz.move_child(nuevo, i)
+	_raiz.add_child(nuevo); _raiz.move_child(nuevo, i)
 	_nav = nuevo
 
 
