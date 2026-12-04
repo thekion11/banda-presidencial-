@@ -125,6 +125,17 @@
 - `en_espera(carta_id: String) -> bool` — true si la ley fue rechazada hace poco y todavía no puede volver a presentarse (ni por la agenda ni desde la mano).
 - `anular_carta(carta_id: String) -> void` — La ley no llegó a regir: deja de contar como ejecutada y se anula la consecuencia que programó al presentarse (si se presenta de nuevo, la programa otra vez).
 
+## `MotorAjustes` (`sim/motor_ajustes.gd`)
+
+- `cambios_restantes() -> int` — Cambios de carta que quedan esta semana.
+- `verificar_cambio(idx: int) -> Dictionary` — ¿Se puede cambiar la carta `idx` de la mano? {ok, costo} o {ok:false, razon}.
+- `cambiar_carta(idx: int) -> Dictionary` — Manda la carta `idx` de la mano al descarte y roba otra. {ok, sale, entra} o {ok:false, razon} sin cambiar nada.
+- `nivel_impuestos() -> int` — Nivel tributario actual: 0 = el de partida; positivo = impuestos más altos.
+- `semanas_para_tributaria() -> int` — Semanas que faltan para poder mover otra vez los impuestos (0 = ya se puede).
+- `verificar_impuestos(dir: int) -> Dictionary` — ¿Se pueden subir (dir = 1) o bajar (dir = -1) los impuestos ahora? {ok, costo, efectos} o {ok:false, razon}.
+- `mover_impuestos(dir: int) -> Dictionary` — Sube (1) o baja (-1) los impuestos un tramo: gasta movimientos y capital y aplica los efectos del tramo. {ok, nivel, efectos} o {ok:false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo ajustes.
+
 ## `MotorBalas` (`sim/motor_balas.gd`)
 
 - `definicion(id: String) -> Dictionary` — Definición de una bala del catálogo; {} si no existe.

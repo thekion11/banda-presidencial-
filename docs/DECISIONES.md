@@ -811,3 +811,12 @@ En difícil el filtro es la elección: la pierden 78 de 100 casuales y 56 de 100
 **Prueba:** `tests/test_presupuesto_agenda.gd`; el reproductor de la sesión de escritorio (`tests/repro_sim_auditoria.gd`) pasa de PRESENTE a CORREGIDO.
 **Queda sin tocar M7:** `control_preventivo_tc` sigue sin uso. Hacer obligatorio el paso por el Tribunal Constitucional para las leyes orgánicas e interpretativas cambia el balance de la agenda; es una decisión de diseño para el dueño.
 
+
+## DF. Cambios urgentes tras jugar en Windows (4-dic-2026)
+Cita del usuario: «si toco mis promesas me debe llevar al lugar para cumplirlas, se necesita poder cambiar cartas del mazo y que los impuestos sean mas faciles de modificar, buscar alianzas con paises de forma mas facil,el impacto de aprobacion debe ser un 50% mas alta en las cartas positivas» y, para los impuestos, «B» (un control propio, no solo cartas). Autorización de `data/`: §CG.
+- **Promesas:** en Congreso, cada promesa pendiente es un botón: si su carta está en la mano la elige en el mapa; si es una ley, lleva a la agenda; si no, explica cómo sacarla del mazo (`game/componentes/acciones_rapidas.gd`).
+- **Cambiar carta:** botón «Cambiar» junto al Corrector: la carta elegida va al descarte y entra otra; 1 movimiento, tope 2 por semana (`sim/motor_ajustes.gd`, `leyes.json › ajustes_rapidos › cambio_carta`). Entrada «ext» módulo `ajustes`, sin cambiar la versión del guardado.
+- **Impuestos:** pestaña Gabinete › Fondos, «Bajar / Subir impuestos» un tramo (de −3 a +3), 1 movimiento y 1 de capital, cada 4 semanas, con efectos ilustrativos (`leyes.json › ajustes_rapidos › impuestos`).
+- **Visitas de Estado:** 1 movimiento (antes 2), 1 de capital (antes 2) y 2 semanas de espera (antes 4) (`leyes.json › mundo › visita`).
+- **Aprobación:** los efectos positivos de aprobación de las cartas (y de sus obras al inaugurarse) rinden ×1,5 (`leyes.json › dinamica › mult_aprobacion_positiva_cartas`); los negativos y los eventos no cambian.
+Cambia la huella: se actualizaron las de las pruebas de oro.

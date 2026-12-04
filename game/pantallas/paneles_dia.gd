@@ -57,7 +57,7 @@ static func _camara_bloques(motor: MotorTurno, camara: bool, titulo: String, col
 	col.add_child(Tema.etiqueta("Mayoría necesaria para leyes de quórum calificado: %d votos." % minimo, 11, Tema.TEXTO_SUAVE))
 
 
-static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al_cartera: Callable = Callable(), al_presentar: Callable = Callable(), abierto: String = "") -> Control:
+static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al_cartera: Callable = Callable(), al_presentar: Callable = Callable(), abierto: String = "", al_promesa: Callable = Callable()) -> Control:
 	var est := motor.estado
 	var nombres: Dictionary = motor.catalogo_leyes["congreso"]["nombres"]
 	var col := VBoxContainer.new()
@@ -121,7 +121,13 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		if not corte.is_empty():
 			der.add_child(Tema.etiqueta(String(corte["texto"]), 12, Tema.mal() if int(corte["faltan"]) <= 8 else Tema.TEXTO_SUAVE, false, 600))
 		for pr in est.promesas_campana:
-			der.add_child(Tema.etiqueta(("Cumplida · " if pr["cumplida"] else "Pendiente · ") + String(pr["titulo"]), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
+			if pr["cumplida"] or not al_promesa.is_valid():
+				der.add_child(Tema.etiqueta(("Cumplida · " if pr["cumplida"] else "Pendiente · ") + String(pr["titulo"]), 12, Tema.bien() if pr["cumplida"] else Tema.TEXTO))
+				continue
+			var bp := Tema.boton("Pendiente · %s  ›" % String(pr["titulo"]), Tema.PANEL, Tema.TEXTO, 12, 44)  # tocarla lleva a donde se cumple (§DF)
+			bp.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			bp.pressed.connect(al_promesa.bind(String(pr["carta_id"])))
+			der.add_child(bp)
 	if al_cartera.is_valid():
 		var bc := Tema.boton("Cartera de proyectos reales", Tema.PANEL.lightened(0.1), Tema.TEXTO, 13, 48)
 		bc.pressed.connect(al_cartera)
