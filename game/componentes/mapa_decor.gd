@@ -1,13 +1,35 @@
 class_name MapaDecor
 extends Control
 ## Capa animada sobre el mapa: barcos que se mecen y pulso sobre la región elegida. Barata: solo redibuja ~20 fps.
+## Con Ajustes › «Reducir movimiento» (o sin animaciones) se dibuja quieta: un solo dibujado y sin redibujar en _process.
 
 var mapa: MapaChile
 var _t: float = 0.0
 var _acum: float = 0.0
+var _animado: bool = true
+
+
+func _ready() -> void:
+	_actualizar_modo()
+
+
+func _actualizar_modo() -> void:
+	## Fija el modo según el ajuste; al pasar a estático se dibuja una última vez con la fase en cero.
+	var nuevo := Movimiento.intenso()
+	if nuevo == _animado and is_processing() == nuevo:
+		return
+	_animado = nuevo
+	set_process(_animado)
+	if not _animado:
+		_t = 0.0
+		_acum = 0.0
+		queue_redraw()
 
 
 func _process(delta: float) -> void:
+	if not Movimiento.intenso():
+		_actualizar_modo()
+		return
 	_t += delta
 	_acum += delta
 	if _acum >= 0.05 and is_visible_in_tree():
