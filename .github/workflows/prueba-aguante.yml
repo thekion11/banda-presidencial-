@@ -1,0 +1,90 @@
+name: Prueba de aguante
+# Soak del motor: partidas seguidas con bots y acciones al azar durante muchos minutos (tools/prueba_aguante.gd): invariantes, errores de script con pila,
+# ms por turno, memoria y objetos entre partidas (fuga). Más una parte informativa con ventana real (xvfb) que recorre toda la interfaz y mide cuadros.
+on:
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos de la prueba del motor"
+        default: "60"
+      semilla:
+        description: "Semilla inicial"
+        default: "1"
+      minutos_fps:
+        description: "Minutos de la parte con ventana (0 = no correrla)"
+        default: "5"
+  schedule:
+    - cron: "17 2 * * 1"  # domingo ~23:17 en Chile (lunes 02:17 UTC): versión corta de 20 minutos
+
+concurrency:
+  group: aguante-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: "4.7.2-stable"
+
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'schedule' && 35 || 80 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Godot
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+      - name: Importar proyecto
+        run: |
+          godot --headless --import --path . 2>&1 | tee import.log || true
+          if grep -q "SCRIPT ERROR" import.log; then echo "El import tiene errores de script"; exit 1; fi
+      - name: Prueba de aguante del motor
+        env:
+          MINUTOS: ${{ github.event_name == 'schedule' && '20' || inputs.minutos }}
+          SEMILLA: ${{ inputs.semilla || '1' }}
+        run: |
+          mkdir -p aguante
+          set +e
+          XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . -s tools/prueba_aguante.gd -- --minutos "$MINUTOS" --semilla "$SEMILLA" --salida "$PWD/aguante" 2>&1 | tee aguante/registro.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ -f aguante/prueba_aguante.md ]; then cat aguante/prueba_aguante.md >> "$GITHUB_STEP_SUMMARY"; else echo "## Prueba de aguante: no dejó resumen (¿se cayó Godot?) rc=$rc" >> "$GITHUB_STEP_SUMMARY"; rc=${rc:-1}; [ "$rc" = 0 ] && rc=1; fi
+          n=$(grep -cE "SCRIPT ERROR|^ERROR:" aguante/registro.log || true)
+          echo "Líneas de error en el registro: $n" >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prueba-aguante
+          retention-days: 30
+          path: aguante/
+
+  ventana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true  # informativa
+    if: github.event_name == 'schedule' || inputs.minutos_fps != '0'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Godot y xvfb
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          command -v xvfb-run > /dev/null || (sudo apt-get update -q && sudo apt-get install -y -q xvfb > /dev/null)
+      - name: Importar proyecto
+        run: godot --headless --import --path . > /dev/null 2>&1 || true
+      - name: Cuadros con ventana real recorriendo la interfaz
+        env:
+          MINUTOS: ${{ github.event_name == 'schedule' && '5' || inputs.minutos_fps }}
+        run: |
+          mkdir -p fps
+          XDG_DATA_HOME="$(mktemp -d)" timeout $(( ${MINUTOS%.*} * 60 + 600 )) xvfb-run -a -s "-screen 0 1400x1400x24" godot --path . --rendering-method gl_compatibility --resolution 390x844 \
+            -s tools/prueba_aguante_fps.gd -- "$MINUTOS" "$PWD/fps/fps.md" 2>&1 | tee fps/registro.log || true
+          [ -f fps/fps.md ] && cat fps/fps.md >> "$GITHUB_STEP_SUMMARY" || echo "## Parte con ventana: sin resultado" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prueba-aguante-ventana
+          retention-days: 30
+          path: fps/
