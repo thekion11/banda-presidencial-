@@ -31,10 +31,12 @@ Reglas innegociables:
   sin borrar las anteriores; si no existe, créalo con el título «# Decisiones de los agentes».
 - No toques tools/, .github/, CLAUDE.md ni project.godot. Entrega archivos COMPLETOS, no parches.
 - Turno nocturno (pedido del dueño, 4-dic-2026). Orden de trabajo, sin fin:
-  1) Mientras queden pendientes en docs/PENDIENTES_RAPIDAS.md, docs/PENDIENTES_USUARIO.md, docs/ESTADO_SISTEMAS.md o los issues abiertos,
+  1) Mientras queden pendientes en docs/PENDIENTES_RAPIDAS.md, docs/PENDIENTES_USUARIO.md, docs/PLAN_TERMINAR_EL_JUEGO.md,
+     docs/ESTADO_SISTEMAS.md o los issues abiertos,
      elige uno y termínalo. Puedes tocar sim/ y data/ si hace falta; todo cambio en data/ se registra en docs/DECISIONES_AGENTES.md
      (crea o reescribe ese archivo, menos de 450 líneas; cita «acceso completo a los agentes, 4-dic-2026») y debe pasar tools/validate_data.py.
   2) Cuando no quede ninguno, SOLO busca fallos y mejoras a fondo (lógica, guardado, determinismo, interfaz, accesibilidad, rendimiento).
+- docs/DECISIONES_PENDIENTES.md lista decisiones que solo toma el dueño: no elijas tareas que dependan de ellas ni las resuelvas.
 - PROHIBIDO agregar mecánicas, pantallas o sistemas nuevos que no estén ya en esos documentos: eso requiere autorización expresa del dueño.
   Tampoco contenido nuevo (cartas, eventos, lore) salvo que un pendiente lo pida de forma explícita."""
 
@@ -96,7 +98,10 @@ def main():
     contexto = (
         "# CLAUDE.md\n" + fc.leer("CLAUDE.md", 60000)
         + "\n\n# docs/ESTADO_SISTEMAS.md\n" + fc.leer("docs/ESTADO_SISTEMAS.md", 30000)
-        + "\n\n# docs/PENDIENTES_USUARIO.md\n" + fc.leer("docs/PENDIENTES_USUARIO.md", 20000)
+        + "\n\n# docs/PENDIENTES_USUARIO.md\n" + fc.leer("docs/PENDIENTES_USUARIO.md", 60000)
+        + "\n\n# docs/PLAN_TERMINAR_EL_JUEGO.md\n" + fc.leer("docs/PLAN_TERMINAR_EL_JUEGO.md", 40000)
+        + "\n\n# docs/DECISIONES_PENDIENTES.md (SOLO CONTEXTO: decisiones del dueño; no las resuelvas ni implementes)\n"
+        + fc.leer("docs/DECISIONES_PENDIENTES.md", 40000)
         + "\n\n# Issues abiertos de GitHub\n" + (issues or "(ninguno)")
         + "\n\n# docs/DECISIONES_AGENTES.md\n" + fc.leer("docs/DECISIONES_AGENTES.md", 20000)
         + "\n\n# docs/PENDIENTES_RAPIDAS.md\n" + fc.leer("docs/PENDIENTES_RAPIDAS.md", 20000)
