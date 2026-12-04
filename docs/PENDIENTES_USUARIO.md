@@ -163,19 +163,27 @@ Contexto: Windows pasó a ser segunda plataforma (`docs/DECISIONES.md` §CE) y s
 | M5 | **Actualización del 2-dic-2026 (§DD):** con la investigación del dueño quedaron corregidos y con fuente oficial AIE, CAF, BAII, CPTPP, Interpol, OIEA y Unasur, y en instituciones la Corte Suprema, la PDI, el Tricel y el nombre de la Cámara. **Siguen pendientes de abrir en fuente oficial:** OEA, OCDE, APEC, CELAC, BID, CEPAL, Mercosur, OIT, FAO, Corte IDH, G20, BRICS, OPEP y Prosur; los años de FMI, OMS, OPS, FAO, Corte IDH, CEPAL y G77; el nombramiento del Defensor Nacional y la elección de los presidentes del Senado, la Cámara y el Tribunal Constitucional. La revisión legal (U4) quedó zanjada por decisión del dueño | En curso | Usuario |
 
 ## Sistemas v3 (autorizados el 4-dic-2026, «3) autorizo»; diseño en `docs/DISENO_SISTEMAS_V3.md`)
-Hacer **en este orden**, un PR por paso, con pruebas en verde (detalle, datos y pruebas de cada uno en el documento de diseño). Coordinar V3-02/V3-03 con la rama `fix/fiscal-realista`. Las 8 preguntas abiertas del final del diseño las decide el dueño; mientras tanto se usa lo recomendado allí.
+Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso, con pruebas en verde (detalle, datos y pruebas en el documento de diseño). Coordinar V3-02 y V3-04 con la rama `fix/fiscal-realista`. **V3-15 a V3-18 esperan la decisión del dueño sobre la pregunta 3** (trayectoria vs. habilidad personal; análisis y recomendación en la sección A del diseño): no empezarlos.
 - [ ] V3-01 Unidad fiscal (1 punto ≈ 0,1 % PIB ≈ US$330 M, ilustrativo): `leyes.json › unidad_fiscal` + `sim/unidad_fiscal.gd` + uso en el informe.
-- [ ] V3-02 (G) Ley de Presupuestos anual mínima: evento del 30-sep, 3 orientaciones, votación reutilizada; entrada `ley_presupuestos`.
-- [ ] V3-03 (D) `motor_empresas.gd`: aporte semanal de Codelco (cobre), ENAP (petróleo), EFE; sección en el informe; sin doble conteo.
-- [ ] V3-04 (D+G) Retiro de utilidades por empresa dentro de la Ley de Presupuestos.
-- [ ] V3-05 (E) `motor_subsidios.gd` + `data/subsidios.json`: costo semanal, habituación, cartas con `gasto_permanente`.
-- [ ] V3-06 (E) Lista «Gasto permanente» en `panel_presupuesto`, ajustar/derogar (entrada `subsidio`), ajuste anual en G.
-- [ ] V3-07 (F) Acuerdos/TLC en `leyes.json` + `motor_acuerdos.gd` con efecto en inversión y crecimiento.
-- [ ] V3-08 (F) Negociación y ratificación (entrada `acuerdo`), pestaña «Acuerdos» en el panel del mundo.
-- [ ] V3-09 (A) Personaje en sim y datos: trayectorias→habilidades, rasgos, `partido.personaje`.
-- [ ] V3-10 (A) Paso «Tu personaje» en `pantalla_afiliacion`, avatar por piezas, ficha en pausa, 2 eventos de rasgo.
-- [ ] V3-11 (C) `sim/puntos_habilidad.gd`: puntos desde `legado_carrera` + hitos, árbol de 16 nodos; entrada `habilidad`.
-- [ ] V3-12 (C) Gastar puntos en `pantalla_fin` y vista en `panel_pausa`.
-- [ ] V3-13 (B) `data/tecnologias.json` + `motor_tecnologias.gd` (cupo, costo semanal, desbloqueo de cartas); entrada `tec`.
-- [ ] V3-14 (B) Pestaña «Ciencia» en `panel_gestion`; 2º cupo con el nodo «Ciencia» de C.
-- [ ] V3-15 Balance con bots de todos los sistemas v3 y actualizar `docs/ESTADO_SISTEMAS.md`.
+- [ ] V3-02 (G) Ley de Presupuestos mínima: evento del 30-sep, 3 orientaciones, votación reutilizada; entrada `ley_presupuestos`.
+- [ ] V3-03 (D) Catálogo `data/empresas_estado.json`: todas las empresas del Estado reales, de control total y parcial, con fuente y fecha en `data/fuentes.json`, esquema y validador.
+- [ ] V3-04 (D) `motor_empresas.gd`: resultado semanal (utilidad o déficit) a fiscal; Codelco ligado al cobre, ENAP al petróleo; sin doble conteo.
+- [ ] V3-05 (D) Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha de solo lectura; acceso desde gestión e informe.
+- [ ] V3-06 (D) Retiro de utilidades («cuánto sacar») y mejoras/inversiones; entrada `empresa`.
+- [ ] V3-07 (D) Expansiones y servicios (tarifa, cobertura, calidad).
+- [ ] V3-08 (D) Dotación, funcionarios y puestos (directorio, gerente), con eventos sindicales y escándalos.
+- [ ] V3-09 (D) Crear empresa del Estado (ley de quórum calificado) y privatizar/cerrar.
+- [ ] V3-10 (D+G) Retiro anual por empresa dentro de la Ley de Presupuestos.
+- [ ] V3-11 (E) `motor_subsidios.gd` + `data/subsidios.json` con `flexible`, `base_legal` y fuente; costo semanal y habituación.
+- [ ] V3-12 (E) «Gasto permanente» en `panel_presupuesto`: ajustar/derogar solo los flexibles; los inflexibles solo por ley; entrada `subsidio`.
+- [ ] V3-13 (F) Acuerdos reales con fuente + inventados rotulados; `motor_acuerdos.gd` con efecto en inversión y crecimiento.
+- [ ] V3-14 (F) Negociar, modernizar capítulos de los vigentes y ratificar; entrada `acuerdo`; pestaña «Acuerdos».
+- [ ] V3-15 (A) Personaje en sim y datos (ESPERA pregunta 3).
+- [ ] V3-16 (A) Paso «Tu personaje» en la afiliación, avatar, ficha, eventos de rasgo (ESPERA pregunta 3).
+- [ ] V3-17 (C) `sim/puntos_habilidad.gd`: puntos por legado entre gobiernos y por hitos del mandato; árbol; entrada `habilidad` (ESPERA pregunta 3).
+- [ ] V3-18 (C) Gastar puntos en `pantalla_fin` y vista en pausa (ESPERA pregunta 3).
+- [ ] V3-19 (B) `data/tecnologias.json` + `motor_tecnologias.gd`; entrada `tec`.
+- [ ] V3-20 (B) Pestaña «Ciencia» en `panel_gestion`; 2º cupo con el nodo de C.
+- [ ] V3-21 (G) Reparto por temas y ministerios con 3 modos: recomendaciones, relleno automático o manual.
+- [ ] V3-22 (G) Debate presupuestario vivo: ministros piden, oposición negocia, comisión mixta, prensa.
+- [ ] V3-23 Balance con bots de todos los sistemas v3 y actualizar `docs/ESTADO_SISTEMAS.md`.

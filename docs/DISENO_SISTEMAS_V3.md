@@ -1,15 +1,16 @@
 # Diseño de sistemas v3 (4-dic-2026)
 
 > Autorizado por el usuario el 4-dic-2026: «pense en que deberiamos agregar personalizacion del personaje del jugador , junto a investigacion de tecnologias, puntso de habilidades. revisar el efecto fsical de las empresas del estado., el sistema de subsidio, los acuerdos economicos» y «3) autorizo». Ver `CLAUDE.md` §2.
+> **Respuestas del dueño a las 8 preguntas (4-dic-2026)** incorporadas abajo: 1 «si»; 2 empresas reales + creadas por el jugador con pantalla propia; 3 «hay que analizar» (análisis en A, sigue abierta); 4 «también hitos»; 5 «solo lo que la ley permite»; 6 «reales más inventados y poder mejorar los que existen»; 7 «por ahora 3» con meta por temas y ministerios y debate; 8 «si dale» (orden G→D→E→F→A→C→B).
 > Este documento es solo diseño: no hay código todavía. Los pasos de implementación están en la sección «Orden de implementación» y copiados en `docs/PENDIENTES_USUARIO.md` (§«Sistemas v3») para los agentes nocturnos.
 
 ## 0. Reglas comunes
 
-- **Unidad fiscal.** `fiscal` sigue siendo un índice 0–100. Para todos estos sistemas: **1 punto de fiscal ≈ 0,1 % del PIB ≈ US$330 M** (ilustrativo, rotulado en la interfaz como «cifra ilustrativa»). Se agrega `data/leyes.json › unidad_fiscal = {"pib_pct_por_punto": 0.1, "musd_por_punto": 330, "nota": "..."}` y un helper `sim/unidad_fiscal.gd` (a_musd, a_pct_pib) para que toda la UI traduzca igual.
+- **Unidad fiscal.** `fiscal` sigue siendo un índice 0–100. Para todos estos sistemas: **1 punto de fiscal ≈ 0,1 % del PIB ≈ US$330 M** (ilustrativo, rotulado en la interfaz como «cifra ilustrativa»; **confirmado por el dueño: «si»**). Se agrega `data/leyes.json › unidad_fiscal = {"pib_pct_por_punto": 0.1, "musd_por_punto": 330, "nota": "..."}` y un helper `sim/unidad_fiscal.gd` (a_musd, a_pct_pib) para que toda la UI traduzca igual.
 - **Datos.** Todo número vive en `data/leyes.json` (bloques nuevos: `personaje`, `tecnologias`, `puntos_habilidad`, `empresas_estado`, `subsidios`, `acuerdos_economicos`, `ley_presupuestos`). Los catálogos largos (tecnologías, subsidios) pueden ir en JSON propio (`data/tecnologias.json`, `data/subsidios.json`) con esquema en `data/schemas/` y chequeo en `tools/validate_data.py`. Cada bloque lleva `nota` con la cita del usuario y «cifras ilustrativas».
 - **sim/ determinista.** Motores RefCounted como `motor_presupuesto.gd`, con `_init(p_motor)`, `_cfg()`, `amanecer()` semanal y estado en `estado.<clave>`. Azar solo derivado de la semilla y la semana. ≤ 450 líneas por archivo.
 - **Guardado por eventos.** Cada acción del jugador es una entrada nueva en `ValidarGuardado.ENTRADAS`. Se sube `VERSION` **una sola vez por PR** que agregue tipos (hoy 9). Los guardados viejos siguen cargando (los estados nuevos nacen vacíos).
-- **Sin pantallas nuevas** salvo A (que extiende la pantalla de afiliación existente). Todo lo demás vive en paneles existentes: `panel_presupuesto.gd`, `panel_gestion.gd`, `pantalla_informe.gd`, el panel del mundo/diplomacia y `pantalla_fin.gd`.
+- **Sin pantallas nuevas** salvo A (que extiende la pantalla de afiliación existente) y D, que tiene **pantalla propia autorizada por el dueño** («deben tener su propia pantalla»). Todo lo demás vive en paneles existentes: `panel_presupuesto.gd`, `panel_gestion.gd`, `pantalla_informe.gd`, el panel del mundo/diplomacia y `pantalla_fin.gd`.
 - **Texto al jugador:** sátira, alias satíricos para personas reales, empresas reales con nombre real solo como institución (Codelco, ENAP, etc.) y cifras rotuladas como ilustrativas. Sin menciones a herramientas de generación en textos del juego.
 - **Pruebas de comportamiento** en `tests/` (formato de los `test_*.gd` actuales, headless): cada sistema prueba determinismo (misma semilla, mismo resultado), efecto esperado con signo correcto, guardado/carga ida y vuelta, y un barrido de bots de 200 partidas que no rompa las tasas de victoria (`tools/` de balance actual).
 
@@ -47,6 +48,19 @@
 
 ---
 
+**Análisis pendiente (pregunta 3, el dueño respondió «hay que analizar»; sigue ABIERTA).** ¿La trayectoria reemplaza la «habilidad personal» (PR-16, `leyes.json › habilidades`) o conviven?
+
+| | a) La trayectoria reemplaza (la habilidad sale de la trayectoria) | b) Conviven (trayectoria + habilidad elegida aparte) |
+|---|---|---|
+| Claridad para el jugador | Una sola decisión con historia («fui sindicalista, por eso negocio») | Dos decisiones parecidas; riesgo de confusión |
+| Guardado | `partido.habilidad` se sigue escribiendo (derivada); guardados viejos cargan igual: se les asigna la trayectoria que apunta a su habilidad | Sin migración; solo se agrega `partido.personaje` |
+| Balance | Igual que hoy (mismos 4 bonos) + sesgos de afinidad pequeños | Se apilan dos bonos de inicio: hay que bajar cada uno ~40 % o el inicio se vuelve fácil (bots: +3 a 5 pp de victoria estimados) |
+| Libertad | 5 trayectorias → 4 habilidades: dos trayectorias comparten habilidad | Combinaciones libres (20) |
+| Código | Cambia `generador_partido.gd` (una línea de origen del bono) | Nada que cambiar en lo existente |
+
+**Recomendación: a) reemplaza**, porque mantiene el balance ya medido, no apila bonos y no rompe guardados. Si el dueño quiere libertad, variante a′: la trayectoria propone su habilidad por defecto y se puede cambiar (sin apilar). Hasta que decida, V3-14 y V3-15 no se empiezan.
+
+
 ## B. Investigación de tecnologías
 
 **Objetivo.** Una línea de progreso de mediano plazo: el gobierno financia programas (I+D, CORFO, ANID, universidades) que tras varias semanas **desbloquean cartas** y dan bonos permanentes pequeños.
@@ -83,7 +97,7 @@
 **Objetivo.** Progresión del jugador **entre gobiernos** (y algo dentro del mandato), coherente con `legado_carrera`.
 
 **Mecánica.**
-- **Fuente de puntos:** (1) al cerrar un gobierno, `LegadoCarrera.tramo()` da puntos según el tramo (recordado 3, correcto 2, sin huella 1, caído 0); (2) dentro del mandato, 1 punto por cada hito anual cumplido (metas de legado de `metas.json` al 50 %, 100 %) con tope de 2 por mandato.
+- **Fuente de puntos:** (1) al cerrar un gobierno, `LegadoCarrera.tramo()` da puntos según el tramo (recordado 3, correcto 2, sin huella 1, caído 0); (2) **dentro del mandato (confirmado por el dueño: «también hitos»)**, 1 punto por cada hito anual cumplido (metas de legado de `metas.json` al 50 %, 100 %) con tope de 2 por mandato.
 - **Árbol de 4 ramas × 4 niveles** (16 nodos): Negociación (cohesión, Congreso), Comunicación (aprobación, redes), Gestión (capital, ejecución de obras), Hacienda (fiscal, costo de subsidios), más un nodo «Ciencia» en Gestión que abre el 2º cupo de B.
 - Cada nodo cuesta 1–3 puntos, requiere el anterior de su rama. Efectos son **porcentuales y pequeños** (2–5 %) aplicados donde ya se leen esos indicadores.
 - Los puntos y nodos persisten en la carrera (`estado.carrera`), como el legado. Reinicio («olvidar») solo entre gobiernos.
@@ -109,37 +123,49 @@
 
 ---
 
-## D. Empresas del Estado con flujo fiscal
+## D. Empresas del Estado (sistema completo con pantalla propia)
 
-**Objetivo.** Que el cobre y las empresas públicas muevan la caja: Codelco ligado al precio del cobre de `motor_economia`, ENAP al petróleo, y el resto con su aporte o déficit.
+**Pedido del dueño (pregunta 2):** «deberían ser todas las de la vida real, y en las que el estado aun tiene algo de control además de las que crea el jugador, deben tener su propia pantalla y poder cambiar cosas, mejoras, cuanto sacar, funcionarios, puestos, servicios, expansiones, y su déficit o utilidad».
 
-**Mecánica.**
-- 5 empresas: **Codelco**, **ENAP**, **BancoEstado**, **EFE** y **Correos/ENAMI** (agrupar si se quiere menos). Cada una tiene un aporte semanal base al fiscal y una elasticidad a un indicador:
-  `aporte = base + elasticidad × (indicador − referencia)` (Codelco con `cobre`; ENAP con `petroleo`, signo negativo; EFE deficitaria fija).
-- **Decisión anual** (en la Ley de Presupuestos, G): por empresa, «retiro de utilidades» alto/normal/bajo. Alto da más caja hoy y baja la `capacidad` (producción/inversión) de la empresa en semanas siguientes; bajo al revés. Así hay un trade-off intertemporal sin pantalla nueva.
-- Eventos existentes de Codelco/ENAP (si los hay en `eventos.json`) se enlazan por id a la empresa para modificar su capacidad.
-- Lo que hoy esté implícito en la media de `fiscal` por el cobre se **retira** de los enlaces de `economia` para no contar dos veces (revisar con el agente de `fix/fiscal-realista`).
+**Objetivo.** Que el Estado empresario sea un sistema jugable: cada empresa pública tiene resultado (utilidad o déficit) que entra a la caja fiscal, y el jugador decide cuánto sacar, cuánto invertir, a quién nombrar y qué servicios dar.
 
-**UI.** Sección «Empresas del Estado» en `pantalla_informe.gd` (tabla: aporte de la semana, del año, en US$ M ilustrativos) y la decisión de retiro dentro de G.
+**Catálogo (datos reales, con fuente y fecha de corte en `data/fuentes.json`).** `data/empresas_estado.json`, compilado de fuentes oficiales (Sistema de Empresas Públicas SEP, memorias anuales, DIPRES «Informe de empresas públicas», leyes orgánicas). Un registro por empresa con `control`: `"total"` o `"parcial"` (con % estatal y quién lo tiene: Fisco, CORFO, SEP). Lista inicial **a verificar** al compilar:
+- Control total, fuera del SEP: Codelco, ENAP, ENAMI, BancoEstado, TVN, EFE (y filiales), Metro, Correos, Casa de Moneda, Polla Chilena, ZOFRI (mayoría CORFO), Empresa Nacional Aeronáutica (ENAER), ASMAR, FAMAE, Comercializadora de Trigo, Sacor/SASIPA, Econssa, empresas portuarias (Arica, Iquique, Antofagasta, Coquimbo, Valparaíso, San Antonio, Talcahuano-San Vicente, Puerto Montt, Chacabuco, Austral).
+- Control parcial: participaciones de CORFO o del Fisco en sanitarias y otras sociedades (marcar el % y la fuente; si el Estado no tiene control efectivo se muestra «participación minoritaria» y solo se ve el dividendo).
+- Cifras de cada empresa (ingresos, resultado, dotación) son **reales con fuente** cuando existan y, si no, **ilustrativas rotuladas**. Satírico: el gerente y el directorio son personajes ficticios.
 
-**Datos (`leyes.json › empresas_estado`).**
+**Mecánica (por empresa, en `sim/motor_empresas.gd`; si pasa de 450 líneas se parte en `motor_empresas.gd` + `empresas_acciones.gd`).**
+- **Resultado semanal** = ingresos − costos − intereses. Ingresos = `capacidad` × precio del indicador ligado (Codelco: `cobre`; ENAP: `petroleo`, con signo invertido en margen; el resto: demanda base que crece con `crecimiento`) × tarifa. Costos = dotación × costo por funcionario + mantención + costo de servicios.
+- **Retiro de utilidades («cuánto sacar»):** porcentaje 0–100 % de la utilidad anual que pasa al Fisco (en el juego, a `fiscal`). Lo no retirado queda como caja de la empresa para mejoras. Retirar mucho baja la inversión y la capacidad en años siguientes.
+- **Mejoras/inversiones:** proyectos por empresa (p. ej. Codelco: nueva fundición, Rajo Inca; Metro: nueva línea; Correos: digitalización) con costo, semanas y efecto en capacidad, costos o calidad. Financiables con caja de la empresa, aporte fiscal o deuda (sube intereses).
+- **Expansiones:** nueva sucursal, línea, región o filial. Expansión regional da aprobación regional; una expansión grande puede requerir ley (reutiliza `motor_agenda`).
+- **Dotación y funcionarios:** número de trabajadores (± por paso); recortar baja costos pero dispara eventos sindicales (huelga en Codelco, paro portuario) y baja calidad del servicio.
+- **Puestos:** presidente del directorio, directores y gerente general, elegidos de una terna ficticia con competencia y afinidad política (como el gabinete). Nombrar operadores políticos da capital y cohesión, pero baja la eficiencia y sube la probabilidad de escándalo (sátira).
+- **Servicios:** cada empresa tiene 1–3 parámetros de servicio (tarifa, cobertura, calidad). Bajar tarifas sube aprobación y baja resultado; la calidad baja con poca inversión.
+- **Crear empresa del Estado:** el jugador funda una empresa (p. ej. Empresa Nacional del Litio, Farmacia Nacional, Aerolínea estatal) eligiendo sector de una lista, capital inicial (costo fiscal) y región. Requiere ley de quórum calificado (Art. 19 N° 21 CPR: el Estado solo desarrolla actividades empresariales si una ley de quórum calificado lo autoriza; verificar contra BCN). Las creadas usan la misma ficha y se rotulan «empresa creada en la partida».
+- **Privatizar o cerrar:** también requiere ley; da caja una vez y pierde el flujo.
+- **Resultado agregado:** la suma de resultados retirados (menos aportes de capital) entra a `fiscal` cada semana; las deficitarias (EFE, TVN según el año) restan. Lo implícito del cobre en `economia` se retira de sus enlaces para no contar dos veces (coordinar con `fix/fiscal-realista`).
+
+**UI (pantalla propia, autorizada).** `game/pantallas/pantalla_empresas.gd`, accesible desde `panel_gestion` («Empresas del Estado») y desde el informe trimestral. Lista con filtro (total, parcial, creadas), resultado del año en US$ M y semáforo; ficha por empresa con pestañas: Resumen (resultado, déficit/utilidad, caja), Retiro, Mejoras y expansiones, Personal y puestos, Servicios. Botón «Crear empresa». Paleta y reglas de `CLAUDE.md` §5, versión vertical y horizontal.
+
+**Datos.** Catálogo en `data/empresas_estado.json` (esquema en `data/schemas/`). Balance en `leyes.json › empresas_estado`:
 ```json
-"empresas_estado": {"nota": "... cifras ilustrativas ...",
-  "codelco": {"nombre": "Codelco", "base": 0.06, "indicador": "cobre", "referencia": 4.0, "elasticidad": 0.03, "capacidad_ini": 1.0},
-  "enap": {"nombre": "ENAP", "base": 0.0, "indicador": "petroleo", "referencia": 75, "elasticidad": -0.002, "capacidad_ini": 1.0},
-  "efe": {"nombre": "EFE", "base": -0.01},
-  "retiro": {"alto": {"mult_aporte": 1.3, "capacidad_semana": -0.002}, "normal": {"mult_aporte": 1.0, "capacidad_semana": 0.0},
-             "bajo": {"mult_aporte": 0.7, "capacidad_semana": 0.002}}, "capacidad_min": 0.7, "capacidad_max": 1.2}
+"empresas_estado": {"nota": "... cifras ilustrativas salvo las con fuente ...",
+  "costo_funcionario_semana": 0.00004, "paso_dotacion": 0.05, "retiro_defecto": 0.7,
+  "efecto_retiro_capacidad": -0.002, "tope_resultado_semanal_total": 0.25,
+  "operador_politico": {"capital": 2, "eficiencia": -0.08, "escandalo_prob": 0.03},
+  "crear": {"quorum": "quorum_calificado", "sectores": ["litio", "farmacia", "aerolinea", "energia", "banco_regional"], "capital_min": 3.0},
+  "codelco": {"indicador": "cobre", "referencia": 4.0, "elasticidad": 0.03}, "enap": {"indicador": "petroleo", "referencia": 75, "elasticidad": -0.002}}
 ```
-(Codelco a base ≈ 0,06 punto/semana ≈ US$20 M/semana ≈ US$1.000 M/año; ilustrativo.)
 
-**Interacción.** Fiscal semanal (principal), economía (cobre/petróleo ya existentes), aprobación solo vía eventos (huelga en Codelco).
+**Interacción.** Fiscal (resultado semanal y aportes), economía (cobre, petróleo, crecimiento), aprobación (tarifas, servicios, expansiones regionales, huelgas), cohesión y capital (nombramientos), Congreso (crear, privatizar, expansiones grandes), G (el retiro anual se fija también en la Ley de Presupuestos), C (nodo Hacienda mejora rendimiento).
 
-**Guardado.** Sin entrada propia: la decisión de retiro va dentro de la entrada de G. Estado `estado.empresas = {capacidad: {id: x}, retiro: {id: nivel}, acum_anio: {id: x}}`.
+**Guardado.** Entrada `empresa` = `{"accion": S, "id": S, "a": S, "b": S}` con acciones `retiro`, `mejora`, `expansion`, `dotacion`, `nombrar`, `servicio`, `crear`, `privatizar` (a/b = parámetros). Estado `estado.empresas = {id: {capacidad, caja, dotacion, puestos, servicios, mejoras_activas, acum_anio}}`.
 
-**Pruebas.** `test_empresas_estado.gd`: con cobre sobre la referencia Codelco aporta más; ENAP pierde con petróleo alto; retiro alto sube aporte y baja capacidad; capacidad acotada; suma anual coincide con el informe; sin doble conteo frente a `economia`.
+**Pruebas.** `test_empresas_estado.gd`: Codelco gana más con cobre alto y ENAP pierde con petróleo alto; retiro alto sube fiscal hoy y baja capacidad después; recortar dotación baja costos y gatilla evento sindical; nombrar operador baja eficiencia; crear empresa exige ley y luego aparece en la lista; tope total respetado; sin doble conteo; ida y vuelta del guardado. `tools/validate_data.py`: cada empresa real tiene fuente y fecha de corte.
 
-**Riesgos.** Ciclo del cobre que decida solo la partida. Acotar el aporte semanal total a ±0,15 punto.
+**Riesgos.** Microgestión (demasiadas perillas): valores por defecto sensatos y «delegar en el directorio» como opción. Que el cobre decida la partida (tope total). Fuentes desactualizadas: fecha de corte visible.
+
 
 ---
 
@@ -151,7 +177,8 @@
 - Cartas marcadas `gasto_permanente: "<id_subsidio>"` crean, al aprobarse la ley, un subsidio activo en `estado.subsidios`.
 - Cada subsidio: `costo_semanal` (fiscal), `aprobacion_semanal` por región/grupo (pequeña, decae con `habituacion` hasta un piso: la gente se acostumbra), `inercia` (quitarlo cuesta aprobación: `costo_retiro`).
 - Catálogo inicial ~10: PGU, Bolsillo Familiar Electrónico, subsidio eléctrico, subsidio al transporte público regional, sala cuna, subsidio habitacional DS49, bono invierno, gratuidad, IFE (temporal), subsidio al agua potable rural.
-- Acciones: **ajustar** monto (−25 %/+25 %, una vez por año, vía G o por carta) y **derogar** (requiere ley: reutiliza `motor_agenda` con urgencia).
+- **Solo lo que la ley permite (respuesta del dueño: «solo lo que la ley permite, según la ley hay algunos gastos no modificables»).** Cada subsidio lleva `flexible: true|false`, `base_legal` y `fuente`. Los gastos legalmente inflexibles (p. ej. PGU, Ley 21.419, y otros fijados por ley permanente; verificar en DIPRES «gasto inflexible» y BCN) no se pueden ajustar ni derogar desde el panel: solo con una **ley que modifique su ley base** por la agenda, con el quórum que corresponda. Los flexibles (programas por glosa presupuestaria) sí.
+- Acciones (solo flexibles): **ajustar** monto (−25 %/+25 %, una vez por año, vía G o por carta) y **derogar** (requiere ley: reutiliza `motor_agenda` con urgencia).
 - La regla de iniciativa exclusiva del Presidente en gasto (Art. 65, mejora #111) se muestra en la carta.
 
 **UI.** Lista «Gasto permanente» en `panel_presupuesto.gd` (costo semanal total en US$ M ilustrativos, cada subsidio con botón ajustar/derogar).
@@ -159,7 +186,7 @@
 **Datos.** `data/subsidios.json` + `leyes.json › subsidios = {"habituacion_semanas": 52, "piso_aprobacion": 0.3, "ajuste_paso": 0.25, "tope_costo_total": 1.2}`.
 ```json
 {"id": "pgu", "nombre": "Pensión Garantizada Universal", "costo_semanal": 0.25, "aprobacion_semanal": 0.04,
- "costo_retiro": 6.0, "carta": "pgu_aumento", "fuente": "ilustrativo"}
+ "costo_retiro": 6.0, "flexible": false, "base_legal": "Ley 21.419", "carta": "pgu_aumento", "fuente": "ilustrativo"}
 ```
 (PGU 0,25 punto/semana ≈ US$80 M/semana ≈ 1,3 % PIB anual; ilustrativo, orden de magnitud real.)
 
@@ -181,6 +208,8 @@
 - En `leyes.json › acuerdos_economicos` se listan acuerdos por país o bloque (`iso` de `mundo.json` o id de organismo): vigentes al inicio (reales: EE. UU., China, UE, CPTPP, Alianza del Pacífico, etc.; se marca la fuente) y **negociables** (ilustrativos: profundización, nuevo capítulo digital, acuerdo con India ampliado…).
 - Negociar: acción en el panel del mundo, cuesta capital y semanas (`semanas_negociacion`), con probabilidad basada en `motor_mundo.relacion(iso)` igual que las visitas. Al firmarse va a **ratificación** en el Congreso (reutiliza `motor_agenda` como ley simple).
 - Efecto vigente: empuja la media de `inversion` y `crecimiento` en `motor_economia` (peso por tamaño del socio) y suma relación con el socio; puede tener costo sectorial (aprobación −0,5 en regiones agrícolas para ciertos acuerdos).
+- **Reales e inventados (respuesta del dueño: «reales más inventados y poder mejorar los que existen»).** Cada acuerdo lleva `real: true|false`; los inventados se rotulan «acuerdo ilustrativo».
+- **Modernizar** un acuerdo vigente: capítulos (digital, género, medio ambiente, servicios, inversión) que se negocian igual que un acuerdo nuevo, más rápido, y suman su propio efecto pequeño.
 - Un acuerdo puede **suspenderse** por evento (relación < umbral).
 
 **UI.** En el panel del mundo/diplomacia existente: pestaña «Acuerdos» (lista con estado: vigente, negociando, en Congreso).
@@ -195,7 +224,7 @@
 
 **Interacción.** Economía (medias de inversión/crecimiento → fiscal indirecto), mundo (relaciones), Congreso (ratificación), aprobación regional.
 
-**Guardado.** Entrada `acuerdo` = `{"accion": S ("negociar"|"abandonar"), "id": S}`. La ratificación usa entradas de agenda existentes.
+**Guardado.** Entrada `acuerdo` = `{"accion": S ("negociar"|"modernizar"|"abandonar"), "id": S, "capitulo": S}` (capitulo vacío si no aplica). La ratificación usa entradas de agenda existentes.
 
 **Pruebas.** `test_acuerdos.gd`: con relación alta la probabilidad sube; firmado pero no ratificado no tiene efecto; vigente empuja la media de inversión; suspensión al bajar la relación; determinismo.
 
@@ -231,36 +260,45 @@
 **Riesgos.** Que «expansivo» siempre convenga antes de una elección. Aceptable (es sátira realista), pero el riesgo y la meta de balance deben castigar repetirlo.
 
 ---
+**Meta posterior (respuesta del dueño: «por ahora 3 como meta para salida que sea por temas y ministerios, y que se pueda tomar las recomendaciones o simplemente relleno automático o manual, esa parte puede ser como todo un debate que haga vivo el juego»).** Primero se entregan las 3 orientaciones (V3-02). Después:
+- **Asignación por temas y ministerios:** el gasto del año se reparte en partidas (temas: salud, educación, seguridad, vivienda, transporte…; y por ministerio). Cada partida mueve los indicadores de su sector y los proyectos de `motor_presupuesto`.
+- **Tres modos:** *aceptar recomendaciones* (la propuesta de Hacienda y de cada ministro, que refleja su agenda propia y su afinidad), *relleno automático* (reparte según la orientación elegida) o *manual* (sliders por partida con el total como límite).
+- **Debate presupuestario (fase viva, 4–8 semanas de oct-nov):** los ministros piden más (con lealtad en juego si se les niega), la oposición y las bancadas condicionan votos a partidas (reutiliza `motor_oposicion` y la mesa con el gobierno), comisión mixta, titulares de prensa y redes. Cada semana se puede ceder o mantener; si no se despacha a tiempo rige el proyecto del Ejecutivo.
+- Guardado: entradas `ley_presupuestos` con `accion` (`partida`, `ceder`, `mantener`) además de la final.
 
-## Orden de implementación (PRs pequeños)
 
-Cada paso es un PR con pruebas en verde y, si toca UI, captura comparada. Coordinar con la rama `fix/fiscal-realista` antes de V3-02.
+## Orden de implementación (PRs pequeños; orden confirmado por el dueño: «si dale»)
+
+Cada paso es un PR con pruebas en verde y, si toca UI, captura comparada. Coordinar con la rama `fix/fiscal-realista` antes de V3-02 y V3-04.
 
 | Orden | Paso | Depende de |
 |---|---|---|
-| V3-01 | `unidad_fiscal` en `leyes.json` + `sim/unidad_fiscal.gd` + uso en `pantalla_informe` (solo traducción a US$ M y % PIB) | — |
-| V3-02 | G mínimo: evento anual de Ley de Presupuestos con 3 orientaciones y votación reutilizada; entrada `ley_presupuestos`; VERSION+1 | V3-01 |
-| V3-03 | D: `motor_empresas.gd` (aporte semanal Codelco/ENAP/EFE ligado a cobre/petróleo), sección en informe; quitar doble conteo en `economia` | V3-01 |
-| V3-04 | D en G: decisión de retiro por empresa dentro de la Ley de Presupuestos | V3-02, V3-03 |
-| V3-05 | E: `motor_subsidios.gd` + `data/subsidios.json` + esquema; cartas con `gasto_permanente`; costo semanal y habituación | V3-01 |
-| V3-06 | E UI y acciones: lista en `panel_presupuesto`, ajustar/derogar (entrada `subsidio`, VERSION+1), ajuste anual dentro de G | V3-05, V3-02 |
-| V3-07 | F: acuerdos en `leyes.json`, `motor_acuerdos.gd` (efecto en medias de economía), vigentes al inicio | V3-01 |
-| V3-08 | F negociación y ratificación (entrada `acuerdo`, VERSION+1), pestaña «Acuerdos» en panel del mundo | V3-07 |
-| V3-09 | A datos y sim: `personaje` en `leyes.json`, trayectorias→habilidades, rasgos con mods; campo `partido.personaje`; VERSION+1 | — |
-| V3-10 | A UI: paso «Tu personaje» en `pantalla_afiliacion` + avatar por piezas + ficha en pausa; 2 eventos de rasgo | V3-09 |
-| V3-11 | C: `sim/puntos_habilidad.gd` (puntos desde `legado_carrera` + hitos), nodos y mods; entrada `habilidad`; VERSION+1 | V3-09 |
-| V3-12 | C UI: gastar puntos en `pantalla_fin` y vista en `panel_pausa` | V3-11 |
-| V3-13 | B: `data/tecnologias.json` + esquema + `motor_tecnologias.gd` (cupo, progreso, costo semanal, desbloqueo de cartas); entrada `tec`; VERSION+1 | V3-01 |
-| V3-14 | B UI: pestaña «Ciencia» en `panel_gestion`; nodo «Ciencia» de C abre 2º cupo | V3-13, V3-11 |
-| V3-15 | Balance: barrido de bots con todos los sistemas, ajustar cifras en `data/`, actualizar `docs/ESTADO_SISTEMAS.md` | todos |
+| V3-01 | Unidad fiscal: `leyes.json › unidad_fiscal` + `sim/unidad_fiscal.gd` + uso en `pantalla_informe` | — |
+| V3-02 | G mínimo: evento anual, 3 orientaciones, votación reutilizada; entrada `ley_presupuestos`; VERSION+1 | V3-01 |
+| V3-03 | D catálogo: `data/empresas_estado.json` con todas las empresas reales (total y parcial) + fuentes en `data/fuentes.json` + esquema y validador | — |
+| V3-04 | D motor: `motor_empresas.gd` con resultado semanal (utilidad/déficit) a fiscal, Codelco–cobre, ENAP–petróleo; quitar doble conteo | V3-01, V3-03 |
+| V3-05 | D pantalla propia: `pantalla_empresas.gd` (lista + ficha de solo lectura) y acceso desde gestión e informe | V3-04 |
+| V3-06 | D retiro de utilidades y mejoras/inversiones (entrada `empresa`, VERSION+1) | V3-05 |
+| V3-07 | D expansiones y servicios (tarifa, cobertura, calidad) | V3-06 |
+| V3-08 | D dotación, funcionarios y puestos (directorio, gerente; eventos sindicales y escándalos) | V3-06 |
+| V3-09 | D crear empresa (ley de quórum calificado) y privatizar/cerrar | V3-06 |
+| V3-10 | D en G: retiro anual por empresa dentro de la Ley de Presupuestos | V3-02, V3-06 |
+| V3-11 | E motor: `motor_subsidios.gd` + `data/subsidios.json` con `flexible`/`base_legal`/fuente; costo semanal y habituación | V3-01 |
+| V3-12 | E UI: «Gasto permanente» en `panel_presupuesto`; ajustar/derogar solo flexibles; inflexibles por ley (entrada `subsidio`) | V3-11, V3-02 |
+| V3-13 | F acuerdos reales con fuente + inventados rotulados; `motor_acuerdos.gd` con efecto | V3-01 |
+| V3-14 | F negociar, modernizar capítulos y ratificar (entrada `acuerdo`); pestaña «Acuerdos» | V3-13 |
+| V3-15 | A sim y datos (**espera la decisión de la pregunta 3**) | decisión |
+| V3-16 | A UI: paso «Tu personaje», avatar, ficha, eventos de rasgo | V3-15 |
+| V3-17 | C sim: puntos por legado y por hitos del mandato, árbol, entrada `habilidad` | V3-15 |
+| V3-18 | C UI: `pantalla_fin` y pausa | V3-17 |
+| V3-19 | B sim: `data/tecnologias.json` + `motor_tecnologias.gd`, entrada `tec` | V3-01 |
+| V3-20 | B UI: pestaña «Ciencia»; 2º cupo con nodo de C | V3-19, V3-17 |
+| V3-21 | G meta: reparto por temas y ministerios con 3 modos (recomendaciones, automático, manual) | V3-02 |
+| V3-22 | G debate presupuestario vivo (ministros, oposición, comisión mixta, prensa) | V3-21 |
+| V3-23 | Balance con bots de todos los sistemas v3 y `docs/ESTADO_SISTEMAS.md` | todos |
 
-## Preguntas abiertas para el dueño
+## Preguntas del dueño
 
-1. ¿Confirmas la unidad 1 punto de fiscal ≈ 0,1 % PIB ≈ US$330 M, y que se muestre en la UI como «ilustrativo»?
-2. Empresas del Estado: ¿basta con Codelco, ENAP, BancoEstado y EFE, o quieres más (ENAMI, Correos, TVN, Metro)?
-3. Personaje: ¿la trayectoria reemplaza la «habilidad personal» actual (recomendado) o conviven las dos?
-4. Puntos de habilidad: ¿solo entre gobiernos (más simple) o también a mitad de mandato por hitos (propuesto)?
-5. Subsidios: ¿se pueden derogar siempre (con costo) o algunos (PGU) son políticamente intocables?
-6. TLC: ¿los acuerdos negociables pueden ser ficticios/ilustrativos o solo los que Chile realmente negocia hoy?
-7. Ley de Presupuestos: ¿basta con 3 orientaciones (mínimo de #11) o quieres repartir por ministerio en la misma decisión?
-8. ¿Prioridad del orden? Propuesto: G → D → E → F → A → C → B (lo fiscal primero, porque se apoya en `fix/fiscal-realista`).
+Resueltas el 4-dic-2026: 1 (unidad, «si»), 2 (empresas: todas las reales + creadas, pantalla propia), 4 («también hitos»), 5 («solo lo que la ley permite»), 6 («reales más inventados y poder mejorar los que existen»), 7 (3 orientaciones primero; meta por temas y ministerios con debate), 8 (orden, «si dale»).
+
+**Abierta:** 3. ¿Trayectoria reemplaza la habilidad personal o conviven? Ver el análisis en la sección A (recomendación: reemplaza). Bloquea V3-15 a V3-18.
