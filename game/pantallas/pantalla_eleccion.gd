@@ -142,7 +142,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		al_continuar.call())
 	raiz.add_child(b)
 	raiz.set_meta("atras", "Toca el botón de abajo para seguir.")  # Atrás no salta el resultado de la elección
-	return raiz
+	return Tapa.cubrir(raiz, false)  # opaca a pantalla completa: lo de abajo (el día y el fondo de Main) no se dibuja
 
 
 static func texto_poblacion(res: Dictionary, ruido: float) -> String:
