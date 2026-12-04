@@ -6,6 +6,7 @@ var _tween: Tween
 
 
 func _init() -> void:
+	set_meta("sin_tapa", true)  # se muestra y oculta solo: Tapa no lo toca
 	add_theme_font_override("font", Tema.fuente_titulo())
 	add_theme_font_size_override("font_size", 12)
 	add_theme_color_override("font_color", Tema.TINTA)

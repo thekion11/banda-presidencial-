@@ -12,6 +12,8 @@ static var _elev: PackedByteArray = PackedByteArray()
 static var _datos: Dictionary = {}
 static var _cache_clave: String = ""
 static var _cache: Dictionary = {}
+static var _previa_clave: String = ""  # la vista anterior (otro tamaño): ver preparar
+static var _previa: Dictionary = {}
 const COLOR_PROPIA := Color("#00A99D")  # líneas creadas por el jugador (P1, P2…): distinto de todas las reales
 static var propias: Array = []  # estado.lineas_jugador de la partida abierta (las pantallas lo asignan antes de dibujar)
 static var fecha_iso: String = "2026-03-11"  # fecha de la partida (la fija cada pantalla que dibuja el mapa)
@@ -129,6 +131,13 @@ static func preparar(tam: Vector2, margen: Vector2) -> Dictionary:
 	var clave := "%d,%d,%d,%d,%s" % [int(tam.x), int(tam.y), int(margen.x), int(margen.y), fecha_iso]  # «abierta» de las líneas futuras depende de la fecha
 	if clave == _cache_clave:
 		return _cache
+	if clave == _previa_clave:  # al abrir, el mapa se dibuja primero con su alto mínimo y luego con el final: guardar los dos evita
+		var t: Dictionary = _cache  # proyectar dos veces las ~23.000 calles en cada apertura (~90 ms cada vez)
+		_cache = _previa
+		_previa = t
+		_previa_clave = _cache_clave
+		_cache_clave = clave
+		return _cache
 	var d := datos()
 	var c: Dictionary = {"calles": [], "metro": [], "rio": PackedVector2Array(), "parques": [], "estaciones": PackedVector2Array(), "est_lineas": []}
 	if d.is_empty():
@@ -183,6 +192,9 @@ static func preparar(tam: Vector2, margen: Vector2) -> Dictionary:
 		c["estaciones"][i] = mejor_p
 	c["_tam"] = tam
 	c["_margen"] = margen
+	if _cache_clave != "":
+		_previa_clave = _cache_clave
+		_previa = _cache
 	_cache_clave = clave
 	_cache = c
 	return c
@@ -217,6 +229,8 @@ static func reiniciar() -> void:
 	ocultas.clear()
 	propias = []
 	_cache_clave = ""
+	_previa_clave = ""
+	_previa = {}
 
 
 static func tinta_sobre(id: String) -> Color:

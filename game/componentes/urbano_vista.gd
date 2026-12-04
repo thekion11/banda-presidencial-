@@ -66,8 +66,9 @@ func _dibujar_base(con_metro: bool, escala_linea: float, suave: float, radio: in
 		ci.draw_style_box(Tema.caja(Color("#EFEADF"), roundi(radio * s)), Rect2(Vector2.ZERO, tam * s))  # fondo con las esquinas redondeadas
 		ci.draw_set_transform(p * s, 0.0, Vector2(z * s, z * s))
 		UrbanoBase.dibujar(ci, tam, MARGEN, con_metro, escala_linea, suave, true)
+	_cache.guardar_copia = zoom == 1.0 and pan == Vector2.ZERO  # la vista con que se abre el mapa se guarda para la próxima apertura
 	_cache.preparar(size, s, clave)
-	draw_texture_rect(_cache.get_texture(), Rect2(Vector2.ZERO, size), false)
+	draw_texture_rect(_cache.textura(), Rect2(Vector2.ZERO, size), false)
 	draw_style_box(Tema.caja(Color(0, 0, 0, 0), radio, Tema.BORDE_CLARO, 1), Rect2(Vector2.ZERO, size))
 	draw_set_transform(pan, 0.0, Vector2(zoom, zoom))
 
