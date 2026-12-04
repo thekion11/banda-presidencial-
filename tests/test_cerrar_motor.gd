@@ -1,5 +1,7 @@
 extends SceneTree
-## MotorTurno.cerrar(): libera los ciclos de referencias (sub-motores ↔ motor). Tras N partidas jugadas y cerradas la memoria y los objetos no crecen; sin cerrar sí crecen (la fuga que había).
+## MotorTurno.cerrar(): libera los ciclos de referencias (sub-motores ↔ motor). Tras N partidas jugadas y cerradas la memoria y los objetos no crecen.
+## Desde el 4-dic-2026 (prueba de aguante) todos los sub-motores guardan el motor con referencia débil: sin cerrar tampoco crecen. El último ciclo
+## fuerte era MotorIntermedias; si vuelve uno, la primera comprobación falla.
 
 var _fallos := 0
 
@@ -41,7 +43,8 @@ func _init() -> void:
 	var sin := _crecimiento(datos, false, n)
 	var con := _crecimiento(datos, true, n)
 	print("sin cerrar: %s · cerrando: %s" % [sin, con])
-	_check(int(sin["objetos"]) > 20 * n, "sin cerrar las partidas se acumulan (la fuga existía: %d objetos)" % int(sin["objetos"]))
+	_check(int(sin["objetos"]) < 5 * n, "sin cerrar, las partidas se acumulan: hay un ciclo de referencias fuerte motor <-> sub-motor (%d objetos tras %d partidas)" % [int(sin["objetos"]), n])
+	_check(float(sin["mem_mb"]) < 0.1 * n, "sin cerrar, la memoria estática crece (%.1f MB tras %d partidas)" % [float(sin["mem_mb"]), n])
 	_check(int(con["objetos"]) < 5 * n, "cerrando, los objetos no crecen con las partidas (%d objetos tras %d partidas)" % [int(con["objetos"]), n])
 	_check(float(con["mem_mb"]) < 0.1 * n, "cerrando, la memoria estática no crece (%.1f MB tras %d partidas)" % [float(con["mem_mb"]), n])
 	# cerrar no cambia el resultado: la misma semilla da la misma huella con y sin cerrar
