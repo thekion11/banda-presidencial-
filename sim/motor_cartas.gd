@@ -155,6 +155,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		return {"ok": false, "razon": "ya_ejecutada"}
 	if _m.estado.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
 		return {"ok": false, "razon": "en_espera_tras_rechazo"}
+	var fiscal_antes := _m.estado.ind("fiscal")
 	_m.estado.registrar_entrada("jugar", {"idx": idx, "ministro": ministro_id, "region": region_id, "delegada": delegada})
 	_m.estado.pa_actual -= costo
 	_m.estado.delegadas_turno += 1 if delegada else 0
@@ -167,7 +168,10 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada)
 	_m.coalicion.carta_jugada(carta)
 	if bool(_m.catalogo_leyes["mano"]["continua"]):
-		_m.mazo.refiltrar_mano()  # mano continua: entra otra carta al instante; si la jugada dejó otra carta fuera de su ventana (p. ej. fiscal_min), vuelve al descarte
+		if _m.estado.ind("fiscal") < fiscal_antes:  # si bajó el fiscal, una carta con fiscal_min pudo quedar fuera de su ventana: vuelve al descarte
+			_m.mazo.refiltrar_mano()
+		else:
+			_m.robar_mano(int(_m.catalogo_leyes["mano"]["tamano"]))  # mano continua: entra otra carta al instante
 	_m.mazo.reposicion()
 	res["ok"] = true
 	res["costo"] = costo
