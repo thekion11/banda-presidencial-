@@ -438,11 +438,11 @@ func _abrir_cartera() -> void:
 
 
 func _abrir_hito(obra: Dictionary) -> void:
-	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], func() -> void: pass, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", "")))))
+	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], _refrescar, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", "")))))
 
 
 func _abrir_urbano() -> void:
-	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), func() -> void: pass, _abrir_hito))
+	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), _refrescar, _abrir_hito))  # al volver se repinta la cabecera y la mano
 
 
 func _abrir_baul() -> void:
