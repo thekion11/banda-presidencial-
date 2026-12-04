@@ -142,7 +142,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
 	var panel_cifras := FilasUI.tarjeta(tarjeta)
 	var horizontal := Disposicion.activa()  # escritorio: las cifras a la izquierda; el mapa y la lista de regiones a la derecha, sin desplazamiento doble
-	var der := FilasUI.col(8)
+	var der: VBoxContainer = FilasUI.col(8) if horizontal else null  # solo en escritorio: en el teléfono quedaba huérfana (prueba de aguante)
 	cuerpo.add_child(panel_cifras)
 	var lista := FilasUI.col(5)
 	var visibles := filas(res)

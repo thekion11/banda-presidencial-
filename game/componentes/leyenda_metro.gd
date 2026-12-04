@@ -28,12 +28,14 @@ func _ready() -> void:
 	_todas.pressed.connect(_alternar_todas)
 	cab.add_child(_todas)
 	add_child(cab)
-	var fila: Container = HFlowContainer.new()  # si hay más de 7 líneas (las del jugador), las fichas pasan a una segunda fila
-	fila.add_theme_constant_override("h_separation", 2)
-	fila.add_theme_constant_override("v_separation", 4)
-	if compacta:
+	var fila: Container
+	if compacta:  # una sola fila deslizable
 		fila = HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 2)
+	else:  # si hay más de 7 líneas (las del jugador), las fichas pasan a una segunda fila
+		fila = HFlowContainer.new()
+		fila.add_theme_constant_override("h_separation", 2)
+		fila.add_theme_constant_override("v_separation", 4)
 	for l in UrbanoBase.ids_lineas():
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(44, 44)

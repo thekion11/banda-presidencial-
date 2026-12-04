@@ -4,11 +4,14 @@ extends RefCounted
 ## Las fechas son ISO (leyes.json › intermedias) y el turno se calcula desde calendario.fecha_inicio_mandato y dias_por_turno. El resultado queda en estado.intermedias.
 ## Primera vuelta: voto del oficialismo por región, alcaldías (premio a la mayoría) y gobernadores (art. 111 CPR: 40 %); segunda votación de gobernador 4 semanas después.
 
-var m: MotorTurno
+var _ref: WeakRef  # referencia débil: con una fuerte, el ciclo RefCounted motor <-> módulo dejaba vivo cada motor (prueba de aguante)
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
 
 
 func _init(motor: MotorTurno) -> void:
-	m = motor
+	_ref = weakref(motor)
 
 
 func _cfg() -> Dictionary:
