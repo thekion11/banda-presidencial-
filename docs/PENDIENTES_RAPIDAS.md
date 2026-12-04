@@ -27,7 +27,7 @@ Fuentes: `presidente-mejoras.md` (300 + Top 20), `README.md` (crítica del 03-12
 | 15 | Margen de la votación («se aprueba por X votos») (107) | Es restar votos a favor menos el umbral en el resultado que ya se muestra | `game/pantallas/overlays_dia.gd`, `game/componentes/hemiciclo.gd` | no |
 | 16 | «Paso 3 de 6» en la tarjeta del tutorial (78) | Solo hay que pintar el índice y el total del arreglo de pasos | `game/componentes/tutorial.gd` | no |
 | 17 | Botón «Saltar tutorial» desde el primer paso (73) | `tutorial.gd::_cerrar` ya existe: falta un botón que lo llame | `game/componentes/tutorial.gd` | no |
-| 18 | «Repetir tutorial» en Ajustes (74) | `tutorial.gd` ya borra las claves (línea 54): falta un botón que llame a esa función | `game/pantallas/pantalla_ajustes.gd`, `game/componentes/tutorial.gd` | no |
+| 18 | **HECHO** «Repetir tutorial» en Ajustes (74) | Botón en Ajustes que llama a `Tutorial.reiniciar()` (nueva función estática que borra `tutorial_visto` y `ayuda_gobierno`) y muestra un aviso. Prueba: `tests/test_repetir_tutorial.gd` | `game/pantallas/pantalla_ajustes.gd`, `game/componentes/tutorial.gd` | no |
 | 19 | Resaltar el botón exacto en el tutorial y no toda la barra (77) | Es cambiar los `_nav` repetidos del arreglo `objetivos` por cada botón | `game/pantallas/pantalla_dia.gd`, `game/componentes/barras.gd` | no |
 | 20 | Vibración corta al jugar una carta (49) | `feedback.gd` ya trae `Input.vibrate_handheld(ms)`: falta llamarlo desde la mano | `game/componentes/mano_ui.gd`, `game/componentes/feedback.gd` | no |
 | 21 | «Reanudar» primero y más grande en la pausa (39) | Es reordenar los botones y ajustar su tamaño | `game/pantallas/panel_pausa.gd` | no |

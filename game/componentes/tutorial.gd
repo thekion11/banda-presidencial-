@@ -2,9 +2,11 @@ class_name Tutorial
 extends Control
 ## Tutorial de la primera partida: 6 pasos sobre mano, movimientos, delegación, gabinete, campaña y turno. Saltable.
 ## Y una ayuda breve el primer día de gobierno (delegar, agenda legislativa, ahorro, mundo e instituciones).
-## Solo se guarda una preferencia local (user://preferencias.json) para no repetirlos.
+## Solo se guarda una preferencia local (user://preferencias.json) para no repetirlos; Ajustes › «Repetir tutorial» la borra.
 
 static var ruta: String = "user://preferencias.json"
+
+const CLAVES := ["tutorial_visto", "ayuda_gobierno"]
 
 const PASOS := [
 	["Tu mano", "Cada carta es una acción de gobierno. Toca una para verla; deslízala hacia arriba para jugarla. Al jugarla entra otra."],
@@ -44,6 +46,12 @@ static func _prefs() -> Dictionary:
 	return d if d is Dictionary else {}
 
 
+static func _escribir(d: Dictionary) -> void:
+	var f := FileAccess.open(ruta, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify(d))
+
+
 static func debe_mostrar(p_clave: String = "tutorial_visto") -> bool:
 	return not bool(_prefs().get(p_clave, false))
 
@@ -51,11 +59,17 @@ static func debe_mostrar(p_clave: String = "tutorial_visto") -> bool:
 static func marcar_visto(p_clave: String = "") -> void:
 	## Sin clave marca todas las ayudas (saltarlas en pruebas o en «Partida rápida»); con clave, solo esa.
 	var d := _prefs()
-	for k in (["tutorial_visto", "ayuda_gobierno"] if p_clave == "" else [p_clave]):
+	for k in (CLAVES if p_clave == "" else [p_clave]):
 		d[k] = true
-	var f := FileAccess.open(ruta, FileAccess.WRITE)
-	if f != null:
-		f.store_string(JSON.stringify(d))
+	_escribir(d)
+
+
+static func reiniciar() -> void:
+	## Ajustes › «Repetir tutorial»: borra las claves de ayudas vistas para que vuelvan a mostrarse. Las demás preferencias quedan.
+	var d := _prefs()
+	for k in CLAVES:
+		d.erase(k)
+	_escribir(d)
 
 
 func _ready() -> void:
