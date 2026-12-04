@@ -72,19 +72,20 @@ func _ready() -> void:
 		_cola_eventos = motor.ultimos_eventos.duplicate()
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
-	_siguiente_evento()
 	if Tutorial.debe_mostrar() and motor.estado.etapa == "campana" and motor.estado.turno_actual == 1:
 		var tut := Tutorial.new()
 		tut.leyes = motor.catalogo_leyes
 		tut.objetivos = [_mano, _r["pa"], _btn_deleg, _nav, _nav, _btn_jugar]
-		_capa.add_child(tut)
+		_capa.add_child(tut); tut.cerrado.connect(_siguiente_evento)  # los eventos esperan al tutorial (prueba 03-dic, punto 3)
 	elif Tutorial.debe_mostrar("ayuda_gobierno") and motor.estado.etapa == "gobierno" and motor.estado.turno_actual == 1 and motor.estado.ciclo == 1:
 		var ayuda := Tutorial.new()  # primer día de gobierno: delegar, agenda legislativa y ahorro (una sola vez)
 		ayuda.pasos = Tutorial.PASOS_GOBIERNO
 		ayuda.clave = "ayuda_gobierno"
 		ayuda.leyes = motor.catalogo_leyes
 		ayuda.objetivos = [_btn_deleg, _nav, _r["pa"], _nav, _nav]
-		_capa.add_child(ayuda)
+		_capa.add_child(ayuda); ayuda.cerrado.connect(_siguiente_evento)
+	else:
+		_siguiente_evento()
 
 
 # ------------------------------------------------------------------ estado -> UI

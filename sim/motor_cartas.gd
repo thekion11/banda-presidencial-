@@ -310,7 +310,7 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 	_m.estado.registrar_entrada("aprobar_propuesta", {"prop": prop_id, "variante": variante_id, "region": region_id, "custom": custom, "nombres": nombres})
 	_m.estado.pa_actual -= costo
 	var ratio := clampf(float(prop["capacidad_musd"]) / float(variante["costo_musd"]), float(_m.catalogo_leyes["dinamica"]["ratio_obra_min"]), 1.0)
-	var region := region_id if region_id != "" else String(prop.get("region", ""))
+	var region := String(prop.get("region", "")) if String(prop.get("region", "")) != "" else region_id  # la región propia de la propuesta manda sobre la seleccionada en el mapa (prueba 03-dic, punto 2)
 	var final: Array = []
 	for ef in variante["efectos"]:
 		if ef["ind"] == "aprobacion":

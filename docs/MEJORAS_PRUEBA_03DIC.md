@@ -1,0 +1,389 @@
+# Presidente de Chile — ~300 mejoras simples y de bajo costo
+
+Lista de mejoras pequeñas (horas, no semanas) para llegar a la Beta: pulido, comodidad, contenido, precisión cívica, accesibilidad, rendimiento y bugs. Se revisó el código del repositorio (`game/`, `sim/`, `data/`, `tools/`, `tests/`, `docs/`) y se citan los archivos donde se haría cada cambio.
+
+**Convención:**
+- **[V]** = verificado leyendo el código o los datos.
+- **[S]** = suposición razonable; hay que confirmarla jugando o leyendo más a fondo.
+
+No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide algo más grande, se propone la versión mínima viable. Se respeta el «alcance congelado» de `CLAUDE.md`: cada punto que agregue pantalla o mecánica debe registrarse como ampliación autorizada en `docs/PROPUESTAS.md`.
+
+---
+
+## 0. Críticas de la prueba (del dueño)
+
+1. **[V] El mapa del Metro cuesta mucho encontrarlo.** Hoy `PantallaUrbano` solo se abre desde el detalle de la Región Metropolitana en el riel (`game/pantallas/cuerpo_dia.gd`, señal `_riel.detalle` → `d._abrir_urbano()`) o desde la ficha de una obra (`pantalla_dia.gd::_abrir_hito`). Arreglo mínimo: un botón fijo «Transporte público» en la barra de navegación o en `panel_nacion_completo.gd` (en la fila Chile/Continente/Redes/Mundo) que llame a `_abrir_urbano()`.
+2. **[S] Ampliar esa vista a «Transporte público de Chile».** Agregar a `data/metro_oficial.json` (o a un `data/trenes_efe.json` hermano) los servicios de EFE como líneas de solo lectura: Tren Nos (Alameda–Nos), Metrotren Rancagua, Santiago–Chillán, Merval (Limache–Puerto), Biotren y el Corto Laja, más los teleféricos (Teleférico Bicentenario de Santiago y los ascensores de Valparaíso). Se dibujan con el mismo `urbano_trazo.gd` y la leyenda de `leyenda_metro.gd`, con una pestaña por ciudad (Santiago, Valparaíso, Concepción). Para validar, copiar `tools/validar_metro.py`.
+3. **[V] Las obras de Metro no quedan como proyectos de la Región Metropolitana.** Causa encontrada: `pantalla_dia.gd::_aprobar()` llama a `motor.aprobar_propuesta(pid, variante, _region, …)` con **la región que esté seleccionada en ese momento**, y `sim/motor_cartas.gd::aprobar_propuesta` usa `region_id` antes que `prop.region`. Si tienes el Biobío seleccionado y apruebas la propuesta «prop_metro_suroriente», la obra queda en el Biobío. Arreglo: en `aprobar_propuesta`, dar prioridad a `prop["region"]` (los 5 registros de `data/propuestas.json` traen región) y mostrar la etiqueta «RM» en la ficha.
+4. **[V] Una pantalla de ley interrumpe el tutorial.** En `pantalla_dia.gd::_ready` (aprox. líneas 70–87) se llama a `_siguiente_evento()` **antes** de crear el `Tutorial`, así que los overlays de evento o votación (`OverlaysDia.evento`) y el tutorial se apilan en `_capa` al mismo tiempo. Arreglo: si `Tutorial.debe_mostrar()`, guardar la cola y llamar a `_siguiente_evento()` desde la señal de cierre del tutorial (`tutorial.gd::_cerrar`). Lo mismo con `PASOS_GOBIERNO`.
+5. **[V] Firma presidencial con animación, o veto.** Hoy el texto de `overlays_dia.gd::_consecuencias` dice «se promulga» y no hay veto presidencial en `sim/motor_legal.gd`. Versión mínima: al aprobarse una ley, mostrar una tarjeta «Firmar / Vetar». La firma reutiliza el estilo de `sello_voto.gd` (un trazo de pluma animado con un tween y el sonido `exito.wav`). El veto se modela como «la ley vuelve al Congreso, que necesita 2/3 para insistir» (Art. 73 CPR), con un costo de capital fijo en `data/leyes.json`. Si el veto se deja para después, implementar ahora solo la firma.
+6. **[V] Falta acceso directo al mapa de otros países.** `MapaContinente` existe, pero queda escondido detrás de «Nación → Continente» (`game/componentes/panel_nacion_completo.gd`, botón `b_cont`). Arreglo: un acceso directo «Mundo» en la navegación principal, y que en campaña el botón Mundo no desaparezca (hoy `b_mundo.visible = not b_camp.visible`).
+7. **[V] Los escaños de un partido nuevo no son realistas.** `data/ideologia.json › escanos` da al partido fundado entre **6 y 22 senadores** (base 18) y `congreso.escanos_propios_defecto` = 16 (`sim/generador_partido.gd::escanos_para`). Un partido recién fundado en Chile parte con 0 parlamentarios. Arreglo: `propio` → 0 en ambas cámaras. Los votos vienen de la coalición (`sim/motor_coalicion.gd`, líneas ~200) y de independientes afines; los parlamentarios electos llegan con la elección parlamentaria (noviembre de 2025, la misma jornada que la presidencial). Revisar también los aliados iniciales en `data/coalicion.json`.
+8. **[V] No hay alcaldes visibles.** Las alcaldías existen solo como conteo (`alcaldias_oficialismo` y `alcaldias_total` en `sim/motor_intermedias.gd`). Versión mínima: una ficha regional con «Alcaldías: X de Y afines» y 2 o 3 cartas o eventos de alcaldes (petición de fondos, crítica pública). Sin sistema nuevo.
+9. **[V] El zoom del mapa es corto.** `game/componentes/mapa_zoom.gd` tiene `const MAX := 4.0`. Arreglo rápido: subir a 8–10 en regiones grandes y ajustar los límites de `pan`. El paso a comunas necesita geometría comunal en `data/geo/` (simplificada, solo para la RM y las capitales regionales al principio) y un umbral de zoom que muestre los rótulos de comuna (`urbano_rotulos.gd` sirve de referencia).
+10. **[S] Visitas presidenciales a regiones.** Versión mínima sin sistema nuevo: una carta «Gira a {región}» de costo 1 en `data/cartas.json` que, jugada sobre una región, da aprobación regional y un evento local. Con una sola carta genérica que use `region_id` basta.
+11. **[V] Falta la Ley de Presupuestos anual.** `sim/motor_presupuesto.gd` solo maneja «presupuesto extra» por ministerio. Versión mínima: un evento fijo cada año (el proyecto ingresa el 30 de septiembre y debe despacharse antes del 1 de diciembre, Art. 67 CPR) que reutilice la votación existente de `overlays_dia.gd` y dé 3 opciones: expansivo, neutro o austero (efectos sobre `fiscal` y aprobación).
+12. **[V/S] Animaciones del mapa vivo.** Ya hay barcos en `game/componentes/mapa_decor.gd::_barco` y pulsos en `mapa_vivo.gd`. Agregar sobre esa misma capa: un barco que sale de los puertos con cobre, fruta o celulosa cuando sube la economía; banderitas o fuegos (reusar `fuegos_mapa.gd`) el 18 de septiembre; luces la semana de Navidad; un camión o bus eléctrico que «llega» a una región cuando termina una obra de transporte. Todo debe ir condicionado a `Movimiento.activo()`.
+
+---
+
+## 1. Interfaz y navegación
+
+13. [V] Botón «Transporte» fijo junto a Mapa/Congreso/Comité en `pantalla_dia.gd::_poner_nav`.
+14. [V] Al volver de `PantallaUrbano`, regresar a la pestaña anterior y no al mapa (`pantalla_dia.gd::_abrir_urbano`, callback vacío `func() -> void: pass`).
+15. [V] Los callbacks vacíos `func() -> void: pass` de `_abrir_hito` y `_abrir_urbano` deberían refrescar la cabecera al cerrar.
+16. [S] Gesto de «volver» de Android (botón atrás) que cierre el overlay superior en vez de abrir la pausa.
+17. [S] Breadcrumb simple («Nación › Continente › Perú») en los paneles anidados.
+18. [V] En el riel de regiones, que el detalle de regiones que no son la RM abra la ficha de esa región y no el panel Nación genérico (`cuerpo_dia.gd`, `_riel.detalle`).
+19. [S] Ordenar el riel por aprobación o por nombre con un toque en su cabecera (`riel_regiones.gd`).
+20. [S] Recordar el último panel abierto entre sesiones (en `user://preferencias.json`).
+21. [S] Íconos con texto debajo en la barra de navegación inferior (no solo el ícono).
+22. [S] Distintivo numérico en «Congreso» cuando hay proyectos esperando una decisión.
+23. [S] Distintivo en «Comité» cuando hay una propuesta nueva (el texto ya existe en `paneles_dia.gd` línea ~155).
+24. [S] Pulsación larga sobre una carta = ficha ampliada (`ficha_ampliada.gd`) en todos los contextos, no solo en la mano.
+25. [S] Confirmar con un toque doble antes de «Terminar semana» si quedan movimientos sin usar.
+26. [S] Mostrar en el botón de avanzar cuántos movimientos quedan («Avanzar · 2 sin usar»).
+27. [S] Deslizar a izquierda o derecha entre pestañas en el teléfono.
+28. [S] En horizontal (Windows), atajos 1–6 para las pestañas (ya existe `atajos_escritorio.gd`: revisar cuáles faltan).
+29. [S] Tooltip con el atajo de teclado al pasar el mouse por cada botón en Windows.
+30. [S] Cerrar overlays con un toque fuera de la tarjeta (con confirmación si se pierde una decisión).
+31. [S] Filtro «solo mi región» en la cartera de obras (`pantalla_cartera.gd`, ya tiene chips de región: dejar la región seleccionada marcada por defecto).
+32. [S] Buscador de cartas por texto en el baúl o la mano.
+33. [S] Botón «Ir a la región» en cada evento regional.
+34. [S] Que el toast (`toast.gd`) se pueda tocar para abrir el panel relacionado.
+35. [S] Historial de toasts de la semana (los últimos 10) en la pausa.
+36. [S] Fecha real en la cabecera («lun 16-mar-2026») junto a «Sem. X».
+37. [S] Contador «faltan N semanas para…» del próximo hito (intermedias, cuenta pública del 1 de junio, presupuesto).
+38. [S] Cerrar la ficha de obra con deslizamiento hacia abajo.
+39. [S] Pantalla de pausa con «Reanudar» como primera opción y la más grande (`main.gd` línea ~393, `PanelPausa`).
+40. [S] Unificar los tamaños mínimos de botón en 48 px (hay botones de 44 en `panel_nacion_completo.gd`).
+41. [V] Los botones de la fila Chile/Continente/Redes/Campaña/Mundo tienen 44 px de alto: subir a 48 para Android.
+42. [S] Mensaje de vacío amable en los paneles sin contenido («Aún no hay proyectos en trámite: juega una carta de ley»).
+43. [S] Volver al menú desde la pantalla de fin sin pasar por la pausa.
+44. [S] Opción «Ver resumen del mandato» desde la pantalla de fin (`pantalla_fin.gd`) con el gráfico de `grafico_mandato.gd`.
+
+## 2. Feedback y «juice»
+
+45. [V] Animación de firma de ley (ver crítica 5) reutilizando `sello_voto.gd`.
+46. [S] Pequeño temblor de cámara (`movimiento.gd`) al caer una ley en el TC.
+47. [S] Contador animado de aprobación al cerrar la semana (si `telon_semana.gd` no lo hace ya, verificar).
+48. [S] Partículas doradas (`particulas.gd`) al cumplir una meta de legado.
+49. [S] Vibración háptica corta en Android al jugar una carta (`Input.vibrate_handheld(30)`), apagable en Ajustes.
+50. [S] Sonido distinto para «ley aprobada» y para «ley rechazada» (hoy solo están `exito.wav` y `error.wav`).
+51. [S] Que la carta jugada «vuele» hasta la región elegida en el mapa (`mano_vuelo.gd` ya existe: confirmar que tenga como destino la región).
+52. [S] Número flotante «+1,2 %» sobre la región al aplicar un efecto regional.
+53. [S] Pulso rojo en el indicador fiscal al cruzar `fiscal_critico` (el aviso de texto ya existe en `pantalla_dia.gd`).
+54. [S] Animación de banda presidencial en `cambio_mando.gd` con un sonido de fanfarria corto.
+55. [S] Confeti tricolor al ganar la elección (`pantalla_eleccion.gd`).
+56. [S] Silueta de La Moneda en el telón semanal (`telon_semana.gd`).
+57. [S] Barra de progreso de obra que «se llena» al abrir la ficha (`pantalla_hito.gd`).
+58. [S] Fuegos de obra terminada (`fuegos_mapa.gd`) también al terminar líneas de Metro.
+59. [S] Pulso en la región al llegar un evento regional.
+60. [S] Rebote leve de la mano al reponer cartas.
+61. [S] Efecto de «sello» al delegar a un ministro (`panel_delegar.gd`).
+62. [S] Indicador de «racha» de semanas con aprobación al alza.
+63. [S] Titular tipo diario (`golpe_prensa.gd`) con la tipografía del periódico ficticio al aprobar una ley grande.
+64. [S] Banda sonora que sube 2 dB en la semana de la elección.
+65. [S] Mostrar en el hemiciclo (`hemiciclo.gd`) los asientos del oficialismo destacados al votar.
+66. [S] Pequeña animación de «tic» verde en cada etapa del camino de la ley (`overlays_dia.gd::_camino`).
+67. [S] Transición suave entre «Campaña» y «Gobierno» (fundido con cambio de paleta).
+68. [S] Retrato del ministro que «asiente» o «niega» al delegar.
+69. [S] Sonido de multitud lejana en las giras o visitas regionales (crítica 10).
+70. [S] Etiqueta «¡Nuevo!» en las cartas que entran a la mano por primera vez.
+
+## 3. Tutorial y onboarding
+
+71. [V] Bloquear la cola de eventos mientras el tutorial está abierto (crítica 4, `pantalla_dia.gd` y `tutorial.gd`).
+72. [V] Lo mismo en el primer día de gobierno (`PASOS_GOBIERNO`, clave `ayuda_gobierno`).
+73. [S] Botón «Saltar tutorial» visible desde el primer paso.
+74. [S] Opción «Repetir tutorial» en Ajustes (borrar las claves `tutorial_visto` y `ayuda_gobierno` de `user://preferencias.json`).
+75. [S] Paso del tutorial dedicado al mapa de transporte.
+76. [S] Paso del tutorial dedicado al Congreso: «cámara de origen, revisora, TC».
+77. [V] Los objetivos del tutorial repiten `_nav` varias veces (`tut.objetivos = [_mano, _r["pa"], _btn_deleg, _nav, _nav, _btn_jugar]`): resaltar el botón exacto de cada pestaña, no toda la barra.
+78. [S] Indicar «Paso 3 de 6» en la tarjeta del tutorial.
+79. [S] Primera semana guiada: sugerir qué carta jugar (resaltada).
+80. [S] Glosario corto (PA, capital político, cohesión, TC, quórum) accesible desde la pausa.
+81. [S] Tooltips de primera vez en cada panel (una sola vez por panel).
+82. [S] Explicar la dificultad en la pantalla de afiliación con un ejemplo concreto de escaños de partida.
+83. [S] Explicar en la afiliación que fundar un partido = 0 parlamentarios (después del cambio de la crítica 7).
+84. [S] Mensaje de bienvenida en la primera apertura con el objetivo en una frase.
+85. [S] Pista contextual si el jugador no juega cartas en 2 semanas seguidas.
+86. [S] Pista si la aprobación cae 3 semanas seguidas («prueba con cartas regionales»).
+87. [S] Mostrar el umbral para ganar la elección en la campaña de forma visible (barra con línea de meta).
+88. [V] El marco dorado del tutorial late con `sin()` en cada fotograma: está bien, pero comprobar que respete «Reducir movimiento» (sí lo hace con `Movimiento.activo()`).
+
+## 4. Congreso y leyes
+
+89. [V] Agregar la decisión Firmar/Vetar (crítica 5) en `overlays_dia.gd::_consecuencias`.
+90. [S] Para el veto: insistencia con 2/3 de los miembros presentes de ambas cámaras (Art. 73 CPR) como un número en `data/leyes.json`.
+91. [S] Plazo de promulgación (10 días, Art. 75) mostrado en el camino de la ley.
+92. [V] El paso 3 del camino dice «Promulgación · posible Tribunal Constitucional»: separar el control preventivo **obligatorio** del TC (LOC y leyes interpretativas, Art. 93 N° 1) del requerimiento de la oposición.
+93. [S] Mostrar el quórum requerido en números («necesitas 78 de 155») antes de presentar el proyecto.
+94. [S] Simulación de conteo: «hoy tendrías ~X votos» al elegir la urgencia.
+95. [S] Explicar cada urgencia (simple 30 días, suma 15, discusión inmediata 6) con su plazo real en `panel_agenda.gd`.
+96. [S] Lista de «proyectos muertos» con la razón por la que cayeron.
+97. [S] Etiqueta de qué ministerio patrocina cada proyecto.
+98. [S] Colorear las etapas de `panel_agenda.gd::ETAPAS` según el estado (en curso, aprobada, rechazada).
+99. [S] Botón «retirar proyecto» (recupera una fracción de capital).
+100. [S] Mostrar el nombre del presidente de cada cámara (ficticio).
+101. [S] Comisión mixta: texto breve de qué es y por qué ocurre.
+102. [V] Los escaños propios dependen de la ideología (`generador_partido.gd::escanos_para`): con la crítica 7, dejarlo solo para partidos existentes.
+103. [S] Mostrar los escaños como «propios + coalición + independientes» en el hemiciclo.
+104. [S] Bancadas con color por partido en `hemiciclo.gd`.
+105. [S] Mostrar los votos en contra y las abstenciones (hoy `fraccion_abstencion` = 0,35 en `congreso`).
+106. [V] `asistencia_presentes` = 0,9 está rotulado como ILUSTRATIVO: mostrarlo en la UI como supuesto.
+107. [S] Que la votación muestre «el proyecto se aprueba por X votos» (margen).
+108. [S] Cuenta Pública del 1 de junio como evento fijo anual (Art. 24 CPR), reutilizando `escena_tv.gd`.
+109. [S] Interpelación de ministros (evento simple: el ministro pierde o gana cohesión).
+110. [S] Acusación constitucional como evento raro con votación reutilizada.
+111. [S] Indicar cuando una ley es de iniciativa exclusiva del Presidente (gasto, Art. 65).
+112. [S] Al rechazarse una ley, ofrecer «reintentar en 1 año» (Art. 68: no se puede renovar antes de un año).
+113. [S] Archivar las leyes aprobadas en una lista «Mis leyes» con número ficticio (Ley N° 21.xxx).
+
+## 5. Mapa
+
+114. [V] Subir `MapaZoom.MAX` de 4.0 a 8.0 (`game/componentes/mapa_zoom.gd`).
+115. [S] Límite de zoom adaptativo por región (Aysén y Magallanes necesitan más).
+116. [S] Rótulos de capitales regionales al pasar de zoom 2x.
+117. [S] Rótulos de comunas sobre zoom 5x (con datos simplificados).
+118. [S] Pellizco (pinch) suave con inercia en Android.
+119. [S] Botón «Ver todo» siempre visible al hacer zoom (`ir_a` ya existe en `mapa_zoom.gd`).
+120. [S] Mini-mapa de Chile completo en la esquina cuando hay zoom.
+121. [V] Acceso directo al continente (crítica 6).
+122. [S] Mostrar capitales de los países vecinos en `mapa_continente.gd`.
+123. [S] Rutas de exportación (líneas punteadas a China, EE. UU., UE) en la vista Mundo.
+124. [S] Islas: Rapa Nui y Juan Fernández como recuadros (verificar si `data/geo` las incluye).
+125. [S] Territorio Chileno Antártico como recuadro (verificar los datos y la nota de reclamación).
+126. [S] Leyenda de colores de aprobación accesible desde el mapa (hoy `leyenda = false` en `cuerpo_dia.gd`).
+127. [S] Selector de capa: aprobación, obras, alcaldías, gobernadores.
+128. [S] Íconos de obra según el tipo (tren, hospital, escuela).
+129. [V] Barcos ya en `mapa_decor.gd`: agregar puertos reales (Valparaíso, San Antonio, Antofagasta, Iquique, Talcahuano).
+130. [S] Nieve en la cordillera en invierno (junio–agosto).
+131. [S] Feriados: banderas el 18 de septiembre, luces en Navidad, fuegos el Año Nuevo en Valparaíso.
+132. [S] Indicador de incendios forestales en verano (eventos reales existentes).
+133. [S] Animación de un bus eléctrico que llega (crítica 12).
+134. [S] Doble toque en una región = zoom + selección (verificar el comportamiento actual).
+135. [S] Resaltar el borde de la región seleccionada con un trazo más grueso.
+136. [S] Nombre de la región seleccionada siempre visible arriba.
+137. [S] Mostrar el gobernador regional (de las intermedias) en la ficha regional.
+
+## 6. Cartas y eventos
+
+138. [S] Carta genérica «Gira presidencial» (crítica 10).
+139. [S] Cartas de alcaldes (crítica 8): «Alcalde pide fondos», «Alcalde se suma a tu coalición».
+140. [S] Evento anual de Fiestas Patrias (18 y 19 de septiembre) con una opción de gasto.
+141. [S] Evento de Navidad: aguinaldo para el sector público.
+142. [S] Evento del Te Deum (ecuménico, 18 de septiembre).
+143. [S] Evento de la Parada Militar (19 de septiembre).
+144. [S] Evento del Día del Trabajador (1 de mayo) con la CUT.
+145. [S] Evento del Día de los Pueblos Indígenas (en torno al 20 de junio, solsticio de invierno).
+146. [S] Evento de sequía en la zona central.
+147. [S] Evento de llegada de buses eléctricos para Red Movilidad.
+148. [S] Revisar que cada carta tenga una línea educativa «Dato real» con su fuente (`data/fuentes.json`).
+149. [S] Filtrar las cartas «muertas» detectadas por `tests/analisis_cartas_muertas.gd`.
+150. [S] Equilibrar el costo de las cartas de 3 PA con baja utilidad (usar `tools/informe_cartas.py`).
+151. [S] Indicar en la carta si su efecto es nacional o regional (ícono).
+152. [S] Mostrar en la carta la etapa en que se puede jugar (campaña, gobierno, oposición).
+153. [S] Ilustraciones faltantes: listar las cartas sin arte con `tools/cartas_arte.py`.
+154. [S] Evitar que se repita la misma carta 2 semanas seguidas en la mano.
+155. [S] Mostrar en el evento cuántas semanas dura su efecto.
+156. [S] Eventos con imagen de televisión (`escena_tv.gd`) para los más importantes.
+157. [S] Agregar a la ficha de la carta la etiqueta «Proyecto real» para las cartas de `cartas_reales.json`.
+158. [S] Agrupar en la mano las cartas por color de ministerio.
+159. [S] Descartar con deslizamiento hacia abajo (si el gesto no existe).
+160. [S] Deshacer la última jugada (solo antes de cerrar la semana, si el motor lo permite: [S]).
+161. [S] Evento de terremoto con una opción de reconstrucción (realista para Chile).
+162. [S] Evento del Censo (2024: resultados), carta de datos demográficos.
+163. [S] Evento de la COP o cumbre APEC.
+164. [S] Evento «Llega el litio a precio récord».
+
+## 7. Economía y presupuesto
+
+165. [V] Ley de Presupuestos anual (crítica 11) como evento fijo.
+166. [S] Mostrar el presupuesto total en millones de dólares con la etiqueta «ilustrativo».
+167. [S] Gráfico simple de gasto por ministerio (barras) en `panel_presupuesto.gd`.
+168. [S] Precio del cobre en la cabecera económica (`informe_economico.gd`).
+169. [S] Regla de balance estructural como texto educativo.
+170. [S] Indicar la deuda pública (% PIB) como indicador de solo lectura.
+171. [S] Mostrar el IPC y el desempleo de la semana en el informe.
+172. [S] Explicar «Credibilidad fiscal» en una línea dentro del indicador.
+173. [S] Advertir antes de asignar presupuesto extra si eso baja lo fiscal por debajo del umbral crítico.
+174. [V] `motor_presupuesto.gd` devuelve mensajes con alternativa: mostrar siempre la alternativa en la UI (verificar que `panel_presupuesto.gd` la pinte).
+175. [S] Reajuste del sector público como evento anual (noviembre–diciembre).
+176. [S] Salario mínimo como evento anual con votación.
+177. [S] Fondo de Estabilización (FEES) como «colchón» visible.
+178. [S] Mostrar las exportaciones por sector (cobre, fruta, celulosa, salmón).
+179. [S] Unificar el formato de miles con punto y decimales con coma en todo el juego (`Tema.dec`, `Tema.pct`: auditar los usos directos de `%d`).
+
+## 8. Precisión cívica (Constitución, quórums, feriados legales)
+
+180. [V] **Umbral presidencial**: `hemiciclo.umbral_victoria_presidencial = 52.0`. En Chile se gana en primera vuelta con **más del 50 %** de los votos válidamente emitidos (Art. 26 CPR). Si el 52 es un ajuste de dificultad, rotularlo así en la UI.
+181. [V] Quórum de **leyes interpretativas**: en `tipos_ley` figura 4/7 en ejercicio. Verificar contra el texto vigente de la CPR (la reforma de 2022, Ley 21.481, bajó la reforma constitucional a 4/7 y las LOC a mayoría absoluta; confirmar en BCN la cifra para las leyes interpretativas) **[S]**.
+182. [V] Reforma constitucional en 4/7 en ejercicio: coincide con el texto vigente tras la Ley 21.481.
+183. [V] LOC con mayoría absoluta en ejercicio: coincide con la reforma de 2022.
+184. [S] Control preventivo obligatorio del TC para las LOC: hoy se modela como un recurso probabilístico (`prob_recurso_tc`): para las LOC debería ser siempre.
+185. [S] Decretos supremos: aclarar que van a toma de razón de la Contraloría, no al TC en primer lugar.
+186. [S] Feriados legales en el calendario: 1 de enero, Viernes y Sábado Santo, 1 de mayo, 21 de mayo, 20 de junio (Pueblos Indígenas), 29 de junio, 16 de julio, 15 de agosto, 18 y 19 de septiembre, 12 de octubre, 31 de octubre, 1 de noviembre, 8 y 25 de diciembre. Verificar los traslados del año en una fuente oficial.
+187. [S] Cuenta Pública el 1 de junio (Art. 24).
+188. [S] Ley de Presupuestos: ingreso a más tardar 3 meses antes del 1 de diciembre de cada año (en la práctica, 30 de septiembre); si no se despacha en 60 días, rige el proyecto del Ejecutivo (Art. 67).
+189. [S] Mandato de 4 años sin reelección inmediata (Art. 25): mencionarlo en la pantalla de fin.
+190. [S] Las elecciones parlamentarias coinciden con la presidencial (noviembre de 2025): el Congreso del juego debería salir de esa elección (crítica 7).
+191. [S] Diputados 155 y senadores 50: coinciden con `hemiciclo` [V].
+192. [S] Gobernadores regionales: segunda vuelta si nadie llega al 40 % (Art. 111). Coincide con `motor_intermedias.gd` [V].
+193. [S] Municipales: los alcaldes se eligen por mayoría simple (sin segunda vuelta); verificar que el «premio a la mayoría» del motor no contradiga esto en el texto.
+194. [S] Delegados presidenciales regionales: el Presidente los designa (dato útil para las giras).
+195. [S] Ministerios: 25 en `gabinete.tamano` [V]: revisar que la lista corresponda a la estructura vigente de 2026.
+196. [S] Rotular todas las cifras ilustrativas con «(ilustrativo)» de forma consistente, como pide `CLAUDE.md`.
+197. [S] Ficha «¿Sabías que…?» al final de cada ley aprobada, con el artículo constitucional (`articulo_constitucional` ya está en los datos [V]).
+198. [S] Revisar el uso de «Cámara de Diputadas y Diputados» (nombre oficial desde 2022) en `congreso.nombres.camara` [V: hoy dice «Cámara de Diputados»].
+199. [S] Cargo de «Ministra o Ministro del Interior» (desde 2025 existe el Ministerio de Seguridad Pública separado: verificar la lista).
+200. [S] Votación obligatoria desde 2022: mencionarla en la elección y en la participación.
+
+## 9. Audio
+
+201. [V] Solo hay 3 pistas de música (campaña, gobierno, oposición): agregar una pista corta para la elección y otra para el fin.
+202. [V] Los efectos de sonido son `.wav`: están bien por la latencia, pero son pequeños; revisar que se importen como «ADPCM» para ahorrar memoria.
+203. [S] Deslizadores separados para música y efectos (ya existe el bus propio en `musica.gd` [V]).
+204. [S] Bus «SFX» propio para poder silenciar los efectos sin tocar Master.
+205. [V] La atenuación de -14 dB al perder el foco ya existe: confirmar que pause del todo en Android al ir a segundo plano (ahorro de batería).
+206. [S] Sonido de pluma para la firma de ley.
+207. [S] Sonido de mazo para la votación del Congreso.
+208. [S] Cueca corta (sintetizada) para Fiestas Patrias.
+209. [S] Variar el tono de `toque.wav` ±5 % para que no canse.
+210. [S] Fundido cruzado de 1 s entre pistas al cambiar de etapa.
+211. [S] Respetar el modo silencio del teléfono en el primer arranque (música apagada por defecto en Android).
+
+## 10. Accesibilidad
+
+212. [S] Modo daltónico: el verde y coral de `mapa_vivo.gd` cuesta distinguirlos con deuteranopía; agregar un patrón o flecha ▲/▼.
+213. [S] Tamaño de texto ajustable (85 %, 100 %, 120 %) en Ajustes.
+214. [S] Contraste: revisar `TEXTO_SUAVE` sobre `PANEL` (mínimo 4,5:1).
+215. [V] Ya existe «Reducir movimiento» (`Movimiento.activo()`): aplicarlo también en `mapa_decor.gd` (ver bug 268).
+216. [S] Etiquetas `tooltip_text` o `accessibility_name` en los botones de solo ícono (`icono.gd`).
+217. [S] Lectura con TalkBack: seguir `docs/ACCESIBILIDAD_LECTOR.md` y revisar lo pendiente.
+218. [S] Evitar que la información dependa solo del color en el hemiciclo.
+219. [S] Duración ajustable de los toasts.
+220. [S] Opción para desactivar la vibración.
+221. [S] Fuente legible para dislexia como opción (si la licencia lo permite).
+222. [S] Zonas táctiles mínimas de 48×48 dp en el riel de regiones.
+223. [S] Texto alternativo en las fichas de cartas para lectores de pantalla.
+224. [S] Pausar el juego al abrir el teclado o una notificación.
+225. [S] Subtítulos para cualquier audio con voz futuro.
+
+## 11. Rendimiento Android
+
+226. [V] `mapa_decor.gd::_process` redibuja cada 0,05 s aunque las animaciones estén apagadas: condicionar a `Movimiento.activo()`.
+227. [V] `mapa_chile.gd` ya limita el redibujo con `Movimiento.toca_redibujar`: reutilizar el mismo patrón en `particulas.gd` y `escena_tv.gd`.
+228. [S] Detener `_process` de los nodos ocultos (`set_process(false)` en `visibility_changed`).
+229. [S] Cachear los JSON leídos varias veces (`Datos.leer_json("res://data/vecinos.json")` se lee cada vez que se arma el panel Nación [V]).
+230. [S] Cachear `sudamerica.json` igual (`panel_nacion_completo.gd`) [V].
+231. [S] Medir el tiempo de arranque y diferir la carga de `cartas_reales.json` hasta que se necesite.
+232. [S] Limitar los FPS a 30 en los menús y a 60 en el mapa (`Engine.max_fps`).
+233. [S] Modo «ahorro de batería» que apague el mapa vivo.
+234. [S] Comprimir texturas a ETC2 (ya está activo [V]) y revisar el tamaño del APK con `tools/auditar_apk.py`.
+235. [S] Dividir los JSON grandes de cartas por etapa.
+236. [S] Evitar `queue_free` y la reconstrucción completa de paneles en cada `_abrir_panel` (`pantalla_dia.gd` libera y rehace todo) [V]: reutilizar el panel si no cambió el estado.
+237. [S] Pool de toasts en vez de crearlos cada vez.
+238. [S] Reducir los vértices de los contornos regionales en zoom bajo (LOD simple).
+239. [S] Comprobar el uso de memoria en un teléfono de 3 GB (`docs/MEDICION_TELEFONO.md`).
+
+## 12. Guardado y estabilidad
+
+240. [V] `guardado_partida.gd::escribir` ignora el resultado de `DirAccess.copy_absolute` (respaldo): registrar si falla.
+241. [S] Verificar en Windows que `DirAccess.rename_absolute` sobre un archivo existente reemplace (en algunas plataformas falla si el destino existe); si falla, borrar el destino antes.
+242. [S] Autoguardado al ir a segundo plano en Android (`NOTIFICATION_APPLICATION_PAUSED`).
+243. [S] Mostrar «Guardado» con un ícono discreto tras cada semana.
+244. [S] Opción «Restaurar respaldo» en el menú si `guardado.json` está dañado (`guardado.bak` ya existe [V]).
+245. [S] Varios espacios de guardado (3).
+246. [S] Exportar la partida a un archivo (para soporte técnico).
+247. [S] Comprobar que `instancia.lock` no quede huérfano tras un cierre forzado en Windows.
+248. [S] Versión del formato en el guardado con un aviso claro si no es compatible (`docs/FORMATO_GUARDADO.md`).
+249. [S] Borrar `guardado.cache` al actualizar la versión.
+250. [S] Prueba de «matar la app a mitad del guardado» en `tests/`.
+
+## 13. Textos y ortografía
+
+251. [S] Pasar `tools/validar_textos.py` también por las cadenas de `game/`.
+252. [S] Unificar «Región Metropolitana» y «RM» en las etiquetas.
+253. [S] Revisar los nombres regionales con tilde: Ñuble, Biobío, Aysén, Tarapacá, Los Ríos, Valparaíso.
+254. [S] Unificar las formas de tratamiento (tú en toda la UI).
+255. [S] Evitar mezclar «turno» y «semana» en la misma pantalla.
+256. [S] Glosario de siglas (PA, TC, LOC, FEES, SECTRA) con texto educativo.
+257. [S] Revisar los textos largos de eventos que se cortan en pantallas de 390 px.
+258. [V] `CLAUDE.md` tiene un error tipográfico («indepdata», por «independientes») — documento interno.
+259. [S] Plurales correctos en todos los contadores (ya existe el patrón `"obra" if n == 1` [V]; extenderlo).
+260. [S] Signos de apertura ¿¡ en todas las preguntas y exclamaciones.
+261. [S] Revisar comillas: usar «» en toda la UI de forma consistente.
+
+## 14. Bugs encontrados en el código
+
+262. [V] **Región equivocada al aprobar propuestas** (`game/pantallas/pantalla_dia.gd::_aprobar` + `sim/motor_cartas.gd::aprobar_propuesta`): `_region` seleccionada pisa `prop.region` → Metro en otra región.
+263. [V] **Eventos encima del tutorial** (`game/pantallas/pantalla_dia.gd::_ready`): `_siguiente_evento()` se llama antes de crear el `Tutorial`.
+264. [V] **Partido nuevo con 6–22 senadores** (`data/ideologia.json › escanos`, `sim/generador_partido.gd::escanos_para`): poco realista.
+265. [V] **Umbral presidencial en 52 %** (`data/leyes.json › hemiciclo.umbral_victoria_presidencial`): difiere de la regla de mayoría absoluta.
+266. [V] **Respaldo de guardado sin comprobar** (`game/componentes/guardado_partida.gd::escribir`): `copy_absolute` sin revisar.
+267. [V] El camino de la ley marca como «hecho» el paso 0 aunque `i == 0` todavía no se vota (`overlays_dia.gd::_camino`, `hecho := k < i or (k == i and i == 0)`): revisar que sea intencional.
+268. [V] `mapa_decor.gd::_process` ignora «Reducir movimiento» (redibuja a ~20 FPS).
+269. [V] Al cambiar de semana con un panel abierto, `_abrir_panel(_panel_actual)` reconstruye el panel antes de los eventos: puede mostrar datos de la semana nueva tras un evento que los cambia. Verificar el orden [S].
+270. [V] El botón Mundo desaparece en campaña (`panel_nacion_completo.gd`): perder acceso al mapa exterior durante 8 semanas.
+271. [S] `paneles_dia.gd` muestra «1 propuesta nueva» solo si la región es «metropolitana», aunque `prop_tren_valparaiso` es de Valparaíso [V]: debería filtrar por la región de la propuesta.
+272. [S] Posibles condiciones de carrera al cerrar overlays con dos toques rápidos (doble llamada a `_siguiente_evento`).
+273. [S] Revisar la división por cero en `aprobar_propuesta` si `variante["costo_musd"]` = 0 (hoy no ocurre con los datos, pero falta la guarda).
+274. [S] `MotorObras.iniciar`: el id usa `obras_en_curso.size() + obras_terminadas.size()`; si se cancelan obras, se pueden repetir ids. Verificar.
+
+## 15. Herramientas y tests
+
+275. [S] Test: aprobar una propuesta con otra región seleccionada mantiene la región de la propuesta (bug 262).
+276. [S] Test: con el tutorial activo, la cola de eventos no se muestra (bug 263).
+277. [S] Test: un partido «propio» parte con 0 escaños.
+278. [S] Test de datos: cada propuesta de `data/propuestas.json` tiene `region`.
+279. [S] Test que valide los feriados contra una tabla de `data/`.
+280. [S] Agregar los tests nuevos a `tools/run_all_tests.sh`.
+281. [S] Validador de que ningún `_process` corra con `Movimiento` apagado (grep en `tools/check_limits.py`).
+282. [S] Captura automática de las pantallas nuevas en `tests/captura.gd` (regla de oro del proyecto).
+283. [S] Test de rendimiento: 208 semanas simuladas en menos de X segundos (ya existen bots: `docs/INFORME_BOTS.md`).
+284. [S] Script que liste las cartas sin fuente en `fuentes.json`.
+285. [S] Integración continua (CI) que corra `validate_data.py` y `validar_textos.py` antes de exportar el APK.
+286. [S] Informe de cobertura de pantallas (`docs/COBERTURA_GAME.md`) actualizado de forma automática.
+287. [S] Semilla fija para reproducir partidas reportadas por los probadores (`registro_prueba.jsonl` [V]).
+288. [S] Botón «Enviar informe» en la pausa que exporte el registro de prueba.
+
+## 16. Presentación para el Fondo Audiovisual
+
+289. [S] Video de 60 s grabado del juego: campaña → elección → firma de una ley → mapa vivo con Fiestas Patrias.
+290. [S] Tres capturas clave: mapa de Chile, hemiciclo votando, mapa de transporte público.
+291. [S] Una página con los objetivos de educación cívica y su vínculo con el currículo de Formación Ciudadana (3.° y 4.° medio).
+292. [S] Tabla de fuentes oficiales usadas (BCN, Servel, DIPRES, EFE, Metro) a partir de `data/fuentes.json`.
+293. [S] Métricas de la prueba cerrada (sesiones, duración media de ~20 min) desde `docs/PRUEBA_CERRADA_INFORMES.md`.
+294. [S] Plan de accesibilidad y regionalidad (las 16 regiones representadas).
+295. [S] Carta de apoyo de un docente o liceo que lo haya probado.
+296. [S] Presupuesto desglosado de la Beta (arte, audio, pruebas).
+297. [S] Cronograma de la Beta en 3 hitos.
+298. [S] Declaración de neutralidad política y de uso de alias satíricos (`docs/COMPLIANCE_CHILE_ONU.md`).
+299. [S] Ficha técnica: Godot 4, Android y Windows, sin conexión, sin anuncios intrusivos.
+300. [S] Kit de prensa corto (logo `icon.svg`, 3 capturas, 2 párrafos).
+
+---
+
+## Top 20 para la Beta (en orden de prioridad)
+
+1. Bug de región en propuestas: Metro tagueado en la RM (#3, #262).
+2. Eventos encima del tutorial (#4, #71, #263).
+3. Partido nuevo con 0 parlamentarios (#7, #264).
+4. Acceso directo a «Transporte público» (#1, #13).
+5. Acceso directo a Mundo/Continente y no ocultarlo en campaña (#6, #270).
+6. Firma presidencial animada al aprobar una ley (#5, #45).
+7. Ley de Presupuestos anual como evento fijo (#11, #165).
+8. Zoom del mapa a 8x (#9, #114).
+9. Umbral presidencial >50 % o rotulado como dificultad (#180, #265).
+10. Verificar el quórum de leyes interpretativas y el control obligatorio del TC (#181, #184).
+11. Botón atrás de Android que cierre overlays (#16).
+12. «Reducir movimiento» en `mapa_decor.gd` (#226, #268).
+13. Autoguardado al ir a segundo plano (#242).
+14. Comprobar el respaldo y el rename del guardado en Windows (#240, #241).
+15. Carta «Gira presidencial» (#10, #138).
+16. Alcaldías visibles en la ficha regional y 2 cartas de alcaldes (#8, #139).
+17. Feriados y Fiestas Patrias en el mapa vivo (#12, #131, #140).
+18. Trenes EFE y Merval en la vista de transporte (#2).
+19. Tests de regresión para los 3 primeros bugs (#275–#277).
+20. Video de 60 s y capturas para el Fondo Audiovisual (#289, #290).
