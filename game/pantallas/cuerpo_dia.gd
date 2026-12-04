@@ -104,7 +104,21 @@ static func construir(d: PantallaDia) -> Control:
 	d._lbl_corrector.add_theme_font_size_override("normal_font_size", 10)
 	d._lbl_corrector.add_theme_font_size_override("bold_font_size", 10)
 	corr.custom_minimum_size = Vector2(0, 50 if corto else (72 if horizontal else 66))  # alto fijo: el botón principal no se mueve
-	corr.add_child(d._lbl_corrector)
+	var fila_corr := HBoxContainer.new()  # Corrector y, a su derecha, «Cambiar» la carta elegida (§DF)
+	d._lbl_corrector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	d._lbl_corrector.custom_minimum_size = Vector2(250, 0)
+	fila_corr.add_child(d._lbl_corrector)
+	var b_cambio := Tema.boton("Cambiar", Tema.PANEL, Tema.CREMA, 11, 44)
+	b_cambio.custom_minimum_size.x = 76
+	b_cambio.tooltip_text = "Cambiar la carta elegida por otra del mazo (1 movimiento)"
+	b_cambio.pressed.connect(func() -> void: AccionesRapidas.cambiar_carta(d))
+	fila_corr.add_child(b_cambio)
+	corr.add_child(fila_corr)
+	if corto:  # pantalla baja: el botón de 44 px cabe en los 50 px del Corrector sin quitarle alto al mapa
+		var sb_corr := corr.get_theme_stylebox("panel").duplicate() as StyleBox
+		sb_corr.content_margin_top = 3.0
+		sb_corr.content_margin_bottom = 3.0
+		corr.add_theme_stylebox_override("panel", sb_corr)
 	var mc := MarginContainer.new()
 	mc.add_theme_constant_override("margin_left", 12)
 	mc.add_theme_constant_override("margin_right", 12)

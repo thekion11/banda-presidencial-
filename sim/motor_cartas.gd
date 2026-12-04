@@ -268,12 +268,13 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 	for ef in carta["efectos"]:
 		if obra != null and ef["ind"] == "aprobacion":
 			continue  # la aprobación de una obra llega con la inauguración
-		_m.fx.aplicar_efecto(ef, escala * _m.oposicion.multiplicador(carta, ef), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
+		var mult := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0)) if ef["ind"] == "aprobacion" and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
+		_m.fx.aplicar_efecto(ef, escala * mult * _m.oposicion.multiplicador(carta, ef), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
 	if obra != null:
 		var final: Array = []
 		for ef in carta["efectos"]:
 			if ef["ind"] == "aprobacion":
-				var fin := {"ind": "aprobacion", "delta": float(ef["delta"]) * escala}
+				var fin := {"ind": "aprobacion", "delta": float(ef["delta"]) * escala * (float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0)) if float(ef["delta"]) > 0.0 else 1.0)}
 				if ef.has("alcance"):
 					fin["alcance"] = ef["alcance"]  # la obra conserva el alcance de su aprobación (solo si la carta lo declara)
 				final.append(fin)

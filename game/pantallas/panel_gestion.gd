@@ -75,7 +75,11 @@ func _pintar() -> void:
 		"internos":
 			c = PanelInternos.crear(motor, avisar, _accion)
 		"fondos":
-			c = PanelPresupuesto.crear(motor, avisar, _accion)
+			c = VBoxContainer.new()  # impuestos arriba (§DF) y el presupuesto extra debajo
+			c.add_child(AccionesRapidas.panel_impuestos(motor, avisar, _accion))
+			var pp := PanelPresupuesto.crear(motor, avisar, _accion)
+			pp.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			c.add_child(pp)
 		_:
 			c = _gabinete()
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -67,6 +67,7 @@
     "continua": true
   },
   "dinamica": {
+    "mult_aprobacion_positiva_cartas": 1.5,
     "riesgo_umbral": 60.0,
     "penal_aprobacion_riesgo": 1.0,
     "desgaste_aprobacion_semanal": 0.35,
@@ -606,9 +607,9 @@
       }
     ],
     "visita": {
-      "costo_movimientos": 2,
-      "costo_capital": 2.0,
-      "semanas_entre_visitas": 4,
+      "costo_movimientos": 1,
+      "costo_capital": 1.0,
+      "semanas_entre_visitas": 2,
       "exito_min": 0.15,
       "exito_max": 0.9,
       "objetivos": [
@@ -3392,5 +3393,20 @@
     },
     "texto_motivo": "Elecciones regionales y municipales",
     "texto_riesgo": "Gobernadores regionales y ejecución de obras"
+  },
+  "ajustes_rapidos": {
+    "nota": "§DF (4-dic-2026, pedido del usuario: «se necesita poder cambiar cartas del mazo y que los impuestos sean mas faciles de modificar»). Cifras ILUSTRATIVAS. cambio_carta: manda una carta de la mano al descarte y roba otra, con tope por semana. impuestos: control de subir o bajar un tramo (nivel entre -nivel_max y nivel_max), con espera entre cambios; los efectos son los de cada tramo.",
+    "cambio_carta": {
+      "costo_movimientos": 1,
+      "max_por_semana": 2
+    },
+    "impuestos": {
+      "costo_movimientos": 1,
+      "costo_capital": 1.0,
+      "semanas_entre_cambios": 4,
+      "nivel_max": 3,
+      "subir": [{"ind": "fiscal", "delta": 3.0}, {"ind": "aprobacion", "delta": -1.5}, {"ind": "capital", "delta": -0.5}],
+      "bajar": [{"ind": "fiscal", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.0}]
+    }
   }
 }
