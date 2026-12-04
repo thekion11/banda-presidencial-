@@ -1,8 +1,10 @@
 name: Fable 5.2 Autonomous Game Dev
 on:
-  # Programación apagada: requiere el secreto ANTHROPIC_API_KEY (API de pago). Para activarla, descomenta:
-  # schedule:
-  #   - cron: '0 6 * * *'
+  # Turno nocturno (pedido del dueño, 4-dic-2026): un ciclo por hora de 2:00 a 7:00 de Chile en verano (UTC-3) =
+  # 05:00-10:00 UTC; cada ciclo dura como máximo 55 min, así que todo termina antes de las 8:00. En invierno (UTC-4) corre una hora antes.
+  # El tope de gasto (USD 80/mes) se fija en la Console (Límites), no aquí. Requiere el secreto ANTHROPIC_API_KEY.
+  schedule:
+    - cron: '0 5-10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,7 +18,7 @@ concurrency:
 jobs:
   autonomous-cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # la suite completa tarda ~25-30 min (ver ci.yml)
+    timeout-minutes: 55   # la suite completa tarda ~25-30 min (ver ci.yml); el último ciclo termina antes de las 8:00
     env:
       GODOT_VERSION: "4.7.2-stable"   # misma versión que ci.yml y project.godot
       GH_TOKEN: ${{ github.token }}
@@ -31,6 +33,7 @@ jobs:
             exit 1
           fi
           n=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[]|select(.head.ref|startswith("fable/auto-"))]|length')
+          [ "$n" -lt 6 ] && n=0   # hasta 6 PR autónomos abiertos (uno por ciclo de la noche)
           echo "abiertos=$n" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v4
