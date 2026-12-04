@@ -1,20 +1,23 @@
 extends SceneTree
 ## Parte informativa de la prueba de aguante: con ventana real (xvfb, gl_compatibility) recorre todas las pantallas de la interfaz una y otra vez
 ## (RecorridoUI: menú, partido, gabinete, días, paneles, eventos, votación, elección y fin) durante M minutos y mide el tiempo de cada cuadro,
-## los FPS (Engine.get_frames_per_second), la RSS y los objetos vivos por vuelta. En xvfb el rasterizado es por software: las cifras no valen
+## los FPS, la RSS y los objetos vivos por vuelta. En xvfb el rasterizado es por software: las cifras no valen
 ## para el teléfono, sirven para comparar entre versiones y para ver si algo se degrada con el tiempo. No falla salvo que no pueda medir.
 ## Arranque y cierre de Main fuera de la cuenta: cada vuelta crea un Main nuevo (Datos.cargar_todo, ~120-190 ms, y el menú)
 ## y lo libera al final (~60 ms). En el juego eso pasa una sola vez por sesión, así que esos cuadros no entran en los
-## percentiles ni en los FPS: se informan aparte («arranque» y «cierre», ms por vuelta) para que el costo siga a la vista.
+## percentiles ni en los FPS (que se calculan con los cuadros medidos: Engine.get_frames_per_second mezclaría el segundo del
+## arranque con los siguientes): se informan aparte («arranque» y «cierre», ms por vuelta) para que el costo siga a la vista.
 ## Uso: xvfb-run -a godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tools/prueba_aguante_fps.gd -- [minutos] [salida.md]
 
 var _ms: PackedFloat32Array = PackedFloat32Array()
 var _fps: PackedFloat32Array = PackedFloat32Array()
+var _fps_motor: PackedFloat32Array = PackedFloat32Array()  # Engine.get_frames_per_second cada 30 cuadros, con arranque y cierre (la cifra de antes, para comparar)
 var _ultimo := 0
 var _main: Node = null
 var _medir := false  # falso desde que se libera un Main hasta que el siguiente muestra el menú (arranque y cierre, aparte)
 var _aparte := 0.0  # ms de los cuadros de arranque y cierre de la vuelta en curso
-var _fps_desde := 0  # ms: Engine.get_frames_per_second promedia el último segundo; se lee recién un segundo después del arranque
+var _ventana := 0.0  # ms de los cuadros medidos del último segundo (FPS = cuadros / segundo, solo con cuadros medidos)
+var _ini_ventana := 0  # índice en _ms del primer cuadro de la ventana
 
 
 func _init() -> void:
@@ -28,9 +31,15 @@ func _cuadro() -> void:
 		_aparte += ms
 	elif _ultimo > 0 and _ms.size() < 2000000:
 		_ms.append(ms)
+		_ventana += ms
+		while _ventana > 1000.0 and _ini_ventana < _ms.size() - 1:
+			_ventana -= _ms[_ini_ventana]
+			_ini_ventana += 1
+		if _ms.size() % 30 == 0 and _ventana >= 500.0:
+			_fps.append((_ms.size() - _ini_ventana) * 1000.0 / _ventana)
 	_ultimo = t
-	if _medir and Time.get_ticks_msec() >= _fps_desde and Engine.get_process_frames() % 30 == 0:
-		_fps.append(Engine.get_frames_per_second())
+	if Engine.get_process_frames() % 30 == 0:
+		_fps_motor.append(Engine.get_frames_per_second())
 
 
 func _visitar(main: Node, nombre: String) -> void:
@@ -39,7 +48,6 @@ func _visitar(main: Node, nombre: String) -> void:
 		_medir = false
 	elif not _medir:  # primer paso (el menú ya armado): desde el cuadro siguiente se mide
 		_medir = true
-		_fps_desde = Time.get_ticks_msec() + 1000
 
 
 func _rss_mb() -> float:
@@ -96,7 +104,8 @@ func _correr() -> void:
 	var L: Array[String] = ["## Prueba de aguante con ventana (informativa)", "",
 			"- %.1f min, %d vueltas por toda la interfaz, %d cuadros medidos (xvfb, rasterizado por software)" % [(Time.get_ticks_msec() - t0) / 60000.0, vueltas, _ms.size()],
 			"- ms por cuadro: p50 %.1f · p95 %.1f · p99 %.1f · máx %.1f" % [_pct(_ms, 0.5), _pct(_ms, 0.95), _pct(_ms, 0.99), _pct(_ms, 1.0)],
-			"- FPS (Engine.get_frames_per_second): p5 %.0f · p50 %.0f" % [_pct(_fps, 0.05), _pct(_fps, 0.5)],
+			"- FPS (cuadros medidos por segundo, ventana móvil de 1 s; misma definición que Engine.get_frames_per_second sin el arranque): p5 %.0f · p50 %.0f" % [_pct(_fps, 0.05), _pct(_fps, 0.5)],
+			"- FPS como antes (Engine.get_frames_per_second cada 30 cuadros, con arranque y cierre de Main): p5 %.0f · p50 %.0f" % [_pct(_fps_motor, 0.05), _pct(_fps_motor, 0.5)],
 			"- Aparte, arranque y cierre de Main por vuelta (Datos.cargar_todo, menú y liberación; en el juego, una vez por sesión): p50 %.0f ms · máx %.0f ms" % [_pct(aparte, 0.5), _pct(aparte, 1.0)], "",
 			"| vuelta | cuadros | ms prom | ms p95 | arranque y cierre ms | RSS MB | objetos | huérfanos |", "|---|---|---|---|---|---|---|---|"]
 	L.append_array(filas)
