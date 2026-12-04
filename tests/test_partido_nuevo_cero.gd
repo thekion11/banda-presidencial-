@@ -1,6 +1,6 @@
 extends SceneTree
 ## Bug 3 (decisión del usuario del 4-dic-2026, «yo acepto 0»): un partido recién fundado parte con 0 escaños propios.
-## Entrar a un partido existente conserva su bancada. Con 0 escaños, el Congreso, la coalición y una partida corta siguen funcionando.
+## Punto 102: el independiente también parte con 0. Entrar a un partido existente conserva su bancada. Con 0 escaños, el Congreso, la coalición y una partida corta siguen funcionando.
 
 var _fallos := 0
 
@@ -21,6 +21,9 @@ func _init() -> void:
 			resp.append(p["opciones"][idx])
 		var propio := GeneradorPartido.construir_partido_afiliado("propio", {}, "Nuevo", "NUE", "metropolitana", resp, datos["ideologia"], cfg)
 		_check(int(propio["escanos_propios"]) == 0, "fundar (opción %d): %d escaños propios, se esperaban 0" % [idx, int(propio["escanos_propios"])])
+		# Punto 102 (decisión del dueño del 4-dic-2026, «quita»): el independiente tampoco recibe escaños por su ideología.
+		var indep := GeneradorPartido.construir_partido_afiliado("independiente", {}, "Indep", "IND", "metropolitana", resp, datos["ideologia"], cfg)
+		_check(int(indep["escanos_propios"]) == 0, "independiente (opción %d): %d escaños propios, se esperaban 0" % [idx, int(indep["escanos_propios"])])
 	# Entrar a un partido existente: conserva escaños (> 0).
 	var r3: Array[Dictionary] = []
 	for p in preguntas.slice(0, 3):
