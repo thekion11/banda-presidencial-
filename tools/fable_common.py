@@ -63,7 +63,7 @@ def llamar_modelo(sistema, usuario, esquema, max_tokens=32000):
     """Una llamada a Fable 5.2 con salida JSON validada por esquema. Falla cerrado ante refusal o truncado."""
     import anthropic  # import tardío: el auditor determinista no lo necesita
 
-    cliente = anthropic.Anthropic()
+    cliente = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", "").strip())  # sin espacios ni saltos de línea pegados al copiar el secreto
     # Fable 5.2: el pensamiento siempre está activo (no se envía `thinking`), sin temperature ni tool_choice forzado.
     with cliente.messages.stream(
         model=MODELO,
