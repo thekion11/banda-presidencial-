@@ -2,6 +2,35 @@ class_name PanelNacionCompleto
 extends RefCounted
 ## Pantalla "Chile por regiones" completa: mapa con lista, banner del evento y botón central para avanzar el turno.
 
+const RUTA_VECINOS := "res://data/vecinos.json"
+const RUTA_SUDAMERICA := "res://data/geo/sudamerica.json"
+
+# Pendiente rápida #27: los dos JSON del continente se leen y parsean una sola vez por sesión (solo lectura: nadie los modifica).
+static var _vecinos: Dictionary = {}
+static var _sudamerica: Dictionary = {}
+static var _lecturas: int = 0
+
+
+static func datos_vecinos() -> Dictionary:
+	## Países vecinos y potencias; la primera llamada lee el archivo, las siguientes devuelven el mismo diccionario.
+	if _vecinos.is_empty():
+		_vecinos = Datos.leer_json(RUTA_VECINOS)
+		_lecturas += 1
+	return _vecinos
+
+
+static func datos_sudamerica() -> Dictionary:
+	## Contornos de Sudamérica; la primera llamada lee el archivo, las siguientes devuelven el mismo diccionario.
+	if _sudamerica.is_empty():
+		_sudamerica = Datos.leer_json(RUTA_SUDAMERICA)
+		_lecturas += 1
+	return _sudamerica
+
+
+static func lecturas_disco() -> int:
+	## Cuántas veces se leyó un JSON del continente desde el disco (para las pruebas: no debe crecer al reabrir Nación).
+	return _lecturas
+
 
 static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_evento: String, al_avanzar: Callable, al_cambiar: Callable = Callable()) -> Control:
 	var pn := PanelNacion.new()
@@ -49,10 +78,10 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	cont.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cont.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 293.0, 300.0, 470.0))  # en teléfono bajo deja sitio a la línea del país y al evento
 	cont.visible = false
-	var vec: Dictionary = Datos.leer_json("res://data/vecinos.json")
+	var vec: Dictionary = datos_vecinos()
 	for iso in vec["paises"].keys():
 		cont.relaciones[iso] = motor.eventos.relacion_exterior(String(iso), float(vec["paises"][iso]["relacion"]))
-	cont.cargar(Datos.leer_json("res://data/geo/sudamerica.json"), vec)
+	cont.cargar(datos_sudamerica(), vec)
 	var info := Tema.etiqueta("Toca un país para ver su relación con Chile.", 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.visible = false
