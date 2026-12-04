@@ -49,24 +49,49 @@ func fraccion_alineada(slot: String) -> float:
 	return clampf(f, float(a["fraccion_min"]), float(a["fraccion_max"]))
 
 
+var _memo_sectores: Variant = null  # solo mientras corre panel(): ministerio -> proyectos (el estado no cambia entre ministros)
+
+
 func _sector(slot: String) -> Array[Dictionary]:
 	## Proyectos tuyos del sector de ese ministerio: obras en curso, leyes en trámite y promesas de campaña pendientes (las cartas que lleva su titular).
+	var por := _sectores() if _memo_sectores == null else _memo_sectores as Dictionary
 	var res: Array[Dictionary] = []
+	res.assign(por.get(slot, []))
+	return res
+
+
+func _sectores() -> Dictionary:
+	## Todos los ministerios de una pasada: cada proyecto va al ministerio de su titular (antes se recorría todo por cada ministerio y nivel).
+	var por := {}
 	var e := m.estado
 	var vistos := {}
 	var fuentes := [["obra", e.obras_en_curso], ["ley", e.proyectos_ley], ["ley", e.agenda]]  # también las leyes presentadas por la agenda legislativa
 	for par in fuentes:
 		for x in par[1]:
 			var cid := String(x["carta_id"])
-			if cid != "" and _es_del_sector(cid, slot) and not vistos.has(cid):
+			var sl := _slot_de_carta(cid) if cid != "" else ""
+			if sl != "" and not vistos.has(cid):
 				vistos[cid] = true
-				res.append({"carta_id": cid, "titulo": _titulo(cid, x), "tipo": String(par[0])})
+				if not por.has(sl):
+					por[sl] = []
+				por[sl].append({"carta_id": cid, "titulo": _titulo(cid, x), "tipo": String(par[0])})
 	for p in e.promesas_pendientes():
 		var cid := String(p["carta_id"])
-		if _es_del_sector(cid, slot) and not vistos.has(cid):
+		var sl := _slot_de_carta(cid)
+		if sl != "" and not vistos.has(cid):
 			vistos[cid] = true
-			res.append({"carta_id": cid, "titulo": String(p.get("titulo", cid)), "tipo": "promesa"})
-	return res
+			if not por.has(sl):
+				por[sl] = []
+			por[sl].append({"carta_id": cid, "titulo": String(p.get("titulo", cid)), "tipo": "promesa"})
+	return por
+
+
+func _slot_de_carta(carta_id: String) -> String:
+	var c: Dictionary = m._cartas_por_id.get(carta_id, {})
+	if c.is_empty():
+		return ""
+	var tit := m.gabinete.titular(String(c["categoria"]))
+	return m.gabinete.slot_de(tit) if tit != "" else ""
 
 
 func _titulo(cid: String, x: Dictionary) -> String:
@@ -176,6 +201,7 @@ func panel() -> Dictionary:
 	var filas: Array[Dictionary] = []
 	var e := m.estado
 	var ids: Array = e.gabinete.duplicate()
+	_memo_sectores = _sectores()  # panel() no cambia nada: los proyectos por ministerio se agrupan una vez
 	for id in ids:
 		var slot := m.gabinete.slot_de(id)
 		var mi: Dictionary = m.catalogo_ministros[id]
@@ -191,6 +217,7 @@ func panel() -> Dictionary:
 				"riesgo_desvio": (1.0 - f) * float(c["desvio"]["prob_base"]), "efecto_semanal": _efecto(niv, f),
 				"prioridades": _prioritarios(slot, act) if not act.is_empty() else [], "candidatos": items, "puede_asignar": bool(v["ok"]), "niveles_posibles": posibles,
 				"razon": String(v.get("razon", "")), "mensaje": String(v.get("mensaje", "")), "alternativa": String(v.get("alternativa", "")), "libre_en": semanas_libre(slot)})
+	_memo_sectores = null
 	return {"niveles": c["niveles"].duplicate(true), "tope_anual": float(c["tope_anual_fiscal"]), "gastado_anio": gastado_anio(), "piso_fiscal": float(c["piso_fiscal"]),
 			"simultaneos": _activos().size(), "max_simultaneos": int(c["max_simultaneos"]), "max_prioridades": int(c["max_prioridades"]), "duracion_semanas": int(c["duracion_semanas"]),
 			"fiscal": e.ind("fiscal"), "ministerios": filas}
