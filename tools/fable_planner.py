@@ -22,7 +22,9 @@ Reglas innegociables:
 - Obedece docs/COMPLIANCE_CHILE_ONU.md: sátira con alias, sin imputar delitos reales, sin discriminación, apto 12+.
 - Una sola mejora pequeña, verificable y con su prueba nueva en tests/ (archivo nuevo test_*.gd que termine con código de salida != 0 si falla).
 - No toques data/, tools/, .github/, CLAUDE.md ni project.godot. Entrega archivos COMPLETOS, no parches.
-- Prefiere mejoras de rendimiento, claridad de interfaz, accesibilidad y pulido visual de game/ sobre cambios del núcleo sim/."""
+- Prefiere mejoras de rendimiento, claridad de interfaz, accesibilidad y pulido visual de game/ sobre cambios del núcleo sim/.
+- Turno nocturno (pedido del dueño, 4-dic-2026): SOLO código, optimización y búsqueda y corrección de fallos. Nada de contenido nuevo
+  (cartas, eventos, textos de lore) ni cambios de balance. Elige primero de docs/PENDIENTES_RAPIDAS.md lo que no toque data/."""
 
 ESQUEMA_ELEGIR = {
     "type": "object", "additionalProperties": False,
@@ -57,10 +59,19 @@ def main():
     if not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("Falta ANTHROPIC_API_KEY")
     hechas = fc.git("log", "--grep=^auto:", "--format=%s", "-n", "40", "origin/main", check=False).strip() or "(ninguna todavía)"
+    try:  # PR autónomos aún abiertos de esta noche: no repetir su tarea
+        import subprocess
+        abiertos = subprocess.run(["gh", "pr", "list", "--state", "open", "--search", "auto: in:title", "--json", "title", "--jq", ".[].title"],
+                                  capture_output=True, text=True, timeout=60).stdout.strip()
+    except Exception:
+        abiertos = ""
+    if abiertos:
+        hechas += "\n" + abiertos
     contexto = (
         "# CLAUDE.md\n" + fc.leer("CLAUDE.md", 60000)
         + "\n\n# docs/ESTADO_SISTEMAS.md\n" + fc.leer("docs/ESTADO_SISTEMAS.md", 30000)
         + "\n\n# docs/PENDIENTES_USUARIO.md\n" + fc.leer("docs/PENDIENTES_USUARIO.md", 20000)
+        + "\n\n# docs/PENDIENTES_RAPIDAS.md\n" + fc.leer("docs/PENDIENTES_RAPIDAS.md", 20000)
         + "\n\n# docs/COMPLIANCE_CHILE_ONU.md\n" + fc.leer("docs/COMPLIANCE_CHILE_ONU.md", 20000)
         + "\n\n# Mejoras autónomas YA hechas (no repetir ni deshacer)\n" + hechas
         + "\n\n# Archivos de game/\n" + listar("game") + "\n\n# Archivos de tests/\n" + listar("tests")
