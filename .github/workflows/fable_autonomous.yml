@@ -51,7 +51,7 @@ jobs:
             exit 1
           fi
           n=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[]|select(.head.ref|startswith("fable/auto-${{ matrix.agente }}-"))]|length')
-          [ "$n" -lt 6 ] && n=0   # hasta 6 PR por agente autónomos abiertos (uno por ciclo de la noche)
+          n=0   # sin tope de PR abiertos (dueño, 4-dic-2026: «sin limites de pr»)
           echo "abiertos=$n" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v4
