@@ -57,6 +57,8 @@ static func construir_partido_afiliado(afiliacion: String, base: Dictionary, nom
 		p["perfil"] = perfil_para(p["eje_eco"], p["eje_inst"], catalogo_ideologia)
 		p["escanos_propios"] = maxi(int(op["escanos_min"]), roundi(float(base["escanos_senado"]) * float(op["escanos_mult"])))
 		p["partido_base"] = String(base["id"])
+	elif op.has("escanos_fijos"):  # bug 3 (decisión del usuario del 4-dic-2026): el partido recién fundado parte sin escaños propios
+		p["escanos_propios"] = maxi(0, int(op["escanos_fijos"]))
 	elif afiliacion == "independiente":
 		p["escanos_propios"] = maxi(int(op["escanos_min"]), roundi(float(p["escanos_propios"]) * float(op["escanos_factor"])))
 	var ind: Dictionary = p["indicadores_iniciales"]
