@@ -27,9 +27,92 @@ static func crear(p_tipo: String, p_color: Color, lado: float = 22.0, p_relleno:
 	return i
 
 
+static var _cache_tex: Dictionary = {}  # clave (tipo, color, relleno, tamaño, escala) -> ImageTexture del ícono ya pintado
+static var _encargos: Dictionary = {}  # clave -> {vp, esperan: [WeakRef de íconos]} mientras se pinta la textura
+
+
 func _draw() -> void:
-	var s := minf(size.x, size.y)
-	var o := (size - Vector2(s, s)) * 0.5
+	## Los trazos con suavizado (arcos, polilíneas) son llamadas de dibujo sueltas en el renderizador: un ícono de líneas
+	## costaba 6 a 14 llamadas por cuadro (la barra de navegación ~35). Cada ícono distinto se pinta una vez en una textura
+	## (un SubViewport que se lee y se libera) y después es un solo rectángulo. Mientras tanto se dibuja en vectores.
+	if size.x < 1.0 or size.y < 1.0:
+		return
+	var k := clampf(get_viewport().get_final_transform().get_scale().x, 1.0, 4.0) if is_inside_tree() else 1.0
+	var clave := "%s|%s|%s|%d|%d|%.2f" % [tipo, color.to_html(), relleno, roundi(size.x), roundi(size.y), k]
+	var tex: Texture2D = _cache_tex.get(clave, null)
+	if tex != null:
+		draw_texture_rect(tex, Rect2(Vector2.ZERO, size), false)
+		return
+	_trazar(self, size)
+	if is_inside_tree() and DisplayServer.get_name() != "headless":
+		_encargar(clave, k)
+
+
+func _encargar(clave: String, k: float) -> void:
+	if _encargos.has(clave):
+		(_encargos[clave]["esperan"] as Array).append(weakref(self))
+		return
+	var vp := SubViewport.new()
+	vp.disable_3d = true
+	vp.transparent_bg = true
+	vp.size_2d_override_stretch = true
+	vp.size_2d_override = Vector2i(roundi(size.x), roundi(size.y))
+	vp.size = Vector2i(ceili(size.x * k), ceili(size.y * k))
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	var lienzo := Control.new()
+	lienzo.size = size
+	var t := tipo
+	var c := color
+	var r := relleno
+	var tam := size
+	lienzo.draw.connect(func() -> void:
+		var i := Icono.new()  # sin árbol: solo presta sus datos al trazado
+		i.tipo = t
+		i.color = c
+		i.relleno = r
+		i._trazar(lienzo, tam)
+		i.free())
+	vp.add_child(lienzo)
+	_encargos[clave] = {"vp": vp, "esperan": [weakref(self)]}
+	get_tree().root.add_child.call_deferred(vp)
+	RenderingServer.frame_post_draw.connect(func() -> void: Icono._recoger(clave), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
+
+
+static func _recoger(clave: String) -> void:
+	## Después del cuadro: si el SubViewport ya se pintó, copia la textura, lo libera y repinta los íconos que esperaban.
+	var e: Dictionary = _encargos.get(clave, {})
+	if e.is_empty():
+		return
+	var obj: Variant = e["vp"]
+	if not is_instance_valid(obj):  # liberado desde fuera (p. ej. al cerrar el juego): se vuelve a encargar en el próximo dibujo
+		_encargos.erase(clave)
+		return
+	var vp := obj as SubViewport
+	e["cuadros"] = int(e.get("cuadros", 0)) + (1 if vp.is_inside_tree() else 0)
+	if int(e["cuadros"]) < 2:  # entra al árbol al final de un cuadro y se pinta en el siguiente
+		RenderingServer.frame_post_draw.connect(func() -> void: Icono._recoger(clave), CONNECT_ONE_SHOT | CONNECT_DEFERRED)  # aún no se pintó
+		return
+	var img := vp.get_texture().get_image()
+	_encargos.erase(clave)
+	vp.queue_free()
+	if img == null or img.is_empty():
+		return
+	img.convert(Image.FORMAT_RGBA8)
+	for y in range(img.get_height()):  # el SubViewport transparente entrega alfa premultiplicado: se pasa a alfa normal
+		for x in range(img.get_width()):
+			var px := img.get_pixel(x, y)
+			if px.a > 0.0 and px.a < 1.0:
+				img.set_pixel(x, y, Color(px.r / px.a, px.g / px.a, px.b / px.a, px.a))
+	_cache_tex[clave] = ImageTexture.create_from_image(img)
+	for w in e["esperan"]:
+		var i: Icono = (w as WeakRef).get_ref()
+		if i != null and is_instance_valid(i):
+			i.queue_redraw()
+
+
+func _trazar(ci: CanvasItem, tam: Vector2) -> void:
+	var s := minf(tam.x, tam.y)
+	var o := (tam - Vector2(s, s)) * 0.5
 	var u := s / 24.0
 	var w := maxf(1.3, s * TRAZO_POR_LADO)  # mismo peso visual en todos los tamaños
 	var P := func(x: float, y: float) -> Vector2: return o + Vector2(x, y) * u
@@ -40,73 +123,73 @@ func _draw() -> void:
 				var r := 10.0 if k % 2 == 0 else 4.2
 				var a := -PI / 2.0 + float(k) * PI / 5.0
 				pts.append(P.call(12.0 + cos(a) * r, 12.5 + sin(a) * r))
-			draw_colored_polygon(pts, color)
+			ci.draw_colored_polygon(pts, color)
 		"bolt":
-			draw_colored_polygon(PackedVector2Array([P.call(13, 2), P.call(5, 13.5), P.call(11, 13.5), P.call(9.5, 22), P.call(19, 9.5), P.call(13, 9.5)]), color)
+			ci.draw_colored_polygon(PackedVector2Array([P.call(13, 2), P.call(5, 13.5), P.call(11, 13.5), P.call(9.5, 22), P.call(19, 9.5), P.call(13, 9.5)]), color)
 		"play":
-			draw_colored_polygon(PackedVector2Array([P.call(7, 4), P.call(20, 12), P.call(7, 20)]), color)
+			ci.draw_colored_polygon(PackedVector2Array([P.call(7, 4), P.call(20, 12), P.call(7, 20)]), color)
 		"person":
-			draw_arc(P.call(12, 8), 4.2 * u, 0, TAU, 20, color, w, true)
-			draw_arc(P.call(12, 22), 8.0 * u, PI * 1.08, PI * 1.92, 16, color, w, true)
+			ci.draw_arc(P.call(12, 8), 4.2 * u, 0, TAU, 20, color, w, true)
+			ci.draw_arc(P.call(12, 22), 8.0 * u, PI * 1.08, PI * 1.92, 16, color, w, true)
 		"people":
-			draw_arc(P.call(9.5, 8), 3.8 * u, 0, TAU, 18, color, w, true)  # como la maqueta: una persona entera y otra asomada detrás
-			draw_arc(P.call(9.5, 21.5), 7.0 * u, PI * 1.08, PI * 1.92, 14, color, w, true)
-			draw_arc(P.call(15.5, 8), 3.4 * u, -PI * 0.45, PI * 0.45, 10, color, w, true)
-			draw_arc(P.call(16.5, 21.5), 6.0 * u, PI * 1.6, PI * 1.92, 8, color, w, true)
+			ci.draw_arc(P.call(9.5, 8), 3.8 * u, 0, TAU, 18, color, w, true)  # como la maqueta: una persona entera y otra asomada detrás
+			ci.draw_arc(P.call(9.5, 21.5), 7.0 * u, PI * 1.08, PI * 1.92, 14, color, w, true)
+			ci.draw_arc(P.call(15.5, 8), 3.4 * u, -PI * 0.45, PI * 0.45, 10, color, w, true)
+			ci.draw_arc(P.call(16.5, 21.5), 6.0 * u, PI * 1.6, PI * 1.92, 8, color, w, true)
 		"map":
 			var pl := PackedVector2Array([P.call(3, 6), P.call(9, 4), P.call(15, 6), P.call(21, 4), P.call(21, 18), P.call(15, 20), P.call(9, 18), P.call(3, 20), P.call(3, 6)])
-			draw_polyline(pl, color, w, true)
-			draw_line(P.call(9, 4), P.call(9, 18), color, w, true)
-			draw_line(P.call(15, 6), P.call(15, 20), color, w, true)
+			ci.draw_polyline(pl, color, w, true)
+			ci.draw_line(P.call(9, 4), P.call(9, 18), color, w, true)
+			ci.draw_line(P.call(15, 6), P.call(15, 20), color, w, true)
 		"bars":
-			draw_line(P.call(4, 20), P.call(20, 20), color, w, true)
+			ci.draw_line(P.call(4, 20), P.call(20, 20), color, w, true)
 			for x in [6.0, 10.0, 14.0, 18.0]:
-				draw_line(P.call(x, 20), P.call(x, 20.0 - (9.0 + fmod(x * 3.0, 8.0))), color, w * 1.2, true)
+				ci.draw_line(P.call(x, 20), P.call(x, 20.0 - (9.0 + fmod(x * 3.0, 8.0))), color, w * 1.2, true)
 		"building":
-			draw_polyline(PackedVector2Array([P.call(3, 9), P.call(12, 3), P.call(21, 9)]), color, w, true)  # el frontón en dos trazos: un triángulo cerrado deja puntas de inglete en las esquinas agudas
-			draw_line(P.call(3, 9), P.call(21, 9), color, w, true)
+			ci.draw_polyline(PackedVector2Array([P.call(3, 9), P.call(12, 3), P.call(21, 9)]), color, w, true)  # el frontón en dos trazos: un triángulo cerrado deja puntas de inglete en las esquinas agudas
+			ci.draw_line(P.call(3, 9), P.call(21, 9), color, w, true)
 			for x in [6.0, 10.0, 14.0, 18.0]:
-				draw_line(P.call(x, 11), P.call(x, 19), color, w, true)
-			draw_line(P.call(3, 21), P.call(21, 21), color, w, true)
+				ci.draw_line(P.call(x, 11), P.call(x, 19), color, w, true)
+			ci.draw_line(P.call(3, 21), P.call(21, 21), color, w, true)
 		"up":
-			draw_colored_polygon(PackedVector2Array([P.call(12, 4), P.call(20, 14), P.call(14, 14), P.call(14, 20), P.call(10, 20), P.call(10, 14), P.call(4, 14)]), color)
+			ci.draw_colored_polygon(PackedVector2Array([P.call(12, 4), P.call(20, 14), P.call(14, 14), P.call(14, 20), P.call(10, 20), P.call(10, 14), P.call(4, 14)]), color)
 		"down":
-			draw_colored_polygon(PackedVector2Array([P.call(12, 20), P.call(20, 10), P.call(14, 10), P.call(14, 4), P.call(10, 4), P.call(10, 10), P.call(4, 10)]), color)
+			ci.draw_colored_polygon(PackedVector2Array([P.call(12, 20), P.call(20, 10), P.call(14, 10), P.call(14, 4), P.call(10, 4), P.call(10, 10), P.call(4, 10)]), color)
 		"train":
-			draw_polyline(PackedVector2Array([P.call(6, 4), P.call(18, 4), P.call(18, 16), P.call(6, 16), P.call(6, 4)]), color, w, true)
-			draw_line(P.call(6, 10), P.call(18, 10), color, w, true)
-			draw_line(P.call(8, 20), P.call(10, 16), color, w, true)
-			draw_line(P.call(16, 20), P.call(14, 16), color, w, true)
-			draw_circle(P.call(9, 13), 1.1 * u, color)
-			draw_circle(P.call(15, 13), 1.1 * u, color)
+			ci.draw_polyline(PackedVector2Array([P.call(6, 4), P.call(18, 4), P.call(18, 16), P.call(6, 16), P.call(6, 4)]), color, w, true)
+			ci.draw_line(P.call(6, 10), P.call(18, 10), color, w, true)
+			ci.draw_line(P.call(8, 20), P.call(10, 16), color, w, true)
+			ci.draw_line(P.call(16, 20), P.call(14, 16), color, w, true)
+			ci.draw_circle(P.call(9, 13), 1.1 * u, color)
+			ci.draw_circle(P.call(15, 13), 1.1 * u, color)
 		"home":
-			draw_polyline(PackedVector2Array([P.call(3, 12), P.call(12, 4), P.call(21, 12)]), color, w, true)
-			draw_polyline(PackedVector2Array([P.call(6, 11), P.call(6, 20), P.call(18, 20), P.call(18, 11)]), color, w, true)
-			draw_line(P.call(10, 20), P.call(10, 14), color, w, true)
-			draw_line(P.call(14, 20), P.call(14, 14), color, w, true)
-			draw_line(P.call(10, 14), P.call(14, 14), color, w, true)
+			ci.draw_polyline(PackedVector2Array([P.call(3, 12), P.call(12, 4), P.call(21, 12)]), color, w, true)
+			ci.draw_polyline(PackedVector2Array([P.call(6, 11), P.call(6, 20), P.call(18, 20), P.call(18, 11)]), color, w, true)
+			ci.draw_line(P.call(10, 20), P.call(10, 14), color, w, true)
+			ci.draw_line(P.call(14, 20), P.call(14, 14), color, w, true)
+			ci.draw_line(P.call(10, 14), P.call(14, 14), color, w, true)
 		"grid":
-			draw_rect(Rect2(P.call(4, 4), Vector2(16, 16) * u), color, false, w, true)
-			draw_line(P.call(12, 4), P.call(12, 20), color, w, true)
-			draw_line(P.call(4, 12), P.call(20, 12), color, w, true)
+			ci.draw_rect(Rect2(P.call(4, 4), Vector2(16, 16) * u), color, false, w, true)
+			ci.draw_line(P.call(12, 4), P.call(12, 20), color, w, true)
+			ci.draw_line(P.call(4, 12), P.call(20, 12), color, w, true)
 		"dot":
-			draw_circle(P.call(12, 12), 6.0 * u, color)
+			ci.draw_circle(P.call(12, 12), 6.0 * u, color)
 		"baul":  # baúl de las balas de plata: tapa curva, cuerpo y cerradura
-			draw_arc(P.call(12, 11), 8.0 * u, PI, TAU, 18, color, w, true)
-			draw_rect(Rect2(P.call(4, 11), Vector2(16, 9) * u), color, false, w, true)
-			draw_line(P.call(4, 11), P.call(20, 11), color, w, true)
-			draw_rect(Rect2(P.call(10.5, 9.5), Vector2(3, 4) * u), color, true)
+			ci.draw_arc(P.call(12, 11), 8.0 * u, PI, TAU, 18, color, w, true)
+			ci.draw_rect(Rect2(P.call(4, 11), Vector2(16, 9) * u), color, false, w, true)
+			ci.draw_line(P.call(4, 11), P.call(20, 11), color, w, true)
+			ci.draw_rect(Rect2(P.call(10.5, 9.5), Vector2(3, 4) * u), color, true)
 		"capital":
 			for r: Array in CAPITAL_RECTS:
-				draw_rect(Rect2(P.call(r[0], r[1]), Vector2(r[2], r[3]) * u), color)
+				ci.draw_rect(Rect2(P.call(r[0], r[1]), Vector2(r[2], r[3]) * u), color)
 			for c: Array in CAPITAL_CIRC:
-				draw_circle(P.call(c[0], c[1]), float(c[2]) * u, color)
+				ci.draw_circle(P.call(c[0], c[1]), float(c[2]) * u, color)
 			for x in [10.6, 13.4]:  # estrías del fuste
-				draw_line(P.call(x, 10.0), P.call(x, 17.4), Color(color, 0.0) if relleno else Color(Tema.OCEANO, 0.55), maxf(1.0, u * 0.9))
+				ci.draw_line(P.call(x, 10.0), P.call(x, 17.4), Color(color, 0.0) if relleno else Color(Tema.OCEANO, 0.55), maxf(1.0, u * 0.9))
 		"card":
-			draw_rect(Rect2(P.call(6, 3), Vector2(12, 18) * u), color, false, w, true)
-			draw_line(P.call(9, 8), P.call(15, 8), color, w, true)
-			draw_line(P.call(9, 12), P.call(15, 12), color, w, true)
+			ci.draw_rect(Rect2(P.call(6, 3), Vector2(12, 18) * u), color, false, w, true)
+			ci.draw_line(P.call(9, 8), P.call(15, 8), color, w, true)
+			ci.draw_line(P.call(9, 12), P.call(15, 12), color, w, true)
 
 
 static func textura_capital(p_color: Color, lado: int = 18) -> ImageTexture:

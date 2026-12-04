@@ -25,6 +25,7 @@ var _lienzo: Control  # dentro de _vp: dibuja la carta y lleva la ilustración y
 const MARGEN_CACHE := 14.0  # el brillo de la elegida sale ~12 px del borde
 const ESCALA_CACHE := 1.25  # la elegida se ve a 1,15×: la textura se pinta algo más grande para que no se vea borrosa
 static var _texturas: Dictionary = {}
+static var _premult: CanvasItemMaterial
 
 const SHADER_REDONDEADO := """
 shader_type canvas_item;
@@ -206,6 +207,10 @@ func _asegurar_cache() -> void:
 	_lienzo.draw.connect(func() -> void: _pintar(_lienzo))
 	_vp.add_child(_lienzo)
 	add_child(_vp)
+	if _premult == null:  # el SubViewport transparente entrega alfa premultiplicado (brillo y esquinas suavizadas)
+		_premult = CanvasItemMaterial.new()
+		_premult.blend_mode = CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA
+	material = _premult
 
 
 func _lienzo_nodo() -> Control:

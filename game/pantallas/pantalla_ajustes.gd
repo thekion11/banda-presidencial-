@@ -18,6 +18,7 @@ func _ready() -> void:
 	fondo.color = Color(0.03, 0.09, 0.15, 1.0)
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
+	Tapa.cubrir(self, false)  # fondo opaco: el menú (o la pausa y el día) de abajo no se dibuja
 	var mc := MarginContainer.new()
 	mc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for lado in ["left", "right"]:
