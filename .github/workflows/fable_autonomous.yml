@@ -4,13 +4,14 @@ on:
   # 05:00-10:00 UTC; cada ciclo dura como máximo 55 min, así que todo termina antes de las 8:00. En invierno (UTC-4) corre una hora antes.
   # El tope de gasto (USD 80/mes) se fija en la Console (Límites), no aquí. Requiere el secreto ANTHROPIC_API_KEY.
   schedule:
-    - cron: '0 5-10 * * *'
+    - cron: '0 5-11 * * *'   # respaldo: el encadenado de abajo los mantiene trabajando sin pausa hasta las 9:00 de Chile
   workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
   issues: read
+  actions: write   # para encadenar el siguiente ciclo
 
 
 jobs:
@@ -145,3 +146,22 @@ jobs:
             echo "- Auditor (0 aprobado, 1 rechazado, 2 sin cambios): ${{ steps.auditor.outputs.rc }}"
             echo "- Estado del job: ${{ job.status }}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  encadenar:
+    # Sin pausas (dueño, 4-dic-2026: «que funcionen sin parar hasta las 9»): al terminar ambos agentes, si aún no son las 8:00 de Chile
+    # (11:00 UTC en verano), lanza el siguiente ciclo al instante. El último ciclo dura como máximo 55 min y termina antes de las 9:00.
+    needs: autonomous-cycle
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Lanzar el siguiente ciclo si queda tiempo
+        run: |
+          h=$(date -u +%H)
+          if [ "$h" -ge 5 ] && [ "$h" -lt 11 ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/fable_autonomous.yml/dispatches" -f ref=main
+            echo "Siguiente ciclo lanzado ($h UTC)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Fuera del horario nocturno ($h UTC): no se encadena" >> "$GITHUB_STEP_SUMMARY"
+          fi
