@@ -4,8 +4,9 @@ extends RefCounted
 ## las regiones, además de poder hacerle zoom»). Lleva la vista (acercamiento y desplazamiento con límites) y entiende
 ## los gestos: pellizco (InputEventMagnifyGesture en Android y trackpad), rueda, doble toque para acercar o volver,
 ## y arrastre con un dedo cuando está acercado. MapaChile compone `vista` con su cámara y decide el toque simple.
+## Tope de acercamiento 8x (issue #103, pendiente rápida #1 del 4-dic-2026); lo fija tests/test_zoom_maximo_8x.gd.
 
-const MAX := 4.0
+const MAX := 8.0
 const DOBLE := 2.5  # acercamiento del doble toque
 const UMBRAL_ARRASTRE := 10.0
 const DOBLE_MS := 320
