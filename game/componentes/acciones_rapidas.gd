@@ -48,20 +48,29 @@ static func panel_impuestos(motor: MotorTurno, avisar: Callable, al_cambiar: Cal
 	if cfg.is_empty() or motor.estado.etapa != "gobierno":
 		return caja
 	var n := aj.nivel_impuestos()
+	var nombres := {"fiscal": "Fiscal", "aprobacion": "Aprobación", "capital": "Capital"}
 	caja.add_child(Tema.etiqueta("Impuestos", 15, Tema.TEXTO, true))
 	var espera := aj.semanas_para_tributaria()
-	var nivel := "de partida" if n == 0 else ("%+d tramo%s" % [n, "" if absi(n) == 1 else "s"])
-	caja.add_child(Tema.etiqueta("Nivel %s (de -%d a +%d). Cada cambio: %d movimiento y %s de capital.%s" % [nivel, int(cfg["nivel_max"]), int(cfg["nivel_max"]),
-			int(cfg["costo_movimientos"]), Tema.dec(float(cfg["costo_capital"])), (" Próximo cambio en %d semanas." % espera) if espera > 0 else ""], 11, Tema.TEXTO_SUAVE, false, 600))
+	var nivel := "de partida" if n == 0 else ("%+d" % n)
+	var lineas: Array[String] = ["Nivel %s (de −%d a +%d). Cada cambio: %d movimiento y %s de capital." % [nivel, int(cfg["nivel_max"]), int(cfg["nivel_max"]),
+			int(cfg["costo_movimientos"]), Tema.dec(float(cfg["costo_capital"]))]]
+	if espera > 0:
+		lineas.append("Próximo cambio en %d semanas." % espera)
+	for par in [["Bajar", "bajar"], ["Subir", "subir"]]:
+		var txt: Array[String] = []
+		for ef in cfg[par[1]]:
+			txt.append("%s %s" % [nombres.get(String(ef["ind"]), String(ef["ind"])), Tema.signo(float(ef["delta"]))])
+		lineas.append("%s: %s." % [par[0], ", ".join(txt)])
+	var info := Tema.etiqueta("\n".join(lineas), 11, Tema.TEXTO_SUAVE)
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.custom_minimum_size.x = 0.0
+	caja.add_child(info)
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
-	for par in [[-1, "Bajar impuestos", "bajar"], [1, "Subir impuestos", "subir"]]:
-		var efectos: Array = cfg[par[2]]
-		var txt: Array[String] = []
-		for ef in efectos:
-			txt.append("%s %s" % [String(ef["ind"]).capitalize(), Tema.signo(float(ef["delta"]))])
-		var b := Tema.boton("%s\n%s" % [par[1], ", ".join(txt)], Tema.PANEL.lightened(0.1), Tema.TEXTO, 12, 56)
+	for par in [[-1, "Bajar impuestos"], [1, "Subir impuestos"]]:
+		var b := Tema.boton(par[1], Tema.PANEL.lightened(0.1), Tema.TEXTO, 12, 48)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size.x = 0.0
 		b.disabled = not bool(aj.verificar_impuestos(int(par[0]))["ok"])
 		b.pressed.connect(func() -> void:
 			var r := aj.mover_impuestos(int(par[0]))

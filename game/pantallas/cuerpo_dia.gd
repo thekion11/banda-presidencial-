@@ -114,6 +114,11 @@ static func construir(d: PantallaDia) -> Control:
 	b_cambio.pressed.connect(func() -> void: AccionesRapidas.cambiar_carta(d))
 	fila_corr.add_child(b_cambio)
 	corr.add_child(fila_corr)
+	if corto:  # pantalla baja: el botón de 44 px cabe en los 50 px del Corrector sin quitarle alto al mapa
+		var sb_corr := corr.get_theme_stylebox("panel").duplicate() as StyleBox
+		sb_corr.content_margin_top = 3.0
+		sb_corr.content_margin_bottom = 3.0
+		corr.add_theme_stylebox_override("panel", sb_corr)
 	var mc := MarginContainer.new()
 	mc.add_theme_constant_override("margin_left", 12)
 	mc.add_theme_constant_override("margin_right", 12)
