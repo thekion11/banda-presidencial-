@@ -20,6 +20,10 @@ var atenuada: bool = false
 static var _shader: Shader
 var _arte: TextureRect
 var _sup: Control  # capa superior: gema y cinta por encima de la ilustración
+var _vp: SubViewport  # caché: la carta pintada en una textura (ver _draw)
+var _lienzo: Control  # dentro de _vp: dibuja la carta y lleva la ilustración y la capa superior
+const MARGEN_CACHE := 14.0  # el brillo de la elegida sale ~12 px del borde
+const ESCALA_CACHE := 1.25  # la elegida se ve a 1,15×: la textura se pinta algo más grande para que no se vea borrosa
 static var _texturas: Dictionary = {}
 
 const SHADER_REDONDEADO := """
@@ -94,12 +98,12 @@ func _preparar_arte() -> void:
 	var mat := ShaderMaterial.new()
 	mat.shader = _shader
 	_arte.material = mat
-	add_child(_arte)
+	_lienzo_nodo().add_child(_arte)
 	_sup = Control.new()
 	_sup.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_sup.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_sup.draw.connect(_dibujar_sup)
-	add_child(_sup)
+	_lienzo.add_child(_sup)
 	_ajustar_arte()
 
 
@@ -134,16 +138,12 @@ func _gui_input(event: InputEvent) -> void:
 		_t0 = -1
 
 
-func _fondo_sin_arte(arte: Rect2, base: Color) -> void:
+func _fondo_sin_arte(ci: CanvasItem, arte: Rect2, base: Color) -> void:
 	## Respaldo si faltara la ilustración: panel con el color de la categoría y su nombre al centro, para que la carta nunca
 	## se vea vacía o rota (todas las categorías tienen arte: tests/test_claridad.gd lo comprueba).
-	draw_style_box(Tema.caja_degradada(base.darkened(0.15), base.darkened(0.5), 9), arte)
+	ci.draw_style_box(Tema.caja_degradada(base.darkened(0.15), base.darkened(0.5), 9), arte)
 	var nom: String = NOMBRES_CAT.get(String(carta.get("categoria", "")), String(carta.get("categoria", "")).to_upper())
-	draw_string(Tema.fuente_titulo(), Vector2(arte.position.x, arte.get_center().y + 5.0), nom, HORIZONTAL_ALIGNMENT_CENTER, arte.size.x, 13, Color(Tema.CREMA, 0.75))
-
-
-func _gema(c: Vector2, r: float) -> void:
-	_gema_en(self, c, r)
+	ci.draw_string(Tema.fuente_titulo(), Vector2(arte.position.x, arte.get_center().y + 5.0), nom, HORIZONTAL_ALIGNMENT_CENTER, arte.size.x, 13, Color(Tema.CREMA, 0.75))
 
 
 func _gema_en(ci: CanvasItem, c: Vector2, r: float) -> void:
@@ -155,46 +155,89 @@ func _gema_en(ci: CanvasItem, c: Vector2, r: float) -> void:
 	ci.draw_string(Tema.fuente_titulo(), c + Vector2(-r, r * 0.42), str(costo), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, int(r * 1.25), Tema.TINTA)
 
 
-func _chip_efecto(r: Rect2, delta: float, texto: String) -> void:
+func _chip_efecto(ci: CanvasItem, r: Rect2, delta: float, texto: String) -> void:
 	var bueno := delta >= 0.0
-	draw_style_box(Tema.caja(Color("#23825A") if bueno else Tema.ROJO, 9), r)
+	ci.draw_style_box(Tema.caja(Color("#23825A") if bueno else Tema.ROJO, 9), r)
 	var cx := r.position.x + 8.0
 	var cy := r.position.y + r.size.y * 0.5
 	if bueno:
-		draw_colored_polygon(PackedVector2Array([Vector2(cx, cy - 4.5), Vector2(cx + 4.5, cy + 1), Vector2(cx + 1.5, cy + 1), Vector2(cx + 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 1), Vector2(cx - 4.5, cy + 1)]), Tema.TEXTO)
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy - 4.5), Vector2(cx + 4.5, cy + 1), Vector2(cx + 1.5, cy + 1), Vector2(cx + 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 4.5), Vector2(cx - 1.5, cy + 1), Vector2(cx - 4.5, cy + 1)]), Tema.TEXTO)
 	else:
-		draw_colored_polygon(PackedVector2Array([Vector2(cx, cy + 4.5), Vector2(cx + 4.5, cy - 1), Vector2(cx + 1.5, cy - 1), Vector2(cx + 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 1), Vector2(cx - 4.5, cy - 1)]), Tema.TEXTO)
-	draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + r.size.y - 4.5), texto, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, 10, Tema.TEXTO)
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(cx, cy + 4.5), Vector2(cx + 4.5, cy - 1), Vector2(cx + 1.5, cy - 1), Vector2(cx + 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 4.5), Vector2(cx - 1.5, cy - 1), Vector2(cx - 4.5, cy - 1)]), Tema.TEXTO)
+	ci.draw_string(Tema.fuente_texto(700), Vector2(r.position.x + 16.0, r.position.y + r.size.y - 4.5), texto, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 18.0, 10, Tema.TEXTO)
 
 
 func _draw() -> void:
+	## La carta se pinta una vez en una textura (SubViewport) y en pantalla es un solo rectángulo: antes eran ~20 llamadas de
+	## dibujo por carta en cada cuadro (marco, degradados, ilustración con shader, cinta, gema, título y chips), ~5 ms de los
+	## ~14 ms del día en la prueba de aguante con ventana. Se repinta solo cuando la carta pide redibujarse (estado o tamaño).
 	if carta.is_empty():
 		return
 	if _arte != null and _arte.size.x < 1.0:
 		_ajustar_arte.call_deferred()  # el tamaño de la carta se fija después de configurar()
+	_asegurar_cache()
+	var total := size + Vector2(MARGEN_CACHE, MARGEN_CACHE) * 2.0
+	var k := clampf(get_viewport().get_final_transform().get_scale().x, 1.0, 4.0) * ESCALA_CACHE
+	_vp.size_2d_override = Vector2i(ceili(total.x), ceili(total.y))
+	_vp.size = Vector2i(ceili(total.x * k), ceili(total.y * k))
+	_vp.oversampling_override = k
+	_lienzo.size = size
+	_lienzo.queue_redraw()
+	if _sup != null:
+		_sup.queue_redraw()
+	_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	draw_texture_rect(_vp.get_texture(), Rect2(-Vector2(MARGEN_CACHE, MARGEN_CACHE), Vector2(_vp.size_2d_override)), false)
+
+
+func _asegurar_cache() -> void:
+	## Crea la caché (SubViewport con su lienzo) colgada de la carta desde el principio: un lienzo suelto quedaría huérfano
+	## si la carta se libera antes de su primer dibujo.
+	if _vp != null:
+		return
+	_vp = SubViewport.new()
+	_vp.disable_3d = true
+	_vp.transparent_bg = true
+	_vp.size_2d_override_stretch = true
+	_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_lienzo = Control.new()
+	_lienzo.position = Vector2(MARGEN_CACHE, MARGEN_CACHE)
+	_lienzo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lienzo.draw.connect(func() -> void: _pintar(_lienzo))
+	_vp.add_child(_lienzo)
+	add_child(_vp)
+
+
+func _lienzo_nodo() -> Control:
+	_asegurar_cache()
+	return _lienzo
+
+
+func _pintar(ci: CanvasItem) -> void:
+	## La carta completa, dibujada en el lienzo de la caché (coordenadas de la carta).
 	var w := size.x
 	var h := size.y
 	var base: Color = COLORES_CATEGORIA.get(String(carta["categoria"]), Tema.PANEL)
 	if elegida:
 		for k in range(4):
 			var g := 3.0 + float(k) * 3.0
-			draw_style_box(Tema.caja(Color(Tema.ORO, 0.07), 16 + k * 2), Rect2(-g, -g, w + g * 2.0, h + g * 2.0))
+			ci.draw_style_box(Tema.caja(Color(Tema.ORO, 0.07), 16 + k * 2), Rect2(-g, -g, w + g * 2.0, h + g * 2.0))
 	var borde := Tema.ORO if elegida else Color("#7C8EA0")
 	var marco := Tema.caja_degradada(Color("#FFE08A"), Color("#B8851A"), 13) if elegida else Tema.caja_degradada(Color("#AEBCCB"), Color("#5D6E80"), 13)
-	draw_style_box(marco, Rect2(Vector2.ZERO, size))
-	draw_style_box(Tema.caja_degradada(Color("#12395C"), Color("#0A2037"), 11), Rect2(Vector2(2.5, 2.5), size - Vector2(5, 5)))
+	ci.draw_style_box(marco, Rect2(Vector2.ZERO, size))
+	ci.draw_style_box(Tema.caja_degradada(Color("#12395C"), Color("#0A2037"), 11), Rect2(Vector2(2.5, 2.5), size - Vector2(5, 5)))
 	var arte := Rect2(5, 5, w - 10, h * 0.50)
 	if _arte == null:
-		_fondo_sin_arte(arte, base)
+		_fondo_sin_arte(ci, arte, base)
 	var cat: String = NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())
 	if _arte == null:
 		var cinta := Rect2(w - 68.0, 9, 62, 16)
-		draw_style_box(Tema.caja(Tema.ROJO if elegida else base.darkened(0.35), 4), cinta)
-		draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
-		_gema(Vector2(21, 21), 14.0)
+		ci.draw_style_box(Tema.caja(Tema.ROJO if elegida else base.darkened(0.35), 4), cinta)
+		ci.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
+		_gema_en(ci, Vector2(21, 21), 14.0)
 	var tam_tit := 12 if elegida else 11
 	var tit := _titulo_ajustado(String(carta["titulo"]), w - 14.0, tam_tit)
-	draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tit[0],
+	ci.draw_multiline_string(Tema.fuente_titulo(), Vector2(8, arte.end.y + 17), tit[0],
 			HORIZONTAL_ALIGNMENT_LEFT, w - 14, int(tit[1]), 2, Tema.TEXTO)
 	var y := h - 40.0
 	var n := 0
@@ -203,10 +246,10 @@ func _draw() -> void:
 			break
 		var delta := float(ef["delta"])
 		var cifra := ("+%dk" % roundi(delta / 1000.0)) if absf(delta) >= 1000.0 else Tema.signo(delta)
-		_chip_efecto(Rect2(6, y + float(n) * 19.0, w - 12, 17), delta, "%s %s" % [cifra, _nombre_ind(String(ef["ind"]))])
+		_chip_efecto(ci, Rect2(6, y + float(n) * 19.0, w - 12, 17), delta, "%s %s" % [cifra, _nombre_ind(String(ef["ind"]))])
 		n += 1
 	if atenuada:
-		draw_style_box(Tema.caja(Color(0.03, 0.09, 0.15, 0.22), 13), Rect2(Vector2.ZERO, size))
+		ci.draw_style_box(Tema.caja(Color(0.03, 0.09, 0.15, 0.22), 13), Rect2(Vector2.ZERO, size))
 
 
 static func _titulo_ajustado(texto: String, ancho: float, tam: int) -> Array:
