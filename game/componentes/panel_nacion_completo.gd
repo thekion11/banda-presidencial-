@@ -79,29 +79,46 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	cont.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 293.0, 300.0, 470.0))  # en teléfono bajo deja sitio a la línea del país y al evento
 	cont.visible = false
 	var vec: Dictionary = datos_vecinos()
-	for iso in vec["paises"].keys():
-		cont.relaciones[iso] = motor.eventos.relacion_exterior(String(iso), float(vec["paises"][iso]["relacion"]))
-	cont.cargar(datos_sudamerica(), vec)
+	var preparar_cont := func(_c: Variant = null) -> void:  # oculto al abrir: se prepara en el cuadro siguiente (o al tocar Continente)
+		if cont.has_meta("listo"):
+			return
+		cont.set_meta("listo", true)
+		for iso in vec["paises"].keys():
+			cont.relaciones[iso] = motor.eventos.relacion_exterior(String(iso), float(vec["paises"][iso]["relacion"]))
+		cont.cargar(datos_sudamerica(), vec)
+	Diferido.luego(cont, preparar_cont)
 	var info := Tema.etiqueta("Toca un país para ver su relación con Chile.", 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.visible = false
 	cont.pais_tocado.connect(func(iso: String) -> void:
 		var d: Dictionary = vec["paises"].get(iso, {})
 		info.text = "%s · relación %d/100 · %s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", ""))])
-	var redes := PanelRedes.crear(motor, al_cambiar)
-	redes.visible = false
-	var camp := PanelCampana.crear(motor, regiones, al_cambiar) if b_camp.visible else Control.new()
-	camp.visible = false
-	var mundo := PanelMundo.crear(motor, al_cambiar) if b_mundo.visible else Control.new()
-	mundo.visible = false
+	# Redes, Campaña y Mundo se arman al mostrarlos por primera vez (antes se armaban los tres, ocultos, en cada apertura):
+	# hasta entonces su lugar lo guarda un Control vacío, así el selector conserva sus 7 hijos.
+	var vistas: Array = [null, null, Control.new(), Control.new(), Control.new()]
+	var armar := [Callable(), Callable(), func() -> Control: return PanelRedes.crear(motor, al_cambiar),
+			func() -> Control: return PanelCampana.crear(motor, regiones, al_cambiar) if b_camp.visible else Control.new(),
+			func() -> Control: return PanelMundo.crear(motor, al_cambiar) if b_mundo.visible else Control.new()]
+	for k in range(2, 5):
+		(vistas[k] as Control).visible = false
 	var botones := [b_chile, b_cont, b_redes, b_camp, b_mundo]
 	var mostrar := func(vista: int) -> void:  # 0 Chile, 1 Continente, 2 Redes, 3 Campaña, 4 Mundo
+		if vista == 1:
+			preparar_cont.call()
+		if vista >= 2 and not (vistas[vista] as Control).has_meta("armada"):
+			var vieja: Control = vistas[vista]
+			var nueva: Control = armar[vista].call()
+			nueva.set_meta("armada", true)
+			caja.add_child(nueva)
+			caja.move_child(nueva, vieja.get_index())
+			vieja.queue_free()
+			caja.remove_child(vieja)
+			vistas[vista] = nueva
 		pn.visible = vista == 0
 		cont.visible = vista == 1
 		info.visible = vista == 1
-		redes.visible = vista == 2
-		camp.visible = vista == 3
-		mundo.visible = vista == 4
+		for k in range(2, 5):
+			(vistas[k] as Control).visible = vista == k
 		for k in range(botones.size()):
 			botones[k].add_theme_stylebox_override("normal", Tema.caja(Tema.ORO if k == vista else Tema.PANEL, 14))
 			botones[k].add_theme_color_override("font_color", Tema.TINTA if k == vista else Tema.TEXTO)
@@ -114,9 +131,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	caja.add_child(pn)
 	caja.add_child(cont)
 	caja.add_child(info)
-	caja.add_child(redes)
-	caja.add_child(camp)
-	caja.add_child(mundo)
+	for k in range(2, 5):
+		caja.add_child(vistas[k])
 	return caja
 
 
