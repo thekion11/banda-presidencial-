@@ -26,7 +26,7 @@ Fuentes: `presidente-mejoras.md` (300 + Top 20), `README.md` (crítica del 03-12
 | 14 | Quórum en números antes de votar («necesitas 78 de 155») (93) | El motor ya calcula el quórum: falta formatearlo en una etiqueta | `game/pantallas/overlays_dia.gd`, `sim/motor_legal.gd` (solo lectura) | no |
 | 15 | Margen de la votación («se aprueba por X votos») (107) | Es restar votos a favor menos el umbral en el resultado que ya se muestra | `game/pantallas/overlays_dia.gd`, `game/componentes/hemiciclo.gd` | no |
 | 16 | «Paso 3 de 6» en la tarjeta del tutorial (78) | Solo hay que pintar el índice y el total del arreglo de pasos | `game/componentes/tutorial.gd` | no |
-| 17 | Botón «Saltar tutorial» desde el primer paso (73) | `tutorial.gd::_cerrar` ya existe: falta un botón que lo llame | `game/componentes/tutorial.gd` | no |
+| 17 | ~~Botón «Saltar tutorial» desde el primer paso (73)~~ **HECHO (04-12-2026)** | El botón ya estaba en la fila de la tarjeta desde el paso 1 (48 px, `Tema.PANEL`, llama a `_cerrar`, que guarda la clave de visto). Se agregó la prueba `tests/test_tutorial_saltar.gd`: botón en el paso 1, ≥ 44 px, la capa desaparece, se guarda `tutorial_visto` y nada tapa la mano | `game/componentes/tutorial.gd` (sin cambios), `tests/test_tutorial_saltar.gd` | no |
 | 18 | **HECHO** «Repetir tutorial» en Ajustes (74) | Botón en Ajustes que llama a `Tutorial.reiniciar()` (nueva función estática que borra `tutorial_visto` y `ayuda_gobierno`) y muestra un aviso. Prueba: `tests/test_repetir_tutorial.gd` | `game/pantallas/pantalla_ajustes.gd`, `game/componentes/tutorial.gd` | no |
 | 19 | Resaltar el botón exacto en el tutorial y no toda la barra (77) | Es cambiar los `_nav` repetidos del arreglo `objetivos` por cada botón | `game/pantallas/pantalla_dia.gd`, `game/componentes/barras.gd` | no |
 | 20 | Vibración corta al jugar una carta (49) | `feedback.gd` ya trae `Input.vibrate_handheld(ms)`: falta llamarlo desde la mano | `game/componentes/mano_ui.gd`, `game/componentes/feedback.gd` | no |
@@ -45,6 +45,6 @@ Fuentes: `presidente-mejoras.md` (300 + Top 20), `README.md` (crítica del 03-12
 
 ## Orden sugerido para una tarde
 
-Primero del 1 al 6 (cambios de una línea, menos de 15 minutos cada uno). Luego el 8 con su entrada en `DECISIONES.md` y el 12. Después del 9 al 11 (navegación) y del 16 al 19 (tutorial). El resto es pulido.
+Primero del 1 al 6 (cambios de una línea, menos de 15 minutos cada uno). Luego el 8 con su entrada en `DECISIONES.md` y el 12. Después del 9 al 11 (navegación) y del 16 al 19 (tutorial; el 17 ya está hecho). El resto es pulido.
 
 Los números entre paréntesis son las mejoras de `presidente-mejoras.md`; los «#» son issues de GitHub.

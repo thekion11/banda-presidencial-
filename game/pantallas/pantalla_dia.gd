@@ -34,7 +34,6 @@ var _cola_eventos: Array[Dictionary] = []
 var reabrir: bool = false  # el día se rearmó por un cambio de formato: no repite los eventos ya vistos
 var _panel_actual := "mapa"  # pestaña abierta: se reconstruye al terminar la semana para no mostrar datos viejos
 
-
 var _horizontal := false  # el formato (Disposicion) y el alto con los que se armó el día: Main lo rearma si cambian
 var _baja := false
 
@@ -128,7 +127,7 @@ func _refrescar() -> void:
 	_r["ev_cab"].text = "" if String(_r["ev_hora"].text).contains("SIN EVENTOS") else "· " + String(_r["ev_titulo"].text)  # tocarlo muestra el evento completo
 	_actualizar_region()
 	_pintar_mano()
-	_actualizar_botones()
+	_actualizar_botones(); TextoAvance.refrescar(_nav, motor)  # el botón central de Nación dice los movimientos sin usar del motor
 
 
 func _actualizar_region() -> void:
@@ -356,7 +355,7 @@ func retomar_decisiones() -> void:
 
 
 func _poner_nav(nacion: bool, activo: String = "mapa") -> void:
-	var nuevo := Barras.nav(_abrir_panel, nacion, "Día %d" % (motor.estado.dia_actual + motor.estado.dias_por_turno), func() -> void:
+	var nuevo := Barras.nav(_abrir_panel, nacion, TextoAvance.texto(motor), func() -> void:
 		_abrir_panel("mapa")
 		_terminar_turno(), "Coalición" if motor.estado.etapa == "oposicion" else "Gabinete", activo)
 	_raiz.add_child(nuevo)
@@ -438,11 +437,11 @@ func _abrir_cartera() -> void:
 
 
 func _abrir_hito(obra: Dictionary) -> void:
-	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], func() -> void: pass, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", "")))))
+	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], _refrescar, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", "")))))
 
 
 func _abrir_urbano() -> void:
-	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), func() -> void: pass, _abrir_hito))
+	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), _refrescar, _abrir_hito))  # al volver se repinta la cabecera y la mano
 
 
 func _abrir_baul() -> void:
