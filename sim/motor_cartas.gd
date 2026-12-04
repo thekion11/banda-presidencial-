@@ -167,7 +167,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada)
 	_m.coalicion.carta_jugada(carta)
 	if bool(_m.catalogo_leyes["mano"]["continua"]):
-		_m.robar_mano(int(_m.catalogo_leyes["mano"]["tamano"]))  # mano continua: entra otra carta al instante
+		_m.mazo.refiltrar_mano()  # mano continua: entra otra carta al instante; si la jugada dejó otra carta fuera de su ventana (p. ej. fiscal_min), vuelve al descarte
 	_m.mazo.reposicion()
 	res["ok"] = true
 	res["costo"] = costo
