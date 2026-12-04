@@ -28,7 +28,7 @@ func _init() -> void:
 			var etiqueta := "%s/%s" % [dif, afil]
 			var m := Partida.crear(datos, 77, partido)
 			m.estado.etapa = "gobierno"  # solo para consultar el Congreso: no se juega
-			_check(int(m.estado.partido["escanos_propios"]) >= (0 if afil == "propio" else 1) and int(m.estado.partido["escanos_propios"]) <= n_sen, etiqueta + ": escaños propios dentro del Senado")
+			_check(int(m.estado.partido["escanos_propios"]) >= (0 if afil != "existente" else 1) and int(m.estado.partido["escanos_propios"]) <= n_sen, etiqueta + ": escaños propios dentro del Senado")
 			for t in m.legal.leyes["tipos_ley"]:
 				_check(int(t["votos_minimos"]) >= 1 and int(t["votos_minimos"]) <= n_sen, "%s: mínimo del Senado de %s (%d)" % [etiqueta, t["id"], int(t["votos_minimos"])])
 				_check(int(t["votos_minimos_camara"]) >= 1 and int(t["votos_minimos_camara"]) <= n_dip, "%s: mínimo de la Cámara de %s (%d)" % [etiqueta, t["id"], int(t["votos_minimos_camara"])])

@@ -127,7 +127,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 99. [S] Botón «retirar proyecto» (recupera una fracción de capital).
 100. [S] Mostrar el nombre del presidente de cada cámara (ficticio).
 101. [S] Comisión mixta: texto breve de qué es y por qué ocurre.
-102. [V] Los escaños propios dependen de la ideología (`generador_partido.gd::escanos_para`): con la crítica 7, dejarlo solo para partidos existentes.
+102. [V] **Hecho (4-dic-2026, decisión del dueño «quita»: el independiente también parte con 0 escaños; `afiliacion.opciones.independiente.escanos_fijos = 0`).** Los escaños propios dependen de la ideología (`generador_partido.gd::escanos_para`): con la crítica 7, dejarlo solo para partidos existentes.
 103. [S] Mostrar los escaños como «propios + coalición + independientes» en el hemiciclo.
 104. [S] Bancadas con color por partido en `hemiciclo.gd`.
 105. [S] Mostrar los votos en contra y las abstenciones (hoy `fraccion_abstencion` = 0,35 en `congreso`).
