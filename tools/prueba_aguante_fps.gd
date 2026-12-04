@@ -74,6 +74,8 @@ func _correr() -> void:
 		filas.append(fila)
 		print("FPS vuelta ", fila)
 	process_frame.disconnect(_cuadro)
+	print("Nodos huérfanos al terminar (para ubicar fugas):")
+	Node.print_orphan_nodes()
 	var L: Array[String] = ["## Prueba de aguante con ventana (informativa)", "",
 			"- %.1f min, %d vueltas por toda la interfaz, %d cuadros medidos (xvfb, rasterizado por software)" % [(Time.get_ticks_msec() - t0) / 60000.0, vueltas, _ms.size()],
 			"- ms por cuadro: p50 %.1f · p95 %.1f · p99 %.1f · máx %.1f" % [_pct(_ms, 0.5), _pct(_ms, 0.95), _pct(_ms, 0.99), _pct(_ms, 1.0)],

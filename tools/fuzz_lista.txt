@@ -35,3 +35,5 @@ tests/fuzz_grafo.gd
 # Partida completa por la interfaz (8 semanas de gobierno): audita desbordes, zonas táctiles y fuga de nodos de cada pantalla, en vertical y en el formato horizontal de escritorio (argumento h)
 tests/e2e_ui.gd -- 7 8
 tests/e2e_ui.gd -- 7 8 h
+# Prueba de aguante corta (la larga corre en .github/workflows/prueba-aguante.yml): 200 turnos de partidas seguidas con invariantes, errores del motor y fugas
+tools/prueba_aguante.gd -- --turnos 200 --semilla 4242
