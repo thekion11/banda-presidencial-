@@ -13,8 +13,6 @@ on:
       minutos_fps:
         description: "Minutos de la parte con ventana (0 = no correrla)"
         default: "5"
-  push:  # TEMPORAL: workflow_dispatch solo funciona cuando el flujo está en main; mientras tanto se corre al empujar a esta rama, minutos con «[aguante=N]» en el commit
-    branches: [ci/prueba-aguante]
   schedule:
     - cron: "17 2 * * 1"  # domingo ~23:17 en Chile (lunes 02:17 UTC): versión corta de 20 minutos
 
@@ -43,11 +41,9 @@ jobs:
       - name: Prueba de aguante del motor
         env:
           MINUTOS: ${{ github.event_name == 'schedule' && '20' || inputs.minutos }}
-          MENSAJE: ${{ github.event.head_commit.message }}
           SEMILLA: ${{ inputs.semilla || '1' }}
         run: |
           mkdir -p aguante
-          if [ "$GITHUB_EVENT_NAME" = push ]; then MINUTOS=$(echo "$MENSAJE" | grep -oE '\[aguante=[0-9]+\]' | grep -oE '[0-9]+' || echo 3); fi
           echo "Minutos: $MINUTOS"
           set +e
           XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . -s tools/prueba_aguante.gd -- --minutos "$MINUTOS" --semilla "$SEMILLA" --salida "$PWD/aguante" 2>&1 | tee aguante/registro.log
