@@ -23,8 +23,16 @@ Reglas innegociables:
 - Una sola mejora pequeña, verificable y con su prueba nueva en tests/ (archivo nuevo test_*.gd que termine con código de salida != 0 si falla).
 - No toques data/, tools/, .github/, CLAUDE.md ni project.godot. Entrega archivos COMPLETOS, no parches.
 - Prefiere mejoras de rendimiento, claridad de interfaz, accesibilidad y pulido visual de game/ sobre cambios del núcleo sim/.
-- Turno nocturno (pedido del dueño, 4-dic-2026): SOLO código, optimización y búsqueda y corrección de fallos. Nada de contenido nuevo
-  (cartas, eventos, textos de lore) ni cambios de balance. Elige primero de docs/PENDIENTES_RAPIDAS.md lo que no toque data/."""
+- Turno nocturno (pedido del dueño, 4-dic-2026): nada de contenido nuevo (cartas, eventos, textos de lore) ni cambios de balance."""
+
+ENFOQUES = {  # FABLE_ENFOQUE: dos agentes en paralelo con tareas distintas para no pisarse
+    "terminar": "Tu enfoque: TERMINAR el juego. Elige lo que falta para cerrarlo (pendientes de docs/PENDIENTES_RAPIDAS.md, "
+                "docs/PENDIENTES_USUARIO.md y docs/ESTADO_SISTEMAS.md) que no toque data/: navegación, tutorial, pantallas a medio hacer, "
+                "flujos rotos. Otro agente se ocupa de fallos y optimización.",
+    "fallos": "Tu enfoque: BUSCAR Y CORREGIR FALLOS y OPTIMIZAR. Lee el código, encuentra un error real (lógica, guardado, interfaz, "
+              "rendimiento) o un cuello de botella, corrígelo y deja la prueba que lo demuestra. Otro agente se ocupa de terminar funciones.",
+}
+SISTEMA += "\n- " + ENFOQUES.get(os.environ.get("FABLE_ENFOQUE", "fallos"), ENFOQUES["fallos"])
 
 ESQUEMA_ELEGIR = {
     "type": "object", "additionalProperties": False,
@@ -58,10 +66,10 @@ def listar(carpeta, ext=(".gd",)):
 def main():
     if not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("Falta ANTHROPIC_API_KEY")
-    hechas = fc.git("log", "--grep=^auto:", "--format=%s", "-n", "40", "origin/main", check=False).strip() or "(ninguna todavía)"
+    hechas = fc.git("log", "--grep=^auto", "--format=%s", "-n", "40", "origin/main", check=False).strip() or "(ninguna todavía)"
     try:  # PR autónomos aún abiertos de esta noche: no repetir su tarea
         import subprocess
-        abiertos = subprocess.run(["gh", "pr", "list", "--state", "open", "--search", "auto: in:title", "--json", "title", "--jq", ".[].title"],
+        abiertos = subprocess.run(["gh", "pr", "list", "--state", "open", "--search", "auto in:title", "--json", "title", "--jq", ".[].title"],
                                   capture_output=True, text=True, timeout=60).stdout.strip()
     except Exception:
         abiertos = ""
