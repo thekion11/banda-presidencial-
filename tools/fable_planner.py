@@ -21,6 +21,14 @@ Reglas innegociables:
   máximo 450 líneas por archivo, ningún número de balance en el código, sin emojis, paleta congelada, zonas táctiles >= 44 px.
 - Obedece docs/COMPLIANCE_CHILE_ONU.md: sátira con alias, sin imputar delitos reales, sin discriminación, apto 12+.
 - Una sola mejora pequeña, verificable y con su prueba nueva en tests/ (archivo nuevo test_*.gd que termine con código de salida != 0 si falla).
+- La prueba nueva debe comprobar COMPORTAMIENTO, no solo que algo exista o se vea: ejecuta la acción (tocar el botón,
+  jugar la carta, guardar y cargar, avanzar la semana) y verifica el resultado en el motor o en la pantalla (estado, indicadores,
+  texto mostrado, replay idéntico con la misma semilla). Incluye al menos un caso límite o inválido. Una prueba que solo mira
+  «visible» o «no es null» se rechaza.
+- Todo cambio que el jugador vea o que altere el juego (interfaz, reglas, textos, balance) se registra en docs/DECISIONES_AGENTES.md
+  (registro de los agentes; docs/DECISIONES.md es demasiado grande y no se toca) con una entrada nueva al final: fecha, qué
+  cambió, por qué, pendiente o issue que cierra y la prueba que lo cubre. Entrega ese archivo COMPLETO con la entrada añadida,
+  sin borrar las anteriores; si no existe, créalo con el título «# Decisiones de los agentes».
 - No toques tools/, .github/, CLAUDE.md ni project.godot. Entrega archivos COMPLETOS, no parches.
 - Turno nocturno (pedido del dueño, 4-dic-2026). Orden de trabajo, sin fin:
   1) Mientras queden pendientes en docs/PENDIENTES_RAPIDAS.md, docs/PENDIENTES_USUARIO.md, docs/ESTADO_SISTEMAS.md o los issues abiertos,
