@@ -1,7 +1,7 @@
 # Diseño de sistemas v3 (4-dic-2026)
 
 > Autorizado por el usuario el 4-dic-2026: «pense en que deberiamos agregar personalizacion del personaje del jugador , junto a investigacion de tecnologias, puntso de habilidades. revisar el efecto fsical de las empresas del estado., el sistema de subsidio, los acuerdos economicos» y «3) autorizo». Ver `CLAUDE.md` §2.
-> **Respuestas del dueño a las 8 preguntas (4-dic-2026)** incorporadas abajo: 1 «si»; 2 empresas reales + creadas por el jugador con pantalla propia; 3 «hay que analizar» (análisis en A, sigue abierta); 4 «también hitos»; 5 «solo lo que la ley permite»; 6 «reales más inventados y poder mejorar los que existen»; 7 «por ahora 3» con meta por temas y ministerios y debate; 8 «si dale» (orden G→D→E→F→A→C→B).
+> **Respuestas del dueño a las 8 preguntas (4-dic-2026)** incorporadas abajo: 1 «si»; 2 empresas reales + creadas por el jugador con pantalla propia; 3 «a′: y que sea mas profundo»; 4 «también hitos»; 5 «solo lo que la ley permite»; 6 «reales más inventados y poder mejorar los que existen»; 7 «por ahora 3» con meta por temas y ministerios y debate; 8 «si dale» (orden G→D→E→F→A→C→B).
 > Este documento es solo diseño: no hay código todavía. Los pasos de implementación están en la sección «Orden de implementación» y copiados en `docs/PENDIENTES_USUARIO.md` (§«Sistemas v3») para los agentes nocturnos.
 
 ## 0. Reglas comunes
@@ -16,50 +16,47 @@
 
 ---
 
-## A. Personalización del personaje del jugador
+## A. Personaje del jugador (profundo)
 
-**Objetivo.** Que el jugador sienta que es *su* presidente: nombre, trayectoria y rasgos con efecto mecánico pequeño, complementando la personalización del partido (§CU) y la habilidad PR-16.
+**Decisión del dueño (pregunta 3, 4-dic-2026): «a′: y que sea mas profundo».** La trayectoria **propone** la habilidad personal (PR-16, `leyes.json › habilidades`) por defecto; el jugador puede cambiarla; **los bonos nunca se apilan** (siempre una sola habilidad activa). Guardados viejos: se les asigna la trayectoria cuya habilidad por defecto coincide con la suya.
 
-**Mecánica.**
-- Al fundar partido o ir como independiente (y en versión corta al entrar a un partido): nombre y apodo (texto libre, filtrado de longitud), **origen** (región natal: +1 aprobación en esa región, −0 en el resto), **trayectoria** (una de 5: dirigente sindical, empresario, académico, alcalde, militar en retiro) y **dos rasgos** de una lista de 8 (uno positivo obligatorio y uno «defecto» obligatorio, estilo sátira: «Tuitero compulsivo», «Le teme a la prensa», «Duerme 4 horas»).
-- La trayectoria reemplaza y absorbe la «habilidad personal» actual (`leyes.json › habilidades`): se mantiene la clave para compatibilidad y cada trayectoria apunta a una habilidad existente (`negociador`, `comunicador`, `gestor`, `economista`) + un pequeño sesgo de afinidad con sectores (p. ej. sindicalista: +lealtad de ministros de izquierda, −con gremios).
-- Los rasgos dan modificadores porcentuales a sistemas existentes (redes, prensa, eventos de escándalo, cohesión) y un rasgo «defecto» habilita 1–2 eventos propios en `data/eventos.json`.
-- El retrato es un avatar armado con piezas fijas (paleta de `CLAUDE.md`), sin fotos.
+**Objetivo.** Que el jugador sienta que es *su* presidente, con historia, pasado y estilo que cambian cómo reacciona el mundo, y que evoluciona en la carrera. Complementa la personalización del partido (§CU).
 
-**UI.** Se extiende `pantalla_afiliacion.gd` con un paso «Tu personaje» (mismo estilo que emblema/lema de §CU). En el juego: ficha en `panel_pausa.gd` o cabecera de `panel_gestion.gd`.
+**Creación (paso «Tu personaje» en `pantalla_afiliacion.gd`, versión corta para quien entra a un partido).**
+1. **Identidad:** nombre, apodo, región natal (+`bono_region_natal` de aprobación allí), avatar por piezas (paleta de `CLAUDE.md`, sin fotos).
+2. **Biografía por etapas (3 etapas):** *Formación* (liceo emblemático, universidad privada, escuela matriz, autodidacta), *Primer oficio* (dirigente sindical, empresario, académico, funcionario, militar en retiro, periodista) y *Carrera política* (alcalde, diputado, ministro, outsider). Cada elección suma pequeños modificadores y etiquetas («tecnócrata», «de la calle»). La combinación de las 3 define la **trayectoria**, que propone la habilidad.
+3. **Rasgos con trade-off (2 a 3, al menos uno con costo):** cada rasgo tiene un lado bueno y uno malo en el mismo registro, p. ej. «Gran orador» (+discursos, −paciencia del Congreso con promesas), «Tuitero compulsivo» (+alcance en redes, +riesgo de escándalo), «Técnico» (+ejecución de obras, −aprobación emocional), «Caudillo» (+cohesión del partido, −coalición).
+4. **Reputación y pasado:** 0 a 2 **esqueletos en el clóset** elegidos o sorteados (una boleta ideológicamente financiada, una frase viral antigua, un juicio laboral). Dan puntos de creación extra (más presupuesto de campaña o capital) pero pueden reaparecer como eventos de escándalo con probabilidad por semana. La reputación inicial (0–100, «limpio» a «quemado») sale de esto y modula el daño de escándalos futuros.
+5. **Relaciones con figuras ficticias:** 3 vínculos elegidos de una lista de personajes ficticios (mentor, rival, amigo empresario, ex compañero de bancada, periodista estrella). Cada vínculo es un número −100..100 que da eventos propios (el rival filtra, el mentor intercede ante el Senado) y puede cambiar.
+6. **Estilo de liderazgo (1 de 4):** *Conciliador*, *Ejecutivo*, *Carismático*, *Confrontacional*. Afecta cómo reaccionan los actores: ministros (lealtad y autonomía en `motor_presupuesto` y delegación), prensa (tono de titulares del noticiero y redes), Congreso (votos indecisos, oposición activa). Ejemplo: Confrontacional sube la cohesión propia y baja la disposición de la oposición a la mesa.
 
-**Datos (`leyes.json › personaje`).**
+**Evolución durante la carrera (ligada a C).** El personaje gana **experiencia por eventos vividos** (crisis superada, ley emblemática, escándalo sobrevivido) que desbloquea nodos de personaje en el árbol de C («Curtido», «Estadista»), puede **cambiar de estilo** una vez por gobierno con costo de capital, y su reputación y relaciones se arrastran entre gobiernos (como el legado). Los rasgos pueden «madurar» (el defecto se atenúa tras N semanas sin que se active).
+
+**Datos (`leyes.json › personaje`, catálogos largos en `data/personaje.json`).**
 ```json
-"personaje": {"nota": "...", "largo_nombre_max": 24, "bono_region_natal": 1.0,
-  "trayectorias": {"sindical": {"nombre": "Dirigente sindical", "habilidad": "negociador", "afinidad": {"izquierda": 0.05, "gremios": -0.05}},
-                   "empresario": {"nombre": "Empresario", "habilidad": "economista", "afinidad": {"gremios": 0.05}}, "...": {}},
-  "rasgos": {"tuitero": {"nombre": "Tuitero compulsivo", "tipo": "defecto", "mods": {"redes_alcance": 0.15, "escandalo_prob": 0.10}},
-             "orador": {"nombre": "Gran orador", "tipo": "virtud", "mods": {"aprobacion_discurso": 0.10}}, "...": {}},
-  "rasgos_virtud": 1, "rasgos_defecto": 1}
+"personaje": {"nota": "... cifras ilustrativas ...", "largo_nombre_max": 24, "bono_region_natal": 1.0,
+  "etapas": {"formacion": {"liceo_emblematico": {"mods": {"aprobacion_regional_rm": 0.5}, "etiqueta": "de la calle"}},
+             "oficio": {"sindical": {"habilidad_propuesta": "negociador", "afinidad": {"izquierda": 0.05, "gremios": -0.05}}},
+             "politica": {"alcalde": {"mods": {"ejecucion_obras": 0.03}}}},
+  "rasgos": {"tuitero": {"pro": {"redes_alcance": 0.15}, "contra": {"escandalo_prob": 0.10}}}, "rasgos_min": 2, "rasgos_max": 3,
+  "pasado": {"max_esqueletos": 2, "puntos_por_esqueleto": 2, "prob_semana_base": 0.004, "reputacion_ini": 70},
+  "relaciones": {"max": 3, "rango": [-100, 100], "eventos_umbral": 60},
+  "estilos": {"conciliador": {"oposicion_mesa": 0.1, "cohesion": -0.03}, "confrontacional": {"cohesion": 0.05, "oposicion_mesa": -0.15}},
+  "evolucion": {"exp_por_evento": {"crisis_superada": 2, "ley_emblematica": 1}, "costo_cambio_estilo": 6, "semanas_madurar_rasgo": 52},
+  "tope_mod_indicador": 0.15}
 ```
 
-**Interacción.** Aprobación (región natal, rasgos), cohesión, redes y eventos. Ningún efecto directo sobre fiscal salvo la trayectoria «empresario» vía la habilidad existente `economista`.
+**Topes de balance.** La suma de modificadores de personaje + C sobre un mismo indicador ≤ `tope_mod_indicador` (15 %); los puntos extra por esqueletos ≤ 4; una sola habilidad activa; bot «mejor combinación» no debe ganar > 5 pp más que el promedio y bot «peor combinación» debe seguir ganando en Fácil.
 
-**Guardado.** Va en `partido` (el bloque que valida `partido_valido`): campos opcionales `personaje: {nombre, apodo, region, trayectoria, rasgos: [..]}`. Sin tipo de entrada nuevo; versión sube (claves nuevas en el archivo). Partidas viejas: personaje por defecto derivado de la habilidad.
+**Interacción.** Aprobación (región natal, estilo, escándalos), cohesión y coalición (estilo, rasgos), ministros (lealtad/autonomía), Congreso y oposición (estilo), redes y noticiero (tono), eventos (pasado, relaciones), C (evolución). Fiscal solo por la habilidad `economista` si se elige.
 
-**Pruebas.** `test_personaje.gd`: la trayectoria aplica la habilidad correcta; el bono natal solo toca la región natal; los mods de rasgo cambian la probabilidad de escándalo en la dirección esperada; guardado sin `personaje` carga con defecto; nombre largo se recorta.
+**Guardado.** Creación en `partido.personaje = {nombre, apodo, region, etapas: {..}, habilidad, rasgos: [..], pasado: [..], relaciones: {id: v}, estilo}` (VERSION+1). Acciones durante el juego en entrada `personaje` = `{"accion": S ("estilo"|"relacion"), "id": S, "a": S}`. Reputación, experiencia y relaciones viven en `estado.carrera` y se recalculan de los eventos (determinista).
 
-**Riesgos de balance.** Combinación de virtud + trayectoria que haga trivial la campaña. Tope: suma de mods de un mismo indicador ≤ 15 %; bot «mejor combinación» no debe ganar > 5 pp más que el promedio.
+**Pruebas.** `test_personaje.gd`: la trayectoria propone la habilidad correcta y cambiarla no apila bonos; guardado viejo carga con trayectoria derivada; cada rasgo aplica su pro y su contra; un esqueleto aparece como evento con la frecuencia esperada (semillas fijas); el estilo cambia la disposición de la oposición con el signo esperado; relaciones cruzan umbral y gatillan su evento; tope del 15 % se respeta; evolución arrastra reputación entre gobiernos.
+
+**Riesgos.** Exceso de opciones en la creación (mitigar con «personaje rápido» al azar y valores por defecto); esqueletos que castiguen demasiado (prob. baja y reputación como colchón); estilo dominante (barrido de bots por estilo).
 
 ---
-
-**Análisis pendiente (pregunta 3, el dueño respondió «hay que analizar»; sigue ABIERTA).** ¿La trayectoria reemplaza la «habilidad personal» (PR-16, `leyes.json › habilidades`) o conviven?
-
-| | a) La trayectoria reemplaza (la habilidad sale de la trayectoria) | b) Conviven (trayectoria + habilidad elegida aparte) |
-|---|---|---|
-| Claridad para el jugador | Una sola decisión con historia («fui sindicalista, por eso negocio») | Dos decisiones parecidas; riesgo de confusión |
-| Guardado | `partido.habilidad` se sigue escribiendo (derivada); guardados viejos cargan igual: se les asigna la trayectoria que apunta a su habilidad | Sin migración; solo se agrega `partido.personaje` |
-| Balance | Igual que hoy (mismos 4 bonos) + sesgos de afinidad pequeños | Se apilan dos bonos de inicio: hay que bajar cada uno ~40 % o el inicio se vuelve fácil (bots: +3 a 5 pp de victoria estimados) |
-| Libertad | 5 trayectorias → 4 habilidades: dos trayectorias comparten habilidad | Combinaciones libres (20) |
-| Código | Cambia `generador_partido.gd` (una línea de origen del bono) | Nada que cambiar en lo existente |
-
-**Recomendación: a) reemplaza**, porque mantiene el balance ya medido, no apila bonos y no rompe guardados. Si el dueño quiere libertad, variante a′: la trayectoria propone su habilidad por defecto y se puede cambiar (sin apilar). Hasta que decida, V3-14 y V3-15 no se empiezan.
-
 
 ## B. Investigación de tecnologías
 
@@ -287,18 +284,23 @@ Cada paso es un PR con pruebas en verde y, si toca UI, captura comparada. Coordi
 | V3-12 | E UI: «Gasto permanente» en `panel_presupuesto`; ajustar/derogar solo flexibles; inflexibles por ley (entrada `subsidio`) | V3-11, V3-02 |
 | V3-13 | F acuerdos reales con fuente + inventados rotulados; `motor_acuerdos.gd` con efecto | V3-01 |
 | V3-14 | F negociar, modernizar capítulos y ratificar (entrada `acuerdo`); pestaña «Acuerdos» | V3-13 |
-| V3-15 | A sim y datos (**espera la decisión de la pregunta 3**) | decisión |
-| V3-16 | A UI: paso «Tu personaje», avatar, ficha, eventos de rasgo | V3-15 |
-| V3-17 | C sim: puntos por legado y por hitos del mandato, árbol, entrada `habilidad` | V3-15 |
-| V3-18 | C UI: `pantalla_fin` y pausa | V3-17 |
-| V3-19 | B sim: `data/tecnologias.json` + `motor_tecnologias.gd`, entrada `tec` | V3-01 |
-| V3-20 | B UI: pestaña «Ciencia»; 2º cupo con nodo de C | V3-19, V3-17 |
-| V3-21 | G meta: reparto por temas y ministerios con 3 modos (recomendaciones, automático, manual) | V3-02 |
-| V3-22 | G debate presupuestario vivo (ministros, oposición, comisión mixta, prensa) | V3-21 |
-| V3-23 | Balance con bots de todos los sistemas v3 y `docs/ESTADO_SISTEMAS.md` | todos |
+| V3-15 | A base: `leyes.json › personaje`, `data/personaje.json`, trayectoria a′ (propone habilidad, sin apilar), `partido.personaje`, migración de guardados; VERSION+1 | — |
+| V3-16 | A biografía por etapas y rasgos con trade-off (pro y contra), tope del 15 % | V3-15 |
+| V3-17 | A reputación y pasado: esqueletos como eventos de escándalo, reputación como colchón | V3-15 |
+| V3-18 | A relaciones con figuras ficticias y sus eventos | V3-15 |
+| V3-19 | A estilo de liderazgo: reacciones de ministros, prensa/redes y Congreso/oposición; entrada `personaje` | V3-15 |
+| V3-20 | A UI: paso «Tu personaje» en la afiliación (etapas, rasgos, pasado, relaciones, estilo, avatar, «personaje rápido») y ficha en pausa | V3-16..V3-19 |
+| V3-21 | C sim: puntos por legado y por hitos del mandato, árbol, entrada `habilidad` | V3-15 |
+| V3-22 | C UI: `pantalla_fin` y pausa | V3-21 |
+| V3-23 | A evolución en la carrera: experiencia por eventos, nodos de personaje en C, cambio de estilo, maduración de rasgos, arrastre entre gobiernos | V3-21, V3-19 |
+| V3-24 | B sim: `data/tecnologias.json` + `motor_tecnologias.gd`, entrada `tec` | V3-01 |
+| V3-25 | B UI: pestaña «Ciencia»; 2º cupo con nodo de C | V3-24, V3-21 |
+| V3-26 | G meta: reparto por temas y ministerios con 3 modos (recomendaciones, automático, manual) | V3-02 |
+| V3-27 | G debate presupuestario vivo (ministros, oposición, comisión mixta, prensa) | V3-26 |
+| V3-28 | Balance con bots de todos los sistemas v3 (incluye barrido por estilo y combinación de personaje) y `docs/ESTADO_SISTEMAS.md` | todos |
 
 ## Preguntas del dueño
 
-Resueltas el 4-dic-2026: 1 (unidad, «si»), 2 (empresas: todas las reales + creadas, pantalla propia), 4 («también hitos»), 5 («solo lo que la ley permite»), 6 («reales más inventados y poder mejorar los que existen»), 7 (3 orientaciones primero; meta por temas y ministerios con debate), 8 (orden, «si dale»).
+Todas resueltas el 4-dic-2026: 1 (unidad, «si»), 2 (empresas: todas las reales + creadas, pantalla propia), 4 («también hitos»), 5 («solo lo que la ley permite»), 6 («reales más inventados y poder mejorar los que existen»), 7 (3 orientaciones primero; meta por temas y ministerios con debate), 8 (orden, «si dale»).
 
-**Abierta:** 3. ¿Trayectoria reemplaza la habilidad personal o conviven? Ver el análisis en la sección A (recomendación: reemplaza). Bloquea V3-15 a V3-18.
+3 resuelta el mismo día: «a′: y que sea mas profundo» (la trayectoria propone la habilidad, se puede cambiar, no se apilan; A se profundiza). No quedan preguntas abiertas.

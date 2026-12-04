@@ -163,7 +163,7 @@ Contexto: Windows pasó a ser segunda plataforma (`docs/DECISIONES.md` §CE) y s
 | M5 | **Actualización del 2-dic-2026 (§DD):** con la investigación del dueño quedaron corregidos y con fuente oficial AIE, CAF, BAII, CPTPP, Interpol, OIEA y Unasur, y en instituciones la Corte Suprema, la PDI, el Tricel y el nombre de la Cámara. **Siguen pendientes de abrir en fuente oficial:** OEA, OCDE, APEC, CELAC, BID, CEPAL, Mercosur, OIT, FAO, Corte IDH, G20, BRICS, OPEP y Prosur; los años de FMI, OMS, OPS, FAO, Corte IDH, CEPAL y G77; el nombramiento del Defensor Nacional y la elección de los presidentes del Senado, la Cámara y el Tribunal Constitucional. La revisión legal (U4) quedó zanjada por decisión del dueño | En curso | Usuario |
 
 ## Sistemas v3 (autorizados el 4-dic-2026, «3) autorizo»; diseño en `docs/DISENO_SISTEMAS_V3.md`)
-Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso, con pruebas en verde (detalle, datos y pruebas en el documento de diseño). Coordinar V3-02 y V3-04 con la rama `fix/fiscal-realista`. **V3-15 a V3-18 esperan la decisión del dueño sobre la pregunta 3** (trayectoria vs. habilidad personal; análisis y recomendación en la sección A del diseño): no empezarlos.
+Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso, con pruebas en verde (detalle, datos y pruebas en el documento de diseño). Coordinar V3-02 y V3-04 con la rama `fix/fiscal-realista`. Pregunta 3 resuelta: «a′: y que sea mas profundo» (ver sección A).
 - [ ] V3-01 Unidad fiscal (1 punto ≈ 0,1 % PIB ≈ US$330 M, ilustrativo): `leyes.json › unidad_fiscal` + `sim/unidad_fiscal.gd` + uso en el informe.
 - [ ] V3-02 (G) Ley de Presupuestos mínima: evento del 30-sep, 3 orientaciones, votación reutilizada; entrada `ley_presupuestos`.
 - [ ] V3-03 (D) Catálogo `data/empresas_estado.json`: todas las empresas del Estado reales, de control total y parcial, con fuente y fecha en `data/fuentes.json`, esquema y validador.
@@ -178,12 +178,17 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [ ] V3-12 (E) «Gasto permanente» en `panel_presupuesto`: ajustar/derogar solo los flexibles; los inflexibles solo por ley; entrada `subsidio`.
 - [ ] V3-13 (F) Acuerdos reales con fuente + inventados rotulados; `motor_acuerdos.gd` con efecto en inversión y crecimiento.
 - [ ] V3-14 (F) Negociar, modernizar capítulos de los vigentes y ratificar; entrada `acuerdo`; pestaña «Acuerdos».
-- [ ] V3-15 (A) Personaje en sim y datos (ESPERA pregunta 3).
-- [ ] V3-16 (A) Paso «Tu personaje» en la afiliación, avatar, ficha, eventos de rasgo (ESPERA pregunta 3).
-- [ ] V3-17 (C) `sim/puntos_habilidad.gd`: puntos por legado entre gobiernos y por hitos del mandato; árbol; entrada `habilidad` (ESPERA pregunta 3).
-- [ ] V3-18 (C) Gastar puntos en `pantalla_fin` y vista en pausa (ESPERA pregunta 3).
-- [ ] V3-19 (B) `data/tecnologias.json` + `motor_tecnologias.gd`; entrada `tec`.
-- [ ] V3-20 (B) Pestaña «Ciencia» en `panel_gestion`; 2º cupo con el nodo de C.
-- [ ] V3-21 (G) Reparto por temas y ministerios con 3 modos: recomendaciones, relleno automático o manual.
-- [ ] V3-22 (G) Debate presupuestario vivo: ministros piden, oposición negocia, comisión mixta, prensa.
-- [ ] V3-23 Balance con bots de todos los sistemas v3 y actualizar `docs/ESTADO_SISTEMAS.md`.
+- [ ] V3-15 (A) Base: `personaje` en datos, trayectoria a′ (propone la habilidad, se puede cambiar, sin apilar bonos), `partido.personaje`, migración de guardados.
+- [ ] V3-16 (A) Biografía por etapas y rasgos con trade-off; tope 15 % por indicador.
+- [ ] V3-17 (A) Reputación y pasado (esqueletos en el clóset como eventos).
+- [ ] V3-18 (A) Relaciones con figuras ficticias y sus eventos.
+- [ ] V3-19 (A) Estilo de liderazgo: reacciones de ministros, prensa y Congreso; entrada `personaje`.
+- [ ] V3-20 (A) Paso «Tu personaje» en la afiliación y ficha en pausa.
+- [ ] V3-21 (C) `sim/puntos_habilidad.gd`: puntos por legado y por hitos; árbol; entrada `habilidad`.
+- [ ] V3-22 (C) Gastar puntos en `pantalla_fin` y vista en pausa.
+- [ ] V3-23 (A+C) Evolución del personaje en la carrera (experiencia, nodos de personaje, cambio de estilo, maduración de rasgos).
+- [ ] V3-24 (B) `data/tecnologias.json` + `motor_tecnologias.gd`; entrada `tec`.
+- [ ] V3-25 (B) Pestaña «Ciencia» en `panel_gestion`; 2º cupo con el nodo de C.
+- [ ] V3-26 (G) Reparto por temas y ministerios con 3 modos: recomendaciones, relleno automático o manual.
+- [ ] V3-27 (G) Debate presupuestario vivo: ministros piden, oposición negocia, comisión mixta, prensa.
+- [ ] V3-28 Balance con bots de todos los sistemas v3 y actualizar `docs/ESTADO_SISTEMAS.md`.
