@@ -18,12 +18,13 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELO = os.environ.get("FABLE_MODEL", "claude-fable-5-2")
 ESFUERZO = os.environ.get("FABLE_EFFORT", "medium")  # esfuerzo medio: output_config.effort (budget_tokens ya no existe)
 PERMITE_SIM = os.environ.get("FABLE_ALLOW_SIM") == "1"
+PERMITE_DATA = os.environ.get("FABLE_ALLOW_DATA") == "1"  # 4-dic-2026: el dueño da acceso completo a data/ (con entrada en DECISIONES)
 
-PERMITIDAS = ["game/", "tests/", "docs/"] + (["sim/"] if PERMITE_SIM else [])
-PROHIBIDAS = [
-    "data/", "tools/", ".github/", "CLAUDE.md", "project.godot", "export_presets.cfg",
-    "docs/COMPLIANCE_CHILE_ONU.md", "docs/DECISIONES.md", ".gitignore", "addons/", "android/",
-]
+PERMITIDAS = ["game/", "tests/", "docs/"] + (["sim/"] if PERMITE_SIM else []) + (["data/"] if PERMITE_DATA else [])
+PROHIBIDAS = [  # las barreras de seguridad del propio agente nunca son editables por él
+    "tools/", ".github/", "CLAUDE.md", "project.godot", "export_presets.cfg",
+    "docs/COMPLIANCE_CHILE_ONU.md", ".gitignore", "addons/", "android/",
+] + ([] if PERMITE_DATA else ["data/", "docs/DECISIONES.md"])
 MAX_ARCHIVOS = 6
 MAX_LINEAS_ARCHIVO = 450  # igual que tools/check_limits.py
 

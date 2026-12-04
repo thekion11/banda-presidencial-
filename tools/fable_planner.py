@@ -21,13 +21,18 @@ Reglas innegociables:
   máximo 450 líneas por archivo, ningún número de balance en el código, sin emojis, paleta congelada, zonas táctiles >= 44 px.
 - Obedece docs/COMPLIANCE_CHILE_ONU.md: sátira con alias, sin imputar delitos reales, sin discriminación, apto 12+.
 - Una sola mejora pequeña, verificable y con su prueba nueva en tests/ (archivo nuevo test_*.gd que termine con código de salida != 0 si falla).
-- No toques data/, tools/, .github/, CLAUDE.md ni project.godot. Entrega archivos COMPLETOS, no parches.
-- Prefiere mejoras de rendimiento, claridad de interfaz, accesibilidad y pulido visual de game/ sobre cambios del núcleo sim/.
-- Turno nocturno (pedido del dueño, 4-dic-2026): nada de contenido nuevo (cartas, eventos, textos de lore) ni cambios de balance."""
+- No toques tools/, .github/, CLAUDE.md ni project.godot. Entrega archivos COMPLETOS, no parches.
+- Turno nocturno (pedido del dueño, 4-dic-2026). Orden de trabajo, sin fin:
+  1) Mientras queden pendientes en docs/PENDIENTES_RAPIDAS.md, docs/PENDIENTES_USUARIO.md, docs/ESTADO_SISTEMAS.md o los issues abiertos,
+     elige uno y termínalo. Puedes tocar sim/ y data/ si hace falta; todo cambio en data/ se registra en docs/DECISIONES_AGENTES.md
+     (crea o reescribe ese archivo, menos de 450 líneas; cita «acceso completo a los agentes, 4-dic-2026») y debe pasar tools/validate_data.py.
+  2) Cuando no quede ninguno, SOLO busca fallos y mejoras a fondo (lógica, guardado, determinismo, interfaz, accesibilidad, rendimiento).
+- PROHIBIDO agregar mecánicas, pantallas o sistemas nuevos que no estén ya en esos documentos: eso requiere autorización expresa del dueño.
+  Tampoco contenido nuevo (cartas, eventos, lore) salvo que un pendiente lo pida de forma explícita."""
 
 ENFOQUES = {  # FABLE_ENFOQUE: dos agentes en paralelo con tareas distintas para no pisarse
     "terminar": "Tu enfoque: TERMINAR el juego. Elige lo que falta para cerrarlo (pendientes de docs/PENDIENTES_RAPIDAS.md, "
-                "docs/PENDIENTES_USUARIO.md y docs/ESTADO_SISTEMAS.md) que no toque data/: navegación, tutorial, pantallas a medio hacer, "
+                "docs/PENDIENTES_USUARIO.md, docs/ESTADO_SISTEMAS.md y los issues abiertos): navegación, tutorial, pantallas a medio hacer, "
                 "flujos rotos. Otro agente se ocupa de fallos y optimización.",
     "fallos": "Tu enfoque: BUSCAR Y CORREGIR FALLOS y OPTIMIZAR. Lee el código, encuentra un error real (lógica, guardado, interfaz, "
               "rendimiento) o un cuello de botella, corrígelo y deja la prueba que lo demuestra. Otro agente se ocupa de terminar funciones.",
@@ -73,12 +78,19 @@ def main():
                                   capture_output=True, text=True, timeout=60).stdout.strip()
     except Exception:
         abiertos = ""
+    try:  # issues abiertos: también son pendientes
+        issues = subprocess.run(["gh", "issue", "list", "--state", "open", "--limit", "60", "--json", "number,title", "--jq", ".[]|\"#\\(.number) \\(.title)\""],
+                                capture_output=True, text=True, timeout=60).stdout.strip()
+    except Exception:
+        issues = ""
     if abiertos:
         hechas += "\n" + abiertos
     contexto = (
         "# CLAUDE.md\n" + fc.leer("CLAUDE.md", 60000)
         + "\n\n# docs/ESTADO_SISTEMAS.md\n" + fc.leer("docs/ESTADO_SISTEMAS.md", 30000)
         + "\n\n# docs/PENDIENTES_USUARIO.md\n" + fc.leer("docs/PENDIENTES_USUARIO.md", 20000)
+        + "\n\n# Issues abiertos de GitHub\n" + (issues or "(ninguno)")
+        + "\n\n# docs/DECISIONES_AGENTES.md\n" + fc.leer("docs/DECISIONES_AGENTES.md", 20000)
         + "\n\n# docs/PENDIENTES_RAPIDAS.md\n" + fc.leer("docs/PENDIENTES_RAPIDAS.md", 20000)
         + "\n\n# docs/COMPLIANCE_CHILE_ONU.md\n" + fc.leer("docs/COMPLIANCE_CHILE_ONU.md", 20000)
         + "\n\n# Mejoras autónomas YA hechas (no repetir ni deshacer)\n" + hechas
