@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: read
 
 
 jobs:
@@ -35,6 +36,8 @@ jobs:
       FABLE_MODEL: ${{ matrix.modelo }}
       FABLE_EFFORT: medium
       FABLE_ENFOQUE: ${{ matrix.enfoque }}
+      FABLE_ALLOW_SIM: "1"    # acceso completo (dueño, 4-dic-2026): sim/ y data/; tools/, .github/ y CLAUDE.md siguen fuera
+      FABLE_ALLOW_DATA: "1"
       GODOT_VERSION: "4.7.2-stable"   # misma versión que ci.yml y project.godot
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -115,7 +118,7 @@ jobs:
           git config user.name "Agente-${{ matrix.agente }}"
           git config user.email "fable-bot@users.noreply.github.com"
           git checkout -b "$rama"
-          git add -A -- game tests docs sim
+          git add -A -- game tests docs sim data
           git diff --cached --quiet && { echo "Nada que publicar"; exit 0; }
           git commit -m "auto: $titulo"
           git push origin "$rama"
