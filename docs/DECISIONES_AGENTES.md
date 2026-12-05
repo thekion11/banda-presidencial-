@@ -36,3 +36,10 @@ Escala de referencia (auditoría): `fiscal` es un índice 0–100; **1 punto de 
 `sim/motor_economia.gd` ya lee cualquier id de indicador en `efectos.fiscal`: no requiere cambio de código. Validadores: `validate_data`, `validate_tipos` (esqueleto regenerado), `check_constantes`, `check_limits`, `test_validate` en verde.
 
 Efecto secundario corregido: con menos regeneración fiscal, una carta con `fiscal_min` podía quedar en la mano tras una jugada que bajó el fiscal (lo detectó `tests/test_gabinete.gd`). `sim/motor_cartas.gd` ahora llama a `refiltrar_mano()` (en vez de solo robar) al reponer la mano continua. Se regeneraron las huellas de oro (`tests/oro/huellas.json` y las tres `test_prueba_oro_*`) por el cambio intencional de datos; `test_afiliacion` y `test_congreso_invariantes` se ajustaron a la regla nueva (fundador = 0 escaños) sin quitar comprobaciones. `test_rendimiento` falla en local también en `main` (máquina lenta), no por este cambio.
+
+## 5-dic-2026 — Lista de bots, bloque 1: #15 (cierre refresca el día) y marcas de #9 y #41
+
+- Qué cambió: no hay cambio de código ni de `data/`. En `game/pantallas/pantalla_dia.gd`, `_abrir_hito` y `_abrir_urbano` ya pasan `_refrescar` como callback de cierre (cabecera, mano y pantalla). Se añade la prueba que lo demuestra y se marcan `[x]` en `docs/LISTA_BOTS.md` los ítems #15, #9 (zoom a 8x) y #41 (botones a 48 px); estos dos últimos ya estaban hechos según el dueño.
+- Por qué: al volver de Transporte u Obra la cabecera y la mano deben reflejar el estado actual del motor, no el de antes de abrir.
+- Pendiente que cierra: #15, #9 y #41 de `docs/LISTA_BOTS.md` (bloque 1).
+- Prueba: `tests/test_cierre_refresca_dia.gd`. Cierra la obra con el botón de cerrar tras subir los movimientos del motor, y vuelve del mapa urbano tras quitar una carta de la mano, y verifica la pastilla, el texto de movimientos y la selección. Caso límite: abrir y cerrar sin cambios no altera nada. Complementa `tests/test_retorno_refresca.gd`.
