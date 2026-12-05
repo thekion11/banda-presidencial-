@@ -4,6 +4,7 @@ extends RefCounted
 
 const RUTA_VECINOS := "res://data/vecinos.json"
 const RUTA_SUDAMERICA := "res://data/geo/sudamerica.json"
+const ALTO_FILA := 48.0  # #41: alto táctil de la fila Chile/Continente/Redes/Campaña/Mundo (antes 44, justo en Android)
 
 # Pendiente rápida #27: los dos JSON del continente se leen y parsean una sola vez por sesión (solo lectura: nadie los modifica).
 static var _vecinos: Dictionary = {}
@@ -60,15 +61,15 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	caja.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 8)
-	var b_chile := Tema.boton("Chile", Tema.ORO, Tema.TINTA, 13, 44)
-	var b_cont := Tema.boton("Continente", Tema.PANEL, Tema.TEXTO, 13, 44)
-	var b_redes := Tema.boton("Redes", Tema.PANEL, Tema.TEXTO, 13, 44)
+	var b_chile := Tema.boton("Chile", Tema.ORO, Tema.TINTA, 13, ALTO_FILA)
+	var b_cont := Tema.boton("Continente", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
+	var b_redes := Tema.boton("Redes", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
 	b_redes.name = "BotonRedes"
 	b_redes.visible = motor.redes.activa()
-	var b_camp := Tema.boton("Campaña", Tema.PANEL, Tema.TEXTO, 13, 44)
+	var b_camp := Tema.boton("Campaña", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
 	b_camp.name = "BotonCampana"
 	b_camp.visible = motor.estado.etapa == "campana"
-	var b_mundo := Tema.boton("Mundo", Tema.PANEL, Tema.TEXTO, 13, 44)  # §CX: en campaña su lugar lo ocupa «Campaña»
+	var b_mundo := Tema.boton("Mundo", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)  # §CX: en campaña su lugar lo ocupa «Campaña»
 	b_mundo.name = "BotonMundo"
 	b_mundo.visible = not b_camp.visible
 	for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:

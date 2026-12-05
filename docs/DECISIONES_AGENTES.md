@@ -36,3 +36,10 @@ Escala de referencia (auditoría): `fiscal` es un índice 0–100; **1 punto de 
 `sim/motor_economia.gd` ya lee cualquier id de indicador en `efectos.fiscal`: no requiere cambio de código. Validadores: `validate_data`, `validate_tipos` (esqueleto regenerado), `check_constantes`, `check_limits`, `test_validate` en verde.
 
 Efecto secundario corregido: con menos regeneración fiscal, una carta con `fiscal_min` podía quedar en la mano tras una jugada que bajó el fiscal (lo detectó `tests/test_gabinete.gd`). `sim/motor_cartas.gd` ahora llama a `refiltrar_mano()` (en vez de solo robar) al reponer la mano continua. Se regeneraron las huellas de oro (`tests/oro/huellas.json` y las tres `test_prueba_oro_*`) por el cambio intencional de datos; `test_afiliacion` y `test_congreso_invariantes` se ajustaron a la regla nueva (fundador = 0 escaños) sin quitar comprobaciones. `test_rendimiento` falla en local también en `main` (máquina lenta), no por este cambio.
+
+## 5-dic-2026 — Botones de la fila de Nación a 48 px (Pendiente rápida #2, LISTA_BOTS #41)
+
+- Qué cambió: los botones Chile, Continente, Redes, Campaña y Mundo de la pestaña Nación pasan de 44 a 48 px de alto (constante `PanelNacionCompleto.ALTO_FILA`). Es un cambio visible de interfaz; no toca balance, `data/` ni `sim/`.
+- Por qué: 44 px es el mínimo táctil y en Android quedaba justo; 48 px es más cómodo sin romper la maqueta ni el ancho de la fila.
+- Cierra: Pendiente rápida #2 y el ítem #41 del bloque 1 de `docs/LISTA_BOTS.md` (marcado `[x]`).
+- Prueba: `tests/test_botones_nacion_48.gd` (abre el panel con campaña activa y sin campaña, mide cada botón visible >= 48 px, toca Continente, Chile y Campaña o Mundo y verifica que la vista cambia y que el botón activo queda en oro).
