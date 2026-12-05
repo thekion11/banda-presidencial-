@@ -2899,5 +2899,94 @@
         }
       ]
     }
+  },
+  {
+    "id": "pol_gira_presidencial",
+    "categoria": "politica",
+    "costo_pa": 1,
+    "titulo": "Gira presidencial a la región",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.5,
+        "alcance": "regional",
+        "campana": 2.0
+      },
+      {
+        "ind": "capital",
+        "delta": -1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "diferido": {
+      "semanas": 2,
+      "texto": "La prensa regional destaca tu visita y los dirigentes locales piden que vuelvas.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "des_alcalde_fondos",
+    "categoria": "descentralizacion",
+    "costo_pa": 1,
+    "titulo": "Alcaldes piden fondos para su comuna",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.0,
+        "alcance": "regional",
+        "campana": 1.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026"
+  },
+  {
+    "id": "des_alcalde_coalicion",
+    "categoria": "descentralizacion",
+    "costo_pa": 2,
+    "titulo": "Un alcalde se suma a tu coalición",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.5,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026"
   }
 ]
