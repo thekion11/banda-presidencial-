@@ -1,7 +1,7 @@
 # Fuentes oficiales usadas por el juego (ítem 292)
 
 Generado desde `data/fuentes.json` con `python3 tools/fondo_tabla_fuentes.py`.
-Total de fuentes: 184 · con datos reales: 176 · rotuladas como ilustrativas: 8.
+Total de fuentes: 185 · con datos reales: 177 · rotuladas como ilustrativas: 8.
 
 ## Instituciones con más fuentes reales
 
@@ -89,6 +89,7 @@ Total de fuentes: 184 · con datos reales: 176 · rotuladas como ilustrativas: 8
 | dipres_siap_429239 | Dirección de Presupuestos (Dipres) | Informe de identificación y ejecución de inversión pública (SIAP 2.0) a Agosto de 2026, doc. 429239: 093402 SERVICIO EDUCATIVO AYSÉN | 2026-09-22 | https://www.dipres.gob.cl/597/articles-429239_doc_pdf.pdf |
 | gtfs_red_metro | Directorio de Transporte Público Metropolitano (DTPM), Red Metropolitana de Movilidad | GTFS vigente V171.20261114: estaciones y rutas del Metro de Santiago | 2026-11-24 | https://www.dtpm.cl/descargas/gtfs/GTFS_20261114_v2.zip |
 | onu_m49 | División de Estadística de las Naciones Unidas | Códigos uniformes de país o de zona para uso estadístico (M49): regiones, subregiones y códigos ISO alfa-3 | 2026-12-02 | https://unstats.un.org/unsd/methodology/m49/overview/ |
+| efe_trenes_2026 | EFE, Trenes de Chile (paradas tomadas de Wikipedia en español, que cita a EFE) | Servicios de pasajeros: Nos, Rancagua, Limache–Puerto, Biotren L1 y L2 y Talcahuano–Laja (data/trenes_efe.json) | 2026-12-05 | https://www.efe.cl/nuestros-servicios/ |
 | calendario_2028_prensa | Emol y BioBioChile (fuente secundaria) | Calendario de elecciones Chile 2028-2029: municipales y regionales el último domingo de octubre (29-oct-2028); Servel aún no publica el cronograma 2028 | 2026-11-30 | https://www.emol.com/noticias/Nacional/2025/11/17/1183253/calendario-elecciones-chile-2028-2029.html |
 | efe_proyectos | Empresa de los Ferrocarriles del Estado (EFE Trenes de Chile) | Proyectos del Plan Trenes para Chile y otros desarrollos | 2026-11-23 | https://www.efe.cl/proyectos/ |
 | efe_proyectos_2026 | Empresa de los Ferrocarriles del Estado (EFE) | Proyectos Santiago–Batuco, Alameda–Melipilla y señalización | 2026-11-30 | https://www.efe.cl/proyectos/ |
