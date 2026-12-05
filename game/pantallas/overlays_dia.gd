@@ -107,6 +107,8 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 	if efectos != null and not efectos.is_empty():
 		cv.add_child(_fila_efectos(efectos))
 	cv.add_child(Tema.etiqueta(texto, 12, Tema.TEXTO))
+	if primera_ok and segunda_ok and not bool(tc.get("cae", false)):
+		cv.add_child(FirmaLey.crear())  # issue #101: la firma presidencial se traza al promulgar
 	tarjeta.add_child(cv)
 	col.add_child(tarjeta)
 
