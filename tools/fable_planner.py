@@ -33,7 +33,8 @@ Reglas innegociables:
 - Turno nocturno (pedido del dueño, 4-dic-2026). Orden de trabajo, sin fin:
   1) Mientras queden pendientes en docs/PENDIENTES_RAPIDAS.md, docs/PENDIENTES_USUARIO.md, docs/PLAN_TERMINAR_EL_JUEGO.md,
      docs/ESTADO_SISTEMAS.md o los issues abiertos,
-     elige uno y termínalo. Puedes tocar sim/ y data/ si hace falta; todo cambio en data/ se registra en docs/DECISIONES_AGENTES.md
+     elige uno y termínalo. PRIORIDAD (dueño, 5-dic-2026): primero lo más sencillo de docs/PENDIENTES_RAPIDAS.md (saltando lo HECHO),
+     luego mejoras [V] de bajo costo de docs/MEJORAS_PRUEBA_03DIC.md, y recién después los pasos de «Sistemas v3». Puedes tocar sim/ y data/ si hace falta; todo cambio en data/ se registra en docs/DECISIONES_AGENTES.md
      (crea o reescribe ese archivo, menos de 450 líneas; cita «acceso completo a los agentes, 4-dic-2026») y debe pasar tools/validate_data.py.
   2) Cuando no quede ninguno, SOLO busca fallos y mejoras a fondo (lógica, guardado, determinismo, interfaz, accesibilidad, rendimiento).
 - docs/DECISIONES_PENDIENTES.md lista decisiones que solo toma el dueño: no elijas tareas que dependan de ellas ni las resuelvas.
@@ -105,6 +106,7 @@ def main():
         + "\n\n# Issues abiertos de GitHub\n" + (issues or "(ninguno)")
         + "\n\n# docs/DECISIONES_AGENTES.md\n" + fc.leer("docs/DECISIONES_AGENTES.md", 20000)
         + "\n\n# docs/PENDIENTES_RAPIDAS.md\n" + fc.leer("docs/PENDIENTES_RAPIDAS.md", 20000)
+        + "\n\n# docs/MEJORAS_PRUEBA_03DIC.md\n" + fc.leer("docs/MEJORAS_PRUEBA_03DIC.md", 20000)
         + "\n\n# docs/COMPLIANCE_CHILE_ONU.md\n" + fc.leer("docs/COMPLIANCE_CHILE_ONU.md", 20000)
         + "\n\n# Mejoras autónomas YA hechas (no repetir ni deshacer)\n" + hechas
         + "\n\n# Archivos de game/\n" + listar("game") + "\n\n# Archivos de tests/\n" + listar("tests")

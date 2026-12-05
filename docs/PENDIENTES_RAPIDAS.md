@@ -1,5 +1,7 @@
 # Banda Presidencial: las ~30 mejoras más rápidas (04-12-2026)
 
+> **Prioridad del dueño (05-12-2026):** los agentes nocturnos hacen PRIMERO esta lista, de la más sencilla a la más compleja, saltando las marcadas HECHO. Cuando se acabe, siguen con las mejoras marcadas **[V]** y de bajo costo de `docs/MEJORAS_PRUEBA_03DIC.md`, y solo después con los pasos de «Sistemas v3» de `docs/PENDIENTES_USUARIO.md`.
+
 Fuentes: `presidente-mejoras.md` (300 + Top 20), `README.md` (crítica del 03-12, pulido, ideas extra) e issues abiertos #98–#115. Rutas comprobadas con grep en `banda-presidencial-`.
 
 **Quedan fuera** las que ya están en curso: promesas clicables → carta, cambiar una carta de la mano, visitas/alianzas más fáciles, +50 % de aprobación en cartas positivas y el deslizador de impuestos en Hacienda. También las ya arregladas: la región de las propuestas (Metro en la RM) y los eventos encima del tutorial.
@@ -10,14 +12,14 @@ Fuentes: `presidente-mejoras.md` (300 + Top 20), `README.md` (crítica del 03-12
 
 | # | Título | Por qué es rápido | Archivos probables | data/ |
 |---|---|---|---|---|
-| 1 | Zoom del mapa a 8x (#103, mejora 114) | Es cambiar una constante: `const MAX := 4.0` → `8.0` | `game/componentes/mapa_zoom.gd` | no |
+| 1 | ~~Zoom del mapa a 8x (#103, mejora 114)~~ **HECHO (04-12-2026)** | Es cambiar una constante: `const MAX := 4.0` → `8.0` | `game/componentes/mapa_zoom.gd` | no |
 | 2 | Botones de la fila Nación a 48 px (41, 40) | Es cambiar el último argumento de `Tema.boton(..., 13, 44)` | `game/componentes/panel_nacion_completo.gd`, `game/pantallas/pantalla_urbano.gd`, `panel_internos.gd`, `panel_comite.gd` | no |
 | 3 | No ocultar «Mundo» en campaña (#100, 270) | Es quitar la línea `b_mundo.visible = not b_camp.visible` y la condición de la línea 66 | `game/componentes/panel_nacion_completo.gd` | no |
 | 4 | «Reducir movimiento» en el decorado del mapa (#107, 226, 268) | `_process` ya redibuja con un acumulador: hay que agregar `Movimiento.activo()` o `toca_redibujar`, igual que en `escena_tv.gd` | `game/componentes/mapa_decor.gd`, `game/componentes/movimiento.gd` | no |
 | 5 | Comprobar el respaldo del guardado (#109, 240, 266) | Es guardar el código que devuelve `copy_absolute` y registrarlo con `push_warning` | `game/componentes/guardado_partida.gd` (línea 21), `game/main.gd` (línea 262) | no |
 | 6 | «1 propuesta nueva» según la región de la propuesta (271) | Es cambiar `_region == "metropolitana"` por un filtro de `propuestas_abiertas` por región | `game/pantallas/paneles_dia.gd` (línea 155) | no |
 | 7 | Rotular el umbral presidencial de 52 % (#104, 180, 265) | Opción rápida: mostrar «52 % (ajuste de dificultad)»; la otra opción es bajarlo a 50,01 | `sim/encuestas.gd`, `sim/motor_mandato.gd`, pantalla de campaña; `data/leyes.json` si se cambia el valor | sí, si se cambia el número |
-| 8 | Partido nuevo con 0 parlamentarios (#98, 7, 102, 264) | Son datos: `escanos_propios_defecto` 16 → 0 y el rango de `ideologia.json › escanos`. Hay que correr los tests | `data/leyes.json` (línea 101), `data/ideologia.json` (línea 266), `sim/generador_partido.gd` | **sí** |
+| 8 | ~~Partido nuevo con 0 parlamentarios (#98, 7, 102, 264)~~ **HECHO (04-12-2026)** | Son datos: `escanos_propios_defecto` 16 → 0 y el rango de `ideologia.json › escanos`. Hay que correr los tests | `data/leyes.json` (línea 101), `data/ideologia.json` (línea 266), `sim/generador_partido.gd` | **sí** |
 | 9 | Volver de Transporte u Obra refrescando la cabecera (14, 15) | Es reemplazar los dos callbacks vacíos `func() -> void: pass` | `game/pantallas/pantalla_dia.gd` (líneas 440 y 444) | no |
 | 10 | Botón «Transporte» fijo en la navegación (#99, 1, 13) | `_abrir_urbano()` ya existe: basta un botón más en `Barras.nav` / `_poner_nav` | `game/pantallas/pantalla_dia.gd` (línea 357), `game/componentes/barras.gd` | no |
 | 11 | Acceso directo a «Continente/Mundo» (#100, 6, 121) | Igual que el anterior: un botón que abre el panel Nación en la pestaña 1 o 4 | `game/pantallas/pantalla_dia.gd`, `game/componentes/panel_nacion_completo.gd` | no |
@@ -31,7 +33,7 @@ Fuentes: `presidente-mejoras.md` (300 + Top 20), `README.md` (crítica del 03-12
 | 19 | Resaltar el botón exacto en el tutorial y no toda la barra (77) | Es cambiar los `_nav` repetidos del arreglo `objetivos` por cada botón | `game/pantallas/pantalla_dia.gd`, `game/componentes/barras.gd` | no |
 | 20 | Vibración corta al jugar una carta (49) | `feedback.gd` ya trae `Input.vibrate_handheld(ms)`: falta llamarlo desde la mano | `game/componentes/mano_ui.gd`, `game/componentes/feedback.gd` | no |
 | 21 | «Reanudar» primero y más grande en la pausa (39) | Es reordenar los botones y ajustar su tamaño | `game/pantallas/panel_pausa.gd` | no |
-| 22 | «Avanzar · N sin usar» en el botón de turno (26) | Es interpolar los PA que quedan en el texto que ya arma `_poner_nav` | `game/pantallas/pantalla_dia.gd` (línea 358) | no |
+| 22 | ~~«Avanzar · N sin usar» en el botón de turno (26)~~ **HECHO (04-12-2026)** | Es interpolar los PA que quedan en el texto que ya arma `_poner_nav` | `game/pantallas/pantalla_dia.gd` (línea 358) | no |
 | 23 | Distintivo en «Comité» con propuesta nueva (23) y en «Congreso» con proyectos pendientes (22) | Los datos ya están en `estado`: es un número sobre el botón | `game/componentes/barras.gd`, `game/pantallas/pantalla_dia.gd` | no |
 | 24 | Mensajes de vacío amables en paneles sin contenido (42) | Son textos fijos dentro de un `if lista.is_empty()` | `game/pantallas/panel_agenda.gd`, `pantalla_cartera.gd`, `panel_coalicion.gd` | no |
 | 25 | Leyenda de colores del mapa visible (126) | Hoy está apagada con `leyenda = false`: es activarla o ponerle un interruptor | `game/pantallas/cuerpo_dia.gd` | no |
