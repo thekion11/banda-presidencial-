@@ -41,6 +41,22 @@ static func escribir_codigo(texto: String, ruta: String, respaldo: String) -> in
 	return e
 
 
+## Issue #109 (Windows): DirAccess.rename_absolute de Godot en Windows borra el destino y luego mueve (no es atómico, ver
+## drivers/windows/dir_access_windows.cpp). Si el juego se corta justo entre ambos pasos queda solo el .tmp, que ya se
+## comprobó completo antes de renombrar. Al arrancar se recupera: si falta `ruta` y su .tmp es JSON válido, pasa a ser
+## el guardado. Devuelve true si recuperó algo. En Android y Linux el rename reemplaza de forma atómica y nunca ocurre.
+static func recuperar_tmp(ruta: String) -> bool:
+	var tmp := ruta + ".tmp"
+	if FileAccess.file_exists(ruta) or not FileAccess.file_exists(tmp):
+		return false
+	if not (JSON.parse_string(FileAccess.get_file_as_string(tmp)) is Dictionary):
+		return false
+	var e := DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(ruta))
+	if e != OK:
+		push_warning("Guardado: no se pudo recuperar %s (error %d)" % [tmp, e])
+	return e == OK
+
+
 ## Copia `ruta` a `respaldo` pasando por un .tmp: si la copia falla, el respaldo anterior queda como estaba. Devuelve el código Error.
 static func _respaldar(ruta: String, respaldo: String) -> int:
 	var rtmp := respaldo + ".tmp"
