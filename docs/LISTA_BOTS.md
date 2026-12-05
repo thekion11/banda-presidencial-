@@ -5,8 +5,8 @@ Los bots nocturnos trabajan esta lista **en orden**, un ítem por PR, con su pru
 No toques lo que dependa de `docs/DECISIONES_PENDIENTES.md` (D30 armar pantallas, D31 montaje 3D).
 
 ## Bloque 1 — Arreglos sencillos verificados (`docs/MEJORAS_PRUEBA_03DIC.md`)
-- [ ] #9 / #114 Zoom del mapa: `MapaZoom.MAX` de 4.0 a 8.0.
-- [ ] #41 Botones de la fila Chile/Continente/Redes/Campaña/Mundo a 48 px de alto.
+- [x] #9 / #114 Zoom del mapa: `MapaZoom.MAX` de 4.0 a 8.0.
+- [x] #41 Botones de la fila Chile/Continente/Redes/Campaña/Mundo a 48 px de alto.
 - [ ] #15 Callbacks vacíos de `_abrir_hito` y `_abrir_urbano` refrescan la pantalla.
 - [ ] #14 Al volver de `PantallaUrbano`, regresar a la pestaña anterior.
 - [ ] #4 / #71 / #72 Bloquear la cola de eventos mientras el tutorial (y la ayuda del primer día de gobierno) está abierto.
