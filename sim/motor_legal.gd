@@ -137,11 +137,16 @@ func resolver_tc(tipo_id: String, prob_exito_override: float = -1.0) -> Dictiona
 	var t := tipo(tipo_id)
 	if t.is_empty() or not bool(t.get("puede_ir_tc", false)):
 		return {"recurso": false, "cae": false}
+	## Issue #105 (ítem 184): las LOC y las interpretativas pasan SIEMPRE por el control preventivo obligatorio del TC
+	## (Art. 93 N° 1 CPR, «control_preventivo_tc» en data/leyes.json). Si además la oposición presentó requerimiento, rige
+	## prob_exito_tc; si solo hay control obligatorio, prob_exito_control_tc. La tirada del requerimiento se hace igual
+	## (misma secuencia de azar que antes para los demás tipos).
+	var control := bool(t.get("control_preventivo_tc", false))
 	var recurso := prob_exito_override >= 0.0 or rng.randf() < float(t["prob_recurso_tc"])
-	if not recurso:
+	if not recurso and not control:
 		return {"recurso": false, "cae": false}
-	var p_exito := prob_exito_override if prob_exito_override >= 0.0 else float(t["prob_exito_tc"])
-	return {"recurso": true, "cae": rng.randf() >= p_exito, "prob_exito": p_exito}
+	var p_exito := prob_exito_override if prob_exito_override >= 0.0 else float(t["prob_exito_tc"] if recurso else t.get("prob_exito_control_tc", t["prob_exito_tc"]))
+	return {"recurso": true, "requerimiento": recurso, "control": control, "cae": rng.randf() >= p_exito, "prob_exito": p_exito}
 
 
 static func fmt_cifra(n: float, unidad: String) -> String:

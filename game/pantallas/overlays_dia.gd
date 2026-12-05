@@ -90,6 +90,8 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 		texto = "El proyecto cae en la %s y no llega a la %s: pierdes capital político." % [nombres[orden[0]], nombres[orden[1]]]
 	elif not segunda_ok:
 		texto = "Aprobado en la %s, pero rechazado en la %s: el proyecto muere y pierdes capital político." % [nombres[orden[0]], nombres[orden[1]]]
+	elif bool(tc["recurso"]) and not bool(tc.get("requerimiento", true)):  # issue #105: solo el control preventivo obligatorio (Art. 93 N° 1)
+		texto = "Aprobado en ambas cámaras. Por ser orgánica constitucional o interpretativa pasa por el control preventivo obligatorio del Tribunal Constitucional: %s" % ["la declara inconstitucional, cae y pierdes capital político." if bool(tc["cae"]) else "la encuentra conforme y se promulga."]
 	elif bool(tc["recurso"]) and bool(tc["cae"]):
 		texto = "Aprobado en ambas cámaras, pero el Tribunal Constitucional acoge el recurso de la oposición: la norma cae y pierdes capital político."
 	elif bool(tc["recurso"]):

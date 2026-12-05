@@ -46,8 +46,12 @@ func _init() -> void:
 		var r0 := lg.resolver_tc(id, 0.0)
 		_check(bool(r0["recurso"]) and bool(r0["cae"]), "%s: con éxito 0,0 el TC siempre la tumba" % id)
 		var rec := 0
+		var control := bool(t.get("control_preventivo_tc", false))
 		for _i in range(400):
-			if bool(lg.resolver_tc(id)["recurso"]):
+			var r := lg.resolver_tc(id)
+			if control:  # issue #105: LOC e interpretativas van siempre al TC (control preventivo obligatorio, Art. 93 N° 1)
+				_check(bool(r["recurso"]) and bool(r["control"]), "%s: el control preventivo es obligatorio" % id)
+			if bool(r.get("requerimiento", r["recurso"])):
 				rec += 1
 		var esperado := float(t["prob_recurso_tc"])
 		_check(absf(float(rec) / 400.0 - esperado) < 0.12, "%s: frecuencia de recurso %.2f lejos de %.2f" % [id, float(rec) / 400.0, esperado])
