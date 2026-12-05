@@ -85,9 +85,11 @@ func _draw() -> void:
 		var k := 0
 		for id: String in mapa.valores.keys():
 			var c0 := mapa.a_pantalla(mapa.centro(id))
-			for j in range(3):
-				var brillo := 0.55 + 0.45 * sin(_t * 4.0 + float(k * 3 + j))
-				draw_circle(c0 + Vector2(-8.0 + 8.0 * float(j), -10.0 + 2.0 * float(j % 2)), 2.2, Color(colores[(k + j) % colores.size()], brillo))
+			for j in range(4):  # guirnalda de cuatro luces sobre cada región
+				var brillo := 0.6 + 0.4 * sin(_t * 4.0 + float(k * 3 + j))
+				var pl := c0 + Vector2(-12.0 + 8.0 * float(j), -12.0 + 3.0 * float(j % 2))
+				draw_circle(pl, 4.5, Color(colores[(k + j) % colores.size()], 0.25 * brillo))
+				draw_circle(pl, 2.6, Color(colores[(k + j) % colores.size()], brillo))
 			k += 1
 	if mapa.seleccion != "" and mapa.valores.has(mapa.seleccion):
 		var c := mapa.a_pantalla(mapa.centro(mapa.seleccion))  # con el zoom del jugador

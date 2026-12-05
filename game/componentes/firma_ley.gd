@@ -22,11 +22,14 @@ static func crear(p_demora: float = 1.6) -> FirmaLey:
 
 
 func _ready() -> void:
-	for i in range(121):  # bucles que avanzan y se achican, con un remate final: una firma creíble y siempre la misma
-		var t := float(i) / 120.0
-		var x := t + 0.035 * sin(t * TAU * 5.0)
-		var y := 0.75 * sin(t * TAU * 5.0 + 0.6) * (1.0 - 0.55 * t) + 0.25 * sin(t * TAU * 1.3)
+	for i in range(101):  # rúbrica: bucles irregulares que avanzan y se achican (siempre la misma, sin azar)
+		var t := float(i) / 100.0
+		var x := 0.9 * t + 0.05 * sin(t * TAU * 6.0)
+		var y := 0.8 * sin(t * TAU * 6.0 + 0.6) * (1.0 - 0.6 * t) + 0.3 * sin(t * TAU * 2.3) - 0.15 * sin(t * TAU * 11.0) * t
 		_puntos.append(Vector2(x, y))
+	for i in range(1, 25):  # remate: el subrayado que vuelve hacia la izquierda
+		var t := float(i) / 24.0
+		_puntos.append(Vector2(0.9 + 0.08 * sin(t * PI) - 0.8 * t, 0.55 + 0.4 * t - 0.25 * sin(t * PI)))
 	if not Movimiento.activo():
 		progreso = 1.0
 		return
