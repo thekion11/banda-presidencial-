@@ -164,3 +164,12 @@ Cuando decidas algo, dímelo con el número (p. ej. «D2 b») y se aplica, se mi
 - Hallazgo: 99 fuentes avisan «sin verificar contra el texto oficial» (`tools/validate_data.py`); las que respaldan reglas del juego son `cpr_chile_2026`, `ley_18603_partidos`, `ley_19039_marcas` y `servel_elecciones_2025_zip`. CLAUDE.md §6 exige verificar los artículos constitucionales antes de publicar. El resto (obras, prensa, `dipres_siap_*`, `curados_*`) no sostiene reglas.
 - Opciones: a) verificar esas 4 contra el texto oficial (BCN bloquea el acceso desde la sesión: lo haría una persona o un acceso nuevo) y marcarlas; b) rotular en la carta que la regla es aproximada, como ya hace `leyes.json` con la reelección; c) dejar el aviso.
 - **Recomendación:** a) para las 4 antes de la prueba cerrada ampliada; mientras tanto b) en lo que muestre la interfaz. Cambiar `data/fuentes.json` altera la huella (D17): requiere autorización.
+
+## D30. Armar pantallas actualizándolas en el lugar (05-12-2026; del informe de rendimiento de los PR #139 y #140)
+- Hallazgo: los picos de 30 a 60 ms por cuadro que quedan vienen de armar pantallas completas (gabinete ~90 ms, congreso de gobierno ~80, día ~60, nación ~55, mapa urbano, baúl y elección). El cuadro p95 quedó en 36,8 ms y la meta es 32 o menos.
+- Opciones: a) reescribir esas pantallas para actualizar valores en vez de rearmarlas; b) repartir más armados entre cuadros con `Diferido`; c) dejarlo así.
+- **Pendiente por decisión del dueño (05-12-2026):** queda para más adelante. Los agentes nocturnos no lo toman.
+
+## D31. Evaluar un montaje visual 3D (05-12-2026)
+- El dueño pidió evaluar un montaje visual en 3D. Antes de tocar código hay que estudiar qué partes se verían en 3D (mapa, La Moneda, Congreso, escenas), el costo en rendimiento para Android, el tamaño de la descarga y el trabajo de arte.
+- **Pendiente por decisión del dueño (05-12-2026):** solo evaluar y proponer. Los agentes nocturnos no lo implementan.
