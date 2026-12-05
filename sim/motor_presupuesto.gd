@@ -264,6 +264,7 @@ func amanecer() -> void:
 	## Cada semana de gobierno: cada ministerio con extra acelera obras y leyes de su sector (más las prioritarias, menos su agenda propia) y baja el riesgo de ejecución;
 	## con probabilidad (1 - fracción alineada) hay un incidente (pide más, discrepa, filtra, desvía o renuncia). Al terminar la temporada queda en enfriamiento.
 	var e := m.estado
+	m.mod.ley_presupuestos.amanecer()  # meta de balance de la Ley de Presupuestos del año anterior (sistemas v3, G)
 	if e.etapa != "gobierno" or _activos().is_empty():
 		return
 	var c := _cfg()

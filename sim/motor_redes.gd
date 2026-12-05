@@ -35,7 +35,7 @@ func foto(eventos: Array) -> void:
 	for k in _cfg()["indicadores_foto"]:
 		f[k] = m.estado.ind(String(k))
 	for ev in eventos:
-		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and not ev.has("informe"):
+		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and not ev.has("informe") and not ev.has("ley_presupuestos"):
 			f["titular"] = String(ev["titulo"])
 			break
 	m.estado.redes = {"semana": m.eventos.semana_abs(), "usadas": 0, "hechas": [], "foto": f}

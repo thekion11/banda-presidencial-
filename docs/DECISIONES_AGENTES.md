@@ -1,5 +1,22 @@
 # Decisiones de los agentes
 
+## 5-dic-2026 — Sistemas v3: unidad fiscal y Ley de Presupuestos mínima (V3-01 y V3-02, rama `feat/v3-presupuesto`)
+
+Autorización del usuario (4-dic-2026, `docs/DISENO_SISTEMAS_V3.md`, CLAUDE.md §2): «3) autorizo», unidad fiscal «si» y orientaciones «por ahora 3». Cambios en `data/` bajo las condiciones de CLAUDE.md §CG.
+
+| Ruta | Antes | Después | Por qué |
+|---|---|---|---|
+| `leyes.json › unidad_fiscal` | — | `pib_pct_por_punto` 0,1; `musd_por_punto` 330; `rotulo` | V3-01: una sola escala para traducir el índice fiscal a dinero (ilustrativa). Helper `sim/unidad_fiscal.gd`. Fuente nueva `fuentes.json#bcch_pib_2024` (orden de magnitud del PIB). |
+| `leyes.json › economia › informe_real › resumen › fiscal` | — | título y plantilla | V3-01: el informe económico trimestral suma un párrafo «Finanzas públicas» con la caja fiscal en US$ y % del PIB (`sim/informe_economia.gd`). |
+| `leyes.json › ley_presupuestos` | — | ingreso 30-sep, plazo 60 días, ley simple, 3 orientaciones (expansivo −3 fiscal +1,5 aprobación +0,2 crecimiento; neutro sin efecto; austero +2,5 fiscal −1,5 aprobación −0,15 crecimiento), costo sin despacho 5 de capital, meta de balance (tolerancia 2, 0,5 de riesgo por punto) | V3-02, cifras del documento de diseño. Art. 67 CPR (`fuentes.json#cpr_chile_2026`). |
+
+Decisiones de implementación (`sim/motor_ley_presupuestos.gd`, en `ModulosExtra`):
+- El plazo se abre la semana que contiene el 30-sep y dura `plazo_dias`; en esa primera semana sale un aviso sin decisión genérica (no usa `eventos.decidir`, así bots y oros que deciden eventos no cambian). La elección se hace en Gabinete › Fondos (`game/componentes/seccion_ley_presupuestos.gd`), con el costo en dólares de la unidad fiscal.
+- Se vota con la votación del Congreso de siempre (`MotorLegal.votar`, tipo `ley_simple`). Si se rechaza, rige igual la orientación del Ejecutivo y cobra capital. Si el jugador no presenta nada, rige la inercia: sin efectos ni estado nuevo (las partidas sin ley no cambian de huella).
+- La meta de balance se revisa al abrirse el plazo del año siguiente: si la caja fiscal quedó más de la tolerancia bajo la del momento de la ley, sube `riesgo_ejecucion` (el indicador 0-100 de la tabla de diseño; el riesgo país en puntos base tiene otra escala).
+- Retiros (empresas, V3-06/V3-10) y ajustes (subsidios, V3-12) ya van en la entrada del guardado, pero hoy deben ir vacíos (`lp_subdecision_no_disponible`).
+- Guardado versión 10 con la entrada `ley_presupuestos`; firma de `tests/oro/formato_guardado.json` regenerada. Prueba: `tests/test_ley_presupuestos.gd`.
+
 ## 4-dic-2026 — Fiscal realista y partido nuevo con 0 escaños (rama `fix/fiscal-realista`)
 
 Autorización del usuario (4-dic-2026): «2) si dale» (arreglos fiscales) y «yo acepto 0» (bug 3). Cambios en `data/` bajo las condiciones de CLAUDE.md §CG.
