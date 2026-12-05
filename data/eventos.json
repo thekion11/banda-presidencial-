@@ -752,7 +752,7 @@
     "hora_etiqueta": "12:00",
     "peso_sorteo": 1.0,
     "titulo": "Fiestas Patrias",
-    "descripcion": "Celebración nacional que mejora el ánimo.",
+    "descripcion": "18 y 19 de septiembre: Te Deum, Parada Militar y fondas en todo el país. ¿Cómo celebra el gobierno?",
     "votacion": null,
     "efectos_base": [
       {
@@ -766,6 +766,25 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Celebración sobria: Te Deum y Parada Militar",
+        "efectos": []
+      },
+      {
+        "texto": "Apoyar fondas y fiestas costumbristas en regiones (aporte fiscal ilustrativo)",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      }
+    ],
     "familia": "politica"
   },
   {
@@ -775,7 +794,7 @@
     "hora_etiqueta": "12:00",
     "peso_sorteo": 1.0,
     "titulo": "Fiestas Patrias",
-    "descripcion": "Celebración nacional que mejora el ánimo.",
+    "descripcion": "18 y 19 de septiembre: Te Deum, Parada Militar y fondas en todo el país. ¿Cómo celebra el gobierno?",
     "votacion": null,
     "efectos_base": [
       {
@@ -789,6 +808,25 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Celebración sobria: Te Deum y Parada Militar",
+        "efectos": []
+      },
+      {
+        "texto": "Apoyar fondas y fiestas costumbristas en regiones (aporte fiscal ilustrativo)",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      }
+    ],
     "familia": "politica"
   },
   {
@@ -798,7 +836,7 @@
     "hora_etiqueta": "12:00",
     "peso_sorteo": 1.0,
     "titulo": "Fiestas Patrias",
-    "descripcion": "Celebración nacional que mejora el ánimo.",
+    "descripcion": "18 y 19 de septiembre: Te Deum, Parada Militar y fondas en todo el país. ¿Cómo celebra el gobierno?",
     "votacion": null,
     "efectos_base": [
       {
@@ -812,6 +850,25 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Celebración sobria: Te Deum y Parada Militar",
+        "efectos": []
+      },
+      {
+        "texto": "Apoyar fondas y fiestas costumbristas en regiones (aporte fiscal ilustrativo)",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      }
+    ],
     "familia": "politica"
   },
   {
@@ -821,7 +878,7 @@
     "hora_etiqueta": "12:00",
     "peso_sorteo": 1.0,
     "titulo": "Fiestas Patrias",
-    "descripcion": "Celebración nacional que mejora el ánimo.",
+    "descripcion": "18 y 19 de septiembre: Te Deum, Parada Militar y fondas en todo el país. ¿Cómo celebra el gobierno?",
     "votacion": null,
     "efectos_base": [
       {
@@ -835,6 +892,25 @@
     ],
     "etapa": "gobierno",
     "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Celebración sobria: Te Deum y Parada Militar",
+        "efectos": []
+      },
+      {
+        "texto": "Apoyar fondas y fiestas costumbristas en regiones (aporte fiscal ilustrativo)",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      }
+    ],
     "familia": "politica"
   },
   {
