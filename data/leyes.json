@@ -2684,6 +2684,7 @@
         }
       },
       "resumen": {
+        "fiscal": {"titulo": "Finanzas públicas", "texto": "La caja fiscal del gobierno está en {valor} puntos del índice, que en la escala del juego equivalen a unos US$ {musd} mil millones ({pct} % del PIB; cifra ilustrativa)."},
         "temas": [
           {
             "id": "actividad",
@@ -3409,5 +3410,30 @@
       "subir": [{"ind": "fiscal", "delta": 3.0}, {"ind": "aprobacion", "delta": -1.5}, {"ind": "capital", "delta": -0.5}],
       "bajar": [{"ind": "fiscal", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.0}]
     }
+  },
+  "unidad_fiscal": {
+    "nota": "Sistemas v3, autorizados por el usuario el 4-dic-2026 («si», pregunta 1 de docs/DISENO_SISTEMAS_V3.md). El índice fiscal (0-100) se traduce a dinero con una sola escala para toda la interfaz: 1 punto ≈ 0,1 % del PIB ≈ US$330 millones (PIB de Chile del orden de US$330 mil millones). Cifra ilustrativa, rotulada así en pantalla.",
+    "fuente": "fuentes.json#bcch_pib_2024",
+    "pib_pct_por_punto": 0.1,
+    "musd_por_punto": 330,
+    "rotulo": "cifra ilustrativa"
+  },
+  "ley_presupuestos": {
+    "nota": "Sistemas v3 (G), autorizado por el usuario el 4-dic-2026 («3) autorizo»; orientaciones: «por ahora 3»). Art. 67 CPR: el proyecto ingresa a más tardar el 30 de septiembre y el Congreso tiene 60 días para despacharlo; si no lo despacha, rige el proyecto del Ejecutivo. Aquí: en el plazo eliges una de 3 orientaciones y se vota como ley simple; si el Congreso la rechaza rige igual tu proyecto, con costo de capital (sátira de la regla). La meta de balance del año siguiente castiga gastar de más. Efectos ilustrativos.",
+    "fuente": "fuentes.json#cpr_chile_2026",
+    "fecha_ingreso": "09-30",
+    "plazo_dias": 60,
+    "tipo_ley": "ley_simple",
+    "costo_capital_sin_despacho": 5.0,
+    "titulo_evento": "Ley de Presupuestos",
+    "texto_evento": "Hacienda debe ingresar el proyecto de Ley de Presupuestos al Congreso (Art. 67 CPR). Elige la orientación en Gabinete, pestaña Fondos, antes de que venza el plazo de 60 días.",
+    "hora_evento": "09:00",
+    "orden": ["expansivo", "neutro", "austero"],
+    "orientaciones": {
+      "expansivo": {"nombre": "Expansivo", "texto": "Más gasto: sube la aprobación y el crecimiento a corto plazo, baja la caja fiscal.", "efectos": [{"ind": "fiscal", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.5}], "economia": {"crecimiento": 0.2}},
+      "neutro": {"nombre": "Neutro", "texto": "Mantiene el gasto: sin cambios en la caja fiscal.", "efectos": [], "economia": {}},
+      "austero": {"nombre": "Austero", "texto": "Recorte: mejora la caja fiscal a costa de aprobación y crecimiento.", "efectos": [{"ind": "fiscal", "delta": 2.5}, {"ind": "aprobacion", "delta": -1.5}], "economia": {"crecimiento": -0.15}}
+    },
+    "meta_balance": {"tolerancia": 2.0, "riesgo_por_punto": 0.5, "texto_motivo": "meta de balance de la Ley de Presupuestos incumplida"}
   }
 }

@@ -99,6 +99,9 @@ func procesar_semana() -> Array[Dictionary]:
 	var inf := _m.economia.evento_informe()  # informe trimestral de la economía (§CL): un aviso más de la semana, fuera del catálogo
 	if not inf.is_empty():
 		ocurridos.append(inf)
+	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
+	if not lp.is_empty():
+		ocurridos.append(lp)
 	return ocurridos
 
 

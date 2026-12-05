@@ -32,7 +32,7 @@ func _init() -> void:
 	var inf := m.economia.informe()
 	_check(e.calcular_huella() == h0, "pedir el informe no cambia el estado")
 	# 2) Resumen: un párrafo por tema más la política monetaria, sin llaves sin rellenar.
-	_check((inf["resumen"] as Array).size() == (r["resumen"]["temas"] as Array).size() + 1, "el resumen trae todos los temas y la política monetaria")
+	_check((inf["resumen"] as Array).size() == (r["resumen"]["temas"] as Array).size() + 2, "el resumen trae todos los temas, la política monetaria y las finanzas públicas")
 	for p in inf["resumen"]:
 		var t := InformeSecciones.texto_resumen(p)
 		_check(not t.contains("{") and not t.contains("}") and t.length() > 40, "párrafo de %s completo: %s" % [p["tema"], t])

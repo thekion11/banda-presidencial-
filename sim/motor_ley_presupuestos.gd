@@ -1,0 +1,177 @@
+class_name MotorLeyPresupuestos
+extends RefCounted
+## Ley de Presupuestos anual, versión mínima (docs/DISENO_SISTEMAS_V3.md §G, paso V3-02; autorizado por el usuario el 4-dic-2026: «3) autorizo» y
+## «por ahora 3»). Art. 67 CPR: el proyecto ingresa a más tardar el 30 de septiembre y el Congreso tiene 60 días para despacharlo; si no lo
+## despacha, rige el del Ejecutivo. En el juego: desde la semana que contiene la fecha de ingreso y durante el plazo, el gobierno elige una de
+## 3 orientaciones (expansivo, neutro, austero); se vota como ley con la votación del Congreso de siempre (MotorLegal.votar) y, si se rechaza,
+## rige igual el proyecto del Ejecutivo pero cuesta capital. Al abrirse el plazo del año siguiente se revisa la meta de balance: si la caja fiscal
+## quedó por debajo de la del momento de la ley más allá de la tolerancia, sube el riesgo de ejecución. Si el jugador no presenta nada, rige la
+## inercia (sin efectos ni estado nuevo). Cifras en data/leyes.json › ley_presupuestos.
+## Estado: estado.extra["lp"] = {anios: {"AAAA": {orientacion, aprobada, semana, meta, evaluada}}}.
+
+var _base := -1  # inicio del mandato en segundos (caché: se consulta cada semana)
+var _ingresos := {}  # año -> fecha de ingreso en segundos (caché)
+var _anio0 := 0  # año del inicio del mandato y su 1 de enero en segundos (caché)
+var _enero0 := 0
+var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func _cfg() -> Dictionary:
+	return m.catalogo_leyes["ley_presupuestos"]
+
+
+func _st() -> Dictionary:
+	return m.estado.extra.get("lp", {"anios": {}})
+
+
+func _dia_unix() -> int:
+	## Primer día de la semana en curso del gobierno (mismo reloj que la cabecera: inicio del mandato + días jugados).
+	var e := m.estado
+	if _base < 0:
+		_base = int(Time.get_unix_time_from_datetime_string(String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]) + "T00:00:00"))
+	return _base + (e.dia_actual - 1 + (e.dias_carrera if e.ciclo > 1 else 0)) * 86400
+
+
+func _ingreso_unix(anio: int) -> int:
+	if not _ingresos.has(anio):
+		_ingresos[anio] = int(Time.get_unix_time_from_datetime_string("%04d-%s" % [anio, String(_cfg()["fecha_ingreso"])] + "T00:00:00"))
+	return int(_ingresos[anio])
+
+
+func ventana() -> Dictionary:
+	## Plazo de la ley en la semana actual (solo lectura): {abierta, anio, primera_semana, semanas_restantes, presentada}. `anio` es el año de
+	## ingreso (la ley rige el año siguiente). Fuera del gobierno o del plazo, abierta = false.
+	var res := {"abierta": false, "anio": 0, "primera_semana": false, "semanas_restantes": 0, "presentada": false}
+	if m.estado.etapa != "gobierno":
+		return res
+	var s := _dia_unix()
+	if _anio0 == 0:
+		_anio0 = int(String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]).left(4))
+		_enero0 = int(Time.get_unix_time_from_datetime_string("%04d-01-01T00:00:00" % _anio0))
+	var anio := _anio0 + floori(float(s - _enero0) / (365.25 * 86400.0))  # el año exacto solo importa entre septiembre y diciembre: el redondeo de bisiestos no llega ahí
+	var o := _ingreso_unix(anio)
+	var fin := o + int(_cfg()["plazo_dias"]) * 86400
+	var dia_seg := 86400
+	var sem := m.estado.dias_por_turno * dia_seg
+	if s + sem - dia_seg < o or s > fin:
+		return res
+	res["abierta"] = true
+	res["anio"] = anio
+	res["primera_semana"] = s <= o
+	res["semanas_restantes"] = int((fin - s) / sem)
+	res["presentada"] = (_st()["anios"] as Dictionary).has(str(anio))
+	return res
+
+
+func pendiente() -> bool:
+	## true si el plazo está abierto y la ley de este año aún no se presenta.
+	var v := ventana()
+	return bool(v["abierta"]) and not bool(v["presentada"])
+
+
+func registro(anio: int) -> Dictionary:
+	## Ley presentada ese año ({orientacion, aprobada, semana, meta, evaluada}) o {} si no hubo.
+	return (_st()["anios"] as Dictionary).get(str(anio), {})
+
+
+func opciones() -> Array[Dictionary]:
+	## Las orientaciones en su orden, con sus efectos y la probabilidad de aprobación en cada cámara (para la interfaz).
+	var cfg := _cfg()
+	var p := m.legal.prob_aprobacion(m.estado, String(cfg["tipo_ley"]))
+	var lista: Array[Dictionary] = []
+	for id in cfg["orden"]:
+		var o: Dictionary = cfg["orientaciones"][id].duplicate(true)
+		o["id"] = String(id)
+		o["prob_senado"] = float(p["senado"])
+		o["prob_camara"] = float(p["camara"])
+		lista.append(o)
+	return lista
+
+
+func verificar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary:
+	## ¿Se puede presentar ahora? {ok} o {ok:false, razon}. Retiros (empresas) y ajustes (subsidios) llegan con V3-06 y V3-12: hoy deben ir vacíos.
+	if m.estado.etapa != "gobierno":
+		return {"ok": false, "razon": "lp_fuera_de_etapa"}
+	if not (_cfg()["orientaciones"] as Dictionary).has(orientacion):
+		return {"ok": false, "razon": "lp_orientacion_invalida"}
+	if not (retiros is Dictionary) or not (ajustes is Dictionary) or not (retiros as Dictionary).is_empty() or not (ajustes as Dictionary).is_empty():
+		return {"ok": false, "razon": "lp_subdecision_no_disponible"}
+	var v := ventana()
+	if not bool(v["abierta"]):
+		return {"ok": false, "razon": "lp_fuera_de_plazo"}
+	if bool(v["presentada"]):
+		return {"ok": false, "razon": "lp_ya_presentada"}
+	return {"ok": true, "anio": int(v["anio"])}
+
+
+func presentar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary:
+	## Presenta la ley con esa orientación: aplica sus efectos, la vota el Congreso y, si la rechaza, rige igual con costo de capital. Se registra
+	## en el guardado (entrada «ley_presupuestos»). {ok, anio, aprobada, voto, efectos, costo_capital} o {ok:false, razon} sin cambiar nada.
+	var v := verificar(orientacion, retiros, ajustes)
+	if not bool(v["ok"]):
+		return v
+	var e := m.estado
+	var cfg := _cfg()
+	var anio := int(v["anio"])
+	e.registrar_entrada("ley_presupuestos", {"anio": anio, "orientacion": orientacion, "retiros": {}, "ajustes": {}})
+	var meta := e.ind("fiscal")
+	var o: Dictionary = cfg["orientaciones"][orientacion]
+	var hechos: Array = []
+	for ef in o["efectos"]:
+		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
+		if String(ef["ind"]) == "aprobacion":
+			e2["alcance"] = "nacional"
+		m.fx.aplicar_efecto(e2, 1.0, "")
+		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
+	m.economia.ajustar(o["economia"])
+	var voto := m.legal.votar(e, String(cfg["tipo_ley"]))
+	var aprobada := bool(voto["aprobada"])
+	var costo := 0.0
+	if not aprobada:  # sin despacho rige el proyecto del Ejecutivo (Art. 67 CPR), con costo político
+		costo = float(cfg["costo_capital_sin_despacho"])
+		m.fx.sumar_ind("capital", -costo)
+		hechos.append({"ind": "capital", "delta": -costo})
+	var st: Dictionary = _st().duplicate(true)
+	st["anios"][str(anio)] = {"orientacion": orientacion, "aprobada": aprobada, "semana": m.eventos.semana_abs(), "meta": meta, "evaluada": false}
+	e.extra["lp"] = st
+	e.registrar_accion("ley_presupuestos", {"anio": anio, "orientacion": orientacion, "aprobada": aprobada})
+	return {"ok": true, "anio": anio, "aprobada": aprobada, "voto": voto, "efectos": hechos, "costo_capital": costo}
+
+
+func amanecer() -> void:
+	## Paso semanal (gobierno): al abrirse el plazo del año siguiente se revisa la meta de balance de cada ley aún no evaluada.
+	if not m.estado.extra.has("lp") or m.estado.etapa != "gobierno":
+		return
+	var s := _dia_unix()
+	var mb: Dictionary = _cfg()["meta_balance"]
+	var st: Dictionary = _st().duplicate(true)
+	var cambio := false
+	for k in st["anios"].keys():
+		var r: Dictionary = st["anios"][k]
+		if bool(r["evaluada"]) or s + (m.estado.dias_por_turno - 1) * 86400 < _ingreso_unix(int(k) + 1):
+			continue
+		r["evaluada"] = true
+		cambio = true
+		var falta := float(r["meta"]) - m.estado.ind("fiscal") - float(mb["tolerancia"])
+		r["falta"] = maxf(0.0, falta)
+		if falta > 0.0:
+			m.fx.sumar_ind("riesgo_ejecucion", falta * float(mb["riesgo_por_punto"]), String(mb["texto_motivo"]))
+	if cambio:
+		m.estado.extra["lp"] = st
+
+
+func evento() -> Dictionary:
+	## Aviso de la semana de ingreso (una vez por año, si aún no se presenta), con el formato de los avisos sin decisión; si no toca, {}.
+	var v := ventana()
+	if not bool(v["abierta"]) or not bool(v["primera_semana"]) or bool(v["presentada"]):
+		return {}
+	var cfg := _cfg()
+	return {"id": "ley_presupuestos_%d" % int(v["anio"]), "titulo": "%s %d" % [String(cfg["titulo_evento"]), int(v["anio"]) + 1], "descripcion": String(cfg["texto_evento"]),
+			"hora": String(cfg["hora_evento"]), "votacion": null, "efectos": [], "menor": false, "ley_presupuestos": int(v["anio"])}

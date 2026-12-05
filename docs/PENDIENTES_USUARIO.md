@@ -164,8 +164,8 @@ Contexto: Windows pasó a ser segunda plataforma (`docs/DECISIONES.md` §CE) y s
 
 ## Sistemas v3 (autorizados el 4-dic-2026, «3) autorizo»; diseño en `docs/DISENO_SISTEMAS_V3.md`)
 Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso, con pruebas en verde (detalle, datos y pruebas en el documento de diseño). Coordinar V3-02 y V3-04 con la rama `fix/fiscal-realista`. Pregunta 3 resuelta: «a′: y que sea mas profundo» (ver sección A).
-- [ ] V3-01 Unidad fiscal (1 punto ≈ 0,1 % PIB ≈ US$330 M, ilustrativo): `leyes.json › unidad_fiscal` + `sim/unidad_fiscal.gd` + uso en el informe.
-- [ ] V3-02 (G) Ley de Presupuestos mínima: evento del 30-sep, 3 orientaciones, votación reutilizada; entrada `ley_presupuestos`.
+- [x] V3-01 Unidad fiscal (1 punto ≈ 0,1 % PIB ≈ US$330 M, ilustrativo): `leyes.json › unidad_fiscal` + `sim/unidad_fiscal.gd` + uso en el informe.
+- [x] V3-02 (G) Ley de Presupuestos mínima: evento del 30-sep, 3 orientaciones, votación reutilizada; entrada `ley_presupuestos`.
 - [ ] V3-03 (D) Catálogo `data/empresas_estado.json`: todas las empresas del Estado reales, de control total y parcial, con fuente y fecha en `data/fuentes.json`, esquema y validador.
 - [ ] V3-04 (D) `motor_empresas.gd`: resultado semanal (utilidad o déficit) a fiscal; Codelco ligado al cobre, ENAP al petróleo; sin doble conteo.
 - [ ] V3-05 (D) Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha de solo lectura; acceso desde gestión e informe.
