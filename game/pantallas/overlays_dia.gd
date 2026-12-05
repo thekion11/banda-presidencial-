@@ -82,14 +82,22 @@ static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Diction
 	col.add_child(tarjeta)
 
 
+static func con_articulo(prep: String, camara: String) -> String:
+	## «al Senado», «en el Senado», «a la Cámara de Diputadas y Diputados»: antes decía «a la Senado».
+	var masculino := camara.begins_with("Senado")
+	if prep == "a" and masculino:
+		return "al " + camara
+	return "%s %s %s" % [prep, "el" if masculino else "la", camara]
+
+
 static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary, tc: Dictionary, nombres: Dictionary, orden: Array) -> void:
 	var texto := ""
 	var primera_ok: bool = (int(voto["camara"]) >= int(voto["min_camara"])) if orden[0] == "camara" else (int(voto["senado"]) >= int(voto["min_senado"]))
 	var segunda_ok: bool = (int(voto["senado"]) >= int(voto["min_senado"])) if orden[0] == "camara" else (int(voto["camara"]) >= int(voto["min_camara"]))
 	if not primera_ok:
-		texto = "El proyecto cae en la %s y no llega a la %s: pierdes capital político." % [nombres[orden[0]], nombres[orden[1]]]
+		texto = "El proyecto cae en %s y no llega %s: pierdes capital político." % [con_articulo("en", nombres[orden[0]]), con_articulo("a", nombres[orden[1]])]
 	elif not segunda_ok:
-		texto = "Aprobado en la %s, pero rechazado en la %s: el proyecto muere y pierdes capital político." % [nombres[orden[0]], nombres[orden[1]]]
+		texto = "Aprobado %s, pero rechazado %s: el proyecto muere y pierdes capital político." % [con_articulo("en", nombres[orden[0]]), con_articulo("en", nombres[orden[1]])]
 	elif bool(tc["recurso"]) and not bool(tc.get("requerimiento", true)):  # issue #105: solo el control preventivo obligatorio (Art. 93 N° 1)
 		texto = "Aprobado en ambas cámaras. Por ser orgánica constitucional o interpretativa pasa por el control preventivo obligatorio del Tribunal Constitucional: %s" % ["la declara inconstitucional, cae y pierdes capital político." if bool(tc["cae"]) else "la encuentra conforme y se promulga."]
 	elif bool(tc["recurso"]) and bool(tc["cae"]):
@@ -97,7 +105,7 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 	elif bool(tc["recurso"]):
 		texto = "Aprobado en ambas cámaras. La oposición recurrió al Tribunal Constitucional, pero fue rechazado: la norma se promulga."
 	else:
-		texto = "Aprobado en la %s y en la %s. Se promulga sin reparos." % [nombres[orden[0]], nombres[orden[1]]]
+		texto = "Aprobado %s y %s. Se promulga sin reparos." % [con_articulo("en", nombres[orden[0]]), con_articulo("en", nombres[orden[1]])]
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Color(0.06, 0.18, 0.3, 0.55), 14, Color("#2B5D86"), 1))
 	var cv := VBoxContainer.new()
@@ -268,7 +276,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		var b := Barras.boton_jugar()
 		b.custom_minimum_size = Vector2(0, 52)
 		var ultima := v == null or int(estado["i"]) == 1 or not _pasa(v, paginas, int(estado["i"]))
-		b.text = "Continuar" if ultima else "Pasa a la %s" % nombres[paginas[1]]
+		b.text = "Continuar" if ultima else "Pasa %s" % con_articulo("a", nombres[paginas[1]])
 		b.pressed.connect(func() -> void:
 			if ultima:
 				estado.erase("armar")  # rompe el ciclo diccionario -> lambda -> diccionario (si no, la pantalla nunca se libera)
