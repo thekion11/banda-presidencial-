@@ -14,7 +14,7 @@ const PASOS := [
 	["Delegación", "Hasta {deleg} cartas por turno: suéltalas sobre el ícono izquierdo. No gastan movimientos, pero pueden fallar. Se activa al ganar la elección."],
 	["Gabinete", "Tu gabinete de {gab} ministerios se puede rellenar solo. Ahí cambias también asesores, coalición y movimientos internos."],
 	["Tu campaña", "En Mapa, la vista «Campaña»: arma el spot de la franja con apertura, mensaje y cierre, y sal a terreno con tu presupuesto."],
-	["Tu turno", "Cuando termines tus jugadas, cierra la semana con el botón del centro. En la {sem}.ª se vota: hacen falta unos {umbral} % (la ley pide más del 50 %; lo demás es margen de dificultad). Vigila la caja fiscal: bajo {fiscal_critico} resta aprobación."],
+	["Tu turno", "Cuando termines tus jugadas, cierra la semana con el botón del centro. En la {sem}.ª se vota: hacen falta unos {umbral} %. Vigila la caja fiscal: bajo {fiscal_critico} resta aprobación."],
 ]
 const PASOS_GOBIERNO := [
 	["Ya gobiernas", "Ahora puedes delegar: suelta una carta sobre el ícono izquierdo y un ministro la ejecuta sin gastar movimientos (puede fallar)."],

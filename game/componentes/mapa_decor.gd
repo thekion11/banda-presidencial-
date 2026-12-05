@@ -14,7 +14,7 @@ var fiesta: String = "":  # Feriados.fiesta_semana(): banderas, luces o fuegos d
 			queue_redraw()
 var _fuegos_prox: float = 0.0
 const BANDERAS := ["arica", "antofagasta", "coquimbo", "metropolitana", "maule", "biobio", "loslagos", "magallanes"]
-const AZUL_BANDERA := Color("#0039A6")  # bandera de Chile (Ley 2.597 y Decreto 1.534): azul, blanco y rojo
+const AZUL_BANDERA := Tema.PANEL  # bandera de Chile: el azul más cercano de la paleta congelada (CLAUDE.md §5, tests/test_paleta.gd)
 
 
 func _ready() -> void:
@@ -64,10 +64,10 @@ func _bandera(p: Vector2, fase: float) -> void:
 	var o := p + Vector2(1, -2)
 	var an := 13.0
 	var al := 8.0
-	draw_colored_polygon(PackedVector2Array([o, o + Vector2(an, ola), o + Vector2(an, al * 0.5 + ola), o + Vector2(0, al * 0.5)]), Color.WHITE)
+	draw_colored_polygon(PackedVector2Array([o, o + Vector2(an, ola), o + Vector2(an, al * 0.5 + ola), o + Vector2(0, al * 0.5)]), Tema.CREMA)
 	draw_colored_polygon(PackedVector2Array([o + Vector2(0, al * 0.5), o + Vector2(an, al * 0.5 + ola), o + Vector2(an, al + ola), o + Vector2(0, al)]), Tema.ROJO)
 	draw_rect(Rect2(o, Vector2(an / 3.0, al * 0.5)), AZUL_BANDERA)
-	draw_circle(o + Vector2(an / 6.0, al * 0.25), 0.9, Color.WHITE)
+	draw_circle(o + Vector2(an / 6.0, al * 0.25), 0.9, Tema.CREMA)
 
 
 func _draw() -> void:

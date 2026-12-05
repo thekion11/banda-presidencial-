@@ -13,8 +13,8 @@ static func nota_umbral(umbral: float) -> String:
 	## (la aprobación no es lo mismo que los votos válidos). Se rotula para no enseñar una cifra legal equivocada.
 	var margen := umbral - MAYORIA_ABSOLUTA
 	if absf(margen) < 0.05:
-		return "Regla real: más del 50 % de los votos válidos (Art. 26 CPR)."
-	return "Regla real: más del 50 %% de los votos válidos (Art. 26 CPR); el juego %s %s %s por dificultad." % ["suma" if margen > 0.0 else "resta", Tema.dec(absf(margen), 0 if is_equal_approx(margen, roundf(margen)) else 1), "punto" if is_equal_approx(absf(margen), 1.0) else "puntos"]
+		return "Regla real: mayoría absoluta, más del 50 % (Art. 26 CPR)."
+	return "Regla real: mayoría absoluta, más del 50 %% (Art. 26 CPR); el juego %s %s %s por dificultad." % ["suma" if margen > 0.0 else "resta", Tema.dec(absf(margen), 0 if is_equal_approx(margen, roundf(margen)) else 1), "punto" if is_equal_approx(absf(margen), 1.0) else "puntos"]
 
 
 static func _barra_umbral(valor: float, umbral: float, piso: float) -> Control:
