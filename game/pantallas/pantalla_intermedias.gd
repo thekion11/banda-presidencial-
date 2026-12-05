@@ -189,7 +189,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 		al_continuar.call())
 	raiz.add_child(b)
 	raiz.set_meta("atras", "Toca el botón de abajo para seguir.")  # Atrás no salta la noche electoral
-	return raiz
+	return Tapa.cubrir(raiz, false)  # opaca a pantalla completa: lo de abajo (el día y el fondo de Main) no se dibuja
 
 
 static func _ganador(r: Dictionary, vuelta: int) -> String:

@@ -249,14 +249,13 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 		_agregar_relleno(contenido, motor, elegidos, acciones["refrescar"], auto)
 	else:
 		contenido.add_child(Tema.etiqueta("En campaña trabaja el equipo automático. Eliges tu gabinete al ganar la elección y puedes cambiarlo en tu primera semana de gobierno." if motor.estado.etapa == "campana" else "El gabinete quedó cerrado: solo se cambia en la primera semana de gobierno.", 11, Tema.ORO))
-	if con_bloqueadas:
-		var bloq := BloqueoCarta.bloqueadas(motor, 30)  # solo se muestran 30: no hace falta redactar las ~1.500 restantes
+	if con_bloqueadas:  # bajo el tablero (fuera de la vista al abrir): se arma en los cuadros siguientes (Diferido)
 		contenido.add_child(Tema.etiqueta("Cartas bloqueadas con tu gabinete actual", 14, Tema.TEXTO, true))
-		for e in bloq:
+		Diferido.por_partes(contenido, func() -> Array: return BloqueoCarta.bloqueadas(motor, 30), func(e: Dictionary) -> Control:  # solo se muestran 30: no hace falta redactar las ~1.500 restantes
 			var v := FilasUI.col(0)
 			v.add_child(Tema.etiqueta(String(e["carta"]["titulo"]), 12, Tema.TEXTO, false, 600))
 			v.add_child(Tema.etiqueta("Bloqueada: " + String(e["motivo"]), 11, FilasUI.ROJO_TEXTO))
-			contenido.add_child(FilasUI.tarjeta(v, Tema.OCEANO.lightened(0.06)))
+			return FilasUI.tarjeta(v, Tema.OCEANO.lightened(0.06)))
 	var sc := FilasUI.scroll(contenido)
 	raiz.add_child(sc)
 	raiz.add_child(boton)

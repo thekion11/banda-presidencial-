@@ -358,9 +358,10 @@ func _poner_nav(nacion: bool, activo: String = "mapa") -> void:
 	var nuevo := Barras.nav(_abrir_panel, nacion, TextoAvance.texto(motor), func() -> void:
 		_abrir_panel("mapa")
 		_terminar_turno(), "Coalición" if motor.estado.etapa == "oposicion" else "Gabinete", activo)
-	_raiz.add_child(nuevo)
-	_raiz.move_child(nuevo, _nav.get_index())
+	var i := _nav.get_index()
+	_raiz.remove_child(_nav)  # se saca antes de poner la nueva: con las dos a la vez el mapa se encogía un cuadro y repintaba su capa base
 	_nav.queue_free()
+	_raiz.add_child(nuevo); _raiz.move_child(nuevo, i)
 	_nav = nuevo
 
 

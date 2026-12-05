@@ -239,6 +239,10 @@ func _eleccion(main: Node, dia: Node, regional: Dictionary) -> void:
 		var tr := _textos(reales[0])
 		_check(tr.contains("de la más poblada") and tr.contains("pesa ") and tr.contains("Votos estimados"), "la elección muestra el voto por región ordenado por población, con su peso")
 		_check(not reales[0].find_children("*", "MapaChile", true, false).is_empty(), "la elección muestra el mapa de quién gana cada región")
+		# La vista es opaca y tapa el día (Tapa): en el juego se cierra con su botón; aquí se cierra sin llamar a su continuación
+		# para que el resto de la prueba siga sobre el mismo estado, con el día otra vez visible.
+		reales[0].queue_free()
+		await process_frame
 	var casos := [
 		{"electo": true, "balotaje": false, "ronda": 1, "voto_final": 62.0, "umbral": 51.0, "boton": "Asumir el gobierno", "texto": "Presidente electo"},
 		{"electo": false, "balotaje": true, "ronda": 1, "voto_final": 44.0, "umbral": 51.0, "boton": "Ir a la segunda vuelta", "texto": "segunda vuelta"},

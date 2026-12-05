@@ -15,6 +15,8 @@ var pintar: Callable  # pintar(ci: CanvasItem): dibuja la capa base en coordenad
 var _clave: String = ""
 var _lienzo: Node2D
 var _usa_guardada := false
+var _pedido: Array = []  # [tam, escala, clave] del último preparar() del cuadro
+var _aplicar_pendiente := false
 var guardar_copia := false  # solo el mapa urbano (su vista inicial se repite en cada apertura); el mapa de Chile cambia cada semana
 
 
@@ -30,15 +32,32 @@ func _init() -> void:
 
 
 func preparar(tam: Vector2, escala: float, clave: String) -> void:
-	## Repinta la textura si cambió la clave; si no, la deja como está (cero trabajo por cuadro).
+	## Repinta la textura si cambió la clave; si no, la deja como está (cero trabajo por cuadro). La decisión se toma al
+	## final de la cola diferida del cuadro, con el último tamaño pedido: si el diseño pasa por un alto intermedio dentro del
+	## mismo cuadro, no cuenta como dos cambios.
+	_pedido = [tam, escala, clave]
+	if not _aplicar_pendiente:
+		_aplicar_pendiente = true
+		_aplicar.call_deferred()
+
+
+func _aplicar() -> void:
+	_aplicar_pendiente = false
+	if _pedido.is_empty() or not is_inside_tree():
+		return
+	var tam: Vector2 = _pedido[0]
+	var escala: float = _pedido[1]
 	var px := Vector2i(maxi(1, ceili(tam.x * escala)), maxi(1, ceili(tam.y * escala)))
-	var c := "%s|%d|%d" % [clave, px.x, px.y]
+	var c := "%s|%d|%d" % [_pedido[2], px.x, px.y]
 	if c == _clave:
 		return
 	_clave = c
+	var antes := _usa_guardada
 	_usa_guardada = guardar_copia and c == _clave_guardada and _guardada != null
+	if antes != _usa_guardada and get_parent() is CanvasItem:
+		(get_parent() as CanvasItem).queue_redraw()  # cambió qué textura se dibuja (la copia guardada o la de la vista)
 	if _usa_guardada:
-		render_target_update_mode = SubViewport.UPDATE_DISABLED  # cancela un repintado pedido en este cuadro con otro tamaño (el alto mínimo antes del diseño)
+		render_target_update_mode = SubViewport.UPDATE_DISABLED
 		return
 	size = px
 	_lienzo.queue_redraw()
