@@ -769,14 +769,27 @@
     "opciones": [
       {
         "texto": "Celebración sobria: Te Deum y Parada Militar",
-        "efectos": []
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
+          }
+        ]
       },
       {
         "texto": "Apoyar fondas y fiestas costumbristas en regiones (aporte fiscal ilustrativo)",
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
           },
           {
             "ind": "fiscal",
@@ -811,14 +824,27 @@
     "opciones": [
       {
         "texto": "Celebración sobria: Te Deum y Parada Militar",
-        "efectos": []
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
+          }
+        ]
       },
       {
         "texto": "Apoyar fondas y fiestas costumbristas en regiones (aporte fiscal ilustrativo)",
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
           },
           {
             "ind": "fiscal",
@@ -853,14 +879,27 @@
     "opciones": [
       {
         "texto": "Celebración sobria: Te Deum y Parada Militar",
-        "efectos": []
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
+          }
+        ]
       },
       {
         "texto": "Apoyar fondas y fiestas costumbristas en regiones (aporte fiscal ilustrativo)",
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
           },
           {
             "ind": "fiscal",
@@ -895,14 +934,27 @@
     "opciones": [
       {
         "texto": "Celebración sobria: Te Deum y Parada Militar",
-        "efectos": []
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
+          }
+        ]
       },
       {
         "texto": "Apoyar fondas y fiestas costumbristas en regiones (aporte fiscal ilustrativo)",
         "efectos": [
           {
             "ind": "aprobacion",
-            "delta": 1
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 2
           },
           {
             "ind": "fiscal",
