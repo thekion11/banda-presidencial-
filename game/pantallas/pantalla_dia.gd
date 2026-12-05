@@ -394,7 +394,7 @@ func _abrir_panel(cual: String) -> void:
 						_terminar_turno(),
 					func(t: String) -> void:
 						_refrescar()
-						_avisar(t))
+						_avisar(t), int(get_meta("vista_nacion", 0)))  # acceso directo «Mundo» del mapa (issue #100)
 		"congreso":
 			contenido = PanelesDia.congreso(motor, _abrir_hito, _abrir_cartera, func(msg: String) -> void:
 					_avisar(msg)

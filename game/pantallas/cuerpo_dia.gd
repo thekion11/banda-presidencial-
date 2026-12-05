@@ -71,6 +71,7 @@ static func construir(d: PantallaDia) -> Control:
 		else:
 			d._abrir_panel("nacion"))
 	d._mapa.add_child(d._riel)
+	d._mapa.add_child(_accesos(d))
 	var cab_mano := HBoxContainer.new()
 	var mm := MarginContainer.new()
 	mm.add_theme_constant_override("margin_left", 14)
@@ -154,5 +155,29 @@ static func construir(d: PantallaDia) -> Control:
 	d._zona_panel.visible = false
 	cuerpo.add_child(d._zona_panel)
 	return cuerpo
+
+
+static func _accesos(d: PantallaDia) -> Control:
+	## Accesos directos sobre la esquina superior izquierda del mapa (prueba del 03-dic-2026, críticas 1 y 6; issues #99 y #100):
+	## «Transporte público» abre el mapa del Metro y «Mundo» abre Nación › Mundo, también en campaña.
+	var caja := VBoxContainer.new()
+	caja.name = "AccesosMapa"
+	caja.add_theme_constant_override("separation", 8)
+	caja.position = Vector2(8, 8)
+	var b_tr := Barras.boton_redondo("train")
+	b_tr.name = "BotonTransporte"
+	b_tr.tooltip_text = "Transporte público (Metro y trenes)"
+	b_tr.pressed.connect(d._abrir_urbano)
+	var b_mu := Barras.boton_redondo("globe")
+	b_mu.name = "AccesoMundo"
+	b_mu.tooltip_text = "Mundo: países, visitas y organismos"
+	b_mu.pressed.connect(func() -> void:
+		d.set_meta("vista_nacion", 4)
+		d._abrir_panel("nacion")
+		d.remove_meta("vista_nacion"))
+	for b: Button in [b_tr, b_mu]:
+		b.custom_minimum_size = Vector2(48, 48)  # zona táctil de 48 dp (ítem 222)
+		caja.add_child(b)
+	return caja
 
 
