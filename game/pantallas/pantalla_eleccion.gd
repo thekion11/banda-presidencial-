@@ -5,6 +5,18 @@ extends RefCounted
 ## en docs/ELECCION_POBLACION.md), mapa de quién gana cada región y aviso de segunda vuelta. Solo lee.
 
 
+const MAYORIA_ABSOLUTA := 50.0  # Art. 26 CPR: se elige con más de la mitad de los votos válidamente emitidos (regla real, no balance)
+
+
+static func nota_umbral(umbral: float) -> String:
+	## Issue #104 (ítems 180 y 265): la regla real es «más del 50 %»; lo que pasa de ahí es margen de dificultad del juego
+	## (la aprobación no es lo mismo que los votos válidos). Se rotula para no enseñar una cifra legal equivocada.
+	var margen := umbral - MAYORIA_ABSOLUTA
+	if absf(margen) < 0.05:
+		return "Regla real: más del 50 % de los votos válidos (Art. 26 CPR)."
+	return "Regla real: más del 50 %% de los votos válidos (Art. 26 CPR); el juego %s %s %s por dificultad." % ["suma" if margen > 0.0 else "resta", Tema.dec(absf(margen), 0 if is_equal_approx(margen, roundf(margen)) else 1), "punto" if is_equal_approx(absf(margen), 1.0) else "puntos"]
+
+
 static func _barra_umbral(valor: float, umbral: float, piso: float) -> Control:
 	## Barra del voto nacional con las marcas del umbral y del piso. Ocupa todo el ancho de su tarjeta (en escritorio horizontal la tarjeta es más ancha que en el teléfono).
 	var c := Control.new()
@@ -89,7 +101,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	Movimiento.contar(cifra, valor, func(x: float) -> String: return "%s %% · umbral %.0f %%" % [Tema.dec(x), umbral], 0.0, 1.1, 0.25)
 	tarjeta.add_child(cifra)
 	tarjeta.add_child(_barra_umbral(valor, umbral, piso))
-	var leyenda := "Marca dorada: umbral de victoria (%.0f %%)." % umbral
+	var leyenda := "Marca dorada: umbral de victoria (%.0f %%). %s" % [umbral, nota_umbral(umbral)]
 	if ronda == 1:
 		leyenda += " Marca clara: piso para la segunda vuelta (%.0f %%)." % piso
 	tarjeta.add_child(Tema.etiqueta(leyenda, 11, Tema.TEXTO_SUAVE))
