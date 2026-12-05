@@ -73,6 +73,12 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 		botones.append(b)
 		chips.add_child(b)
 	col.add_child(chips)
+	var trenes := Tema.boton("Trenes de EFE: Santiago · Valparaíso · Concepción  ›", Color.WHITE, Tema.TINTA, 12, 44)  # issue #113
+	trenes.name = "BotonTrenesEFE"
+	for e in ["normal", "hover", "pressed"]:
+		trenes.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Color("#C9C2B0"), 1))
+	trenes.pressed.connect(func() -> void: capa.add_child(PantallaTrenes.crear()))
+	col.add_child(trenes)
 	var izq: BoxContainer = col  # el mapa con su leyenda y notas
 	var der: BoxContainer = col  # el panel de obras
 	var horizontal := Disposicion.activa()
