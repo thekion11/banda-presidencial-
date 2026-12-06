@@ -43,7 +43,7 @@ func _auditar(raiz: Node, donde: String, alto: int, inset: Vector2) -> void:
 			_vistos += 1
 			_check(r.end.y <= piso + 0.5 and r.position.y >= inset.x - 0.5, "%s: botón «%s» bajo la franja del sistema (%s)" % [donde, texto.left(30), r])
 			_check(r.size.x >= Tema.TACTIL - 0.5 and r.size.y >= Tema.TACTIL - 0.5, "%s: botón «%s» mide %s" % [donde, texto.left(30), r.size])
-			for clave in ["Terminar semana", "Siguiente semana", "Continuar", "Pasa a la"]:
+			for clave in ["Terminar semana", "Siguiente semana", "Continuar", "Pasa a"]:
 				if texto.begins_with(clave):
 					_claves[clave] = true
 		elif c is Label and texto.strip_edges() != "":
@@ -71,7 +71,7 @@ func _correr() -> void:
 			await RecorridoUI.recorrer(self, func(raiz: Node, donde: String) -> void: _auditar(raiz, "%s %s" % [donde, tag], alto, ins), alto)
 	Tema.inset_prueba = Vector2(-1, -1)
 	_check(_claves.has("Terminar semana") or _claves.has("Siguiente semana"), "la auditoría vio «Terminar semana»")
-	_check(_claves.has("Pasa a la"), "la auditoría vio el botón de la votación")
+	_check(_claves.has("Pasa a"), "la auditoría vio el botón de la votación")
 	_check(_vistos > 60 * RecorridoUI.alturas(ALTOS).size() * INSETS.size(), "la auditoría revisó muchos botones (%d)" % _vistos)
 	if _fallos == 0:
 		print("ZONAS SEGURAS OK")

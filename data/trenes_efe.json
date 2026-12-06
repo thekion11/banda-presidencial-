@@ -1,0 +1,167 @@
+{
+  "nota": "Issue #113 (docs/MEJORAS_PRUEBA_03DIC.md crítica 2): servicios ferroviarios urbanos y suburbanos de EFE, de solo lectura, en la vista «Transporte público». Diagrama esquemático (no geográfico): estaciones en orden de recorrido. Los colores son del juego, no los oficiales.",
+  "fuente": "Wikipedia en español, texto fuente de cada artículo (action=raw), y páginas de servicios de EFE (https://www.efe.cl/nuestros-servicios/)",
+  "corte": "2026-12-05",
+  "pendiente": "Tren Santiago–Chillán, Teleférico Bicentenario y ascensores de Valparaíso: faltan por verificar sus paradas en fuente oficial.",
+  "ciudades": [
+    {
+      "id": "santiago",
+      "nombre": "Santiago",
+      "lineas": [
+        {
+          "id": "nos",
+          "nombre": "Tren Nos–Estación Central",
+          "operador": "EFE",
+          "color": "#C8102E",
+          "fuente": "https://es.wikipedia.org/wiki/Tren_Nos-Estación_Central (ref. EFE, Estaciones: https://www.efe.cl/nuestros-servicios/metrotren-nos/estaciones/)",
+          "estaciones": [
+            "Estación Central",
+            "Lo Valledor",
+            "Pedro Aguirre Cerda",
+            "Lo Espejo",
+            "Lo Blanco",
+            "Freire",
+            "San Bernardo",
+            "Maestranza",
+            "5 Pinos",
+            "Nos"
+          ]
+        },
+        {
+          "id": "rancagua",
+          "nombre": "Tren Rancagua–Estación Central",
+          "operador": "EFE",
+          "color": "#E87722",
+          "fuente": "https://es.wikipedia.org/wiki/Tren_Rancagua-Estación_Central",
+          "estaciones": [
+            "Estación Central",
+            "San Bernardo",
+            "Buin Zoo",
+            "Buin",
+            "Linderos",
+            "Paine",
+            "Hospital",
+            "San Francisco",
+            "Graneros",
+            "Rancagua"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valparaiso",
+      "nombre": "Valparaíso",
+      "lineas": [
+        {
+          "id": "limache_puerto",
+          "nombre": "Tren Limache–Puerto (Merval)",
+          "operador": "EFE Valparaíso",
+          "color": "#00843D",
+          "fuente": "https://es.wikipedia.org/wiki/Tren_Limache-Puerto",
+          "estaciones": [
+            "Puerto",
+            "Bellavista",
+            "Francia",
+            "Barón",
+            "Portales",
+            "Recreo",
+            "Miramar",
+            "Viña del Mar",
+            "Hospital",
+            "Chorrillos",
+            "El Salto",
+            "Quilpué",
+            "El Sol",
+            "El Belloto",
+            "Las Américas",
+            "La Concepción",
+            "Villa Alemana",
+            "Sargento Aldea",
+            "Peñablanca",
+            "Limache"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concepcion",
+      "nombre": "Concepción",
+      "lineas": [
+        {
+          "id": "biotren_l1",
+          "nombre": "Biotren Línea 1",
+          "operador": "EFE Sur",
+          "color": "#0072CE",
+          "fuente": "https://es.wikipedia.org/wiki/Línea_1_del_Biotren",
+          "estaciones": [
+            "Mercado de Talcahuano",
+            "El Arenal",
+            "Hospital Las Higueras",
+            "Los Cóndores",
+            "U. Técnica Federico Santa María",
+            "Lorenzo Arenas",
+            "Concepción",
+            "Chiguayante",
+            "Pedro Medina",
+            "Manquimávida",
+            "La Leonera",
+            "Hualqui"
+          ]
+        },
+        {
+          "id": "biotren_l2",
+          "nombre": "Biotren Línea 2",
+          "operador": "EFE Sur",
+          "color": "#7AB800",
+          "fuente": "https://es.wikipedia.org/wiki/Línea_2_del_Biotren",
+          "estaciones": [
+            "Concepción",
+            "Juan Pablo II",
+            "Diagonal Biobío",
+            "Alborada",
+            "Costa Mar",
+            "El Parque",
+            "Lomas Coloradas",
+            "Cardenal Raúl Silva Henríquez",
+            "Hito Galvarino",
+            "Los Canelos",
+            "Huinca",
+            "Cristo Redentor",
+            "Laguna Quiñenco",
+            "Coronel"
+          ]
+        },
+        {
+          "id": "corto_laja",
+          "nombre": "Tren Talcahuano–Laja (Corto Laja)",
+          "operador": "EFE Sur",
+          "color": "#8E5BA8",
+          "fuente": "https://es.wikipedia.org/wiki/Tren_Talcahuano-Laja",
+          "estaciones": [
+            "Mercado de Talcahuano",
+            "El Arenal",
+            "Hospital Las Higueras",
+            "Los Cóndores",
+            "U. Técnica Federico Santa María",
+            "Lorenzo Arenas",
+            "Concepción",
+            "Chiguayante",
+            "Pedro Medina",
+            "Manquimávida",
+            "La Leonera",
+            "Hualqui",
+            "Quilacoya",
+            "Unihue",
+            "Valle Chanco",
+            "Los Acacios",
+            "Talcamávida",
+            "Gomero",
+            "Buenuraqui",
+            "San Rosendo",
+            "Laja"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -122,7 +122,7 @@ func _refrescar() -> void:
 	var props: Dictionary = {}
 	for pid in est.propuestas_abiertas:
 		props[String(motor.catalogo_propuestas[pid].get("region", ""))] = true
-	_mapa.actualizar(est.aprobacion_regional, obras, props)
+	_mapa.actualizar(est.aprobacion_regional, obras, props); _mapa.poner_fiesta(Feriados.fiesta_semana(Barras.fecha_iso(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera)))  # feriados en el mapa vivo (#112)
 	Barras.actualizar_evento(_r, motor)
 	_r["ev_cab"].text = "" if String(_r["ev_hora"].text).contains("SIN EVENTOS") else "· " + String(_r["ev_titulo"].text)  # tocarlo muestra el evento completo
 	_actualizar_region()
@@ -394,7 +394,7 @@ func _abrir_panel(cual: String) -> void:
 						_terminar_turno(),
 					func(t: String) -> void:
 						_refrescar()
-						_avisar(t))
+						_avisar(t), int(get_meta("vista_nacion", 0)))  # acceso directo «Mundo» del mapa (issue #100)
 		"congreso":
 			contenido = PanelesDia.congreso(motor, _abrir_hito, _abrir_cartera, func(msg: String) -> void:
 					_avisar(msg)

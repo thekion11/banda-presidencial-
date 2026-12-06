@@ -184,12 +184,13 @@
       "prob_exito_tc": 0.6,
       "fuente": "fuentes.json#cpr_chile_2026",
       "control_preventivo_tc": true,
-      "verificado": false,
+      "prob_exito_control_tc": 0.9,
+      "verificado": true,
       "base_quorum": "en_ejercicio",
       "regla": "mayoria",
       "cita_regla": "CPR Art. 66 (texto en data/bcn/normas.json): LOC = mayoría absoluta de los en ejercicio. Mismo umbral de votos que el quórum calificado; difiere en el control preventivo obligatorio del TC.",
       "fuente_texto": "data/bcn/normas.json#cpr.articulos_clave[66]",
-      "nota_verificacion": "Regla tomada de la cita en normas.json (texto actualizado de la CPR al 7-oct-2025, BCN); no se declara verificada contra el texto consolidado completo."
+      "nota_verificacion": "Verificada el 5-dic-2026 (issue #105) contra el Art. 66 vigente (BCN, Ley Chile, idNorma 242302): las LOC y las de quórum calificado se establecen, modifican o derogan por la mayoría absoluta de los diputados y senadores en ejercicio. Control preventivo obligatorio del TC: Art. 93 N° 1. prob_exito_control_tc (ilustrativa) rige cuando solo hay control obligatorio."
     },
     {
       "id": "ley_interpretativa",
@@ -202,7 +203,8 @@
       "prob_exito_tc": 0.6,
       "fuente": "fuentes.json#cpr_chile_2026",
       "control_preventivo_tc": true,
-      "verificado": false,
+      "prob_exito_control_tc": 0.9,
+      "verificado": true,
       "base_quorum": "en_ejercicio",
       "regla": "fraccion",
       "fraccion": {
@@ -211,7 +213,7 @@
       },
       "cita_regla": "CPR Art. 66 (texto en data/bcn/normas.json): interpretativas de la Constitución: 4/7 de los diputados y senadores en ejercicio.",
       "fuente_texto": "data/bcn/normas.json#cpr.articulos_clave[66]",
-      "nota_verificacion": "Regla tomada de la cita en normas.json (texto actualizado de la CPR al 7-oct-2025, BCN); no se declara verificada contra el texto consolidado completo. Probabilidades de TC ilustrativas, iguales a la reforma."
+      "nota_verificacion": "Verificada el 5-dic-2026 (issue #105) contra el Art. 66 vigente (BCN, Ley Chile, idNorma 242302; texto tras la Ley 21.481): las normas que interpretan preceptos constitucionales necesitan las cuatro séptimas partes de los diputados y senadores en ejercicio. Control preventivo obligatorio del TC: Art. 93 N° 1. Probabilidades de TC ilustrativas; prob_exito_control_tc rige cuando solo hay control obligatorio (sin requerimiento)."
     },
     {
       "id": "reforma_constitucional",

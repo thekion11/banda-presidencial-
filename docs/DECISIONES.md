@@ -820,3 +820,13 @@ Cita del usuario: «si toco mis promesas me debe llevar al lugar para cumplirlas
 - **Visitas de Estado:** 1 movimiento (antes 2), 1 de capital (antes 2) y 2 semanas de espera (antes 4) (`leyes.json › mundo › visita`).
 - **Aprobación:** los efectos positivos de aprobación de las cartas (y de sus obras al inaugurarse) rinden ×1,5 (`leyes.json › dinamica › mult_aprobacion_positiva_cartas`); los negativos y los eventos no cambian.
 Cambia la huella: se actualizaron las de las pruebas de oro.
+
+
+## DG. Pendientes no cubiertos por la lista de los bots (5-dic-2026, `docs/Pendientes_no_cubiertos.pdf`)
+**Origen:** el dueño subió `docs/Pendientes_no_cubiertos.pdf` (PR #144) y pidió resolver su lista completa. Plan y estado ítem por ítem en `docs/PLAN_PENDIENTES_NO_CUBIERTOS.md`.
+**Cambios en `data/` (autorización §CG, «autorizo lo de tocar data»), todos validados con `tools/validate_data.py`:**
+- `leyes.json › tipos_ley`: LOC e interpretativas con `prob_exito_control_tc` = 0,9 (ilustrativa) y `verificado: true`; quórum de interpretativas (4/7 en ejercicio) y de LOC (mayoría absoluta en ejercicio) contrastados con el Art. 66 vigente en BCN (idNorma 242302). `sim/motor_legal.gd::resolver_tc` ahora lee `control_preventivo_tc` (fallo M7 de §DE): el control preventivo del TC es obligatorio (Art. 93 N° 1). Issue #105. **Efecto en el balance:** más leyes pasan por el TC; con control solo obligatorio cae 1 de cada 10 (antes ninguna si no había requerimiento).
+- `cartas.json`: tres cartas nuevas con efecto regional: `pol_gira_presidencial` (issue #110), `des_alcalde_fondos` y `des_alcalde_coalicion` (issue #111). Cifras ilustrativas, fuente `ficticio_2026`.
+- `eventos.json`: los cuatro eventos de Fiestas Patrias suman dos opciones (celebración sobria o aporte fiscal a fondas en regiones; issue #112).
+- `trenes_efe.json` (archivo nuevo, solo lectura): servicios de EFE con estaciones, fuente y corte (issue #113), validado con `tools/validar_trenes.py`.
+**Cambia la huella de datos:** los guardados de los testers de la versión anterior se descartan al actualizar (`docs/FORMATO_GUARDADO.md`).

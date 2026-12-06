@@ -79,6 +79,18 @@ func _correr() -> void:
 	main.atras()
 	await _cuadros(2)
 	_check(_capas(dia).is_empty(), "Atrás cierra la hoja de delegación")
+	# issue #106: la ficha de un puesto del gabinete (velo encima del tablero) también se cierra con Atrás
+	dia._abrir_panel("gabinete")
+	await _cuadros(2)
+	var velos: Array = dia._zona_panel.find_children("*", "Control", true, false).filter(func(n: Control) -> bool: return n.top_level and n.has_meta("atras"))
+	_check(velos.size() == 1, "el panel de gabinete tiene una ficha con Atrás (%d)" % velos.size())
+	if velos.size() == 1:
+		(velos[0] as Control).visible = true
+		main.atras()
+		await _cuadros(1)
+		_check(not (velos[0] as Control).visible and dia._zona_panel.visible, "Atrás cierra la ficha del puesto y deja el panel de gabinete")
+	dia._abrir_panel("mapa")
+	await _cuadros(1)
 	var nombres: Dictionary = main.motor.catalogo_leyes["congreso"]["nombres"]
 	dia._capa.add_child(OverlaysDia.evento({"titulo": "Debate", "hora": "22:00", "descripcion": "x", "opciones": [{"texto": "Una"}, {"texto": "Otra"}]}, func() -> void: pass, nombres, 1, func(_i: int) -> void: pass))
 	await _cuadros(1)

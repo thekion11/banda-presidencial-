@@ -289,13 +289,20 @@ func reaccionar(id: String, color: Color) -> void:
 		queue_redraw(), 0.0, 1.0, 0.9)
 
 
-func lanzar_fuegos(id: String, demora: float = 0.0) -> void:
-	## Tres fuegos artificiales (oro, crema y rojo) sobre la región de una obra terminada.
+func lanzar_fuegos(id: String, demora: float = 0.0, sonido: bool = true) -> void:
+	## Tres fuegos artificiales (oro, crema y rojo) sobre la región de una obra terminada (o de Año Nuevo, sin sonido).
 	if not Movimiento.intenso() or not _banda_y.has(id):
 		return
 	for k in range(3):
 		_fuegos.append({"id": id, "dx": -18.0 + 18.0 * float(k), "inicio": _t + demora + 0.28 * float(k), "color": [Tema.ORO, Tema.CREMA, Tema.ROJO][k]})
-	get_tree().create_timer(demora).timeout.connect(func() -> void: Feedback.sonar("exito"))
+	if sonido:
+		get_tree().create_timer(demora).timeout.connect(func() -> void: Feedback.sonar("exito"))
+
+
+func poner_fiesta(f: String) -> void:
+	## Feriado de la semana para la capa decorada (Feriados.fiesta_semana, issue #112).
+	if _decor != null:
+		(_decor as MapaDecor).fiesta = f
 
 
 func posicion_global(id: String) -> Vector2:

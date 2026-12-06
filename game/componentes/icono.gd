@@ -186,6 +186,12 @@ func _trazar(ci: CanvasItem, tam: Vector2) -> void:
 				ci.draw_circle(P.call(c[0], c[1]), float(c[2]) * u, color)
 			for x in [10.6, 13.4]:  # estrías del fuste
 				ci.draw_line(P.call(x, 10.0), P.call(x, 17.4), Color(color, 0.0) if relleno else Color(Tema.OCEANO, 0.55), maxf(1.0, u * 0.9))
+		"globe":  # Mundo: círculo, ecuador y un meridiano (acceso directo del mapa, issue #100)
+			ci.draw_arc(P.call(12, 12), 9.0 * u, 0, TAU, 28, color, w, true)
+			ci.draw_line(P.call(3, 12), P.call(21, 12), color, w, true)
+			ci.draw_line(P.call(12, 3), P.call(12, 21), color, w, true)
+			ci.draw_line(P.call(5.5, 7.5), P.call(18.5, 7.5), color, w * 0.8, true)
+			ci.draw_line(P.call(5.5, 16.5), P.call(18.5, 16.5), color, w * 0.8, true)
 		"card":
 			ci.draw_rect(Rect2(P.call(6, 3), Vector2(12, 18) * u), color, false, w, true)
 			ci.draw_line(P.call(9, 8), P.call(15, 8), color, w, true)

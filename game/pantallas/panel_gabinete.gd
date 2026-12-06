@@ -238,6 +238,7 @@ static func crear(motor: MotorTurno, texto_boton: String, al_confirmar: Callable
 		velo.visible = true
 		if Movimiento.activo():
 			Movimiento.aparecer(ficha)
+	velo.set_meta("atras", acciones["cerrar_ficha"])  # botón Atrás de Android: cierra la ficha del puesto (issue #106); Main.atras solo la ve si está visible
 	cerrar.pressed.connect(acciones["cerrar_ficha"])
 	sombra.gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and not ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:

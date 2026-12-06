@@ -36,7 +36,17 @@ func _correr() -> void:
 	_check(GuardadoPartida.completo(ruta, _leer(ruta).to_utf8_buffer().size()), "el archivo completo se reconoce")
 	_check(not GuardadoPartida.completo(ruta, _leer(ruta).to_utf8_buffer().size() + 5), "uno más corto de lo esperado no es completo")
 	_check(not GuardadoPartida.completo("user://no_existe.json", 3), "un archivo inexistente no es completo")
-	for r in [ruta, resp]:
+	# Issue #109: corte en Windows entre el borrado del destino y el renombrado: solo queda el .tmp completo
+	var tmp := ruta + ".tmp"
+	DirAccess.rename_absolute(ProjectSettings.globalize_path(ruta), ProjectSettings.globalize_path(tmp))
+	_check(GuardadoPartida.recuperar_tmp(ruta) and _leer(ruta).contains("ñandú") and not FileAccess.file_exists(tmp), "un .tmp válido huérfano se recupera como guardado")
+	_check(not GuardadoPartida.recuperar_tmp(ruta), "con el guardado presente no se toca nada")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	f.store_string("{\"v\":")
+	f.close()
+	_check(not GuardadoPartida.recuperar_tmp(ruta) and not FileAccess.file_exists(ruta), "un .tmp dañado no se recupera")
+	for r in [ruta, resp, tmp]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
 	print("GUARDADO SEGURO: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)

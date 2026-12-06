@@ -176,6 +176,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	Musica.etapa("gobierno")  # el menú suena solemne
 	var m := PantallaMenu.new()
 	m.aviso = aviso
+	GuardadoPartida.recuperar_tmp(RUTA_GUARDADO)  # issue #109: corte entre el borrado y el renombrado en Windows
 	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO)
 	m.datos = datos
 	m.nueva.connect(mostrar_afiliacion)

@@ -85,7 +85,7 @@ func _ready() -> void:
 	var detalle := ""
 	match est.etapa:
 		"derrota_electoral":
-			detalle = "Tu aprobación el día de la elección fue %s %%, bajo el umbral de %.0f %%. No alcanzaste la presidencia." % [Tema.dec(float(r.get("voto_final", 0.0))), umbral]
+			detalle = "Tu aprobación el día de la elección fue %s %%, bajo el umbral de %.0f %%. No alcanzaste la presidencia. %s" % [Tema.dec(float(r.get("voto_final", 0.0))), umbral, PantallaEleccion.nota_umbral(umbral)]
 			var ue: Dictionary = est.ultima_eleccion  # por qué, por población y por regiones (cada región pesa según sus habitantes)
 			if not (ue.get("regiones", []) as Array).is_empty():
 				var hab := 0.0

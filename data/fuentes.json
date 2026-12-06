@@ -1349,5 +1349,14 @@
     "fecha_corte": "2026-12-04",
     "vigencia_dias": 365,
     "es_ilustrativa": true
+  },
+  {
+    "id": "efe_trenes_2026",
+    "institucion": "EFE, Trenes de Chile (paradas tomadas de Wikipedia en español, que cita a EFE)",
+    "titulo": "Servicios de pasajeros: Nos, Rancagua, Limache–Puerto, Biotren L1 y L2 y Talcahuano–Laja (data/trenes_efe.json)",
+    "url": "https://www.efe.cl/nuestros-servicios/",
+    "fecha_corte": "2026-12-05",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
   }
 ]

@@ -33,13 +33,14 @@ static func lecturas_disco() -> int:
 	return _lecturas
 
 
-static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_evento: String, al_avanzar: Callable, al_cambiar: Callable = Callable()) -> Control:
+static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_evento: String, al_avanzar: Callable, al_cambiar: Callable = Callable(), vista_inicial: int = 0) -> Control:
+	## vista_inicial: 0 Chile, 1 Continente, 2 Redes, 3 Campaña, 4 Mundo (el acceso directo del mapa abre Mundo, issue #100).
 	var pn := PanelNacion.new()
 	pn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	pn.custom_minimum_size = Vector2(0, clampf(Tema.alto_util() - 240.0, 300.0, 470.0))  # crece con EXPAND; el mínimo cede en teléfonos bajos o con barra de gestos
 	var vn := VBoxContainer.new()
 	vn.add_theme_constant_override("separation", 8)
-	vn.add_child(_selector(pn, motor, al_cambiar, regiones))
+	vn.add_child(_selector(pn, motor, al_cambiar, regiones, vista_inicial))
 	var banner := PanelContainer.new()
 	banner.add_theme_stylebox_override("panel", Tema.caja(Color("#12395A"), 12, Color("#2B5D86"), 1))
 	banner.add_child(Tema.etiqueta(texto_evento, 12, Tema.TEXTO))
@@ -55,7 +56,7 @@ static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_eve
 	return vn
 
 
-static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, regiones: Array) -> Control:
+static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, regiones: Array, vista_inicial: int = 0) -> Control:
 	## PR-06c: «Chile» (regiones) o «Continente» (Sudamérica con relaciones); §CR: «Redes» (el muro de la semana); §CV: «Campaña» (spot y terreno).
 	var caja := VBoxContainer.new()
 	caja.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -69,9 +70,11 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var b_camp := Tema.boton("Campaña", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
 	b_camp.name = "BotonCampana"
 	b_camp.visible = motor.estado.etapa == "campana"
-	var b_mundo := Tema.boton("Mundo", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)  # §CX: en campaña su lugar lo ocupa «Campaña»
+	var b_mundo := Tema.boton("Mundo", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)  # §CX; desde el issue #100 también se ve en campaña (antes lo reemplazaba «Campaña»)
 	b_mundo.name = "BotonMundo"
-	b_mundo.visible = not b_camp.visible
+	if b_camp.visible:  # cinco botones en 390 px: letra un punto menor para que «Continente» no se corte
+		for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
+			b.add_theme_font_size_override("font_size", 12)
 	for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(b)
@@ -99,7 +102,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var vistas: Array = [null, null, Control.new(), Control.new(), Control.new()]
 	var armar := [Callable(), Callable(), func() -> Control: return PanelRedes.crear(motor, al_cambiar),
 			func() -> Control: return PanelCampana.crear(motor, regiones, al_cambiar) if b_camp.visible else Control.new(),
-			func() -> Control: return PanelMundo.crear(motor, al_cambiar) if b_mundo.visible else Control.new()]
+			func() -> Control: return PanelMundo.crear(motor, al_cambiar)]
 	for k in range(2, 5):
 		(vistas[k] as Control).visible = false
 	var botones := [b_chile, b_cont, b_redes, b_camp, b_mundo]
@@ -134,6 +137,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	caja.add_child(info)
 	for k in range(2, 5):
 		caja.add_child(vistas[k])
+	if vista_inicial > 0 and vista_inicial < botones.size() and (botones[vista_inicial] as Control).visible:
+		mostrar.call(vista_inicial)
 	return caja
 
 
