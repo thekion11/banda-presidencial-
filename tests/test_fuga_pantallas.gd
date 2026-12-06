@@ -2,7 +2,7 @@ extends SceneTree
 ## Regresión de las fugas que halló la prueba de aguante (tools/prueba_aguante_fps.gd, 4-dic-2026): cada vuelta por la interfaz dejaba
 ## ~50 MB, ~67 objetos y 2 nodos huérfanos. Causas: MotorIntermedias guardaba una referencia fuerte al motor (ciclo RefCounted: ningún
 ## motor se liberaba, con sus catálogos), LeyendaMetro compacta creaba un HFlowContainer que nunca usaba y PantallaIntermedias creaba la
-## columna derecha también en el teléfono. Además: todas las pantallas de RecorridoUI y partidas largas mantienen planos objetos y huérfanos. Aquí: un motor soltado se libera, y armar y cerrar esas pantallas no deja nodos huérfanos.
+## columna derecha también en el teléfono. PanelCoalicion creaba una fila por cada partido no aliado que nunca añadía (6-dic-2026). Además: todas las pantallas de RecorridoUI y partidas largas mantienen planos objetos y huérfanos. Aquí: un motor soltado se libera, y armar y cerrar esas pantallas no deja nodos huérfanos.
 
 var _fallos := 0
 
@@ -42,6 +42,9 @@ func _correr() -> void:
 	var constructores: Dictionary = {
 		"mapa urbano": func() -> Control: return PantallaUrbano.crear(m, UrbanoBase.datos(), nada, func(_o: Dictionary) -> void: pass),
 		"intermedias": func() -> Control: return PantallaIntermedias.crear(m, datos["regiones"], IntermediasUI.simular(m, 1), nada),
+		# PanelCoalicion creaba la fila de botones «Cuotas/Salir» para cada partido y solo la usaba con los aliados: 15 HBoxContainer huérfanos
+		# por apertura sin aliados (fuzz_ui_total en CI, 6-dic-2026: «nodos huérfanos acumulados: 45»).
+		"coalición sin aliados": func() -> Control: return PanelCoalicion.crear(m, func(_t: String) -> void: pass, nada),
 	}
 	for nombre in constructores:
 		for i in range(2):  # calentamiento

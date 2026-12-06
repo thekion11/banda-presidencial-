@@ -59,8 +59,6 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		v.add_child(Tema.etiqueta("%s (%s)%s" % [p["nombre"], p["sigla"], " · ALIADO" if aliado else ""], 13, Tema.ORO if aliado else Tema.TEXTO, true))
 		v.add_child(Tema.etiqueta("Afinidad ideológica: %d %% · escaños %d sen. / %d dip." % [roundi(motor.coalicion.afinidad(pid) * 100.0), int(p["escanos_senado"]), int(p["escanos_camara"])], 11, Tema.TEXTO_SUAVE))
 		v.add_child(Tema.etiqueta("Pide: %s, %s y cartas de %s." % [Tema.cuantos(int(pet["ministerios"]), "ministerio", "ministerios"), Tema.cuantos(int(pet["asesores"]), "asesor", "asesores"), BloqueoCarta.nombre_cat(String(pet["categoria_carta"]))], 11, Tema.TEXTO))
-		var fila := HBoxContainer.new()
-		fila.add_theme_constant_override("separation", 8)
 		if aliado:
 			var sat := float(est.coalicion[pid]["satisfaccion"])
 			v.add_child(Tema.etiqueta("Satisfacción %d %% · cumplimiento de cuotas %d %%" % [roundi(sat), roundi(motor.coalicion.cumplimiento(pid) * 100.0)], 11, Tema.TEXTO, false, 600))
@@ -78,6 +76,8 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 				var r := motor.salir_coalicion(pid)
 				avisar.call(("Pacto roto" + (": −%d cohesión y −%d capital." % [roundi(float(cfg["penal_ruptura_cohesion"])), roundi(float(cfg["penal_ruptura_capital"]))] if est.etapa == "gobierno" else ".")) if bool(r["ok"]) else Razones.texto(r))
 				cambio.call())
+			var fila := HBoxContainer.new()  # solo los aliados llevan esta fila; creada antes del «if», quedaba huérfana una por partido no aliado
+			fila.add_theme_constant_override("separation", 8)
 			fila.add_child(bq)
 			fila.add_child(bs)
 			v.add_child(fila)
