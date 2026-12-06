@@ -173,3 +173,8 @@ Cuando decidas algo, dímelo con el número (p. ej. «D2 b») y se aplica, se mi
 ## D31. Evaluar un montaje visual 3D (05-12-2026)
 - El dueño pidió evaluar un montaje visual en 3D. Antes de tocar código hay que estudiar qué partes se verían en 3D (mapa, La Moneda, Congreso, escenas), el costo en rendimiento para Android, el tamaño de la descarga y el trabajo de arte.
 - **Pendiente por decisión del dueño (05-12-2026):** solo evaluar y proponer. Los agentes nocturnos no lo implementan.
+
+## D32. Ecosistema hídrico-energético modular (idea del dueño, 6-dic-2026) — GUARDADA, NO IMPLEMENTAR
+Fuente: documento del dueño «Ecosistema Hídrico-Energético Modular para Chile» (copia en el repositorio `mi-perfil`, `documentos/`). Cita: «seria la idea de una carta modular por asi decirlo, o puede ser un evento por investigacion lograda» y «por ahora guarda».
+Propuesta (combinar ambas): la investigación «Desalación y reúso modular» y luego «Hidrógeno verde a escala» (pestaña «Ciencia», V3-24/V3-25) termina con un evento de logro que desbloquea cartas modulares: Holding hídrico (una vez, quórum calificado), Módulo de desalación por región costera (repetible), Módulo de reúso de aguas servidas (repetible, más barato), Banco de suelos estratégicos (abarata módulos), Permiso por módulo tipo (acelera obras) y Planta de amoníaco verde (fase 2, beneficio diferido, exige 3 módulos).
+Opciones pendientes: A) armarlo ya con el esquema actual de cartas; B) esperar al sistema de investigación. Los agentes no la toman ni la implementan.
