@@ -142,7 +142,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 	tarjeta.add_child(FilasUI.nota("Votos ilustrativos: salen de tu partida"))
 	var panel_cifras := FilasUI.tarjeta(tarjeta)
 	var horizontal := Disposicion.activa()  # escritorio: las cifras a la izquierda; el mapa y la lista de regiones a la derecha, sin desplazamiento doble
-	var der := FilasUI.col(8)
+	var der: VBoxContainer = FilasUI.col(8) if horizontal else null  # solo en escritorio: en el teléfono quedaba huérfana (prueba de aguante)
 	cuerpo.add_child(panel_cifras)
 	var lista := FilasUI.col(5)
 	var visibles := filas(res)
@@ -189,7 +189,7 @@ static func crear(motor: MotorTurno, regiones: Array, res: Dictionary, al_contin
 		al_continuar.call())
 	raiz.add_child(b)
 	raiz.set_meta("atras", "Toca el botón de abajo para seguir.")  # Atrás no salta la noche electoral
-	return raiz
+	return Tapa.cubrir(raiz, false)  # opaca a pantalla completa: lo de abajo (el día y el fondo de Main) no se dibuja
 
 
 static func _ganador(r: Dictionary, vuelta: int) -> String:

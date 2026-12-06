@@ -1345,5 +1345,14 @@
   {"id": "ley_19718_dpp", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley N.º 19.718, Defensoría Penal Pública (arts. 5.º y 6.º); verificado por la investigación del dueño", "url": "https://www.bcn.cl/leychile/navegar?idNorma=182755", "fecha_corte": "2026-12-02", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true},
   {"id": "reglamento_senado_2025", "institucion": "Senado de la República", "titulo": "Reglamento del Senado, texto con la modificación del 18-mar-2025 (art. 21: elección de la Mesa); verificado por la investigación del dueño", "url": "https://cdn.senado.cl/portal-senado-produccion/s3fs-public/2025-05/reglamento-del-senado-18032025.pdf", "fecha_corte": "2026-12-02", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true},
   {"id": "reglamento_camara_2023", "institucion": "Cámara de Diputados", "titulo": "Reglamento de la Cámara, julio de 2023 (título «De la Mesa de la Cámara»); verificado por la investigación del dueño", "url": "https://www.camara.cl/camara/doc/leyes_normas/reglamento.pdf", "fecha_corte": "2026-12-02", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true},
-  {"id": "ley_17997_tc", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley N.º 17.997, orgánica constitucional del Tribunal Constitucional, modificada por la ley N.º 20.381 (art. 5.º: Presidente del Tribunal); verificado por la investigación del dueño", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1007454", "fecha_corte": "2026-12-02", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true}
+  {"id": "ley_17997_tc", "institucion": "Biblioteca del Congreso Nacional (Ley Chile)", "titulo": "Ley N.º 17.997, orgánica constitucional del Tribunal Constitucional, modificada por la ley N.º 20.381 (art. 5.º: Presidente del Tribunal); verificado por la investigación del dueño", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1007454", "fecha_corte": "2026-12-02", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true},
+  {
+    "id": "bcch_pib_2024",
+    "institucion": "Banco Central de Chile",
+    "titulo": "Cuentas Nacionales: PIB a precios corrientes (orden de magnitud en dólares para la unidad fiscal)",
+    "url": "https://www.bcentral.cl/",
+    "fecha_corte": "2026-12-04",
+    "vigencia_dias": 365,
+    "es_ilustrativa": true
+  }
 ]

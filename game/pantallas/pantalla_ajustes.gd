@@ -1,8 +1,14 @@
 class_name PantallaAjustes
 extends Control
 ## Ajustes: sonido, vibración y animaciones. Se abre como capa sobre el menú y guarda al cambiar.
+## También «Repetir tutorial» (pendiente rápida #18): borra las ayudas vistas para que vuelvan a mostrarse.
 
 signal cerrada
+
+const TXT_REPETIR := "Repetir tutorial"
+const AVISO_REPETIR := "El tutorial se mostrará de nuevo en tu próxima semana"
+
+var _aviso: Toast
 
 
 func _ready() -> void:
@@ -12,6 +18,7 @@ func _ready() -> void:
 	fondo.color = Color(0.03, 0.09, 0.15, 1.0)
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
+	Tapa.cubrir(self, false)  # fondo opaco: el menú (o la pausa y el día) de abajo no se dibuja
 	var mc := MarginContainer.new()
 	mc.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for lado in ["left", "right"]:
@@ -55,6 +62,10 @@ func _ready() -> void:
 			Feedback.sonar("toque"))
 		filas.add_child(cb)
 	filas.add_child(Tema.etiqueta("El texto grande se aplica al abrir cada pantalla. Daltonismo: la escala de aprobación y lo que sube o baja pasan a azul y naranja.", 11, Tema.TEXTO_SUAVE))
+	var rep := Tema.boton(TXT_REPETIR, Tema.PANEL, Tema.TEXTO, 14, 52)
+	rep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rep.pressed.connect(_repetir_tutorial)
+	filas.add_child(rep)
 	if Disposicion.escritorio:  # solo Windows: ventana, volúmenes, carpeta de guardados y borrar partida
 		FilasEscritorio.agregar(der, _al_borrar_partida)
 	Movimiento.escalonar(filas, 0.0, 0.05)
@@ -63,6 +74,16 @@ func _ready() -> void:
 		cerrada.emit()
 		queue_free())
 	col.add_child(b)
+	_aviso = Toast.new()  # encima de todo: se agrega al final
+	add_child(_aviso)
+
+
+func _repetir_tutorial() -> void:
+	## Borra las claves de ayudas vistas (Tutorial.reiniciar) y avisa cuándo volverán a verse.
+	Tutorial.reiniciar()
+	Feedback.sonar("toque")
+	if _aviso != null:
+		_aviso.mostrar(AVISO_REPETIR)
 
 
 func _al_borrar_partida() -> void:

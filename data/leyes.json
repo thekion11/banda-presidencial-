@@ -52,7 +52,8 @@
   "limites_indicadores": {
     "min": 0.0,
     "max": 100.0,
-    "viviendas_anio_max": 200000.0
+    "viviendas_anio_max": 200000.0,
+    "nota": "Escala ilustrativa (4-dic-2026): 1 punto de fiscal ≈ 0,1 % del PIB ≈ US$330 millones (ilustrativo)."
   },
   "mano": {
     "tamano": 5,
@@ -67,6 +68,7 @@
     "continua": true
   },
   "dinamica": {
+    "mult_aprobacion_positiva_cartas": 1.5,
     "riesgo_umbral": 60.0,
     "penal_aprobacion_riesgo": 1.0,
     "desgaste_aprobacion_semanal": 0.35,
@@ -81,7 +83,7 @@
     "ancla_peso_capital": 0.06,
     "reversion_semanal": 0.1,
     "rendimiento_decreciente": 125.0,
-    "regen_fiscal_semanal": 0.8,
+    "regen_fiscal_semanal": 0.2,
     "max_obras_concurrentes": 5,
     "riesgo_por_obra_extra": 1.5,
     "riesgo_regen_semanal": 0.5,
@@ -362,10 +364,10 @@
   },
   "afiliacion": {
     "defecto": "propio",
-    "nota": "PR-01: cómo entra el jugador a la política. aprobacion y cohesion se suman a los indicadores iniciales; escanos: independiente = escaños del test * factor (mínimo); existente = escaños del partido * multiplicador (mínimo). peso_postura: cuánto desplaza al partido existente lo que respondes en las preguntas de confirmación.",
+    "nota": "PR-01: cómo entra el jugador a la política. aprobacion y cohesion se suman a los indicadores iniciales; escanos: propio e independiente = escanos_fijos (0, decisión del dueño del 4-dic-2026); existente = escaños del partido * multiplicador (mínimo). peso_postura: cuánto desplaza al partido existente lo que respondes en las preguntas de confirmación.",
     "opciones": {
-      "propio": {"nombre": "Fundar mi partido", "descripcion": "Tu ideología y tu identidad. Pocos escaños, máxima libertad.", "aprobacion": 0.0, "cohesion": 0.0},
-      "independiente": {"nombre": "Candidatura independiente", "descripcion": "Sin partido ni deudas: más aprobación personal, bancada pequeña.", "aprobacion": 1.5, "cohesion": 0.0, "escanos_factor": 0.6, "escanos_min": 4},
+      "propio": {"nombre": "Fundar mi partido", "descripcion": "Tu ideología y tu identidad. Sin escaños propios al partir, máxima libertad.", "aprobacion": 0.0, "cohesion": 0.0, "escanos_fijos": 0},
+      "independiente": {"nombre": "Candidatura independiente", "descripcion": "Sin partido ni deudas: más aprobación personal, sin escaños propios al partir.", "aprobacion": 1.5, "cohesion": 0.0, "escanos_fijos": 0},
       "existente": {"nombre": "Entrar a un partido", "descripcion": "Hereda su ideología y su bancada; basta confirmar 3 posturas.", "aprobacion": 1.0, "cohesion": 5.0, "escanos_mult": 2.0, "escanos_min": 6, "peso_postura": 0.5, "preguntas": 3}
     }
   },
@@ -606,9 +608,9 @@
       }
     ],
     "visita": {
-      "costo_movimientos": 2,
-      "costo_capital": 2.0,
-      "semanas_entre_visitas": 4,
+      "costo_movimientos": 1,
+      "costo_capital": 1.0,
+      "semanas_entre_visitas": 2,
       "exito_min": 0.15,
       "exito_max": 0.9,
       "objetivos": [
@@ -2441,8 +2443,8 @@
     ],
     "costo_pa_impulso": 1,
     "max_simultaneos": 3,
-    "fiscal_por_musd": 0.05,
-    "tope_fiscal": 5.0,
+    "fiscal_por_musd": 0.003,
+    "tope_fiscal": 8.0,
     "dias_base_obra": 150,
     "dias_por_musd": 6.0,
     "dias_max_obra": 900,
@@ -2682,6 +2684,7 @@
         }
       },
       "resumen": {
+        "fiscal": {"titulo": "Finanzas públicas", "texto": "La caja fiscal del gobierno está en {valor} puntos del índice, que en la escala del juego equivalen a unos US$ {musd} mil millones ({pct} % del PIB; cifra ilustrativa)."},
         "temas": [
           {
             "id": "actividad",
@@ -2776,10 +2779,10 @@
     ],
     "efectos": {
       "aprobacion": {"crecimiento": 0.03, "inflacion": -0.03, "desempleo": -0.03},
-      "fiscal": {"crecimiento": 0.05, "cobre": 0.08},
+      "fiscal": {"crecimiento": 0.05, "cobre": 0.08, "riesgo": -0.002},
       "cada_semanas": 4,
       "tope_aprobacion": 0.15,
-      "tope_fiscal": 0.2
+      "tope_fiscal": 0.3
     },
     "comunicados": {
       "tasa": {
@@ -3392,5 +3395,45 @@
     },
     "texto_motivo": "Elecciones regionales y municipales",
     "texto_riesgo": "Gobernadores regionales y ejecución de obras"
+  },
+  "ajustes_rapidos": {
+    "nota": "§DF (4-dic-2026, pedido del usuario: «se necesita poder cambiar cartas del mazo y que los impuestos sean mas faciles de modificar»). Cifras ILUSTRATIVAS. cambio_carta: manda una carta de la mano al descarte y roba otra, con tope por semana. impuestos: control de subir o bajar un tramo (nivel entre -nivel_max y nivel_max), con espera entre cambios; los efectos son los de cada tramo.",
+    "cambio_carta": {
+      "costo_movimientos": 1,
+      "max_por_semana": 2
+    },
+    "impuestos": {
+      "costo_movimientos": 1,
+      "costo_capital": 1.0,
+      "semanas_entre_cambios": 4,
+      "nivel_max": 3,
+      "subir": [{"ind": "fiscal", "delta": 3.0}, {"ind": "aprobacion", "delta": -1.5}, {"ind": "capital", "delta": -0.5}],
+      "bajar": [{"ind": "fiscal", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.0}]
+    }
+  },
+  "unidad_fiscal": {
+    "nota": "Sistemas v3, autorizados por el usuario el 4-dic-2026 («si», pregunta 1 de docs/DISENO_SISTEMAS_V3.md). El índice fiscal (0-100) se traduce a dinero con una sola escala para toda la interfaz: 1 punto ≈ 0,1 % del PIB ≈ US$330 millones (PIB de Chile del orden de US$330 mil millones). Cifra ilustrativa, rotulada así en pantalla.",
+    "fuente": "fuentes.json#bcch_pib_2024",
+    "pib_pct_por_punto": 0.1,
+    "musd_por_punto": 330,
+    "rotulo": "cifra ilustrativa"
+  },
+  "ley_presupuestos": {
+    "nota": "Sistemas v3 (G), autorizado por el usuario el 4-dic-2026 («3) autorizo»; orientaciones: «por ahora 3»). Art. 67 CPR: el proyecto ingresa a más tardar el 30 de septiembre y el Congreso tiene 60 días para despacharlo; si no lo despacha, rige el proyecto del Ejecutivo. Aquí: en el plazo eliges una de 3 orientaciones y se vota como ley simple; si el Congreso la rechaza rige igual tu proyecto, con costo de capital (sátira de la regla). La meta de balance del año siguiente castiga gastar de más. Efectos ilustrativos.",
+    "fuente": "fuentes.json#cpr_chile_2026",
+    "fecha_ingreso": "09-30",
+    "plazo_dias": 60,
+    "tipo_ley": "ley_simple",
+    "costo_capital_sin_despacho": 5.0,
+    "titulo_evento": "Ley de Presupuestos",
+    "texto_evento": "Hacienda debe ingresar el proyecto de Ley de Presupuestos al Congreso (Art. 67 CPR). Elige la orientación en Gabinete, pestaña Fondos, antes de que venza el plazo de 60 días.",
+    "hora_evento": "09:00",
+    "orden": ["expansivo", "neutro", "austero"],
+    "orientaciones": {
+      "expansivo": {"nombre": "Expansivo", "texto": "Más gasto: sube la aprobación y el crecimiento a corto plazo, baja la caja fiscal.", "efectos": [{"ind": "fiscal", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.5}], "economia": {"crecimiento": 0.2}},
+      "neutro": {"nombre": "Neutro", "texto": "Mantiene el gasto: sin cambios en la caja fiscal.", "efectos": [], "economia": {}},
+      "austero": {"nombre": "Austero", "texto": "Recorte: mejora la caja fiscal a costa de aprobación y crecimiento.", "efectos": [{"ind": "fiscal", "delta": 2.5}, {"ind": "aprobacion", "delta": -1.5}], "economia": {"crecimiento": -0.15}}
+    },
+    "meta_balance": {"tolerancia": 2.0, "riesgo_por_punto": 0.5, "texto_motivo": "meta de balance de la Ley de Presupuestos incumplida"}
   }
 }

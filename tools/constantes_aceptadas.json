@@ -100,10 +100,18 @@
    "10001"
   ],
   "validar_guardado.gd": [
-   "9"
+   "10"
   ],
   "motor_oposicion.gd": [
    "1000"
+  ],
+  "motor_ley_presupuestos.gd": [
+   "86400",
+   "365.25",
+   "86400.0"
+  ],
+  "informe_economia.gd": [
+   "1000.0"
   ]
  }
 }

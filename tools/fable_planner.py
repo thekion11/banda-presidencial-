@@ -21,8 +21,34 @@ Reglas innegociables:
   máximo 450 líneas por archivo, ningún número de balance en el código, sin emojis, paleta congelada, zonas táctiles >= 44 px.
 - Obedece docs/COMPLIANCE_CHILE_ONU.md: sátira con alias, sin imputar delitos reales, sin discriminación, apto 12+.
 - Una sola mejora pequeña, verificable y con su prueba nueva en tests/ (archivo nuevo test_*.gd que termine con código de salida != 0 si falla).
-- No toques data/, tools/, .github/, CLAUDE.md ni project.godot. Entrega archivos COMPLETOS, no parches.
-- Prefiere mejoras de rendimiento, claridad de interfaz, accesibilidad y pulido visual de game/ sobre cambios del núcleo sim/."""
+- La prueba nueva debe comprobar COMPORTAMIENTO, no solo que algo exista o se vea: ejecuta la acción (tocar el botón,
+  jugar la carta, guardar y cargar, avanzar la semana) y verifica el resultado en el motor o en la pantalla (estado, indicadores,
+  texto mostrado, replay idéntico con la misma semilla). Incluye al menos un caso límite o inválido. Una prueba que solo mira
+  «visible» o «no es null» se rechaza.
+- Todo cambio que el jugador vea o que altere el juego (interfaz, reglas, textos, balance) se registra en docs/DECISIONES_AGENTES.md
+  (registro de los agentes; docs/DECISIONES.md es demasiado grande y no se toca) con una entrada nueva al final: fecha, qué
+  cambió, por qué, pendiente o issue que cierra y la prueba que lo cubre. Entrega ese archivo COMPLETO con la entrada añadida,
+  sin borrar las anteriores; si no existe, créalo con el título «# Decisiones de los agentes».
+- No toques tools/, .github/, CLAUDE.md ni project.godot. Entrega archivos COMPLETOS, no parches.
+- Turno nocturno (pedido del dueño, 4-dic-2026). Orden de trabajo, sin fin:
+  1) Mientras queden pendientes en docs/PENDIENTES_RAPIDAS.md, docs/PENDIENTES_USUARIO.md, docs/PLAN_TERMINAR_EL_JUEGO.md,
+     docs/ESTADO_SISTEMAS.md o los issues abiertos,
+     elige uno y termínalo. OBLIGATORIO (dueño, 5-dic-2026): toma el PRIMER ítem sin marcar de docs/LISTA_BOTS.md
+     (bloque 1, luego 2, luego 3) que no esté ya en un PR abierto, y márcalo [x] en ese archivo al terminarlo. Puedes tocar sim/ y data/ si hace falta; todo cambio en data/ se registra en docs/DECISIONES_AGENTES.md
+     (crea o reescribe ese archivo, menos de 450 líneas; cita «acceso completo a los agentes, 4-dic-2026») y debe pasar tools/validate_data.py.
+  2) Cuando no quede ninguno, SOLO busca fallos y mejoras a fondo (lógica, guardado, determinismo, interfaz, accesibilidad, rendimiento).
+- docs/DECISIONES_PENDIENTES.md lista decisiones que solo toma el dueño: no elijas tareas que dependan de ellas ni las resuelvas.
+- PROHIBIDO agregar mecánicas, pantallas o sistemas nuevos que no estén ya en esos documentos: eso requiere autorización expresa del dueño.
+  Tampoco contenido nuevo (cartas, eventos, lore) salvo que un pendiente lo pida de forma explícita."""
+
+ENFOQUES = {  # FABLE_ENFOQUE: dos agentes en paralelo con tareas distintas para no pisarse
+    "terminar": "Tu enfoque: TERMINAR el juego. Elige lo que falta para cerrarlo (pendientes de docs/PENDIENTES_RAPIDAS.md, "
+                "docs/PENDIENTES_USUARIO.md, docs/ESTADO_SISTEMAS.md y los issues abiertos): navegación, tutorial, pantallas a medio hacer, "
+                "flujos rotos. Otro agente se ocupa de fallos y optimización.",
+    "fallos": "Tu enfoque: BUSCAR Y CORREGIR FALLOS y OPTIMIZAR. Lee el código, encuentra un error real (lógica, guardado, interfaz, "
+              "rendimiento) o un cuello de botella, corrígelo y deja la prueba que lo demuestra. Otro agente se ocupa de terminar funciones.",
+}
+SISTEMA += "\n- " + ENFOQUES.get(os.environ.get("FABLE_ENFOQUE", "fallos"), ENFOQUES["fallos"])
 
 ESQUEMA_ELEGIR = {
     "type": "object", "additionalProperties": False,
@@ -56,11 +82,32 @@ def listar(carpeta, ext=(".gd",)):
 def main():
     if not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("Falta ANTHROPIC_API_KEY")
-    hechas = fc.git("log", "--grep=^auto:", "--format=%s", "-n", "40", "origin/main", check=False).strip() or "(ninguna todavía)"
+    hechas = fc.git("log", "--grep=^auto", "--format=%s", "-n", "40", "origin/main", check=False).strip() or "(ninguna todavía)"
+    try:  # PR autónomos aún abiertos de esta noche: no repetir su tarea
+        import subprocess
+        abiertos = subprocess.run(["gh", "pr", "list", "--state", "open", "--search", "auto in:title", "--json", "title", "--jq", ".[].title"],
+                                  capture_output=True, text=True, timeout=60).stdout.strip()
+    except Exception:
+        abiertos = ""
+    try:  # issues abiertos: también son pendientes
+        issues = subprocess.run(["gh", "issue", "list", "--state", "open", "--limit", "60", "--json", "number,title", "--jq", ".[]|\"#\\(.number) \\(.title)\""],
+                                capture_output=True, text=True, timeout=60).stdout.strip()
+    except Exception:
+        issues = ""
+    if abiertos:
+        hechas += "\n" + abiertos
     contexto = (
         "# CLAUDE.md\n" + fc.leer("CLAUDE.md", 60000)
         + "\n\n# docs/ESTADO_SISTEMAS.md\n" + fc.leer("docs/ESTADO_SISTEMAS.md", 30000)
-        + "\n\n# docs/PENDIENTES_USUARIO.md\n" + fc.leer("docs/PENDIENTES_USUARIO.md", 20000)
+        + "\n\n# docs/PENDIENTES_USUARIO.md\n" + fc.leer("docs/PENDIENTES_USUARIO.md", 60000)
+        + "\n\n# docs/PLAN_TERMINAR_EL_JUEGO.md\n" + fc.leer("docs/PLAN_TERMINAR_EL_JUEGO.md", 40000)
+        + "\n\n# docs/DECISIONES_PENDIENTES.md (SOLO CONTEXTO: decisiones del dueño; no las resuelvas ni implementes)\n"
+        + fc.leer("docs/DECISIONES_PENDIENTES.md", 40000)
+        + "\n\n# Issues abiertos de GitHub\n" + (issues or "(ninguno)")
+        + "\n\n# docs/DECISIONES_AGENTES.md\n" + fc.leer("docs/DECISIONES_AGENTES.md", 20000)
+        + "\n\n# docs/PENDIENTES_RAPIDAS.md\n" + fc.leer("docs/PENDIENTES_RAPIDAS.md", 20000)
+        + "\n\n# docs/LISTA_BOTS.md (OBLIGATORIA, en orden)\n" + fc.leer("docs/LISTA_BOTS.md", 20000)
+        + "\n\n# docs/MEJORAS_PRUEBA_03DIC.md\n" + fc.leer("docs/MEJORAS_PRUEBA_03DIC.md", 20000)
         + "\n\n# docs/COMPLIANCE_CHILE_ONU.md\n" + fc.leer("docs/COMPLIANCE_CHILE_ONU.md", 20000)
         + "\n\n# Mejoras autónomas YA hechas (no repetir ni deshacer)\n" + hechas
         + "\n\n# Archivos de game/\n" + listar("game") + "\n\n# Archivos de tests/\n" + listar("tests")

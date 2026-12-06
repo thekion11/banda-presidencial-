@@ -125,6 +125,17 @@
 - `en_espera(carta_id: String) -> bool` — true si la ley fue rechazada hace poco y todavía no puede volver a presentarse (ni por la agenda ni desde la mano).
 - `anular_carta(carta_id: String) -> void` — La ley no llegó a regir: deja de contar como ejecutada y se anula la consecuencia que programó al presentarse (si se presenta de nuevo, la programa otra vez).
 
+## `MotorAjustes` (`sim/motor_ajustes.gd`)
+
+- `cambios_restantes() -> int` — Cambios de carta que quedan esta semana.
+- `verificar_cambio(idx: int) -> Dictionary` — ¿Se puede cambiar la carta `idx` de la mano? {ok, costo} o {ok:false, razon}.
+- `cambiar_carta(idx: int) -> Dictionary` — Manda la carta `idx` de la mano al descarte y roba otra. {ok, sale, entra} o {ok:false, razon} sin cambiar nada.
+- `nivel_impuestos() -> int` — Nivel tributario actual: 0 = el de partida; positivo = impuestos más altos.
+- `semanas_para_tributaria() -> int` — Semanas que faltan para poder mover otra vez los impuestos (0 = ya se puede).
+- `verificar_impuestos(dir: int) -> Dictionary` — ¿Se pueden subir (dir = 1) o bajar (dir = -1) los impuestos ahora? {ok, costo, efectos} o {ok:false, razon}.
+- `mover_impuestos(dir: int) -> Dictionary` — Sube (1) o baja (-1) los impuestos un tramo: gasta movimientos y capital y aplica los efectos del tramo. {ok, nivel, efectos} o {ok:false, razon}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo ajustes.
+
 ## `MotorBalas` (`sim/motor_balas.gd`)
 
 - `definicion(id: String) -> Dictionary` — Definición de una bala del catálogo; {} si no existe.
@@ -194,6 +205,7 @@
 ## `MotorEconomia` (`sim/motor_economia.gd`)
 
 - `valor(id: String) -> float` — Valor actual de un indicador económico (ids en leyes.json › economia › indicadores).
+- `ajustar(deltas: Dictionary) -> void` — Empuje directo de una decisión de gobierno (p. ej. la Ley de Presupuestos): {id: delta}, dentro de los límites de cada indicador.
 - `choque_evento(evento_id: String) -> void` — Un evento con efecto económico (leyes.json › economia › eventos) mueve los indicadores una vez, al ocurrir.
 - `carta_jugada(categoria: String, escala: float = 1.0) -> void` — Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 - `amanecer() -> void` — Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
@@ -293,6 +305,17 @@
 - `resolver_tc(tipo_id: String, prob_exito_override: float = -1.0) -> Dictionary` — recurso: la oposición acude al TC. cae: el TC declara inconstitucional (el gobierno pierde).
 - `static fmt_cifra(n: float, unidad: String) -> String` — Formatea una cifra para los mensajes del corrector («12 mil km»).
 - `corregir(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary` — Nunca responde con un "no" seco: ofrece una versión viable o por tramos.
+
+## `MotorLeyPresupuestos` (`sim/motor_ley_presupuestos.gd`)
+
+- `ventana() -> Dictionary` — Plazo de la ley en la semana actual (solo lectura): {abierta, anio, primera_semana, semanas_restantes, presentada}. `anio` es el año de
+- `pendiente() -> bool` — true si el plazo está abierto y la ley de este año aún no se presenta.
+- `registro(anio: int) -> Dictionary` — Ley presentada ese año ({orientacion, aprobada, semana, meta, evaluada}) o {} si no hubo.
+- `opciones() -> Array[Dictionary]` — Las orientaciones en su orden, con sus efectos y la probabilidad de aprobación en cada cámara (para la interfaz).
+- `verificar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary` — ¿Se puede presentar ahora? {ok} o {ok:false, razon}. Retiros (empresas) y ajustes (subsidios) llegan con V3-06 y V3-12: hoy deben ir vacíos.
+- `presentar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary` — Presenta la ley con esa orientación: aplica sus efectos, la vota el Congreso y, si la rechaza, rige igual con costo de capital. Se registra
+- `amanecer() -> void` — Paso semanal (gobierno): al abrirse el plazo del año siguiente se revisa la meta de balance de cada ley aún no evaluada.
+- `evento() -> Dictionary` — Aviso de la semana de ingreso (una vez por año, si aún no se presenta), con el formato de los avisos sin decisión; si no toca, {}.
 
 ## `MotorMandato` (`sim/motor_mandato.gd`)
 
@@ -479,6 +502,13 @@
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 
 - `static de(e: EstadoSimulacion) -> Dictionary` — Diccionario resumen de un estado para informes y la interfaz.
+
+## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
+
+- `static a_musd(leyes: Dictionary, puntos: float) -> float` — Millones de dólares (ilustrativos) que representan `puntos` del índice fiscal.
+- `static a_pct_pib(leyes: Dictionary, puntos: float) -> float` — Porcentaje del PIB (ilustrativo) que representan `puntos` del índice fiscal.
+- `static rotulo(leyes: Dictionary) -> String` — Rótulo que acompaña a toda cifra traducida («cifra ilustrativa»).
+- `static texto(leyes: Dictionary, puntos: float) -> String` — «−3 de fiscal ≈ US$990 M (0,3 % del PIB; cifra ilustrativa)», con coma decimal y punto de miles, para la interfaz.
 
 ## `ValidarGuardado` (`sim/validar_guardado.gd`)
 

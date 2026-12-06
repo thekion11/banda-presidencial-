@@ -28,11 +28,18 @@ static func motivo(motor: MotorTurno, carta: Dictionary) -> String:
 			return "Se desbloquea con la meta «%s»" % String(meta.get("nombre", v))
 
 
-static func bloqueadas(motor: MotorTurno) -> Array[Dictionary]:
-	## Cartas del catálogo que hoy no están disponibles, con su motivo.
+static func bloqueadas(motor: MotorTurno, maximo: int = -1) -> Array[Dictionary]:
+	## Cartas del catálogo que hoy no están disponibles, con su motivo (las primeras `maximo`; -1 = todas).
+	## gabinete.disponible es la misma regla que bloqueo sin armar diccionarios: solo se redacta el motivo de las bloqueadas.
 	var res: Array[Dictionary] = []
+	motor.gabinete.abrir_contexto()
 	for c in motor.catalogo_cartas:
+		if maximo >= 0 and res.size() >= maximo:
+			break
+		if motor.gabinete.disponible(c) or motor.estado.cartas_ejecutadas.has(String(c["id"])):
+			continue
 		var mot := motivo(motor, c)
-		if mot != "" and not motor.estado.cartas_ejecutadas.has(String(c["id"])):
+		if mot != "":
 			res.append({"carta": c, "motivo": mot})
+	motor.gabinete.cerrar_contexto()
 	return res

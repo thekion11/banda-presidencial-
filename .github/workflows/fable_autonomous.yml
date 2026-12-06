@@ -1,23 +1,44 @@
 name: Fable 5.2 Autonomous Game Dev
 on:
-  # Programación apagada: requiere el secreto ANTHROPIC_API_KEY (API de pago). Para activarla, descomenta:
-  # schedule:
-  #   - cron: '0 6 * * *'
+  # Turno nocturno (pedido del dueño, 4-dic-2026): un ciclo por hora de 2:00 a 7:00 de Chile en verano (UTC-3) =
+  # 05:00-10:00 UTC; cada ciclo dura como máximo 55 min, así que todo termina antes de las 8:00. En invierno (UTC-4) corre una hora antes.
+  # El tope de gasto (USD 80/mes) se fija en la Console (Límites), no aquí. Requiere el secreto ANTHROPIC_API_KEY.
+  schedule:
+    - cron: '0 5-11 * * *'   # respaldo: el encadenado de abajo los mantiene trabajando sin pausa hasta las 9:00 de Chile
   workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
+  issues: read
+  actions: write   # para encadenar el siguiente ciclo
 
-concurrency:
-  group: fable-autonomous
-  cancel-in-progress: false
 
 jobs:
   autonomous-cycle:
+    # Dos agentes en paralelo (pedido del dueño, 4-dic-2026: «uno en opus medio y un segundo en sonnet»):
+    # opus termina lo que falta del juego; sonnet busca y corrige fallos y optimiza.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - agente: sonnet2
+            modelo: claude-sonnet-5-5
+            enfoque: terminar
+          - agente: sonnet
+            modelo: claude-sonnet-5-5
+            enfoque: fallos
+    concurrency:
+      group: fable-autonomous-${{ matrix.agente }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # la suite completa tarda ~25-30 min (ver ci.yml)
+    timeout-minutes: 55   # la suite completa tarda ~25-30 min (ver ci.yml); el último ciclo termina antes de las 8:00
     env:
+      FABLE_MODEL: ${{ matrix.modelo }}
+      FABLE_EFFORT: medium
+      FABLE_ENFOQUE: ${{ matrix.enfoque }}
+      FABLE_ALLOW_SIM: "1"    # acceso completo (dueño, 4-dic-2026): sim/ y data/; tools/, .github/ y CLAUDE.md siguen fuera
+      FABLE_ALLOW_DATA: "1"
       GODOT_VERSION: "4.7.2-stable"   # misma versión que ci.yml y project.godot
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -30,7 +51,8 @@ jobs:
             echo "::error title=Falta ANTHROPIC_API_KEY::Crea el secreto en Settings > Secrets and variables > Actions (ver docs/FABLE_AUTONOMO.md)"
             exit 1
           fi
-          n=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[]|select(.head.ref|startswith("fable/auto-"))]|length')
+          n=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" --jq '[.[]|select(.head.ref|startswith("fable/auto-${{ matrix.agente }}-"))]|length')
+          n=0   # sin tope de PR abiertos (dueño, 4-dic-2026: «sin limites de pr»)
           echo "abiertos=$n" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v4
@@ -82,7 +104,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: registros-fable
+          name: registros-fable-${{ matrix.agente }}
           path: |
             /tmp/*.log
             ${{ runner.temp }}/fable_resumen.json
@@ -91,17 +113,17 @@ jobs:
       - name: 6. Publicar en rama propia y abrir PR en borrador
         if: steps.guardia.outputs.abiertos == '0' && steps.auditor.outputs.rc == '0'
         run: |
-          rama="fable/auto-${{ github.run_id }}"
+          rama="fable/auto-${{ matrix.agente }}-${{ github.run_id }}"
           titulo=$(python3 -c "import json;print(json.load(open('${RUNNER_TEMP}/fable_resumen.json'))['titulo'])")
           cuerpo=$(python3 -c "import json;d=json.load(open('${RUNNER_TEMP}/fable_resumen.json'));print(d['resumen'])")
-          git config user.name "Fable-5.2-Bot"
+          git config user.name "Agente-${{ matrix.agente }}"
           git config user.email "fable-bot@users.noreply.github.com"
           git checkout -b "$rama"
-          git add -A -- game tests docs sim
+          git add -A -- game tests docs sim data
           git diff --cached --quiet && { echo "Nada que publicar"; exit 0; }
           git commit -m "auto: $titulo"
           git push origin "$rama"
-          if url=$(gh pr create --draft --base main --head "$rama" --title "auto: $titulo" \
+          if url=$(gh pr create --draft --base main --head "$rama" --title "auto(${{ matrix.agente }}): $titulo" \
             --body "$cuerpo
 
           Verificado por el ecosistema autónomo: auditor legal/contenido + validadores + todas las pruebas de Godot."); then
@@ -124,3 +146,22 @@ jobs:
             echo "- Auditor (0 aprobado, 1 rechazado, 2 sin cambios): ${{ steps.auditor.outputs.rc }}"
             echo "- Estado del job: ${{ job.status }}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  encadenar:
+    # Sin pausas (dueño, 4-dic-2026: «que funcionen sin parar hasta las 9»): al terminar ambos agentes, si aún no son las 8:00 de Chile
+    # (11:00 UTC en verano), lanza el siguiente ciclo al instante. El último ciclo dura como máximo 55 min y termina antes de las 9:00.
+    needs: autonomous-cycle
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Lanzar el siguiente ciclo si queda tiempo
+        run: |
+          h=$(date -u +%H)
+          if [ "$h" -ge 5 ] && [ "$h" -lt 11 ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/fable_autonomous.yml/dispatches" -f ref=main
+            echo "Siguiente ciclo lanzado ($h UTC)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Fuera del horario nocturno ($h UTC): no se encadena" >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -66,6 +66,11 @@ func _empujar(deltas: Dictionary, escala: float = 1.0) -> void:
 		v[id] = clampf(float(v[id]) + float(deltas[id]) * escala, _min[i], _max[i])
 
 
+func ajustar(deltas: Dictionary) -> void:
+	## Empuje directo de una decisión de gobierno (p. ej. la Ley de Presupuestos): {id: delta}, dentro de los límites de cada indicador.
+	_empujar(deltas)
+
+
 func choque_evento(evento_id: String) -> void:
 	## Un evento con efecto económico (leyes.json › economia › eventos) mueve los indicadores una vez, al ocurrir.
 	var c: Dictionary = _cfg()["eventos"]

@@ -66,5 +66,8 @@ static func ampliar(eco: MotorEconomia, cfg: Dictionary, base: Dictionary) -> Di
 				"cifras": {"valor": [x, int(d["decimales"])], "min": [float(p["min"]), int(d["decimales"])], "max": [float(p["max"]), int(d["decimales"])]}})
 	resumen.append({"tema": "politica", "titulo": String(res["politica"]["titulo"]), "estado": trayectoria, "plantilla": "%s %s" % [String(res["politica"]["decision"][String(base["tasa"]["decision"])]), String(res["politica"]["trayectoria"][trayectoria])],
 			"cifras": {"valor": [hoy, int(dt["decimales"])], "fin": [fin, int(dt["decimales"])]}})
+	var fis := eco.m.estado.ind("fiscal")  # finanzas públicas en la unidad fiscal de los sistemas v3 (leyes.json › unidad_fiscal)
+	resumen.append({"tema": "fiscal", "titulo": String(res["fiscal"]["titulo"]), "estado": "en", "plantilla": String(res["fiscal"]["texto"]),
+			"cifras": {"valor": [fis, 0], "musd": [UnidadFiscal.a_musd(eco.m.catalogo_leyes, fis) / 1000.0, 1], "pct": [UnidadFiscal.a_pct_pib(eco.m.catalogo_leyes, fis), 1]}})
 	return {"resumen": resumen, "tabla": tabla, "horizontes": r["horizontes_semanas"], "corredor": corredor, "trayectoria": trayectoria, "escenarios": escenarios,
 			"riesgos": {"sesgo": sesgo, "texto": String(rg["textos"][sesgo])}}

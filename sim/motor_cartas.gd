@@ -155,6 +155,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		return {"ok": false, "razon": "ya_ejecutada"}
 	if _m.estado.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
 		return {"ok": false, "razon": "en_espera_tras_rechazo"}
+	var fiscal_antes := _m.estado.ind("fiscal")
 	_m.estado.registrar_entrada("jugar", {"idx": idx, "ministro": ministro_id, "region": region_id, "delegada": delegada})
 	_m.estado.pa_actual -= costo
 	_m.estado.delegadas_turno += 1 if delegada else 0
@@ -167,7 +168,10 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada)
 	_m.coalicion.carta_jugada(carta)
 	if bool(_m.catalogo_leyes["mano"]["continua"]):
-		_m.robar_mano(int(_m.catalogo_leyes["mano"]["tamano"]))  # mano continua: entra otra carta al instante
+		if _m.estado.ind("fiscal") < fiscal_antes:  # si bajó el fiscal, una carta con fiscal_min pudo quedar fuera de su ventana: vuelve al descarte
+			_m.mazo.refiltrar_mano()
+		else:
+			_m.robar_mano(int(_m.catalogo_leyes["mano"]["tamano"]))  # mano continua: entra otra carta al instante
 	_m.mazo.reposicion()
 	res["ok"] = true
 	res["costo"] = costo
@@ -268,12 +272,13 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 	for ef in carta["efectos"]:
 		if obra != null and ef["ind"] == "aprobacion":
 			continue  # la aprobación de una obra llega con la inauguración
-		_m.fx.aplicar_efecto(ef, escala * _m.oposicion.multiplicador(carta, ef), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
+		var mult := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0)) if ef["ind"] == "aprobacion" and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
+		_m.fx.aplicar_efecto(ef, escala * mult * _m.oposicion.multiplicador(carta, ef), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
 	if obra != null:
 		var final: Array = []
 		for ef in carta["efectos"]:
 			if ef["ind"] == "aprobacion":
-				var fin := {"ind": "aprobacion", "delta": float(ef["delta"]) * escala}
+				var fin := {"ind": "aprobacion", "delta": float(ef["delta"]) * escala * (float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0)) if float(ef["delta"]) > 0.0 else 1.0)}
 				if ef.has("alcance"):
 					fin["alcance"] = ef["alcance"]  # la obra conserva el alcance de su aprobación (solo si la carta lo declara)
 				final.append(fin)
@@ -310,7 +315,7 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 	_m.estado.registrar_entrada("aprobar_propuesta", {"prop": prop_id, "variante": variante_id, "region": region_id, "custom": custom, "nombres": nombres})
 	_m.estado.pa_actual -= costo
 	var ratio := clampf(float(prop["capacidad_musd"]) / float(variante["costo_musd"]), float(_m.catalogo_leyes["dinamica"]["ratio_obra_min"]), 1.0)
-	var region := region_id if region_id != "" else String(prop.get("region", ""))
+	var region := String(prop.get("region", "")) if String(prop.get("region", "")) != "" else region_id  # la región propia de la propuesta manda sobre la seleccionada en el mapa (prueba 03-dic, punto 2)
 	var final: Array = []
 	for ef in variante["efectos"]:
 		if ef["ind"] == "aprobacion":

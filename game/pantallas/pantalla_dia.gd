@@ -34,7 +34,6 @@ var _cola_eventos: Array[Dictionary] = []
 var reabrir: bool = false  # el día se rearmó por un cambio de formato: no repite los eventos ya vistos
 var _panel_actual := "mapa"  # pestaña abierta: se reconstruye al terminar la semana para no mostrar datos viejos
 
-
 var _horizontal := false  # el formato (Disposicion) y el alto con los que se armó el día: Main lo rearma si cambian
 var _baja := false
 
@@ -72,19 +71,20 @@ func _ready() -> void:
 		_cola_eventos = motor.ultimos_eventos.duplicate()
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
-	_siguiente_evento()
 	if Tutorial.debe_mostrar() and motor.estado.etapa == "campana" and motor.estado.turno_actual == 1:
 		var tut := Tutorial.new()
 		tut.leyes = motor.catalogo_leyes
 		tut.objetivos = [_mano, _r["pa"], _btn_deleg, _nav, _nav, _btn_jugar]
-		_capa.add_child(tut)
+		_capa.add_child(tut); tut.cerrado.connect(_siguiente_evento)  # los eventos esperan al tutorial (prueba 03-dic, punto 3)
 	elif Tutorial.debe_mostrar("ayuda_gobierno") and motor.estado.etapa == "gobierno" and motor.estado.turno_actual == 1 and motor.estado.ciclo == 1:
 		var ayuda := Tutorial.new()  # primer día de gobierno: delegar, agenda legislativa y ahorro (una sola vez)
 		ayuda.pasos = Tutorial.PASOS_GOBIERNO
 		ayuda.clave = "ayuda_gobierno"
 		ayuda.leyes = motor.catalogo_leyes
 		ayuda.objetivos = [_btn_deleg, _nav, _r["pa"], _nav, _nav]
-		_capa.add_child(ayuda)
+		_capa.add_child(ayuda); ayuda.cerrado.connect(_siguiente_evento)
+	else:
+		_siguiente_evento()
 
 
 # ------------------------------------------------------------------ estado -> UI
@@ -127,7 +127,7 @@ func _refrescar() -> void:
 	_r["ev_cab"].text = "" if String(_r["ev_hora"].text).contains("SIN EVENTOS") else "· " + String(_r["ev_titulo"].text)  # tocarlo muestra el evento completo
 	_actualizar_region()
 	_pintar_mano()
-	_actualizar_botones()
+	_actualizar_botones(); TextoAvance.refrescar(_nav, motor)  # el botón central de Nación dice los movimientos sin usar del motor
 
 
 func _actualizar_region() -> void:
@@ -355,12 +355,13 @@ func retomar_decisiones() -> void:
 
 
 func _poner_nav(nacion: bool, activo: String = "mapa") -> void:
-	var nuevo := Barras.nav(_abrir_panel, nacion, "Día %d" % (motor.estado.dia_actual + motor.estado.dias_por_turno), func() -> void:
+	var nuevo := Barras.nav(_abrir_panel, nacion, TextoAvance.texto(motor), func() -> void:
 		_abrir_panel("mapa")
 		_terminar_turno(), "Coalición" if motor.estado.etapa == "oposicion" else "Gabinete", activo)
-	_raiz.add_child(nuevo)
-	_raiz.move_child(nuevo, _nav.get_index())
+	var i := _nav.get_index()
+	_raiz.remove_child(_nav)  # se saca antes de poner la nueva: con las dos a la vez el mapa se encogía un cuadro y repintaba su capa base
 	_nav.queue_free()
+	_raiz.add_child(nuevo); _raiz.move_child(nuevo, i)
 	_nav = nuevo
 
 
@@ -399,7 +400,7 @@ func _abrir_panel(cual: String) -> void:
 					_avisar(msg)
 					accion_hecha.emit()
 					_refrescar()
-					_abrir_panel("congreso"), String(motor.estado.mano[_sel]["id"]) if _mano_tocada and _sel < motor.estado.mano.size() else "")
+					_abrir_panel("congreso"), String(motor.estado.mano[_sel]["id"]) if _mano_tocada and _sel < motor.estado.mano.size() else "", func(cid: String) -> void: AccionesRapidas.ir_a_promesa(self, cid))
 		_:
 			contenido = PanelGestion.crear(motor, _avisar, func() -> void:
 					accion_hecha.emit()
@@ -437,11 +438,11 @@ func _abrir_cartera() -> void:
 
 
 func _abrir_hito(obra: Dictionary) -> void:
-	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], func() -> void: pass, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", "")))))
+	_capa.add_child(PantallaHito.crear(obra, datos["leyes"]["fases_obra"], _refrescar, _abrir_urbano, motor.estado.lineas_jugador, motor.obras.ajuste_gobernador(motor.estado, String(obra.get("region", "")))))
 
 
 func _abrir_urbano() -> void:
-	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), func() -> void: pass, _abrir_hito))
+	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), _refrescar, _abrir_hito))  # al volver se repinta la cabecera y la mano
 
 
 func _abrir_baul() -> void:

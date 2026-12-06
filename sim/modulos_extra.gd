@@ -7,6 +7,8 @@ var campana: MotorCampana
 var mundo: MotorMundo
 var diplomacia: MotorDiplomacia
 var instituciones: MotorInstituciones
+var ajustes: MotorAjustes
+var ley_presupuestos: MotorLeyPresupuestos  # Ley de Presupuestos anual (sistemas v3, G)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -14,6 +16,8 @@ func _init(p_motor: MotorTurno) -> void:
 	mundo = MotorMundo.new(p_motor)
 	diplomacia = MotorDiplomacia.new(p_motor)
 	instituciones = MotorInstituciones.new(p_motor)
+	ajustes = MotorAjustes.new(p_motor)
+	ley_presupuestos = MotorLeyPresupuestos.new(p_motor)
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -24,3 +28,5 @@ func reproducir(ent: Dictionary) -> void:
 		diplomacia.reproducir(ent)
 	elif String(ent["modulo"]) == "inst":
 		instituciones.reproducir(ent)
+	elif String(ent["modulo"]) == "ajustes":
+		ajustes.reproducir(ent)
