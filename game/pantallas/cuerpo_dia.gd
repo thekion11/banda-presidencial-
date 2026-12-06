@@ -164,7 +164,7 @@ static func _accesos(d: PantallaDia) -> Control:
 	## «Transporte público» abre el mapa del Metro y «Mundo» abre Nación › Mundo, también en campaña.
 	var caja := VBoxContainer.new()
 	caja.name = "AccesosMapa"
-	caja.add_theme_constant_override("separation", 8)
+	caja.add_theme_constant_override("separation", 12)  # «separa un poco los botones» (dueño, dic-2026): antes 8
 	caja.position = Vector2(8, 8)
 	var b_tr := Barras.boton_redondo("train")
 	b_tr.name = "BotonTransporte"

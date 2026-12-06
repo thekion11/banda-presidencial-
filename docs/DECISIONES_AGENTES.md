@@ -50,3 +50,10 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 - Por qué: al volver de Transporte u Obra la cabecera y la mano deben reflejar el estado actual del motor, no el de antes de abrir.
 - Pendiente que cierra: #15, #9 y #41 de `docs/LISTA_BOTS.md` (bloque 1).
 - Prueba: `tests/test_cierre_refresca_dia.gd`. Cierra la obra con el botón de cerrar tras subir los movimientos del motor, y vuelve del mapa urbano tras quitar una carta de la mano, y verifica la pastilla, el texto de movimientos y la selección. Caso límite: abrir y cerrar sin cambios no altera nada. Complementa `tests/test_retorno_refresca.gd`.
+
+## 6-dic-2026 — Mapa sin banderitas, mapa más fino y botones más separados
+
+- Pedido del dueño (textual): «en el juego veo banderitas de chile por el mapa, sacalas, mejora la calidad visual» y «separa un poco los botones».
+- Qué cambió: `game/componentes/mapa_decor.gd` ya no dibuja las banderitas de Fiestas Patrias (se quitan `BANDERAS`, `AZUL_BANDERA` y `_bandera`); Navidad (luces) y Año Nuevo (fuegos) se mantienen. El feriado se sigue detectando (`Feriados.fiesta_semana`) y el evento de Fiestas Patrias no cambia. `game/componentes/mapa_chile.gd`: al pintar la caché de la capa base (una vez por cambio, sin costo por cuadro) los contornos van suavizados a 1 px, la sombra de las regiones va en dos capas (más suave) y los nombres de ciudades llevan halo oscuro para leerse nítidos; en vivo (golpe de cámara) se dibuja como antes, sin suavizado, por rendimiento. Paleta congelada intacta (solo colores ya existentes).
+- Botones: accesos del mapa (Transporte/Mundo) 8 → 12 px; selector de Nación (Chile/Continente/Redes/Mundo) 8 → 12 px, y 10 px cuando hay cinco botones (campaña) para que «Continente» no se corte; barra inferior (Mapa/Comité/Congreso/Gestión) 4 → 8 px. Alturas táctiles sin cambio (≥ 48 px).
+- Pruebas: `tests/test_feriados_mapa.gd` comprueba que la capa decorada ya no tiene código ni datos de banderas.

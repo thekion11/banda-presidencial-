@@ -175,6 +175,7 @@ func _draw() -> void:
 
 
 func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
+	var fino := ci != self  # pintado a la caché (UrbanoCache): calidad alta sin costo por cuadro
 	ci.draw_set_transform_matrix(base)
 	var fondo := PackedColorArray([Color("#0E2B45"), Color("#0E2B45"), Color("#0A1E31"), Color("#0A1E31")])
 	ci.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(size.x, 0), size, Vector2(0, size.y)]), fondo)
@@ -205,8 +206,11 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 			col = col.lerp(Tema.CREMA, 0.55 * _destello)
 		if _mallas.has(id):
 			var h := size.y - 16.0
-			ci.draw_set_transform_matrix(base * cam * Transform2D(0.0, Vector2(h * estirar_x, h), 0.0, _transformar(Vector2.ZERO) + Vector2(5.0, 6.0)))
-			ci.draw_mesh(_mallas[id], null, Transform2D.IDENTITY, Color(0, 0, 0, 0.38))
+			if fino:  # sombra en dos capas (lejana y tenue, cercana y más oscura): borde más suave que una sola sombra dura
+				ci.draw_set_transform_matrix(base * cam * Transform2D(0.0, Vector2(h * estirar_x, h), 0.0, _transformar(Vector2.ZERO) + Vector2(7.0, 8.5)))
+				ci.draw_mesh(_mallas[id], null, Transform2D.IDENTITY, Color(0, 0, 0, 0.16))
+			ci.draw_set_transform_matrix(base * cam * Transform2D(0.0, Vector2(h * estirar_x, h), 0.0, _transformar(Vector2.ZERO) + (Vector2(3.5, 4.0) if fino else Vector2(5.0, 6.0))))
+			ci.draw_mesh(_mallas[id], null, Transform2D.IDENTITY, Color(0, 0, 0, 0.30 if fino else 0.38))
 			var origen := _transformar(Vector2.ZERO)
 			ci.draw_set_transform_matrix(base * cam * Transform2D(0.0, Vector2(h * estirar_x, h), 0.0, origen))
 			ci.draw_mesh(_mallas[id], null, Transform2D.IDENTITY, col)
@@ -218,7 +222,8 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 		if id != seleccion:
 			for pts in _contornos(id):
 				bordes.append_array(_segmentos(pts))
-	ci.draw_multiline(bordes, Color(1, 0.97, 0.9, 0.5), 0.9, false)  # sin suavizado: con suavizado la CPU de render se triplicaba (tests/medir_transiciones.gd)
+	# suavizado solo al pintar la caché (una vez por cambio): en vivo (golpe de cámara) sigue sin suavizado, que triplicaba la CPU de render
+	ci.draw_multiline(bordes, Color(1, 0.97, 0.9, 0.5), 1.0 if fino else 0.9, fino)
 	for pts in (_contornos(seleccion) if _piezas.has(seleccion) else []):
 		ci.draw_polyline(pts, Tema.ORO, 2.5, true)
 	var cerros := PackedVector2Array()  # Cordillera: todos los cerros en un solo arreglo de triángulos (antes 3 llamadas por cerro)
@@ -244,6 +249,8 @@ func _pintar_base(ci: CanvasItem, base: Transform2D, cam: Transform2D) -> void:
 		ci.draw_circle(pc, 2.0, Tema.OCEANO)
 		var nombre := String(c["nombre"])
 		var ancho_txt := fuente.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		if fino:  # halo oscuro: el nombre se lee nítido sobre cualquier color de región
+			ci.draw_string_outline(fuente, Vector2(pc.x - 8.0 - ancho_txt, pc.y + 3.5), nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, 3, Color(Tema.OCEANO, 0.85))
 		ci.draw_string(fuente, Vector2(pc.x - 8.0 - ancho_txt, pc.y + 3.5), nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO)
 
 
