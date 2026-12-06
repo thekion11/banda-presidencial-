@@ -61,7 +61,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var caja := VBoxContainer.new()
 	caja.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 12)  # «separa un poco los botones» (dueño, dic-2026): antes 8
+	fila.add_theme_constant_override("separation", 8)  # ya al límite de 390 px: más separación saca «Mundo» de la pantalla (test_tactil)
 	var b_chile := Tema.boton("Chile", Tema.ORO, Tema.TINTA, 13, ALTO_FILA)
 	var b_cont := Tema.boton("Continente", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
 	var b_redes := Tema.boton("Redes", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
@@ -75,7 +75,6 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	if b_camp.visible:  # cinco botones en 390 px: letra un punto menor para que «Continente» no se corte
 		for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 			b.add_theme_font_size_override("font_size", 12)
-		fila.add_theme_constant_override("separation", 10)  # cinco botones: 10 px para que «Continente» no se corte
 	for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		fila.add_child(b)
