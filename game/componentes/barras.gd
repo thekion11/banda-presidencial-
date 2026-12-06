@@ -263,6 +263,7 @@ static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "
 	## La pestaña abierta va en oro con un filo arriba (dirección visual v4).
 	var fila := HBoxContainer.new()
 	fila.custom_minimum_size = Vector2(0, 58)
+	fila.add_theme_constant_override("separation", 8)  # «separa un poco los botones» (dueño, dic-2026): antes 4 (tema)
 	var items: Array = [["Mapa", "mapa", "map"], ["Comité", "comite", "bars"], ["Congreso", "congreso", "building"], [etq_gestion, "gabinete", "people"]]
 	if nacion:
 		items = [["Cartas", "mapa", "card"], ["Comité", "comite", "bars"], ["", "", ""], ["Congreso", "congreso", "building"], [etq_gestion, "gabinete", "people"]]

@@ -57,6 +57,10 @@ func _correr() -> void:
 		_check(mapa._decor != null, "el mapa tiene capa decorada")
 		if mapa._decor != null:
 			_check((mapa._decor as MapaDecor).fiesta == f, "la capa decorada recibe «%s»" % f)
+	# sin banderitas de Chile en el mapa (pedido del dueño, dic-2026): la capa decorada ya no tiene código de banderas
+	_check(not MapaDecor.new().has_method("_bandera"), "la capa decorada no dibuja banderas")
+	var fuente_decor := FileAccess.get_file_as_string("res://game/componentes/mapa_decor.gd")
+	_check(not fuente_decor.contains("BANDERAS") and not fuente_decor.contains("_bandera("), "sin datos de banderas en mapa_decor.gd")
 	Movimiento.forzado = 0
 	mapa.poner_fiesta("patrias")
 	await process_frame

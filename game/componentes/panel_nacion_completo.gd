@@ -61,7 +61,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var caja := VBoxContainer.new()
 	caja.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 8)
+	fila.add_theme_constant_override("separation", 8)  # ya al límite de 390 px: más separación saca «Mundo» de la pantalla (test_tactil)
 	var b_chile := Tema.boton("Chile", Tema.ORO, Tema.TINTA, 13, ALTO_FILA)
 	var b_cont := Tema.boton("Continente", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
 	var b_redes := Tema.boton("Redes", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)

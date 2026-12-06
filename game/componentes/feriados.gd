@@ -1,7 +1,7 @@
 class_name Feriados
 extends RefCounted
-## Fiestas que se ven en el mapa vivo (issue #112; docs/MEJORAS_PRUEBA_03DIC.md ítems 12 y 131): banderas en Fiestas
-## Patrias (18 y 19 de septiembre: Independencia Nacional y Glorias del Ejército), luces en Navidad (25 de diciembre) y
+## Fiestas que se ven en el mapa vivo (issue #112; docs/MEJORAS_PRUEBA_03DIC.md ítems 12 y 131): Fiestas Patrias
+## (18 y 19 de septiembre) se reconocen pero no dibujan banderas en el mapa (pedido del dueño, dic-2026); luces en Navidad (25 de diciembre) y
 ## fuegos de Año Nuevo en Valparaíso (31 de diciembre y 1 de enero). Son feriados de fecha fija (Código del Trabajo y
 ## leyes de feriados; calendario oficial en https://www.feriados.cl y BCN). Solo presentación: no cambia la simulación.
 ## Los feriados que se trasladan (San Pedro y San Pablo, Encuentro de Dos Mundos, Iglesias Evangélicas, Pueblos
