@@ -102,6 +102,15 @@ func _correr() -> void:
 				_check(fi != null, "se abre la ficha")
 				if fi != null:
 					_auditar(fi, "ficha %d" % caso[0], int(caso[0]))
+					var pot := fi.find_child("Accion_potenciar_", true, false) as Button
+					_check(pot != null and fi.find_child("Accion_retiro_100", true, false) != null, "la ficha de Codelco trae Potenciar, Expandir, Modernizar y la gestión (P07-11)")
+					if pot != null:
+						pot.pressed.emit()  # en campaña se rechaza: la ficha se rehace con la razón y no cambia el estado
+						await _cuadros(3)
+						fi = pe.find_child("FichaEmpresa", true, false) as Control
+						_check(fi != null and fi.find_child("AvisoEmpresa", true, false) != null, "la acción rechazada muestra su razón")
+						if fi == null:
+							fi = Control.new()
 					main.atras()
 					await _cuadros(2)
 					_check(not is_instance_valid(fi) or fi.is_queued_for_deletion(), "Atrás cierra la ficha")

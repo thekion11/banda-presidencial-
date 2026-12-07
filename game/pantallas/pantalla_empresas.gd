@@ -4,7 +4,8 @@ extends RefCounted
 ## Resumen del conjunto arriba, filtro (todas, control total, control parcial) y una fila por empresa con sector, % estatal,
 ## resultado del año en puntos fiscales y en US$ M (cifra ilustrativa, data/leyes.json › unidad_fiscal) y semáforo.
 ## «Ficha» abre el detalle: ministerio, dotación, precio ligado (cobre, petróleo) con su efecto de hoy y fuente.
-## Todo sale de motor.mod.empresas (sim/motor_empresas.gd); no cambia el estado. Las acciones llegan en V3-06 a V3-09.
+## Todo sale de motor.mod.empresas (sim/motor_empresas.gd). En las de control total, la ficha trae la gestión (V3-06..V3-08, P07-11):
+## Potenciar, Expandir y Modernizar, retiro de utilidades, tarifa, dotación y gerente; cada botón llama a MotorEmpresas.actuar.
 
 const FILTROS := [["todas", "Todas"], ["total", "Control total"], ["parcial", "Parcial"]]
 const SECTORES := {"agricultura": "Agricultura", "comercio": "Comercio", "defensa": "Defensa", "energia": "Energía", "finanzas": "Finanzas",
@@ -145,8 +146,8 @@ static func texto_precio(motor: MotorTurno, e: Dictionary) -> String:
 	return "Ligada al precio de %s: hoy %s %d %% sobre su resultado base." % [nombre, "+" if f > 1.0 else "−", roundi(absf(f - 1.0) * 100.0)]
 
 
-static func ficha(motor: MotorTurno, e: Dictionary) -> Control:
-	## Ficha de solo lectura de una empresa (Volver o Atrás la cierran).
+static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Control:
+	## Ficha de una empresa (Volver o Atrás la cierran); con control total, también su gestión. `aviso`: resultado de la última acción.
 	var velo := ColorRect.new()
 	velo.name = "FichaEmpresa"
 	velo.color = Tema.OCEANO
@@ -198,5 +199,53 @@ static func ficha(motor: MotorTurno, e: Dictionary) -> Control:
 		caja.add_child(Tema.etiqueta(String(f[0]).to_upper(), 10, Tema.ORO, false, 700))
 		caja.add_child(Tema.etiqueta(String(f[1]), 13, Tema.TEXTO))
 		cuerpo.add_child(caja)
-	cuerpo.add_child(Tema.etiqueta("Cifras ilustrativas (1 punto fiscal ≈ US$%s M). Pronto: retiro de utilidades, mejoras, personal y servicios." % Tema.miles(roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, 1.0))), 10, Tema.TEXTO_SUAVE))
+	if String(e["control"]) == "total" and not motor.catalogo_leyes.get("empresas_estado", {}).get("acciones", {}).is_empty():
+		_gestion(motor, e, cuerpo, velo, aviso)
+	cuerpo.add_child(Tema.etiqueta("Cifras ilustrativas (1 punto fiscal ≈ US$%s M)." % Tema.miles(roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, 1.0))), 10, Tema.TEXTO_SUAVE))
 	return velo
+
+
+static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, velo: Control, aviso: String) -> void:
+	## Botones de gestión (una decisión por empresa por semana). Al actuar se rehace la ficha con el resultado o la razón del rechazo.
+	var me: MotorEmpresas = motor.mod.empresas
+	var id := String(e["id"])
+	var s := me.estado_de(id)
+	var a: Dictionary = motor.catalogo_leyes["empresas_estado"]["acciones"]
+	cuerpo.add_child(Tema.etiqueta("GESTIÓN", 10, Tema.ORO, false, 700))
+	var est := "Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d/%d" % [roundi(float(s["retiro"]) * 100.0), int(s["tarifa"]),
+			roundi(float(s["dot"]) * 100.0), {"": "de partida", "tecnico": "técnico", "operador": "operador político"}.get(String(s["gerente"]), ""), int(s["exp"]), int(a["expandir"]["max"])]
+	if int(s["mod_lista"]) >= 0:
+		est += " · modernización lista en la semana %d" % int(s["mod_lista"])
+	cuerpo.add_child(Tema.etiqueta(est, 11, Tema.TEXTO_SUAVE))
+	if aviso != "":
+		var av := Tema.etiqueta(aviso, 12, Tema.TEXTO, false, 600)
+		av.name = "AvisoEmpresa"
+		cuerpo.add_child(av)
+	var grupos := [
+		["", [["potenciar", "", "Potenciar"], ["expandir", "", "Expandir"], ["modernizar", "", "Modernizar"]]],
+		["Retiro de utilidades al Fisco", a["retiros"].map(func(r: Variant) -> Array: return ["retiro", str(int(r)), "%d %%" % int(r)])],
+		["Tarifa del servicio", [["tarifa", "bajar", "Bajar"], ["tarifa", "subir", "Subir"]]],
+		["Dotación", [["dotacion", "menos", "Recortar"], ["dotacion", "mas", "Contratar"]]],
+		["Gerente general", [["nombrar", "tecnico", "Técnico"], ["nombrar", "operador", "Operador"]]],
+	]
+	for g in grupos:
+		if String(g[0]) != "":
+			cuerpo.add_child(Tema.etiqueta(String(g[0]), 11, Tema.TEXTO_SUAVE))
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 6)
+		for op in g[1]:
+			var b := Tema.boton(String(op[2]), Tema.PANEL, Tema.TEXTO, 12, 44)
+			b.name = "Accion_%s_%s" % [String(op[0]), String(op[1])]
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.pressed.connect(func() -> void:
+				var r: Dictionary = me.actuar(String(op[0]), id, String(op[1]))
+				var txt := String(r["texto"]) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
+				var padre := velo.get_parent()
+				if padre != null:
+					padre.remove_child(velo)  # fuera ya: la ficha nueva conserva el nombre «FichaEmpresa»
+					padre.add_child(ficha(motor, e, txt))
+				velo.queue_free())
+			fila.add_child(b)
+		cuerpo.add_child(fila)
+	cuerpo.add_child(Tema.etiqueta("Potenciar cuesta %s; Expandir %s y da aprobación; Modernizar %s y rinde en %d semanas. Retirar más da caja hoy y quita inversión; recortar personal puede traer huelga; un operador da capital pero rinde menos y arriesga escándalos." % [
+			usd(motor, -float(a["potenciar"]["costo_fiscal"])), usd(motor, -float(a["expandir"]["costo_fiscal"])), usd(motor, -float(a["modernizar"]["costo_fiscal"])), int(a["modernizar"]["semanas"])], 10, Tema.TEXTO_SUAVE))

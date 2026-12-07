@@ -255,10 +255,16 @@
 
 - `empresas() -> Array` — Lista del catálogo (vacía si no se cargó).
 - `factor(e: Dictionary) -> float` — Multiplicador del resultado por el precio ligado: 1 + elasticidad × (precio / media − 1); 1 si no está ligada a un precio del juego.
-- `resultado_anual(e: Dictionary) -> float` — Resultado anual de la empresa hoy, en puntos fiscales (base × factor del precio).
+- `resultado_anual(e: Dictionary) -> float` — Resultado anual de la empresa hoy, en puntos fiscales: base × factor del precio + |base| × (multiplicador de gestión − 1).
 - `desvio_semanal() -> float` — Suma de (resultado de hoy − base) / semanas del año de todas las empresas: lo que este motor agrega a la caja por semana.
 - `resumen() -> Dictionary` — Solo salida: {total_base, total_hoy, utilidad, deficit, n} del conjunto, en puntos fiscales al año.
 - `amanecer() -> void` — En gobierno, cada `cada_semanas` semanas suma a la caja el desvío de esas semanas (acotado a ± tope_periodo).
+- `estado_de(id: String) -> Dictionary` — Estado de gestión de una empresa (copia con valores por defecto si aún no hay acciones; no crea la clave).
+- `multiplicador(id: String) -> float` — 1 + capacidad ganada + efecto de la tarifa + efecto de la dotación + eficiencia del gerente (1 si no hubo acciones).
+- `buscar(id: String) -> Dictionary` — Registro del catálogo con ese id ({} si no existe).
+- `verificar(accion: String, id: String, b: String) -> Dictionary` — ¿Se puede hacer `accion` sobre la empresa `id` con parámetro `b`? {ok} o {ok:false, razon} (texto en razones.gd).
+- `actuar(accion: String, id: String, b: String = "") -> Dictionary` — Ejecuta una acción sobre una empresa y la registra en el guardado. {ok, texto} o {ok:false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo empresas.
 
 ## `MotorEquipo` (`sim/motor_equipo.gd`)
 

@@ -65,3 +65,5 @@ func reproducir(ent: Dictionary) -> void:
 		veto.reproducir(ent)
 	elif String(ent["modulo"]) == "consultas":
 		consultas.reproducir(ent)
+	elif String(ent["modulo"]) == "empresas":
+		empresas.reproducir(ent)
