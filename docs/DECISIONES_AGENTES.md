@@ -162,3 +162,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## Pendiente rápida 15: margen de la votación (7-dic-2026)
 - En la página de cada cámara, la línea «Requiere N votos de M» suma « · X votos de margen» (o « · justo en el umbral») cuando se aprueba, igual que ya decía « · faltaron X» al rechazarse (`OverlaysDia._pagina_votacion`). Prueba ampliada: `tests/test_claridad.gd`. Las pendientes 12 (la afiliación ya dice «Sin escaños propios al partir», desde `data/leyes.json › afiliacion`) y 14 (la línea «Requiere N votos de M» ya existía) se marcan como hechas.
+
+## Pendiente rápida 23: distintivos en Comité y Congreso (7-dic-2026)
+- `Barras.distintivos(nav, motor)` pone un número en oro sobre «Comité» (propuestas abiertas) y «Congreso» (proyectos propios de la agenda en trámite), solo en gobierno; se repinta al cambiar de pestaña y con la cabecera (`pantalla_dia.gd`). Prueba: `tests/test_distintivos.gd`. Se marcan como ya hechas la 16 (el tutorial ya dice «PASO N DE M») y la 24 (la agenda y la coalición ya tenían textos de vacío; Cartera no tiene listas vacías). Sin cambios en `data/`.
