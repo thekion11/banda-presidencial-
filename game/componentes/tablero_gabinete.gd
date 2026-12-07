@@ -224,10 +224,10 @@ class Candidato extends Button:
 		grilla.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var ahorro := int(ficha["reduccion_costo_pa"])
 		var afin := float(ficha["afinidad"])
-		grilla.add_child(_atributo("building", "Ejecución", "+%d %%" % roundi(float(ficha["bono_ejecucion"]) * 100.0), Tema.bien()))
-		grilla.add_child(_atributo("down", "Polémica", "%d %%" % roundi(float(ficha["riesgo_escandalo"]) * 100.0), FilasUI.ROJO_TEXTO))
+		grilla.add_child(_atributo("building", "Ejecución", "+" + Tema.pct_frac(float(ficha["bono_ejecucion"])), Tema.bien()))
+		grilla.add_child(_atributo("down", "Polémica", Tema.pct_frac(float(ficha["riesgo_escandalo"])), FilasUI.ROJO_TEXTO))
 		grilla.add_child(_atributo("bolt", "Ahorro " + String(AREAS.get(ficha["categoria_afin"], ficha["categoria_afin"])) if ahorro > 0 else "Ahorro", ("−%d" % ahorro) if ahorro > 0 else "—", Tema.bien() if ahorro > 0 else Tema.TEXTO_SUAVE))
-		grilla.add_child(_atributo("people", "Afinidad", "%d %%" % roundi(afin * 100.0), Tema.color_aprobacion(30.0 + afin * 30.0)))
+		grilla.add_child(_atributo("people", "Afinidad", Tema.pct_frac(afin), Tema.color_aprobacion(30.0 + afin * 30.0)))
 		v.add_child(grilla)
 		fila.add_child(v)
 		add_child(fila)

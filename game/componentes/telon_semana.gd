@@ -216,7 +216,7 @@ func _bloque_encuesta() -> Control:
 		partes.append("gobierno rival %s %%" % Tema.dec(float(rival)))
 	if not encuesta_previa.is_empty():
 		var d := intencion - float(encuesta_previa.get("intencion", intencion))
-		partes.append(("%+.1f" % d).replace(".", ",").replace("-", "−") + " desde la semana pasada")
+		partes.append(Tema.dec_signo(d) + " desde la semana pasada")
 	if not partes.is_empty():
 		v.add_child(Tema.etiqueta(" · ".join(partes), 12, Tema.TEXTO_SUAVE))
 	var debiles: Array[String] = []
