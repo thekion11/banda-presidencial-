@@ -22,7 +22,10 @@ static func iniciar(raiz: Node) -> void:
 
 static func sonar(nombre: String) -> void:
 	if Ajustes.sonido and _jugadores.has(nombre) and is_instance_valid(_jugadores[nombre]):
-		(_jugadores[nombre] as AudioStreamPlayer).play()
+		var p := _jugadores[nombre] as AudioStreamPlayer
+		if nombre == "toque":  # ítem 209: tono ±5 % para que el toque repetido no canse (solo presentación, fuera de la simulación)
+			p.pitch_scale = randf_range(0.95, 1.05)
+		p.play()
 
 
 static func vibrar(ms: int = 30) -> void:
