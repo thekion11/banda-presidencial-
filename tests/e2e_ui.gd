@@ -151,6 +151,8 @@ func _correr() -> void:
 	await _cuadros(3)
 	var filas: Array[String] = []
 	var nodos0 := 0
+	var base_pest := {}  # pestaña -> nodos la primera vez que se vio (desde la semana 3): la fuga se mide contra la misma pestaña
+	var pest_fin := ""
 	var t_max := 0.0
 	var t_suma := 0.0
 	var semanas := 0
@@ -183,14 +185,19 @@ func _correr() -> void:
 		t_max = maxf(t_max, ms)
 		t_suma += ms
 		var pest: String = main._pantalla._panel_actual if main._pantalla is PantallaDia else "-"
+		if semanas >= 3 and not base_pest.has(pest):
+			base_pest[pest] = nodos
+		pest_fin = pest
 		filas.append("CSV,%d,%s,%d,%s,%d,%.1f,%.0f" % [semanas, est.etapa, est.turno_actual, pest, nodos, mem, ms])
 	print("CSV,semana,etapa,turno,pestaña,nodos,memoria_estatica_MB,ms_semana")
 	for f in filas:
 		print(f)
 	var nodos_fin := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	if base_pest.has(pest_fin):
+		nodos0 = int(base_pest[pest_fin])  # misma pestaña abierta: un panel abierto no es fuga
 	print("Semanas jugadas por la interfaz: %d · etapa final: %s · transición del gabinete: %s" % [semanas, main.motor.estado.etapa, "sí" if transicion else "no"])
 	print("Tiempo por semana (con eventos y animaciones en headless): medio %.0f ms · máximo %.0f ms" % [t_suma / maxf(1.0, float(semanas)), t_max])
-	print("Nodos: semana 3 = %d · final = %d (%+d)" % [nodos0, nodos_fin, nodos_fin - nodos0])
+	print("Nodos: base (semana 3 o primera vez con la pestaña «%s») = %d · final = %d (%+d)" % [pest_fin, nodos0, nodos_fin, nodos_fin - nodos0])
 	print("Pantallas atendidas: ", _pantallas)
 	print("Pantallas auditadas (letra ×%s, alto %d): %d · problemas: %d" % [str(Ajustes.escala_prueba) if Ajustes.escala_prueba > 0.0 else "1", _alto, _auditadas.size(), _fallos.size()])
 	for f in _fallos:

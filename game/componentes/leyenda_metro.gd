@@ -83,9 +83,15 @@ func _ready() -> void:
 			futuras.append("%s %s (%s)" % [l["id"], "abierta" if UrbanoBase.abierta(l) else String(l["estado"]), String(l["apertura"])])
 	if not futuras.is_empty():
 		destino.add_child(Tema.etiqueta(" · ".join(futuras), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600))
-	for ln in UrbanoBase.propias:  # estado de cada línea creada por el jugador
-		var txt := "%s · %s · %s" % [ln["id"], String(ln["nombre"]), "operativa" if ln["estado"] == "operativa" else "en construcción"]
-		destino.add_child(Tema.etiqueta(txt, 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600))
+	var propias: Array[String] = []  # estado de las líneas creadas por el jugador, en una sola fila: con varias líneas y letra grande, una fila por línea empujaba la pantalla fuera del alto
+	for ln in UrbanoBase.propias:
+		propias.append("%s %s" % [ln["id"], "operativa" if ln["estado"] == "operativa" else "en construcción"])
+	if not propias.is_empty():
+		var et := Tema.etiqueta_corta("Tus líneas: " + " · ".join(propias), 10, Tema.TEXTO_SUAVE if oscuro else Tema.GRIS_CLARO, false, 600)
+		et.clip_text = true
+		et.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		et.custom_minimum_size = Vector2(10, 0)
+		destino.add_child(et)
 	_pintar()
 
 

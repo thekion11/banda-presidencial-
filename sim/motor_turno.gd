@@ -136,13 +136,12 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	var li := LunaDeMiel.intensidad(estado, catalogo_leyes)  # luna de miel: el impulso del inicio del gobierno se desvanece (leyes.json › luna_de_miel)
 	fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, estado.ind("aprobacion"), ancla, float(d["reversion_semanal"]), desg))
 	var lm := LunaDeMiel.ajustes(catalogo_leyes, li)
-	var rev := float(d["reversion_semanal"])
 	ancla += float(lm["ancla"])
 	LunaDeMiel.amanecer(estado, catalogo_leyes)
 	if regiones.pesos.is_empty():
-		fx.sumar_ind("aprobacion", (ancla - estado.ind("aprobacion")) * rev)
+		fx.sumar_ind("aprobacion", (ancla - estado.ind("aprobacion")) * float(d["reversion_semanal"]))
 	else:
-		regiones.revertir(estado, ancla, rev, float(d.get("sesgo_regional_persistente", 0.0)))
+		regiones.revertir(estado, ancla, float(d["reversion_semanal"]), float(d.get("sesgo_regional_persistente", 0.0)))
 	fx.delta_aprobacion(-desg * float(lm["desgaste"]), "")
 	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]), "recuperación fiscal de la semana")
 	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]))
@@ -153,6 +152,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]), "desgaste semanal del gobierno")
 	gabinete.amanecer()  # estilos y afinidad de los ministros (Fase C)
 	presupuesto.amanecer()  # presupuesto extra a ministerios: aceleran sus proyectos y a veces se desvían
+	mod.amanecer_gobierno()  # sintonía con partido y sector (P07-07) y logros (P07-02), después del piso y de la luna de miel
 	movimientos.fijar_movimientos()
 
 
