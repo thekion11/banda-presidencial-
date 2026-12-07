@@ -17,6 +17,7 @@ var _por_id: Dictionary = {}  # índice del catálogo (se arma una vez; evita re
 var _por_etapa: Dictionary = {}  # etapa -> {"prog": [...], "alea": [...]}, en el orden del catálogo
 var _decisiones_alea: Array[String] = []  # ids de eventos aleatorios con opciones
 var _con_actor: Array[Dictionary] = []  # eventos que mueven la relación con un actor
+var _con_ventana: Array[Dictionary] = []  # eventos que abren una ventana de oportunidad (PR-07)
 var _n_catalogo: int = -1
 
 
@@ -29,8 +30,11 @@ func _indice() -> void:
 	_por_etapa.clear()
 	_decisiones_alea.clear()
 	_con_actor.clear()
+	_con_ventana.clear()
 	for evt in _m.catalogo_eventos:
 		_por_id[String(evt["id"])] = evt
+		if evt.has("ventana"):
+			_con_ventana.append(evt)
 		if evt.has("actor"):
 			_con_actor.append(evt)
 		var et := String(evt.get("etapa", "gobierno"))
@@ -138,6 +142,8 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 			_m.estado.registrar_accion("consecuencia", {"origen": p["origen"]})
 		else:
 			_indice()
+			if String(p["tipo"]) == "plazo" and _resuelta(p):
+				continue  # cuenta regresiva desactivada: respondiste con una opción que resuelve la crisis
 			if _por_id.has(String(p["evento"])):
 				var evt: Dictionary = _por_id[String(p["evento"])]
 				_m.estado.decisiones.erase(String(evt["id"]))  # un seguimiento puede repetirse en otro periodo
@@ -176,6 +182,14 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	_m.economia.choque_evento(String(evt["id"]))
 	if evt.has("opciones") and (evt["opciones"] as Array).any(func(o: Dictionary) -> bool: return o.has("congreso")):
 		res["descripcion"] = "%s Con tu bancada y tus aliados, tu postura prospera con un %d %% de probabilidad." % [String(evt["descripcion"]), roundi(100.0 * prob_bloqueo())]
+	if evt.has("plazo"):  # crisis con cuenta regresiva (PR-07): si no la resuelves a tiempo, escala
+		var pz: Dictionary = evt["plazo"]
+		_m.estado.pendientes.append({"tipo": "plazo", "semana": semana_abs() + int(pz["semanas"]), "origen": String(evt["id"]), "evento": String(pz["evento"]), "resuelven": (pz["resuelven"] as Array).map(func(i: Variant) -> int: return int(i))})  # enteros: el JSON los trae como float
+		res["descripcion"] = "%s Cuenta regresiva: %d semanas para resolverla antes de que escale." % [String(res["descripcion"]), int(pz["semanas"])]
+		res["plazo"] = int(pz["semanas"])
+	if evt.has("ventana"):  # ventana de oportunidad (PR-07): por unas semanas, las cartas de un área rinden más
+		res["descripcion"] = "%s Ventana de oportunidad: %d semanas." % [String(res["descripcion"]), int(evt["ventana"]["semanas"])]
+		res["ventana"] = int(evt["ventana"]["semanas"])
 	if evt.has("escena"):
 		res["escena"] = evt["escena"]  # debate o entrevista de varias rondas: la interfaz muestra el avance
 	var aplicar := true
@@ -285,4 +299,63 @@ func relaciones_actores() -> Array[Dictionary]:
 	for id in suma.keys():
 		res.append({"id": id, "nombre": nombres[id], "relacion": clampf(float(cfg["base"]) + float(cfg["paso"]) * float(suma[id]), 0.0, 100.0)})
 	res.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["relacion"]) > float(y["relacion"]))
+	return res
+
+
+func _resuelta(p: Dictionary) -> bool:
+	## La crisis con cuenta regresiva quedó resuelta si se respondió con una de sus opciones que la resuelven (comparación entera:
+	## tras una instantánea los números vuelven del JSON como float).
+	var idx := int(m.estado.decisiones.get(String(p["origen"]), -1))
+	return (p["resuelven"] as Array).any(func(i: Variant) -> bool: return int(i) == idx)
+
+
+func cuentas_regresivas() -> Array[Dictionary]:
+	## Crisis con cuenta regresiva aún abiertas (PR-07): [{id, titulo, semanas}] con las semanas que faltan para que escalen.
+	var _m := m
+	_indice()
+	var res: Array[Dictionary] = []
+	var ahora := semana_abs()
+	for p in _m.estado.pendientes:
+		if String(p["tipo"]) != "plazo" or _resuelta(p):
+			continue
+		res.append({"id": String(p["origen"]), "titulo": String(_por_id.get(String(p["origen"]), {}).get("titulo", "")), "semanas": int(p["semana"]) - ahora})
+	return res
+
+
+func mult_ventana(categoria: String) -> float:
+	## Multiplicador de las cartas de una categoría por las ventanas de oportunidad abiertas (PR-07). Se deriva de lo ocurrido y
+	## de las decisiones (sin estado nuevo): la ventana dura `semanas` desde el evento y, si pide una opción, solo se abre con ella.
+	var _m := m
+	_indice()
+	var mult := 1.0
+	if _con_ventana.is_empty():
+		return mult
+	var ahora := semana_abs()
+	for evt in _con_ventana:
+		var v: Dictionary = evt["ventana"]
+		var id := String(evt["id"])
+		if String(v["categoria"]) != categoria or not _m.estado.eventos_ocurridos.has(id):
+			continue
+		if ahora - int(_m.estado.eventos_ocurridos[id]) >= int(v["semanas"]):
+			continue
+		if v.has("opcion") and int(_m.estado.decisiones.get(id, -1)) != int(v["opcion"]):
+			continue
+		mult *= float(v["factor"])
+	return mult
+
+
+func ventanas_abiertas() -> Array[Dictionary]:
+	## Ventanas de oportunidad abiertas (PR-07): [{id, titulo, categoria, factor, semanas}] con las semanas que les quedan.
+	var _m := m
+	_indice()
+	var res: Array[Dictionary] = []
+	var ahora := semana_abs()
+	for evt in _con_ventana:
+		var v: Dictionary = evt["ventana"]
+		var id := String(evt["id"])
+		if not _m.estado.eventos_ocurridos.has(id) or (v.has("opcion") and int(_m.estado.decisiones.get(id, -1)) != int(v["opcion"])):
+			continue
+		var quedan := int(v["semanas"]) - (ahora - int(_m.estado.eventos_ocurridos[id]))
+		if quedan > 0:
+			res.append({"id": id, "titulo": String(evt["titulo"]), "categoria": String(v["categoria"]), "factor": float(v["factor"]), "semanas": quedan})
 	return res

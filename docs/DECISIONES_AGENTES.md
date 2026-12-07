@@ -162,3 +162,7 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## Margen de la prueba de rendimiento (7-dic-2026)
 El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: main medía 0,97–1,01 ms y el CI fallaba por ruido. Dueño: «si sube el margen y sigue». El tope del peor caso (2,0 ms) no cambia.
+
+## PR-07 / PR-09 / PR-13: eventos con cuenta regresiva, cadenas, ventanas, sabor y cartas de oposición (7-dic-2026)
+- Rama `feat/propuestas-eventos`. Campos opcionales `plazo` y `ventana` en eventos (`sim/motor_eventos.gd`, sin estado nuevo en el guardado), 10 eventos, 8 cartas de oposición, sabor en las 97 cartas generales y 14 efectos a futuro por sector. Detalle y cita en `docs/DECISIONES.md` §DI.
+- PR-04/05 («máxima eficacia» cuesta capital) no se hizo: requiere una entrada nueva del guardado. No se tocaron empresas, subsidios, acuerdos, tecnologías, Ley de Presupuestos, habilidades ni personaje.
