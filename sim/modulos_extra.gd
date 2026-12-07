@@ -24,6 +24,7 @@ var acuerdos: MotorAcuerdos  # acuerdos comerciales y TLC (V3-13, V3-14, P07-08)
 var tecnologias: MotorTecnologias  # investigación de tecnologías (sistemas v3, B)
 var habilidad: MotorHabilidades  # puntos de habilidad (sistemas v3, C)
 var personaje: MotorPersonaje  # personaje del jugador (sistemas v3, A)
+var evolucion: EvolucionPersonaje  # evolución del personaje en la carrera (V3-23)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -48,6 +49,7 @@ func _init(p_motor: MotorTurno) -> void:
 	acuerdos = MotorAcuerdos.new(p_motor)
 	habilidad = MotorHabilidades.new(p_motor)
 	personaje = MotorPersonaje.new(p_motor)
+	evolucion = EvolucionPersonaje.new(p_motor)
 
 
 func amanecer_gobierno() -> void:
@@ -63,6 +65,7 @@ func amanecer_gobierno() -> void:
 	debate_lp.amanecer()
 	habilidad.amanecer()
 	personaje.amanecer()
+	evolucion.amanecer()
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -81,6 +84,8 @@ func reproducir(ent: Dictionary) -> void:
 		voceria.reproducir(ent)
 	elif String(ent["modulo"]) == "personaje":
 		personaje.reproducir(ent)
+	elif String(ent["modulo"]) == "evolucion":
+		evolucion.reproducir(ent)
 	elif String(ent["modulo"]) == "veto":
 		veto.reproducir(ent)
 	elif String(ent["modulo"]) == "tec":
