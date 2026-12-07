@@ -20,6 +20,7 @@ var veto: MotorVeto  # veto presidencial a mociones del Congreso
 var empresas: MotorEmpresas  # empresas del Estado (V3-04)
 var subsidios: MotorSubsidios  # gasto permanente en subsidios (sistemas v3, E)
 var acuerdos: MotorAcuerdos  # acuerdos comerciales y TLC (V3-13, V3-14, P07-08)
+var tecnologias: MotorTecnologias  # investigación de tecnologías (sistemas v3, B)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -38,6 +39,7 @@ func _init(p_motor: MotorTurno) -> void:
 	veto = MotorVeto.new(p_motor)
 	empresas = MotorEmpresas.new(p_motor)
 	subsidios = MotorSubsidios.new(p_motor)
+	tecnologias = MotorTecnologias.new(p_motor)
 	canje = MotorCanjePromesa.new(p_motor)
 	acuerdos = MotorAcuerdos.new(p_motor)
 
@@ -51,6 +53,7 @@ func amanecer_gobierno() -> void:
 	empresas.amanecer()
 	subsidios.amanecer()
 	acuerdos.amanecer()
+	tecnologias.amanecer()
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -69,6 +72,8 @@ func reproducir(ent: Dictionary) -> void:
 		voceria.reproducir(ent)
 	elif String(ent["modulo"]) == "veto":
 		veto.reproducir(ent)
+	elif String(ent["modulo"]) == "tec":
+		tecnologias.reproducir(ent)
 	elif String(ent["modulo"]) == "consultas":
 		consultas.reproducir(ent)
 	elif String(ent["modulo"]) == "empresas":

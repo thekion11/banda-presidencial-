@@ -91,7 +91,12 @@ static func construir(d: PantallaDia) -> Control:
 	d._mano.clip_contents = false
 	d._mano.tocada.connect(d._on_carta)
 	d._mano.arrastrada.connect(d._gesto_mano)  # deslizar hacia el mapa juega; soltar sobre el ícono izquierdo delega (PR-02)
-	col.add_child(d._mano)
+	var fila_mano := HBoxContainer.new()  # ranura fija de cartas de tecnología a la izquierda de la mano (dueño, 7-dic-2026)
+	fila_mano.add_theme_constant_override("separation", 0)
+	fila_mano.add_child(RanuraTecnologia.crear(d.motor, func(msg: String) -> void: d._avisar(msg); d.accion_hecha.emit(); d._refrescar(), d._avisar))
+	d._mano.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila_mano.add_child(d._mano)
+	col.add_child(fila_mano)
 	var corr := PanelContainer.new()
 	corr.add_theme_stylebox_override("panel", Tema.caja(Tema.CREMA, 10, Color("#E8D9A8"), 1))
 	d._lbl_corrector = RichTextLabel.new()

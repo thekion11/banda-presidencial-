@@ -42,7 +42,7 @@ static func lab(c: Color) -> Vector3:
 
 
 func _preparar() -> void:
-	_anclas.assign([Tema.OCEANO, Tema.PANEL, Tema.ORO, Tema.ROJO, Tema.CREMA, Tema.SUBE, Tema.BAJA, Color.BLACK, Color.WHITE,
+	_anclas.assign([Tema.OCEANO, Tema.PANEL, Tema.ORO, Tema.ROJO, Tema.CREMA, Tema.CELESTE, Tema.SUBE, Tema.BAJA, Color.BLACK, Color.WHITE,
 		Color("#0072B2"), Color("#9A5200")])  # tintas Okabe-Ito sobre crema (Tema.bien_tinta / mal_tinta)
 	_anclas.append_array(Tema.ESCALA_APROBACION)
 	_anclas.append_array(Tema.ESCALA_DALTONICA)
