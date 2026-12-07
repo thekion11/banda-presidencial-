@@ -57,6 +57,14 @@ func valor(id: String) -> float:
 	return float(_asegurar().get(id, 0.0))
 
 
+func media(id: String) -> float:
+	## Media de largo plazo de un indicador económico (0 si no existe).
+	for ind in m.catalogo_leyes["economia"]["indicadores"]:
+		if String(ind["id"]) == id:
+			return float(ind["media"])
+	return 0.0
+
+
 func _empujar(deltas: Dictionary, escala: float = 1.0) -> void:
 	if _ids.is_empty():
 		_preparar()

@@ -230,6 +230,7 @@
 ## `MotorEconomia` (`sim/motor_economia.gd`)
 
 - `valor(id: String) -> float` — Valor actual de un indicador económico (ids en leyes.json › economia › indicadores).
+- `media(id: String) -> float` — Media de largo plazo de un indicador económico (0 si no existe).
 - `ajustar(deltas: Dictionary) -> void` — Empuje directo de una decisión de gobierno (p. ej. la Ley de Presupuestos): {id: delta}, dentro de los límites de cada indicador.
 - `choque_evento(evento_id: String) -> void` — Un evento con efecto económico (leyes.json › economia › eventos) mueve los indicadores una vez, al ocurrir.
 - `carta_jugada(categoria: String, escala: float = 1.0) -> void` — Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
@@ -249,6 +250,15 @@
 - `anotar(nombre: String, causa: String, delta: float) -> void` — Anota en los motivos de la semana un cambio ya explicado (solo salida para la UI; no toca indicadores).
 - `motivos_semana() -> Array[Dictionary]` — Hasta 3 cambios de la semana con causa conocida, de mayor a menor |delta|: {ind, delta, causa}. Solo salida: no entra al guardado ni a la huella.
 - `marcar_cumplida(carta_id: String) -> void` — Marca como cumplida la primera promesa de campaña pendiente de esa carta.
+
+## `MotorEmpresas` (`sim/motor_empresas.gd`)
+
+- `empresas() -> Array` — Lista del catálogo (vacía si no se cargó).
+- `factor(e: Dictionary) -> float` — Multiplicador del resultado por el precio ligado: 1 + elasticidad × (precio / media − 1); 1 si no está ligada a un precio del juego.
+- `resultado_anual(e: Dictionary) -> float` — Resultado anual de la empresa hoy, en puntos fiscales (base × factor del precio).
+- `desvio_semanal() -> float` — Suma de (resultado de hoy − base) / semanas del año de todas las empresas: lo que este motor agrega a la caja por semana.
+- `resumen() -> Dictionary` — Solo salida: {total_base, total_hoy, utilidad, deficit, n} del conjunto, en puntos fiscales al año.
+- `amanecer() -> void` — En gobierno, cada `cada_semanas` semanas suma a la caja el desvío de esas semanas (acotado a ± tope_periodo).
 
 ## `MotorEquipo` (`sim/motor_equipo.gd`)
 

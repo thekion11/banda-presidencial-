@@ -149,3 +149,16 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 ## #18 Ficha de región (7-dic-2026)
 - Dueño: «si crea la ficha de region».
 - `game/componentes/ficha_region.gd`: tocar otra vez una región elegida en el riel (que no sea la Metropolitana, que sigue abriendo el mapa urbano) abre una ficha propia: población, aprobación regional frente a la nacional, piso del voto duro, obras en curso y terminadas en la región y alcaldías, con «Ver todo el país» (Nación) y «Cerrar». La región queda elegida para la próxima carta. Solo presentación. Prueba: `tests/test_ficha_region.gd`; `tests/test_mapa_zoom.gd` actualizado.
+## V3-03 Catálogo de empresas del Estado (7-dic-2026)
+- Dueño: «deberían ser todas las de la vida real, y en las que el estado aun tiene algo de control» (`docs/DISENO_SISTEMAS_V3.md` §D).
+- `data/empresas_estado.json`: 36 empresas (31 de control total, 5 parciales): Codelco, ENAP, ENAMI, BancoEstado, TVN, ASMAR, ENAER, FAMAE, EFE y sus filiales Merval, Trenes Metropolitanos y Fesur, Metro, Correos, Casa de Moneda, Polla, COTRISA, Econssa, Sacor, SASIPA, ZOFRI (parcial, mayoría CORFO), las 10 empresas portuarias, las participaciones minoritarias de CORFO (5 %) en Aguas Andinas, Esval, Essbio y Essal, y NovaAndino Litio (Codelco–SQM). Cartera SEP y participaciones según la Memoria Anual SEP 2024; el resto, por las memorias de cada empresa.
+- `resultado_anual_ilustrativo` (puntos fiscales, 1 punto ≈ US$ 330 M) y `dotacion` son cifras ilustrativas redondeadas (las dotaciones de Metro, Correos, Casa de Moneda, Polla, SASIPA y ZOFRI salen de la memoria SEP 2024). Fuentes nuevas en `data/fuentes.json` (`sep_memoria_2024`, `empresas_estatales_2025`, memorias de Codelco, ENAP, ENAMI, BancoEstado, TVN, empresas de defensa, EFE y `novandino_2025`), corte 31-dic-2024.
+- Se excluye EMAZA (no figura en la cartera SEP vigente). Validador en `tools/validar_empresas.py` (llamado desde `validate_data.py`) con 3 casos negativos en `tools/test_validate.py`. Sin lógica de juego: `Datos` no carga el archivo, la huella y los oros no cambian.
+
+## V3-04 Motor de empresas del Estado (7-dic-2026)
+- `sim/motor_empresas.gd` (`motor.mod.empresas`) sobre el catálogo real `data/empresas_estado.json` (V3-03, ahora cargado por `Datos` y en la huella de datos). El resultado anual base de cada empresa ya está en la caja de partida; el motor solo suma su desvío: Codelco y ENAMI según el cobre, ENAP según el petróleo (margen invertido), con elasticidad, cada 4 semanas de gobierno y acotado (`data/leyes.json › empresas_estado`).
+- Sin doble conteo: `economia › efectos › fiscal › cobre` pasa de 0,08 a 0. `MotorEconomia.media(id)` nuevo.
+- Huellas de oro regeneradas a propósito (cambia la huella de datos). Prueba: `tests/test_empresas.gd`. Falta: pantalla propia (V3-05) y decisiones (V3-06..V3-10).
+
+## Margen de la prueba de rendimiento (7-dic-2026)
+El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: main medía 0,97–1,01 ms y el CI fallaba por ruido. Dueño: «si sube el margen y sigue». El tope del peor caso (2,0 ms) no cambia.
