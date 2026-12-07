@@ -159,3 +159,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## Pendientes rápidas que ya estaban hechas (7-dic-2026)
 - Comprobado en el código y marcado HECHO en `docs/PENDIENTES_RAPIDAS.md`: 2 (fila Nación a 48 px, #41), 3 (Mundo también en campaña, #100), 4 (`MapaDecor` respeta «Reducir movimiento»), 5 (respaldo con `push_warning`), 9 (callbacks de Transporte/Obra, #15), 10 (botón Transporte, #1/#13), 13 (asistencia como supuesto, #106), 19 (botón exacto del tutorial, #77), 20 (`Feedback.vibrar` en `mano_ui.gd`), 21 (pausa: «Continuar» primero y más alto), 26 (confeti en `pantalla_eleccion.gd`), 27 (caché estática de `vecinos.json` y `sudamerica.json`) y 28 (`Barras.fecha_texto` en la cabecera). Sin cambios de código.
+
+## Pendiente rápida 15: margen de la votación (7-dic-2026)
+- En la página de cada cámara, la línea «Requiere N votos de M» suma « · X votos de margen» (o « · justo en el umbral») cuando se aprueba, igual que ya decía « · faltaron X» al rechazarse (`OverlaysDia._pagina_votacion`). Prueba ampliada: `tests/test_claridad.gd`. Las pendientes 12 (la afiliación ya dice «Sin escaños propios al partir», desde `data/leyes.json › afiliacion`) y 14 (la línea «Requiere N votos de M» ya existía) se marcan como hechas.
