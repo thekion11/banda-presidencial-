@@ -168,7 +168,7 @@ func _correr() -> void:
 	_check(m.enlace == riel.boton("aysen"), "la línea punteada une la región con su fila del riel")
 	(riel.boton("aysen") as Button).pressed.emit()
 	await _cuadros(2)
-	_check(dia._zona_panel.visible, "tocar otra vez la región elegida abre su detalle (Nación)")
+	_check(dia.find_child("FichaRegion", true, false) != null, "tocar otra vez la región elegida abre su ficha (issue #18)")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	if _fallos == 0:
 		print("MAPA ZOOM OK")

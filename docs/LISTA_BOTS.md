@@ -30,7 +30,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [ ] #92 Separar «Promulgación» y «Tribunal Constitucional» en el paso 3 del camino de la ley.
 - [ ] #1 / #13 Botón «Transporte» fijo para abrir el mapa del Metro.
 - [ ] #6 / #121 Acceso directo al mapa del continente.
-- [ ] #18 El detalle de regiones que no son la RM abre la ficha de esa región.
+- [x] #18 El detalle de regiones que no son la RM abre la ficha de esa región.
 - [ ] #3 Las obras de Metro quedan como proyectos de la Región Metropolitana.
 - [x] #5 / #45 / #89 Firma presidencial con animación (ya existía, `firma_ley.gd`) y decisión Firmar/Vetar (veto a mociones del Congreso).
 - [ ] #8 Alcaldes visibles (lista ilustrativa por región, sin pantalla nueva).
