@@ -1,9 +1,9 @@
 class_name PanelGestion
 extends VBoxContainer
-## Panel "Gabinete" de la barra inferior: pestañas Gabinete, Equipo (asesores), Coalición e Internos (movimientos internos).
+## Panel "Gabinete" de la barra inferior: pestañas Gabinete, Equipo (asesores), Coalición e Internos (movimientos internos), Fondos y Ciencia (investigación de tecnologías, V3-25).
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
-const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["fondos", "Fondos"]]
+const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["fondos", "Fondos"], ["ciencia", "Ciencia"]]
 static var pestana: String = "gabinete"
 
 var motor: MotorTurno
@@ -30,14 +30,18 @@ func construir() -> void:
 		tabs = [["coalicion", "Coalición"]]
 		pestana = "coalicion"
 	elif motor.estado.etapa != "gobierno":  # el presupuesto extra a ministerios solo existe gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "fondos")
-		if pestana == "fondos":
+		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "fondos" and t[0] != "ciencia")
+		if pestana == "fondos" or pestana == "ciencia":
+			pestana = "gabinete"
+	if not motor.catalogo_leyes.has("tecnologias"):
+		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
+		if pestana == "ciencia":
 			pestana = "gabinete"
 	for t in tabs:
 		var b := Tema.boton(t[1], Tema.ORO if pestana == t[0] else Tema.PANEL, Tema.TINTA if pestana == t[0] else Tema.TEXTO, 12, 44)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 0.0
-		for st in ["normal", "hover", "pressed", "focus", "disabled"]:  # cinco pestañas en 358 px: relleno lateral mínimo
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:  # seis pestañas en 358 px: relleno lateral mínimo
 			if b.has_theme_stylebox_override(st):
 				var sb := b.get_theme_stylebox(st).duplicate() as StyleBox
 				sb.content_margin_left = 3.0
@@ -80,6 +84,8 @@ func _pintar() -> void:
 			var pp := PanelPresupuesto.crear(motor, avisar, _accion)
 			pp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 			c.add_child(pp)
+		"ciencia":
+			c = FilasUI.scroll(SeccionCiencia.crear(motor, avisar, _accion))
 		_:
 			c = _gabinete()
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)

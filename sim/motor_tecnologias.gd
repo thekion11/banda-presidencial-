@@ -2,7 +2,7 @@ class_name MotorTecnologias
 extends RefCounted
 ## Investigación de tecnologías (docs/DISENO_SISTEMAS_V3.md §B, paso V3-24; autorizado por el dueño el 4-dic-2026). El gobierno financia
 ## programas de I+D con un costo fiscal semanal; tras sus semanas el programa se completa: sus cartas pasan al tope del mazo (MotorMazo.incorporar),
-## empuja una vez la economía (MotorEconomia.ajustar), aplica sus efectos y un titular de aprobación. Hay `cupos_base` programas a la vez; cada
+## empuja una vez la economía (MotorEconomia.ajustar), aplica sus efectos y un titular de aprobación. Hay `cupos_base` programas a la vez (uno más con el nodo «Ciencia» de C, V3-25); cada
 ## semana un programa puede retrasarse (`prob_retraso_semanal`, azar propio sembrado con la semilla, el ciclo, la semana y el id). Cancelar no
 ## devuelve lo gastado. Cifras ilustrativas en data/leyes.json › tecnologias.
 ## Estado: estado.extra["tec"] = {activos: {id: semanas_avanzadas}, completas: [ids]}. Cada decisión es una entrada «ext» (módulo «tec»).
@@ -42,8 +42,10 @@ func definicion(id: String) -> Dictionary:
 
 
 func cupos() -> int:
-	## Programas que pueden investigarse a la vez.
-	return int(_cfg().get("cupos_base", 0))
+	## Programas que pueden investigarse a la vez: cupos_base más los del nodo «Ciencia» del árbol de habilidades (V3-25), con tope cupos_max.
+	var c := _cfg()
+	var extra := int(m.mod.habilidad.mod("cupos_tecnologia")) if m.mod != null and m.mod.habilidad != null else 0
+	return mini(int(c.get("cupos_base", 0)) + extra, int(c.get("cupos_max", c.get("cupos_base", 0))))
 
 
 func activos() -> Dictionary:

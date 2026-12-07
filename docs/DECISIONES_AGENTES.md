@@ -322,3 +322,8 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 - 172: «Credibilidad fiscal: cuánto confían los mercados en que el Estado puede pagar lo que promete.» en el tooltip del chip «Fiscal» y al tocarlo (aviso, porque en el teléfono no hay tooltip); en oposición no, porque el chip muestra al rival. `Barras.conectar_ayudas` agrupa esto con la ayuda de la pastilla de movimientos (así `pantalla_dia.gd` sigue en 450 líneas o menos).
 - 179: `Tema.pct_frac` (fracción a «37 %») y `Tema.dec_signo` («−1,5»); los porcentajes, decimales con `replace(".", ",")` y miles hechos a mano en `game/` pasan por `Tema`. El puntaje final usa punto de miles.
 - Solo `game/`: sin cambios en `sim/` ni `data/`; las huellas de oro no cambian. Prueba: `tests/test_mejoras_197_172_179.gd` (incluye una auditoría que impide volver a armar porcentajes a mano).
+
+## V3-25: pestaña «Ciencia» y 2º cupo de investigación (7-dic-2026)
+- `MotorTecnologias.cupos()` = `cupos_base` + `MotorHabilidades.mod("cupos_tecnologia")` (nodo `ges_ciencia` de C), con tope nuevo `data/leyes.json › tecnologias › cupos_max` = 2 (editado a mano; esqueleto regenerado). Sin entradas nuevas: el nodo se compra con la entrada «ext» `habilidad` y los programas con «ext» `tec`, así que el replay es el mismo.
+- La sección `SeccionCiencia` pasa de la pestaña «Fondos» a una pestaña propia «Ciencia» en `panel_gestion.gd` (solo en gobierno), con «En curso: N de M programas» y una pista del nodo si no se ha comprado. Diseño: `docs/DISENO_SISTEMAS_V3.md` §B (UI) y §C.
+- Las huellas de oro no cambian. Prueba: `tests/test_ciencia_cupo.gd`.

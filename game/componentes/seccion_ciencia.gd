@@ -1,6 +1,6 @@
 class_name SeccionCiencia
 extends RefCounted
-## Investigación de tecnologías en la pestaña «Fondos» del panel Gabinete (docs/DISENO_SISTEMAS_V3.md §B, V3-24; autorizado por el dueño el
+## Investigación de tecnologías en la pestaña «Ciencia» del panel Gabinete (V3-25) (docs/DISENO_SISTEMAS_V3.md §B, V3-24; autorizado por el dueño el
 ## 4-dic-2026). Lista por rama con el estado de cada programa, semanas y costo semanal; iniciar o cancelar. Solo lee y llama a motor.mod.tecnologias.
 
 
@@ -11,6 +11,12 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	col.name = "SeccionCiencia"
 	col.add_child(Tema.etiqueta("Ciencia e innovación", 15, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta("Financia programas de investigación: al terminar desbloquean cartas y empujan la economía. %d a la vez; cancelar no devuelve lo gastado." % mt.cupos(), 11, Tema.TEXTO_SUAVE))
+	var cupo := Tema.etiqueta("En curso: %d de %d programas" % [mt.activos().size(), mt.cupos()], 12, Tema.ORO, true)
+	cupo.name = "CuposCiencia"
+	col.add_child(cupo)
+	var hab: Dictionary = motor.catalogo_leyes.get("puntos_habilidad", {}).get("nodos", {}).get("ges_ciencia", {})
+	if not hab.is_empty() and not motor.mod.habilidad.comprados().has("ges_ciencia"):
+		col.add_child(Tema.etiqueta("El nodo «%s» del árbol de habilidades abre un segundo programa a la vez." % String(hab["nombre"]), 11, Tema.TEXTO_SUAVE))
 	var ramas: Dictionary = cfg["ramas"]
 	for rama in ramas:
 		col.add_child(Tema.etiqueta(String(ramas[rama]).to_upper(), 10, Tema.ORO, true))
