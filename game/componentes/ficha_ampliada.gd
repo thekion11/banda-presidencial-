@@ -73,6 +73,8 @@ func _ready() -> void:
 		v.add_child(_sabor)
 	if not leyes.is_empty():
 		v.add_child(Tema.etiqueta(FichaCarta.linea(carta, leyes), 12, Tema.GRIS_CLARO, false, 600))
+	if FichaCarta.etiquetas(carta) != "":  # ítems 151 y 157: alcance de la aprobación y origen de la carta
+		v.add_child(Tema.etiqueta(FichaCarta.etiquetas(carta), 12, Tema.GRIS_CLARO, false, 600))
 	var efectos := VBoxContainer.new()
 	efectos.add_theme_constant_override("separation", 4)
 	for ef in carta.get("efectos", []):

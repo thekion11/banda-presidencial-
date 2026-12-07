@@ -21,6 +21,25 @@ static func exigencia(carta: Dictionary) -> String:
 	return ""
 
 
+static func alcance(carta: Dictionary) -> String:
+	## Ítem 151: el efecto de aprobación de la carta es nacional o regional (§CA); vacío si la carta no lo declara.
+	for ef in carta.get("efectos", []):
+		if String(ef.get("ind", "")) == "aprobacion" and ef.has("alcance"):
+			return "aprobación " + String(ef["alcance"])
+	return ""
+
+
+static func etiquetas(carta: Dictionary) -> String:
+	## Línea extra de la ficha ampliada: alcance de la aprobación y si es un proyecto real.
+	var partes: Array[String] = []
+	var al := alcance(carta)
+	if al != "":
+		partes.append(al)
+	if String(carta.get("id", "")).begins_with("real_"):  # ítem 157: carta de data/cartas_reales.json (proyecto con fuente)
+		partes.append("proyecto real")
+	return " · ".join(partes)
+
+
 static func linea(carta: Dictionary, leyes: Dictionary) -> String:
 	var ex := exigencia(carta)
 	var extra := ""

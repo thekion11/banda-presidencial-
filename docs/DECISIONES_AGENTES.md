@@ -163,6 +163,25 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 ## Margen de la prueba de rendimiento (7-dic-2026)
 El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: main medía 0,97–1,01 ms y el CI fallaba por ruido. Dueño: «si sube el margen y sigue». El tope del peor caso (2,0 ms) no cambia.
 
+## Top 20 para la Beta: revisión (7-dic-2026)
+- Rama `feat/top20-beta`. Se revisó cada ítem del «Top 20 para la Beta» de `docs/MEJORAS_PRUEBA_03DIC.md` contra el código de main: 19 ya estaban resueltos (se anota el commit en cada uno) y el 20 (video de 60 s) queda pendiente del arte definitivo. Sin cambios de código, de `data/` ni de huellas.
+
+## Mejoras de accesibilidad, rendimiento, guardado y textos (7-dic-2026)
+- Rama `feat/mejoras-a11y` (desde `feat/top20-beta`). Se revisaron los ítems 212–261 de `docs/MEJORAS_PRUEBA_03DIC.md` (secciones 10 a 13) y se anotó el estado de cada uno.
+- Hechos: #219 «Avisos más largos» en Ajustes (los avisos duran 5,2 s en vez de 2,6; clave opcional `avisos_largos` en `user://ajustes.json`) y #222 riel de regiones con botones de 48 px. Sin cambios en `data/`, `main.gd` ni `pantalla_dia.gd`; huellas intactas.
+- Quedan como decisión del dueño: tres tamaños de texto (#213), fuente para dislexia (#221), modo ahorro que apague el mapa (#233), varios espacios de guardado (#245) y exportar la partida en Android (#246).
+
+## Mejoras de las secciones 1 a 5: interfaz, juice, tutorial, Congreso y mapa (7-dic-2026)
+- Rama `feat/mejoras-s1-5` (desde `feat/mejoras-a11y`). Se revisaron los ítems 13–137 de `docs/MEJORAS_PRUEBA_03DIC.md` y se anotó el estado de cada uno (ya resuelto con su commit, decisión del dueño o pendiente con motivo).
+- Hechos (un commit por ítem): #83 la fundación dice que propio e independiente parten con 0 escaños (antes mostraba una proyección ideológica que el motor no usa; era un error de claridad), #91 plazo de promulgación de 10 días (Art. 75) en el camino de la ley, #101 explicación de la comisión mixta en la agenda y #107 margen de votos al aprobarse.
+- Sin cambios en `data/`, `main.gd`, `pantalla_dia.gd`, `razones.gd` ni `modulos_extra.gd`; huellas de oro intactas. Muchos pendientes quedan así porque viven en `pantalla_dia.gd` (tope de 450 líneas).
+
+## Mejoras de las secciones 6 a 9 y 16: cartas, economía, precisión cívica, audio y Fondo Audiovisual (7-dic-2026)
+- Rama `feat/mejoras-s6-9` (desde `feat/mejoras-s1-5`). Se revisaron los ítems 138–211 y 289–300 de `docs/MEJORAS_PRUEBA_03DIC.md` y se anotó el estado de cada uno.
+- Precisión cívica: los quórums (Art. 66 y 127), el control preventivo del TC (Art. 93), el umbral rotulado (Art. 26), la Cuenta Pública (Art. 24) y los 40 % de gobernadores (Art. 111) ya estaban verificados contra el texto vigente (`data/bcn/normas.json`, fuente `cpr_leychile_2026`). Ley Chile respondió 401 desde este entorno, así que los textos nuevos (Art. 15 voto obligatorio, Art. 25 sin reelección inmediata) citan la fuente ya registrada `cpr_leychile_2026`; no se tocó `data/`.
+- Hechos (un commit por ítem): #151 alcance nacional/regional y #157 «proyecto real» en la ficha de la carta, #189 Art. 25 en la pantalla de fin, #200 voto obligatorio en la elección, #204 bus de efectos en todas las plataformas, #206 pluma y #207 mazo (sintetizados en `tools/audio/generar_sonidos.py`; los `.wav` existentes salen idénticos) y #209 tono variable del toque. Prueba: `tests/test_civica_s8.gd`.
+- Decisión del dueño: #198 «Cámara de Diputadas y Diputados» (la CPR vigente dice «Cámara de Diputados»), #211 música apagada por defecto, #190 Congreso elegido con la presidencial, entre otros. Los eventos nuevos (#141, #144, #145, #147, #162, #176) quedan para un solo PR de datos (§CG).
+- Sin cambios en `data/`, `main.gd`, `pantalla_dia.gd`, `razones.gd` ni `modulos_extra.gd`; huellas de oro intactas.
 ## Bugs y herramientas de la prueba del 03-dic (ítems 262–288, 7-dic-2026)
 - Revisados contra el código; casi todos ya estaban resueltos (anotados en `docs/MEJORAS_PRUEBA_03DIC.md` §14 y §15 con «YA RESUELTO», «HECHO (commit)» o «DESCARTADO: motivo»).
 - Arreglados: 271 (la ficha regional cuenta las propuestas abiertas por su propia región, `PanelesDia._propuestas_texto`), 272 (un doble toque en un evento ya no llama dos veces a `al_continuar`: se ignora si la hoja ya está por liberarse) y 264 (la proyección de escaños de la pantalla de fundación usa `escanos_fijos` de la afiliación, como el motor). Pruebas en `tests/test_regresion_03dic.gd`. Solo `game/`: sin cambios en `sim/` ni `data/`, las huellas de oro no cambian.
