@@ -434,6 +434,16 @@
 - `impulsar(pid: String) -> Dictionary` — Gasta movimientos para impulsar un proyecto SECTRA; devuelve {ok, razon}.
 - `avanzar() -> void` — Cierre de turno: los proyectos cuyo trámite vence esta semana pasan a la etapa siguiente.
 
+## `MotorTrucos` (`sim/motor_trucos.gd`)
+
+- `con_trucos() -> bool` — ¿Se usó algún truco en esta partida? (No se puede quitar.)
+- `usos() -> int` — (sin documentar)
+- `paso(clave: String) -> float` — Tamaño de un toque de «+»/«−» para la estadística `clave`.
+- `estadisticas() -> Array[Dictionary]` — Lista de lo que se puede tocar ahora: [{clave, nombre, valor}].
+- `valido(clave: String) -> bool` — (sin documentar)
+- `aplicar(clave: String, delta: float) -> Dictionary` — Suma `delta` a la estadística `clave`. {ok, valor} o {ok:false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo trucos.
+
 ## `MotorTurno` (`sim/motor_turno.gd`)
 
 - `inicializar(p_estado: EstadoSimulacion, p_cartas: Array, p_eventos: Array, p_leyes: Dictionary, p_ministros: Array, p_extra: Dictionary = {}) -> void` — Conecta estado y catálogos y crea los módulos del motor.

@@ -64,6 +64,7 @@ const TEXTOS := {
 	"mundo_opcion_invalida": "Ese país o ese objetivo no existe: elige uno de la lista.",
 	"mundo_muy_pronto": "Acabas de volver de una visita de Estado: espera unas semanas antes de la próxima.",
 	"ajuste_invalido": "Esa acción no se puede hacer ahora: elige una carta de la mano.",
+	"truco_invalido": "Ese truco no existe en esta etapa de la partida.",
 	"cambio_sin_cupo": "Ya cambiaste todas las cartas que se pueden esta semana: termina la semana y vuelve a intentarlo.",
 	"impuestos_al_limite": "Los impuestos ya están en su tramo máximo en esa dirección: muévelos hacia el otro lado.",
 	"impuestos_muy_pronto": "Acabas de mover los impuestos: espera unas semanas para el próximo cambio.",
