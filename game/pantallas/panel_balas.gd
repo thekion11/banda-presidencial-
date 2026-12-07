@@ -151,7 +151,8 @@ static func _tarjeta(motor: MotorTurno, it: Dictionary, confirmar: Dictionary, a
 				lejos = o
 		t.add_child(Tema.etiqueta("Actúa sobre: %s (el más lejano de votarse)" % String(lejos["titulo"]), 11, Tema.TEXTO_SUAVE))
 	if usada:
-		t.add_child(Tema.etiqueta("Ya la usaste en la semana %d." % int(it["turno_uso"]), 11, Tema.TEXTO_SUAVE))
+		var mal := bool(it.get("salio_mal", false))
+		t.add_child(Tema.etiqueta("Ya la usaste en la semana %d: %s." % [int(it["turno_uso"]), "salió mal" if mal else "salió bien"], 11, Tema.ORO if mal else Tema.TEXTO_SUAVE, false, 600 if mal else 400))
 	elif not bool(it["disponible"]) and not bool(it["viable_reducida"]):
 		t.add_child(Tema.etiqueta(String(it["mensaje"]), 11, Tema.ORO, false, 600))  # por qué no, y qué hacer (nunca un «no» seco)
 		if String(it["alternativa"]) != "":

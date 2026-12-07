@@ -8,6 +8,7 @@ var _geo: Dictionary = {}
 var _vec: Dictionary = {}
 var seleccion: String = ""
 var relaciones: Dictionary = {}  # iso -> relación actual (base + eventos de la partida)
+var pines: Dictionary = {}  # iso -> texto de la gestión exterior (PR-06: cartas de política exterior jugadas)
 var _tri: Dictionary = {}  # iso -> Array[PackedVector2Array] ya limpios
 
 
@@ -54,6 +55,9 @@ func _draw() -> void:
 			draw_colored_polygon(pts, col.darkened(0.15 if iso != seleccion else 0.0))
 			pts.append(pts[0])
 			draw_polyline(pts, Color(0.04, 0.13, 0.21) if iso != seleccion else Tema.CREMA, 1.2 if iso != seleccion else 2.2, true)
+	for iso in pines.keys():  # pines internacionales: un alfiler oro sobre cada país con una gestión tuya
+		if _tri.has(iso):
+			_pin(_centro(String(iso), r))
 	var f := Tema.fuente_texto(600)
 	var x := r.end.x + 14.0
 	var y := 40.0
@@ -78,3 +82,22 @@ func _gui_input(ev: InputEvent) -> void:
 				pais_tocado.emit(seleccion)
 				queue_redraw()
 				return
+
+
+func _centro(iso: String, r: Rect2) -> Vector2:
+	## Centro (promedio de vértices) de la pieza más grande del país, en pantalla.
+	var mayor := PackedVector2Array()
+	for pieza in _tri[iso]:
+		if pieza.size() > mayor.size():
+			mayor = pieza
+	var suma := Vector2.ZERO
+	for p in mayor:
+		suma += p
+	return _a_pantalla(suma / float(maxi(mayor.size(), 1)), r)
+
+
+func _pin(c: Vector2) -> void:
+	## Alfiler: palo corto y cabeza oro con borde océano.
+	draw_line(c, c - Vector2(0.0, 12.0), Tema.OCEANO, 2.0, true)
+	draw_circle(c - Vector2(0.0, 15.0), 6.5, Tema.OCEANO)
+	draw_circle(c - Vector2(0.0, 15.0), 5.0, Tema.ORO)

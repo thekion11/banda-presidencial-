@@ -3534,5 +3534,157 @@
         }
       ]
     }
+  },
+  {
+    "id": "ext_corredor_argentina",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Corredor bioceánico con Argentina",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": -1
+      },
+      {
+        "ind": "fiscal",
+        "delta": 1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.4,
+        "alcance": "nacional",
+        "campana": 0.4
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "exterior": {
+      "pais": "ARG",
+      "relacion": 8
+    },
+    "meta": {
+      "tipo": "ilustrativa",
+      "cifras_ilustrativas": true,
+      "nota": "PR-06: carta de política exterior (7-dic-2026, autorización §CG). Mueve la relación ilustrativa con el país y deja un pin en el mapa del continente."
+    }
+  },
+  {
+    "id": "ext_mesa_bolivia",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Mesa bilateral con Bolivia",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": -2
+      },
+      {
+        "ind": "cohesion",
+        "delta": -1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.3
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "exterior": {
+      "pais": "BOL",
+      "relacion": 10
+    },
+    "meta": {
+      "tipo": "ilustrativa",
+      "cifras_ilustrativas": true,
+      "nota": "PR-06: carta de política exterior (7-dic-2026, autorización §CG). Mueve la relación ilustrativa con el país y deja un pin en el mapa del continente."
+    }
+  },
+  {
+    "id": "ext_frontera_peru",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Acuerdo de frontera norte con Perú",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": -1
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.4,
+        "alcance": "nacional",
+        "campana": 0.4
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "exterior": {
+      "pais": "PER",
+      "relacion": 8
+    },
+    "meta": {
+      "tipo": "ilustrativa",
+      "cifras_ilustrativas": true,
+      "nota": "PR-06: carta de política exterior (7-dic-2026, autorización §CG). Mueve la relación ilustrativa con el país y deja un pin en el mapa del continente."
+    }
+  },
+  {
+    "id": "ext_alianza_pacifico",
+    "categoria": "politica",
+    "costo_pa": 2,
+    "titulo": "Cumbre de la Alianza del Pacífico",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": 1
+      },
+      {
+        "ind": "fiscal",
+        "delta": 1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.3,
+        "alcance": "nacional",
+        "campana": 0.3
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#ficticio_2026",
+    "exterior": {
+      "pais": "COL",
+      "relacion": 6
+    },
+    "meta": {
+      "tipo": "ilustrativa",
+      "cifras_ilustrativas": true,
+      "nota": "PR-06: carta de política exterior (7-dic-2026, autorización §CG). Mueve la relación ilustrativa con el país y deja un pin en el mapa del continente."
+    }
   }
 ]
