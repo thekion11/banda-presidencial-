@@ -400,5 +400,15 @@ static func pct(v: float) -> String:
 	return "%d %%" % roundi(v)
 
 
+static func pct_frac(f: float) -> String:
+	## Fracción 0–1 como porcentaje entero: 0.37 -> «37 %» (ítem 179: un solo formato en todo el juego).
+	return pct(f * 100.0)
+
+
+static func dec_signo(v: float, decimales: int = 1) -> String:
+	## Decimal con signo, coma y menos tipográfico: -1.25 -> «−1,3», 0.4 -> «+0,4».
+	return ("+" if v >= 0.0 else "−") + dec(absf(v), decimales)
+
+
 static func signo(v: float) -> String:
 	return ("+%d" % roundi(v)) if v >= 0.0 else ("−%d" % absi(roundi(v)))

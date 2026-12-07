@@ -189,7 +189,7 @@ static func _activar_edicion(mapa: ComiteMapa, edicion: VBoxContainer, detalle: 
 		sl.add_theme_icon_override("tick", Tema.perilla(2.5, Color("#5D7A94"), Color("#5D7A94")))
 		sl.value_changed.connect(func(v: float) -> void:
 			ctrl[par[0]] = v
-			valor.text = "%d %%" % roundi(v * 100.0)
+			valor.text = Tema.pct_frac(v)
 			actualizar.call())
 		edicion.add_child(sl)
 		var extremos := HBoxContainer.new()
@@ -212,7 +212,7 @@ static func _ficha(detalle: VBoxContainer, pid: String, v: Dictionary, prop: Dic
 	detalle.add_child(Tema.etiqueta("Variante %s · %s" % [v["id"], v["nombre"]], 16, Tema.TEXTO, true))
 	var cifras := HBoxContainer.new()
 	cifras.add_child(PanelesDia._chip("Costo", "US$%s M" % Tema.miles(roundi(float(v["costo_musd"]))), Tema.CREMA))
-	cifras.add_child(PanelesDia._chip("Plazo", "%s años" % str(v["plazo_anios"]).replace(".", ","), Tema.CREMA))
+	cifras.add_child(PanelesDia._chip("Plazo", "%s años" % Tema.dec(float(v["plazo_anios"]), 0 if is_equal_approx(fmod(float(v["plazo_anios"]), 1.0), 0.0) else 1), Tema.CREMA))
 	cifras.add_child(PanelesDia._chip("Población servida", "%d mil" % int(v["poblacion_miles"]), Tema.CREMA))
 	detalle.add_child(cifras)
 	var efectos := HBoxContainer.new()

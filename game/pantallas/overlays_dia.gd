@@ -119,11 +119,35 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 	cv.add_child(Tema.etiqueta(texto, 12, Tema.TEXTO))
 	if primera_ok and segunda_ok and not bool(tc.get("cae", false)):
 		cv.add_child(FirmaLey.crear())  # issue #101: la firma presidencial se traza al promulgar
-		var art := String(ev.get("votacion", {}).get("articulo", ""))
-		if art != "":  # pendiente rápida 29 (mejora 197): de dónde sale la regla de esta votación
-			cv.add_child(Tema.etiqueta("¿Sabías que…? Este tipo de norma se rige por el %s." % art, 11, Tema.TEXTO_SUAVE))
 	tarjeta.add_child(cv)
 	col.add_child(tarjeta)
+	var sabias := sabias_que(ev)
+	if sabias != null and primera_ok and segunda_ok and not bool(tc.get("cae", false)):
+		col.add_child(sabias)
+
+
+static func texto_sabias_que(ev: Dictionary) -> String:
+	## Ítem 197: dato cívico con el artículo constitucional del tipo de norma («articulo_constitucional» de data/leyes.json).
+	var art := String(ev.get("articulo", "")).strip_edges()
+	if art.is_empty():
+		return ""
+	var tipo := String(ev.get("tipo_ley", "")).strip_edges()
+	return "Esta norma es %s y su tramitación se rige por el %s (Constitución Política de la República)." % [("una «%s»" % tipo) if tipo != "" else "de rango legal", art]
+
+
+static func sabias_que(ev: Dictionary) -> Control:
+	var texto := texto_sabias_que(ev)
+	if texto.is_empty():
+		return null
+	var p := PanelContainer.new()
+	p.name = "SabiasQue"
+	p.add_theme_stylebox_override("panel", Tema.caja(Color(0.95, 0.76, 0.31, 0.10), 14, Tema.ORO, 1))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	v.add_child(Tema.etiqueta("¿Sabías que…?", 13, Tema.ORO, true))
+	v.add_child(Tema.etiqueta(texto, 12, Tema.TEXTO))
+	p.add_child(v)
+	return p
 
 
 static func descripcion_limpia(titulo: String, desc: String) -> String:
@@ -254,6 +278,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			var pag_ok := true
 			if i >= 0 and i < 2:
 				_pagina_votacion(cuerpo, String(paginas[i]), voto, nombres, "")
+				Feedback.sonar("mazo")  # ítem 207: el mazo al conocerse la votación de cada cámara
 				var fav: int = int(voto["camara"]) if paginas[i] == "camara" else int(voto["senado"])
 				var minimo: int = int(voto["min_camara"]) if paginas[i] == "camara" else int(voto["min_senado"])
 				pag_ok = fav >= minimo
@@ -313,6 +338,5 @@ static func eventos_de_votaciones(motor: MotorTurno) -> Array[Dictionary]:
 		var carta: Dictionary = motor._cartas_por_id[vt["carta_id"]]
 		var tipo := motor.legal.tipo(String(carta["requisitos"]["ley"]))
 		evs.append({"titulo": String(carta["titulo"]), "hora": "VOTACIÓN", "descripcion": String(tipo["nombre"]),
-				"efectos": carta["efectos"], "votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"],
-				"articulo": String(tipo.get("articulo_constitucional", ""))}})
+				"efectos": carta["efectos"], "tipo_ley": String(tipo.get("nombre", "")), "articulo": String(tipo.get("articulo_constitucional", "")), "votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"]}})
 	return evs

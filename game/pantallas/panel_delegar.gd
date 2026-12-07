@@ -101,7 +101,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		detalle.text = "%s: %d %% de fallar. %s" % [mi["alias"], roundi(p * 100.0),
 				"Es de su área: ejecuta mejor." if mi["categoria_afin"] == carta["categoria"] else "Fuera de su área: más riesgo."]
 		detalle.add_theme_color_override("font_color", color_riesgo(p))
-		confirmar.text = "Delegar con %d %% de riesgo" % roundi(p * 100.0)
+		confirmar.text = "Delegar con %s de riesgo" % Tema.pct_frac(p)
 		confirmar.disabled = motivo != ""
 		for k in botones.keys():
 			var on: bool = k == id
@@ -119,7 +119,7 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 			mejor = id
 		var afin: bool = mi["categoria_afin"] == carta["categoria"]
 		var b := FilasUI.fila_boton([["%s%s" % [mi["alias"], " · de su área" if afin else ""], 13, Tema.TEXTO, true],
-				[mi["cartera"], 11, Tema.TEXTO_SUAVE], ["Probabilidad de fallo: %d %%" % roundi(p * 100.0), 11, color_riesgo(p)]], Tema.PANEL, 68.0 if h else 62.0)
+				[mi["cartera"], 11, Tema.TEXTO_SUAVE], ["Probabilidad de fallo: %s" % Tema.pct_frac(p), 11, color_riesgo(p)]], Tema.PANEL, 68.0 if h else 62.0)
 		botones[id] = b
 		b.pressed.connect(elegir.bind(id))
 		lista.add_child(b)

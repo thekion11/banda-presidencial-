@@ -60,7 +60,7 @@ static func _deslizador(titulo: String, valor: float, al_cambiar: Callable) -> C
 	var rot := Tema.etiqueta(titulo, 14, Tema.TEXTO)
 	rot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(rot)
-	var pct := Tema.etiqueta("%d %%" % roundi(valor * 100.0), 13, Tema.TEXTO_SUAVE)
+	var pct := Tema.etiqueta(Tema.pct_frac(valor), 13, Tema.TEXTO_SUAVE)
 	pct.custom_minimum_size = Vector2(52, 0)
 	var s := HSlider.new()
 	s.min_value = 0.0
@@ -69,7 +69,7 @@ static func _deslizador(titulo: String, valor: float, al_cambiar: Callable) -> C
 	s.value = valor
 	s.custom_minimum_size = Vector2(220, 48)
 	s.value_changed.connect(func(v: float) -> void:
-		pct.text = "%d %%" % roundi(v * 100.0)
+		pct.text = Tema.pct_frac(v)
 		al_cambiar.call(v))
 	fila.add_child(s)
 	fila.add_child(pct)

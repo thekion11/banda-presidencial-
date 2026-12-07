@@ -391,6 +391,23 @@ static func texto_consecuencia(ev: Dictionary) -> String:
 	return cabeza + ((" " + c + ".") if c != "" else "")
 
 
+const EXPLICA_FISCAL := "Credibilidad fiscal: cuánto confían los mercados en que el Estado puede pagar lo que promete."  # ítem 172
+
+
+static func conectar_ayudas(refs: Dictionary, avisar: Callable) -> void:
+	## Toques que explican la cabecera: la pastilla de movimientos y el chip «Fiscal» (en teléfono no hay tooltip).
+	var pares := [[(refs["pa"] as Control).get_parent().get_parent(), ManoUI.AYUDA_MOVIMIENTOS], [(refs["chips"]["fiscal"] as Control).get_parent().get_parent(), EXPLICA_FISCAL]]
+	for par in pares:
+		var c: Control = par[0]
+		c.mouse_filter = Control.MOUSE_FILTER_STOP
+		c.tooltip_text = String(par[1])
+		c.gui_input.connect(func(ev: InputEvent) -> void:
+			var toque: bool = ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
+			var rival: bool = par[1] == EXPLICA_FISCAL and String(refs["captions"]["fiscal"].text) == "Rival"  # en oposición el chip muestra al rival
+			if toque and not rival:
+				avisar.call(String(par[1])))
+
+
 static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico: float = 0.0) -> void:
 	## Indicadores de la cabecera. En oposición el chip de Fiscal pasa a mostrar la aprobación del gobierno rival.
 	for k in refs["chips"].keys():
@@ -407,7 +424,7 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		var fiscal_malo: bool = k == "fiscal" and not oposicion and fiscal_critico > 0.0 and nuevo < fiscal_critico  # bajo el umbral la caja resta aprobación cada semana
 		chip.set_meta("tinta", Tema.mal() if fiscal_malo else (Tema.color_aprobacion(nuevo + 12.0) if k == "aprobacion" or oposicion else Tema.ORO))
 		if k == "fiscal":
-			chip.tooltip_text = "Caja fiscal bajo %d: resta aprobación cada semana." % roundi(fiscal_critico) if fiscal_malo else ""
+			chip.tooltip_text = EXPLICA_FISCAL + ((" Caja fiscal bajo %d: resta aprobación cada semana." % roundi(fiscal_critico)) if fiscal_malo else "")
 		if Movimiento.activo():
 			chip.create_tween().tween_method(func(f: float) -> void:
 				chip.set_meta("frac", f)

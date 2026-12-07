@@ -239,7 +239,7 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 	var pr: Dictionary = me.prop.cfg()
 	if not pr.is_empty():
 		grupos.append(["Modelo de gestión (por ley)", pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), String(pr["modelos"][k]["nombre"])])])
-		grupos.append(["Propiedad (por ley)", [["privatizar", "parcial", "Vender %d %%" % roundi(float(pr["privatizar"]["parcial"]) * 100.0)], ["privatizar", "total", "Privatizar"], ["cerrar", "", "Cerrar"]]])
+		grupos.append(["Propiedad (por ley)", [["privatizar", "parcial", "Vender " + Tema.pct_frac(float(pr["privatizar"]["parcial"]))], ["privatizar", "total", "Privatizar"], ["cerrar", "", "Cerrar"]]])
 	for g in grupos:
 		if String(g[0]) != "":
 			cuerpo.add_child(Tema.etiqueta(String(g[0]), 11, Tema.TEXTO_SUAVE))

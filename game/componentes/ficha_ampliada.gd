@@ -73,6 +73,8 @@ func _ready() -> void:
 		v.add_child(_sabor)
 	if not leyes.is_empty():
 		v.add_child(Tema.etiqueta(FichaCarta.linea(carta, leyes), 12, Tema.GRIS_CLARO, false, 600))
+	if FichaCarta.etiquetas(carta) != "":  # ítems 151 y 157: alcance de la aprobación y origen de la carta
+		v.add_child(Tema.etiqueta(FichaCarta.etiquetas(carta), 12, Tema.GRIS_CLARO, false, 600))
 	var efectos := VBoxContainer.new()
 	efectos.add_theme_constant_override("separation", 4)
 	for ef in carta.get("efectos", []):
@@ -131,8 +133,4 @@ static func _lineas_extra(c: Dictionary) -> Array[String]:
 
 static func _cifra(d: float) -> String:
 	## «+8.000» / «−3»: miles con punto, como en Chile.
-	var n := absi(roundi(d))
-	var s := str(n)
-	if n >= 1000:
-		s = "%d.%03d" % [n / 1000, n % 1000]
-	return ("+" if d >= 0.0 else "−") + s
+	return ("+" if d >= 0.0 else "−") + Tema.miles(absi(roundi(d)))

@@ -55,7 +55,7 @@ func _ready() -> void:
 	col.add_child(Tema.etiqueta("%s mil habitantes · %s %% del país" % [Tema.dec(float(d["poblacion_miles"])), Tema.dec(float(d["pob_pct"]))], 12, Tema.TEXTO_SUAVE))
 	var dif := float(d["aprobacion"]) - float(d["nacional"])
 	col.add_child(Tema.etiqueta("Aprobación aquí: %d %% (%s%d frente al país)" % [roundi(float(d["aprobacion"])), "+" if dif >= 0.0 else "−", absi(roundi(dif))], 14, Tema.bien() if dif >= 0.0 else Tema.mal(), true))
-	col.add_child(Tema.etiqueta("Piso de tu voto duro aquí: %d %%" % roundi(float(d["piso"])), 12, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Piso de tu voto duro aquí: " + Tema.pct(float(d["piso"])), 12, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta("Obras", 13, Tema.TEXTO, true))
 	var curso: Array = d["obras_curso"]
 	var hechas: Array = d["obras_hechas"]

@@ -3,7 +3,7 @@ extends RefCounted
 ## Sonido, vibración y textos flotantes. Respeta Ajustes; si faltan los audios o no hay dispositivo de audio, no hace nada.
 
 static var _jugadores: Dictionary = {}  # nombre -> AudioStreamPlayer
-const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error"]
+const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error", "pluma", "mazo"]  # pluma y mazo: ítems 206 y 207
 
 
 static func iniciar(raiz: Node) -> void:
@@ -14,16 +14,18 @@ static func iniciar(raiz: Node) -> void:
 		var p := AudioStreamPlayer.new()
 		p.stream = load(ruta)
 		p.volume_db = -6.0
-		if Disposicion.escritorio:  # Windows: los efectos tienen su propio volumen (AjustesEscritorio)
-			AjustesEscritorio.asegurar_bus_efectos()
-			p.bus = AjustesEscritorio.BUS_EFECTOS
+		AjustesEscritorio.asegurar_bus_efectos()  # ítem 204: bus propio de efectos en todas las plataformas (en Windows con volumen en Ajustes)
+		p.bus = AjustesEscritorio.BUS_EFECTOS
 		raiz.add_child(p)
 		_jugadores[n] = p
 
 
 static func sonar(nombre: String) -> void:
 	if Ajustes.sonido and _jugadores.has(nombre) and is_instance_valid(_jugadores[nombre]):
-		(_jugadores[nombre] as AudioStreamPlayer).play()
+		var p := _jugadores[nombre] as AudioStreamPlayer
+		if nombre == "toque":  # ítem 209: tono ±5 % para que el toque repetido no canse (solo presentación, fuera de la simulación)
+			p.pitch_scale = randf_range(0.95, 1.05)
+		p.play()
 
 
 static func vibrar(ms: int = 30) -> void:

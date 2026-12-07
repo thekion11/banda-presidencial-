@@ -7,6 +7,13 @@ signal otra_vez
 signal continuar  # la carrera sigue: oposición o campaña de reelección (carrera política)
 signal reintentar  # solo tras una derrota electoral: nueva partida directa
 
+## Ítem 189 (MEJORAS_PRUEBA_03DIC): Art. 25 CPR, mandato de 4 años sin reelección para el periodo siguiente
+## (fuentes.json#cpr_leychile_2026). Si el jugador aprobó la reforma de reelección del juego, se dice que es ficción.
+static func nota_mandato(con_reforma: bool) -> String:
+	var base := "En Chile el mandato dura 4 años y no hay reelección inmediata (Art. 25 CPR)"
+	return base + ("; en esta partida tu reforma la habilitó." if con_reforma else ".")
+
+
 var motor: MotorTurno
 var datos: Dictionary = {}
 
@@ -49,8 +56,8 @@ func eventos_reales() -> Array[Dictionary]:
 func _dato(titulo: String, valor: String) -> Control:
 	var v := FilasUI.col(0)
 	var cifra := Tema.etiqueta(valor, 22, Tema.ORO, true)
-	if valor.is_valid_int():  # las cifras del resumen cuentan hasta su valor
-		Movimiento.contar(cifra, float(valor.to_int()), func(x: float) -> String: return str(roundi(x)), 0.0, 1.0, 0.35)
+	if valor.replace(".", "").is_valid_int():  # las cifras del resumen cuentan hasta su valor (miles con punto, ítem 179)
+		Movimiento.contar(cifra, float(valor.replace(".", "").to_int()), func(x: float) -> String: return Tema.miles(roundi(x)), 0.0, 1.0, 0.35)
 	v.add_child(cifra)
 	v.add_child(Tema.etiqueta(titulo, 11, Tema.TEXTO_SUAVE))
 	var p := FilasUI.tarjeta(v)
@@ -96,6 +103,7 @@ func _ready() -> void:
 			detalle = "Tu aprobación cayó a %s y el gobierno no resistió la crisis política en la semana %d." % [Tema.pct(est.ind("aprobacion")), est.turno_actual]
 		_:
 			detalle = "Completaste los 4 años con %s %% de aprobación." % Tema.dec(float(r.get("aprobacion", 0.0)))
+			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
 	if motor.mandato.sucesion() != "":
 		var su := Tema.etiqueta("Sucesión: " + motor.mandato.sucesion(), 12, Tema.ORO)
@@ -126,7 +134,7 @@ func _ready() -> void:
 	var leyes := leyes_aprobadas()
 	var fila1 := HBoxContainer.new()
 	fila1.add_theme_constant_override("separation", 8)
-	fila1.add_child(_dato("Puntaje final", str(int(r.get("puntaje", 0)))))
+	fila1.add_child(_dato("Puntaje final", Tema.miles(int(r.get("puntaje", 0)))))
 	fila1.add_child(_dato("Promesas cumplidas", "%d de %d" % [total_prom - est.promesas_pendientes().size(), total_prom]))
 	lista.add_child(fila1)
 	var fila2 := HBoxContainer.new()

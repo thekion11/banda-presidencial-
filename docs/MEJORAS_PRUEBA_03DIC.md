@@ -169,89 +169,89 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 
 ## 6. Cartas y eventos
 
-138. [S] Carta genérica «Gira presidencial» (crítica 10).
-139. [S] Cartas de alcaldes (crítica 8): «Alcalde pide fondos», «Alcalde se suma a tu coalición».
-140. [S] Evento anual de Fiestas Patrias (18 y 19 de septiembre) con una opción de gasto.
-141. [S] Evento de Navidad: aguinaldo para el sector público.
-142. [S] Evento del Te Deum (ecuménico, 18 de septiembre).
-143. [S] Evento de la Parada Militar (19 de septiembre).
-144. [S] Evento del Día del Trabajador (1 de mayo) con la CUT.
-145. [S] Evento del Día de los Pueblos Indígenas (en torno al 20 de junio, solsticio de invierno).
-146. [S] Evento de sequía en la zona central.
-147. [S] Evento de llegada de buses eléctricos para Red Movilidad.
-148. [S] Revisar que cada carta tenga una línea educativa «Dato real» con su fuente (`data/fuentes.json`).
-149. [S] Filtrar las cartas «muertas» detectadas por `tests/analisis_cartas_muertas.gd`.
-150. [S] Equilibrar el costo de las cartas de 3 PA con baja utilidad (usar `tools/informe_cartas.py`).
-151. [S] Indicar en la carta si su efecto es nacional o regional (ícono).
-152. [S] Mostrar en la carta la etapa en que se puede jugar (campaña, gobierno, oposición).
-153. [S] Ilustraciones faltantes: listar las cartas sin arte con `tools/cartas_arte.py`.
-154. [S] Evitar que se repita la misma carta 2 semanas seguidas en la mano.
-155. [S] Mostrar en el evento cuántas semanas dura su efecto.
-156. [S] Eventos con imagen de televisión (`escena_tv.gd`) para los más importantes.
-157. [S] Agregar a la ficha de la carta la etiqueta «Proyecto real» para las cartas de `cartas_reales.json`.
-158. [S] Agrupar en la mano las cartas por color de ministerio.
-159. [S] Descartar con deslizamiento hacia abajo (si el gesto no existe).
-160. [S] Deshacer la última jugada (solo antes de cerrar la semana, si el motor lo permite: [S]).
-161. [S] Evento de terremoto con una opción de reconstrucción (realista para Chile).
-162. [S] Evento del Censo (2024: resultados), carta de datos demográficos.
-163. [S] Evento de la COP o cumbre APEC.
-164. [S] Evento «Llega el litio a precio récord».
+138. [S] Carta genérica «Gira presidencial» (crítica 10). **YA RESUELTO (006f8b8: carta `pol_gira_presidencial`).**
+139. [S] Cartas de alcaldes (crítica 8): «Alcalde pide fondos», «Alcalde se suma a tu coalición». **YA RESUELTO (006f8b8: cartas `des_alcalde_fondos` y `des_alcalde_coalicion`).**
+140. [S] Evento anual de Fiestas Patrias (18 y 19 de septiembre) con una opción de gasto. **YA RESUELTO (66badf5: eventos `evt_fiestas_patrias_a1` a `_a4`, con opciones de gasto).**
+141. [S] Evento de Navidad: aguinaldo para el sector público. **PENDIENTE: evento nuevo en `data/eventos.json` (cambia la huella); el aguinaldo ya llega como hecho real en `eventos_reales.json` (Leyes 21.724 y 21.806).**
+142. [S] Evento del Te Deum (ecuménico, 18 de septiembre). **YA RESUELTO (66badf5: el Te Deum va dentro del evento de Fiestas Patrias, opción «Celebración sobria»).**
+143. [S] Evento de la Parada Militar (19 de septiembre). **YA RESUELTO (66badf5: la Parada Militar va dentro del evento de Fiestas Patrias).**
+144. [S] Evento del Día del Trabajador (1 de mayo) con la CUT. **PENDIENTE: evento nuevo en `data/eventos.json`; agrupar con los demás eventos nuevos en un solo PR de datos (§CG).**
+145. [S] Evento del Día de los Pueblos Indígenas (en torno al 20 de junio, solsticio de invierno). **PENDIENTE: evento nuevo en `data/eventos.json`; agrupar en el PR de datos (§CG).**
+146. [S] Evento de sequía en la zona central. **YA RESUELTO (66badf5: `evt_min_agricultura` y `evt_nat_sequia_larga`, más `evt_sequia_norte`).**
+147. [S] Evento de llegada de buses eléctricos para Red Movilidad. **PENDIENTE: evento nuevo en `data/eventos.json`; agrupar en el PR de datos (§CG).**
+148. [S] Revisar que cada carta tenga una línea educativa «Dato real» con su fuente (`data/fuentes.json`). **PENDIENTE: auditoría de 1.685 cartas reales y las curadas; exige cambios masivos en `data/` (tarea de datos aparte).**
+149. [S] Filtrar las cartas «muertas» detectadas por `tests/analisis_cartas_muertas.gd`. **PENDIENTE: depurar cartas muertas cambia `data/cartas*.json` y el balance; correr `tests/analisis_cartas_muertas.gd` en el PR de datos.**
+150. [S] Equilibrar el costo de las cartas de 3 PA con baja utilidad (usar `tools/informe_cartas.py`). **DECISIÓN DEL DUEÑO: reequilibrar costos de 3 movimientos es balance (`tools/informe_cartas.py` da la lista).**
+151. [S] Indicar en la carta si su efecto es nacional o regional (ícono). **HECHO (8b25e8c: la ficha ampliada dice «aprobación nacional» o «aprobación regional»).**
+152. [S] Mostrar en la carta la etapa en que se puede jugar (campaña, gobierno, oposición). **PENDIENTE: las cartas no declaran etapa en los datos; la ventana vive en `disponibilidad` y el filtro de la mano en `sim/`, fuera del alcance.**
+153. [S] Ilustraciones faltantes: listar las cartas sin arte con `tools/cartas_arte.py`. **PENDIENTE: tarea de arte (Hito 1); la lista sale de `python3 tools/cartas_arte.py`.**
+154. [S] Evitar que se repita la misma carta 2 semanas seguidas en la mano. **PENDIENTE: cambia el robo de la mano en `sim/` y las huellas de las pruebas de oro; no es un cambio pequeño.**
+155. [S] Mostrar en el evento cuántas semanas dura su efecto. **PENDIENTE: la duración no es un campo común de los eventos; requiere revisar el esquema de `pendientes`.**
+156. [S] Eventos con imagen de televisión (`escena_tv.gd`) para los más importantes. **YA RESUELTO (66badf5: `EscenaTV` en debates, entrevistas y franja; `overlays_dia.gd::evento`).**
+157. [S] Agregar a la ficha de la carta la etiqueta «Proyecto real» para las cartas de `cartas_reales.json`. **HECHO (01e437c: la ficha ampliada rotula «proyecto real» las cartas `real_*`).**
+158. [S] Agrupar en la mano las cartas por color de ministerio. **DECISIÓN DEL DUEÑO: cambia el orden de la mano de la maqueta.**
+159. [S] Descartar con deslizamiento hacia abajo (si el gesto no existe). **DECISIÓN DEL DUEÑO: un gesto nuevo de descarte cambia las reglas de la mano (§4 de CLAUDE.md).**
+160. [S] Deshacer la última jugada (solo antes de cerrar la semana, si el motor lo permite: [S]). **DECISIÓN DEL DUEÑO: deshacer una jugada choca con el guardado por eventos y el azar con semilla; mecánica nueva.**
+161. [S] Evento de terremoto con una opción de reconstrucción (realista para Chile). **YA RESUELTO (66badf5: `evt_terremoto`, `evt_ext_terremoto` y la cadena `evt_cad_reconstruccion`).**
+162. [S] Evento del Censo (2024: resultados), carta de datos demográficos. **PENDIENTE: evento nuevo en `data/eventos.json` con cifras del Censo 2024 y su fuente; PR de datos.**
+163. [S] Evento de la COP o cumbre APEC. **PENDIENTE: evento nuevo; queda junto a la política exterior (otro agente).**
+164. [S] Evento «Llega el litio a precio récord». **PENDIENTE: evento nuevo ligado al precio del litio (empresas del Estado: otro agente).**
 
 ## 7. Economía y presupuesto
 
-165. [V] Ley de Presupuestos anual (crítica 11) como evento fijo.
-166. [S] Mostrar el presupuesto total en millones de dólares con la etiqueta «ilustrativo».
-167. [S] Gráfico simple de gasto por ministerio (barras) en `panel_presupuesto.gd`.
-168. [S] Precio del cobre en la cabecera económica (`informe_economico.gd`).
-169. [S] Regla de balance estructural como texto educativo.
-170. [S] Indicar la deuda pública (% PIB) como indicador de solo lectura.
-171. [S] Mostrar el IPC y el desempleo de la semana en el informe.
-172. [S] Explicar «Credibilidad fiscal» en una línea dentro del indicador.
-173. [S] Advertir antes de asignar presupuesto extra si eso baja lo fiscal por debajo del umbral crítico.
-174. [V] `motor_presupuesto.gd` devuelve mensajes con alternativa: mostrar siempre la alternativa en la UI (verificar que `panel_presupuesto.gd` la pinte).
-175. [S] Reajuste del sector público como evento anual (noviembre–diciembre).
-176. [S] Salario mínimo como evento anual con votación.
-177. [S] Fondo de Estabilización (FEES) como «colchón» visible.
-178. [S] Mostrar las exportaciones por sector (cobre, fruta, celulosa, salmón).
-179. [S] Unificar el formato de miles con punto y decimales con coma en todo el juego (`Tema.dec`, `Tema.pct`: auditar los usos directos de `%d`).
+165. [V] Ley de Presupuestos anual (crítica 11) como evento fijo. **PENDIENTE: Ley de Presupuestos (V3, otro agente).**
+166. [S] Mostrar el presupuesto total en millones de dólares con la etiqueta «ilustrativo». **PENDIENTE: presupuesto y Ley de Presupuestos (V3, otro agente).**
+167. [S] Gráfico simple de gasto por ministerio (barras) en `panel_presupuesto.gd`. **PENDIENTE: `panel_presupuesto.gd` lo trabaja el agente de la Ley de Presupuestos.**
+168. [S] Precio del cobre en la cabecera económica (`informe_economico.gd`). **YA RESUELTO (66badf5: indicador `cobre` del informe económico, `data/leyes.json › economia`).**
+169. [S] Regla de balance estructural como texto educativo. **PENDIENTE: texto educativo del informe; queda junto al trabajo fiscal de V3 (otro agente).**
+170. [S] Indicar la deuda pública (% PIB) como indicador de solo lectura. **PENDIENTE: indicador nuevo en `data/leyes.json › economia › indicadores` (PR de datos).**
+171. [S] Mostrar el IPC y el desempleo de la semana en el informe. **YA RESUELTO (66badf5: inflación y desempleo en el informe trimestral, §CL).**
+172. [S] Explicar «Credibilidad fiscal» en una línea dentro del indicador. — **HECHO (bbaf2d6): tooltip y toque en el chip «Fiscal» (`Barras.EXPLICA_FISCAL`)**
+173. [S] Advertir antes de asignar presupuesto extra si eso baja lo fiscal por debajo del umbral crítico. **PENDIENTE: advertencia en `panel_presupuesto.gd` (agente de presupuesto).**
+174. [V] `motor_presupuesto.gd` devuelve mensajes con alternativa: mostrar siempre la alternativa en la UI (verificar que `panel_presupuesto.gd` la pinte). **YA RESUELTO (dd85d28: `panel_presupuesto.gd` pinta siempre la alternativa, #174).**
+175. [S] Reajuste del sector público como evento anual (noviembre–diciembre). **YA RESUELTO (66badf5: `evt_opo_reajuste`; además el reajuste real llega por `eventos_reales.json`).**
+176. [S] Salario mínimo como evento anual con votación. **PENDIENTE: evento con votación nuevo en `data/eventos.json` (PR de datos).**
+177. [S] Fondo de Estabilización (FEES) como «colchón» visible. **PENDIENTE: subsidios y fiscal (V3, otro agente).**
+178. [S] Mostrar las exportaciones por sector (cobre, fruta, celulosa, salmón). **PENDIENTE: exportaciones por sector exigen datos nuevos con fuente (acuerdos y TLC, otro agente).**
+179. [S] Unificar el formato de miles con punto y decimales con coma en todo el juego (`Tema.dec`, `Tema.pct`: auditar los usos directos de `%d`). — **HECHO (10e943d): `Tema.pct_frac`, `Tema.dec_signo`; porcentajes, decimales y miles a mano pasan por `Tema`**
 
 ## 8. Precisión cívica (Constitución, quórums, feriados legales)
 
-180. [V] **Umbral presidencial**: `hemiciclo.umbral_victoria_presidencial = 52.0`. En Chile se gana en primera vuelta con **más del 50 %** de los votos válidamente emitidos (Art. 26 CPR). Si el 52 es un ajuste de dificultad, rotularlo así en la UI.
-181. [V] Quórum de **leyes interpretativas**: en `tipos_ley` figura 4/7 en ejercicio. Verificar contra el texto vigente de la CPR (la reforma de 2022, Ley 21.481, bajó la reforma constitucional a 4/7 y las LOC a mayoría absoluta; confirmar en BCN la cifra para las leyes interpretativas) **[S]**.
-182. [V] Reforma constitucional en 4/7 en ejercicio: coincide con el texto vigente tras la Ley 21.481.
-183. [V] LOC con mayoría absoluta en ejercicio: coincide con la reforma de 2022.
-184. [S] Control preventivo obligatorio del TC para las LOC: hoy se modela como un recurso probabilístico (`prob_recurso_tc`): para las LOC debería ser siempre.
-185. [S] Decretos supremos: aclarar que van a toma de razón de la Contraloría, no al TC en primer lugar.
-186. [S] Feriados legales en el calendario: 1 de enero, Viernes y Sábado Santo, 1 de mayo, 21 de mayo, 20 de junio (Pueblos Indígenas), 29 de junio, 16 de julio, 15 de agosto, 18 y 19 de septiembre, 12 de octubre, 31 de octubre, 1 de noviembre, 8 y 25 de diciembre. Verificar los traslados del año en una fuente oficial.
-187. [S] Cuenta Pública el 1 de junio (Art. 24).
-188. [S] Ley de Presupuestos: ingreso a más tardar 3 meses antes del 1 de diciembre de cada año (en la práctica, 30 de septiembre); si no se despacha en 60 días, rige el proyecto del Ejecutivo (Art. 67).
-189. [S] Mandato de 4 años sin reelección inmediata (Art. 25): mencionarlo en la pantalla de fin.
-190. [S] Las elecciones parlamentarias coinciden con la presidencial (noviembre de 2025): el Congreso del juego debería salir de esa elección (crítica 7).
-191. [S] Diputados 155 y senadores 50: coinciden con `hemiciclo` [V].
-192. [S] Gobernadores regionales: segunda vuelta si nadie llega al 40 % (Art. 111). Coincide con `motor_intermedias.gd` [V].
-193. [S] Municipales: los alcaldes se eligen por mayoría simple (sin segunda vuelta); verificar que el «premio a la mayoría» del motor no contradiga esto en el texto.
-194. [S] Delegados presidenciales regionales: el Presidente los designa (dato útil para las giras).
-195. [S] Ministerios: 25 en `gabinete.tamano` [V]: revisar que la lista corresponda a la estructura vigente de 2026.
-196. [S] Rotular todas las cifras ilustrativas con «(ilustrativo)» de forma consistente, como pide `CLAUDE.md`.
-197. [S] Ficha «¿Sabías que…?» al final de cada ley aprobada, con el artículo constitucional (`articulo_constitucional` ya está en los datos [V]).
-198. [S] Revisar el uso de «Cámara de Diputadas y Diputados» (nombre oficial desde 2022) en `congreso.nombres.camara` [V: hoy dice «Cámara de Diputados»].
-199. [S] Cargo de «Ministra o Ministro del Interior» (desde 2025 existe el Ministerio de Seguridad Pública separado: verificar la lista).
-200. [S] Votación obligatoria desde 2022: mencionarla en la elección y en la participación.
+180. [V] **Umbral presidencial**: `hemiciclo.umbral_victoria_presidencial = 52.0`. En Chile se gana en primera vuelta con **más del 50 %** de los votos válidamente emitidos (Art. 26 CPR). Si el 52 es un ajuste de dificultad, rotularlo así en la UI. **YA RESUELTO (3df8838, issue #104: `PantallaEleccion.nota_umbral` rotula el margen como dificultad; `tests/test_umbral_rotulado.gd`).**
+181. [V] Quórum de **leyes interpretativas**: en `tipos_ley` figura 4/7 en ejercicio. Verificar contra el texto vigente de la CPR (la reforma de 2022, Ley 21.481, bajó la reforma constitucional a 4/7 y las LOC a mayoría absoluta; confirmar en BCN la cifra para las leyes interpretativas) **[S]**. **YA RESUELTO (3df8838, issue #105: 4/7 en ejercicio, verificado contra el Art. 66 vigente; `nota_verificacion` en `tipos_ley`, fuente `cpr_leychile_2026`).**
+182. [V] Reforma constitucional en 4/7 en ejercicio: coincide con el texto vigente tras la Ley 21.481. **YA RESUELTO (verificado: Art. 127 en `data/bcn/normas.json`, Ley 21.481).**
+183. [V] LOC con mayoría absoluta en ejercicio: coincide con la reforma de 2022. **YA RESUELTO (3df8838, issue #105: Art. 66 vigente, mayoría absoluta de los en ejercicio).**
+184. [S] Control preventivo obligatorio del TC para las LOC: hoy se modela como un recurso probabilístico (`prob_recurso_tc`): para las LOC debería ser siempre. **YA RESUELTO (3df8838, issue #105: `motor_legal.gd` aplica el control preventivo obligatorio, Art. 93 N° 1).**
+185. [S] Decretos supremos: aclarar que van a toma de razón de la Contraloría, no al TC en primer lugar. **PENDIENTE: pasar el decreto del TC a la Contraloría (Art. 98 y 99) toca `data/leyes.json › tipos_ley` y la huella; PR de datos.**
+186. [S] Feriados legales en el calendario: 1 de enero, Viernes y Sábado Santo, 1 de mayo, 21 de mayo, 20 de junio (Pueblos Indígenas), 29 de junio, 16 de julio, 15 de agosto, 18 y 19 de septiembre, 12 de octubre, 31 de octubre, 1 de noviembre, 8 y 25 de diciembre. Verificar los traslados del año en una fuente oficial. **PENDIENTE: `feriados.gd` solo marca las fiestas de fecha fija del mapa; el calendario completo con traslados exige fuente oficial por año.**
+187. [S] Cuenta Pública el 1 de junio (Art. 24). **YA RESUELTO (66badf5: `evt_cuenta_publica_a1` a `_a4`, día 82 = 1 de junio).**
+188. [S] Ley de Presupuestos: ingreso a más tardar 3 meses antes del 1 de diciembre de cada año (en la práctica, 30 de septiembre); si no se despacha en 60 días, rige el proyecto del Ejecutivo (Art. 67). **PENDIENTE: Ley de Presupuestos (V3, otro agente).**
+189. [S] Mandato de 4 años sin reelección inmediata (Art. 25): mencionarlo en la pantalla de fin. **HECHO (df95cfb: la pantalla de fin cita el Art. 25; si el jugador aprobó su reforma de reelección, dice que es de la partida).**
+190. [S] Las elecciones parlamentarias coinciden con la presidencial (noviembre de 2025): el Congreso del juego debería salir de esa elección (crítica 7). **DECISIÓN DEL DUEÑO: elegir el Congreso con la elección es una mecánica nueva.**
+191. [S] Diputados 155 y senadores 50: coinciden con `hemiciclo` [V]. **YA RESUELTO (verificado: 155 y 50 en `hemiciclo`).**
+192. [S] Gobernadores regionales: segunda vuelta si nadie llega al 40 % (Art. 111). Coincide con `motor_intermedias.gd` [V]. **YA RESUELTO (verificado: `motor_intermedias.gd`, 40 % y segunda vuelta 4 semanas después).**
+193. [S] Municipales: los alcaldes se eligen por mayoría simple (sin segunda vuelta); verificar que el «premio a la mayoría» del motor no contradiga esto en el texto. **YA RESUELTO (verificado: las alcaldías se definen en la primera vuelta y la pantalla lo dice; el «premio» es solo el reparto del modelo).**
+194. [S] Delegados presidenciales regionales: el Presidente los designa (dato útil para las giras). **PENDIENTE: el texto de las giras vive en las cartas (`data/`).**
+195. [S] Ministerios: 25 en `gabinete.tamano` [V]: revisar que la lista corresponda a la estructura vigente de 2026. **YA RESUELTO (66badf5: 25 ministerios en `gabinete.tamano`, con Seguridad Pública).**
+196. [S] Rotular todas las cifras ilustrativas con «(ilustrativo)» de forma consistente, como pide `CLAUDE.md`. **PENDIENTE: auditoría transversal de textos y datos.**
+197. [S] Ficha «¿Sabías que…?» al final de cada ley aprobada, con el artículo constitucional (`articulo_constitucional` ya está en los datos [V]). — **HECHO (f50c45b): `OverlaysDia.sabias_que`, bajo las consecuencias cuando la ley se promulga**
+198. [S] Revisar el uso de «Cámara de Diputadas y Diputados» (nombre oficial desde 2022) en `congreso.nombres.camara` [V: hoy dice «Cámara de Diputados»]. **DECISIÓN DEL DUEÑO: el texto vigente de la CPR (Art. 52, `data/bcn/normas.json`) todavía dice «Cámara de Diputados»; «Diputadas y Diputados» es el nombre que usa la corporación. Cambiarlo toca `data/leyes.json`.**
+199. [S] Cargo de «Ministra o Ministro del Interior» (desde 2025 existe el Ministerio de Seguridad Pública separado: verificar la lista). **YA RESUELTO (66badf5: `data/ministros.json` trae el Ministerio de Seguridad Pública).**
+200. [S] Votación obligatoria desde 2022: mencionarla en la elección y en la participación. **HECHO (1a0b61f: la pantalla de elección dice que el voto es obligatorio, Art. 15 CPR).**
 
 ## 9. Audio
 
-201. [V] Solo hay 3 pistas de música (campaña, gobierno, oposición): agregar una pista corta para la elección y otra para el fin.
-202. [V] Los efectos de sonido son `.wav`: están bien por la latencia, pero son pequeños; revisar que se importen como «ADPCM» para ahorrar memoria.
-203. [S] Deslizadores separados para música y efectos (ya existe el bus propio en `musica.gd` [V]).
-204. [S] Bus «SFX» propio para poder silenciar los efectos sin tocar Master.
-205. [V] La atenuación de -14 dB al perder el foco ya existe: confirmar que pause del todo en Android al ir a segundo plano (ahorro de batería).
-206. [S] Sonido de pluma para la firma de ley.
-207. [S] Sonido de mazo para la votación del Congreso.
-208. [S] Cueca corta (sintetizada) para Fiestas Patrias.
-209. [S] Variar el tono de `toque.wav` ±5 % para que no canse.
-210. [S] Fundido cruzado de 1 s entre pistas al cambiar de etapa.
-211. [S] Respetar el modo silencio del teléfono en el primer arranque (música apagada por defecto en Android).
+201. [V] Solo hay 3 pistas de música (campaña, gobierno, oposición): agregar una pista corta para la elección y otra para el fin. **PENDIENTE: pistas nuevas con `tools/audio/generar_musica.py`; música definitiva en el Hito 1 (tarea humana).**
+202. [V] Los efectos de sonido son `.wav`: están bien por la latencia, pero son pequeños; revisar que se importen como «ADPCM» para ahorrar memoria. **YA RESUELTO (los `.import` no se versionan y Godot 4.7 importa los `.wav` con `compress/mode=2`, Quite OK Audio, más liviano que PCM).**
+203. [S] Deslizadores separados para música y efectos (ya existe el bus propio en `musica.gd` [V]). **PENDIENTE: en Windows ya existen (`AjustesEscritorio`); en Android exige tocar `pantalla_ajustes.gd` y la maqueta de Ajustes.**
+204. [S] Bus «SFX» propio para poder silenciar los efectos sin tocar Master. **HECHO (6e372b0: el bus de efectos existe en todas las plataformas).**
+205. [V] La atenuación de -14 dB al perder el foco ya existe: confirmar que pause del todo en Android al ir a segundo plano (ahorro de batería). **YA RESUELTO (66badf5: `Musica.pausar` detiene la música en segundo plano; `tests/test_segundo_plano.gd`).**
+206. [S] Sonido de pluma para la firma de ley. **HECHO (f26e4c9: `pluma.wav` sintetizado, suena al trazar la rúbrica).**
+207. [S] Sonido de mazo para la votación del Congreso. **HECHO (891b78e: `mazo.wav` sintetizado, suena en la votación de cada cámara).**
+208. [S] Cueca corta (sintetizada) para Fiestas Patrias. **PENDIENTE: la cueca pide composición; música definitiva en el Hito 1.**
+209. [S] Variar el tono de `toque.wav` ±5 % para que no canse. **HECHO (eaec5c7: `toque` con tono aleatorio de 0,95 a 1,05, solo presentación).**
+210. [S] Fundido cruzado de 1 s entre pistas al cambiar de etapa. **YA RESUELTO (66badf5: `Musica.FUNDIDO` = 1,5 s con dos reproductores).**
+211. [S] Respetar el modo silencio del teléfono en el primer arranque (música apagada por defecto en Android). **DECISIÓN DEL DUEÑO: apagar la música por defecto cambia la primera impresión del juego.**
 
 ## 10. Accesibilidad
 
@@ -350,18 +350,18 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 
 ## 16. Presentación para el Fondo Audiovisual
 
-289. [S] Video de 60 s grabado del juego: campaña → elección → firma de una ley → mapa vivo con Fiestas Patrias.
-290. [S] Tres capturas clave: mapa de Chile, hemiciclo votando, mapa de transporte público.
-291. [S] Una página con los objetivos de educación cívica y su vínculo con el currículo de Formación Ciudadana (3.° y 4.° medio).
-292. [S] Tabla de fuentes oficiales usadas (BCN, Servel, DIPRES, EFE, Metro) a partir de `data/fuentes.json`.
-293. [S] Métricas de la prueba cerrada (sesiones, duración media de ~20 min) desde `docs/PRUEBA_CERRADA_INFORMES.md`.
-294. [S] Plan de accesibilidad y regionalidad (las 16 regiones representadas).
-295. [S] Carta de apoyo de un docente o liceo que lo haya probado.
-296. [S] Presupuesto desglosado de la Beta (arte, audio, pruebas).
-297. [S] Cronograma de la Beta en 3 hitos.
-298. [S] Declaración de neutralidad política y de uso de alias satíricos (`docs/COMPLIANCE_CHILE_ONU.md`).
-299. [S] Ficha técnica: Godot 4, Android y Windows, sin conexión, sin anuncios intrusivos.
-300. [S] Kit de prensa corto (logo `icon.svg`, 3 capturas, 2 párrafos).
+289. [S] Video de 60 s grabado del juego: campaña → elección → firma de una ley → mapa vivo con Fiestas Patrias. **PENDIENTE: borrador en `docs/fondo/video_fondo_borrador.mp4` (3df8838); el corte final necesita el arte definitivo (Hito 1, tarea humana).**
+290. [S] Tres capturas clave: mapa de Chile, hemiciclo votando, mapa de transporte público. **YA RESUELTO (3df8838: `docs/fondo/capturas/`).**
+291. [S] Una página con los objetivos de educación cívica y su vínculo con el currículo de Formación Ciudadana (3.° y 4.° medio). **YA RESUELTO (3df8838: `docs/fondo/MATERIALES.md` §1).**
+292. [S] Tabla de fuentes oficiales usadas (BCN, Servel, DIPRES, EFE, Metro) a partir de `data/fuentes.json`. **YA RESUELTO (3df8838: `docs/fondo/FUENTES_OFICIALES.md`).**
+293. [S] Métricas de la prueba cerrada (sesiones, duración media de ~20 min) desde `docs/PRUEBA_CERRADA_INFORMES.md`. **DECISIÓN DEL DUEÑO: las métricas reales salen de la prueba cerrada con personas (`docs/PRUEBA_CERRADA_INFORMES.md`).**
+294. [S] Plan de accesibilidad y regionalidad (las 16 regiones representadas). **YA RESUELTO (3df8838: `docs/fondo/MATERIALES.md` §3).**
+295. [S] Carta de apoyo de un docente o liceo que lo haya probado. **DECISIÓN DEL DUEÑO: la carta la firma un docente; el modelo está en `docs/fondo/MATERIALES.md` §8.**
+296. [S] Presupuesto desglosado de la Beta (arte, audio, pruebas). **DECISIÓN DEL DUEÑO: las cifras las fija el dueño; la estructura está en `MATERIALES.md` §4.**
+297. [S] Cronograma de la Beta en 3 hitos. **YA RESUELTO (3df8838: `MATERIALES.md` §5, tres hitos).**
+298. [S] Declaración de neutralidad política y de uso de alias satíricos (`docs/COMPLIANCE_CHILE_ONU.md`). **YA RESUELTO (3df8838: `MATERIALES.md` §6).**
+299. [S] Ficha técnica: Godot 4, Android y Windows, sin conexión, sin anuncios intrusivos. **YA RESUELTO (3df8838: `MATERIALES.md` §7).**
+300. [S] Kit de prensa corto (logo `icon.svg`, 3 capturas, 2 párrafos). **YA RESUELTO (3df8838: `MATERIALES.md` §9).**
 
 ---
 

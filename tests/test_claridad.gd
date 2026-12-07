@@ -226,8 +226,8 @@ func _correr() -> void:
 	var v_ley := votos.duplicate()  # pendiente rápida 29: al promulgarse, «¿Sabías que…?» con el artículo de la CPR
 	v_ley["senado"] = 30
 	v_ley["camara"] = 100
-	OverlaysDia._consecuencias(col_ok, {"votacion": {"articulo": "Art. 66 inc. 4 CPR"}}, v_ley, {"recurso": false, "cae": false}, main.motor.catalogo_leyes["congreso"]["nombres"], ["senado", "camara"])
-	_check(col_ok.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.begins_with("¿Sabías que") and l.text.contains("Art. 66")), "la ley promulgada cita su artículo")
+	OverlaysDia._consecuencias(col_ok, {"articulo": "Art. 66 inc. 4 CPR", "votacion": {}}, v_ley, {"recurso": false, "cae": false}, main.motor.catalogo_leyes["congreso"]["nombres"], ["senado", "camara"])
+	_check(col_ok.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.begins_with("¿Sabías que")) and col_ok.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains("Art. 66")), "la ley promulgada cita su artículo")
 	col_ok.queue_free()
 	var bts: Array = dv._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree() and b.size.x > 300.0)  # el botón principal (el tutorial también está abierto)
 	var alto_v := root.get_visible_rect().size.y  # 693 en headless; con ventana real, el de la ventana
