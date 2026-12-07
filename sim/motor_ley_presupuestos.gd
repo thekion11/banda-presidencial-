@@ -108,6 +108,8 @@ func verificar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}
 		return {"ok": false, "razon": "lp_fuera_de_plazo"}
 	if bool(v["presentada"]):
 		return {"ok": false, "razon": "lp_ya_presentada"}
+	if m.mod.debate_lp.abierto(int(v["anio"])):
+		return {"ok": false, "razon": "lp_en_debate"}
 	return {"ok": true, "anio": int(v["anio"])}
 
 
@@ -117,10 +119,16 @@ func presentar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}
 	var v := verificar(orientacion, retiros, ajustes)
 	if not bool(v["ok"]):
 		return v
+	m.estado.registrar_entrada("ley_presupuestos", {"anio": int(v["anio"]), "orientacion": orientacion, "retiros": {}, "ajustes": {}})
+	return aplicar(int(v["anio"]), orientacion)
+
+
+func aplicar(anio: int, orientacion: String, apoyo: float = 0.0) -> Dictionary:
+	## Aplica la ley de ese año sin registrar entrada ni verificar el plazo (lo usan presentar() y el cierre del debate, sim/debate_presupuestos.gd):
+	## efectos de la orientación, votación con `apoyo` (fracción de cada cámara ganada en el debate) y costo si no se despacha. Gancho V3-10: el
+	## retiro anual de empresas entrará aquí como otra subdecisión.
 	var e := m.estado
 	var cfg := _cfg()
-	var anio := int(v["anio"])
-	e.registrar_entrada("ley_presupuestos", {"anio": anio, "orientacion": orientacion, "retiros": {}, "ajustes": {}})
 	var meta := e.ind("fiscal")
 	var o: Dictionary = cfg["orientaciones"][orientacion]
 	var hechos: Array = []
@@ -131,7 +139,7 @@ func presentar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}
 		m.fx.aplicar_efecto(e2, 1.0, "")
 		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
 	m.economia.ajustar(o["economia"])
-	var voto := m.legal.votar(e, String(cfg["tipo_ley"]))
+	var voto := m.legal.votar(e, String(cfg["tipo_ley"]), -1, -apoyo)
 	var aprobada := bool(voto["aprobada"])
 	var costo := 0.0
 	if not aprobada:  # sin despacho rige el proyecto del Ejecutivo (Art. 67 CPR), con costo político

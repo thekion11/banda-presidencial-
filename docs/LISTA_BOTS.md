@@ -53,3 +53,5 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 
 ## Bloque 3 — Resto de Sistemas v3 (V3-15 a V3-28), en el orden de `docs/PENDIENTES_USUARIO.md`.
 - [x] V3-24 (B) Investigación de tecnologías: `sim/motor_tecnologias.gd`, catálogo en `leyes.json › tecnologias`, entrada `ext` (módulo «tec»); sección «Ciencia e innovación» en la pestaña Fondos. Falta V3-25 completo (2º cupo con el nodo de C).
+- [x] V3-26 Reparto de la Ley de Presupuestos por temas y ministerios (recomendaciones, relleno automático o manual).
+- [x] V3-27 Debate presupuestario vivo (ministros, oposición, comisión mixta, prensa; votación con el apoyo ganado).

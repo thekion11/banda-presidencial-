@@ -10,6 +10,7 @@ var instituciones: MotorInstituciones
 var ajustes: MotorAjustes
 var canje: MotorCanjePromesa  # «Empujar una promesa» (P07-06)
 var ley_presupuestos: MotorLeyPresupuestos  # Ley de Presupuestos anual (sistemas v3, G)
+var debate_lp: DebatePresupuestos  # reparto por partidas y debate de la Ley de Presupuestos (V3-26 y V3-27)
 var trucos: MotorTrucos  # consola de trucos escondida (P07-01)
 var logros: MotorLogros  # logros con bono de aprobación (P07-02)
 var sintonia: Sintonia  # aprobación ligada a partido y sector (P07-07)
@@ -30,6 +31,7 @@ func _init(p_motor: MotorTurno) -> void:
 	instituciones = MotorInstituciones.new(p_motor)
 	ajustes = MotorAjustes.new(p_motor)
 	ley_presupuestos = MotorLeyPresupuestos.new(p_motor)
+	debate_lp = DebatePresupuestos.new(p_motor)
 	trucos = MotorTrucos.new(p_motor)
 	logros = MotorLogros.new(p_motor)
 	sintonia = Sintonia.new(p_motor)
@@ -54,6 +56,7 @@ func amanecer_gobierno() -> void:
 	subsidios.amanecer()
 	acuerdos.amanecer()
 	tecnologias.amanecer()
+	debate_lp.amanecer()
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -74,6 +77,8 @@ func reproducir(ent: Dictionary) -> void:
 		veto.reproducir(ent)
 	elif String(ent["modulo"]) == "tec":
 		tecnologias.reproducir(ent)
+	elif String(ent["modulo"]) == "lpd":
+		debate_lp.reproducir(ent)
 	elif String(ent["modulo"]) == "consultas":
 		consultas.reproducir(ent)
 	elif String(ent["modulo"]) == "empresas":
