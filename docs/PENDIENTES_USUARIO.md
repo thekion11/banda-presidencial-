@@ -169,12 +169,12 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [x] V3-02 (G) Ley de Presupuestos mínima: evento del 30-sep, 3 orientaciones, votación reutilizada; entrada `ley_presupuestos`.
 - [ ] V3-03 (D) Catálogo `data/empresas_estado.json`: todas las empresas del Estado reales, de control total y parcial, con fuente y fecha en `data/fuentes.json`, esquema y validador.
 - [x] V3-04 (D) `motor_empresas.gd`: resultado semanal (utilidad o déficit) a fiscal; Codelco ligado al cobre, ENAP al petróleo; sin doble conteo.
-- [ ] V3-05 (D) Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha de solo lectura; acceso desde gestión e informe.
-- [ ] V3-06 (D) Retiro de utilidades («cuánto sacar») y mejoras/inversiones; entrada `empresa`.
-- [ ] V3-07 (D) Expansiones y servicios (tarifa, cobertura, calidad).
-- [ ] V3-08 (D) Dotación, funcionarios y puestos (directorio, gerente), con eventos sindicales y escándalos.
-- [ ] V3-09 (D) Crear empresa del Estado (ley de quórum calificado) y privatizar/cerrar.
-- [ ] V3-10 (D+G) Retiro anual por empresa dentro de la Ley de Presupuestos.
+- [x] V3-05 (D) Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha de solo lectura; acceso desde gestión (desde el informe trimestral, pendiente). P07-11: «ver todas» hecho; Potenciar, Expandir y Modernizar en V3-06..V3-08.
+- [x] V3-06 (D) Retiro de utilidades («cuánto sacar») y mejoras/inversiones; entrada `empresa`.
+- [x] V3-07 (D) Expansiones y servicios (tarifa, cobertura, calidad).
+- [x] V3-08 (D) Dotación, funcionarios y puestos (directorio, gerente), con eventos sindicales y escándalos.
+- [x] V3-09 (D) Crear empresa del Estado (ley de quórum calificado) y privatizar/cerrar.
+- [x] V3-10 (D+G) Retiro anual por empresa dentro de la Ley de Presupuestos.
 - [ ] V3-11 (E) `motor_subsidios.gd` + `data/subsidios.json` con `flexible`, `base_legal` y fuente; costo semanal y habituación.
 - [ ] V3-12 (E) «Gasto permanente» en `panel_presupuesto`: ajustar/derogar solo los flexibles; los inflexibles solo por ley; entrada `subsidio`.
 - [ ] V3-13 (F) Acuerdos reales con fuente + inventados rotulados; `motor_acuerdos.gd` con efecto en inversión y crecimiento.
