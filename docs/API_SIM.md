@@ -25,6 +25,25 @@
 - `elegir_evento(grupo: Dictionary) -> Dictionary` — Elige el evento aleatorio de la semana (o {} si no ocurre ninguno) respetando descansos, estaciones y el ritmo de decisiones del año.
 - `registrar(evt: Dictionary, ahora: int) -> void` — Llamado por aplicar_evento: deja constancia de que el evento ocurrió esta semana.
 
+## `EmpresasPropiedad` (`sim/empresas_propiedad.gd`)
+
+- `cfg() -> Dictionary` — Cifras de propiedad ({} si leyes.json no las trae).
+- `modelo_de(id: String) -> String` — Modelo de gestión elegido para la empresa ("" si conserva el de partida).
+- `resultado_modelo(id: String) -> float` — Fracción de |resultado base| que el modelo suma al año (0 sin modelo).
+- `vigentes(base: Array) -> Array` — Catálogo real sin las cerradas ni las vendidas del todo (las vendidas en parte quedan como «parcial» con su parte) más las creadas.
+- `flujo_perdido_anual(base: Array) -> float` — Resultado base anual de las empresas reales vendidas o cerradas que ya no llega a la caja (en la caja de partida sí estaba).
+- `n_creadas() -> int` — Empresas creadas en la partida (también las ya vendidas o cerradas).
+- `costo_crear(modelo: String) -> float` — Caja fiscal que cuesta crear una empresa con ese modelo (el socio privado de la mixta pone parte).
+- `venta(e: Dictionary, b: String) -> float` — Ingreso único por privatizar («parcial» o «total») la parte que hoy tiene el Estado: múltiplo × resultado de hoy, con piso.
+- `indemnizacion(e: Dictionary) -> float` — Costo fiscal de cerrar la empresa (indemnizaciones por su dotación).
+- `verificar(accion: String, a: String, b: String) -> Dictionary` — crear (a = sector, b = modelo), privatizar (a = id, b = parcial|total), cerrar (a = id) o modelo (a = id, b = modelo).
+- `aplicar(accion: String, a: String, b: String) -> String` — Aplica una acción ya verificada (la registra MotorEmpresas). Devuelve el texto para el jugador.
+- `periodo() -> void` — Cada periodo: aprobación de cada modelo y, en el Estado empresario, posibles críticas por competir con privados (azar sembrado).
+- `verificar_retiros(retiros: Variant) -> Dictionary` — ¿Sirve este reparto de retiros {id: porcentaje} para la Ley de Presupuestos? Solo empresas vigentes de control total y
+- `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos (sim/motor_ley_presupuestos.gd): fija el retiro de utilidades {id: porcentaje} del
+- `retiro_anual() -> void` — V3-10 autónomo: en la última semana del plazo de la Ley de Presupuestos, si esa ley no fijó los retiros del año, el directorio
+- `retiro_fijado(anio: int) -> String` — Quién fijó los retiros de ese año: "ley", "directorio" o "" si nadie todavía.
+
 ## `Encuestas` (`sim/encuestas.gd`)
 
 - `static registrar(m: MotorTurno) -> void` — Anota la encuesta de la semana (intención de voto, margen, umbral, rival, regiones débiles) sin usar el azar de la partida.
@@ -253,10 +272,10 @@
 
 ## `MotorEmpresas` (`sim/motor_empresas.gd`)
 
-- `empresas() -> Array` — Lista del catálogo (vacía si no se cargó).
+- `empresas() -> Array` — Empresas vigentes: las reales (sin las cerradas o vendidas; las vendidas en parte, con su parte) más las creadas en la partida.
 - `factor(e: Dictionary) -> float` — Multiplicador del resultado por el precio ligado: 1 + elasticidad × (precio / media − 1); 1 si no está ligada a un precio del juego.
-- `resultado_anual(e: Dictionary) -> float` — Resultado anual de la empresa hoy, en puntos fiscales: base × factor del precio + |base| × (multiplicador de gestión − 1).
-- `desvio_semanal() -> float` — Suma de (resultado de hoy − base) / semanas del año de todas las empresas: lo que este motor agrega a la caja por semana.
+- `resultado_anual(e: Dictionary) -> float` — Resultado anual de la empresa hoy, en puntos fiscales: base × factor del precio + |base| × (multiplicador de gestión − 1 + modelo).
+- `desvio_semanal() -> float` — Suma de (resultado de hoy − base) / semanas del año de las reales, más el resultado completo de las creadas, menos el flujo
 - `resumen() -> Dictionary` — Solo salida: {total_base, total_hoy, utilidad, deficit, n} del conjunto, en puntos fiscales al año.
 - `amanecer() -> void` — En gobierno, cada `cada_semanas` semanas suma a la caja el desvío de esas semanas (acotado a ± tope_periodo).
 - `estado_de(id: String) -> Dictionary` — Estado de gestión de una empresa (copia con valores por defecto si aún no hay acciones; no crea la clave).
@@ -265,6 +284,9 @@
 - `verificar(accion: String, id: String, b: String) -> Dictionary` — ¿Se puede hacer `accion` sobre la empresa `id` con parámetro `b`? {ok} o {ok:false, razon} (texto en razones.gd).
 - `actuar(accion: String, id: String, b: String = "") -> Dictionary` — Ejecuta una acción sobre una empresa y la registra en el guardado. {ok, texto} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo empresas.
+- `fijar_retiro(id: String, frac: float) -> void` — Fija el retiro de utilidades (0–1) de una empresa sin pasar por la decisión semanal (Ley de Presupuestos, directorio, creación).
+- `marcar_semana(id: String) -> void` — Anota que la empresa ya tuvo su decisión de esta semana.
+- `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos: retiros {id: porcentaje} del año `anio` (ver EmpresasPropiedad.fijar_retiros_ley).
 
 ## `MotorEquipo` (`sim/motor_equipo.gd`)
 

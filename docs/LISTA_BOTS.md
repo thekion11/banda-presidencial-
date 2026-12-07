@@ -15,7 +15,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] P07-07 Aprobación ligada al partido, al sector político y al personaje (peso del personaje 0 hasta V3-15).
 - [x] P07-10 Modernizar el Estado (reforma por etapas, ligada a instituciones).
 - [ ] P07-08 Países que proponen acuerdos económicos (después de V3-13).
-- [ ] P07-09 Empresas del Estado: modelo de gestión al aprobar y «Estado empresario» — **se hace dentro de V3-03..V3-10** (Bloque 2), no aparte.
+- [x] P07-09 Empresas del Estado: modelo de gestión al aprobar y «Estado empresario» — **se hace dentro de V3-03..V3-10** (Bloque 2), no aparte.
 - [x] P07-11 Pantalla de empresas del Estado: ver todas, **Potenciar, Expandir y Modernizar** — dentro de V3-05..V3-08 (Bloque 2), adelantados al inicio del Bloque 2. Avance: V3-05 hecho (ver todas y ficha de solo lectura); Potenciar, Expandir y Modernizar hechos en la ficha (V3-06..V3-08).
 
 ## Bloque 1 — Arreglos sencillos verificados (`docs/MEJORAS_PRUEBA_03DIC.md`)

@@ -9,10 +9,13 @@ extends RefCounted
 ## plazo), expandir, tarifa del servicio, dotación (recortar puede traer huelga) y gerente (técnico u operador político, que puede
 ## dar escándalo). Estado solo tras la primera acción: estado.extra["empresas"] = {id: {cap, retiro, tarifa, dot, gerente, exp,
 ## mod_lista, mod_cap, ult}}; cada decisión es una entrada «ext» (módulo «empresas», accion, a = id, b = parámetro). Azar propio sembrado.
+## Crear (a = sector, b = modelo), privatizar, cerrar y cambiar el modelo (V3-09, P07-09) y el retiro anual (V3-10) viven en
+## EmpresasPropiedad (`prop`), con las mismas entradas «ext».
 
 var catalogo: Dictionary = {}  # data/empresas_estado.json (lo asigna Partida.armar)
 var _ref: WeakRef
 var _azar := RandomNumberGenerator.new()
+var prop: EmpresasPropiedad  # crear, privatizar, cerrar, modelo y retiro anual (V3-09, V3-10, P07-09)
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -20,6 +23,7 @@ var m: MotorTurno:
 
 func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
+	prop = EmpresasPropiedad.new(p_motor)
 
 
 func _cfg() -> Dictionary:
@@ -27,8 +31,8 @@ func _cfg() -> Dictionary:
 
 
 func empresas() -> Array:
-	## Lista del catálogo (vacía si no se cargó).
-	return catalogo.get("empresas", [])
+	## Empresas vigentes: las reales (sin las cerradas o vendidas; las vendidas en parte, con su parte) más las creadas en la partida.
+	return prop.vigentes(catalogo.get("empresas", []))
 
 
 func factor(e: Dictionary) -> float:
@@ -44,17 +48,18 @@ func factor(e: Dictionary) -> float:
 
 
 func resultado_anual(e: Dictionary) -> float:
-	## Resultado anual de la empresa hoy, en puntos fiscales: base × factor del precio + |base| × (multiplicador de gestión − 1).
+	## Resultado anual de la empresa hoy, en puntos fiscales: base × factor del precio + |base| × (multiplicador de gestión − 1 + modelo).
 	var base := float(e["resultado_anual_ilustrativo"])
-	return base * factor(e) + absf(base) * (multiplicador(String(e["id"])) - 1.0)
+	return base * factor(e) + absf(base) * (multiplicador(String(e["id"])) - 1.0 + prop.resultado_modelo(String(e["id"])))
 
 
 func desvio_semanal() -> float:
-	## Suma de (resultado de hoy − base) / semanas del año de todas las empresas: lo que este motor agrega a la caja por semana.
-	var s := 0.0
+	## Suma de (resultado de hoy − base) / semanas del año de las reales, más el resultado completo de las creadas, menos el flujo
+	## perdido de las vendidas o cerradas: lo que este motor agrega a la caja por semana.
+	var s := -prop.flujo_perdido_anual(catalogo.get("empresas", []))
 	for e in empresas():
-		s += (resultado_anual(e) - float(e["resultado_anual_ilustrativo"])) / float(_cfg()["semanas_por_anio"])
-	return s
+		s += resultado_anual(e) - (0.0 if bool(e.get("creada", false)) else float(e["resultado_anual_ilustrativo"]))
+	return s / float(_cfg()["semanas_por_anio"])
 
 
 func resumen() -> Dictionary:
@@ -77,8 +82,12 @@ func resumen() -> Dictionary:
 func amanecer() -> void:
 	## En gobierno, cada `cada_semanas` semanas suma a la caja el desvío de esas semanas (acotado a ± tope_periodo).
 	var c := _cfg()
-	if c.is_empty() or empresas().is_empty() or m.estado.etapa != "gobierno" or m.estado.turno_actual % int(c["cada_semanas"]) != 0:
+	if c.is_empty() or empresas().is_empty() or m.estado.etapa != "gobierno":
 		return
+	prop.retiro_anual()
+	if m.estado.turno_actual % int(c["cada_semanas"]) != 0:
+		return
+	prop.periodo()
 	var d := clampf(desvio_semanal() * float(c["cada_semanas"]), -float(c["tope_periodo"]), float(c["tope_periodo"]))
 	d += _periodo_acciones()
 	if not is_zero_approx(d):
@@ -123,6 +132,8 @@ func buscar(id: String) -> Dictionary:
 
 func verificar(accion: String, id: String, b: String) -> Dictionary:
 	## ¿Se puede hacer `accion` sobre la empresa `id` con parámetro `b`? {ok} o {ok:false, razon} (texto en razones.gd).
+	if accion in EmpresasPropiedad.ACCIONES:
+		return prop.verificar(accion, id, b)
 	var a := _acc()
 	var e := buscar(id)
 	if a.is_empty() or e.is_empty() or not (accion in ["retiro", "potenciar", "modernizar", "expandir", "tarifa", "dotacion", "nombrar"]):
@@ -167,13 +178,40 @@ func actuar(accion: String, id: String, b: String = "") -> Dictionary:
 	if not bool(v["ok"]):
 		return v
 	m.estado.registrar_entrada("ext", {"modulo": "empresas", "accion": accion, "a": id, "b": b})
-	return {"ok": true, "texto": _aplicar(accion, id, b)}
+	return {"ok": true, "texto": _ejecutar(accion, id, b)}
 
 
 func reproducir(ent: Dictionary) -> void:
 	## Replay de una entrada «ext» del módulo empresas.
 	if bool(verificar(String(ent["accion"]), String(ent["a"]), String(ent["b"]))["ok"]):
-		_aplicar(String(ent["accion"]), String(ent["a"]), String(ent["b"]))
+		_ejecutar(String(ent["accion"]), String(ent["a"]), String(ent["b"]))
+
+
+func _ejecutar(accion: String, id: String, b: String) -> String:
+	if accion in EmpresasPropiedad.ACCIONES:
+		var t := prop.aplicar(accion, id, b)
+		m.estado.registrar_accion("empresa", {"accion": accion, "id": id, "b": b})
+		return t
+	return _aplicar(accion, id, b)
+
+
+func fijar_retiro(id: String, frac: float) -> void:
+	## Fija el retiro de utilidades (0–1) de una empresa sin pasar por la decisión semanal (Ley de Presupuestos, directorio, creación).
+	var s := estado_de(id)
+	s["retiro"] = frac
+	_guardar(id, s)
+
+
+func marcar_semana(id: String) -> void:
+	## Anota que la empresa ya tuvo su decisión de esta semana.
+	var s := estado_de(id)
+	s["ult"] = m.estado.turno_actual
+	_guardar(id, s)
+
+
+func fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary:
+	## Gancho de V3-10 para la Ley de Presupuestos: retiros {id: porcentaje} del año `anio` (ver EmpresasPropiedad.fijar_retiros_ley).
+	return prop.fijar_retiros_ley(anio, retiros)
 
 
 func _aplicar(accion: String, id: String, b: String) -> String:

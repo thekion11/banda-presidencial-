@@ -1,0 +1,267 @@
+class_name EmpresasPropiedad
+extends RefCounted
+## Propiedad de las empresas del Estado (V3-09, V3-10 y P07-09; docs/DISENO_SISTEMAS_V3.md §D, docs/PEDIDOS_07DIC.md). Crear una empresa
+## nueva eligiendo su modelo de gestión (servicio público, Estado empresario o mixta), privatizarla (venta parcial o total: ingreso único
+## a la caja, pierde el flujo, cuesta aprobación), cerrarla o cambiarle el modelo; cada una es una ley simple que cuesta capital político.
+## Retiro anual (V3-10): la Ley de Presupuestos lo fija con fijar_retiros_ley; si no lo hace, en la última semana de su plazo el
+## directorio de cada empresa con modelo aplica el retiro de su modelo. Estado solo tras actuar: estado.extra["empresas_prop"] =
+## {creadas: {id: sector}, vendida: {id: fracción}, cerradas: {id: true}, modelos: {id: modelo}, retiros: {año: "ley"|"directorio"}}.
+## Cifras en data/leyes.json › empresas_estado › propiedad. Lo usa MotorEmpresas (motor.mod.empresas.prop).
+
+const ACCIONES := ["crear", "privatizar", "cerrar", "modelo"]
+const PREFIJO := "creada_"
+
+var _ref: WeakRef
+var _azar := RandomNumberGenerator.new()
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func cfg() -> Dictionary:
+	## Cifras de propiedad ({} si leyes.json no las trae).
+	return m.catalogo_leyes.get("empresas_estado", {}).get("propiedad", {})
+
+
+func _st() -> Dictionary:
+	var base := {"creadas": {}, "vendida": {}, "cerradas": {}, "modelos": {}, "retiros": {}}
+	base.merge(m.estado.extra.get("empresas_prop", {}), true)
+	return base
+
+
+func _guardar(st: Dictionary) -> void:
+	m.estado.extra["empresas_prop"] = st
+
+
+func modelo_de(id: String) -> String:
+	## Modelo de gestión elegido para la empresa ("" si conserva el de partida).
+	return String(_st()["modelos"].get(id, ""))
+
+
+func resultado_modelo(id: String) -> float:
+	## Fracción de |resultado base| que el modelo suma al año (0 sin modelo).
+	var mo := modelo_de(id)
+	return float(cfg()["modelos"][mo]["resultado"]) if mo != "" else 0.0
+
+
+func vigentes(base: Array) -> Array:
+	## Catálogo real sin las cerradas ni las vendidas del todo (las vendidas en parte quedan como «parcial» con su parte) más las creadas.
+	var st := _st()
+	if not m.estado.extra.has("empresas_prop"):
+		return base
+	var res: Array = []
+	for e in base:
+		_agregar(res, e, st)
+	for id in st["creadas"].keys():
+		var sec: Dictionary = cfg()["sectores"][String(st["creadas"][id])]
+		var mo: Dictionary = cfg()["modelos"][String(st["modelos"][id])]
+		_agregar(res, {"id": String(id), "nombre": String(sec["nombre"]), "sector": String(sec["sector"]), "control": "total", "creada": true,
+				"participacion_estado": int(mo["participacion"]), "ministerio_relacionado": String(sec["ministerio"]), "ligada_a": null,
+				"resultado_anual_ilustrativo": float(sec["resultado"]), "dotacion": int(sec["dotacion"]), "fuente": "empresa creada en la partida"}, st)
+	return res
+
+
+func _agregar(res: Array, e: Dictionary, st: Dictionary) -> void:
+	var id := String(e["id"])
+	var f := float(st["vendida"].get(id, 0.0))
+	if st["cerradas"].has(id) or f >= 1.0:
+		return
+	if f <= 0.0:
+		res.append(e)
+		return
+	var c: Dictionary = e.duplicate()
+	c["control"] = "parcial"
+	c["participacion_estado"] = roundi(float(e["participacion_estado"]) * (1.0 - f))
+	c["resultado_anual_ilustrativo"] = float(e["resultado_anual_ilustrativo"]) * (1.0 - f)
+	res.append(c)
+
+
+func flujo_perdido_anual(base: Array) -> float:
+	## Resultado base anual de las empresas reales vendidas o cerradas que ya no llega a la caja (en la caja de partida sí estaba).
+	if not m.estado.extra.has("empresas_prop"):
+		return 0.0
+	var st := _st()
+	var s := 0.0
+	for e in base:
+		var id := String(e["id"])
+		var f := 1.0 if st["cerradas"].has(id) else float(st["vendida"].get(id, 0.0))
+		s += f * float(e["resultado_anual_ilustrativo"])
+	return s
+
+
+func n_creadas() -> int:
+	## Empresas creadas en la partida (también las ya vendidas o cerradas).
+	return (_st()["creadas"] as Dictionary).size()
+
+
+func costo_crear(modelo: String) -> float:
+	## Caja fiscal que cuesta crear una empresa con ese modelo (el socio privado de la mixta pone parte).
+	return float(cfg()["capital_fiscal"]) * float(cfg()["modelos"][modelo]["aporte_fiscal"])
+
+
+func venta(e: Dictionary, b: String) -> float:
+	## Ingreso único por privatizar («parcial» o «total») la parte que hoy tiene el Estado: múltiplo × resultado de hoy, con piso.
+	var r: float = maxf(m.mod.empresas.resultado_anual(e), 0.0)
+	var frac := float(cfg()["privatizar"]["parcial"]) if b == "parcial" else 1.0
+	return maxf(float(cfg()["privatizar"]["piso"]), float(cfg()["privatizar"]["multiplo"]) * r) * frac
+
+
+func indemnizacion(e: Dictionary) -> float:
+	## Costo fiscal de cerrar la empresa (indemnizaciones por su dotación).
+	return float(e.get("dotacion", 0)) * float(cfg()["cerrar"]["indemnizacion_por_persona"])
+
+
+func verificar(accion: String, a: String, b: String) -> Dictionary:
+	## crear (a = sector, b = modelo), privatizar (a = id, b = parcial|total), cerrar (a = id) o modelo (a = id, b = modelo).
+	var c := cfg()
+	if c.is_empty() or not (accion in ACCIONES):
+		return {"ok": false, "razon": "empresa_invalida"}
+	if m.estado.etapa != "gobierno":
+		return {"ok": false, "razon": "empresa_sin_gobierno"}
+	if m.estado.ind("capital") < float(c["costo_capital_ley"]):
+		return {"ok": false, "razon": "empresa_sin_capital"}
+	if accion == "crear":
+		if not c["sectores"].has(a) or not c["modelos"].has(b):
+			return {"ok": false, "razon": "empresa_parametro"}
+		if _st()["creadas"].has(PREFIJO + a):
+			return {"ok": false, "razon": "empresa_ya_creada"}
+		if n_creadas() >= int(c["max_creadas"]):
+			return {"ok": false, "razon": "empresa_tope"}
+		if m.estado.ind("fiscal") < costo_crear(b):
+			return {"ok": false, "razon": "empresa_sin_caja"}
+		return {"ok": true}
+	var me: MotorEmpresas = m.mod.empresas
+	var e := me.buscar(a)
+	if e.is_empty():
+		return {"ok": false, "razon": "empresa_invalida"}
+	if String(e["control"]) != "total" and not (accion == "privatizar" and b == "total" and _st()["vendida"].has(a)):
+		return {"ok": false, "razon": "empresa_parcial"}
+	if int(me.estado_de(a)["ult"]) == m.estado.turno_actual:
+		return {"ok": false, "razon": "empresa_ya_semana"}
+	match accion:
+		"privatizar":
+			if not (b in ["parcial", "total"]) or (b == "parcial" and _st()["vendida"].has(a)):
+				return {"ok": false, "razon": "empresa_parametro"}
+		"cerrar":
+			if m.estado.ind("fiscal") < indemnizacion(e):
+				return {"ok": false, "razon": "empresa_sin_caja"}
+		"modelo":
+			if not c["modelos"].has(b) or modelo_de(a) == b:
+				return {"ok": false, "razon": "empresa_parametro"}
+	return {"ok": true}
+
+
+func aplicar(accion: String, a: String, b: String) -> String:
+	## Aplica una acción ya verificada (la registra MotorEmpresas). Devuelve el texto para el jugador.
+	var c := cfg()
+	var motivo := String(c["texto_motivo"])
+	var st := _st()
+	var me: MotorEmpresas = m.mod.empresas
+	m.fx.sumar_ind("capital", -float(c["costo_capital_ley"]), motivo)
+	var texto := ""
+	match accion:
+		"crear":
+			var id := PREFIJO + a
+			m.fx.sumar_ind("fiscal", -costo_crear(b), motivo)
+			st["creadas"][id] = a
+			st["modelos"][id] = b
+			_guardar(st)
+			me.fijar_retiro(id, float(c["modelos"][b]["retiro_anual"]) / 100.0)
+			texto = "Ley aprobada: nace %s con modelo «%s»." % [String(c["sectores"][a]["nombre"]), String(c["modelos"][b]["nombre"])]
+			a = id
+		"privatizar":
+			var e := me.buscar(a)
+			m.fx.sumar_ind("fiscal", venta(e, b), motivo)
+			var previa := float(st["vendida"].get(a, 0.0))
+			st["vendida"][a] = 1.0 if b == "total" else previa + float(c["privatizar"]["parcial"]) * (1.0 - previa)
+			m.fx.delta_aprobacion(float(c["privatizar"]["aprobacion_" + b]), "")
+			_guardar(st)
+			texto = "Privatización %s: entra la venta a la caja y se pierde su flujo." % ("parcial" if b == "parcial" else "total")
+		"cerrar":
+			m.fx.sumar_ind("fiscal", -indemnizacion(me.buscar(a)), motivo)
+			st["cerradas"][a] = true
+			m.fx.delta_aprobacion(float(c["cerrar"]["aprobacion"]), "")
+			_guardar(st)
+			texto = "Empresa cerrada: se pagan las indemnizaciones y deja de sumar o restar a la caja."
+		"modelo":
+			st["modelos"][a] = b
+			_guardar(st)
+			texto = "Nuevo modelo de gestión: %s." % String(c["modelos"][b]["nombre"])
+	me.marcar_semana(a)
+	return texto
+
+
+func periodo() -> void:
+	## Cada periodo: aprobación de cada modelo y, en el Estado empresario, posibles críticas por competir con privados (azar sembrado).
+	if not m.estado.extra.has("empresas_prop"):
+		return
+	var st := _st()
+	var me: MotorEmpresas = m.mod.empresas
+	for id in st["modelos"].keys():
+		if me.buscar(String(id)).is_empty():
+			continue
+		var mo: Dictionary = cfg()["modelos"][String(st["modelos"][id])]
+		if not is_zero_approx(float(mo["aprobacion_periodo"])):
+			m.fx.delta_aprobacion(float(mo["aprobacion_periodo"]), "")
+		_azar.seed = Huella.fnv32("%d:%d:%d:%s:critica" % [m.estado.semilla, m.estado.ciclo, m.estado.turno_actual, String(id)])
+		if _azar.randf() < float(mo["prob_critica"]):
+			m.fx.delta_aprobacion(float(mo["critica_aprobacion"]), "")
+
+
+func verificar_retiros(retiros: Variant) -> Dictionary:
+	## ¿Sirve este reparto de retiros {id: porcentaje} para la Ley de Presupuestos? Solo empresas vigentes de control total y
+	## porcentajes de la lista empresas_estado › acciones › retiros. {ok} o {ok:false, razon}.
+	if not (retiros is Dictionary):
+		return {"ok": false, "razon": "empresa_parametro"}
+	var me: MotorEmpresas = m.mod.empresas
+	var lista: Array = m.catalogo_leyes["empresas_estado"]["acciones"]["retiros"]
+	for id in (retiros as Dictionary).keys():
+		var e := me.buscar(String(id))
+		if e.is_empty() or String(e["control"]) != "total":
+			return {"ok": false, "razon": "empresa_parcial" if not e.is_empty() else "empresa_invalida"}
+		var p: Variant = retiros[id]
+		if not (p is int or p is float) or not (float(roundi(float(p))) in lista):
+			return {"ok": false, "razon": "empresa_parametro"}
+	return {"ok": true}
+
+
+func fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary:
+	## Gancho de V3-10 para la Ley de Presupuestos (sim/motor_ley_presupuestos.gd): fija el retiro de utilidades {id: porcentaje} del
+	## año `anio` y marca ese año como fijado por ley (el directorio ya no lo toca). No registra entrada: la registra la ley y se
+	## reproduce al reproducir la ley. {ok} o {ok:false, razon}.
+	var v := verificar_retiros(retiros)
+	if not bool(v["ok"]):
+		return v
+	for id in (retiros as Dictionary).keys():
+		m.mod.empresas.fijar_retiro(String(id), float(roundi(float(retiros[id]))) / 100.0)
+	var st := _st()
+	st["retiros"][str(anio)] = "ley"
+	_guardar(st)
+	return {"ok": true}
+
+
+func retiro_anual() -> void:
+	## V3-10 autónomo: en la última semana del plazo de la Ley de Presupuestos, si esa ley no fijó los retiros del año, el directorio
+	## de cada empresa con modelo aplica el retiro de su modelo. Sin empresas con modelo no hace nada (no crea estado).
+	if not m.estado.extra.has("empresas_prop") or (_st()["modelos"] as Dictionary).is_empty():
+		return
+	var v: Dictionary = m.mod.ley_presupuestos.ventana()
+	if not bool(v["abierta"]) or int(v["semanas_restantes"]) > 0 or _st()["retiros"].has(str(int(v["anio"]))):
+		return
+	var st := _st()
+	for id in st["modelos"].keys():
+		var e: Dictionary = m.mod.empresas.buscar(String(id))
+		if not e.is_empty() and String(e["control"]) == "total":
+			m.mod.empresas.fijar_retiro(String(id), float(cfg()["modelos"][String(st["modelos"][id])]["retiro_anual"]) / 100.0)
+	st = _st()
+	st["retiros"][str(int(v["anio"]))] = "directorio"
+	_guardar(st)
+
+
+func retiro_fijado(anio: int) -> String:
+	## Quién fijó los retiros de ese año: "ley", "directorio" o "" si nadie todavía.
+	return String(_st()["retiros"].get(str(anio), ""))

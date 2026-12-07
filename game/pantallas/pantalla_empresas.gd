@@ -6,8 +6,9 @@ extends RefCounted
 ## «Ficha» abre el detalle: ministerio, dotación, precio ligado (cobre, petróleo) con su efecto de hoy y fuente.
 ## Todo sale de motor.mod.empresas (sim/motor_empresas.gd). En las de control total, la ficha trae la gestión (V3-06..V3-08, P07-11):
 ## Potenciar, Expandir y Modernizar, retiro de utilidades, tarifa, dotación y gerente; cada botón llama a MotorEmpresas.actuar.
+## V3-09 y P07-09: «Crear empresa» (sector y modelo de gestión, por ley) y, en la ficha, cambiar el modelo, privatizar o cerrar.
 
-const FILTROS := [["todas", "Todas"], ["total", "Control total"], ["parcial", "Parcial"]]
+const FILTROS := [["todas", "Todas"], ["total", "Total"], ["parcial", "Parcial"], ["creadas", "Creadas"]]
 const SECTORES := {"agricultura": "Agricultura", "comercio": "Comercio", "defensa": "Defensa", "energia": "Energía", "finanzas": "Finanzas",
 		"medios": "Medios", "mineria": "Minería", "puertos": "Puertos", "sanitario": "Sanitario", "servicios": "Servicios", "transporte": "Transporte"}
 const PRECIOS := {"cobre": "el cobre", "petroleo": "el petróleo", "litio": "el litio"}
@@ -36,7 +37,7 @@ static func usd(motor: MotorTurno, puntos: float) -> String:
 static func filtrar(motor: MotorTurno, filtro: String) -> Array:
 	var res: Array = []
 	for e in motor.mod.empresas.empresas():
-		if filtro == "todas" or String(e["control"]) == filtro:
+		if filtro == "todas" or String(e["control"]) == filtro or (filtro == "creadas" and bool(e.get("creada", false))):
 			res.append(e)
 	return res
 
@@ -73,6 +74,10 @@ static func crear(motor: MotorTurno) -> Control:
 			int(r["n"]), int(r["utilidad"]), int(r["deficit"]), usd(motor, float(r["total_hoy"])), usd(motor, float(r["total_base"]))], 11, Tema.TEXTO_SUAVE)
 	res.name = "ResumenEmpresas"
 	col.add_child(res)
+	var nueva := Tema.boton("Crear empresa", Tema.ORO, Tema.TINTA, 13, 44)
+	nueva.name = "BotonCrearEmpresa"
+	nueva.pressed.connect(func() -> void: capa.add_child(panel_crear(motor)))
+	col.add_child(nueva)
 	var chips := HBoxContainer.new()
 	chips.add_theme_constant_override("separation", 6)
 	col.add_child(chips)
@@ -192,6 +197,7 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 		["Dotación", "%s personas (aprox.)" % Tema.miles(int(e.get("dotacion", 0)))],
 		["Precio", texto_precio(motor, e)],
 		["Fuente", String(e.get("fuente", "s/d"))],
+		["Modelo de gestión", _nombre_modelo(motor, String(e["id"]))],
 	]
 	for f in filas:
 		var caja := VBoxContainer.new()
@@ -201,7 +207,9 @@ static func ficha(motor: MotorTurno, e: Dictionary, aviso: String = "") -> Contr
 		cuerpo.add_child(caja)
 	if String(e["control"]) == "total" and not motor.catalogo_leyes.get("empresas_estado", {}).get("acciones", {}).is_empty():
 		_gestion(motor, e, cuerpo, velo, aviso)
-	cuerpo.add_child(Tema.etiqueta("Cifras ilustrativas (1 punto fiscal ≈ US$%s M)." % Tema.miles(roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, 1.0))), 10, Tema.TEXTO_SUAVE))
+	if bool(e.get("creada", false)):
+		cuerpo.add_child(FilasUI.nota("Empresa creada en la partida."))
+	cuerpo.add_child(FilasUI.nota("Cifras ilustrativas (1 punto fiscal ≈ US$%s M)." % Tema.miles(roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, 1.0)))))
 	return velo
 
 
@@ -228,6 +236,10 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 		["Dotación", [["dotacion", "menos", "Recortar"], ["dotacion", "mas", "Contratar"]]],
 		["Gerente general", [["nombrar", "tecnico", "Técnico"], ["nombrar", "operador", "Operador"]]],
 	]
+	var pr: Dictionary = me.prop.cfg()
+	if not pr.is_empty():
+		grupos.append(["Modelo de gestión (por ley)", pr["orden_modelos"].map(func(k: Variant) -> Array: return ["modelo", String(k), String(pr["modelos"][k]["nombre"])])])
+		grupos.append(["Propiedad (por ley)", [["privatizar", "parcial", "Vender %d %%" % roundi(float(pr["privatizar"]["parcial"]) * 100.0)], ["privatizar", "total", "Privatizar"], ["cerrar", "", "Cerrar"]]])
 	for g in grupos:
 		if String(g[0]) != "":
 			cuerpo.add_child(Tema.etiqueta(String(g[0]), 11, Tema.TEXTO_SUAVE))
@@ -249,3 +261,82 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 		cuerpo.add_child(fila)
 	cuerpo.add_child(Tema.etiqueta("Potenciar cuesta %s; Expandir %s y da aprobación; Modernizar %s y rinde en %d semanas. Retirar más da caja hoy y quita inversión; recortar personal puede traer huelga; un operador da capital pero rinde menos y arriesga escándalos." % [
 			usd(motor, -float(a["potenciar"]["costo_fiscal"])), usd(motor, -float(a["expandir"]["costo_fiscal"])), usd(motor, -float(a["modernizar"]["costo_fiscal"])), int(a["modernizar"]["semanas"])], 10, Tema.TEXTO_SUAVE))
+	if not pr.is_empty():
+		cuerpo.add_child(Tema.etiqueta("Cada ley de empresas cuesta %s de capital político. Privatizar hoy daría %s una vez y se pierde su flujo para siempre; cerrar cuesta %s en indemnizaciones." % [
+				Tema.dec(float(pr["costo_capital_ley"]), 1), usd(motor, me.prop.venta(e, "total")), usd(motor, -me.prop.indemnizacion(e))], 10, Tema.TEXTO_SUAVE))
+
+
+static func _nombre_modelo(motor: MotorTurno, id: String) -> String:
+	var mo: String = motor.mod.empresas.prop.modelo_de(id)
+	if mo == "":
+		return "El de partida (se puede cambiar por ley)"
+	return String(motor.mod.empresas.prop.cfg()["modelos"][mo]["nombre"])
+
+
+static func panel_crear(motor: MotorTurno, aviso: String = "") -> Control:
+	## «Crear empresa» (V3-09, P07-09): cada sector con un botón por modelo de gestión; crearla es una ley simple.
+	var velo := ColorRect.new()
+	velo.name = "PanelCrearEmpresa"
+	velo.color = Tema.OCEANO
+	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	velo.mouse_filter = Control.MOUSE_FILTER_STOP
+	velo.set_meta("atras", velo.queue_free)
+	var col := VBoxContainer.new()
+	col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	col.offset_left = Disposicion.lado(16.0, 760.0)
+	col.offset_right = -Disposicion.lado(16.0, 760.0)
+	col.offset_top = Tema.margen_superior() + 8.0
+	col.offset_bottom = -12.0
+	col.add_theme_constant_override("separation", 8)
+	velo.add_child(col)
+	var cab := HBoxContainer.new()
+	var t := Tema.etiqueta_corta("CREAR EMPRESA DEL ESTADO", 10, Tema.TEXTO_SUAVE, false, 700)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cab.add_child(t)
+	var volver := Tema.boton_secundario("Volver", Tema.CREMA, 44)
+	volver.name = "BotonVolverCrear"
+	volver.pressed.connect(velo.queue_free)
+	cab.add_child(volver)
+	col.add_child(cab)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var cuerpo := VBoxContainer.new()
+	cuerpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cuerpo.add_theme_constant_override("separation", 8)
+	sc.add_child(cuerpo)
+	col.add_child(sc)
+	var me: MotorEmpresas = motor.mod.empresas
+	var pr := me.prop.cfg()
+	if pr.is_empty():
+		return velo
+	cuerpo.add_child(Tema.etiqueta("Crear una empresa es una ley: cuesta %s de capital político y el capital inicial sale de la caja. Elige el modelo al aprobarla (%d de %d creadas)." % [
+			Tema.dec(float(pr["costo_capital_ley"]), 1), me.prop.n_creadas(), int(pr["max_creadas"])], 12, Tema.TEXTO))
+	if aviso != "":
+		var av := Tema.etiqueta(aviso, 12, Tema.TEXTO, false, 600)
+		av.name = "AvisoCrear"
+		cuerpo.add_child(av)
+	for k in pr["orden_modelos"]:
+		var mo: Dictionary = pr["modelos"][k]
+		cuerpo.add_child(Tema.etiqueta("%s: %s Capital inicial %s." % [String(mo["nombre"]), String(mo["texto"]), usd(motor, -me.prop.costo_crear(String(k)))], 11, Tema.TEXTO_SUAVE))
+	for s in pr["orden_sectores"]:
+		var sec: Dictionary = pr["sectores"][s]
+		cuerpo.add_child(Tema.etiqueta(String(sec["nombre"]).to_upper(), 10, Tema.ORO, false, 700))
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 6)
+		for k in pr["orden_modelos"]:
+			var b := Tema.boton(String(pr["modelos"][k]["nombre"]), Tema.PANEL, Tema.TEXTO, 12, 44)
+			b.name = "Crear_%s_%s" % [String(s), String(k)]
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.pressed.connect(func() -> void:
+				var r: Dictionary = me.actuar("crear", String(s), String(k))
+				var txt := String(r["texto"]) if bool(r["ok"]) else String(Razones.TEXTOS.get(String(r["razon"]), String(r["razon"])))
+				var padre := velo.get_parent()
+				if padre != null:
+					padre.remove_child(velo)
+					padre.add_child(panel_crear(motor, txt))
+				velo.queue_free())
+			fila.add_child(b)
+		cuerpo.add_child(fila)
+	cuerpo.add_child(FilasUI.nota("Cifras ilustrativas."))
+	return velo
