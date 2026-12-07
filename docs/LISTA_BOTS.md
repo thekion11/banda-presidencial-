@@ -29,12 +29,12 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] #174 Mostrar siempre la alternativa que devuelve `motor_presupuesto.gd`.
 - [x] #92 Separar «Promulgación» y «Tribunal Constitucional» en el paso 3 del camino de la ley.
 - [x] #1 / #13 Botón «Transporte» fijo para abrir el mapa del Metro.
-- [ ] #6 / #121 Acceso directo al mapa del continente.
+- [x] #6 / #121 Acceso directo al mapa del continente.
 - [x] #18 El detalle de regiones que no son la RM abre la ficha de esa región.
-- [ ] #3 Las obras de Metro quedan como proyectos de la Región Metropolitana.
+- [x] #3 Las obras de Metro quedan como proyectos de la Región Metropolitana.
 - [x] #5 / #45 / #89 Firma presidencial con animación (ya existía, `firma_ley.gd`) y decisión Firmar/Vetar (veto a mociones del Congreso).
-- [ ] #8 Alcaldes visibles (lista ilustrativa por región, sin pantalla nueva).
-- [ ] #129 Puertos reales en `mapa_decor.gd` (Valparaíso, San Antonio, Antofagasta, Iquique…), con fuente.
+- [x] #8 Alcaldes visibles (lista ilustrativa por región, sin pantalla nueva).
+- [x] #129 Puertos reales en `mapa_decor.gd` (Valparaíso, San Antonio, Antofagasta, Iquique…), con fuente.
 - [ ] El resto de `docs/PENDIENTES_RAPIDAS.md` que no diga HECHO, de lo más sencillo a lo más complejo.
 
 ## Bloque 2 — Sistemas v3: Estado y economía (`docs/PENDIENTES_USUARIO.md`, `docs/DISENO_SISTEMAS_V3.md`)

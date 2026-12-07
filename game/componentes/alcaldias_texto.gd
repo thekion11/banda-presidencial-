@@ -21,3 +21,33 @@ static func linea(motor: MotorTurno, region_id: String) -> String:
 	if motor.estado.etapa == "gobierno" and prox.has("semanas_restantes") and int(prox["semanas_restantes"]) > 0:
 		return "%s · municipales en %s" % [comunas, Tema.cuantos(int(prox["semanas_restantes"]), "semana", "semanas")]
 	return comunas
+
+
+## Lista de bots #8: alcaldes visibles sin pantalla nueva. Dos comunas reales por región (la capital regional y otra grande)
+## con alcaldes de NOMBRE FICTICIO (personajes de pantalla, CLAUDE.md §2); se rotula «ilustrativo» y no afecta la simulación.
+const ALCALDES := {
+	"arica": [["Arica", "Marta Quispe"], ["Putre", "Óscar Mamani"]],
+	"tarapaca": [["Iquique", "Renato Ugarte"], ["Alto Hospicio", "Gloria Cayo"]],
+	"antofagasta": [["Antofagasta", "Lidia Barraza"], ["Calama", "Hernán Tapia"]],
+	"atacama": [["Copiapó", "Sergio Callejas"], ["Vallenar", "Inés Araya"]],
+	"coquimbo": [["La Serena", "Paula Rojo"], ["Coquimbo", "Julio Pizarro"]],
+	"valparaiso": [["Valparaíso", "Camila Orrego"], ["Viña del Mar", "Tomás Lagarrigue"]],
+	"metropolitana": [["Santiago", "Elena Valdivieso"], ["Puente Alto", "Mario Cifuentes"]],
+	"ohiggins": [["Rancagua", "Andrés Moraga"], ["San Fernando", "Teresa Lizana"]],
+	"maule": [["Talca", "Rodrigo Vergara"], ["Curicó", "Ana Mella"]],
+	"nuble": [["Chillán", "Patricia Sepúlveda"], ["San Carlos", "Luis Venegas"]],
+	"biobio": [["Concepción", "Felipe Jara"], ["Los Ángeles", "Carmen Sandoval"]],
+	"araucania": [["Temuco", "Rosa Painemal"], ["Villarrica", "Diego Henríquez"]],
+	"losrios": [["Valdivia", "Isabel Klein"], ["La Unión", "Pedro Asenjo"]],
+	"loslagos": [["Puerto Montt", "Jorge Oyarzo"], ["Osorno", "Verónica Schulz"]],
+	"aysen": [["Coyhaique", "Daniela Millar"], ["Aysén", "Raúl Cárcamo"]],
+	"magallanes": [["Punta Arenas", "Claudio Ivelic"], ["Puerto Natales", "Sofía Vukasovic"]],
+}
+
+
+static func alcaldes(region_id: String) -> String:
+	## «Alcaldes (ilustrativo): Temuco, Rosa Painemal · Villarrica, Diego Henríquez»; vacío si la región no está.
+	var partes: PackedStringArray = []
+	for par in ALCALDES.get(region_id, []):
+		partes.append("%s, %s" % [par[0], par[1]])
+	return "" if partes.is_empty() else "Alcaldes (ilustrativo): " + " · ".join(partes)

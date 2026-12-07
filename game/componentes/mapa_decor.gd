@@ -13,6 +13,13 @@ var fiesta: String = "":  # Feriados.fiesta_semana(): luces en Navidad o fuegos 
 			fiesta = v
 			queue_redraw()
 var _fuegos_prox: float = 0.0
+## Puertos reales (lista de bots #129): nombre, latitud y longitud de la ciudad puerto (fuente: data/fuentes.json › puertos_chile_2026).
+## Se marcan con un ancla; los dos barcos se mecen frente a Valparaíso y San Antonio.
+const PUERTOS := [
+	["Arica", -18.476, -70.321], ["Iquique", -20.204, -70.152], ["Antofagasta", -23.650, -70.400],
+	["Coquimbo", -29.950, -71.339], ["Valparaíso", -33.036, -71.628], ["San Antonio", -33.593, -71.616],
+	["Talcahuano", -36.715, -73.115], ["Puerto Montt", -41.486, -72.940], ["Punta Arenas", -53.163, -70.909],
+]
 
 
 func _ready() -> void:
@@ -55,12 +62,23 @@ func _barco(c: Vector2) -> void:
 	draw_arc(o + Vector2(0, 7), 8.0, PI * 0.1, PI * 0.9, 8, Color(0.6, 0.85, 1.0, 0.35), 1.2)
 
 
+func _ancla(c: Vector2) -> void:
+	## Puerto: punto crema con anillo oceánico y un ancla mínima (sin texto: los nombres de ciudad ya están en el mapa).
+	draw_circle(c, 4.2, Color(Tema.OCEANO, 0.85))
+	draw_line(c + Vector2(0, -2.6), c + Vector2(0, 2.4), Tema.CREMA, 1.2)
+	draw_arc(c + Vector2(0, 0.6), 2.2, PI * 0.15, PI * 0.85, 6, Tema.CREMA, 1.2)
+
+
 func _draw() -> void:
 	if mapa == null:
 		return
-	var h := size.y - 16.0
-	_barco(Vector2(size.x * 0.06 + 6.0, 8.0 + h * 0.37))
-	_barco(Vector2(size.x * 0.05 + 12.0, 8.0 + h * 0.62))
+	for p in PUERTOS:
+		var c := mapa.punto_geo(float(p[1]), float(p[2]))
+		if c == Vector2.INF:
+			break
+		_ancla(c)
+		if p[0] == "Valparaíso" or p[0] == "San Antonio":
+			_barco(c + Vector2(-16.0, 2.0))  # mar adentro, al oeste del puerto
 	# Fiestas Patrias: sin banderitas en el mapa («en el juego veo banderitas de chile por el mapa, sacalas», dueño, dic-2026)
 	if fiesta == "navidad":
 		var colores := [Tema.ORO, Tema.ROJO, Tema.CREMA, Color("#4CC38A")]

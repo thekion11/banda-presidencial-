@@ -418,3 +418,27 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		if not is_equal_approx(previo, nuevo):  # el chip destella: verde si subió, coral si bajó (en «Rival», subir es malo)
 			Movimiento.destello(l.get_parent().get_parent(), Tema.bien() if (nuevo > previo) != (ind == "rival") else Tema.mal())
 		l.add_theme_color_override("font_color", Tema.bien() if (k == "aprobacion" and est.ind(ind) >= 50.0) else Tema.TEXTO)
+
+
+static func distintivos(nav: Control, motor: MotorTurno) -> void:
+	## Pendiente rápida 23: un número sobre «Comité» (propuestas abiertas) y «Congreso» (proyectos propios en trámite); solo en gobierno.
+	var gob := motor.estado.etapa == "gobierno"
+	for par in [["comite", motor.estado.propuestas_abiertas.size() if gob else 0], ["congreso", motor.agenda.en_tramite().size() if gob else 0]]:
+		var b := nav.find_child("Nav_" + String(par[0]), true, false) as Control
+		if b == null:
+			continue
+		var d := b.get_node_or_null("Distintivo") as Label
+		if d == null:
+			d = Tema.etiqueta_corta("", 10, Tema.TINTA, true)
+			d.name = "Distintivo"
+			d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			d.add_theme_stylebox_override("normal", Tema.caja(Tema.ORO, 8))
+			d.set_anchors_preset(Control.PRESET_CENTER_TOP)
+			d.offset_left = 6.0
+			d.offset_right = 24.0
+			d.offset_top = 2.0
+			d.offset_bottom = 18.0
+			b.add_child(d)
+		d.text = str(par[1])
+		d.visible = int(par[1]) > 0

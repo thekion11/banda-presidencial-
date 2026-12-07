@@ -261,3 +261,30 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 - Estado en `estado.extra["personaje"]` con claves opcionales `revelados`, `rel`, `gatillo` y `gesto` creadas solo al ocurrir algo. Sin personaje nada cambia: las huellas de oro no cambiaron. Cifras ilustrativas en `data/leyes.json › personaje` (insertadas textualmente; esqueleto regenerado). Ficha del personaje: reputación y pasado, relaciones con botones «Acercarte» y «Enfrentar», y la reacción de los actores al estilo, con rótulos `FilasUI.nota`.
 - `test_textos`: no falla ni en esta rama ni en `origin/main` (copia limpia importada) en este entorno; no se tocó el texto del menú. Pruebas: `tests/test_personaje_profundo.gd` y `tests/test_personaje_ui.gd` ampliado.
 
+
+## #6 / #121 Acceso directo al continente (7-dic-2026)
+- Junto a «Transporte» y «Mundo», en la esquina del mapa (`CuerpoDia._accesos`), un tercer botón redondo de 48 px «AccesoContinente» abre Nación › Continente (vista 1), en campaña y gobierno. Prueba ampliada: `tests/test_accesos_mapa.gd`. Sin cambios en `data/`.
+
+## #3 Obras de Metro en la Región Metropolitana: ya estaba hecho (7-dic-2026)
+- Resuelto en el commit 23aec98: `MotorCartas.aprobar_propuesta` usa `prop.region` antes que la región elegida en el mapa, y las 5 propuestas de `data/propuestas.json` traen región (4 en la RM, el tren a Valparaíso en Valparaíso). Solo se marca en la lista; sin cambios de código ni en `data/`.
+
+## #8 Alcaldes visibles, ilustrativos (7-dic-2026)
+- Sin pantalla nueva: al pedir el detalle de una región (que no sea la RM, que abre el Metro) desde el riel del mapa, el aviso con la ficha breve suma «Alcaldes (ilustrativo): <comuna>, <nombre> · <comuna>, <nombre>»: la capital regional y otra comuna grande, con **nombres ficticios** (`AlcaldiasTexto.ALCALDES` / `alcaldes()`, `game/componentes/alcaldias_texto.gd`). Solo presentación: no entra en la simulación, el guardado ni la huella. Prueba: `tests/test_alcaldias_gira.gd`. Sin cambios en `data/`.
+
+## #129 Puertos reales en el mapa (7-dic-2026)
+- `MapaDecor.PUERTOS`: Arica, Iquique, Antofagasta, Coquimbo, Valparaíso, San Antonio, Talcahuano, Puerto Montt y Punta Arenas con su latitud y longitud reales, marcados con un ancla pequeña; los dos barcos que se mecen ahora están frente a Valparaíso y San Antonio (antes, en posiciones fijas sin sentido geográfico). `MapaChile.punto_geo(lat, lon)` usa la misma proyección que `tools/geo/simplificar_regiones.py` (`regiones_mapa.json › proy`) y sigue el zoom. Fuente nueva en `data/fuentes.json`: `puertos_chile_2026` (único cambio en `data/`; no altera la huella: la prueba de oro integral sigue igual).
+
+## Pendiente rápida 6: «N propuestas nuevas» según la región (7-dic-2026)
+- La tarjeta de la región (`PanelesDia.pintar_region`) cuenta las `propuestas_abiertas` cuya `region` en `data/propuestas.json` es la elegida (antes decía «1 propuesta nueva» solo en la RM, aunque la propuesta fuera de Valparaíso). Prueba: `tests/test_propuesta_region.gd`. Sin cambios en `data/`.
+
+## Pendientes rápidas que ya estaban hechas (7-dic-2026)
+- Comprobado en el código y marcado HECHO en `docs/PENDIENTES_RAPIDAS.md`: 2 (fila Nación a 48 px, #41), 3 (Mundo también en campaña, #100), 4 (`MapaDecor` respeta «Reducir movimiento»), 5 (respaldo con `push_warning`), 9 (callbacks de Transporte/Obra, #15), 10 (botón Transporte, #1/#13), 13 (asistencia como supuesto, #106), 19 (botón exacto del tutorial, #77), 20 (`Feedback.vibrar` en `mano_ui.gd`), 21 (pausa: «Continuar» primero y más alto), 26 (confeti en `pantalla_eleccion.gd`), 27 (caché estática de `vecinos.json` y `sudamerica.json`) y 28 (`Barras.fecha_texto` en la cabecera). Sin cambios de código.
+
+## Pendiente rápida 15: margen de la votación (7-dic-2026)
+- En la página de cada cámara, la línea «Requiere N votos de M» suma « · X votos de margen» (o « · justo en el umbral») cuando se aprueba, igual que ya decía « · faltaron X» al rechazarse (`OverlaysDia._pagina_votacion`). Prueba ampliada: `tests/test_claridad.gd`. Las pendientes 12 (la afiliación ya dice «Sin escaños propios al partir», desde `data/leyes.json › afiliacion`) y 14 (la línea «Requiere N votos de M» ya existía) se marcan como hechas.
+
+## Pendiente rápida 23: distintivos en Comité y Congreso (7-dic-2026)
+- `Barras.distintivos(nav, motor)` pone un número en oro sobre «Comité» (propuestas abiertas) y «Congreso» (proyectos propios de la agenda en trámite), solo en gobierno; se repinta al cambiar de pestaña y con la cabecera (`pantalla_dia.gd`). Prueba: `tests/test_distintivos.gd`. Se marcan como ya hechas la 16 (el tutorial ya dice «PASO N DE M») y la 24 (la agenda y la coalición ya tenían textos de vacío; Cartera no tiene listas vacías). Sin cambios en `data/`.
+
+## Pendiente rápida 29: «¿Sabías que…?» con el artículo de la CPR (7-dic-2026)
+- Al promulgarse una ley votada en la semana, la tarjeta de consecuencias suma «¿Sabías que…? Este tipo de norma se rige por el <artículo>.», leído de `data/leyes.json › tipos_ley › articulo_constitucional` (solo lectura; `OverlaysDia.eventos_de_votaciones` lo pasa en `votacion.articulo`). Prueba ampliada: `tests/test_claridad.gd`.

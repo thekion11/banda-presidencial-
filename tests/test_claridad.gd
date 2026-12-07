@@ -217,6 +217,18 @@ func _correr() -> void:
 		await process_frame
 	var lbls: Array = dv._capa.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.ends_with("· faltaron 4"))
 	_check(lbls.size() == 1, "una votación rechazada dice cuántos votos faltaron")
+	var col_ok := VBoxContainer.new()  # pendiente rápida 15: una aprobada dice el margen
+	root.add_child(col_ok)
+	var v_ok := votos.duplicate()
+	v_ok["senado"] = 30
+	OverlaysDia._pagina_votacion(col_ok, "senado", v_ok, main.motor.catalogo_leyes["congreso"]["nombres"], "")
+	_check(col_ok.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.ends_with("· 4 votos de margen")), "una votación aprobada dice su margen")
+	var v_ley := votos.duplicate()  # pendiente rápida 29: al promulgarse, «¿Sabías que…?» con el artículo de la CPR
+	v_ley["senado"] = 30
+	v_ley["camara"] = 100
+	OverlaysDia._consecuencias(col_ok, {"votacion": {"articulo": "Art. 66 inc. 4 CPR"}}, v_ley, {"recurso": false, "cae": false}, main.motor.catalogo_leyes["congreso"]["nombres"], ["senado", "camara"])
+	_check(col_ok.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.begins_with("¿Sabías que") and l.text.contains("Art. 66")), "la ley promulgada cita su artículo")
+	col_ok.queue_free()
 	var bts: Array = dv._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.is_visible_in_tree() and b.size.x > 300.0)  # el botón principal (el tutorial también está abierto)
 	var alto_v := root.get_visible_rect().size.y  # 693 en headless; con ventana real, el de la ventana
 	_check(not bts.is_empty() and bts.all(func(b: Button) -> bool: return b.get_global_rect().end.y <= alto_v - 48.0 + 0.5), "con la barra de gestos el botón de la votación rechazada queda entero (%s)" % str(bts.map(func(b: Button) -> Rect2: return b.get_global_rect())))

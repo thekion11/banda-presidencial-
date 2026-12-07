@@ -40,6 +40,8 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	if favor < minimo:  # el porqué del rechazo, en una cifra y en la misma línea (no suma alto)
 		req.text += " · faltaron %d" % (minimo - favor)
 		req.add_theme_color_override("font_color", Tema.mal())
+	else:  # pendiente rápida 15: el margen con que se aprueba
+		req.text += " · justo en el umbral" if favor == minimo else " · %s de margen" % Tema.cuantos(favor - minimo, "voto", "votos")
 	col.add_child(req)
 	var h := Hemiciclo.new()
 	h.custom_minimum_size = Vector2(0, 230.0 if Disposicion.activa() else (clampf(170.0 - (693.0 - Tema.alto_util()), 90.0, 170.0) if Tema.pantalla_baja() else 205.0))  # con muesca y barra de gestos se achica más; en escritorio horizontal es más grande
@@ -117,6 +119,9 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 	cv.add_child(Tema.etiqueta(texto, 12, Tema.TEXTO))
 	if primera_ok and segunda_ok and not bool(tc.get("cae", false)):
 		cv.add_child(FirmaLey.crear())  # issue #101: la firma presidencial se traza al promulgar
+		var art := String(ev.get("votacion", {}).get("articulo", ""))
+		if art != "":  # pendiente rápida 29 (mejora 197): de dónde sale la regla de esta votación
+			cv.add_child(Tema.etiqueta("¿Sabías que…? Este tipo de norma se rige por el %s." % art, 11, Tema.TEXTO_SUAVE))
 	tarjeta.add_child(cv)
 	col.add_child(tarjeta)
 
@@ -306,5 +311,6 @@ static func eventos_de_votaciones(motor: MotorTurno) -> Array[Dictionary]:
 		var carta: Dictionary = motor._cartas_por_id[vt["carta_id"]]
 		var tipo := motor.legal.tipo(String(carta["requisitos"]["ley"]))
 		evs.append({"titulo": String(carta["titulo"]), "hora": "VOTACIÓN", "descripcion": String(tipo["nombre"]),
-				"efectos": carta["efectos"], "votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"]}})
+				"efectos": carta["efectos"], "votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"],
+				"articulo": String(tipo.get("articulo_constitucional", ""))}})
 	return evs
