@@ -34,7 +34,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] #3 Las obras de Metro quedan como proyectos de la Región Metropolitana.
 - [ ] #5 / #45 / #89 Firma presidencial con animación (reutiliza `sello_voto.gd`) y decisión Firmar/Vetar.
 - [x] #8 Alcaldes visibles (lista ilustrativa por región, sin pantalla nueva).
-- [ ] #129 Puertos reales en `mapa_decor.gd` (Valparaíso, San Antonio, Antofagasta, Iquique…), con fuente.
+- [x] #129 Puertos reales en `mapa_decor.gd` (Valparaíso, San Antonio, Antofagasta, Iquique…), con fuente.
 - [ ] El resto de `docs/PENDIENTES_RAPIDAS.md` que no diga HECHO, de lo más sencillo a lo más complejo.
 
 ## Bloque 2 — Sistemas v3: Estado y economía (`docs/PENDIENTES_USUARIO.md`, `docs/DISENO_SISTEMAS_V3.md`)

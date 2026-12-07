@@ -1363,5 +1363,14 @@
     "fecha_corte": "2026-12-05",
     "vigencia_dias": 365,
     "es_ilustrativa": false
+  },
+  {
+    "id": "puertos_chile_2026",
+    "institucion": "DIRECTEMAR y Wikipedia en español (coordenadas de cada ciudad puerto)",
+    "titulo": "Puertos marítimos de Chile: Arica, Iquique, Antofagasta, Coquimbo, Valparaíso, San Antonio, Talcahuano, Puerto Montt y Punta Arenas (game/componentes/mapa_decor.gd)",
+    "url": "https://www.directemar.cl/",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
   }
 ]

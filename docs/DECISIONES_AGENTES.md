@@ -150,3 +150,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #8 Alcaldes visibles, ilustrativos (7-dic-2026)
 - Sin pantalla nueva: al pedir el detalle de una región (que no sea la RM, que abre el Metro) desde el riel del mapa, el aviso con la ficha breve suma «Alcaldes (ilustrativo): <comuna>, <nombre> · <comuna>, <nombre>»: la capital regional y otra comuna grande, con **nombres ficticios** (`AlcaldiasTexto.ALCALDES` / `alcaldes()`, `game/componentes/alcaldias_texto.gd`). Solo presentación: no entra en la simulación, el guardado ni la huella. Prueba: `tests/test_alcaldias_gira.gd`. Sin cambios en `data/`.
+
+## #129 Puertos reales en el mapa (7-dic-2026)
+- `MapaDecor.PUERTOS`: Arica, Iquique, Antofagasta, Coquimbo, Valparaíso, San Antonio, Talcahuano, Puerto Montt y Punta Arenas con su latitud y longitud reales, marcados con un ancla pequeña; los dos barcos que se mecen ahora están frente a Valparaíso y San Antonio (antes, en posiciones fijas sin sentido geográfico). `MapaChile.punto_geo(lat, lon)` usa la misma proyección que `tools/geo/simplificar_regiones.py` (`regiones_mapa.json › proy`) y sigue el zoom. Fuente nueva en `data/fuentes.json`: `puertos_chile_2026` (único cambio en `data/`; no altera la huella: la prueba de oro integral sigue igual).
