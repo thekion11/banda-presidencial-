@@ -100,7 +100,7 @@ func _actualizar_franja() -> void:
 	_franja_perfil.text = "Perfil: " + GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"])
 	var op: Dictionary = datos["leyes"]["afiliacion"]["opciones"].get(afiliacion, {})
 	if op.has("escanos_fijos"):  # #83: propio e independiente parten con los escaños fijos de data (hoy 0), no con la proyección ideológica
-		_franja_escanos.text = "Parte con %d escaños propios: tus votos vienen de la coalición" % int(op["escanos_fijos"])
+		_franja_escanos.text = "Parte con %d escaños propios" % int(op["escanos_fijos"])
 		return
 	_franja_escanos.text = "Proyección: %d de %d escaños en el Senado" % [GeneradorPartido.escanos_para(ejes.x, ejes.y), int(datos["leyes"]["hemiciclo"]["total_senadores"])]
 
