@@ -98,7 +98,9 @@ func _actualizar_franja() -> void:
 		_franja_escanos.text = "Responde para proyectar tu bancada inicial."
 		return
 	_franja_perfil.text = "Perfil: " + GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"])
-	_franja_escanos.text = "Proyección: %d de %d escaños en el Senado" % [GeneradorPartido.escanos_para(ejes.x, ejes.y), int(datos["leyes"]["hemiciclo"]["total_senadores"])]
+	var op: Dictionary = datos["leyes"]["afiliacion"]["opciones"].get(afiliacion, {})
+	var esc := int(op["escanos_fijos"]) if op.has("escanos_fijos") else GeneradorPartido.escanos_para(ejes.x, ejes.y)  # ítem 264: fundador e independiente parten con 0, como en el motor
+	_franja_escanos.text = "Proyección: %d de %d escaños en el Senado" % [esc, int(datos["leyes"]["hemiciclo"]["total_senadores"])]
 
 
 func _avance(fraccion: float) -> void:
