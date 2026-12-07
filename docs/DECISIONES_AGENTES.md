@@ -165,3 +165,8 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 
 ## Top 20 para la Beta: revisión (7-dic-2026)
 - Rama `feat/top20-beta`. Se revisó cada ítem del «Top 20 para la Beta» de `docs/MEJORAS_PRUEBA_03DIC.md` contra el código de main: 19 ya estaban resueltos (se anota el commit en cada uno) y el 20 (video de 60 s) queda pendiente del arte definitivo. Sin cambios de código, de `data/` ni de huellas.
+
+## Mejoras de accesibilidad, rendimiento, guardado y textos (7-dic-2026)
+- Rama `feat/mejoras-a11y` (desde `feat/top20-beta`). Se revisaron los ítems 212–261 de `docs/MEJORAS_PRUEBA_03DIC.md` (secciones 10 a 13) y se anotó el estado de cada uno.
+- Hechos: #219 «Avisos más largos» en Ajustes (los avisos duran 5,2 s en vez de 2,6; clave opcional `avisos_largos` en `user://ajustes.json`) y #222 riel de regiones con botones de 48 px. Sin cambios en `data/`, `main.gd` ni `pantalla_dia.gd`; huellas intactas.
+- Quedan como decisión del dueño: tres tamaños de texto (#213), fuente para dislexia (#221), modo ahorro que apague el mapa (#233), varios espacios de guardado (#245) y exportar la partida en Android (#246).

@@ -255,65 +255,65 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 
 ## 10. Accesibilidad
 
-212. [S] Modo daltónico: el verde y coral de `mapa_vivo.gd` cuesta distinguirlos con deuteranopía; agregar un patrón o flecha ▲/▼.
-213. [S] Tamaño de texto ajustable (85 %, 100 %, 120 %) en Ajustes.
-214. [S] Contraste: revisar `TEXTO_SUAVE` sobre `PANEL` (mínimo 4,5:1).
-215. [V] Ya existe «Reducir movimiento» (`Movimiento.activo()`): aplicarlo también en `mapa_decor.gd` (ver bug 268).
-216. [S] Etiquetas `tooltip_text` o `accessibility_name` en los botones de solo ícono (`icono.gd`).
-217. [S] Lectura con TalkBack: seguir `docs/ACCESIBILIDAD_LECTOR.md` y revisar lo pendiente.
-218. [S] Evitar que la información dependa solo del color en el hemiciclo.
-219. [S] Duración ajustable de los toasts.
-220. [S] Opción para desactivar la vibración.
-221. [S] Fuente legible para dislexia como opción (si la licencia lo permite).
-222. [S] Zonas táctiles mínimas de 48×48 dp en el riel de regiones.
-223. [S] Texto alternativo en las fichas de cartas para lectores de pantalla.
-224. [S] Pausar el juego al abrir el teclado o una notificación.
-225. [S] Subtítulos para cualquier audio con voz futuro.
+212. [S] Modo daltónico: el verde y coral de `mapa_vivo.gd` cuesta distinguirlos con deuteranopía; agregar un patrón o flecha ▲/▼. **YA RESUELTO (66badf5: «Colores para daltonismo» en Ajustes pasa la escala a azul-naranja Okabe-Ito, y el riel de regiones muestra flechas de subida y bajada).**
+213. [S] Tamaño de texto ajustable (85 %, 100 %, 120 %) en Ajustes. **DECISIÓN DEL DUEÑO: hoy hay «Texto grande» (×1,15, 66badf5); pasar a tres tamaños (85/100/120 %) cambia el diseño de todas las pantallas y la maqueta.**
+214. [S] Contraste: revisar `TEXTO_SUAVE` sobre `PANEL` (mínimo 4,5:1). **YA RESUELTO (66badf5: `TEXTO_SUAVE` #B9C9D8 sobre `PANEL` #16405F da 6,4:1).**
+215. [V] Ya existe «Reducir movimiento» (`Movimiento.activo()`): aplicarlo también en `mapa_decor.gd` (ver bug 268). **YA RESUELTO (f55b5d5, ver Top 20 n.º 12).**
+216. [S] Etiquetas `tooltip_text` o `accessibility_name` en los botones de solo ícono (`icono.gd`). **YA RESUELTO (66badf5: los botones de solo ícono llevan `tooltip_text`: transporte, mundo, cambio de carta, capital, barra de navegación).**
+217. [S] Lectura con TalkBack: seguir `docs/ACCESIBILIDAD_LECTOR.md` y revisar lo pendiente. **PENDIENTE: requiere probar con TalkBack en un teléfono real (`docs/ACCESIBILIDAD_LECTOR.md`); tarea humana.**
+218. [S] Evitar que la información dependa solo del color en el hemiciclo. **PENDIENTE: agregar patrón o rótulo por bloque toca el dibujo del hemiciclo y la maqueta (siguiente PR).**
+219. [S] Duración ajustable de los toasts. **HECHO (1e86267: «Avisos más largos» en Ajustes duplica la duración de los avisos, de 2,6 a 5,2 s; `tests/test_accesibilidad.gd`).**
+220. [S] Opción para desactivar la vibración. **YA RESUELTO (66badf5: interruptor «Vibración» en Ajustes; `Feedback.vibrar` lo respeta).**
+221. [S] Fuente legible para dislexia como opción (si la licencia lo permite). **DECISIÓN DEL DUEÑO: elegir la fuente (licencia OFL) y aceptar una tipografía fuera de Space Grotesk e Inter (CLAUDE.md §5).**
+222. [S] Zonas táctiles mínimas de 48×48 dp en el riel de regiones. **HECHO (76738df: los botones del riel de regiones pasan de 44 a 48 px de alto).**
+223. [S] Texto alternativo en las fichas de cartas para lectores de pantalla. **PENDIENTE: depende de la revisión con TalkBack del n.º 217.**
+224. [S] Pausar el juego al abrir el teclado o una notificación. **YA RESUELTO (66badf5: `main.gd` atenúa la música con `NOTIFICATION_APPLICATION_FOCUS_OUT` y detiene todo con `NOTIFICATION_APPLICATION_PAUSED`; el juego es por turnos).**
+225. [S] Subtítulos para cualquier audio con voz futuro. **PENDIENTE: aún no hay audio con voz.**
 
 ## 11. Rendimiento Android
 
-226. [V] `mapa_decor.gd::_process` redibuja cada 0,05 s aunque las animaciones estén apagadas: condicionar a `Movimiento.activo()`.
-227. [V] `mapa_chile.gd` ya limita el redibujo con `Movimiento.toca_redibujar`: reutilizar el mismo patrón en `particulas.gd` y `escena_tv.gd`.
-228. [S] Detener `_process` de los nodos ocultos (`set_process(false)` en `visibility_changed`).
-229. [S] Cachear los JSON leídos varias veces (`Datos.leer_json("res://data/vecinos.json")` se lee cada vez que se arma el panel Nación [V]).
-230. [S] Cachear `sudamerica.json` igual (`panel_nacion_completo.gd`) [V].
-231. [S] Medir el tiempo de arranque y diferir la carga de `cartas_reales.json` hasta que se necesite.
-232. [S] Limitar los FPS a 30 en los menús y a 60 en el mapa (`Engine.max_fps`).
-233. [S] Modo «ahorro de batería» que apague el mapa vivo.
-234. [S] Comprimir texturas a ETC2 (ya está activo [V]) y revisar el tamaño del APK con `tools/auditar_apk.py`.
-235. [S] Dividir los JSON grandes de cartas por etapa.
-236. [S] Evitar `queue_free` y la reconstrucción completa de paneles en cada `_abrir_panel` (`pantalla_dia.gd` libera y rehace todo) [V]: reutilizar el panel si no cambió el estado.
-237. [S] Pool de toasts en vez de crearlos cada vez.
-238. [S] Reducir los vértices de los contornos regionales en zoom bajo (LOD simple).
-239. [S] Comprobar el uso de memoria en un teléfono de 3 GB (`docs/MEDICION_TELEFONO.md`).
+226. [V] `mapa_decor.gd::_process` redibuja cada 0,05 s aunque las animaciones estén apagadas: condicionar a `Movimiento.activo()`. **YA RESUELTO (f55b5d5, ver Top 20 n.º 12).**
+227. [V] `mapa_chile.gd` ya limita el redibujo con `Movimiento.toca_redibujar`: reutilizar el mismo patrón en `particulas.gd` y `escena_tv.gd`. **YA RESUELTO (66badf5: `particulas.gd` y `escena_tv.gd` usan `Movimiento.toca_redibujar`).**
+228. [S] Detener `_process` de los nodos ocultos (`set_process(false)` en `visibility_changed`). **PENDIENTE: cambio transversal en muchos componentes; medir antes con `tests/medir_cuadros.gd`.**
+229. [S] Cachear los JSON leídos varias veces (`Datos.leer_json("res://data/vecinos.json")` se lee cada vez que se arma el panel Nación [V]). **YA RESUELTO (100448c: caché estática de `vecinos.json` en `PanelNacionCompleto`).**
+230. [S] Cachear `sudamerica.json` igual (`panel_nacion_completo.gd`) [V]. **YA RESUELTO (100448c: caché estática de `sudamerica.json`).**
+231. [S] Medir el tiempo de arranque y diferir la carga de `cartas_reales.json` hasta que se necesite. **PENDIENTE: `cartas_reales.json` se carga en `sim/datos.gd` y entra en la huella de datos; diferirlo toca el núcleo y las huellas de oro.**
+232. [S] Limitar los FPS a 30 en los menús y a 60 en el mapa (`Engine.max_fps`). **PENDIENTE: requiere medir en el teléfono (`docs/MEDICION_TELEFONO.md`) y tocar `main.gd` (tope de líneas).**
+233. [S] Modo «ahorro de batería» que apague el mapa vivo. **DECISIÓN DEL DUEÑO: ya existen «Reducir movimiento» y «Animaciones»; apagar el mapa vivo choca con la regla del mapa de más de un tercio de pantalla.**
+234. [S] Comprimir texturas a ETC2 (ya está activo [V]) y revisar el tamaño del APK con `tools/auditar_apk.py`. **YA RESUELTO (ETC2 activo y `tools/auditar_apk.py` existe; la revisión se hace en cada exportación).**
+235. [S] Dividir los JSON grandes de cartas por etapa. **PENDIENTE: dividir los JSON toca `data/` y la huella (fuera de este PR).**
+236. [S] Evitar `queue_free` y la reconstrucción completa de paneles en cada `_abrir_panel` (`pantalla_dia.gd` libera y rehace todo) [V]: reutilizar el panel si no cambió el estado. **PENDIENTE: el cambio vive en `pantalla_dia.gd` (tope de 450 líneas), excluido de este PR.**
+237. [S] Pool de toasts en vez de crearlos cada vez. **YA RESUELTO (66badf5: `PantallaDia` crea un solo `Toast` y lo reutiliza; un aviso nuevo reemplaza al anterior).**
+238. [S] Reducir los vértices de los contornos regionales en zoom bajo (LOD simple). **PENDIENTE: medir primero con `tests/medir_zoom.gd`.**
+239. [S] Comprobar el uso de memoria en un teléfono de 3 GB (`docs/MEDICION_TELEFONO.md`). **PENDIENTE: medición en un teléfono real de 3 GB (tarea humana).**
 
 ## 12. Guardado y estabilidad
 
-240. [V] `guardado_partida.gd::escribir` ignora el resultado de `DirAccess.copy_absolute` (respaldo): registrar si falla.
-241. [S] Verificar en Windows que `DirAccess.rename_absolute` sobre un archivo existente reemplace (en algunas plataformas falla si el destino existe); si falla, borrar el destino antes.
-242. [S] Autoguardado al ir a segundo plano en Android (`NOTIFICATION_APPLICATION_PAUSED`).
-243. [S] Mostrar «Guardado» con un ícono discreto tras cada semana.
-244. [S] Opción «Restaurar respaldo» en el menú si `guardado.json` está dañado (`guardado.bak` ya existe [V]).
-245. [S] Varios espacios de guardado (3).
-246. [S] Exportar la partida a un archivo (para soporte técnico).
-247. [S] Comprobar que `instancia.lock` no quede huérfano tras un cierre forzado en Windows.
-248. [S] Versión del formato en el guardado con un aviso claro si no es compatible (`docs/FORMATO_GUARDADO.md`).
-249. [S] Borrar `guardado.cache` al actualizar la versión.
-250. [S] Prueba de «matar la app a mitad del guardado» en `tests/`.
+240. [V] `guardado_partida.gd::escribir` ignora el resultado de `DirAccess.copy_absolute` (respaldo): registrar si falla. **YA RESUELTO (3df8838, issue #109).**
+241. [S] Verificar en Windows que `DirAccess.rename_absolute` sobre un archivo existente reemplace (en algunas plataformas falla si el destino existe); si falla, borrar el destino antes. **YA RESUELTO (3df8838, issue #109; ver Top 20 n.º 14).**
+242. [S] Autoguardado al ir a segundo plano en Android (`NOTIFICATION_APPLICATION_PAUSED`). **YA RESUELTO (66badf5, ver Top 20 n.º 13).**
+243. [S] Mostrar «Guardado» con un ícono discreto tras cada semana. **PENDIENTE: el aviso iría en `pantalla_dia.gd` o `main.gd` (topes de líneas), excluidos de este PR.**
+244. [S] Opción «Restaurar respaldo» en el menú si `guardado.json` está dañado (`guardado.bak` ya existe [V]). **PENDIENTE: la carga vive en `main.gd`; hoy `guardado.bak` se recupera solo (`tests/test_respaldo_guardado.gd`), falta la opción manual.**
+245. [S] Varios espacios de guardado (3). **DECISIÓN DEL DUEÑO: varios espacios de guardado cambian el menú y el formato.**
+246. [S] Exportar la partida a un archivo (para soporte técnico). **DECISIÓN DEL DUEÑO: en Windows ya se abre la carpeta de guardados desde Ajustes; en Android hay que elegir un mecanismo (compartir, permisos).**
+247. [S] Comprobar que `instancia.lock` no quede huérfano tras un cierre forzado en Windows. **YA RESUELTO (66badf5: `AjustesEscritorio` ignora un `instancia.lock` cuyo proceso ya no existe).**
+248. [S] Versión del formato en el guardado con un aviso claro si no es compatible (`docs/FORMATO_GUARDADO.md`). **YA RESUELTO (66badf5: un guardado de otra versión se descarta con el aviso «el guardado estaba dañado o es de otra versión del juego»).**
+249. [S] Borrar `guardado.cache` al actualizar la versión. **YA RESUELTO (66badf5: `guardado.cache` se descarta si es vieja o está dañada; `tests/test_instantanea.gd`).**
+250. [S] Prueba de «matar la app a mitad del guardado» en `tests/`. **YA RESUELTO (66badf5: `tests/test_guardado_seguro.gd` y `tests/test_respaldo_guardado.gd` cubren el `.tmp` a medias).**
 
 ## 13. Textos y ortografía
 
-251. [S] Pasar `tools/validar_textos.py` también por las cadenas de `game/`.
-252. [S] Unificar «Región Metropolitana» y «RM» en las etiquetas.
-253. [S] Revisar los nombres regionales con tilde: Ñuble, Biobío, Aysén, Tarapacá, Los Ríos, Valparaíso.
-254. [S] Unificar las formas de tratamiento (tú en toda la UI).
-255. [S] Evitar mezclar «turno» y «semana» en la misma pantalla.
-256. [S] Glosario de siglas (PA, TC, LOC, FEES, SECTRA) con texto educativo.
-257. [S] Revisar los textos largos de eventos que se cortan en pantallas de 390 px.
-258. [V] `CLAUDE.md` tiene un error tipográfico («indepdata», por «independientes») — documento interno.
-259. [S] Plurales correctos en todos los contadores (ya existe el patrón `"obra" if n == 1` [V]; extenderlo).
-260. [S] Signos de apertura ¿¡ en todas las preguntas y exclamaciones.
-261. [S] Revisar comillas: usar «» en toda la UI de forma consistente.
+251. [S] Pasar `tools/validar_textos.py` también por las cadenas de `game/`. **YA RESUELTO (66badf5: `tests/test_textos.gd` recorre los textos que muestra la UI de `game/` y revisa tildes, tamaño y glifos).**
+252. [S] Unificar «Región Metropolitana» y «RM» en las etiquetas. **PENDIENTE: revisión de textos en muchas pantallas; hay que decidir la forma por pantalla.**
+253. [S] Revisar los nombres regionales con tilde: Ñuble, Biobío, Aysén, Tarapacá, Los Ríos, Valparaíso. **YA RESUELTO (no hay formas sin tilde en `game/`; `tools/validar_textos.py` y `tests/test_textos.gd` las vigilan).**
+254. [S] Unificar las formas de tratamiento (tú en toda la UI). **PENDIENTE: revisión manual de todas las cadenas (`tools/textos_ui.py` las exporta).**
+255. [S] Evitar mezclar «turno» y «semana» en la misma pantalla. **PENDIENTE: revisión manual por pantalla.**
+256. [S] Glosario de siglas (PA, TC, LOC, FEES, SECTRA) con texto educativo. **PENDIENTE: contenido educativo nuevo con fuente; tarea de contenido.**
+257. [S] Revisar los textos largos de eventos que se cortan en pantallas de 390 px. **YA RESUELTO (66badf5: `tests/test_fichas_largas.gd` prueba cada carta y evento con letra ×1,15 y ×1,5).**
+258. [V] `CLAUDE.md` tiene un error tipográfico («indepdata», por «independientes») — documento interno. **YA RESUELTO (la palabra ya no aparece en `CLAUDE.md`).**
+259. [S] Plurales correctos en todos los contadores (ya existe el patrón `"obra" if n == 1` [V]; extenderlo). **PENDIENTE: revisión manual de contadores.**
+260. [S] Signos de apertura ¿¡ en todas las preguntas y exclamaciones. **YA RESUELTO (66badf5: no hay preguntas sin «¿» en las cadenas de `game/`).**
+261. [S] Revisar comillas: usar «» en toda la UI de forma consistente. **PENDIENTE: revisión manual de comillas en `data/` y `game/`.**
 
 ## 14. Bugs encontrados en el código
 
