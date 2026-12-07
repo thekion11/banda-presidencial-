@@ -94,7 +94,7 @@ func _una(semilla: int, idx: int = 0) -> void:
 		await process_frame
 	_check(conf.get_global_rect().position.y == r_fundar.position.y, "el botón principal del gabinete queda a la altura del de la fundación (%s vs %s)" % [conf.get_global_rect(), r_fundar])
 	_check(not conf.disabled, "el gabinete por defecto (los 25 ministerios) debe poder confirmarse")
-	var rel: Array = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text in ["Equilibrado", "Máxima eficacia"])
+	var rel: Array = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Equilibrado" or b.text.begins_with("Máxima eficacia"))
 	_check(rel.size() == 2, "PR-05: dos botones de relleno (equilibrado y máxima eficacia)")
 	# tablero (opción A del usuario, 27-nov): 25 puestos; cada uno muestra sus 3 candidatos (75 en total)
 	var puestos: Array = main._pantalla.find_children("*", "Puesto", true, false)

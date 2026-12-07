@@ -84,6 +84,8 @@ func reproducir(ent: Dictionary) -> void:
 		voceria.reproducir(ent)
 	elif String(ent["modulo"]) == "personaje":
 		personaje.reproducir(ent)
+	elif String(ent["modulo"]) == "relleno":
+		RellenoGabinete.aplicar(veto.m, String(ent["accion"]))  # costo de la «máxima eficacia» del gabinete
 	elif String(ent["modulo"]) == "evolucion":
 		evolucion.reproducir(ent)
 	elif String(ent["modulo"]) == "veto":

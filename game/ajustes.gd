@@ -8,7 +8,7 @@ static var vibracion: bool = true
 static var animaciones: bool = true
 static var texto_grande: bool = false  # letra un 15 % mayor en las etiquetas con ajuste de línea
 static var daltonico: bool = false  # escala de aprobación azul-naranja (Okabe-Ito) en lugar de verde-rojo
-static var musica: bool = true  # música ambiente por etapa (Musica)
+static var musica: bool = musica_por_defecto(OS.get_name())  # música ambiente por etapa (Musica); en Android parte apagada
 static var avisos_largos: bool = false  # los avisos breves (Toast) duran el doble (#219)
 static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de cámara, destellos ni partículas
 static var escala_prueba: float = 0.0  # solo pruebas: fuerza la escala de la letra (1,3 o 1,5, como la letra grande de Android)
@@ -21,6 +21,12 @@ static func escala_texto() -> float:
 	return 1.15 if texto_grande else 1.0
 
 
+static func musica_por_defecto(so: String) -> bool:
+	## Dueño, 7-dic-2026 (#211, «2 si»): en Android la música parte apagada en el primer arranque (respeta el modo silencio
+	## del teléfono); el jugador la enciende en Ajustes. En Windows sigue encendida.
+	return so != "Android"
+
+
 static func cargar() -> void:
 	if not FileAccess.file_exists(RUTA):
 		return
@@ -31,7 +37,7 @@ static func cargar() -> void:
 		animaciones = bool(d.get("animaciones", true))
 		texto_grande = bool(d.get("texto_grande", false))
 		daltonico = bool(d.get("daltonico", false))
-		musica = bool(d.get("musica", true))
+		musica = bool(d.get("musica", musica_por_defecto(OS.get_name())))
 		reducir = bool(d.get("reducir", false))
 		avisos_largos = bool(d.get("avisos_largos", false))
 

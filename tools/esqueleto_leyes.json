@@ -1828,6 +1828,7 @@
 "/gabinete/relleno/modos/eficaz/afinidad": "num",
 "/gabinete/relleno/modos/eficaz/ahorro": "num",
 "/gabinete/relleno/modos/eficaz/cobertura": "num",
+"/gabinete/relleno/modos/eficaz/costo_capital": "num",
 "/gabinete/relleno/modos/eficaz/ejecucion": "num",
 "/gabinete/relleno/modos/eficaz/escandalo": "num",
 "/gabinete/relleno/modos/eficaz/nombre": "texto",
