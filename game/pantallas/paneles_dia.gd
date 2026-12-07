@@ -55,6 +55,7 @@ static func _camara_bloques(motor: MotorTurno, camara: bool, titulo: String, col
 		leyenda.add_child(Tema.etiqueta_corta(par[1], 11, Tema.TEXTO_SUAVE))
 	col.add_child(leyenda)
 	col.add_child(Tema.etiqueta("Mayoría necesaria para leyes de quórum calificado: %d votos." % minimo, 11, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.nota("Asistencia a las votaciones: %s de presentes (supuesto ilustrativo)." % Tema.pct(float(motor.catalogo_leyes["congreso"]["asistencia_presentes"]) * 100.0)))  # #106
 
 
 static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al_cartera: Callable = Callable(), al_presentar: Callable = Callable(), abierto: String = "", al_promesa: Callable = Callable()) -> Control:
