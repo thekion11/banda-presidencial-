@@ -28,10 +28,18 @@ static func grupo_senado(ciclo: int) -> String:
 	return "impar" if ciclo % 2 == 1 else "par"
 
 
+static func diputados_del_ciclo(cfg: Dictionary, ciclo: int) -> Dictionary:
+	## Escaños por región que rigen en la elección de este ciclo: los de la Ley 20.840 (2017 a 2025) y, desde el ciclo
+	## de 2029, la redistribución del Servel por el Censo 2024 (Res. O 129 de 2026, art. 189 de la Ley 18.700).
+	if cfg.has("diputados_por_region_2029") and ciclo >= int(cfg.get("ciclo_redistribucion", 2)):
+		return cfg["diputados_por_region_2029"]
+	return cfg["diputados_por_region"]
+
+
 static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}) -> Dictionary:
 	## `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
 	## Devuelve {diputados, senadores, por_region: {id: {voto_lista, diputados, senadores, renovado}}, grupo}.
-	var dip_cfg: Dictionary = cfg["diputados_por_region"]
+	var dip_cfg: Dictionary = diputados_del_ciclo(cfg, ciclo)
 	var sen_cfg: Dictionary = cfg["senadores_por_region"]
 	var grupo := grupo_senado(ciclo)
 	var renovadas: Array = cfg["renovacion_senado"][grupo]

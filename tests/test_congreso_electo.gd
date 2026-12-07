@@ -32,6 +32,17 @@ func _init() -> void:
 	for id in cfg["renovacion_senado"]["impar"]:
 		impar += int(cfg["senadores_por_region"][id])
 	_check(impar == 23, "en 2025 se renuevan 23 senadores")
+	var par := 0
+	for id in cfg["renovacion_senado"]["par"]:
+		par += int(cfg["senadores_por_region"][id])
+	_check(par == 27 and cfg["renovacion_senado"]["impar"].size() + cfg["renovacion_senado"]["par"].size() == 16, "en 2029 se renuevan 27 senadores de las otras 9 regiones")
+	# Res. O 129/2026 del Servel (Censo 2024): desde 2029 cambia el reparto de los 155 diputados (RM 47 -> 54)
+	var dip29 := 0
+	for id in cfg["diputados_por_region_2029"]:
+		dip29 += int(cfg["diputados_por_region_2029"][id])
+	_check(dip29 == 155, "la redistribución 2029 también suma 155")
+	_check(int(EleccionParlamentaria.diputados_del_ciclo(cfg, 1)["metropolitana"]) == 47, "en 2025 la RM elige 47")
+	_check(int(EleccionParlamentaria.diputados_del_ciclo(cfg, 2)["metropolitana"]) == 54, "desde 2029 la RM elige 54")
 	# D'Hondt: ejemplo de manual (100, 80, 30, 20 votos; 8 escaños) = 4, 3, 1, 0
 	_check(EleccionParlamentaria.dhondt([100.0, 80.0, 30.0, 20.0], 8) == [4, 3, 1, 0], "D'Hondt de manual")
 	_check(EleccionParlamentaria.dhondt([50.0, 50.0], 3) == [2, 1], "empate: gana la lista de índice menor")
