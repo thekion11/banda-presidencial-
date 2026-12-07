@@ -101,7 +101,7 @@ func _refrescar() -> void:
 	Movimiento.movimientos((_r["pa"] as Control).get_parent().get_parent(), _btn_jugar, est.pa_actual, _r["pa"].text != "" and _r["pa"].text != pa_txt)
 	_r["pa"].text = pa_txt
 	_lbl_mov.text = ManoUI.texto_movimientos(est)
-	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]))
+	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]), float(datos["leyes"]["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"]))
 	var fiscal_bajo := est.etapa == "gobierno" and est.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])
 	if fiscal_bajo and not _fiscal_bajo:
 		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere.")
