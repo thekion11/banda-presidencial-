@@ -52,6 +52,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] V3-14 Negociar, modernizar y ratificar acuerdos.
 
 ## Bloque 3 — Resto de Sistemas v3 (V3-15 a V3-28), en el orden de `docs/PENDIENTES_USUARIO.md`.
+- [x] V3-23 (A+C) Evolución del personaje en la carrera: experiencia por promesas cumplidas, crisis superadas, escándalos sobrevividos y gobiernos completos; nodos «Curtido» y «Estadista» en el árbol de C; cambio de estilo entre gobiernos pagando experiencia (entrada `ext`, módulo «evolucion»); maduración de rasgos (`sim/evolucion_personaje.gd`).
 - [x] V3-24 (B) Investigación de tecnologías: `sim/motor_tecnologias.gd`, catálogo en `leyes.json › tecnologias`, entrada `ext` (módulo «tec»); sección «Ciencia e innovación» en la pestaña Fondos. Falta V3-25 completo (2º cupo con el nodo de C).
 - [x] V3-26 Reparto de la Ley de Presupuestos por temas y ministerios (recomendaciones, relleno automático o manual).
 - [x] V3-27 Debate presupuestario vivo (ministros, oposición, comisión mixta, prensa; votación con el apoyo ganado).
