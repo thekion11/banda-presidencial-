@@ -120,3 +120,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 - Dueño: «modernización del Estado» (`docs/PEDIDOS_07DIC.md`).
 - Cuatro etapas en orden como reformas de la Presidencia en `data/leyes.json › instituciones › reformas` (`mod_*`, campo `modernizacion` y `requiere`): gobierno digital, compras públicas, servicio civil (LOC, resistencia de los gremios: −cohesión) y simplificación de trámites. Cada una baja el riesgo de ejecución de obras y mueve fiscal, capital o aprobación; se votan con el quórum de su tipo de norma. `MotorInstituciones.modernizacion()` da el avance y el panel de instituciones lo muestra. Se guarda con la entrada `ext` de instituciones (sin cambio de versión).
 - Adaptación: en vez de cartas `modernizacion_*` en el mazo, reusa las reformas institucionales (mismo costo y espera). Prueba: `tests/test_modernizacion.gd`.
+
+## #14 Volver de Transporte a la pestaña anterior (7-dic-2026)
+- Al cerrar `PantallaUrbano` se repinta la cabecera y, si había una pestaña abierta (Congreso, Comité, Gabinete, Nación), se rehace con `_abrir_panel(_panel_actual)` (`game/pantallas/pantalla_dia.gd`). Sin cambios en `data/`.
