@@ -37,6 +37,13 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	var cupo := Tema.etiqueta("Las reformas se proponen desde el gobierno." if not gobierno else ("Puedes proponer una reforma: cuesta %s y %s de capital, y se vota en el Congreso." % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))] if espera == 0 else "Próxima reforma institucional en %s." % Tema.cuantos(espera, "semana", "semanas")), 12, Tema.ORO if gobierno and espera == 0 else Tema.TEXTO_SUAVE, false, 600)
 	cupo.name = "CupoInstituciones"
 	col.add_child(cupo)
+	var mo := inst.modernizacion()
+	if int(mo["total"]) > 0:  # P07-10: avance de la modernización del Estado (sus etapas están en la ficha de la Presidencia)
+		var t_mo := "Modernización del Estado: %d de %d etapas." % [int(mo["hechas"]), int(mo["total"])]
+		t_mo += " Siguiente: %s (ficha de la Presidencia)." % String(inst.reforma(String(mo["siguiente"]))["nombre"]) if String(mo["siguiente"]) != "" else " Completa."
+		var et_mo := Tema.etiqueta(t_mo, 12, Tema.TEXTO, false, 600)
+		et_mo.name = "AvanceModernizacion"
+		col.add_child(et_mo)
 	for par in PODERES:
 		var del_poder: Array = inst.catalogo.filter(func(i: Dictionary) -> bool: return String(i["poder"]) == String(par[0]))
 		if del_poder.is_empty():

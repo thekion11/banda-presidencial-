@@ -2,6 +2,11 @@
 
 Índice de las funciones públicas de `sim/` con su documentación. Generado con `python3 tools/generar_api.py`; no editar a mano. Visión de conjunto y dependencias: `docs/ARQUITECTURA_SIM.md`.
 
+## `AvisosAsesores` (`sim/avisos_asesores.gd`)
+
+- `pendientes() -> Array[Dictionary]` — Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].
+- `de_la_semana() -> Array[Dictionary]` — Avisos de esta semana (hasta el tope), cada uno con el asesor que lo da: [{asesor, texto, tipo, ...}]. Vacío sin asesores.
+
 ## `Datos` (`sim/datos.gd`)
 
 - `static leer_json(ruta: String) -> Variant` — Lee un archivo JSON y devuelve su contenido (Variant); null si no existe o no se puede leer.
@@ -195,6 +200,16 @@
 - `mult_carta(carta: Dictionary) -> float` — Multiplicador del efecto de una carta de gobierno: un aliado satisfecho potencia las cartas de las categorías que pide;
 - `amanecer() -> void` — Cada turno de gobierno: la satisfacción converge a su objetivo y se aplican cohesión, votos y movimientos internos.
 
+## `MotorConsultas` (`sim/motor_consultas.gd`)
+
+- `opcion(id: String) -> Dictionary` — Datos de una opción de respuesta ({} si no existe).
+- `ministro_de(inicio: int) -> String` — Id del ministro que consulta en el periodo que empieza en la semana `inicio` ("" sin gabinete).
+- `pendiente() -> Dictionary` — Consulta abierta ahora: {inicio, ministro, cartera, vence} o {} si no hay ninguna.
+- `lealtad(cartera: String) -> float` — Puntos de lealtad que suman las respuestas a las consultas de esa cartera (acotados a ± lealtad_tope).
+- `responder(id: String) -> Dictionary` — Responde la consulta abierta. {ok, cartera, lealtad} o {ok:false, razon} sin cambiar nada.
+- `amanecer() -> void` — Si la consulta del periodo venció sin respuesta, cuenta como posponer.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo consultas.
+
 ## `MotorDiplomacia` (`sim/motor_diplomacia.gd`)
 
 - `estado_organismo(id: String) -> String` — Situación de Chile en el organismo en esta partida: la real del catálogo, o «miembro» si ya ganó el ingreso. "" si no existe.
@@ -291,6 +306,7 @@
 - `reforma(id: String) -> Dictionary` — Definición de una reforma ({id, institucion, nombre, descripcion, tipo_ley, efectos}) o {} si no existe.
 - `reformas_de(institucion_id: String) -> Array[Dictionary]` — Reformas posibles de una institución, con su situación: [{…definición, vigente, prob_senado, prob_camara}].
 - `vigentes() -> Array[String]` — Ids de las reformas aprobadas en esta partida, en orden alfabético.
+- `modernizacion() -> Dictionary` — Avance de la modernización del Estado (P07-10): {hechas, total, siguiente} con la siguiente etapa por aprobar ("" si terminó).
 - `semanas_para_reforma() -> int` — Semanas que faltan para poder proponer otra reforma institucional (0 = ya se puede).
 - `verificar(id: String) -> Dictionary` — ¿Se puede proponer esta reforma ahora? {ok, costo, costo_capital, tipo_ley} o {ok:false, razon}.
 - `proponer(id: String) -> Dictionary` — Propone la reforma: gasta movimientos y capital y se vota en el Senado y la Cámara con el quórum de su tipo de norma. Si se aprueba queda
@@ -498,6 +514,28 @@
 - `salir_coalicion(id: String) -> Dictionary` — Atajo de MotorCoalicion.salir.
 - `asignar_cuota(id: String, tipo: String, valor: String) -> Dictionary` — Entrega a un aliado un ministerio o asesor que pide.
 - `quitar_cuota(id: String, tipo: String, valor: String) -> Dictionary` — Retira esa cuota a un aliado.
+
+## `MotorVeto` (`sim/motor_veto.gd`)
+
+- `mocion_de(inicio: int) -> Dictionary` — Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
+- `pendiente() -> Dictionary` — Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
+- `prob_insistencia() -> float` — Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
+- `verificar_veto() -> Dictionary` — ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
+- `decidir(accion: String) -> Dictionary` — «promulgar» o «vetar» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
+- `amanecer() -> void` — Si la moción venció sin decisión, se promulga sola (art. 75 CPR).
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo veto.
+- `decidir_sin_registro(accion: String) -> void` — Aplica la decisión sin registrar la entrada (solo para el replay).
+
+## `MotorVoceria` (`sim/motor_voceria.gd`)
+
+- `tipo(id: String) -> Dictionary` — Datos de un tipo de vocería ({} si no existe).
+- `usada_esta_semana() -> bool` — Verdadero si ya se usó la vocería en la semana actual (una por semana).
+- `hay_logro() -> bool` — ¿Hay algo que defender? Una promesa cumplida o una obra terminada.
+- `rendimiento(id: String) -> float` — Multiplicador por repetir: 1 la primera vez, decaimiento^n si se repite n semanas seguidas.
+- `riesgo(id: String) -> float` — Probabilidad de que salga mal ahora.
+- `verificar(id: String) -> Dictionary` — ¿Se puede usar la vocería de tipo `id` ahora? {ok, costo, efecto, riesgo} o {ok:false, razon}.
+- `usar(id: String) -> Dictionary` — Usa la vocería. {ok, salio_mal, delta} o {ok:false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo vocería.
 
 ## `Partida` (`sim/partida.gd`)
 

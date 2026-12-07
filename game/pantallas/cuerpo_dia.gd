@@ -68,10 +68,9 @@ static func construir(d: PantallaDia) -> Control:
 	d._riel.detalle.connect(func(id: String) -> void:
 		if id == "metropolitana":
 			d._abrir_urbano()
-		else:  # abre Nación y, con el issue #111, avisa la ficha breve de la región (aprobación, obras y alcaldías)
+		else:  # issue #18: ficha propia de la región (aprobación, piso, obras y alcaldías); desde ella se puede ir a Nación
 			d._on_region(id)
-			d._abrir_panel("nacion")
-			d._avisar("%s · %s\n%s" % [d._r["rg_nombre"].text, d._r["rg_valor"].text, d._r["rg_sub"].text]))
+			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"))))
 	d._mapa.add_child(d._riel)
 	d._mapa.add_child(_accesos(d))
 	var cab_mano := HBoxContainer.new()

@@ -1,0 +1,119 @@
+class_name MotorConsultas
+extends RefCounted
+## Ministros que hablan y consultan (P07-05, dueño 7-dic-2026). Cada `cada_semanas` semanas de gobierno un ministro del gabinete
+## plantea una consulta de su cartera con tres salidas (aprobar su proyecto, darle presupuesto o posponer). La respuesta cambia su
+## lealtad, que se suma a la relación con su cartera en el presupuesto ministerial, y algunos indicadores. Si nadie responde en
+## `plazo_semanas`, al amanecer cuenta como posponer. Cifras en data/leyes.json › consultas_ministros.
+## Estado: estado.extra["consultas"] = {resp: {semana_inicio: opción}, leal: {cartera: puntos}}. Cada respuesta es una entrada
+## «ext» (módulo «consultas»); quién consulta sale de un azar propio sembrado con la semilla y la semana, así que el replay da lo mismo.
+
+var _ref: WeakRef
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func _cfg() -> Dictionary:
+	return m.catalogo_leyes.get("consultas_ministros", {})
+
+
+func _st() -> Dictionary:
+	return m.estado.extra.get("consultas", {"resp": {}, "leal": {}})
+
+
+func opcion(id: String) -> Dictionary:
+	## Datos de una opción de respuesta ({} si no existe).
+	for o in _cfg().get("opciones", []):
+		if String(o["id"]) == id:
+			return o
+	return {}
+
+
+func _inicio(sem: int) -> int:
+	return sem - posmod(sem, int(_cfg()["cada_semanas"]))
+
+
+func ministro_de(inicio: int) -> String:
+	## Id del ministro que consulta en el periodo que empieza en la semana `inicio` ("" sin gabinete).
+	var g: Array[String] = m.estado.gabinete.duplicate()
+	if g.is_empty():
+		return ""
+	g.sort()
+	return g[Huella.fnv32("%d:%d:consulta" % [m.estado.semilla, inicio]) % g.size()]
+
+
+func pendiente() -> Dictionary:
+	## Consulta abierta ahora: {inicio, ministro, cartera, vence} o {} si no hay ninguna.
+	if _cfg().is_empty() or m.estado.etapa != "gobierno":
+		return {}
+	var sem := m.eventos.semana_abs()
+	var ini := _inicio(sem)
+	if sem - ini >= int(_cfg()["plazo_semanas"]) or _st()["resp"].has(str(ini)):
+		return {}
+	var id := ministro_de(ini)
+	if id == "":
+		return {}
+	return {"inicio": ini, "ministro": id, "cartera": m.gabinete.slot_de(id), "vence": ini + int(_cfg()["plazo_semanas"])}
+
+
+func lealtad(cartera: String) -> float:
+	## Puntos de lealtad que suman las respuestas a las consultas de esa cartera (acotados a ± lealtad_tope).
+	if _cfg().is_empty():
+		return 0.0
+	return float(_st()["leal"].get(cartera, 0.0))
+
+
+func responder(id: String) -> Dictionary:
+	## Responde la consulta abierta. {ok, cartera, lealtad} o {ok:false, razon} sin cambiar nada.
+	var p := pendiente()
+	if p.is_empty():
+		return {"ok": false, "razon": "consulta_sin_pendiente"}
+	if opcion(id).is_empty():
+		return {"ok": false, "razon": "consulta_invalida"}
+	m.estado.registrar_entrada("ext", {"modulo": "consultas", "accion": id, "a": "", "b": ""})
+	return _aplicar(p, id)
+
+
+func _aplicar(p: Dictionary, id: String) -> Dictionary:
+	var o := opcion(id)
+	if not m.estado.extra.has("consultas"):
+		m.estado.extra["consultas"] = {"resp": {}, "leal": {}}
+	var st: Dictionary = m.estado.extra["consultas"]
+	var cartera := String(p["cartera"])
+	var tope := float(_cfg()["lealtad_tope"])
+	st["resp"][str(int(p["inicio"]))] = id
+	st["leal"][cartera] = clampf(float(st["leal"].get(cartera, 0.0)) + float(o["lealtad"]), -tope, tope)
+	var motivo := String(_cfg()["texto_motivo"])
+	var ef: Dictionary = o.get("efectos", {})
+	for ind in ef:
+		if String(ind) == "aprobacion":
+			m.fx.delta_aprobacion(float(ef[ind]), "")
+			m.fx.anotar("aprobacion", motivo, float(ef[ind]))
+		else:
+			m.fx.sumar_ind(String(ind), float(ef[ind]), motivo)
+	m.estado.registrar_accion("consulta", {"ministro": p["ministro"], "opcion": id})
+	return {"ok": true, "cartera": cartera, "lealtad": st["leal"][cartera]}
+
+
+func amanecer() -> void:
+	## Si la consulta del periodo venció sin respuesta, cuenta como posponer.
+	if _cfg().is_empty() or m.estado.etapa != "gobierno":
+		return
+	var sem := m.eventos.semana_abs()
+	var ini := _inicio(sem)
+	if sem - ini != int(_cfg()["plazo_semanas"]) or _st()["resp"].has(str(ini)):
+		return
+	var id := ministro_de(ini)
+	if id != "":
+		_aplicar({"inicio": ini, "ministro": id, "cartera": m.gabinete.slot_de(id)}, "posponer")
+
+
+func reproducir(ent: Dictionary) -> void:
+	## Replay de una entrada «ext» del módulo consultas.
+	var p := pendiente()
+	if not p.is_empty() and not opcion(String(ent["accion"])).is_empty():
+		_aplicar(p, String(ent["accion"]))

@@ -66,6 +66,24 @@ func vigentes() -> Array[String]:
 	return ids
 
 
+func modernizacion() -> Dictionary:
+	## Avance de la modernización del Estado (P07-10): {hechas, total, siguiente} con la siguiente etapa por aprobar ("" si terminó).
+	var hechas := 0
+	var total := 0
+	var siguiente := ""
+	var etapa_sig := -1
+	for r in _cfg()["reformas"]:
+		if not r.has("modernizacion"):
+			continue
+		total += 1
+		if (_st()["vigentes"] as Dictionary).has(String(r["id"])):
+			hechas += 1
+		elif etapa_sig < 0 or int(r["modernizacion"]) < etapa_sig:
+			etapa_sig = int(r["modernizacion"])
+			siguiente = String(r["id"])
+	return {"hechas": hechas, "total": total, "siguiente": siguiente}
+
+
 func semanas_para_reforma() -> int:
 	## Semanas que faltan para poder proponer otra reforma institucional (0 = ya se puede).
 	var pasadas := m.eventos.semana_abs() - int(_st()["ultima"])
@@ -83,6 +101,8 @@ func verificar(id: String) -> Dictionary:
 		return {"ok": false, "razon": "inst_opcion_invalida"}
 	if (_st()["vigentes"] as Dictionary).has(id):
 		return {"ok": false, "razon": "inst_ya_vigente"}
+	if r.has("requiere") and not (_st()["vigentes"] as Dictionary).has(String(r["requiere"])):
+		return {"ok": false, "razon": "inst_requiere_etapa", "requiere": String(r["requiere"])}
 	if semanas_para_reforma() > 0:
 		return {"ok": false, "razon": "inst_muy_pronto"}
 	if e.pa_actual < int(cfg["costo_movimientos"]):

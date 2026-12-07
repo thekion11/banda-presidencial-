@@ -99,3 +99,33 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 - `sim/sintonia.gd` (`motor.mod.sintonia`): cada semana de gobierno suma a la aprobación nacional 0,4 × ánimo de tu partido + 0,3 × ánimo de tus aliados (pesado por afinidad), acotado a ±3 (`data/leyes.json › aprobacion_sintonia`). Va en los motivos de la semana («sintonía con tu partido y tu sector»). El peso del personaje es 0 hasta que exista V3-15.
 - No se tocó el piso ideológico (ya sube o baja con la satisfacción de la coalición en `sim/piso_ideologico.gd`).
 - Huellas de oro regeneradas a propósito. `test_balance` OK. Prueba: `tests/test_sintonia.gd`.
+
+## P07-03 Vocería de gobierno (7-dic-2026)
+- Dueño: «vocería que sube aprobación» (`docs/PEDIDOS_07DIC.md`).
+- `sim/motor_voceria.gd` (`motor.mod.voceria`): una vocería por semana de gobierno (instalar tema, desmentir, defender un logro), cuesta 1 movimiento, rinde menos si se repite el mismo tipo (decaimiento 0,6) y puede salir mal con su riesgo; con aprobación bajo 35 el riesgo sube. «Defender» exige un logro. Cifras en `data/leyes.json › voceria`. RNG propio con `Huella.fnv32`, entrada `ext` en el guardado (sin cambio de versión).
+- Interfaz: sección al inicio del panel de redes en gobierno. Prueba: `tests/test_voceria.gd`.
+
+## P07-05 Ministros que consultan (7-dic-2026)
+- Dueño: «ministros que consultan» (`docs/PEDIDOS_07DIC.md`).
+- `sim/motor_consultas.gd` (`motor.mod.consultas`): cada 4 semanas de gobierno un ministro del gabinete (azar propio sembrado) consulta un proyecto de su cartera: aprobarlo (+lealtad, −capital), darle presupuesto (+lealtad mayor, −fiscal) o posponer (−lealtad, −cohesión). Si vence (2 semanas) sin respuesta cuenta como posponer. La lealtad por cartera se suma a la relación en `MotorPresupuesto.fraccion_alineada`. Cifras en `data/leyes.json › consultas_ministros`; entrada `ext` (módulo «consultas»), sin cambio de versión de guardado.
+- Adaptación: en vez de eventos `consulta_ministro_*` en `data/eventos.json` (que alterarían el sorteo de todos los eventos), es un módulo con su propia tarjeta arriba de los movimientos internos (Gabinete › Internos).
+- Huellas de oro regeneradas a propósito. `test_balance` OK. Prueba: `tests/test_consultas.gd`.
+
+## P07-04 Asesores que avisan (7-dic-2026)
+- Dueño: «asesores que avisan de proyectos sin terminar» (`docs/PEDIDOS_07DIC.md`).
+- `sim/avisos_asesores.gd` (`motor.mod.avisos`): solo lectura. Con asesores contratados, revisa las obras en curso con retrasos y las leyes de tu agenda con urgencia simple que aún tardan ≥ 28 días en su etapa, y da hasta 2 avisos por semana (lo más atrasado primero), cada uno firmado por un asesor y con la acción que lo empuja (acelerar con un movimiento interno o subir la urgencia). Cifras en `data/leyes.json › asesores_aviso`. No toca guardado ni huella de la partida.
+- Interfaz: tarjeta «Avisos de tus asesores» arriba de los movimientos internos (Gabinete › Internos), en vez del botón «Ir al proyecto» en la cola de eventos. Prueba: `tests/test_avisos_asesores.gd`.
+
+## P07-10 Modernizar el Estado (7-dic-2026)
+- Dueño: «modernización del Estado» (`docs/PEDIDOS_07DIC.md`).
+- Cuatro etapas en orden como reformas de la Presidencia en `data/leyes.json › instituciones › reformas` (`mod_*`, campo `modernizacion` y `requiere`): gobierno digital, compras públicas, servicio civil (LOC, resistencia de los gremios: −cohesión) y simplificación de trámites. Cada una baja el riesgo de ejecución de obras y mueve fiscal, capital o aprobación; se votan con el quórum de su tipo de norma. `MotorInstituciones.modernizacion()` da el avance y el panel de instituciones lo muestra. Se guarda con la entrada `ext` de instituciones (sin cambio de versión).
+- Adaptación: en vez de cartas `modernizacion_*` en el mazo, reusa las reformas institucionales (mismo costo y espera). Prueba: `tests/test_modernizacion.gd`.
+
+## Veto presidencial (7-dic-2026)
+- Dueño: «si haz el veto». La firma animada ya existía (`game/componentes/firma_ley.gd`); faltaba decidir Firmar o Vetar.
+- `sim/motor_veto.gd` (`motor.mod.veto`): desde la semana 3 de gobierno y cada 6 semanas el Congreso despacha una moción parlamentaria ilustrativa a tu escritorio. Promulgar aplica sus efectos; vetar cuesta 3 de capital y la moción cae, salvo que las Cámaras insistan con dos tercios (probabilidad mayor con baja aprobación): entonces se promulga igual y pierdes más capital y algo de aprobación. Sin decisión en 4 semanas se promulga sola (art. 73 y 75 CPR). Cifras y mociones en `data/leyes.json › veto`; entrada `ext` (módulo «veto»).
+- Interfaz: tarjeta arriba de la pestaña «Congreso» cuando hay proyecto pendiente. Huella de oro completa regenerada a propósito. Prueba: `tests/test_veto.gd`.
+
+## #18 Ficha de región (7-dic-2026)
+- Dueño: «si crea la ficha de region».
+- `game/componentes/ficha_region.gd`: tocar otra vez una región elegida en el riel (que no sea la Metropolitana, que sigue abriendo el mapa urbano) abre una ficha propia: población, aprobación regional frente a la nacional, piso del voto duro, obras en curso y terminadas en la región y alcaldías, con «Ver todo el país» (Nación) y «Cerrar». La región queda elegida para la próxima carta. Solo presentación. Prueba: `tests/test_ficha_region.gd`; `tests/test_mapa_zoom.gd` actualizado.

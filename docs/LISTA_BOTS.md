@@ -8,12 +8,12 @@ No toques lo que dependa de `docs/DECISIONES_PENDIENTES.md` (D30 armar pantallas
 Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más complejo).
 - [x] P07-01 Consola de trucos (por ahora solo pruebas, quizás fija más adelante; oculta en release; marca la partida «con trucos»; sin tocar el RNG).
 - [x] P07-02 Logros: «Palabra cumplida» +1 %/semana, cada otro logro +0,4 %/semana, SIN tope (dueño); sin logros con trucos.
-- [ ] P07-03 Vocería semanal que sube la aprobación (rendimiento decreciente, riesgo con escándalo).
-- [ ] P07-04 Asesores que avisan de los proyectos propios sin terminar (tope 2 mensajes/semana).
-- [ ] P07-05 Ministros que hablan y consultan (eventos `consulta_ministro_*`).
+- [x] P07-03 Vocería semanal que sube la aprobación (rendimiento decreciente, riesgo con escándalo).
+- [x] P07-04 Asesores que avisan de los proyectos propios sin terminar (tope 2 mensajes/semana).
+- [x] P07-05 Ministros que hablan y consultan (eventos `consulta_ministro_*`).
 - [x] P07-06 Internos: «Empujar una promesa» y canje de carta por la de la promesa.
 - [x] P07-07 Aprobación ligada al partido, al sector político y al personaje (peso del personaje 0 hasta V3-15).
-- [ ] P07-10 Modernizar el Estado (reforma por etapas, ligada a instituciones).
+- [x] P07-10 Modernizar el Estado (reforma por etapas, ligada a instituciones).
 - [ ] P07-08 Países que proponen acuerdos económicos (después de V3-13).
 - [ ] P07-09 Empresas del Estado: modelo de gestión al aprobar y «Estado empresario» — **se hace dentro de V3-03..V3-10** (Bloque 2), no aparte.
 - [ ] P07-11 Pantalla de empresas del Estado: ver todas, **Potenciar, Expandir y Modernizar** — dentro de V3-05..V3-08 (Bloque 2), adelantados al inicio del Bloque 2.
@@ -30,9 +30,9 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [ ] #92 Separar «Promulgación» y «Tribunal Constitucional» en el paso 3 del camino de la ley.
 - [ ] #1 / #13 Botón «Transporte» fijo para abrir el mapa del Metro.
 - [ ] #6 / #121 Acceso directo al mapa del continente.
-- [ ] #18 El detalle de regiones que no son la RM abre la ficha de esa región.
+- [x] #18 El detalle de regiones que no son la RM abre la ficha de esa región.
 - [ ] #3 Las obras de Metro quedan como proyectos de la Región Metropolitana.
-- [ ] #5 / #45 / #89 Firma presidencial con animación (reutiliza `sello_voto.gd`) y decisión Firmar/Vetar.
+- [x] #5 / #45 / #89 Firma presidencial con animación (ya existía, `firma_ley.gd`) y decisión Firmar/Vetar (veto a mociones del Congreso).
 - [ ] #8 Alcaldes visibles (lista ilustrativa por región, sin pantalla nueva).
 - [ ] #129 Puertos reales en `mapa_decor.gd` (Valparaíso, San Antonio, Antofagasta, Iquique…), con fuente.
 - [ ] El resto de `docs/PENDIENTES_RAPIDAS.md` que no diga HECHO, de lo más sencillo a lo más complejo.
