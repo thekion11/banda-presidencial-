@@ -1363,5 +1363,15 @@
     "fecha_corte": "2026-12-05",
     "vigencia_dias": 365,
     "es_ilustrativa": false
-  }
+  },
+  {"id": "sep_memoria_2024", "institucion": "Sistema de Empresas (SEP), Comité CORFO", "titulo": "Memoria Anual SEP 2024: cartera de 22 empresas, participaciones minoritarias de CORFO y estados de resultados", "url": "https://sepchile.gob.cl/wp-content/uploads/2025/11/Memoria-Anual-SEP-2024.pdf", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": false, "fecha_consulta": "2026-12-07"},
+  {"id": "empresas_estatales_2025", "institucion": "Ministerio de Hacienda, portal Empresas Estatales", "titulo": "Empresas del Estado: 20 empresas públicas creadas por ley y 8 sociedades del Estado", "url": "https://empresasestatales.gob.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": false, "fecha_consulta": "2026-12-07"},
+  {"id": "codelco_memoria_2024", "institucion": "Corporación Nacional del Cobre de Chile (Codelco)", "titulo": "Memoria y estados financieros 2024", "url": "https://www.codelco.com/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
+  {"id": "enap_memoria_2024", "institucion": "Empresa Nacional del Petróleo (ENAP)", "titulo": "Memoria y estados financieros 2024", "url": "https://www.enap.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
+  {"id": "enami_memoria_2024", "institucion": "Empresa Nacional de Minería (ENAMI)", "titulo": "Memoria y estados financieros 2024", "url": "https://www.enami.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
+  {"id": "bancoestado_memoria_2024", "institucion": "Banco del Estado de Chile (BancoEstado)", "titulo": "Memoria y estados financieros 2024", "url": "https://www.bancoestado.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
+  {"id": "tvn_memoria_2024", "institucion": "Televisión Nacional de Chile (TVN)", "titulo": "Memoria y estados financieros 2024", "url": "https://www.tvn.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
+  {"id": "defensa_empresas_2024", "institucion": "ASMAR, ENAER y FAMAE (Ministerio de Defensa Nacional)", "titulo": "Memorias de las empresas de defensa 2024", "url": "https://www.defensa.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
+  {"id": "efe_memoria_2024", "institucion": "Empresa de los Ferrocarriles del Estado (EFE)", "titulo": "Memoria 2024 de EFE y sus filiales (Merval, Trenes Metropolitanos, Fesur)", "url": "https://www.efe.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
+  {"id": "novandino_2025", "institucion": "Codelco y SQM", "titulo": "Asociación público-privada en el Salar de Atacama (NovaAndino Litio)", "url": "https://www.codelco.com/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"}
 ]

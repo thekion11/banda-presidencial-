@@ -216,6 +216,35 @@ def version_divergente() -> int:
     return fallos
 
 
+def empresas_rotas() -> int:
+    """Catálogo de empresas del Estado (V3-03): id repetido, clave faltante y fuente inexistente deben detectarse."""
+    import json
+    from validar_empresas import validar
+    raiz = Path(__file__).resolve().parent.parent / "data"
+    cat = json.loads((raiz / "empresas_estado.json").read_text(encoding="utf-8"))
+    fuentes = {f["id"] for f in json.loads((raiz / "fuentes.json").read_text(encoding="utf-8"))}
+    mins = {e["ministerio_relacionado"] for e in cat["empresas"]}
+    validar(copy.deepcopy(cat), fuentes, mins)
+    casos = (("id repetido", lambda c: c["empresas"].append(copy.deepcopy(c["empresas"][0])), "duplicado"),
+             ("clave faltante", lambda c: c["empresas"][0].pop("control"), "falta la clave"),
+             ("fuente inexistente", lambda c: c["empresas"][0].update({"fuente": "no_existe"}), "no existe en fuentes.json"))
+    fallos = 0
+    for nombre, romper, esperado in casos:
+        c = copy.deepcopy(cat)
+        romper(c)
+        try:
+            validar(c, fuentes, mins)
+        except (ValueError, KeyError) as exc:
+            if esperado not in str(exc):
+                print(f"FALLO: empresas «{nombre}»: mensaje inesperado: {exc}")
+                fallos += 1
+            continue
+        print(f"FALLO: empresas «{nombre}» no se detectó")
+        fallos += 1
+    print(f"test_validate (empresas del Estado): {len(casos)} datos rotos probados, {fallos} fallos")
+    return fallos
+
+
 def main() -> int:
     base = cargar_datos()
     validar_referencias(copy.deepcopy(base))  # con los datos reales no debe fallar
@@ -236,6 +265,7 @@ def main() -> int:
     fallos += fuzz_tipos()
     fallos += rangos_leyes()
     fallos += version_divergente()
+    fallos += empresas_rotas()
     return 1 if fallos else 0
 
 
