@@ -5,6 +5,7 @@ extends Control
 signal elegida(afiliacion: String, base: Dictionary)
 
 var datos: Dictionary = {}
+var personaje: Dictionary = {}  # V3-20: lo que se eligió en el paso «Tu personaje» (vacío si los datos no traen personaje)
 var _col: VBoxContainer
 
 
@@ -77,7 +78,22 @@ func _elegir(k: String) -> void:
 	if k == "existente":
 		_lista_partidos()
 	else:
-		elegida.emit(k, {})
+		paso_personaje(k, {})
+
+
+func paso_personaje(k: String, base: Dictionary) -> void:
+	## V3-20: paso «Tu personaje» antes del test y la identidad; Volver (o Atrás) regresa a las tarjetas.
+	if not datos["leyes"].has("personaje"):
+		elegida.emit(k, base)
+		return
+	for h in _col.get_children():
+		h.queue_free()
+	var p := PasoPersonaje.crear(datos["leyes"])
+	p.listo.connect(func(pj: Dictionary) -> void:
+		personaje = pj
+		elegida.emit(k, base))
+	p.volver.connect(_tarjetas)
+	_col.add_child(p)
 
 
 func _lista_partidos() -> void:
@@ -96,7 +112,7 @@ func _lista_partidos() -> void:
 	for p in datos["coalicion"]:
 		var b := Tema.boton("%s · %s\n%s" % [p["sigla"], p["nombre"], p["alias_bloque"]], Tema.PANEL, Tema.TEXTO, 13, 60)
 		Tema.estilo_tarjeta(b)
-		b.pressed.connect(func() -> void: elegida.emit("existente", p))
+		b.pressed.connect(paso_personaje.bind("existente", p))
 		lista.add_child(b)
 	Movimiento.escalonar(_col, 0.0, 0.05)
 	Movimiento.escalonar(lista, 0.12, 0.03, 12)
