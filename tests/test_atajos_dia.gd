@@ -93,11 +93,11 @@ func _correr() -> void:
 	await _cuadros(3)
 	var chips: Array = dia._r["chips"].keys()
 	var chip: Control = dia._r["chips"]["fiscal"].get_parent().get_parent()
-	_check(chip.tooltip_text != "" and chip.get_meta("tinta") == Tema.mal(), "bajo el umbral el chip de Fiscal avisa y se pone en alerta")
+	_check(chip.tooltip_text.contains("Caja fiscal bajo") and chip.get_meta("tinta") == Tema.mal(), "bajo el umbral el chip de Fiscal avisa y se pone en alerta")
 	m.estado.indicadores["fiscal"] = critico + 10.0
 	dia._refrescar()
 	await _cuadros(3)
-	_check(chip.tooltip_text == "" and chip.get_meta("tinta") == Tema.ORO, "al recuperarse el chip vuelve a la normalidad")
+	_check(not chip.tooltip_text.contains("Caja fiscal bajo") and chip.get_meta("tinta") == Tema.ORO, "al recuperarse el chip vuelve a la normalidad (solo queda la explicación del ítem 172)")
 	Disposicion.escritorio = false
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	print("ATAJOS DIA: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
