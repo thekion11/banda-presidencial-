@@ -31,6 +31,7 @@ const RELIEVE_ALTA := "res://game/arte/relieve_2x.png"  # 1120×2400, generado c
 var _relieve: Texture2D
 var x_centro_rel: float = 0.5
 var leyenda: bool = true
+var margen_leyenda: float = 0.0  # px libres a la derecha de la leyenda (p. ej. el riel de regiones)
 var ciudades_visibles: bool = true
 var _camara := Transform2D.IDENTITY  # golpe de cámara al recibir una carta (dirección visual v4); el fondo no se mueve
 var _onda: Dictionary = {}  # {pos, t, color}: ondas del último impacto
@@ -160,7 +161,7 @@ func _draw() -> void:
 			draw_dashed_line(desde + (hasta - desde).normalized() * 7.0, hasta, Color(Tema.ORO, 0.85), 1.5, 5.0)
 			draw_circle(desde, 3.0, Tema.ORO)
 	if leyenda:
-		var r := Rect2(size.x - 178.0, size.y - 34.0, 168.0, 26.0)
+		var r := Rect2(size.x - 178.0 - margen_leyenda, size.y - 34.0, 168.0, 26.0)
 		draw_style_box(Tema.caja(Color(0.04, 0.13, 0.21, 0.85), 10), r)
 		draw_string(Tema.fuente_texto(500), r.position + Vector2(8, 17), "Aprobación", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 		for k in range(60):
