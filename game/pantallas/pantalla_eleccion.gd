@@ -199,7 +199,7 @@ static func _lista_poblacion(lista: VBoxContainer, regiones: Array, por_region: 
 		barra.add_child(marca)
 		barra.resized.connect(func() -> void: marca.position = Vector2(barra.size.x * umbral / 100.0 - 1.0, -2.0))
 		caja.add_child(barra)
-		caja.add_child(Tema.etiqueta_corta("pesa %d %% · %s mil hab.%s" % [roundi(float(r["peso"]) * 100.0), Tema.miles(roundi(float(r["habitantes_miles"]))), (" · duro %d %%" % roundi(float(r["voto_duro"]))) if r.has("voto_duro") else ""], 10, Tema.TEXTO_SUAVE))
+		caja.add_child(Tema.etiqueta_corta("pesa %s · %s mil hab.%s" % [Tema.pct_frac(float(r["peso"])), Tema.miles(roundi(float(r["habitantes_miles"]))), (" · duro " + Tema.pct(float(r["voto_duro"]))) if r.has("voto_duro") else ""], 10, Tema.TEXTO_SUAVE))
 		lista.add_child(caja)
 
 

@@ -56,8 +56,8 @@ func eventos_reales() -> Array[Dictionary]:
 func _dato(titulo: String, valor: String) -> Control:
 	var v := FilasUI.col(0)
 	var cifra := Tema.etiqueta(valor, 22, Tema.ORO, true)
-	if valor.is_valid_int():  # las cifras del resumen cuentan hasta su valor
-		Movimiento.contar(cifra, float(valor.to_int()), func(x: float) -> String: return str(roundi(x)), 0.0, 1.0, 0.35)
+	if valor.replace(".", "").is_valid_int():  # las cifras del resumen cuentan hasta su valor (miles con punto, ítem 179)
+		Movimiento.contar(cifra, float(valor.replace(".", "").to_int()), func(x: float) -> String: return Tema.miles(roundi(x)), 0.0, 1.0, 0.35)
 	v.add_child(cifra)
 	v.add_child(Tema.etiqueta(titulo, 11, Tema.TEXTO_SUAVE))
 	var p := FilasUI.tarjeta(v)
@@ -132,7 +132,7 @@ func _ready() -> void:
 	var leyes := leyes_aprobadas()
 	var fila1 := HBoxContainer.new()
 	fila1.add_theme_constant_override("separation", 8)
-	fila1.add_child(_dato("Puntaje final", str(int(r.get("puntaje", 0)))))
+	fila1.add_child(_dato("Puntaje final", Tema.miles(int(r.get("puntaje", 0)))))
 	fila1.add_child(_dato("Promesas cumplidas", "%d de %d" % [total_prom - est.promesas_pendientes().size(), total_prom]))
 	lista.add_child(fila1)
 	var fila2 := HBoxContainer.new()

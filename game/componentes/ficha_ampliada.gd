@@ -133,8 +133,4 @@ static func _lineas_extra(c: Dictionary) -> Array[String]:
 
 static func _cifra(d: float) -> String:
 	## «+8.000» / «−3»: miles con punto, como en Chile.
-	var n := absi(roundi(d))
-	var s := str(n)
-	if n >= 1000:
-		s = "%d.%03d" % [n / 1000, n % 1000]
-	return ("+" if d >= 0.0 else "−") + s
+	return ("+" if d >= 0.0 else "−") + Tema.miles(absi(roundi(d)))

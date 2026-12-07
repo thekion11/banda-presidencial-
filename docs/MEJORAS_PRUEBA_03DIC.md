@@ -206,14 +206,14 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 169. [S] Regla de balance estructural como texto educativo. **PENDIENTE: texto educativo del informe; queda junto al trabajo fiscal de V3 (otro agente).**
 170. [S] Indicar la deuda pública (% PIB) como indicador de solo lectura. **PENDIENTE: indicador nuevo en `data/leyes.json › economia › indicadores` (PR de datos).**
 171. [S] Mostrar el IPC y el desempleo de la semana en el informe. **YA RESUELTO (66badf5: inflación y desempleo en el informe trimestral, §CL).**
-172. [S] Explicar «Credibilidad fiscal» en una línea dentro del indicador. **PENDIENTE: el texto de los indicadores vive en `pantalla_dia.gd`, fuera del alcance de esta rama.**
+172. [S] Explicar «Credibilidad fiscal» en una línea dentro del indicador. — **HECHO (bbaf2d6): tooltip y toque en el chip «Fiscal» (`Barras.EXPLICA_FISCAL`)**
 173. [S] Advertir antes de asignar presupuesto extra si eso baja lo fiscal por debajo del umbral crítico. **PENDIENTE: advertencia en `panel_presupuesto.gd` (agente de presupuesto).**
 174. [V] `motor_presupuesto.gd` devuelve mensajes con alternativa: mostrar siempre la alternativa en la UI (verificar que `panel_presupuesto.gd` la pinte). **YA RESUELTO (dd85d28: `panel_presupuesto.gd` pinta siempre la alternativa, #174).**
 175. [S] Reajuste del sector público como evento anual (noviembre–diciembre). **YA RESUELTO (66badf5: `evt_opo_reajuste`; además el reajuste real llega por `eventos_reales.json`).**
 176. [S] Salario mínimo como evento anual con votación. **PENDIENTE: evento con votación nuevo en `data/eventos.json` (PR de datos).**
 177. [S] Fondo de Estabilización (FEES) como «colchón» visible. **PENDIENTE: subsidios y fiscal (V3, otro agente).**
 178. [S] Mostrar las exportaciones por sector (cobre, fruta, celulosa, salmón). **PENDIENTE: exportaciones por sector exigen datos nuevos con fuente (acuerdos y TLC, otro agente).**
-179. [S] Unificar el formato de miles con punto y decimales con coma en todo el juego (`Tema.dec`, `Tema.pct`: auditar los usos directos de `%d`). **PENDIENTE: auditoría transversal de `%d` en `game/`; toca `pantalla_dia.gd` y `main.gd`.**
+179. [S] Unificar el formato de miles con punto y decimales con coma en todo el juego (`Tema.dec`, `Tema.pct`: auditar los usos directos de `%d`). — **HECHO (10e943d): `Tema.pct_frac`, `Tema.dec_signo`; porcentajes, decimales y miles a mano pasan por `Tema`**
 
 ## 8. Precisión cívica (Constitución, quórums, feriados legales)
 
@@ -234,7 +234,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 194. [S] Delegados presidenciales regionales: el Presidente los designa (dato útil para las giras). **PENDIENTE: el texto de las giras vive en las cartas (`data/`).**
 195. [S] Ministerios: 25 en `gabinete.tamano` [V]: revisar que la lista corresponda a la estructura vigente de 2026. **YA RESUELTO (66badf5: 25 ministerios en `gabinete.tamano`, con Seguridad Pública).**
 196. [S] Rotular todas las cifras ilustrativas con «(ilustrativo)» de forma consistente, como pide `CLAUDE.md`. **PENDIENTE: auditoría transversal de textos y datos.**
-197. [S] Ficha «¿Sabías que…?» al final de cada ley aprobada, con el artículo constitucional (`articulo_constitucional` ya está en los datos [V]). **PENDIENTE: ficha tras la ley aprobada; cabe en `overlays_dia.gd`, queda para el próximo PR.**
+197. [S] Ficha «¿Sabías que…?» al final de cada ley aprobada, con el artículo constitucional (`articulo_constitucional` ya está en los datos [V]). — **HECHO (f50c45b): `OverlaysDia.sabias_que`, bajo las consecuencias cuando la ley se promulga**
 198. [S] Revisar el uso de «Cámara de Diputadas y Diputados» (nombre oficial desde 2022) en `congreso.nombres.camara` [V: hoy dice «Cámara de Diputados»]. **DECISIÓN DEL DUEÑO: el texto vigente de la CPR (Art. 52, `data/bcn/normas.json`) todavía dice «Cámara de Diputados»; «Diputadas y Diputados» es el nombre que usa la corporación. Cambiarlo toca `data/leyes.json`.**
 199. [S] Cargo de «Ministra o Ministro del Interior» (desde 2025 existe el Ministerio de Seguridad Pública separado: verificar la lista). **YA RESUELTO (66badf5: `data/ministros.json` trae el Ministerio de Seguridad Pública).**
 200. [S] Votación obligatoria desde 2022: mencionarla en la elección y en la participación. **HECHO (1a0b61f: la pantalla de elección dice que el voto es obligatorio, Art. 15 CPR).**

@@ -191,3 +191,9 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 - Panel Nación (`panel_nacion.gd`): en horizontal y con 760 px o más, la lista de regiones va en dos columnas de 8 y el mapa se corre a la izquierda.
 - Rápida #25: la leyenda de colores del mapa del día es visible solo en horizontal, a la izquierda del riel (`MapaChile.margen_leyenda`); en vertical sigue apagada porque el riel ya dice porcentaje y color y no hay espacio. Sin interruptor en Ajustes: no hace falta.
 - En Android (vertical 390×844) nada cambia. No se tocaron empresas, personaje, habilidades, subsidios, acuerdos, tecnologías, presupuesto, `main.gd` ni `pantalla_dia.gd`. Prueba nueva: `tests/test_horizontal_partido.gd`.
+
+## Ítems 197, 172 y 179 de la prueba del 03-dic (7-dic-2026)
+- 197: ficha «¿Sabías que…?» bajo las consecuencias de una votación cuando la ley se promulga (no si cae en una cámara o en el TC), con el tipo de norma y su `articulo_constitucional` de `data/leyes.json` (`OverlaysDia.sabias_que`).
+- 172: «Credibilidad fiscal: cuánto confían los mercados en que el Estado puede pagar lo que promete.» en el tooltip del chip «Fiscal» y al tocarlo (aviso, porque en el teléfono no hay tooltip); en oposición no, porque el chip muestra al rival. `Barras.conectar_ayudas` agrupa esto con la ayuda de la pastilla de movimientos (así `pantalla_dia.gd` sigue en 450 líneas o menos).
+- 179: `Tema.pct_frac` (fracción a «37 %») y `Tema.dec_signo` («−1,5»); los porcentajes, decimales con `replace(".", ",")` y miles hechos a mano en `game/` pasan por `Tema`. El puntaje final usa punto de miles.
+- Solo `game/`: sin cambios en `sim/` ni `data/`; las huellas de oro no cambian. Prueba: `tests/test_mejoras_197_172_179.gd` (incluye una auditoría que impide volver a armar porcentajes a mano).
