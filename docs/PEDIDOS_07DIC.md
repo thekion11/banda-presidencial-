@@ -13,7 +13,7 @@ Reglas comunes:
 
 ---
 
-## P07-01 Consola de trucos (solo pruebas)
+## P07-01 Consola de trucos (por ahora solo pruebas; el dueño evaluará más adelante dejarla fija)
 - **Qué:** subir o bajar a mano cada estadística (aprobación nacional y regional, capital, cohesión, caja fiscal, movimientos, internos, indicadores económicos, satisfacción de cada partido aliado).
 - **Dónde:** panel superpuesto en `game/` que se abre con un gesto oculto (p. ej. 7 toques al número de versión en Opciones) o siempre en compilaciones de depuración (`OS.is_debug_build()`). En la exportación de lanzamiento queda **desactivada** salvo el gesto oculto; nunca aparece en menús visibles.
 - **Datos:** `leyes.json › trucos` (`habilitada_release: false`, pasos de ajuste por estadística, límites 0..100 donde corresponda).
@@ -22,10 +22,10 @@ Reglas comunes:
 
 ## P07-02 Logros con bono de aprobación
 - **Qué:** catálogo de logros (`data/logros.json`: id, nombre, condición, texto). El logro **«Palabra cumplida» (todas las promesas de campaña cumplidas) da +1,0 % de aprobación por semana**; **cada otro logro da +0,4 % por semana**.
-- **Tope (balance a validar con bots):** bono total de logros ≤ 2,5 puntos por semana y la aprobación nacional no supera el techo existente; el bono se aplica después del piso ideológico y de la luna de miel, y se reduce a la mitad si la aprobación ya está sobre 70 %. Cifras en `leyes.json › logros` (`bono_promesas: 1.0`, `bono_por_logro: 0.4`, `tope_semanal: 2.5`).
+- **Sin tope (dueño, 7-dic-2026: «sin tope»):** los bonos se suman tal cual (1,0 por todas las promesas + 0,4 por cada otro logro, por semana) y se aplican después del piso ideológico y de la luna de miel; la aprobación nacional solo respeta su techo de escala (100 %). Cifras en `leyes.json › logros` (`bono_promesas: 1.0`, `bono_por_logro: 0.4`).
 - **Dónde:** ficha «Logros» dentro de la pausa/informe (sin pestaña nueva de primer nivel); aviso al desbloquear por la cola de eventos.
 - **Guardado:** entrada `logros` (ids desbloqueados y semana). Los logros desbloqueados en una partida «con trucos» no cuentan.
-- **Pruebas:** cumplir todas las promesas desbloquea el logro y suma 1,0 por semana; tres logros suman 1,2; el tope se respeta; la serie de aprobación de 200 semanas de un bot no se dispara (control de desbordamiento).
+- **Pruebas:** cumplir todas las promesas desbloquea el logro y suma 1,0 por semana; tres logros suman 1,2; sin tope, la aprobación no pasa de 100 %; la serie de aprobación de 200 semanas de un bot no se dispara (control de desbordamiento).
 
 ## P07-03 Vocería que busca subir la aprobación
 - **Qué:** acción de vocería (vocero/a de gobierno, SEGEGOB) una vez por semana: «Instalar mensaje», «Desmentir», «Defender un logro». Sube aprobación nacional con rendimiento decreciente si se repite el mismo tipo; riesgo de efecto contrario si la credibilidad está baja o hay escándalo abierto.
@@ -76,3 +76,7 @@ Se integra en **V3-03..V3-10** (`docs/PENDIENTES_USUARIO.md`, `docs/DISENO_SISTE
 - **Dónde:** cartas `modernizacion_*` en `data/cartas_curadas.json` + indicador de avance en la ficha de instituciones; sin pantalla nueva.
 - **Datos:** `leyes.json › modernizacion` (etapas, costo, efectos). **Guardado:** `modernizacion` (etapa alcanzada).
 - **Pruebas:** completar una etapa aplica sus efectos una sola vez; el avance se guarda y se carga.
+
+## P07-11 Pantalla de empresas del Estado (dueño, 7-dic-2026)
+Cita: «un lugar para ver todas las empresas del estado, potenciarlas, expandir, modernizar».
+- Es la pantalla propia ya autorizada en V3-05 (`pantalla_empresas.gd`): lista de **todas** las empresas (reales y creadas), con ficha y tres acciones: **Potenciar** (inversión que sube la utilidad), **Expandir** (nuevas plantas, servicios o regiones; V3-07) y **Modernizar** (tecnología y gestión: baja costos y riesgo de incidentes). Se hace dentro de V3-05 a V3-08, con los números en `leyes.json › empresas_estado`.
