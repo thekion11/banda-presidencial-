@@ -162,3 +162,7 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## Margen de la prueba de rendimiento (7-dic-2026)
 El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: main medía 0,97–1,01 ms y el CI fallaba por ruido. Dueño: «si sube el margen y sigue». El tope del peor caso (2,0 ms) no cambia.
+
+## PR-06 / PR-24 / PR-17: política exterior, consecuencias de actores y resultado del baúl (7-dic-2026)
+- Rama `feat/propuestas-actores`. Detalle y cita de autorización en `docs/DECISIONES.md` §DI-actores. Sin tocar `main.gd` ni `pantalla_dia.gd`, ni los sistemas v3 ni PR-07/09/13/04-05 (otro agente).
+- 4 cartas exteriores con pin en el mapa del continente; `sim/motor_actores.gd` con consecuencias semanales; resultado de cada bala en el baúl. Huellas de oro regeneradas. Prueba: `tests/test_actores_exterior.gd`.

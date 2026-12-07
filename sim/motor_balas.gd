@@ -190,7 +190,7 @@ func baul() -> Dictionary:
 				"usada": usadas.has(String(def["id"])), "turno_uso": int(usadas.get(String(def["id"]), 0)),
 				"disponible": bool(v["ok"]), "viable_reducida": viable and not bool(v["ok"]),
 				"razon": String(v.get("razon", "")), "mensaje": String(v.get("mensaje", "")), "alternativa": String(v.get("alternativa", "")),
-				"objetivos": objetivos(def)})
+				"objetivos": objetivos(def), "salio_mal": _salio_mal(String(def["id"]), int(usadas.get(String(def["id"]), 0)))})
 	return {"usos_max": int(_cfg()["usos_max"]), "usos_habilitados": usos_habilitados(), "usos_restantes": usos_restantes(),
 			"semanas_espera": semanas_de_espera(), "items": items}
 
@@ -275,3 +275,12 @@ func _anular_pendiente_negativo() -> String:
 	var origen := String(lista[peor].get("origen", ""))
 	lista.remove_at(peor)
 	return origen
+
+
+func _salio_mal(id: String, turno: int) -> bool:
+	## Resultado del último uso de la bala en esa semana (registro de acciones), para el historial del baúl.
+	for i in range(m.estado.registro_acciones.size() - 1, -1, -1):
+		var a: Dictionary = m.estado.registro_acciones[i]
+		if String(a["tipo"]) == "bala" and String(a["detalle"]["id"]) == id and int(a["turno"]) == turno:
+			return bool(a["detalle"]["mal"])
+	return false

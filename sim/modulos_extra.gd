@@ -18,6 +18,7 @@ var consultas: MotorConsultas  # ministros que consultan (P07-05)
 var avisos: AvisosAsesores  # asesores que avisan (P07-04)
 var veto: MotorVeto  # veto presidencial a mociones del Congreso
 var empresas: MotorEmpresas  # empresas del Estado (V3-04)
+var actores: MotorActores  # consecuencias del marco de actores (PR-24)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -36,6 +37,7 @@ func _init(p_motor: MotorTurno) -> void:
 	veto = MotorVeto.new(p_motor)
 	empresas = MotorEmpresas.new(p_motor)
 	canje = MotorCanjePromesa.new(p_motor)
+	actores = MotorActores.new(p_motor)
 
 
 func amanecer_gobierno() -> void:
@@ -45,6 +47,7 @@ func amanecer_gobierno() -> void:
 	consultas.amanecer()
 	veto.amanecer()
 	empresas.amanecer()
+	actores.amanecer()
 
 
 func reproducir(ent: Dictionary) -> void:

@@ -123,6 +123,10 @@ static func texto_relaciones(p_motor: MotorTurno) -> String:
 				t += " (otro desaire y renuncia)"
 			elif r >= float(ident["estrella_sobre"]):
 				t += " (rinde más)"
+		else:  # PR-24: instituciones aliadas u hostiles ayudan o estorban cada semana
+			var est := p_motor.mod.actores.estado_de(String(a["id"]))
+			if est != "neutral":
+				t += " (%s)" % est
 		partes.append(t)
 	var resto := actores.size() - partes.size()
 	return "Tu relación con los actores (0 a 100): %s%s." % [" · ".join(partes), (" y %d más" % resto) if resto > 0 else ""]
