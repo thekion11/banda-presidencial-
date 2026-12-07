@@ -432,7 +432,10 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		else:
 			chip.set_meta("frac", nuevo / 100.0)
 			chip.queue_redraw()
-		if not is_equal_approx(previo, nuevo):  # el chip destella: verde si subió, coral si bajó (en «Rival», subir es malo)
+		if fiscal_malo and previo >= fiscal_critico:  # mejora #53: al cruzar el umbral fiscal el chip late en rojo
+			Movimiento.latido(chip, 1.16)
+			Movimiento.destello(chip, Tema.ROJO, 1.2)
+		elif not is_equal_approx(previo, nuevo):  # el chip destella: verde si subió, coral si bajó (en «Rival», subir es malo)
 			Movimiento.destello(l.get_parent().get_parent(), Tema.bien() if (nuevo > previo) != (ind == "rival") else Tema.mal())
 		l.add_theme_color_override("font_color", Tema.bien() if (k == "aprobacion" and est.ind(ind) >= 50.0) else Tema.TEXTO)
 
