@@ -5,6 +5,8 @@ extends RefCounted
 ## en docs/ELECCION_POBLACION.md), mapa de quién gana cada región y aviso de segunda vuelta. Solo lee.
 
 
+## Ítem 200 (MEJORAS_PRUEBA_03DIC): voto obligatorio desde la Ley 21.524 (2023), Art. 15 CPR (fuentes.json#cpr_leychile_2026)
+const NOTA_VOTO := "El voto es obligatorio (Art. 15 CPR, desde 2023)."
 const MAYORIA_ABSOLUTA := 50.0  # Art. 26 CPR: se elige con más de la mitad de los votos válidamente emitidos (regla real, no balance)
 
 
@@ -104,6 +106,7 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 	var leyenda := "Marca dorada: umbral de victoria (%.0f %%). %s" % [umbral, nota_umbral(umbral)]
 	if ronda == 1:
 		leyenda += " Marca clara: piso para la segunda vuelta (%.0f %%)." % piso
+	leyenda += " " + NOTA_VOTO
 	tarjeta.add_child(Tema.etiqueta(leyenda, 11, Tema.TEXTO_SUAVE))
 	if por_region.is_empty():
 		tarjeta.add_child(Tema.etiqueta("Se mide tu aprobación al cierre, con un margen de ±%.0f puntos propio de la jornada." % ruido, 11, Tema.TEXTO_SUAVE))
