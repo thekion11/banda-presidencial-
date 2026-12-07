@@ -100,6 +100,8 @@ func _correr() -> void:
 		for k in range(1, hijos.size()):  # overlays que dejó una operación anterior
 			if not (hijos[k] is Label):
 				hijos[k].queue_free()
+		for fr in dia.find_children("FichaRegion", "", true, false):  # la ficha de región (#18) es modal: se cierra como haría el jugador
+			fr.free()
 		var e0 := est.entradas.size()
 		var pa0 := est.pa_actual
 		var r := mapa.get_global_rect()

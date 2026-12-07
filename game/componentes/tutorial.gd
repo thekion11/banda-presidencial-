@@ -26,6 +26,11 @@ const PASOS_GOBIERNO := [
 
 signal cerrado
 
+
+static func abierto(capa: Node) -> bool:
+	## Hay un tutorial o la ayuda del primer día de gobierno en pantalla: la cola de eventos espera (#4, #71, #72).
+	return capa.get_children().any(func(c: Node) -> bool: return c is Tutorial and not c.is_queued_for_deletion())
+
 var pasos: Array = PASOS  # PASOS o PASOS_GOBIERNO
 var clave := "tutorial_visto"  # preferencia que lo marca como visto
 var leyes: Dictionary = {}  # data/leyes.json: las cifras del texto salen de ahí (nunca fijas)
@@ -146,8 +151,8 @@ func _avanzar() -> void:
 
 func _cerrar() -> void:
 	marcar_visto(clave)
+	queue_free()  # antes de avisar: la cola de eventos ya no lo ve abierto (#4, #71, #72)
 	cerrado.emit()
-	queue_free()
 
 
 var _hueco_previo: Rect2 = Rect2()

@@ -273,6 +273,7 @@ static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "
 			fila.add_child(_boton_central(texto_dia, al_avanzar))
 			continue
 		var b := Button.new()
+		b.name = "Nav_" + String(par[1])  # el tutorial resalta este botón y no toda la barra (#77)
 		b.flat = true
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(Tema.TACTIL, 56)
@@ -305,6 +306,12 @@ static func nav(al_pulsar: Callable, nacion: bool = false, texto_dia: String = "
 	fondo.add_theme_stylebox_override("panel", sb)
 	fondo.add_child(fila)
 	return fondo
+
+
+static func boton_nav(nav: Control, id: String) -> Control:
+	## Un botón de la barra inferior por su pestaña («mapa», «comite», «congreso», «gabinete»); la barra entera si no está.
+	var b := nav.find_child("Nav_" + id, true, false) as Control
+	return b if b != null else nav
 
 
 static func actualizar_evento(refs: Dictionary, motor: MotorTurno) -> void:
