@@ -181,7 +181,14 @@ static func _accesos(d: PantallaDia) -> Control:
 		d.set_meta("vista_nacion", 4)
 		d._abrir_panel("nacion")
 		d.remove_meta("vista_nacion"))
-	for b: Button in [b_tr, b_mu]:
+	var b_co := Barras.boton_redondo("map")  # lista de bots #6 / #121: acceso directo al mapa del continente
+	b_co.name = "AccesoContinente"
+	b_co.tooltip_text = "Continente: Sudamérica y relaciones con los vecinos"
+	b_co.pressed.connect(func() -> void:
+		d.set_meta("vista_nacion", 1)
+		d._abrir_panel("nacion")
+		d.remove_meta("vista_nacion"))
+	for b: Button in [b_tr, b_co, b_mu]:
 		b.custom_minimum_size = Vector2(48, 48)  # zona táctil de 48 dp (ítem 222)
 		caja.add_child(b)
 	return caja

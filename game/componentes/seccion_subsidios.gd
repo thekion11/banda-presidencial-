@@ -13,7 +13,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	col.name = "GastoPermanente"
 	col.add_child(Tema.etiqueta("Gasto permanente", 15, Tema.TEXTO, true))
 	col.add_child(Tema.etiqueta("Subsidios vigentes: cuestan cada semana. Los fijados por ley solo cambian con una ley que modifique su ley base; los de glosa presupuestaria se ajustan una vez al año o se derogan.", 11, Tema.TEXTO_SUAVE))
-	col.add_child(Tema.etiqueta("Costo semanal: %s" % UnidadFiscal.texto(leyes, -float(p["costo_total"])), 11, Tema.ORO, false, 600))
+	col.add_child(Tema.etiqueta("Costo semanal: %s" % UnidadFiscal.texto(leyes, -float(p["costo_total"])).replace("; " + UnidadFiscal.rotulo(leyes), ""), 11, Tema.ORO, false, 600))
 	for f: Dictionary in p["filas"]:
 		var v := FilasUI.col(2)
 		var estado := "derogado" if bool(f["derogado"]) else ("fijado por ley" if not bool(f["flexible"]) else "ajustable · %s del monto" % Tema.pct(float(f["factor"]) * 100.0))

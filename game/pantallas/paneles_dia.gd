@@ -166,7 +166,12 @@ static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, 
 	_r["rg_nombre"].text = nombre
 	_r["rg_valor"].text = Tema.pct(v)
 	_r["rg_valor"].add_theme_color_override("font_color", Tema.color_aprobacion(v + 12.0))
-	_r["rg_sub"].text = "%d %s en curso%s" % [n_obras, "obra" if n_obras == 1 else "obras", " · 1 propuesta nueva" if est.propuestas_abiertas.size() > 0 and _region == "metropolitana" else ""]
+	var n_prop := 0  # pendiente rápida 6: las propuestas abiertas de esta región (antes, «1 propuesta nueva» solo en la RM)
+	for pid in est.propuestas_abiertas:
+		if String(motor.catalogo_propuestas.get(pid, {}).get("region", "")) == _region:
+			n_prop += 1
+	var txt_prop := "" if n_prop == 0 else " · %s" % Tema.cuantos(n_prop, "propuesta nueva", "propuestas nuevas")
+	_r["rg_sub"].text = "%d %s en curso%s" % [n_obras, "obra" if n_obras == 1 else "obras", txt_prop]
 	var alc := AlcaldiasTexto.linea(motor, _region)  # issue #111: alcaldías visibles en la ficha regional
 	if alc != "":
 		_r["rg_sub"].text += "\n" + alc

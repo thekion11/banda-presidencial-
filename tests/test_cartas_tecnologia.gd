@@ -72,7 +72,7 @@ func _correr() -> void:
 		if m.estado.etapa == "gobierno":
 			m.terminar_turno()
 	_check(mt.recarga_restante("clave_unica") == 0, "tras la recarga vuelve")
-	_check(mt.titular_nueva("clave_unica") == "Nueva tecnología: Clave Única 2.0", "titular breve")
+	_check(mt.titular_nueva("clave_unica") == "Nueva tecnología: Nueva Clave Única", "titular breve")
 	if m.estado.etapa == "gobierno":
 		m.estado.pa_actual = maxi(m.estado.pa_actual, 1)
 		mt.jugar_carta("clave_unica")
