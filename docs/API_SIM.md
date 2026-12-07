@@ -370,6 +370,24 @@
 - `prob_fallo(carta: Dictionary, ministro_id: String) -> float` — Probabilidad de que el ministro falle al ejecutar la carta delegada.
 - `resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary` — Sortea con la semilla si el ministro lo hace bien. Si falla: efecto reducido y posible escándalo.
 
+## `MotorHabilidades` (`sim/motor_habilidades.gd`)
+
+- `comprados() -> Array` — Ids de los nodos comprados, en el orden en que se compraron.
+- `puntos_legado() -> int` — Puntos que dejan los gobiernos cerrados de la carrera (tramo de legado × mult_puntos de la dificultad, hacia abajo).
+- `hitos_actuales() -> int` — Hitos del gobierno en curso: umbrales de promesas de campaña cumplidas ya alcanzados (con tope por mandato).
+- `puntos_hitos() -> int` — Puntos por hitos de todos los gobiernos (los cerrados quedan anotados en estado.extra).
+- `puntos_ganados() -> int` — Total de puntos ganados en la carrera (legado + hitos).
+- `puntos_gastados() -> int` — Suma del costo de los nodos comprados.
+- `disponibles() -> int` — Puntos que puedes gastar ahora.
+- `mod(clave: String) -> float` — Modificador total de una clave (p. ej. "cohesion_desgaste", "cupos_tecnologia") sumando los nodos comprados. Las claves
+- `verificar(id: String) -> Dictionary` — ¿Se puede comprar el nodo `id`? {ok} o {ok:false, razon}.
+- `comprar(id: String) -> Dictionary` — Compra el nodo `id`. {ok} o {ok:false, razon} sin cambiar nada.
+- `verificar_olvidar() -> Dictionary` — ¿Se puede «olvidar» (devolver todos los puntos)? Solo entre gobiernos.
+- `olvidar() -> Dictionary` — Devuelve todos los puntos gastados. {ok} o {ok:false, razon}.
+- `arbol() -> Array[Dictionary]` — Salida para la UI: nodos con {id, rama, nombre, texto, costo, comprado, motivo} (motivo "" = se puede comprar).
+- `amanecer() -> void` — Cada semana de gobierno: anota los hitos nuevos del mandato y aplica los modificadores de los nodos sobre la dinámica semanal.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo habilidad.
+
 ## `MotorInstituciones` (`sim/motor_instituciones.gd`)
 
 - `institucion(id: String) -> Dictionary` — Ficha del catálogo o {} si no existe.

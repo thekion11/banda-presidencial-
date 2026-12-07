@@ -120,6 +120,8 @@ func _ready() -> void:
 			lista.add_child(Tema.etiqueta("· Periodo %d: %s (aprobación %.0f %%)" % [int(c["ciclo"]), String({"fin_mandato": "mandato completo", "crisis": "gobierno caído", "derrota_electoral": "derrota electoral"}.get(c["resultado"], c["resultado"])), float(c["aprobacion"])], 12, Tema.TEXTO))
 	for linea in lineas_legado(motor):
 		lista.add_child(Tema.etiqueta(linea, 12, Tema.ORO))
+	if not motor.mod.habilidad.arbol().is_empty():  # V3-22: entre gobiernos se gastan o se olvidan los puntos de habilidad
+		lista.add_child(SeccionHabilidades.crear(motor, est.etapa != "gobierno"))
 	var total_prom := est.promesas_campana.size()
 	var leyes := leyes_aprobadas()
 	var fila1 := HBoxContainer.new()
