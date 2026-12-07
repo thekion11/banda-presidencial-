@@ -17,7 +17,7 @@ static func vigilar(cabecera: Label) -> void:
 
 
 static func _toque(cabecera: Label, ev: InputEvent) -> void:
-	var suelta := (ev is InputEventMouseButton and not ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or (ev is InputEventScreenTouch and not ev.pressed)
+	var suelta: bool = (ev is InputEventMouseButton and not ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or (ev is InputEventScreenTouch and not ev.pressed)
 	if not suelta:
 		return
 	var host := cabecera.get_parent()

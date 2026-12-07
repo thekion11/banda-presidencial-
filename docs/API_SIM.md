@@ -437,10 +437,10 @@
 ## `MotorTrucos` (`sim/motor_trucos.gd`)
 
 - `con_trucos() -> bool` — ¿Se usó algún truco en esta partida? (No se puede quitar.)
-- `usos() -> int` — (sin documentar)
+- `usos() -> int` — Cuántos trucos se han aplicado en la partida.
 - `paso(clave: String) -> float` — Tamaño de un toque de «+»/«−» para la estadística `clave`.
 - `estadisticas() -> Array[Dictionary]` — Lista de lo que se puede tocar ahora: [{clave, nombre, valor}].
-- `valido(clave: String) -> bool` — (sin documentar)
+- `valido(clave: String) -> bool` — ¿Existe la estadística `clave` en esta etapa de la partida?
 - `aplicar(clave: String, delta: float) -> Dictionary` — Suma `delta` a la estadística `clave`. {ok, valor} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo trucos.
 

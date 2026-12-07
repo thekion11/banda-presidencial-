@@ -31,6 +31,7 @@ func con_trucos() -> bool:
 
 
 func usos() -> int:
+	## Cuántos trucos se han aplicado en la partida.
 	return int(m.estado.extra.get("trucos", {}).get("usos", 0))
 
 
@@ -70,6 +71,7 @@ func estadisticas() -> Array[Dictionary]:
 
 
 func valido(clave: String) -> bool:
+	## ¿Existe la estadística `clave` en esta etapa de la partida?
 	for s in estadisticas():
 		if String(s["clave"]) == clave:
 			return true
