@@ -138,3 +138,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #92 Tribunal Constitucional y Promulgación en pasos separados (7-dic-2026)
 - El «Camino de la ley» (`OverlaysDia._camino`) pasa de 3 a 4 pasos: origen, revisora, «Tribunal Constitucional (control o recurso, si corresponde)» y «Promulgación», en el orden real. Sin cambios en `data/`.
+
+## #1 / #13 Botón «Transporte» fijo: ya estaba hecho (7-dic-2026)
+- Ya resuelto por el issue #99 (commit 3df8838): `CuerpoDia._accesos` pone el botón redondo «BotonTransporte» (48 px) en la esquina del mapa, en campaña y gobierno, y abre `PantallaUrbano`. Comprobado con `tests/test_accesos_mapa.gd`. Solo se marca en la lista; no se agrega un sexto botón a la barra inferior (eso sería una decisión de diseño).
