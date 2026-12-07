@@ -7,12 +7,12 @@ No toques lo que dependa de `docs/DECISIONES_PENDIENTES.md` (D30 armar pantallas
 ## Bloque 0 — Pedidos del dueño 7-dic (prioridad, `docs/PEDIDOS_07DIC.md`)
 Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más complejo).
 - [x] P07-01 Consola de trucos (por ahora solo pruebas, quizás fija más adelante; oculta en release; marca la partida «con trucos»; sin tocar el RNG).
-- [ ] P07-02 Logros: «Palabra cumplida» +1 %/semana, cada otro logro +0,4 %/semana, SIN tope (dueño); sin logros con trucos.
+- [x] P07-02 Logros: «Palabra cumplida» +1 %/semana, cada otro logro +0,4 %/semana, SIN tope (dueño); sin logros con trucos.
 - [ ] P07-03 Vocería semanal que sube la aprobación (rendimiento decreciente, riesgo con escándalo).
 - [ ] P07-04 Asesores que avisan de los proyectos propios sin terminar (tope 2 mensajes/semana).
 - [ ] P07-05 Ministros que hablan y consultan (eventos `consulta_ministro_*`).
 - [x] P07-06 Internos: «Empujar una promesa» y canje de carta por la de la promesa.
-- [ ] P07-07 Aprobación ligada al partido, al sector político y al personaje (peso del personaje 0 hasta V3-15).
+- [x] P07-07 Aprobación ligada al partido, al sector político y al personaje (peso del personaje 0 hasta V3-15).
 - [ ] P07-10 Modernizar el Estado (reforma por etapas, ligada a instituciones).
 - [ ] P07-08 Países que proponen acuerdos económicos (después de V3-13).
 - [ ] P07-09 Empresas del Estado: modelo de gestión al aprobar y «Estado empresario» — **se hace dentro de V3-03..V3-10** (Bloque 2), no aparte.

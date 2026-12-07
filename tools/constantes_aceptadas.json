@@ -112,6 +112,9 @@
   ],
   "informe_economia.gd": [
    "1000.0"
+  ],
+  "sintonia.gd": [
+   "50.0"
   ]
  }
 }

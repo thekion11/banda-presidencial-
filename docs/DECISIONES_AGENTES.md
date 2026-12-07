@@ -83,3 +83,19 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 - Motor: `sim/motor_trucos.gd` (`motor.mod.trucos`): aprobación nacional y por región, capital, cohesión, caja fiscal, movimientos, internos, indicadores económicos y satisfacción de cada aliado. Cada cambio es una entrada «ext» (módulo «trucos»), así que el guardado se reproduce idéntico sin subir la versión; no usa el RNG.
 - La partida queda marcada «con trucos» desde el primer uso y no se puede quitar; los logros (P07-02) deberán ignorarla.
 - UI: `game/componentes/consola_trucos.gd`. Prueba: `tests/test_trucos.gd`.
+
+## 7-dic-2026 — P07-02: logros con bono de aprobación (sin tope)
+
+- Dueño (textual): «de cumplir todas las promesas se agrega un logro y da un beneficio de 1 por ciento de aprobación por semana», «agregar logros, por cada logro un 0,4 de aprobación por semana» y «sin tope».
+- 10 logros en `data/leyes.json › logros › catalogo` (el catálogo vive ahí y no en un `data/logros.json` aparte, para no sumar un archivo al validador). «Palabra cumplida» suma 1,0 por semana; cada otro, 0,4. Se suman sin tope y solo respetan el techo de 100 de la aprobación.
+- Motor: `sim/motor_logros.gd` (`motor.mod.logros`), al final del amanecer de gobierno (después del piso y de la luna de miel). Se derivan del estado: no hay entrada nueva en el guardado y el replay los recalcula igual. Una partida «con trucos» no gana logros.
+- UI: sección «Logros» en Gestión › Internos, junto a «Empujar una promesa» (`game/componentes/seccion_logros.gd`).
+- Balance: `test_balance` sigue OK. Las huellas de oro (4 semanas, 30 días, integral y `tests/oro/huellas.json`) se regeneraron a propósito porque el bono cambia la aprobación de los bots.
+- Prueba: `tests/test_logros.gd`.
+
+## 7-dic-2026 — P07-07: aprobación ligada al partido y al sector
+
+- Dueño (textual): «la aprobación también debe estar ligada a la opinión del partido, sector político y al jugador».
+- `sim/sintonia.gd` (`motor.mod.sintonia`): cada semana de gobierno suma a la aprobación nacional 0,4 × ánimo de tu partido + 0,3 × ánimo de tus aliados (pesado por afinidad), acotado a ±3 (`data/leyes.json › aprobacion_sintonia`). Va en los motivos de la semana («sintonía con tu partido y tu sector»). El peso del personaje es 0 hasta que exista V3-15.
+- No se tocó el piso ideológico (ya sube o baja con la satisfacción de la coalición en `sim/piso_ideologico.gd`).
+- Huellas de oro regeneradas a propósito. `test_balance` OK. Prueba: `tests/test_sintonia.gd`.
