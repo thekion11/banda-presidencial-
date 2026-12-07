@@ -39,7 +39,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 	tit.add_child(Tema.etiqueta_corta("MAPA NACIONAL › REGIÓN METROPOLITANA", 10, Tema.GRIS_CLARO, false, 700))
 	tit.add_child(Tema.etiqueta_corta("Gran Santiago", 26, Tema.TINTA, true))
 	cab.add_child(tit)
-	var atras := Tema.boton("2D", Color.WHITE, Tema.TINTA, 13, 44)
+	var atras := Tema.boton("Salir", Color.WHITE, Tema.TINTA, 13, 44)
 	for e in ["normal", "hover", "pressed"]:
 		atras.add_theme_stylebox_override(e, Tema.caja(Color.WHITE, 12, Tema.TINTA, 2))
 	atras.custom_minimum_size = Vector2(54, 44)

@@ -250,6 +250,9 @@ func presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: St
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
 	if _m.estado.ind("capital") < float(urg["costo_capital"]):
 		return {"ok": false, "razon": "capital_insuficiente", "corrector": _corrector(carta, urgencia_id, "capital")}
+	var sin_caja := _m.legal.presupuesto(carta["efectos"], _m.estado)  # Legal -> Presupuesto
+	if not sin_caja.is_empty():
+		return sin_caja
 	var prob := prob_estimada(String(carta["requisitos"]["ley"]), urg)
 	if prob < float(_cfg()["prob_minima"]):
 		return {"ok": false, "razon": "quorum_insuficiente", "prob": prob, "corrector": _corrector(carta, urgencia_id, "quorum")}

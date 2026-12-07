@@ -126,8 +126,9 @@ func vista_carta(idx: int, ministro_id: String = "") -> Dictionary:
 	var corr := {"aplica": false, "ratio": 1.0, "mensaje": ""}
 	if _m.estado.etapa == "gobierno":
 		corr = _m.legal.corregir(carta, _m.estado)
+	var caja := _m.legal.presupuesto(carta["efectos"], _m.estado) if _m.estado.etapa == "gobierno" else {}
 	return {"costo": costo_carta(carta, ministro_id), "corrector": corr,
-			"alcanza": costo_carta(carta, ministro_id) <= _m.estado.pa_actual}
+			"alcanza": costo_carta(carta, ministro_id) <= _m.estado.pa_actual, "fiscal_ok": caja.is_empty()}
 
 
 func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", delegada: bool = false) -> Dictionary:
@@ -155,6 +156,13 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 		return {"ok": false, "razon": "ya_ejecutada"}
 	if _m.estado.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
 		return {"ok": false, "razon": "en_espera_tras_rechazo"}
+	var escala_caja := 1.0
+	if _m.estado.etapa == "gobierno":
+		var sin_caja := _m.legal.presupuesto(carta["efectos"], _m.estado)  # Legal -> Presupuesto: sin caja fiscal no se juega entera
+		if not sin_caja.is_empty():
+			if not _version_viable(carta, sin_caja):
+				return sin_caja
+			escala_caja = float(sin_caja["ratio"])  # Corrector: se juega la versión que la caja alcanza a pagar
 	var fiscal_antes := _m.estado.ind("fiscal")
 	_m.estado.registrar_entrada("jugar", {"idx": idx, "ministro": ministro_id, "region": region_id, "delegada": delegada})
 	_m.estado.pa_actual -= costo
@@ -165,7 +173,9 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	if _m.estado.etapa == "campana":
 		res = _jugar_en_campana(carta, region_id)
 	else:
-		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada)
+		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada, "", escala_caja)
+		if escala_caja < 1.0:
+			res["version_viable"] = escala_caja
 	_m.coalicion.carta_jugada(carta)
 	if bool(_m.catalogo_leyes["mano"]["continua"]):
 		if _m.estado.ind("fiscal") < fiscal_antes:  # si bajó el fiscal, una carta con fiscal_min pudo quedar fuera de su ventana: vuelve al descarte
@@ -197,12 +207,18 @@ func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:
 	return {"promesa": true, "delta_aprobacion": delta, "repetida": ya}
 
 
-func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: String, delegada: bool = false, urgencia_id: String = "") -> Dictionary:
+func _version_viable(carta: Dictionary, sin_caja: Dictionary) -> bool:
+	## Una carta de efecto inmediato (sin ley, obra ni propuesta) se puede jugar a escala si la caja paga al menos el mínimo viable.
+	return sin_caja.has("ratio") and float(sin_caja["ratio"]) >= float(m.catalogo_leyes["dinamica"]["ratio_obra_min"]) \
+			and carta["requisitos"]["ley"] == null and not carta.has("obra") and carta.get("abre_propuesta_comite", null) == null
+
+
+func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: String, delegada: bool = false, urgencia_id: String = "", escala_caja: float = 1.0) -> Dictionary:
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var res := {"escandalo": false, "fallo": false, "corrector": {}, "proyecto": null, "propuesta": null}
 	var corr := _m.legal.corregir(carta, _m.estado)
 	res["corrector"] = corr
-	var escala := float(corr["ratio"]) * _m.equipo.mult_categoria(String(carta["categoria"])) * _m.coalicion.mult_carta(carta)  # asesores y aliados
+	var escala := escala_caja * float(corr["ratio"]) * _m.equipo.mult_categoria(String(carta["categoria"])) * _m.coalicion.mult_carta(carta)  # asesores y aliados
 	if delegada:
 		var d := _m.gabinete.resolver_delegacion(carta, ministro_id)
 		escala *= float(d["escala"])
@@ -259,14 +275,25 @@ func _consecuencias_carta(carta: Dictionary, res: Dictionary) -> void:
 		for ef in carta["riesgo"]["efectos"]:
 			_m.fx.aplicar_efecto(ef, 1.0, "")
 	if carta.has("diferido"):
-		var d: Dictionary = carta["diferido"]
-		res["futuro"] = int(d["semanas"])
-		_m.estado.pendientes.append({"tipo": "efecto", "semana": _m.eventos.semana_abs() + int(d["semanas"]), "origen": String(carta["id"]), "efectos": d["efectos"], "texto": String(d.get("texto", "")), "carta": true})
+		res["futuro"] = int(carta["diferido"]["semanas"])
+		if carta["requisitos"]["ley"] == null:
+			_programar_diferido(carta)  # una ley lo programa al aprobarse (en _ejecutar_carta), no al presentarse
+
+
+func _programar_diferido(carta: Dictionary) -> void:
+	## Efecto a futuro de la carta, contado desde que rige. Antes una ley lo programaba al presentarse: con la tramitación por etapas
+	## (agenda) el beneficio diferido llegaba antes que la ley o aunque el Congreso la rechazara (dueño, 7-dic-2026: «el impacto de las
+	## cartas parece no seguir durante la historia»).
+	var _m := m
+	var d: Dictionary = carta["diferido"]
+	_m.estado.pendientes.append({"tipo": "efecto", "semana": _m.eventos.semana_abs() + int(d["semanas"]), "origen": String(carta["id"]), "efectos": d["efectos"], "texto": String(d.get("texto", "")), "carta": true})
 
 
 func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> void:
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var obra: Variant = carta.get("obra", null)
+	if carta["requisitos"]["ley"] != null and carta.has("diferido"):
+		_programar_diferido(carta)  # la ley ya rige: su efecto a futuro empieza a contar ahora
 	if _m.estado.etapa == "gobierno":
 		_m.economia.carta_jugada(String(carta["categoria"]), escala)  # lo ejecutado empuja la economía según su categoría (§CL)
 	for ef in carta["efectos"]:
@@ -302,6 +329,9 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 			variante = v
 	if variante.is_empty():
 		return {"ok": false, "razon": "variante_invalida"}
+	var sin_caja := _m.legal.presupuesto(variante["efectos"], _m.estado)  # la variante base paga con la caja fiscal
+	if not sin_caja.is_empty():
+		return sin_caja
 	if not custom.is_empty():  # trazado propio: estaciones sobre el grafo + sliders
 		custom = custom.duplicate()
 		custom["ritmo"] = snappedf(float(custom.get("ritmo", 0.0)), 0.0001)  # los deslizadores se guardan con 4 decimales: el JSON no altera el cálculo

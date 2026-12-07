@@ -50,7 +50,7 @@ func _cabecera(dia: PantallaDia, donde: String) -> void:
 	var b := String(dia._btn_jugar.text)
 	_check(b == "Ir a las urnas" or (b == "Terminar semana" if est.pa_actual > 0 else b == "Siguiente semana"), "%s: el botón dice «%s» con %d movimientos" % [donde, b, est.pa_actual])
 	var sem := int(dia.datos["leyes"]["hemiciclo"]["semanas_campana"])
-	var esperado := ("Campaña · Sem. %d/%d" % [mini(est.turno_actual, sem), sem]) if est.etapa == "campana" else ("Día %d" % est.dia_actual)
+	var esperado := ("Campaña · Sem. %d/%d" % [mini(est.turno_actual, sem), sem]) if est.etapa == "campana" else ("Semana %d" % est.turno_actual)
 	_check(est.etapa == "oposicion" or dia._r["dia"].text == esperado, "%s: la cabecera dice «%s» y el motor está en «%s»" % [donde, dia._r["dia"].text, esperado])
 	for k in dia._r["chips"].keys():
 		var ind := "rival" if est.etapa == "oposicion" and k == "fiscal" else String(k)
