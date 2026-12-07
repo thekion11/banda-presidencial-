@@ -1,6 +1,6 @@
 extends SceneTree
-## Textos con los ajustes de accesibilidad activos: recorre las mismas pantallas y paneles que test_textos (RecorridoUI) con «texto grande» y con
-## texto grande + daltonismo + reducir movimiento, y exige que ningún texto visible se salga del ancho de la pantalla (390 px) ni baje de 10 pt.
+## Textos con los ajustes de accesibilidad activos: recorre las mismas pantallas y paneles que test_textos (RecorridoUI) con «texto grande», con
+## texto grande + daltonismo + reducir movimiento y con letra muy grande + dislexia + ahorro de batería, y exige que ningún texto visible se salga del ancho de la pantalla (390 px) ni baje de 10 pt.
 ## (test_textos hace esta auditoría solo con los ajustes por defecto.)
 
 const MINIMO := 10
@@ -61,15 +61,19 @@ func _auditar(raiz: Node, donde: String) -> void:
 
 
 func _correr() -> void:
-	for modo in ["grande", "todo"]:
+	for modo in ["grande", "todo", "muy_grande"]:  # muy_grande: tamaño ×1,3 + letra para dislexia + ahorro de batería (decisión 11)
 		_modo = modo
-		Ajustes.texto_grande = true
+		Ajustes.tamano_letra = 2 if modo == "muy_grande" else 1
+		Ajustes.poner("dislexia", modo == "muy_grande")
+		Ajustes.ahorro = modo == "muy_grande"
 		Ajustes.daltonico = modo == "todo"
 		Ajustes.reducir = modo == "todo"
 		var antes := _vistos
 		await RecorridoUI.recorrer(self, _auditar)
 		_check(_vistos - antes > 150, "[%s] la auditoría debe revisar muchos textos (revisó %d)" % [modo, _vistos - antes])
 	Ajustes.texto_grande = false
+	Ajustes.poner("dislexia", false)
+	Ajustes.ahorro = false
 	Ajustes.daltonico = false
 	Ajustes.reducir = false
 	if _fallos == 0:
