@@ -169,7 +169,7 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [x] V3-02 (G) Ley de Presupuestos mínima: evento del 30-sep, 3 orientaciones, votación reutilizada; entrada `ley_presupuestos`.
 - [ ] V3-03 (D) Catálogo `data/empresas_estado.json`: todas las empresas del Estado reales, de control total y parcial, con fuente y fecha en `data/fuentes.json`, esquema y validador.
 - [x] V3-04 (D) `motor_empresas.gd`: resultado semanal (utilidad o déficit) a fiscal; Codelco ligado al cobre, ENAP al petróleo; sin doble conteo.
-- [ ] V3-05 (D) Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha de solo lectura; acceso desde gestión e informe.
+- [x] V3-05 (D) Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha de solo lectura; acceso desde gestión (desde el informe trimestral, pendiente). P07-11: «ver todas» hecho; Potenciar, Expandir y Modernizar en V3-06..V3-08.
 - [ ] V3-06 (D) Retiro de utilidades («cuánto sacar») y mejoras/inversiones; entrada `empresa`.
 - [ ] V3-07 (D) Expansiones y servicios (tarifa, cobertura, calidad).
 - [ ] V3-08 (D) Dotación, funcionarios y puestos (directorio, gerente), con eventos sindicales y escándalos.

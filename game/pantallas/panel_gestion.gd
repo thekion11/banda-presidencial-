@@ -89,6 +89,10 @@ func _pintar() -> void:
 func _gabinete() -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
+	var emp := Tema.boton_secundario("Empresas del Estado  ›", Tema.CREMA, 44)  # V3-05: pantalla propia de solo lectura
+	emp.name = "BotonEmpresasEstado"
+	emp.pressed.connect(func() -> void: PantallaEmpresas.abrir(self, motor))
+	col.add_child(emp)
 	var sel := PanelGabinete.crear(motor, "Confirmar gabinete", func() -> void:
 		avisar.call("Gabinete actualizado: tu mano se ajustó a las nuevas áreas.")
 		_accion(), avisar, true)

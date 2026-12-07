@@ -16,7 +16,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] P07-10 Modernizar el Estado (reforma por etapas, ligada a instituciones).
 - [ ] P07-08 Países que proponen acuerdos económicos (después de V3-13).
 - [ ] P07-09 Empresas del Estado: modelo de gestión al aprobar y «Estado empresario» — **se hace dentro de V3-03..V3-10** (Bloque 2), no aparte.
-- [ ] P07-11 Pantalla de empresas del Estado: ver todas, **Potenciar, Expandir y Modernizar** — dentro de V3-05..V3-08 (Bloque 2), adelantados al inicio del Bloque 2.
+- [ ] P07-11 Pantalla de empresas del Estado: ver todas, **Potenciar, Expandir y Modernizar** — dentro de V3-05..V3-08 (Bloque 2), adelantados al inicio del Bloque 2. Avance: V3-05 hecho (ver todas y ficha de solo lectura); faltan Potenciar, Expandir y Modernizar.
 
 ## Bloque 1 — Arreglos sencillos verificados (`docs/MEJORAS_PRUEBA_03DIC.md`)
 - [x] #9 / #114 Zoom del mapa: `MapaZoom.MAX` de 4.0 a 8.0.
@@ -40,7 +40,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 ## Bloque 2 — Sistemas v3: Estado y economía (`docs/PENDIENTES_USUARIO.md`, `docs/DISENO_SISTEMAS_V3.md`)
 - [x] V3-03 Catálogo `data/empresas_estado.json` (todas las reales, control total y parcial, con fuente).
 - [x] V3-04 `motor_empresas.gd`: resultado semanal a fiscal (Codelco ↔ cobre, ENAP ↔ petróleo), sin doble conteo.
-- [ ] V3-05 Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha.
+- [x] V3-05 Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha (acceso desde Gabinete; desde el informe trimestral queda pendiente).
 - [ ] V3-06 Retiro de utilidades y mejoras; entrada `empresa`.
 - [ ] V3-07 Expansiones y servicios.
 - [ ] V3-08 Dotación, funcionarios y puestos.
