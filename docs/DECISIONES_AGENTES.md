@@ -104,3 +104,9 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 - Dueño: «vocería que sube aprobación» (`docs/PEDIDOS_07DIC.md`).
 - `sim/motor_voceria.gd` (`motor.mod.voceria`): una vocería por semana de gobierno (instalar tema, desmentir, defender un logro), cuesta 1 movimiento, rinde menos si se repite el mismo tipo (decaimiento 0,6) y puede salir mal con su riesgo; con aprobación bajo 35 el riesgo sube. «Defender» exige un logro. Cifras en `data/leyes.json › voceria`. RNG propio con `Huella.fnv32`, entrada `ext` en el guardado (sin cambio de versión).
 - Interfaz: sección al inicio del panel de redes en gobierno. Prueba: `tests/test_voceria.gd`.
+
+## P07-05 Ministros que consultan (7-dic-2026)
+- Dueño: «ministros que consultan» (`docs/PEDIDOS_07DIC.md`).
+- `sim/motor_consultas.gd` (`motor.mod.consultas`): cada 4 semanas de gobierno un ministro del gabinete (azar propio sembrado) consulta un proyecto de su cartera: aprobarlo (+lealtad, −capital), darle presupuesto (+lealtad mayor, −fiscal) o posponer (−lealtad, −cohesión). Si vence (2 semanas) sin respuesta cuenta como posponer. La lealtad por cartera se suma a la relación en `MotorPresupuesto.fraccion_alineada`. Cifras en `data/leyes.json › consultas_ministros`; entrada `ext` (módulo «consultas»), sin cambio de versión de guardado.
+- Adaptación: en vez de eventos `consulta_ministro_*` en `data/eventos.json` (que alterarían el sorteo de todos los eventos), es un módulo con su propia tarjeta arriba de los movimientos internos (Gabinete › Internos).
+- Huellas de oro regeneradas a propósito. `test_balance` OK. Prueba: `tests/test_consultas.gd`.

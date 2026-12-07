@@ -22,6 +22,8 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 	if est.etapa != "gobierno":
 		col.add_child(Tema.etiqueta("Solo se pueden usar en gobierno. En campaña los movimientos son los de tus cartas.", 12, Tema.TEXTO_SUAVE))
 	if est.etapa == "gobierno":
+		if motor.catalogo_leyes.has("consultas_ministros"):
+			col.add_child(SeccionConsulta.crear(motor, ejecutar))  # P07-05
 		col.add_child(PanelCanjePromesa.crear(motor, ejecutar))  # P07-06: empujar una promesa
 		col.add_child(FilasUI.titulo("Logros"))
 		col.add_child(SeccionLogros.crear(motor))  # P07-02

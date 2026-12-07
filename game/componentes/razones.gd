@@ -64,6 +64,8 @@ const TEXTOS := {
 	"mundo_opcion_invalida": "Ese país o ese objetivo no existe: elige uno de la lista.",
 	"mundo_muy_pronto": "Acabas de volver de una visita de Estado: espera unas semanas antes de la próxima.",
 	"ajuste_invalido": "Esa acción no se puede hacer ahora: elige una carta de la mano.",
+	"consulta_sin_pendiente": "No hay ninguna consulta de ministro abierta: espera la próxima, llega cada pocas semanas.",
+	"consulta_invalida": "Esa respuesta no existe: elige una de las opciones de la consulta.",
 	"voceria_invalida": "Esa acción de vocería no existe: elige una de la lista.",
 	"voceria_usada": "La vocería ya habló esta semana: vuelve a usarla la próxima semana.",
 	"voceria_sin_logro": "Aún no hay logro que defender: cumple una promesa o termina una obra primero.",

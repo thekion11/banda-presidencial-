@@ -195,6 +195,16 @@
 - `mult_carta(carta: Dictionary) -> float` — Multiplicador del efecto de una carta de gobierno: un aliado satisfecho potencia las cartas de las categorías que pide;
 - `amanecer() -> void` — Cada turno de gobierno: la satisfacción converge a su objetivo y se aplican cohesión, votos y movimientos internos.
 
+## `MotorConsultas` (`sim/motor_consultas.gd`)
+
+- `opcion(id: String) -> Dictionary` — Datos de una opción de respuesta ({} si no existe).
+- `ministro_de(inicio: int) -> String` — Id del ministro que consulta en el periodo que empieza en la semana `inicio` ("" sin gabinete).
+- `pendiente() -> Dictionary` — Consulta abierta ahora: {inicio, ministro, cartera, vence} o {} si no hay ninguna.
+- `lealtad(cartera: String) -> float` — Puntos de lealtad que suman las respuestas a las consultas de esa cartera (acotados a ± lealtad_tope).
+- `responder(id: String) -> Dictionary` — Responde la consulta abierta. {ok, cartera, lealtad} o {ok:false, razon} sin cambiar nada.
+- `amanecer() -> void` — Si la consulta del periodo venció sin respuesta, cuenta como posponer.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo consultas.
+
 ## `MotorDiplomacia` (`sim/motor_diplomacia.gd`)
 
 - `estado_organismo(id: String) -> String` — Situación de Chile en el organismo en esta partida: la real del catálogo, o «miembro» si ya ganó el ingreso. "" si no existe.

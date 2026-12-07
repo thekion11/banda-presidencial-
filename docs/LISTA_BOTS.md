@@ -10,7 +10,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] P07-02 Logros: «Palabra cumplida» +1 %/semana, cada otro logro +0,4 %/semana, SIN tope (dueño); sin logros con trucos.
 - [x] P07-03 Vocería semanal que sube la aprobación (rendimiento decreciente, riesgo con escándalo).
 - [ ] P07-04 Asesores que avisan de los proyectos propios sin terminar (tope 2 mensajes/semana).
-- [ ] P07-05 Ministros que hablan y consultan (eventos `consulta_ministro_*`).
+- [x] P07-05 Ministros que hablan y consultan (eventos `consulta_ministro_*`).
 - [x] P07-06 Internos: «Empujar una promesa» y canje de carta por la de la promesa.
 - [x] P07-07 Aprobación ligada al partido, al sector político y al personaje (peso del personaje 0 hasta V3-15).
 - [ ] P07-10 Modernizar el Estado (reforma por etapas, ligada a instituciones).
