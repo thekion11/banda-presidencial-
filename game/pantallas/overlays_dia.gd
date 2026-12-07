@@ -75,6 +75,13 @@ static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Diction
 		var hecho := k < i or (k == i and i == 0)
 		var c := Tema.etiqueta_corta(pasos[k][0], 12, Tema.TINTA, true)
 		c.add_theme_stylebox_override("normal", Tema.caja(Tema.bien() if hecho else Color("#9AA9C0"), 12))
+		if hecho and Movimiento.intenso():  # mejora #66: cada etapa cumplida «hace tic» (se apaga con «Reducir movimiento»)
+			c.scale = Vector2.ONE * 0.4
+			var tw := c.create_tween()
+			tw.tween_interval(0.12 * k)
+			tw.tween_method(func(t: float) -> void:
+				c.pivot_offset = c.size * 0.5
+				c.scale = Vector2.ONE * lerpf(0.4, 1.0, t), 0.0, 1.0, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		f.add_child(c)
 		var txt := Tema.etiqueta(String(pasos[k][1]), 12, Tema.TEXTO if k <= i + 1 else Tema.TEXTO_SUAVE)
 		txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
