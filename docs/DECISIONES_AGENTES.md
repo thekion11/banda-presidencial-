@@ -123,3 +123,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #14 Volver de Transporte a la pestaña anterior (7-dic-2026)
 - Al cerrar `PantallaUrbano` se repinta la cabecera y, si había una pestaña abierta (Congreso, Comité, Gabinete, Nación), se rehace con `_abrir_panel(_panel_actual)` (`game/pantallas/pantalla_dia.gd`). Sin cambios en `data/`.
+
+## #4 / #71 / #72 La cola de eventos espera al tutorial (7-dic-2026)
+- `Tutorial.abierto(capa)` dice si hay un tutorial o la ayuda del primer día de gobierno en la capa; `PantallaDia._siguiente_evento` no saca eventos mientras tanto (antes `retomar_decisiones` podía abrir uno encima). `_cerrar` libera el nodo antes de emitir `cerrado`, para que la cola siga al cerrarlo. Sin cambios en `data/`.

@@ -23,7 +23,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] #41 Botones de la fila Chile/Continente/Redes/Campaña/Mundo a 48 px de alto.
 - [x] #15 Callbacks vacíos de `_abrir_hito` y `_abrir_urbano` refrescan la pantalla.
 - [x] #14 Al volver de `PantallaUrbano`, regresar a la pestaña anterior.
-- [ ] #4 / #71 / #72 Bloquear la cola de eventos mientras el tutorial (y la ayuda del primer día de gobierno) está abierto.
+- [x] #4 / #71 / #72 Bloquear la cola de eventos mientras el tutorial (y la ayuda del primer día de gobierno) está abierto.
 - [ ] #77 Objetivos del tutorial sin `_nav` repetido.
 - [ ] #106 Mostrar en la UI que `asistencia_presentes` es un supuesto ilustrativo.
 - [ ] #174 Mostrar siempre la alternativa que devuelve `motor_presupuesto.gd`.

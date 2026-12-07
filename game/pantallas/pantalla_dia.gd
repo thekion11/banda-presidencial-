@@ -327,7 +327,7 @@ func _resolver_eleccion() -> void:
 
 
 func _siguiente_evento() -> void:
-	if _cola_eventos.is_empty():
+	if _cola_eventos.is_empty() or Tutorial.abierto(_capa):  # con el tutorial abierto, esperan: su cierre llama de nuevo
 		return
 	var ev: Dictionary = _cola_eventos.pop_front()
 	if ev.get("menor", false):  # consecuencia de una carta: un aviso, no una pantalla completa
