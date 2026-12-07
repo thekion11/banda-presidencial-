@@ -10,6 +10,7 @@ var proveedor_pisos: Callable = Callable()  # () -> Dictionary id -> piso (PisoI
 var piso_nacional: float = 0.0  # promedio ponderado de los pisos regionales vigentes
 var piso_frenado: float = 0.0  # puntos de aprobación nacional que el piso evitó perder en la semana (solo salida para la UI; se vacía al cerrar el turno)
 var _p := PackedFloat64Array()  # pisos por región, en el orden de _ids
+var _ult_pisos: Dictionary = {}  # último diccionario de pisos copiado a _p (caché: si el proveedor devuelve el mismo, no se recopia)
 
 
 func cargar(p_regiones: Array) -> void:
@@ -23,6 +24,7 @@ func cargar(p_regiones: Array) -> void:
 	_ids.clear()
 	_w = PackedFloat64Array()
 	_p = PackedFloat64Array()
+	_ult_pisos = {}
 	for r in catalogo:
 		pesos[r["id"]] = float(r["poblacion_miles"]) / total if total > 0.0 else 0.0
 		_ids.append(r["id"])
@@ -37,10 +39,15 @@ func existe(id: String) -> bool:
 
 func refrescar_pisos() -> void:
 	## Recalcula los pisos regionales y el nacional desde el estado actual (se llama antes de cada operación que los usa: así dependen solo del estado).
-	piso_nacional = 0.0
 	if not proveedor_pisos.is_valid():
+		piso_nacional = 0.0
+		_ult_pisos = {}
 		return
 	var d: Dictionary = proveedor_pisos.call()
+	if is_same(d, _ult_pisos):
+		return  # el proveedor devolvió el mismo diccionario (su caché no cambió): _p y piso_nacional ya están al día
+	_ult_pisos = d
+	piso_nacional = 0.0
 	for i in range(_ids.size()):
 		_p[i] = float(d.get(_ids[i], 0.0))
 		piso_nacional += _p[i] * _w[i]
