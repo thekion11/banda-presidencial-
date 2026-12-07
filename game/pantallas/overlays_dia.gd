@@ -119,6 +119,33 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 		cv.add_child(FirmaLey.crear())  # issue #101: la firma presidencial se traza al promulgar
 	tarjeta.add_child(cv)
 	col.add_child(tarjeta)
+	var sabias := sabias_que(ev)
+	if sabias != null and primera_ok and segunda_ok and not bool(tc.get("cae", false)):
+		col.add_child(sabias)
+
+
+static func texto_sabias_que(ev: Dictionary) -> String:
+	## Ítem 197: dato cívico con el artículo constitucional del tipo de norma («articulo_constitucional» de data/leyes.json).
+	var art := String(ev.get("articulo", "")).strip_edges()
+	if art.is_empty():
+		return ""
+	var tipo := String(ev.get("tipo_ley", "")).strip_edges()
+	return "Esta norma es %s y su tramitación se rige por el %s (Constitución Política de la República)." % [("una «%s»" % tipo) if tipo != "" else "de rango legal", art]
+
+
+static func sabias_que(ev: Dictionary) -> Control:
+	var texto := texto_sabias_que(ev)
+	if texto.is_empty():
+		return null
+	var p := PanelContainer.new()
+	p.name = "SabiasQue"
+	p.add_theme_stylebox_override("panel", Tema.caja(Color(0.95, 0.76, 0.31, 0.10), 14, Tema.ORO, 1))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	v.add_child(Tema.etiqueta("¿Sabías que…?", 13, Tema.ORO, true))
+	v.add_child(Tema.etiqueta(texto, 12, Tema.TEXTO))
+	p.add_child(v)
+	return p
 
 
 static func descripcion_limpia(titulo: String, desc: String) -> String:
@@ -308,5 +335,5 @@ static func eventos_de_votaciones(motor: MotorTurno) -> Array[Dictionary]:
 		var carta: Dictionary = motor._cartas_por_id[vt["carta_id"]]
 		var tipo := motor.legal.tipo(String(carta["requisitos"]["ley"]))
 		evs.append({"titulo": String(carta["titulo"]), "hora": "VOTACIÓN", "descripcion": String(tipo["nombre"]),
-				"efectos": carta["efectos"], "votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"]}})
+				"efectos": carta["efectos"], "tipo_ley": String(tipo.get("nombre", "")), "articulo": String(tipo.get("articulo_constitucional", "")), "votacion": {"voto": vt["voto"], "tc": vt["tc"], "aprobada": vt["aprobada"], "origen": vt["origen"]}})
 	return evs
