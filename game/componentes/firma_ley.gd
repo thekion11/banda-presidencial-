@@ -35,8 +35,9 @@ func _ready() -> void:
 		return
 	var tw := create_tween()
 	tw.tween_interval(demora)
-	tw.tween_callback(func() -> void: Feedback.sonar("exito"))
+	tw.tween_callback(func() -> void: Feedback.sonar("pluma"))  # ítem 206: la pluma suena mientras se traza la rúbrica
 	tw.tween_property(self, "progreso", 1.0, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(func() -> void: Feedback.sonar("exito"))
 
 
 func _draw() -> void:
