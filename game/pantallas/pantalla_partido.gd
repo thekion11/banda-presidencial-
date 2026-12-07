@@ -121,18 +121,30 @@ func _mostrar_pregunta() -> void:
 	_avance(float(_paso) / float(total + 1))
 	_actualizar_franja()
 	var p: Dictionary = _preguntas()[_paso]
+	var izq: BoxContainer = _contenido  # vertical: una columna; horizontal (E2): dilema y brújula a la izquierda, opciones a la derecha
+	var der: BoxContainer = _contenido
+	if Disposicion.activa():
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 24)
+		izq = VBoxContainer.new()
+		der = VBoxContainer.new()
+		for c: BoxContainer in [izq, der]:
+			c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			c.add_theme_constant_override("separation", 10)
+			fila.add_child(c)
+		_contenido.add_child(fila)
 	var img := Tema.imagen(String(p.get("arte", "politica")), 150.0, 16.0)
-	_contenido.add_child(img)
+	izq.add_child(img)
 	Movimiento.aparecer(img)
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja_degradada(Color("#1A4C73"), Color("#133C5C"), 16, Color("#2E6490"), 1))
 	tarjeta.add_child(Tema.etiqueta(String(p["texto"]), 17, Tema.TEXTO, true))
-	_contenido.add_child(tarjeta)
+	izq.add_child(tarjeta)
 	var i := 0
 	for op in p["opciones"]:
 		var b := _boton_opcion(["A", "B", "C", "D", "E"][i], String(op["etiqueta"]))
 		b.pressed.connect(_responder.bind(op))
-		_contenido.add_child(b)
+		der.add_child(b)
 		Movimiento.aparecer(b, 0.12 + 0.07 * float(i))
 		i += 1
 	var n_rapido: int = (datos["ideologia"]["rapido"]["preguntas"] as Array).size()
@@ -147,10 +159,10 @@ func _mostrar_pregunta() -> void:
 		alt.pressed.connect(func() -> void:
 			_rapido = not _rapido
 			_mostrar_pregunta())
-		_contenido.add_child(alt)
+		der.add_child(alt)
 	var ejes := GeneradorPartido.calcular_ejes(_respuestas)  # P5/P6: brújula del perfil en el espacio libre
 	var previos := GeneradorPartido.calcular_ejes(_respuestas.slice(0, maxi(0, _respuestas.size() - 1)))
-	_contenido.add_child(BrujulaPerfil.crear(datos["ideologia"]["perfiles"], previos, ejes, GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"]), _respuestas.is_empty()))
+	izq.add_child(BrujulaPerfil.crear(datos["ideologia"]["perfiles"], previos, ejes, GeneradorPartido.perfil_para(ejes.x, ejes.y, datos["ideologia"]), _respuestas.is_empty()))
 
 
 func _boton_opcion(letra: String, texto: String) -> Button:

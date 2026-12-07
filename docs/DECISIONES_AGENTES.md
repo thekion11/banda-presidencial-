@@ -162,3 +162,9 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## Margen de la prueba de rendimiento (7-dic-2026)
 El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: main medía 0,97–1,01 ms y el CI fallaba por ruido. Dueño: «si sube el margen y sigue». El tope del peor caso (2,0 ms) no cambia.
+
+## E2 parcial: test ideológico y panel Nación en horizontal; leyenda del mapa (7-dic-2026)
+- Test ideológico (`pantalla_partido.gd`): en horizontal, imagen, dilema y brújula a la izquierda; opciones A–E a la derecha. Ancho de lectura 900 → 1100 px (`Disposicion.ANCHOS`). El formulario de fundación sigue en una columna.
+- Panel Nación (`panel_nacion.gd`): en horizontal y con 760 px o más, la lista de regiones va en dos columnas de 8 y el mapa se corre a la izquierda.
+- Rápida #25: la leyenda de colores del mapa del día es visible solo en horizontal, a la izquierda del riel (`MapaChile.margen_leyenda`); en vertical sigue apagada porque el riel ya dice porcentaje y color y no hay espacio. Sin interruptor en Ajustes: no hace falta.
+- En Android (vertical 390×844) nada cambia. No se tocaron empresas, personaje, habilidades, subsidios, acuerdos, tecnologías, presupuesto, `main.gd` ni `pantalla_dia.gd`. Prueba nueva: `tests/test_horizontal_partido.gd`.
