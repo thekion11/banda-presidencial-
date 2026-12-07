@@ -613,7 +613,7 @@
 ## `MotorTecnologias` (`sim/motor_tecnologias.gd`)
 
 - `definicion(id: String) -> Dictionary` — Tecnología del catálogo por id, o {} si no existe.
-- `cupos() -> int` — Programas que pueden investigarse a la vez.
+- `cupos() -> int` — Programas que pueden investigarse a la vez: cupos_base más los del nodo «Ciencia» del árbol de habilidades (V3-25), con tope cupos_max.
 - `activos() -> Dictionary` — {id: semanas avanzadas} de los programas en curso.
 - `completas() -> Array` — Ids de las tecnologías ya completadas.
 - `estado_de(id: String) -> String` — «completa», «activa», «disponible» o «bloqueada» (le falta un requisito).

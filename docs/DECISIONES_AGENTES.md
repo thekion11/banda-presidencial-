@@ -323,6 +323,10 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 - 179: `Tema.pct_frac` (fracción a «37 %») y `Tema.dec_signo` («−1,5»); los porcentajes, decimales con `replace(".", ",")` y miles hechos a mano en `game/` pasan por `Tema`. El puntaje final usa punto de miles.
 - Solo `game/`: sin cambios en `sim/` ni `data/`; las huellas de oro no cambian. Prueba: `tests/test_mejoras_197_172_179.gd` (incluye una auditoría que impide volver a armar porcentajes a mano).
 
+## V3-25: pestaña «Ciencia» y 2º cupo de investigación (7-dic-2026)
+- `MotorTecnologias.cupos()` = `cupos_base` + `MotorHabilidades.mod("cupos_tecnologia")` (nodo `ges_ciencia` de C), con tope nuevo `data/leyes.json › tecnologias › cupos_max` = 2 (editado a mano; esqueleto regenerado). Sin entradas nuevas: el nodo se compra con la entrada «ext» `habilidad` y los programas con «ext» `tec`, así que el replay es el mismo.
+- La sección `SeccionCiencia` pasa de la pestaña «Fondos» a una pestaña propia «Ciencia» en `panel_gestion.gd` (solo en gobierno), con «En curso: N de M programas» y una pista del nodo si no se ha comprado. Diseño: `docs/DISENO_SISTEMAS_V3.md` §B (UI) y §C.
+- Las huellas de oro no cambian. Prueba: `tests/test_ciencia_cupo.gd`.
 ## V3-23: evolución del personaje en la carrera (7-dic-2026)
 - `sim/evolucion_personaje.gd` (`motor.mod.evolucion`), cifras en `data/leyes.json › evolucion_personaje`. Solo actúa con personaje propio; sin él no crea estado ni cambia nada (las huellas de oro no cambian).
 - Experiencia: cada promesa de campaña cumplida cuenta como «ley emblemática», cada salida de crisis (`semanas_en_crisis` vuelve a 0) como «crisis superada», cada esqueleto revelado como «escándalo sobrevivido» y cada gobierno completo de `estado.carrera`; la de cada gobierno se anota en `estado.extra.evolucion.exp[ciclo]` con tope por gobierno (como los hitos de C).

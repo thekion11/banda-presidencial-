@@ -4540,6 +4540,7 @@
 "/tecnologias/catalogo[9]/semanas": "num",
 "/tecnologias/catalogo[9]/texto": "texto",
 "/tecnologias/cupos_base": "num",
+"/tecnologias/cupos_max": "num",
 "/tecnologias/nota": "texto",
 "/tecnologias/prob_retraso_semanal": "num",
 "/tecnologias/ramas": "dic",

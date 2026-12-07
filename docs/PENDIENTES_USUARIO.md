@@ -189,7 +189,7 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [x] V3-22 (C) Gastar puntos en `pantalla_fin` y vista en pausa (`game/componentes/seccion_habilidades.gd`, `tests/test_habilidades_ui.gd`).
 - [x] V3-23 (A+C) Evolución del personaje en la carrera (experiencia, nodos de personaje, cambio de estilo, maduración de rasgos). `sim/evolucion_personaje.gd`, `leyes.json › evolucion_personaje`, nodos «Curtido» y «Estadista» (rama Personaje) en `puntos_habilidad`, entrada `ext` (módulo «evolucion»).
 - [x] V3-24 (B) `motor_tecnologias.gd` con el catálogo en `data/leyes.json › tecnologias` (18 programas, 4 ramas); entrada `ext` módulo «tec». Sección «Ciencia e innovación» provisional en la pestaña Fondos.
-- [ ] V3-25 (B) Pestaña «Ciencia» en `panel_gestion`; 2º cupo con el nodo de C.
+- [x] V3-25 (B) Pestaña «Ciencia» en `panel_gestion`; 2º cupo con el nodo de C.
 - [x] V3-26 (G) Reparto por temas y ministerios con 3 modos: recomendaciones, relleno automático o manual.
 - [x] V3-27 (G) Debate presupuestario vivo: ministros piden, oposición negocia, comisión mixta, prensa.
 - [ ] V3-28 Balance con bots de todos los sistemas v3 y actualizar `docs/ESTADO_SISTEMAS.md`.
