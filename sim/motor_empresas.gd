@@ -56,10 +56,27 @@ func resultado_anual(e: Dictionary) -> float:
 func desvio_semanal() -> float:
 	## Suma de (resultado de hoy − base) / semanas del año de las reales, más el resultado completo de las creadas, menos el flujo
 	## perdido de las vendidas o cerradas: lo que este motor agrega a la caja por semana.
+	## Mismo cálculo que resultado_anual por empresa, con las tablas leídas una vez (recorre las 36 empresas cada periodo).
+	var _m := m
 	var s := -prop.flujo_perdido_anual(catalogo.get("empresas", []))
+	var cfg := _cfg()
+	var el: Dictionary = cfg.get("elasticidad", {})
+	var eco := _m.economia
+	var acciones: Dictionary = _m.estado.extra.get("empresas", {})
+	var modelos: Dictionary = _m.estado.extra.get("empresas_prop", {}).get("modelos", {})
 	for e in empresas():
-		s += resultado_anual(e) - (0.0 if bool(e.get("creada", false)) else float(e["resultado_anual_ilustrativo"]))
-	return s / float(_cfg()["semanas_por_anio"])
+		var id := String(e["id"])
+		var base := float(e["resultado_anual_ilustrativo"])
+		var f := 1.0
+		var liga: Variant = e.get("ligada_a", null)
+		if liga != null and el.has(String(liga)):
+			var media := eco.media(String(liga))
+			if media > 0.0:
+				f = 1.0 + float(el[String(liga)]) * (eco.valor(String(liga)) / media - 1.0)
+		var mult := multiplicador(id) if acciones.has(id) else 1.0
+		var rm := prop.resultado_modelo(id) if String(modelos.get(id, "")) != "" else 0.0
+		s += base * f + absf(base) * (mult - 1.0 + rm) - (0.0 if bool(e.get("creada", false)) else base)
+	return s / float(cfg["semanas_por_anio"])
 
 
 func resumen() -> Dictionary:
