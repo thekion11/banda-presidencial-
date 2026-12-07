@@ -162,3 +162,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## Margen de la prueba de rendimiento (7-dic-2026)
 El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: main medía 0,97–1,01 ms y el CI fallaba por ruido. Dueño: «si sube el margen y sigue». El tope del peor caso (2,0 ms) no cambia.
+
+## Top 20 para la Beta: revisión (7-dic-2026)
+- Rama `feat/top20-beta`. Se revisó cada ítem del «Top 20 para la Beta» de `docs/MEJORAS_PRUEBA_03DIC.md` contra el código de main: 19 ya estaban resueltos (se anota el commit en cada uno) y el 20 (video de 60 s) queda pendiente del arte definitivo. Sin cambios de código, de `data/` ni de huellas.

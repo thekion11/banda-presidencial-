@@ -367,23 +367,23 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 
 ## Top 20 para la Beta (en orden de prioridad)
 
-1. Bug de región en propuestas: Metro tagueado en la RM (#3, #262).
-2. Eventos encima del tutorial (#4, #71, #263).
-3. Partido nuevo con 0 parlamentarios (#7, #264).
-4. Acceso directo a «Transporte público» (#1, #13).
-5. Acceso directo a Mundo/Continente y no ocultarlo en campaña (#6, #270).
-6. Firma presidencial animada al aprobar una ley (#5, #45).
-7. Ley de Presupuestos anual como evento fijo (#11, #165).
-8. Zoom del mapa a 8x (#9, #114).
-9. Umbral presidencial >50 % o rotulado como dificultad (#180, #265).
-10. Verificar el quórum de leyes interpretativas y el control obligatorio del TC (#181, #184).
-11. Botón atrás de Android que cierre overlays (#16).
-12. «Reducir movimiento» en `mapa_decor.gd` (#226, #268).
-13. Autoguardado al ir a segundo plano (#242).
-14. Comprobar el respaldo y el rename del guardado en Windows (#240, #241).
-15. Carta «Gira presidencial» (#10, #138).
-16. Alcaldías visibles en la ficha regional y 2 cartas de alcaldes (#8, #139).
-17. Feriados y Fiestas Patrias en el mapa vivo (#12, #131, #140).
-18. Trenes EFE y Merval en la vista de transporte (#2).
-19. Tests de regresión para los 3 primeros bugs (#275–#277).
-20. Video de 60 s y capturas para el Fondo Audiovisual (#289, #290).
+1. Bug de región en propuestas: Metro tagueado en la RM (#3, #262). **YA RESUELTO (23aec98: `aprobar_propuesta` usa la región de la propuesta).**
+2. Eventos encima del tutorial (#4, #71, #263). **YA RESUELTO (23aec98: los eventos esperan a `Tutorial.cerrado`).**
+3. Partido nuevo con 0 parlamentarios (#7, #264). **YA RESUELTO (eec63b7: `afiliacion › escanos_fijos` = 0 para propio e independiente).**
+4. Acceso directo a «Transporte público» (#1, #13). **YA RESUELTO (3df8838, issue #99: botón «BotonTransporte» en el mapa).**
+5. Acceso directo a Mundo/Continente y no ocultarlo en campaña (#6, #270). **YA RESUELTO (3df8838, issue #100: «Mundo» visible también en campaña).**
+6. Firma presidencial animada al aprobar una ley (#5, #45). **YA RESUELTO (3df8838: `game/componentes/firma_ley.gd`; veto en 0033354).**
+7. Ley de Presupuestos anual como evento fijo (#11, #165). **YA RESUELTO (02e20d9: `sim/motor_ley_presupuestos.gd`).**
+8. Zoom del mapa a 8x (#9, #114). **YA RESUELTO (a17636c: `mapa_zoom.gd › MAX` = 8).**
+9. Umbral presidencial >50 % o rotulado como dificultad (#180, #265). **YA RESUELTO (3df8838, issue #104: rotulado como margen de dificultad en `PantallaEleccion.nota_umbral`).**
+10. Verificar el quórum de leyes interpretativas y el control obligatorio del TC (#181, #184). **YA RESUELTO (3df8838, issue #105: quórum contrastado con el Art. 66 y `control_preventivo_tc` obligatorio).**
+11. Botón atrás de Android que cierre overlays (#16). **YA RESUELTO (66badf5: `Main.atras` con `NOTIFICATION_WM_GO_BACK_REQUEST`).**
+12. «Reducir movimiento» en `mapa_decor.gd` (#226, #268). **YA RESUELTO (f55b5d5: `mapa_decor.gd` sin `_process` si no hay `Movimiento.intenso()`).**
+13. Autoguardado al ir a segundo plano (#242). **YA RESUELTO (66badf5: guarda en `NOTIFICATION_APPLICATION_PAUSED`).**
+14. Comprobar el respaldo y el rename del guardado en Windows (#240, #241). **YA RESUELTO (3df8838, issue #109: errores registrados y recuperación del .tmp en Windows).**
+15. Carta «Gira presidencial» (#10, #138). **YA RESUELTO (006f8b8: carta `pol_gira_presidencial`).**
+16. Alcaldías visibles en la ficha regional y 2 cartas de alcaldes (#8, #139). **YA RESUELTO (006f8b8: alcaldías en la ficha regional y cartas `des_alcalde_fondos` y `des_alcalde_coalicion`).**
+17. Feriados y Fiestas Patrias en el mapa vivo (#12, #131, #140). **YA RESUELTO (3df8838, issue #112: `game/componentes/feriados.gd`).**
+18. Trenes EFE y Merval en la vista de transporte (#2). **YA RESUELTO (3df8838, issue #113: `PantallaTrenes` y `data/trenes_efe.json`).**
+19. Tests de regresión para los 3 primeros bugs (#275–#277). **YA RESUELTO (3df8838, issue #114: `tests/test_regresion_03dic.gd`).**
+20. Video de 60 s y capturas para el Fondo Audiovisual (#289, #290). **PENDIENTE: el borrador del video y las capturas existen (84c11ca, `docs/fondo/`); el corte final necesita el arte definitivo (Hito 1, tarea humana).**
