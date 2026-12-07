@@ -95,7 +95,7 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 			cont.pines[iso] = "%s (semana %d)" % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
 		cont.cargar(datos_sudamerica(), vec)
 	Diferido.luego(cont, preparar_cont)
-	var info := Tema.etiqueta("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores (relaciones ilustrativas).", 11, Tema.TEXTO_SUAVE)
+	var info := Tema.etiqueta("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores.", 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.visible = false
 	cont.pais_tocado.connect(func(iso: String) -> void:

@@ -3540,6 +3540,7 @@
     "categoria": "politica",
     "costo_pa": 2,
     "titulo": "Corredor bioceánico con Argentina",
+    "sabor": "Un camino de océano a océano une puertos, camiones y regiones.",
     "efectos": [
       {
         "ind": "capital",
@@ -3578,6 +3579,7 @@
     "categoria": "politica",
     "costo_pa": 2,
     "titulo": "Mesa bilateral con Bolivia",
+    "sabor": "Sentarse a conversar con La Paz siempre cuesta algo en Santiago.",
     "efectos": [
       {
         "ind": "capital",
@@ -3616,6 +3618,7 @@
     "categoria": "politica",
     "costo_pa": 2,
     "titulo": "Acuerdo de frontera norte con Perú",
+    "sabor": "Una frontera ordenada vale más que cualquier discurso en el norte.",
     "efectos": [
       {
         "ind": "capital",
@@ -3654,6 +3657,7 @@
     "categoria": "politica",
     "costo_pa": 2,
     "titulo": "Cumbre de la Alianza del Pacífico",
+    "sabor": "Una foto con los socios del Pacífico abre puertas a los exportadores.",
     "efectos": [
       {
         "ind": "capital",

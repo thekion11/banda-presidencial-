@@ -6,6 +6,9 @@ extends RefCounted
 ## el gabinete (renuncia y «rinde más»). Todo se deriva de estado.decisiones: sin estado ni entrada de guardado nuevos y sin RNG.
 
 var _ref: WeakRef
+var _clave_cache: int = 0  # hash de estado.decisiones con que se calculó _cache (las relaciones solo cambian al decidir)
+var _cache: Array[Dictionary] = []
+var _hay_cache := false
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -32,11 +35,15 @@ func regla(id: String) -> Dictionary:
 
 func consecuencias() -> Array[Dictionary]:
 	## [{id, nombre, relacion, estado: aliado|hostil|neutral, ind, delta, texto}] de los actores con regla y relación conocida.
+	var _m := m
+	var clave: int = _m.estado.decisiones.hash()
+	if _hay_cache and clave == _clave_cache:
+		return _cache.duplicate(true)
 	var c := _cfg()
 	var res: Array[Dictionary] = []
 	if c.is_empty():
 		return res
-	for a in m.eventos.relaciones_actores():
+	for a in _m.eventos.relaciones_actores():
 		var r := regla(String(a["id"]))
 		if r.is_empty():
 			continue
@@ -53,6 +60,9 @@ func consecuencias() -> Array[Dictionary]:
 			delta = float(r["hostil"])
 			texto = String(r["texto_hostil"])
 		res.append({"id": String(a["id"]), "nombre": String(a["nombre"]), "relacion": rel, "estado": est, "ind": String(r["ind"]), "delta": delta, "texto": texto})
+	_cache = res.duplicate(true)
+	_clave_cache = clave
+	_hay_cache = true
 	return res
 
 
@@ -66,6 +76,7 @@ func estado_de(id: String) -> String:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: aplica la ayuda o el estorbo de cada institución aliada u hostil, con su causa en los motivos.
-	for x in consecuencias():
+	consecuencias()  # llena la caché si cambiaron las decisiones; se recorre sin copiarla
+	for x in _cache:
 		if float(x["delta"]) != 0.0:
 			m.fx.sumar_ind(String(x["ind"]), float(x["delta"]), String(x["texto"]))
