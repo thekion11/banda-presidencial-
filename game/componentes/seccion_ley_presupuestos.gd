@@ -2,7 +2,12 @@ class_name SeccionLeyPresupuestos
 extends RefCounted
 ## Ley de Presupuestos anual en la pestaña «Fondos» del panel Gabinete (docs/DISENO_SISTEMAS_V3.md §G, paso V3-02; autorizado por el usuario el
 ## 4-dic-2026). Muestra el plazo del Art. 67 CPR y, mientras está abierto, las 3 orientaciones con su efecto en la unidad fiscal ilustrativa.
-## Solo lee y llama a motor.mod.ley_presupuestos (ventana(), opciones(), presentar()).
+## Con V3-26 y V3-27 el proyecto se ingresa con un modo de reparto (recomendaciones, automático o manual) y se debate semana a semana
+## (motor.mod.debate_lp): partidas con «+» y «−», la demanda de la semana con Ceder o Mantener y «Pedir la votación».
+## Solo lee y llama a motor.mod.ley_presupuestos y motor.mod.debate_lp.
+
+static var _elegida := "neutro"  # orientación marcada antes de ingresar el proyecto (solo interfaz)
+const MODOS := [["recomendado", "Ingresar con las recomendaciones"], ["automatico", "Ingresar con relleno automático"], ["manual", "Ingresar y repartir a mano"]]
 
 
 static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> Control:
@@ -22,24 +27,45 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 		var nombre := String(leyes["ley_presupuestos"]["orientaciones"][String(r["orientacion"])]["nombre"])
 		col.add_child(Tema.etiqueta("Orientación %s. %s" % [nombre.to_lower(), "Despachada por el Congreso." if bool(r["aprobada"]) else "El Congreso no la despachó: rige el proyecto del Ejecutivo, con costo de capital."], 12, Tema.ORO))
 		return FilasUI.tarjeta(col, Tema.PANEL, Color(0, 0, 0, 0))
-	col.add_child(Tema.etiqueta("Elige la orientación del gasto del próximo año. Quedan %d semanas de plazo; si el Congreso la rechaza rige igual, pero cuesta capital." % int(v["semanas_restantes"]), 11, Tema.TEXTO_SUAVE))
+	if not motor.mod.debate_lp.actual().is_empty():
+		SeccionDebatePresupuestos.llenar(col, motor, avisar, al_cambio, int(v["semanas_restantes"]))
+		return FilasUI.tarjeta(col, Tema.PANEL, Tema.ORO)
+	col.add_child(Tema.etiqueta("Elige la orientación del gasto del próximo año y cómo repartirlo por partidas. Quedan %d semanas de plazo; si el Congreso la rechaza rige igual, pero cuesta capital." % int(v["semanas_restantes"]), 11, Tema.TEXTO_SUAVE))
 	for o: Dictionary in lp.opciones():
 		var fis := 0.0
 		for ef in o["efectos"]:
 			if String(ef["ind"]) == "fiscal":
 				fis += float(ef["delta"])
 		var detalle := "%s\n%s · aprobación probable %s" % [String(o["texto"]), UnidadFiscal.texto(leyes, fis) if fis != 0.0 else "sin cambio fiscal", Tema.pct(minf(float(o["prob_senado"]), float(o["prob_camara"])) * 100.0)]
-		var b := Tema.boton("%s\n%s" % [String(o["nombre"]), detalle], Tema.PANEL.lightened(0.08), Tema.TEXTO, 12, 72)
+		var b := Tema.boton("%s%s\n%s" % ["» " if String(o["id"]) == _elegida else "", String(o["nombre"]), detalle], Tema.PANEL.lightened(0.2 if String(o["id"]) == _elegida else 0.08), Tema.TEXTO, 12, 72)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.name = "Orientacion_" + String(o["id"])
 		var id := String(o["id"])
 		b.pressed.connect(func() -> void:
-			var r := lp.presentar(id)
-			if not bool(r.get("ok", false)):
-				avisar.call(Razones.texto(r))
-				return
-			avisar.call("Ley de Presupuestos %d: %s." % [int(r["anio"]) + 1, "despachada" if bool(r["aprobada"]) else "rechazada, rige la del Ejecutivo con costo de capital"])
+			_elegida = id
 			al_cambio.call())
 		col.add_child(b)
+	for md in MODOS:
+		var bm := Tema.boton(String(md[1]), Tema.PANEL.lightened(0.12), Tema.ORO, 13, 48)
+		bm.name = "Modo_" + String(md[0])
+		var modo := String(md[0])
+		bm.pressed.connect(func() -> void:
+			var r := motor.mod.debate_lp.decidir("abrir", _elegida, modo)
+			if bool(r.get("ok", false)):
+				_elegida = "neutro"
+			avisar.call(Razones.texto(r) if not bool(r.get("ok", false)) else "Proyecto ingresado al Congreso: empieza el debate presupuestario.")
+			al_cambio.call())
+		col.add_child(bm)
+	var bd := Tema.boton("Presentar sin debate (votación inmediata)", Tema.PANEL.lightened(0.04), Tema.TEXTO_SUAVE, 12, 48)
+	bd.name = "SinDebate"
+	bd.pressed.connect(func() -> void:
+		var r := lp.presentar(_elegida)
+		if not bool(r.get("ok", false)):
+			avisar.call(Razones.texto(r))
+			return
+		_elegida = "neutro"
+		avisar.call("Ley de Presupuestos %d: %s." % [int(r["anio"]) + 1, "despachada" if bool(r["aprobada"]) else "rechazada, rige la del Ejecutivo con costo de capital"])
+		al_cambio.call())
+	col.add_child(bd)
 	col.add_child(FilasUI.nota(UnidadFiscal.rotulo(leyes).capitalize()))
 	return FilasUI.tarjeta(col, Tema.PANEL, Tema.ORO)

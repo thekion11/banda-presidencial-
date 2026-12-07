@@ -1,5 +1,23 @@
 # Decisiones de los agentes
 
+## 7-dic-2026 — Ley de Presupuestos: reparto por partidas y debate en el Congreso (V3-26 y V3-27, rama `feat/ley-presupuestos`)
+
+Autorización del usuario (4-dic-2026, `docs/DISENO_SISTEMAS_V3.md` §G «Meta posterior», CLAUDE.md §2): «por ahora 3 como meta para salida que sea por temas y ministerios, y que se pueda tomar las recomendaciones o simplemente relleno automático o manual, esa parte puede ser como todo un debate que haga vivo el juego». Cambios en `data/` bajo las condiciones de CLAUDE.md §CG.
+
+| Ruta | Antes | Después | Por qué |
+|---|---|---|---|
+| `leyes.json › ley_presupuestos › debate` | — | 6 partidas (salud, educación, seguridad y justicia, vivienda y desarrollo social, obras y transporte, resto del Estado) con sus ministerios, base (suma 100) y efectos por punto sobre la base; reparto automático por orientación; recomendación (bono 2 si el ministro del área tiene afinidad ≥ 0,6); paso 2 y mínimo 4; apoyo entre −0,10 y +0,15; 3 demandas (ministro, oposición, comisión mixta) con ceder/mantener y titular de prensa | V3-26 y V3-27. Cifras ilustrativas. |
+
+Decisiones de implementación (`sim/debate_presupuestos.gd`, `motor.mod.debate_lp`):
+- El proyecto se ingresa en el plazo con orientación y modo (`abrir`); se ajusta con `mover` (de una partida a otra, de a `paso`), y cada semana llega una demanda determinista (`Huella.fnv32` de semilla, ciclo, año y semana) que se responde con `ceder` o `mantener`. Todo son entradas «ext» del módulo `lpd`; el estado vive en `estado.extra["lpd"]` (se lee con valor por defecto, la clave solo se crea al ingresar).
+- El apoyo ganado entra como recargo negativo de `MotorLegal.votar` (votos extra en cada cámara). La votación se pide a mano o llega sola en la última semana del plazo (`amanecer`). `MotorLeyPresupuestos.presentar` se separó en `presentar` (registra) y `aplicar` (sin registro), que usa también el debate. Con un debate abierto, presentar sin debate se rechaza (`lp_en_debate`).
+- El reparto rige aunque el Congreso no despache (Art. 67 CPR): cada punto sobre o bajo la base aplica los efectos de su partida.
+- «Lealtad en juego» de los ministros se modela con la cohesión del gobierno (no se tocó el gabinete). La oposición condiciona votos con el apoyo; no se reutilizó `motor_oposicion` para no mezclar estados.
+- Interfaz sin pantalla nueva: la tarjeta de Gabinete › Fondos marca la orientación, ofrece los 3 modos y «Presentar sin debate»; con debate abierto muestra partidas con «−»/«+», la demanda con su titular, la probabilidad de despacho y «Pedir la votación» (`game/componentes/seccion_debate_presupuestos.gd`), con nota al pie de cifras ilustrativas.
+- Gancho V3-10: el retiro anual de empresas entrará en `MotorLeyPresupuestos.aplicar` como otra subdecisión; hoy `retiros` y `ajustes` siguen rechazándose si no van vacíos.
+- Huellas: sin cambios (las partidas que no abren el debate no tocan el estado nuevo); las pruebas de oro pasan con las mismas constantes.
+- Prueba que lo cubre: `tests/test_debate_presupuestos.gd` (modos que suman 100, rechazos sin cambios, mover hasta el mínimo, una respuesta por semana, apoyo, votación pedida y automática, efecto del reparto en la aprobación, replay idéntico e interfaz); `tests/test_ley_presupuestos.gd` ajustado al toque que ahora marca la orientación.
+
 ## 5-dic-2026 — Fila del panel Nación a 48 px y cierre del zoom 8x en la lista (lista de bots #41 y #9)
 
 - Qué cambió: los botones de la fila Chile / Continente / Redes / Campaña / Mundo del panel Nación pasan de 44 a 48 px de alto, con la constante `PanelNacionCompleto.ALTO_FILA` (sin número suelto en el código). Con letra grande la altura mínima sigue siendo la de la zona táctil (44 px, CLAUDE.md §5). Se marcan `[x]` en `docs/LISTA_BOTS.md` los ítems #9 (el zoom a 8x ya estaba en el código, issue #103 / #129, cubierto por `tests/test_zoom_maximo_8x.gd`) y #41.

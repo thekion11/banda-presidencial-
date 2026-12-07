@@ -52,3 +52,5 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [ ] V3-14 Negociar, modernizar y ratificar acuerdos.
 
 ## Bloque 3 — Resto de Sistemas v3 (V3-15 a V3-28), en el orden de `docs/PENDIENTES_USUARIO.md`.
+- [x] V3-26 Reparto de la Ley de Presupuestos por temas y ministerios (recomendaciones, relleno automático o manual).
+- [x] V3-27 Debate presupuestario vivo (ministros, oposición, comisión mixta, prensa; votación con el apoyo ganado).
