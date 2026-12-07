@@ -132,3 +132,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #106 Asistencia de presentes rotulada como supuesto (7-dic-2026)
 - Bajo el hemiciclo del Congreso, una línea: «Asistencia a las votaciones: 90 % de presentes (supuesto ilustrativo).», leída de `data/leyes.json › congreso › asistencia_presentes` (solo lectura; `game/pantallas/paneles_dia.gd`).
+
+## #174 La alternativa del Corrector siempre a la vista (7-dic-2026)
+- `Razones.texto` agrega la `alternativa` de cualquier rechazo que la traiga (antes solo con `fiscal_insuficiente`), sin repetirla. En el panel de presupuesto, si el motor no trae alternativa se muestra una salida genérica. `sim/motor_presupuesto.gd` no cambia.

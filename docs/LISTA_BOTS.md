@@ -26,7 +26,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] #4 / #71 / #72 Bloquear la cola de eventos mientras el tutorial (y la ayuda del primer día de gobierno) está abierto.
 - [x] #77 Objetivos del tutorial sin `_nav` repetido.
 - [x] #106 Mostrar en la UI que `asistencia_presentes` es un supuesto ilustrativo.
-- [ ] #174 Mostrar siempre la alternativa que devuelve `motor_presupuesto.gd`.
+- [x] #174 Mostrar siempre la alternativa que devuelve `motor_presupuesto.gd`.
 - [ ] #92 Separar «Promulgación» y «Tribunal Constitucional» en el paso 3 del camino de la ley.
 - [ ] #1 / #13 Botón «Transporte» fijo para abrir el mapa del Metro.
 - [ ] #6 / #121 Acceso directo al mapa del continente.

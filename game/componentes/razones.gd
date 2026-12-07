@@ -151,4 +151,7 @@ static func texto(r: Dictionary) -> String:
 		t = "Esta carta cuesta %d %s. %s" % [int(r["costo"]), "movimiento" if int(r["costo"]) == 1 else "movimientos", t]
 	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
 		t = "%s %s" % [String(r["mensaje"]), String(r.get("alternativa", t))]
+	var alt := String(r.get("alternativa", ""))  # la salida del Corrector se muestra siempre (#174), sin repetirla
+	if alt != "" and not t.contains(alt):
+		t = "%s %s" % [t, alt]
 	return t
