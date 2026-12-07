@@ -1,9 +1,9 @@
 extends SceneTree
-## Issue #114 (docs/MEJORAS_PRUEBA_03DIC.md ítems 275–277): pruebas de regresión de los tres primeros bugs de la prueba del 03-dic-2026.
+## Issue #114 (docs/MEJORAS_PRUEBA_03DIC.md ítems 275–277): pruebas de regresión de los bugs de la prueba del 03-dic-2026.
 ##  275 / bug 262: aprobar una propuesta con otra región seleccionada mantiene la región de la propuesta.
 ##  276 / bug 263: con el tutorial activo, la cola de eventos no se muestra hasta cerrarlo.
 ##  277 / bug 264: un partido propio (y un independiente) parte con 0 escaños propios.
-## Además, ítem 273: una variante con costo 0 no divide por cero.
+## Además, ítem 273: una variante con costo 0 no divide por cero; ítems 271 (propuestas por región en la ficha) y 272 (doble toque en un evento).
 
 var _fallos := 0
 
@@ -91,6 +91,24 @@ func _correr() -> void:
 		await _cuadros(3)
 		_check(dia._cola_eventos.is_empty(), "al cerrar el tutorial sale el evento")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
+	# --- 271: «propuesta nueva» en la ficha regional según la región de cada propuesta
+	var mr := Partida.crear(d, 3033, partido)
+	mr.estado.propuestas_abiertas.clear()
+	mr.estado.propuestas_abiertas.append("prop_tren_valparaiso")
+	_check(PanelesDia._propuestas_texto(mr, "valparaiso").contains("1 propuesta nueva"), "271: Valparaíso muestra su propuesta abierta")
+	_check(PanelesDia._propuestas_texto(mr, "metropolitana") == "", "271: la RM no cuenta una propuesta de Valparaíso")
+	# --- 272: dos toques rápidos en «Continuar» de un evento avanzan la cola una sola vez
+	var llamadas := [0]
+	var ov := OverlaysDia.evento({"id": "ev_regresion", "titulo": "Prueba", "descripcion": "Prueba", "hora": "09:00", "votacion": null, "efectos": []}, func() -> void: llamadas[0] += 1, d["leyes"]["congreso"]["nombres"])
+	root.add_child(ov)
+	await _cuadros(2)
+	var botones := ov.find_children("*", "Button", true, false).filter(func(b: Node) -> bool: return (b as Button).text == "Continuar")
+	_check(botones.size() == 1, "272: el evento tiene un botón Continuar")
+	if botones.size() == 1:
+		(botones[0] as Button).pressed.emit()
+		(botones[0] as Button).pressed.emit()
+		_check(llamadas[0] == 1, "272: el doble toque llama una sola vez a al_continuar (%d)" % llamadas[0])
+	await _cuadros(2)
 	if _fallos == 0:
 		print("REGRESIÓN 03-DIC OK")
 	quit(1 if _fallos > 0 else 0)

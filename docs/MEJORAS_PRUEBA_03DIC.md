@@ -317,36 +317,36 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 
 ## 14. Bugs encontrados en el código
 
-262. [V] **Región equivocada al aprobar propuestas** (`game/pantallas/pantalla_dia.gd::_aprobar` + `sim/motor_cartas.gd::aprobar_propuesta`): `_region` seleccionada pisa `prop.region` → Metro en otra región.
-263. [V] **Eventos encima del tutorial** (`game/pantallas/pantalla_dia.gd::_ready`): `_siguiente_evento()` se llama antes de crear el `Tutorial`.
-264. [V] **Partido nuevo con 6–22 senadores** (`data/ideologia.json › escanos`, `sim/generador_partido.gd::escanos_para`): poco realista.
-265. [V] **Umbral presidencial en 52 %** (`data/leyes.json › hemiciclo.umbral_victoria_presidencial`): difiere de la regla de mayoría absoluta.
-266. [V] **Respaldo de guardado sin comprobar** (`game/componentes/guardado_partida.gd::escribir`): `copy_absolute` sin revisar.
-267. [V] El camino de la ley marca como «hecho» el paso 0 aunque `i == 0` todavía no se vota (`overlays_dia.gd::_camino`, `hecho := k < i or (k == i and i == 0)`): revisar que sea intencional.
-268. [V] `mapa_decor.gd::_process` ignora «Reducir movimiento» (redibuja a ~20 FPS).
-269. [V] Al cambiar de semana con un panel abierto, `_abrir_panel(_panel_actual)` reconstruye el panel antes de los eventos: puede mostrar datos de la semana nueva tras un evento que los cambia. Verificar el orden [S].
-270. [V] El botón Mundo desaparece en campaña (`panel_nacion_completo.gd`): perder acceso al mapa exterior durante 8 semanas.
-271. [S] `paneles_dia.gd` muestra «1 propuesta nueva» solo si la región es «metropolitana», aunque `prop_tren_valparaiso` es de Valparaíso [V]: debería filtrar por la región de la propuesta.
-272. [S] Posibles condiciones de carrera al cerrar overlays con dos toques rápidos (doble llamada a `_siguiente_evento`).
-273. [S] Revisar la división por cero en `aprobar_propuesta` si `variante["costo_musd"]` = 0 (hoy no ocurre con los datos, pero falta la guarda).
-274. [S] `MotorObras.iniciar`: el id usa `obras_en_curso.size() + obras_terminadas.size()`; si se cancelan obras, se pueden repetir ids. Verificar.
+262. [V] **Región equivocada al aprobar propuestas** (`game/pantallas/pantalla_dia.gd::_aprobar` + `sim/motor_cartas.gd::aprobar_propuesta`): `_region` seleccionada pisa `prop.region` → Metro en otra región. — **YA RESUELTO (`MotorCartas.aprobar_propuesta` usa `prop.region`)**
+263. [V] **Eventos encima del tutorial** (`game/pantallas/pantalla_dia.gd::_ready`): `_siguiente_evento()` se llama antes de crear el `Tutorial`. — **YA RESUELTO (`_siguiente_evento` espera con `Tutorial.abierto`)**
+264. [V] **Partido nuevo con 6–22 senadores** (`data/ideologia.json › escanos`, `sim/generador_partido.gd::escanos_para`): poco realista. — **HECHO (0b44320): el motor ya daba 0 con `escanos_fijos`; faltaba la proyección de la pantalla de fundación**
+265. [V] **Umbral presidencial en 52 %** (`data/leyes.json › hemiciclo.umbral_victoria_presidencial`): difiere de la regla de mayoría absoluta. — **YA RESUELTO (rotulado en `PantallaEleccion.nota_umbral`, issue #104)**
+266. [V] **Respaldo de guardado sin comprobar** (`game/componentes/guardado_partida.gd::escribir`): `copy_absolute` sin revisar. — **YA RESUELTO (`GuardadoPartida._respaldar` revisa copy y rename)**
+267. [V] El camino de la ley marca como «hecho» el paso 0 aunque `i == 0` todavía no se vota (`overlays_dia.gd::_camino`, `hecho := k < i or (k == i and i == 0)`): revisar que sea intencional. — **DESCARTADO: intencional; `_camino(…, 0, …)` solo se dibuja cuando la cámara de origen ya aprobó**
+268. [V] `mapa_decor.gd::_process` ignora «Reducir movimiento» (redibuja a ~20 FPS). — **YA RESUELTO (`mapa_decor.gd::_process` vuelve si `Movimiento.intenso()` es falso)**
+269. [V] Al cambiar de semana con un panel abierto, `_abrir_panel(_panel_actual)` reconstruye el panel antes de los eventos: puede mostrar datos de la semana nueva tras un evento que los cambia. Verificar el orden [S]. — **DESCARTADO: el panel se rehace con el estado de la semana nueva; las decisiones de evento solo cambian indicadores, que `_refrescar` repinta**
+270. [V] El botón Mundo desaparece en campaña (`panel_nacion_completo.gd`): perder acceso al mapa exterior durante 8 semanas. — **YA RESUELTO (Mundo visible en campaña, issue #100)**
+271. [S] `paneles_dia.gd` muestra «1 propuesta nueva» solo si la región es «metropolitana», aunque `prop_tren_valparaiso` es de Valparaíso [V]: debería filtrar por la región de la propuesta. — **HECHO (97ccc74)**
+272. [S] Posibles condiciones de carrera al cerrar overlays con dos toques rápidos (doble llamada a `_siguiente_evento`). — **HECHO (84f485c)**
+273. [S] Revisar la división por cero en `aprobar_propuesta` si `variante["costo_musd"]` = 0 (hoy no ocurre con los datos, pero falta la guarda). — **YA RESUELTO (guarda `costo_musd <= 0`)**
+274. [S] `MotorObras.iniciar`: el id usa `obras_en_curso.size() + obras_terminadas.size()`; si se cancelan obras, se pueden repetir ids. Verificar. — **DESCARTADO: las obras no se cancelan; las terminadas pasan a `obras_terminadas`, así la suma solo crece y el id no se repite**
 
 ## 15. Herramientas y tests
 
-275. [S] Test: aprobar una propuesta con otra región seleccionada mantiene la región de la propuesta (bug 262).
-276. [S] Test: con el tutorial activo, la cola de eventos no se muestra (bug 263).
-277. [S] Test: un partido «propio» parte con 0 escaños.
-278. [S] Test de datos: cada propuesta de `data/propuestas.json` tiene `region`.
-279. [S] Test que valide los feriados contra una tabla de `data/`.
-280. [S] Agregar los tests nuevos a `tools/run_all_tests.sh`.
-281. [S] Validador de que ningún `_process` corra con `Movimiento` apagado (grep en `tools/check_limits.py`).
-282. [S] Captura automática de las pantallas nuevas en `tests/captura.gd` (regla de oro del proyecto).
-283. [S] Test de rendimiento: 208 semanas simuladas en menos de X segundos (ya existen bots: `docs/INFORME_BOTS.md`).
-284. [S] Script que liste las cartas sin fuente en `fuentes.json`.
-285. [S] Integración continua (CI) que corra `validate_data.py` y `validar_textos.py` antes de exportar el APK.
-286. [S] Informe de cobertura de pantallas (`docs/COBERTURA_GAME.md`) actualizado de forma automática.
-287. [S] Semilla fija para reproducir partidas reportadas por los probadores (`registro_prueba.jsonl` [V]).
-288. [S] Botón «Enviar informe» en la pausa que exporte el registro de prueba.
+275. [S] Test: aprobar una propuesta con otra región seleccionada mantiene la región de la propuesta (bug 262). — **YA RESUELTO (`tests/test_regresion_03dic.gd`)**
+276. [S] Test: con el tutorial activo, la cola de eventos no se muestra (bug 263). — **YA RESUELTO (`tests/test_regresion_03dic.gd`)**
+277. [S] Test: un partido «propio» parte con 0 escaños. — **YA RESUELTO (`tests/test_regresion_03dic.gd`)**
+278. [S] Test de datos: cada propuesta de `data/propuestas.json` tiene `region`. — **YA RESUELTO (`tools/validate_data.py::validar_propuestas` exige región válida)**
+279. [S] Test que valide los feriados contra una tabla de `data/`. — **DESCARTADO: los feriados viven en `game/componentes/feriados.gd` y ya tienen `tests/test_feriados_mapa.gd`; moverlos a `data/` cambia la huella**
+280. [S] Agregar los tests nuevos a `tools/run_all_tests.sh`. — **YA RESUELTO (`run_all_tests.sh` corre todo `tests/test_*.gd`); pruebas nuevas de 271 y 272 en `tests/test_regresion_03dic.gd` (05e395c)**
+281. [S] Validador de que ningún `_process` corra con `Movimiento` apagado (grep en `tools/check_limits.py`). — **DESCARTADO: lo cubre `tests/test_segundo_plano.gd` y `test_movimiento.gd` en ejecución; un grep estático daría falsos positivos**
+282. [S] Captura automática de las pantallas nuevas en `tests/captura.gd` (regla de oro del proyecto). — **DESCARTADO: sin pantallas nuevas en este PR**
+283. [S] Test de rendimiento: 208 semanas simuladas en menos de X segundos (ya existen bots: `docs/INFORME_BOTS.md`). — **YA RESUELTO (`tests/test_rendimiento.gd` y bots)**
+284. [S] Script que liste las cartas sin fuente en `fuentes.json`. — **DESCARTADO: `validate_data.py` ya exige fuente válida en cada carta**
+285. [S] Integración continua (CI) que corra `validate_data.py` y `validar_textos.py` antes de exportar el APK. — **YA RESUELTO (`.github/workflows/ci.yml` corre ambos validadores)**
+286. [S] Informe de cobertura de pantallas (`docs/COBERTURA_GAME.md`) actualizado de forma automática. — **DESCARTADO: fuera de alcance de un PR de bugs**
+287. [S] Semilla fija para reproducir partidas reportadas por los probadores (`registro_prueba.jsonl` [V]). — **DESCARTADO: fuera de alcance (requiere diseño de la pantalla de pausa)**
+288. [S] Botón «Enviar informe» en la pausa que exporte el registro de prueba. — **DESCARTADO: fuera de alcance (pantalla/flujo nuevo)**
 
 ## 16. Presentación para el Fondo Audiovisual
 

@@ -166,9 +166,20 @@ static func pintar_region(_r: Dictionary, motor: MotorTurno, datos: Dictionary, 
 	_r["rg_nombre"].text = nombre
 	_r["rg_valor"].text = Tema.pct(v)
 	_r["rg_valor"].add_theme_color_override("font_color", Tema.color_aprobacion(v + 12.0))
-	_r["rg_sub"].text = "%d %s en curso%s" % [n_obras, "obra" if n_obras == 1 else "obras", " · 1 propuesta nueva" if est.propuestas_abiertas.size() > 0 and _region == "metropolitana" else ""]
+	_r["rg_sub"].text = "%d %s en curso%s" % [n_obras, "obra" if n_obras == 1 else "obras", _propuestas_texto(motor, _region)]
 	var alc := AlcaldiasTexto.linea(motor, _region)  # issue #111: alcaldías visibles en la ficha regional
 	if alc != "":
 		_r["rg_sub"].text += "\n" + alc
 	Movimiento.barra(_r["rg_barra"], v)  # la barra se desliza hasta la aprobación de la región elegida
 	_r["rg_barra"].add_theme_stylebox_override("fill", Tema.caja(Tema.color_aprobacion(v + 12.0), 4))
+
+
+static func _propuestas_texto(motor: MotorTurno, region: String) -> String:
+	## Ítem 271 (prueba 03-dic): cuenta las propuestas abiertas de la región elegida según su propia «region», no solo en la metropolitana.
+	var n := 0
+	for pid in motor.estado.propuestas_abiertas:
+		if String(motor.catalogo_propuestas.get(pid, {}).get("region", "")) == region:
+			n += 1
+	if n == 0:
+		return ""
+	return " · %d %s" % [n, "propuesta nueva" if n == 1 else "propuestas nuevas"]
