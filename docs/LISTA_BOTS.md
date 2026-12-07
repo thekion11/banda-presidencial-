@@ -52,3 +52,4 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [ ] V3-14 Negociar, modernizar y ratificar acuerdos.
 
 ## Bloque 3 — Resto de Sistemas v3 (V3-15 a V3-28), en el orden de `docs/PENDIENTES_USUARIO.md`.
+- [x] V3-24 (B) Investigación de tecnologías: `sim/motor_tecnologias.gd`, catálogo en `leyes.json › tecnologias`, entrada `ext` (módulo «tec»); sección «Ciencia e innovación» en la pestaña Fondos. Falta V3-25 completo (2º cupo con el nodo de C).

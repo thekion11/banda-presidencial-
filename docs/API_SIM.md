@@ -468,6 +468,20 @@
 - `impulsar(pid: String) -> Dictionary` — Gasta movimientos para impulsar un proyecto SECTRA; devuelve {ok, razon}.
 - `avanzar() -> void` — Cierre de turno: los proyectos cuyo trámite vence esta semana pasan a la etapa siguiente.
 
+## `MotorTecnologias` (`sim/motor_tecnologias.gd`)
+
+- `definicion(id: String) -> Dictionary` — Tecnología del catálogo por id, o {} si no existe.
+- `cupos() -> int` — Programas que pueden investigarse a la vez.
+- `activos() -> Dictionary` — {id: semanas avanzadas} de los programas en curso.
+- `completas() -> Array` — Ids de las tecnologías ya completadas.
+- `estado_de(id: String) -> String` — «completa», «activa», «disponible» o «bloqueada» (le falta un requisito).
+- `semanas_restantes(id: String) -> int` — Semanas que le faltan a un programa activo (o su duración total si no ha empezado).
+- `verificar_inicio(id: String) -> Dictionary` — ¿Se puede iniciar este programa ahora? {ok} o {ok:false, razon}.
+- `iniciar(id: String) -> Dictionary` — Inicia un programa de investigación. {ok} o {ok:false, razon} sin cambiar nada.
+- `cancelar(id: String) -> Dictionary` — Cancela un programa en curso: lo gastado no se devuelve. {ok} o {ok:false, razon}.
+- `amanecer() -> void` — Paso semanal en gobierno: cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo tec.
+
 ## `MotorTrucos` (`sim/motor_trucos.gd`)
 
 - `con_trucos() -> bool` — ¿Se usó algún truco en esta partida? (No se puede quitar.)

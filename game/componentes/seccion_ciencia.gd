@@ -1,0 +1,51 @@
+class_name SeccionCiencia
+extends RefCounted
+## Investigación de tecnologías en la pestaña «Fondos» del panel Gabinete (docs/DISENO_SISTEMAS_V3.md §B, V3-24; autorizado por el dueño el
+## 4-dic-2026). Lista por rama con el estado de cada programa, semanas y costo semanal; iniciar o cancelar. Solo lee y llama a motor.mod.tecnologias.
+
+
+static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> Control:
+	var mt := motor.mod.tecnologias
+	var cfg: Dictionary = motor.catalogo_leyes.get("tecnologias", {})
+	var col := FilasUI.col(6)
+	col.name = "SeccionCiencia"
+	col.add_child(Tema.etiqueta("Ciencia e innovación", 15, Tema.TEXTO, true))
+	col.add_child(Tema.etiqueta("Financia programas de investigación: al terminar desbloquean cartas y empujan la economía. %d a la vez; cancelar no devuelve lo gastado." % mt.cupos(), 11, Tema.TEXTO_SUAVE))
+	var ramas: Dictionary = cfg["ramas"]
+	for rama in ramas:
+		col.add_child(Tema.etiqueta(String(ramas[rama]).to_upper(), 10, Tema.ORO, true))
+		for t: Dictionary in cfg["catalogo"]:
+			if String(t["rama"]) == String(rama):
+				col.add_child(_fila(motor, t, avisar, al_cambio))
+	col.add_child(FilasUI.nota("Programas, plazos y costos ilustrativos."))
+	return FilasUI.tarjeta(col, Tema.PANEL, Color(0, 0, 0, 0))
+
+
+static func _fila(motor: MotorTurno, t: Dictionary, avisar: Callable, al_cambio: Callable) -> Control:
+	var mt := motor.mod.tecnologias
+	var id := String(t["id"])
+	var est := mt.estado_de(id)
+	var costo := "≈ US$%d M" % roundi(UnidadFiscal.a_musd(motor.catalogo_leyes, float(t["costo_fiscal_semanal"])))
+	var linea := ""
+	match est:
+		"completa":
+			linea = "Completada"
+		"activa":
+			linea = "En curso · faltan %s · tocar para cancelar" % Tema.cuantos(mt.semanas_restantes(id), "semana", "semanas")
+		"bloqueada":
+			linea = "Requiere otra tecnología primero"
+		_:
+			linea = "%s · %s por semana" % [Tema.cuantos(int(t["semanas"]), "semana", "semanas"), costo]
+	var b := Tema.boton("%s\n%s" % [String(t["nombre"]), linea], Tema.PANEL.lightened(0.08) if est == "disponible" or est == "activa" else Tema.PANEL, Tema.TEXTO if est != "bloqueada" else Tema.TEXTO_SUAVE, 12, 52)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.name = "Tec_" + id
+	b.set_meta("tec", id)
+	b.disabled = est == "completa" or est == "bloqueada"
+	b.pressed.connect(func() -> void:
+		var r := mt.cancelar(id) if mt.estado_de(id) == "activa" else mt.iniciar(id)
+		if not bool(r.get("ok", false)):
+			avisar.call(Razones.texto(r))
+			return
+		Feedback.sonar("decision")
+		al_cambio.call())
+	return b
