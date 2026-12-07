@@ -7,7 +7,7 @@ Si 'jsonschema' está instalado, además valida contra data/schemas/*.schema.jso
 from datetime import date, timedelta
 import json, math, os, re, sys
 from pathlib import Path
-import validar_empresas, validar_mundo
+import validar_empresas, validar_mundo, validar_eventos_pr07
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_GAME = Path(__file__).resolve().parents[1] / "game" / "arte" / "cartas"
@@ -194,8 +194,6 @@ def validar_eventos(eventos: list, ids_fuentes: set, tipos: set, dias_mandato: i
     por_id = {e["id"]: e for e in eventos}
     for e in eventos:  # decisiones: opciones, riesgos, efectos a futuro, cadenas y memoria
         ctx = f"evento {e['id']}"
-        if e["tipo"] == "cadena" and "opciones" not in e:
-            raise ValueError(f"{ctx}: un evento en cadena debe tener opciones")
         for i, o in enumerate(e.get("opciones", [])):
             validar_efectos(o["efectos"], f"{ctx} opción {i}")
             if "riesgo" in o:
@@ -210,6 +208,7 @@ def validar_eventos(eventos: list, ids_fuentes: set, tipos: set, dias_mandato: i
                 dest = por_id.get(o["cadena"]["evento"])
                 if dest is None or dest["tipo"] != "cadena":
                     raise ValueError(f"{ctx} opción {i}: la cadena apunta a un evento inexistente o que no es de tipo cadena")
+        validar_eventos_pr07.validar(e, por_id, ctx)  # cuenta regresiva y ventana de oportunidad (PR-07)
         rq = e.get("requiere")
         if rq and "decision" in rq:
             origen = por_id.get(rq["decision"]["evento"])
