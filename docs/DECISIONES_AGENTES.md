@@ -137,3 +137,11 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 - Estado: `estado.extra["habilidad"] = {nodos, hitos: {ciclo: n}}`, creado solo al comprar o al alcanzar un hito (los hitos se anotan para que sobrevivan al cierre del gobierno). Entradas «ext» módulo `habilidad` (`comprar` con `a` = id; `olvidar`, solo fuera del gobierno). Se usó «ext» y no una entrada `habilidad` nueva para no subir la versión del guardado.
 - Cifras ilustrativas en `data/leyes.json › puntos_habilidad` (insertadas a mano; esqueleto regenerado). Razones nuevas `hab_*` con texto en `razones.gd`.
 - Huellas: cambian (datos nuevos y el hito anotado en partidas largas); se regeneraron el ORO de `test_prueba_oro_completa` y `tests/oro/huellas.json`. Las de 4 semanas y 30 días no cambiaron. Prueba: `tests/test_puntos_habilidad.gd`. Pendiente: V3-22 (UI) y la conexión con personaje (tope compartido del 15 %).
+
+## V3-22 Puntos de habilidad, interfaz (7-dic-2026)
+- Diseño: `docs/DISENO_SISTEMAS_V3.md` §C, UI (cita del dueño del 4-dic-2026: «puntso de habilidades»). Sin pantallas nuevas.
+- `game/componentes/seccion_habilidades.gd`: árbol por ramas (Negociación, Comunicación, Gestión, Hacienda) con un botón por nodo (64 px), puntos para gastar y ganados, razón del rechazo con `Razones.texto`, «Olvidar habilidades» y nota `FilasUI.nota` de efectos ilustrativos.
+- `pantalla_fin.gd`: la sección se puede usar fuera del gobierno (comprar y olvidar). Como el periodo recién cerrado entra a `estado.carrera` recién al continuar, sus puntos se suman al empezar el siguiente; la sección lo dice.
+- `panel_pausa.gd`: botón «Tus habilidades» (solo si `main.gd` pasa el motor) que abre una capa de solo lectura con «Atrás» (también Esc/Atrás vía meta `atras`) que vuelve a la pausa. `tests/test_pausa_escritorio.gd` ahora espera cinco opciones.
+- Sin `Tema.CELESTE` (no existe en esta base). Prueba: `tests/test_habilidades_ui.gd`.
+- V3-23 (evolución del personaje) queda pendiente: requiere `sim/motor_personaje.gd`, que vive en otra rama.

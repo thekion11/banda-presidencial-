@@ -398,7 +398,7 @@ func _abrir_pausa(dia: PantallaDia) -> void:
 			mostrar_menu(),
 		func() -> void:
 			guardar()
-			get_tree().quit()))
+			get_tree().quit(), dia.motor))
 
 
 func _confirmar_atras(aviso: String) -> bool:

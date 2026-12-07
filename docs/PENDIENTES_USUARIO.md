@@ -186,7 +186,7 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [ ] V3-19 (A) Estilo de liderazgo: reacciones de ministros, prensa y Congreso; entrada `personaje`.
 - [ ] V3-20 (A) Paso «Tu personaje» en la afiliación y ficha en pausa.
 - [x] V3-21 (C) `sim/motor_habilidades.gd` (`motor.mod.habilidad`): puntos por legado y por hitos; árbol de 4 ramas × 4 niveles + nodo «Ciencia» (gancho del 2º cupo de B); entradas «ext» módulo `habilidad` (comprar, olvidar). UI (V3-22) pendiente.
-- [ ] V3-22 (C) Gastar puntos en `pantalla_fin` y vista en pausa.
+- [x] V3-22 (C) Gastar puntos en `pantalla_fin` y vista en pausa (`game/componentes/seccion_habilidades.gd`, `tests/test_habilidades_ui.gd`).
 - [ ] V3-23 (A+C) Evolución del personaje en la carrera (experiencia, nodos de personaje, cambio de estilo, maduración de rasgos).
 - [ ] V3-24 (B) `data/tecnologias.json` + `motor_tecnologias.gd`; entrada `tec`.
 - [ ] V3-25 (B) Pestaña «Ciencia» en `panel_gestion`; 2º cupo con el nodo de C.
