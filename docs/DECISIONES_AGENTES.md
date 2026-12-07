@@ -126,3 +126,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #4 / #71 / #72 La cola de eventos espera al tutorial (7-dic-2026)
 - `Tutorial.abierto(capa)` dice si hay un tutorial o la ayuda del primer día de gobierno en la capa; `PantallaDia._siguiente_evento` no saca eventos mientras tanto (antes `retomar_decisiones` podía abrir uno encima). `_cerrar` libera el nodo antes de emitir `cerrado`, para que la cola siga al cerrarlo. Sin cambios en `data/`.
+
+## #77 El tutorial resalta el botón exacto (7-dic-2026)
+- Los botones de `Barras.nav` llevan nombre `Nav_<pestaña>` y `Barras.boton_nav(nav, id)` los busca (si no está, devuelve la barra). Los objetivos del tutorial y de la ayuda de gobierno apuntan a Gabinete, Mapa o Congreso según el texto del paso, en vez de repetir `_nav`. Sin cambios en `data/`.

@@ -74,14 +74,14 @@ func _ready() -> void:
 	if Tutorial.debe_mostrar() and motor.estado.etapa == "campana" and motor.estado.turno_actual == 1:
 		var tut := Tutorial.new()
 		tut.leyes = motor.catalogo_leyes
-		tut.objetivos = [_mano, _r["pa"], _btn_deleg, _nav, _nav, _btn_jugar]
+		tut.objetivos = [_mano, _r["pa"], _btn_deleg, Barras.boton_nav(_nav, "gabinete"), Barras.boton_nav(_nav, "mapa"), _btn_jugar]  # cada paso, su botón (#77)
 		_capa.add_child(tut); tut.cerrado.connect(_siguiente_evento)  # los eventos esperan al tutorial (prueba 03-dic, punto 3)
 	elif Tutorial.debe_mostrar("ayuda_gobierno") and motor.estado.etapa == "gobierno" and motor.estado.turno_actual == 1 and motor.estado.ciclo == 1:
 		var ayuda := Tutorial.new()  # primer día de gobierno: delegar, agenda legislativa y ahorro (una sola vez)
 		ayuda.pasos = Tutorial.PASOS_GOBIERNO
 		ayuda.clave = "ayuda_gobierno"
 		ayuda.leyes = motor.catalogo_leyes
-		ayuda.objetivos = [_btn_deleg, _nav, _r["pa"], _nav, _nav]
+		ayuda.objetivos = [_btn_deleg, Barras.boton_nav(_nav, "congreso"), _r["pa"], Barras.boton_nav(_nav, "mapa"), Barras.boton_nav(_nav, "congreso")]
 		_capa.add_child(ayuda); ayuda.cerrado.connect(_siguiente_evento)
 	else:
 		_siguiente_evento()
