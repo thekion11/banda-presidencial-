@@ -156,3 +156,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## Pendiente rápida 6: «N propuestas nuevas» según la región (7-dic-2026)
 - La tarjeta de la región (`PanelesDia.pintar_region`) cuenta las `propuestas_abiertas` cuya `region` en `data/propuestas.json` es la elegida (antes decía «1 propuesta nueva» solo en la RM, aunque la propuesta fuera de Valparaíso). Prueba: `tests/test_propuesta_region.gd`. Sin cambios en `data/`.
+
+## Pendientes rápidas que ya estaban hechas (7-dic-2026)
+- Comprobado en el código y marcado HECHO en `docs/PENDIENTES_RAPIDAS.md`: 2 (fila Nación a 48 px, #41), 3 (Mundo también en campaña, #100), 4 (`MapaDecor` respeta «Reducir movimiento»), 5 (respaldo con `push_warning`), 9 (callbacks de Transporte/Obra, #15), 10 (botón Transporte, #1/#13), 13 (asistencia como supuesto, #106), 19 (botón exacto del tutorial, #77), 20 (`Feedback.vibrar` en `mano_ui.gd`), 21 (pausa: «Continuar» primero y más alto), 26 (confeti en `pantalla_eleccion.gd`), 27 (caché estática de `vecinos.json` y `sudamerica.json`) y 28 (`Barras.fecha_texto` en la cabecera). Sin cambios de código.
