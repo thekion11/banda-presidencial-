@@ -135,6 +135,24 @@
 - `amanecer_gobierno() -> void` — Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
 
+## `MotorAcuerdos` (`sim/motor_acuerdos.gd`)
+
+- `acuerdo(id: String) -> Dictionary` — Ficha del catálogo ({id, nombre, tipo, socios, vigor, peso, real, vigente, rotulo, fuente}) o {} si no existe.
+- `vigente(id: String) -> bool` — ¿Está vigente? Los reales desde el inicio, los demás si se ratificaron en esta partida.
+- `capitulos_de(id: String) -> Array` — Capítulos modernizados de un acuerdo en esta partida.
+- `negociacion() -> Dictionary` — Negociación en curso ({id, cap, fin, bono}) o {} si no hay.
+- `relacion_socios(id: String) -> float` — Relación media de Chile con los socios del acuerdo.
+- `prob_exito(id: String, bono: float = 0.0) -> float` — Probabilidad de que la negociación resulte: sube con la relación media de los socios.
+- `lista() -> Array[Dictionary]` — Catálogo con su situación: [{…ficha, esta_vigente, capitulos, negociando}].
+- `verificar(accion: String, id: String, cap: String = "", sin_costo_pa: bool = false) -> Dictionary` — ¿Se puede negociar (accion «negociar») o modernizar (accion «modernizar», con capítulo) ahora? {ok, costo, costo_capital} o {ok:false, razon}.
+- `negociar(id: String) -> Dictionary` — Empieza a negociar un acuerdo nuevo. {ok, fin} o {ok:false, razon} sin cambiar nada.
+- `modernizar(id: String, cap: String) -> Dictionary` — Empieza a negociar un capítulo nuevo de un acuerdo vigente. {ok, fin} o {ok:false, razon} sin cambiar nada.
+- `propuesta() -> Dictionary` — Propuesta de un país abierta ahora (P07-08): {inicio, id, iso, vence} o {} si no hay.
+- `responder(aceptar: bool) -> Dictionary` — Acepta (empieza la negociación sin costo de movimientos y con bono de éxito) o rechaza (baja la relación) la propuesta abierta.
+- `efecto_semanal() -> Dictionary` — Empuje semanal a la economía de los acuerdos nuevos y capítulos modernizados: {inversion, crecimiento}, con tope.
+- `amanecer() -> void` — Cierra la negociación que vence (resultado y ratificación) y aplica el empuje semanal a la economía.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo acuerdos.
+
 ## `MotorAgenda` (`sim/motor_agenda.gd`)
 
 - `urgencia(id: String) -> Dictionary` — Definición de una urgencia (simple, suma, inmediata); {} si no existe.

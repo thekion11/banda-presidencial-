@@ -14,7 +14,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] P07-06 Internos: «Empujar una promesa» y canje de carta por la de la promesa.
 - [x] P07-07 Aprobación ligada al partido, al sector político y al personaje (peso del personaje 0 hasta V3-15).
 - [x] P07-10 Modernizar el Estado (reforma por etapas, ligada a instituciones).
-- [ ] P07-08 Países que proponen acuerdos económicos (después de V3-13).
+- [x] P07-08 Países que proponen acuerdos económicos (después de V3-13).
 - [x] P07-09 Empresas del Estado: modelo de gestión al aprobar y «Estado empresario» — **se hace dentro de V3-03..V3-10** (Bloque 2), no aparte.
 - [x] P07-11 Pantalla de empresas del Estado: ver todas, **Potenciar, Expandir y Modernizar** — dentro de V3-05..V3-08 (Bloque 2), adelantados al inicio del Bloque 2. Avance: V3-05 hecho (ver todas y ficha de solo lectura); Potenciar, Expandir y Modernizar hechos en la ficha (V3-06..V3-08).
 
@@ -48,7 +48,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [ ] V3-10 Retiro anual dentro de la Ley de Presupuestos.
 - [x] V3-11 `motor_subsidios.gd` + `data/subsidios.json`.
 - [x] V3-12 «Gasto permanente» en `panel_presupuesto`.
-- [ ] V3-13 Acuerdos y TLC reales + inventados rotulados.
-- [ ] V3-14 Negociar, modernizar y ratificar acuerdos.
+- [x] V3-13 Acuerdos y TLC reales + inventados rotulados.
+- [x] V3-14 Negociar, modernizar y ratificar acuerdos.
 
 ## Bloque 3 — Resto de Sistemas v3 (V3-15 a V3-28), en el orden de `docs/PENDIENTES_USUARIO.md`.

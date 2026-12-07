@@ -3486,6 +3486,34 @@
     "musd_por_punto": 330,
     "rotulo": "cifra ilustrativa"
   },
+  "acuerdos": {
+    "nota": "V3-13, V3-14 y P07-08 (dueño, 4-dic-2026: «reales más inventados y poder mejorar los que existen»; 7-dic-2026: países que proponen acuerdos). Catálogo en data/acuerdos.json. Negociar un acuerdo nuevo o modernizar un capítulo de uno vigente cuesta movimientos y capital y dura semanas; al terminar, éxito con probabilidad exito_base + exito_por_relacion × (relación media de los socios − relacion_neutral), entre exito_min y exito_max; si resulta, el Congreso lo ratifica con el quórum de tipo_ley. Cada semana, los acuerdos nuevos y los capítulos modernizados empujan inversión y crecimiento (peso del acuerdo × efecto_semanal; un capítulo cuenta peso × peso_capitulo), con tope_semanal por indicador. Cada propuestas.cada_semanas semanas un país (al azar, ponderado por la relación) propone un acuerdo inventado: aceptarlo empieza la negociación sin costo de movimientos y con bono de éxito; rechazarlo baja la relación. Cifras ILUSTRATIVAS.",
+    "costo_movimientos": 2,
+    "costo_capital": 4.0,
+    "semanas_negociacion": 12,
+    "semanas_modernizacion": 6,
+    "tipo_ley": "ley_simple",
+    "exito_base": 0.55,
+    "exito_por_relacion": 0.01,
+    "relacion_neutral": 50,
+    "exito_min": 0.15,
+    "exito_max": 0.9,
+    "peso_capitulo": 0.25,
+    "capitulos": [
+      {"id": "digital", "nombre": "Comercio digital"},
+      {"id": "genero", "nombre": "Comercio y género"},
+      {"id": "ambiente", "nombre": "Medio ambiente"},
+      {"id": "servicios", "nombre": "Servicios"},
+      {"id": "inversion", "nombre": "Inversión"}
+    ],
+    "efecto_semanal": {"inversion": 0.02, "crecimiento": 0.004},
+    "tope_semanal": {"inversion": 0.06, "crecimiento": 0.012},
+    "relacion_ratificado": 4.0,
+    "relacion_fracaso": -2.0,
+    "capital_rechazo_congreso": -2.0,
+    "texto_motivo": "acuerdos comerciales",
+    "propuestas": {"cada_semanas": 10, "plazo_semanas": 3, "bono_exito": 0.15, "relacion_aceptar": 2.0, "relacion_rechazar": -3.0}
+  },
   "ley_presupuestos": {
     "nota": "Sistemas v3 (G), autorizado por el usuario el 4-dic-2026 («3) autorizo»; orientaciones: «por ahora 3»). Art. 67 CPR: el proyecto ingresa a más tardar el 30 de septiembre y el Congreso tiene 60 días para despacharlo; si no lo despacha, rige el proyecto del Ejecutivo. Aquí: en el plazo eliges una de 3 orientaciones y se vota como ley simple; si el Congreso la rechaza rige igual tu proyecto, con costo de capital (sátira de la regla). La meta de balance del año siguiente castiga gastar de más. Efectos ilustrativos.",
     "fuente": "fuentes.json#cpr_chile_2026",
