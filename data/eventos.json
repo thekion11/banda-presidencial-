@@ -9656,5 +9656,500 @@
    }
   ],
   "familia": "politica"
+ },
+ {
+  "id": "evt_ext_derrame",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.03,
+  "titulo": "Derrame de petróleo frente a la costa",
+  "descripcion": "Un buque pierde combustible cerca de una bahía con caletas de pescadores.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Contener con la Armada y cobrar a la naviera",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -2
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ]
+   },
+   {
+    "texto": "Fondo de emergencia para las caletas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Esperar el informe de la autoridad marítima",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ],
+  "plazo": {
+   "semanas": 3,
+   "evento": "evt_cad_marea_negra",
+   "resuelven": [
+    0,
+    1
+   ]
+  },
+  "familia": "externo"
+ },
+ {
+  "id": "evt_cad_marea_negra",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "La marea negra llega a las caletas",
+  "descripcion": "Nadie contuvo el derrame a tiempo y el petróleo cubre playas y botes.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Zona de catástrofe y bono a los pescadores",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "texto": "Demandar a la naviera en tribunales",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.4,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      }
+     ]
+    }
+   }
+  ],
+  "familia": "cadena"
+ },
+ {
+  "id": "evt_ext_puente_caido",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.03,
+  "titulo": "Un puente clave queda inhabilitado",
+  "descripcion": "Una crecida daña un puente de la ruta principal y varios pueblos quedan con un solo acceso.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Puente provisorio del Ejército en dos semanas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Desvío y transbordador provisorio",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "texto": "Licitar un puente nuevo, sin apuro",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ],
+  "plazo": {
+   "semanas": 4,
+   "evento": "evt_cad_pueblos_aislados",
+   "resuelven": [
+    0
+   ]
+  },
+  "familia": "externo"
+ },
+ {
+  "id": "evt_cad_pueblos_aislados",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Pueblos aislados por el puente caído",
+  "descripcion": "El desvío no alcanzó: faltan alimentos y los alcaldes acusan abandono.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Puente aéreo con alimentos y medicinas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Visitar la zona y pedir paciencia",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5
+     }
+    ],
+    "riesgo": {
+     "prob": 0.35,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1.5
+      }
+     ]
+    }
+   }
+  ],
+  "familia": "cadena"
+ },
+ {
+  "id": "evt_ext_gripe_aviar",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.03,
+  "titulo": "Brote de influenza aviar en planteles",
+  "descripcion": "El servicio agrícola confirma el virus en granjas del centro del país.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Sacrificio sanitario con compensación",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_precio_huevos",
+     "semanas": 4
+    }
+   },
+   {
+    "texto": "Cuarentena parcial de los planteles",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -0.5
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_precio_huevos",
+     "semanas": 3
+    }
+   }
+  ],
+  "familia": "externo"
+ },
+ {
+  "id": "evt_cad_precio_huevos",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Sube el precio de los huevos",
+  "descripcion": "La oferta cayó tras el brote y el precio del huevo se dispara en ferias y supermercados.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Importar con arancel cero por tres meses",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_bioseguridad",
+     "semanas": 5
+    }
+   },
+   {
+    "texto": "Dejar que el mercado se ajuste",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1.5
+     },
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ],
+    "cadena": {
+     "evento": "evt_cad_bioseguridad",
+     "semanas": 5
+    }
+   }
+  ],
+  "familia": "cadena"
+ },
+ {
+  "id": "evt_cad_bioseguridad",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Balance sanitario del brote",
+  "descripcion": "Controlado el virus, el sector pide reglas para que no se repita.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Proyecto de bioseguridad avícola",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ],
+    "diferido": {
+     "semanas": 12,
+     "texto": "Las nuevas reglas de bioseguridad evitan otro brote.",
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": 1
+      }
+     ]
+    }
+   },
+   {
+    "texto": "Dar el caso por cerrado",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 1
+     }
+    ]
+   }
+  ],
+  "familia": "cadena"
+ },
+ {
+  "id": "evt_ext_alza_litio",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.03,
+  "titulo": "El precio del litio se dispara",
+  "descripcion": "La demanda de baterías empuja el precio del litio a niveles altos. Las cartas de energía rinden más mientras dure.",
+  "votacion": null,
+  "efectos_base": [
+   {
+    "ind": "fiscal",
+    "delta": 1
+   }
+  ],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "ventana": {
+   "semanas": 6,
+   "categoria": "energia",
+   "factor": 1.3
+  },
+  "familia": "externo"
+ },
+ {
+  "id": "evt_ext_credito_multilateral",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.03,
+  "titulo": "Un banco multilateral ofrece crédito para obras",
+  "descripcion": "Hay fondos baratos disponibles por pocas semanas para obras públicas.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Tomar el crédito ahora",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     },
+     {
+      "ind": "fiscal",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Declinar y cuidar la deuda",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     }
+    ]
+   }
+  ],
+  "ventana": {
+   "semanas": 5,
+   "categoria": "obras",
+   "factor": 1.4,
+   "opcion": 0
+  },
+  "familia": "externo"
+ },
+ {
+  "id": "evt_ext_gremio_vivienda",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.03,
+  "titulo": "La construcción ofrece acelerar viviendas",
+  "descripcion": "Con obras paradas, el gremio ofrece cuadrillas y precios bajos por unas semanas.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Firmar el acuerdo con el gremio",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     },
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -0.5
+     }
+    ]
+   },
+   {
+    "texto": "No comprometer al Estado",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": 0.5
+     }
+    ]
+   }
+  ],
+  "ventana": {
+   "semanas": 6,
+   "categoria": "vivienda",
+   "factor": 1.3,
+   "opcion": 0
+  },
+  "familia": "externo"
  }
 ]
