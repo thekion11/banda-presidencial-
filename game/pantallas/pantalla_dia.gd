@@ -52,12 +52,7 @@ func _ready() -> void:
 	(_r["ev_cab"] as Control).gui_input.connect(func(ev: InputEvent) -> void:  # el evento del día, completo
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and String(_r["ev_cab"].text) != "":
 			_avisar("%s · %s. %s" % [String(_r["ev_hora"].text).replace("• ", ""), _r["ev_titulo"].text, _r["ev_sub"].text]))
-	var pastilla := (_r["pa"] as Control).get_parent().get_parent() as Control  # tocar el rayo explica qué es
-	pastilla.mouse_filter = Control.MOUSE_FILTER_STOP
-	pastilla.tooltip_text = ManoUI.AYUDA_MOVIMIENTOS
-	pastilla.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-			_avisar(ManoUI.AYUDA_MOVIMIENTOS))
+	Barras.conectar_ayudas(_r, _avisar)  # tocar el rayo explica los movimientos; tocar «Fiscal», la credibilidad fiscal (ítem 172)
 	_raiz = raiz
 	_nav = Barras.nav(_abrir_panel, false, "", Callable(), "Coalición" if motor.estado.etapa == "oposicion" else "Gabinete")
 	raiz.add_child(_nav)
@@ -229,7 +224,7 @@ func _jugar() -> void:
 	elif r.get("proyecto") != null:
 		msg = "Proyecto ingresado al Congreso."
 	elif r["corrector"].get("aplica", false):
-		msg = "Versión viable aplicada (%d %%)." % roundi(float(r["corrector"]["ratio"]) * 100.0)
+		msg = "Versión viable aplicada (%s)." % Tema.pct_frac(float(r["corrector"]["ratio"]))
 	var cambios := Barras.resumen_cambios(antes, motor.estado.indicadores)  # consecuencia visible de la carta
 	_avisar((msg if cambios == "" else msg + " " + cambios) + Barras.sufijo_carta(r))
 	var color := Tema.mal() if bool(r.get("salio_mal", false)) or bool(r.get("escandalo", false)) else Tema.bien()
