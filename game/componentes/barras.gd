@@ -370,7 +370,7 @@ static func texto_decision(r: Dictionary, antes: Dictionary, despues: Dictionary
 	elif bool(r.get("salio_mal", false)):
 		t += " Salió mal."
 	if int(r.get("futuro", 0)) > 0:
-		t += " Habrá consecuencias en unas %d semanas." % int(r["futuro"])
+		t += " Habrá consecuencias en %s." % ("una semana" if int(r["futuro"]) == 1 else "unas %d semanas" % int(r["futuro"]))
 	if not r.get("renuncia", {}).is_empty():
 		t += " Renunció %s; asume %s." % [r["renuncia"]["ministro"], r["renuncia"]["nuevo"]]
 	return t
@@ -378,7 +378,7 @@ static func texto_decision(r: Dictionary, antes: Dictionary, despues: Dictionary
 
 static func sufijo_carta(r: Dictionary) -> String:
 	## Texto que se suma al aviso de una carta con riesgo o efecto a futuro.
-	return (" Salió mal." if bool(r.get("salio_mal", false)) else "") + (" Habrá consecuencias en unas %d semanas." % int(r["futuro"]) if int(r.get("futuro", 0)) > 0 else "")
+	return (" Salió mal." if bool(r.get("salio_mal", false)) else "") + (" Habrá consecuencias en %s." % ("una semana" if int(r["futuro"]) == 1 else "unas %d semanas" % int(r["futuro"])) if int(r.get("futuro", 0)) > 0 else "")
 
 
 static func texto_consecuencia(ev: Dictionary) -> String:
