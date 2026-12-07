@@ -7,6 +7,13 @@ signal otra_vez
 signal continuar  # la carrera sigue: oposición o campaña de reelección (carrera política)
 signal reintentar  # solo tras una derrota electoral: nueva partida directa
 
+## Ítem 189 (MEJORAS_PRUEBA_03DIC): Art. 25 CPR, mandato de 4 años sin reelección para el periodo siguiente
+## (fuentes.json#cpr_leychile_2026). Si el jugador aprobó la reforma de reelección del juego, se dice que es ficción.
+static func nota_mandato(con_reforma: bool) -> String:
+	var base := "En Chile el mandato dura 4 años y no hay reelección inmediata (Art. 25 CPR)"
+	return base + ("; en esta partida tu reforma la habilitó." if con_reforma else ".")
+
+
 var motor: MotorTurno
 var datos: Dictionary = {}
 
@@ -96,6 +103,7 @@ func _ready() -> void:
 			detalle = "Tu aprobación cayó a %s y el gobierno no resistió la crisis política en la semana %d." % [Tema.pct(est.ind("aprobacion")), est.turno_actual]
 		_:
 			detalle = "Completaste los 4 años con %s %% de aprobación." % Tema.dec(float(r.get("aprobacion", 0.0)))
+			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
 	if motor.mandato.sucesion() != "":
 		var su := Tema.etiqueta("Sucesión: " + motor.mandato.sucesion(), 12, Tema.ORO)
