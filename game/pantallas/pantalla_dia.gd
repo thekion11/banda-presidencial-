@@ -96,7 +96,7 @@ func _refrescar() -> void:
 	var cri := Barras.crisis(est, datos["leyes"]["dinamica"])  # la cuenta regresiva reemplaza la fecha, en coral
 	if not cri.is_empty():
 		_r["fecha"].text = String(cri["corto"])
-	_r["fecha"].add_theme_color_override("font_color", Tema.mal() if not cri.is_empty() else Tema.TEXTO_SUAVE)
+	_r["fecha"].add_theme_color_override("font_color", Tema.mal() if not cri.is_empty() else Tema.TEXTO_SUAVE); Barras.distintivos(_nav, motor)
 	var pa_txt := ManoUI.texto_pastilla(est, int(motor.movimientos.ahorro_movimientos()["tope_efectivo"]))
 	Movimiento.movimientos((_r["pa"] as Control).get_parent().get_parent(), _btn_jugar, est.pa_actual, _r["pa"].text != "" and _r["pa"].text != pa_txt)
 	_r["pa"].text = pa_txt
@@ -357,7 +357,7 @@ func _poner_nav(nacion: bool, activo: String = "mapa") -> void:
 	_raiz.remove_child(_nav)  # se saca antes de poner la nueva: con las dos a la vez el mapa se encogía un cuadro y repintaba su capa base
 	_nav.queue_free()
 	_raiz.add_child(nuevo); _raiz.move_child(nuevo, i)
-	_nav = nuevo
+	_nav = nuevo; Barras.distintivos(_nav, motor)  # pendiente rápida 23
 
 
 const ANCHO_LECTURA := 1000.0  # ancho máximo de los paneles de lectura en el formato horizontal

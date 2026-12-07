@@ -1,0 +1,73 @@
+class_name PanelAcuerdos
+extends RefCounted
+## Acuerdos comerciales (V3-13, V3-14, P07-08): sección «Acuerdos» del panel del mundo. Propuesta abierta de un país (aceptar o rechazar),
+## negociación en curso, acuerdos vigentes (con capítulos para modernizar) y acuerdos por negociar. Solo presentación: decide MotorAcuerdos.
+
+
+static func texto_resultado(r: Dictionary, que: String) -> String:
+	if not bool(r.get("ok", false)):
+		return Razones.texto(r)
+	if que == "rechazar":
+		return "Rechazaste la propuesta: la relación con ese país baja un poco."
+	return "Negociación abierta: termina la semana %d y después la ratifica el Congreso." % int(r["fin"]) if r.has("fin") else "Propuesta aceptada: empieza la negociación."
+
+
+static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> void:
+	var ac := motor.mod.acuerdos
+	var cfg: Dictionary = motor.catalogo_leyes["acuerdos"]
+	var gob := motor.estado.etapa == "gobierno"
+	col.add_child(Tema.etiqueta("Negociar o modernizar cuesta %s y %s de capital. Los acuerdos nuevos y los capítulos modernizados empujan la inversión y el crecimiento." % [Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))], 12, Tema.TEXTO_SUAVE, false, 600))
+	var pr := ac.propuesta()
+	if not pr.is_empty():
+		var a := ac.acuerdo(String(pr["id"]))
+		var cuerpo := FilasUI.col(6)
+		cuerpo.add_child(Tema.etiqueta("Propuesta de %s" % String(motor.mod.mundo.pais(String(pr["iso"])).get("nombre", "")), 14, Tema.ORO, true))
+		cuerpo.add_child(Tema.etiqueta("%s (acuerdo inventado) · %d %% de éxito si aceptas" % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(pr["id"]), float(cfg["propuestas"]["bono_exito"])))], 12, Tema.TEXTO, false, 600))
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 6)
+		for par in [[true, "Aceptar"], [false, "Rechazar"]]:
+			var b := Tema.boton(String(par[1]), Tema.ORO if par[0] else Tema.PANEL, Tema.TINTA if par[0] else Tema.TEXTO, 12, 44)
+			b.name = "Propuesta" + String(par[1])
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.pressed.connect(func() -> void: avisar.call(texto_resultado(ac.responder(bool(par[0])), "aceptar" if par[0] else "rechazar")))
+			fila.add_child(b)
+		cuerpo.add_child(fila)
+		col.add_child(FilasUI.tarjeta(cuerpo))
+	var neg := ac.negociacion()
+	if not neg.is_empty():
+		col.add_child(Tema.etiqueta("En negociación: %s%s · termina la semana %d" % [String(ac.acuerdo(String(neg["id"]))["nombre"]), "" if String(neg["cap"]) == "" else " (capítulo %s)" % String(neg["cap"]), int(neg["fin"])], 12, Tema.ORO, false, 600))
+	col.add_child(FilasUI.titulo("Vigentes"))
+	var por_negociar: Array[Dictionary] = []
+	for a in ac.lista():
+		if not bool(a["esta_vigente"]):
+			por_negociar.append(a)
+			continue
+		var cuerpo := FilasUI.col(4)
+		cuerpo.add_child(Tema.etiqueta(String(a["nombre"]), 13, Tema.TEXTO, true, 600))
+		cuerpo.add_child(Tema.etiqueta("%s · %s" % [String(a["tipo"]), ("vigente desde %d" % int(a["vigor"])) if bool(a["real"]) else "ratificado en tu gobierno (acuerdo inventado)"], 11, Tema.TEXTO_SUAVE, false, 600))
+		if gob:
+			var chips := HFlowContainer.new()
+			chips.add_theme_constant_override("h_separation", 6)
+			chips.add_theme_constant_override("v_separation", 6)
+			for c in cfg["capitulos"]:
+				var hecho: bool = (a["capitulos"] as Array).has(String(c["id"]))
+				var b := Tema.boton(String(c["nombre"]), Tema.bien() if hecho else Color("#0F3150"), Tema.TINTA if hecho else Tema.TEXTO, 11, 44)
+				b.set_meta("capitulo", "%s:%s" % [String(a["id"]), String(c["id"])])
+				b.disabled = hecho or not bool(ac.verificar("modernizar", String(a["id"]), String(c["id"]))["ok"])
+				b.pressed.connect(func() -> void: avisar.call(texto_resultado(ac.modernizar(String(a["id"]), String(c["id"])), "modernizar")))
+				chips.add_child(b)
+			cuerpo.add_child(chips)
+		col.add_child(FilasUI.tarjeta(cuerpo))
+	col.add_child(FilasUI.titulo("Por negociar"))
+	for a in por_negociar:
+		var b := Tema.boton("%s · %d %% de éxito\n%s (acuerdo inventado)" % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(a["id"]))), String(a["tipo"])], Color("#0F3150"), Tema.TEXTO, 12, 64)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.set_meta("acuerdo", String(a["id"]))
+		b.disabled = not gob or not bool(ac.verificar("negociar", String(a["id"]))["ok"])
+		b.pressed.connect(func() -> void: avisar.call(texto_resultado(ac.negociar(String(a["id"])), "negociar")))
+		col.add_child(b)
+	if gob and not por_negociar.is_empty():
+		var v := ac.verificar("negociar", String(por_negociar[0]["id"]))
+		if not bool(v["ok"]):
+			col.add_child(Tema.etiqueta(Razones.texto(v), 11, Tema.TEXTO_SUAVE, false, 600))
+	col.add_child(FilasUI.nota("Acuerdos vigentes: lista oficial de SUBREI (corte 7-dic-2026). Los rotulados «acuerdo inventado» no existen. El efecto en la economía es ilustrativo."))

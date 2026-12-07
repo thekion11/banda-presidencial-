@@ -68,6 +68,9 @@ func _ready() -> void:
 	var alc := AlcaldiasTexto.linea(motor, region_id)
 	if alc != "":
 		col.add_child(Tema.etiqueta(alc, 12, Tema.TEXTO_SUAVE))
+	var nombres := AlcaldiasTexto.alcaldes(region_id)  # lista de bots #8: alcaldes ilustrativos (fix/rapidas-2)
+	if nombres != "":
+		col.add_child(Tema.etiqueta(nombres, 12, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta("La región queda elegida: tu próxima carta regional se dirige aquí.", 11, Tema.ORO))
 	if al_nacion.is_valid():
 		var nac := Tema.boton("Ver todo el país", Color("#0F3150"), Tema.TEXTO, 13, 48)

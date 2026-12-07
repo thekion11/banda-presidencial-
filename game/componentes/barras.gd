@@ -435,3 +435,7 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		if not is_equal_approx(previo, nuevo):  # el chip destella: verde si subió, coral si bajó (en «Rival», subir es malo)
 			Movimiento.destello(l.get_parent().get_parent(), Tema.bien() if (nuevo > previo) != (ind == "rival") else Tema.mal())
 		l.add_theme_color_override("font_color", Tema.bien() if (k == "aprobacion" and est.ind(ind) >= 50.0) else Tema.TEXTO)
+
+
+static func distintivos(nav: Control, motor: MotorTurno) -> void:
+	DistintivosNav.pintar(nav, motor)  # pendiente rápida 23; vive aparte por el límite de 450 líneas

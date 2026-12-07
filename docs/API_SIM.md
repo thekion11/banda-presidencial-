@@ -15,6 +15,20 @@
 - `static clave_archivos(base: String = "res://data/") -> String` — SHA-256 nativo (milisegundos) de los archivos de los que sale `cargar_todo`: identifica una versión exacta de los datos.
 - `static huella_rapida(d: Dictionary, cache: String = "user://huella_datos.json", base: String = "res://data/") -> String` — Igual que `huella(d)` para datos recién cargados, pero la primera vez la guarda junto a la clave de los archivos: los arranques
 
+## `DebatePresupuestos` (`sim/debate_presupuestos.gd`)
+
+- `registro(anio: int) -> Dictionary` — Debate de ese año ({orientacion, modo, reparto, apoyo, semana_ini, resp, votada}) o {} si no se abrió.
+- `abierto(anio: int) -> bool` — true si el proyecto de ese año está en debate (ingresado y aún sin votar).
+- `actual() -> Dictionary` — Debate abierto de la ventana en curso, o {}.
+- `reparto_de(modo: String, orientacion: String) -> Dictionary` — Reparto inicial (partida -> % del gasto, suma 100) de un modo: «automatico» sigue la orientación; «recomendado» parte de la base y suma
+- `demanda(anio: int, semana: int) -> Dictionary` — Demanda del debate de esa semana: {id, partida, nombre, texto, titular, ceder, mantener}.
+- `demanda_pendiente() -> Dictionary` — Demanda de esta semana aún sin responder, o {}.
+- `prob_aprobacion() -> float` — Probabilidad de despacho (la cámara más difícil) con el apoyo ganado hasta ahora (para la interfaz).
+- `verificar(accion: String, a: String, b: String) -> Dictionary` — ¿Se puede hacer ahora? {ok} o {ok:false, razon}. Acciones: abrir (a = orientación, b = modo), mover (de b hacia a), ceder, mantener, votar.
+- `decidir(accion: String, a: String = "", b: String = "") -> Dictionary` — Ejecuta una acción del debate y la registra («ext», módulo «lpd»). {ok, ...} o {ok:false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo lpd.
+- `amanecer() -> void` — Si el plazo llega a su última semana (o ya cerró) con el debate abierto, el Congreso vota solo.
+
 ## `DirectorEventos` (`sim/director_eventos.gd`)
 
 - `exportar_memoria() -> Dictionary` — Historial incremental tal como está (para la instantánea): reconstruirlo desde `eventos_ocurridos` no da lo mismo cuando las semanas de la campaña y del gobierno se mezclan.
@@ -24,6 +38,25 @@
 - `es_menor(evt: Dictionary) -> bool` — Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
 - `elegir_evento(grupo: Dictionary) -> Dictionary` — Elige el evento aleatorio de la semana (o {} si no ocurre ninguno) respetando descansos, estaciones y el ritmo de decisiones del año.
 - `registrar(evt: Dictionary, ahora: int) -> void` — Llamado por aplicar_evento: deja constancia de que el evento ocurrió esta semana.
+
+## `EmpresasPropiedad` (`sim/empresas_propiedad.gd`)
+
+- `cfg() -> Dictionary` — Cifras de propiedad ({} si leyes.json no las trae).
+- `modelo_de(id: String) -> String` — Modelo de gestión elegido para la empresa ("" si conserva el de partida).
+- `resultado_modelo(id: String) -> float` — Fracción de |resultado base| que el modelo suma al año (0 sin modelo).
+- `vigentes(base: Array) -> Array` — Catálogo real sin las cerradas ni las vendidas del todo (las vendidas en parte quedan como «parcial» con su parte) más las creadas.
+- `flujo_perdido_anual(base: Array) -> float` — Resultado base anual de las empresas reales vendidas o cerradas que ya no llega a la caja (en la caja de partida sí estaba).
+- `n_creadas() -> int` — Empresas creadas en la partida (también las ya vendidas o cerradas).
+- `costo_crear(modelo: String) -> float` — Caja fiscal que cuesta crear una empresa con ese modelo (el socio privado de la mixta pone parte).
+- `venta(e: Dictionary, b: String) -> float` — Ingreso único por privatizar («parcial» o «total») la parte que hoy tiene el Estado: múltiplo × resultado de hoy, con piso.
+- `indemnizacion(e: Dictionary) -> float` — Costo fiscal de cerrar la empresa (indemnizaciones por su dotación).
+- `verificar(accion: String, a: String, b: String) -> Dictionary` — crear (a = sector, b = modelo), privatizar (a = id, b = parcial|total), cerrar (a = id) o modelo (a = id, b = modelo).
+- `aplicar(accion: String, a: String, b: String) -> String` — Aplica una acción ya verificada (la registra MotorEmpresas). Devuelve el texto para el jugador.
+- `periodo() -> void` — Cada periodo: aprobación de cada modelo y, en el Estado empresario, posibles críticas por competir con privados (azar sembrado).
+- `verificar_retiros(retiros: Variant) -> Dictionary` — ¿Sirve este reparto de retiros {id: porcentaje} para la Ley de Presupuestos? Solo empresas vigentes de control total y
+- `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos (sim/motor_ley_presupuestos.gd): fija el retiro de utilidades {id: porcentaje} del
+- `retiro_anual() -> void` — V3-10 autónomo: en la última semana del plazo de la Ley de Presupuestos, si esa ley no fijó los retiros del año, el directorio
+- `retiro_fijado(anio: int) -> String` — Quién fijó los retiros de ese año: "ley", "directorio" o "" si nadie todavía.
 
 ## `Encuestas` (`sim/encuestas.gd`)
 
@@ -113,8 +146,26 @@
 
 ## `ModulosExtra` (`sim/modulos_extra.gd`)
 
-- `amanecer_gobierno() -> void` — Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), después del piso y de la luna de miel.
+- `amanecer_gobierno() -> void` — Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
+
+## `MotorAcuerdos` (`sim/motor_acuerdos.gd`)
+
+- `acuerdo(id: String) -> Dictionary` — Ficha del catálogo ({id, nombre, tipo, socios, vigor, peso, real, vigente, rotulo, fuente}) o {} si no existe.
+- `vigente(id: String) -> bool` — ¿Está vigente? Los reales desde el inicio, los demás si se ratificaron en esta partida.
+- `capitulos_de(id: String) -> Array` — Capítulos modernizados de un acuerdo en esta partida.
+- `negociacion() -> Dictionary` — Negociación en curso ({id, cap, fin, bono}) o {} si no hay.
+- `relacion_socios(id: String) -> float` — Relación media de Chile con los socios del acuerdo.
+- `prob_exito(id: String, bono: float = 0.0) -> float` — Probabilidad de que la negociación resulte: sube con la relación media de los socios.
+- `lista() -> Array[Dictionary]` — Catálogo con su situación: [{…ficha, esta_vigente, capitulos, negociando}].
+- `verificar(accion: String, id: String, cap: String = "", sin_costo_pa: bool = false) -> Dictionary` — ¿Se puede negociar (accion «negociar») o modernizar (accion «modernizar», con capítulo) ahora? {ok, costo, costo_capital} o {ok:false, razon}.
+- `negociar(id: String) -> Dictionary` — Empieza a negociar un acuerdo nuevo. {ok, fin} o {ok:false, razon} sin cambiar nada.
+- `modernizar(id: String, cap: String) -> Dictionary` — Empieza a negociar un capítulo nuevo de un acuerdo vigente. {ok, fin} o {ok:false, razon} sin cambiar nada.
+- `propuesta() -> Dictionary` — Propuesta de un país abierta ahora (P07-08): {inicio, id, iso, vence} o {} si no hay.
+- `responder(aceptar: bool) -> Dictionary` — Acepta (empieza la negociación sin costo de movimientos y con bono de éxito) o rechaza (baja la relación) la propuesta abierta.
+- `efecto_semanal() -> Dictionary` — Empuje semanal a la economía de los acuerdos nuevos y capítulos modernizados: {inversion, crecimiento}, con tope.
+- `amanecer() -> void` — Cierra la negociación que vence (resultado y ratificación) y aplica el empuje semanal a la economía.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo acuerdos.
 
 ## `MotorAgenda` (`sim/motor_agenda.gd`)
 
@@ -253,12 +304,21 @@
 
 ## `MotorEmpresas` (`sim/motor_empresas.gd`)
 
-- `empresas() -> Array` — Lista del catálogo (vacía si no se cargó).
+- `empresas() -> Array` — Empresas vigentes: las reales (sin las cerradas o vendidas; las vendidas en parte, con su parte) más las creadas en la partida.
 - `factor(e: Dictionary) -> float` — Multiplicador del resultado por el precio ligado: 1 + elasticidad × (precio / media − 1); 1 si no está ligada a un precio del juego.
-- `resultado_anual(e: Dictionary) -> float` — Resultado anual de la empresa hoy, en puntos fiscales (base × factor del precio).
-- `desvio_semanal() -> float` — Suma de (resultado de hoy − base) / semanas del año de todas las empresas: lo que este motor agrega a la caja por semana.
+- `resultado_anual(e: Dictionary) -> float` — Resultado anual de la empresa hoy, en puntos fiscales: base × factor del precio + |base| × (multiplicador de gestión − 1 + modelo).
+- `desvio_semanal() -> float` — Suma de (resultado de hoy − base) / semanas del año de las reales, más el resultado completo de las creadas, menos el flujo
 - `resumen() -> Dictionary` — Solo salida: {total_base, total_hoy, utilidad, deficit, n} del conjunto, en puntos fiscales al año.
 - `amanecer() -> void` — En gobierno, cada `cada_semanas` semanas suma a la caja el desvío de esas semanas (acotado a ± tope_periodo).
+- `estado_de(id: String) -> Dictionary` — Estado de gestión de una empresa (copia con valores por defecto si aún no hay acciones; no crea la clave).
+- `multiplicador(id: String) -> float` — 1 + capacidad ganada + efecto de la tarifa + efecto de la dotación + eficiencia del gerente (1 si no hubo acciones).
+- `buscar(id: String) -> Dictionary` — Registro del catálogo con ese id ({} si no existe).
+- `verificar(accion: String, id: String, b: String) -> Dictionary` — ¿Se puede hacer `accion` sobre la empresa `id` con parámetro `b`? {ok} o {ok:false, razon} (texto en razones.gd).
+- `actuar(accion: String, id: String, b: String = "") -> Dictionary` — Ejecuta una acción sobre una empresa y la registra en el guardado. {ok, texto} o {ok:false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo empresas.
+- `fijar_retiro(id: String, frac: float) -> void` — Fija el retiro de utilidades (0–1) de una empresa sin pasar por la decisión semanal (Ley de Presupuestos, directorio, creación).
+- `marcar_semana(id: String) -> void` — Anota que la empresa ya tuvo su decisión de esta semana.
+- `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos: retiros {id: porcentaje} del año `anio` (ver EmpresasPropiedad.fijar_retiros_ley).
 
 ## `MotorEquipo` (`sim/motor_equipo.gd`)
 
@@ -310,6 +370,24 @@
 - `prob_fallo(carta: Dictionary, ministro_id: String) -> float` — Probabilidad de que el ministro falle al ejecutar la carta delegada.
 - `resolver_delegacion(carta: Dictionary, ministro_id: String) -> Dictionary` — Sortea con la semilla si el ministro lo hace bien. Si falla: efecto reducido y posible escándalo.
 
+## `MotorHabilidades` (`sim/motor_habilidades.gd`)
+
+- `comprados() -> Array` — Ids de los nodos comprados, en el orden en que se compraron.
+- `puntos_legado() -> int` — Puntos que dejan los gobiernos cerrados de la carrera (tramo de legado × mult_puntos de la dificultad, hacia abajo).
+- `hitos_actuales() -> int` — Hitos del gobierno en curso: umbrales de promesas de campaña cumplidas ya alcanzados (con tope por mandato).
+- `puntos_hitos() -> int` — Puntos por hitos de todos los gobiernos (los cerrados quedan anotados en estado.extra).
+- `puntos_ganados() -> int` — Total de puntos ganados en la carrera (legado + hitos).
+- `puntos_gastados() -> int` — Suma del costo de los nodos comprados.
+- `disponibles() -> int` — Puntos que puedes gastar ahora.
+- `mod(clave: String) -> float` — Modificador total de una clave (p. ej. "cohesion_desgaste", "cupos_tecnologia") sumando los nodos comprados. Las claves
+- `verificar(id: String) -> Dictionary` — ¿Se puede comprar el nodo `id`? {ok} o {ok:false, razon}.
+- `comprar(id: String) -> Dictionary` — Compra el nodo `id`. {ok} o {ok:false, razon} sin cambiar nada.
+- `verificar_olvidar() -> Dictionary` — ¿Se puede «olvidar» (devolver todos los puntos)? Solo entre gobiernos.
+- `olvidar() -> Dictionary` — Devuelve todos los puntos gastados. {ok} o {ok:false, razon}.
+- `arbol() -> Array[Dictionary]` — Salida para la UI: nodos con {id, rama, nombre, texto, costo, comprado, motivo} (motivo "" = se puede comprar).
+- `amanecer() -> void` — Cada semana de gobierno: anota los hitos nuevos del mandato y aplica los modificadores de los nodos sobre la dinámica semanal.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo habilidad.
+
 ## `MotorInstituciones` (`sim/motor_instituciones.gd`)
 
 - `institucion(id: String) -> Dictionary` — Ficha del catálogo o {} si no existe.
@@ -350,8 +428,9 @@
 - `pendiente() -> bool` — true si el plazo está abierto y la ley de este año aún no se presenta.
 - `registro(anio: int) -> Dictionary` — Ley presentada ese año ({orientacion, aprobada, semana, meta, evaluada}) o {} si no hubo.
 - `opciones() -> Array[Dictionary]` — Las orientaciones en su orden, con sus efectos y la probabilidad de aprobación en cada cámara (para la interfaz).
-- `verificar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary` — ¿Se puede presentar ahora? {ok} o {ok:false, razon}. Retiros (empresas) y ajustes (subsidios) llegan con V3-06 y V3-12: hoy deben ir vacíos.
+- `verificar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary` — ¿Se puede presentar ahora? {ok} o {ok:false, razon}. Retiros {id: porcentaje} de empresas (V3-10) se validan con EmpresasPropiedad; ajustes (subsidios) aún deben ir vacíos.
 - `presentar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary` — Presenta la ley con esa orientación: aplica sus efectos, la vota el Congreso y, si la rechaza, rige igual con costo de capital. Se registra
+- `aplicar(anio: int, orientacion: String, apoyo: float = 0.0, retiros: Dictionary = {}) -> Dictionary` — Aplica la ley de ese año sin registrar entrada ni verificar el plazo (lo usan presentar() y el cierre del debate, sim/debate_presupuestos.gd):
 - `amanecer() -> void` — Paso semanal (gobierno): al abrirse el plazo del año siguiente se revisa la meta de balance de cada ley aún no evaluada.
 - `evento() -> Dictionary` — Aviso de la semana de ingreso (una vez por año, si aún no se presenta), con el formato de los avisos sin decisión; si no toca, {}.
 
@@ -435,6 +514,32 @@
 - `amanecer() -> void` — Cada semana de oposición: el beneficio de las comisiones que presides.
 - `vista() -> Dictionary` — Para la interfaz (solo lectura): {postura, semanas, semanas_restantes, comisiones, mesas_restantes, prob_negociar, usada: {negociar, criticar, bancada}}.
 
+## `MotorPersonaje` (`sim/motor_personaje.gd`)
+
+- `static habilidad_propuesta(etapas: Dictionary, cfg: Dictionary, cfg_hab: Dictionary) -> String` — Habilidad que propone la trayectoria: la que más puntos suman las 3 etapas (empate: el orden de leyes.json › habilidades).
+- `static trayectoria_de(habilidad: String, cfg: Dictionary) -> Dictionary` — Etapas por defecto de una habilidad (migración de guardados viejos y «personaje rápido»).
+- `static validar(pj: Dictionary, cfg: Dictionary) -> Dictionary` — ¿Es válido el personaje? {ok} o {ok:false, razon}: etapas conocidas, 2 a 3 rasgos distintos y conocidos, estilo conocido.
+- `static crear(partido: Dictionary, pj: Dictionary, leyes: Dictionary) -> Dictionary` — Fija partido.personaje (nombre acortado, etapas, rasgos, estilo) si es válido; la habilidad queda la del partido. {ok} o {ok:false, razon}.
+- `static cambiar_habilidad(partido: Dictionary, nueva: String, cfg_hab: Dictionary) -> void` — Cambia la habilidad del partido quitando el bono de la anterior antes de sumar el de la nueva (nunca se apilan).
+- `static mods(pj: Dictionary, cfg: Dictionary) -> Dictionary` — Suma de mods de etapas y rasgos (pro y contra) por indicador, acotada a ±tope_mod_indicador.
+- `personaje() -> Dictionary` — Personaje de la partida; sin uno guardado, el derivado de la habilidad (solo lectura, sin efectos).
+- `activo() -> bool` — ¿La partida tiene personaje propio (con efectos)?
+- `estilo() -> String` — Estilo de liderazgo vigente (el elegido o el último cambio).
+- `amanecer() -> void` — Gobierno: al empezar cada gobierno aplica los mods de biografía y rasgos; cada semana, los del estilo.
+- `verificar_cambio(nuevo: String) -> Dictionary` — ¿Se puede cambiar al estilo `nuevo`? Una vez por gobierno, con capital suficiente.
+- `cambiar_estilo(nuevo: String) -> Dictionary` — Cambia el estilo de liderazgo pagando capital; se registra como entrada «ext». {ok} o {ok:false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de un cambio de estilo o de un gesto con una figura.
+- `reaccion(clave: String) -> float` — Reacción de los actores a tu estilo (ministros_lealtad, congreso, oposicion_mesa); 0 sin personaje propio. No crea estado.
+- `static apoyo_congreso(estado: EstadoSimulacion, leyes: Dictionary) -> float` — Apoyo extra (o menos) del Congreso por tu estilo de liderazgo, gobernando con personaje propio; 0 en otro caso.
+- `eventos_semana() -> Array[Dictionary]` — Eventos de la semana del personaje (esqueletos, relaciones, prensa) para la lista de MotorEventos; los entrega una vez.
+- `pasado() -> Array` — Esqueletos en el clóset: los de partido.personaje.pasado o, si no se eligieron, los sorteados con la semilla (0 a max_esqueletos).
+- `revelados() -> Array` — Esqueletos que ya salieron a la luz.
+- `reputacion() -> float` — Reputación 0 (quemado) a 100 (limpio): parte de reputacion_ini, baja por cada esqueleto y más por cada uno revelado.
+- `figuras() -> Array` — Las figuras ficticias de tu personaje (ids): las de partido.personaje.relaciones o las sorteadas con la semilla.
+- `relacion(id: String) -> float` — Vínculo con una figura (−100..100): valor inicial más lo que movieron el estilo, los gestos y el pasado.
+- `verificar_gesto(id: String, tipo: String) -> Dictionary` — ¿Se puede hacer un gesto («acercar» cuesta capital, «enfrentar» da cohesión) con esa figura? Uno por semana, gobernando.
+- `gesto(id: String, tipo: String) -> Dictionary` — Gesto con una figura (entrada «ext», accion «relacion»): mueve el vínculo y puede gatillar su evento. {ok} o {ok:false, razon}.
+
 ## `MotorPresupuesto` (`sim/motor_presupuesto.gd`)
 
 - `gastado_anio() -> float` — Fiscal ya comprometido en extras este año de gobierno (se compara con el tope anual de la regla fiscal).
@@ -477,6 +582,40 @@
 - `en_curso() -> int` — Cantidad de proyectos SECTRA en trámite.
 - `impulsar(pid: String) -> Dictionary` — Gasta movimientos para impulsar un proyecto SECTRA; devuelve {ok, razon}.
 - `avanzar() -> void` — Cierre de turno: los proyectos cuyo trámite vence esta semana pasan a la etapa siguiente.
+
+## `MotorSubsidios` (`sim/motor_subsidios.gd`)
+
+- `subsidio(id: String) -> Dictionary` — Datos de un subsidio del catálogo ({} si no existe).
+- `factor(id: String) -> float` — Multiplicador vigente del monto (1 al empezar, 0 si se derogó).
+- `costo_total() -> float` — Costo semanal vigente de todo el gasto permanente, en puntos de fiscal.
+- `costo_base() -> float` — Costo semanal de partida (ya incluido en el fiscal inicial), en puntos de fiscal.
+- `verificar(accion: String, id: String, dir: int) -> Dictionary` — ¿Se puede ajustar (dir ±1) o derogar ese subsidio ahora? {ok} o {ok:false, razon}.
+- `ajustar(id: String, dir: int) -> Dictionary` — Sube (dir 1) o baja (dir −1) el monto de un subsidio flexible. {ok, factor} o {ok:false, razon} sin cambiar nada.
+- `derogar(id: String) -> Dictionary` — Deroga un subsidio flexible: deja de costar y resta su costo de retiro en aprobación. {ok} o {ok:false, razon}.
+- `amanecer() -> void` — Cobra cada semana de gobierno la diferencia de gasto permanente respecto de la partida (ahorro si se recortó).
+- `panel() -> Dictionary` — Lista para la interfaz: {costo_total, costo_base, filas: [{id, nombre, base_legal, flexible, factor, costo, derogado, puede_subir, puede_bajar, puede_derogar}]}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo subsidios.
+
+## `MotorTecnologias` (`sim/motor_tecnologias.gd`)
+
+- `definicion(id: String) -> Dictionary` — Tecnología del catálogo por id, o {} si no existe.
+- `cupos() -> int` — Programas que pueden investigarse a la vez.
+- `activos() -> Dictionary` — {id: semanas avanzadas} de los programas en curso.
+- `completas() -> Array` — Ids de las tecnologías ya completadas.
+- `estado_de(id: String) -> String` — «completa», «activa», «disponible» o «bloqueada» (le falta un requisito).
+- `semanas_restantes(id: String) -> int` — Semanas que le faltan a un programa activo (o su duración total si no ha empezado).
+- `verificar_inicio(id: String) -> Dictionary` — ¿Se puede iniciar este programa ahora? {ok} o {ok:false, razon}.
+- `iniciar(id: String) -> Dictionary` — Inicia un programa de investigación. {ok} o {ok:false, razon} sin cambiar nada.
+- `cancelar(id: String) -> Dictionary` — Cancela un programa en curso: lo gastado no se devuelve. {ok} o {ok:false, razon}.
+- `amanecer() -> void` — Paso semanal en gobierno: cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo tec.
+- `cartas_permanentes() -> Array` — Ids de las cartas permanentes (una por tecnología completada, en orden de completado).
+- `recarga_restante(id: String) -> int` — Semanas que faltan para volver a jugar la carta permanente `id` (0 si está lista).
+- `efectos_carta(id: String) -> Array` — Efectos de la carta permanente según la rama de la tecnología.
+- `costo_carta() -> int` — Movimientos que cuesta jugar una carta permanente.
+- `verificar_carta(id: String) -> Dictionary` — ¿Se puede jugar la carta permanente `id`? {ok, costo} o {ok:false, razon}.
+- `jugar_carta(id: String) -> Dictionary` — Juega la carta permanente de una tecnología: cobra movimientos, aplica sus efectos y la deja en recarga.
+- `titular_nueva(id: String) -> String` — Titular breve al completar una tecnología: «Nueva tecnología: …».
 
 ## `MotorTrucos` (`sim/motor_trucos.gd`)
 

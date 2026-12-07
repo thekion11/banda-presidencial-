@@ -1,4 +1,6 @@
 """Validación del catálogo del mundo (data/mundo.json) y de su configuración en data/leyes.json › mundo. Lo usa tools/validate_data.py."""
+import json
+from pathlib import Path
 
 
 def validar(mundo: dict, ids_fuentes: set, leyes: dict, validar_schema) -> None:
@@ -57,6 +59,8 @@ def validar(mundo: dict, ids_fuentes: set, leyes: dict, validar_schema) -> None:
             for b in o["bloques"]:
                 if b not in cs["bloques"]:
                     raise ValueError(f"leyes.json diplomacia: bloque desconocido en la resolución {r['id']} ({b})")
+    import json, pathlib
+    validar_acuerdos(json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "acuerdos.json").read_text(encoding="utf-8")), mundo, ids_fuentes, leyes)
     print(f"[INFO] Mundo: {len(isos)} países, {len(ids)} objetivos de visita, {len(orgs)} organismos")
 
 
@@ -84,4 +88,50 @@ def validar_instituciones(inst: list, ids_fuentes: set, leyes: dict, validar_sch
         if r["tipo_ley"] not in tipos:
             raise ValueError(f"leyes.json instituciones: la reforma {r['id']} usa un tipo de ley sin votación o desconocido")
     print(f"[INFO] Instituciones: {len(ids)} fichas, {len(vistos)} reformas")
+    validar_subsidios(json.loads((Path(__file__).resolve().parents[1] / "data" / "subsidios.json").read_text(encoding="utf-8")), ids_fuentes, leyes)  # V3-11
+
+
+
+def validar_subsidios(subs: list, ids_fuentes: set, leyes: dict) -> None:
+    """Subsidios (V3-11): ids únicos, fuente existente, base legal citada, flexible booleano y costos positivos; leyes.json › subsidios con rango de ajuste coherente."""
+    ids = [s["id"] for s in subs]
+    if len(set(ids)) != len(ids):
+        raise ValueError("subsidios.json: ids repetidos")
+    for s in subs:
+        if s["fuente"] not in ids_fuentes:
+            raise ValueError(f"subsidios.json: la fuente {s['fuente']} no está en fuentes.json")
+        if not s.get("base_legal") or not isinstance(s.get("flexible"), bool):
+            raise ValueError(f"subsidios.json: {s['id']} debe citar base_legal y decir si es flexible")
+        if s["costo_semanal"] <= 0 or s["costo_retiro"] < 0:
+            raise ValueError(f"subsidios.json: {s['id']} con costos fuera de rango")
+    c = leyes["subsidios"]
+    if not 0 < c["factor_min"] < 1 < c["factor_max"] or c["ajuste_paso"] <= 0:
+        raise ValueError("leyes.json subsidios: rango de ajuste incoherente")
+    print(f"[INFO] Subsidios: {len(ids)} ({sum(1 for s in subs if not s['flexible'])} fijados por ley)")
+def validar_acuerdos(acuerdos: dict, mundo: dict, ids_fuentes: set, leyes: dict) -> None:
+    """Acuerdos comerciales (data/acuerdos.json, V3-13): ids únicos, socios de mundo.json, reales con fuente e inventados rotulados."""
+    isos = {p["iso"] for p in mundo["paises"]}
+    ids = [a["id"] for a in acuerdos["lista"]]
+    if len(set(ids)) != len(ids):
+        raise ValueError("acuerdos.json: ids repetidos")
+    for f in acuerdos["fuentes"]:
+        if f not in ids_fuentes:
+            raise ValueError(f"acuerdos.json: la fuente {f} no está en fuentes.json")
+    for a in acuerdos["lista"]:
+        for iso in a["socios"]:
+            if iso not in isos or iso == "CHL":
+                raise ValueError(f"acuerdos.json: socio desconocido en {a['id']} ({iso})")
+        if not 0 <= a["peso"] <= 1:
+            raise ValueError(f"acuerdos.json: peso fuera de 0-1 en {a['id']}")
+        if a["real"] and (a["fuente"] not in ids_fuentes or a["rotulo"] != "real"):
+            raise ValueError(f"acuerdos.json: {a['id']} es real y no cita una fuente de fuentes.json")
+        if not a["real"] and (a["rotulo"] != "inventado" or a["vigente"]):
+            raise ValueError(f"acuerdos.json: {a['id']} es inventado: debe ir rotulado «inventado» y no vigente")
+    cfg = leyes["acuerdos"]
+    if cfg["tipo_ley"] not in {t["id"] for t in leyes["tipos_ley"]}:
+        raise ValueError("leyes.json acuerdos: tipo_ley desconocido")
+    ind = {i["id"] for i in leyes["economia"]["indicadores"]}
+    if set(cfg["efecto_semanal"]) != set(cfg["tope_semanal"]) or not set(cfg["efecto_semanal"]) <= ind:
+        raise ValueError("leyes.json acuerdos: efecto_semanal y tope_semanal deben nombrar los mismos indicadores económicos")
+    print(f"[INFO] Acuerdos: {sum(a['real'] for a in acuerdos['lista'])} reales, {sum(not a['real'] for a in acuerdos['lista'])} inventados")
 

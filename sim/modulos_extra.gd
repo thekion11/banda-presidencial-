@@ -10,6 +10,7 @@ var instituciones: MotorInstituciones
 var ajustes: MotorAjustes
 var canje: MotorCanjePromesa  # «Empujar una promesa» (P07-06)
 var ley_presupuestos: MotorLeyPresupuestos  # Ley de Presupuestos anual (sistemas v3, G)
+var debate_lp: DebatePresupuestos  # reparto por partidas y debate de la Ley de Presupuestos (V3-26 y V3-27)
 var trucos: MotorTrucos  # consola de trucos escondida (P07-01)
 var logros: MotorLogros  # logros con bono de aprobación (P07-02)
 var sintonia: Sintonia  # aprobación ligada a partido y sector (P07-07)
@@ -18,6 +19,11 @@ var consultas: MotorConsultas  # ministros que consultan (P07-05)
 var avisos: AvisosAsesores  # asesores que avisan (P07-04)
 var veto: MotorVeto  # veto presidencial a mociones del Congreso
 var empresas: MotorEmpresas  # empresas del Estado (V3-04)
+var subsidios: MotorSubsidios  # gasto permanente en subsidios (sistemas v3, E)
+var acuerdos: MotorAcuerdos  # acuerdos comerciales y TLC (V3-13, V3-14, P07-08)
+var tecnologias: MotorTecnologias  # investigación de tecnologías (sistemas v3, B)
+var habilidad: MotorHabilidades  # puntos de habilidad (sistemas v3, C)
+var personaje: MotorPersonaje  # personaje del jugador (sistemas v3, A)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -27,6 +33,7 @@ func _init(p_motor: MotorTurno) -> void:
 	instituciones = MotorInstituciones.new(p_motor)
 	ajustes = MotorAjustes.new(p_motor)
 	ley_presupuestos = MotorLeyPresupuestos.new(p_motor)
+	debate_lp = DebatePresupuestos.new(p_motor)
 	trucos = MotorTrucos.new(p_motor)
 	logros = MotorLogros.new(p_motor)
 	sintonia = Sintonia.new(p_motor)
@@ -35,16 +42,27 @@ func _init(p_motor: MotorTurno) -> void:
 	avisos = AvisosAsesores.new(p_motor)
 	veto = MotorVeto.new(p_motor)
 	empresas = MotorEmpresas.new(p_motor)
+	subsidios = MotorSubsidios.new(p_motor)
+	tecnologias = MotorTecnologias.new(p_motor)
 	canje = MotorCanjePromesa.new(p_motor)
+	acuerdos = MotorAcuerdos.new(p_motor)
+	habilidad = MotorHabilidades.new(p_motor)
+	personaje = MotorPersonaje.new(p_motor)
 
 
 func amanecer_gobierno() -> void:
-	## Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), después del piso y de la luna de miel.
+	## Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
 	sintonia.amanecer()
 	logros.amanecer()
 	consultas.amanecer()
 	veto.amanecer()
 	empresas.amanecer()
+	subsidios.amanecer()
+	acuerdos.amanecer()
+	tecnologias.amanecer()
+	debate_lp.amanecer()
+	habilidad.amanecer()
+	personaje.amanecer()
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -61,7 +79,21 @@ func reproducir(ent: Dictionary) -> void:
 		trucos.reproducir(ent)
 	elif String(ent["modulo"]) == "voceria":
 		voceria.reproducir(ent)
+	elif String(ent["modulo"]) == "personaje":
+		personaje.reproducir(ent)
 	elif String(ent["modulo"]) == "veto":
 		veto.reproducir(ent)
+	elif String(ent["modulo"]) == "tec":
+		tecnologias.reproducir(ent)
+	elif String(ent["modulo"]) == "lpd":
+		debate_lp.reproducir(ent)
+	elif String(ent["modulo"]) == "habilidad":
+		habilidad.reproducir(ent)
 	elif String(ent["modulo"]) == "consultas":
 		consultas.reproducir(ent)
+	elif String(ent["modulo"]) == "empresas":
+		empresas.reproducir(ent)
+	elif String(ent["modulo"]) == "subsidios":
+		subsidios.reproducir(ent)
+	elif String(ent["modulo"]) == "acuerdos":
+		acuerdos.reproducir(ent)

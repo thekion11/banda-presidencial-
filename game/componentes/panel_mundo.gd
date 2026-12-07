@@ -4,7 +4,7 @@ extends RefCounted
 ## de Estado como misiones con objetivo. Vive en el panel «Nación» (vista «Mundo»). Solo presentación: todo lo decide MotorMundo.
 
 const CONTINENTES := ["América", "Europa", "Asia", "África", "Oceanía"]
-const MODOS := [["paises", "Países"], ["organismos", "Organismos"], ["consejo", "Consejo ONU"]]
+const MODOS := [["paises", "Países"], ["organismos", "Organismos"], ["consejo", "Consejo ONU"], ["acuerdos", "Acuerdos"]]
 
 
 static func color_relacion(v: float) -> Color:
@@ -46,8 +46,10 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	if String(sel["pais"]) != "":
 		_ficha(col, motor, al_cambiar, sel, rearmar)
 		return
-	var modos := HBoxContainer.new()
-	modos.add_theme_constant_override("separation", 6)
+	var modos := GridContainer.new()
+	modos.columns = 2
+	modos.add_theme_constant_override("h_separation", 6)
+	modos.add_theme_constant_override("v_separation", 6)
 	for par in MODOS:
 		var activo: bool = String(sel["modo"]) == String(par[0])
 		var bm := Tema.boton(String(par[1]), Tema.CREMA if activo else Tema.PANEL, Tema.TINTA if activo else Tema.TEXTO, 12, 44)
@@ -65,7 +67,13 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 			if al_cambiar.is_valid():
 				al_cambiar.call(PanelDiplomacia.texto_resultado(motor, accion, r))
 			rearmar.call()
-		if String(sel["modo"]) == "organismos":
+		if String(sel["modo"]) == "acuerdos":  # V3-13, V3-14, P07-08
+			PanelAcuerdos.crear(col, motor, func(t: String) -> void:
+				Feedback.sonar("decision")
+				if al_cambiar.is_valid():
+					al_cambiar.call(t)
+				rearmar.call())
+		elif String(sel["modo"]) == "organismos":
 			PanelDiplomacia.organismos(col, motor, avisar)
 		else:
 			PanelDiplomacia.consejo(col, motor, avisar)

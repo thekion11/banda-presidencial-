@@ -86,9 +86,11 @@ func _correr() -> void:
 	root.add_child(a)
 	await process_frame
 	a._elegir("propio")
+	_completar_personaje(a)  # V3-20: antes pasa por «Tu personaje»
 	_check(_elegida.size() == 2 and _elegida[0] == "propio", "elegir «propio» emite la afiliación sin pasar por la lista de partidos")
 	_elegida = []
 	a._elegir("independiente")
+	_completar_personaje(a)  # V3-20: antes pasa por «Tu personaje»
 	_check(_elegida.size() == 2 and _elegida[0] == "independiente", "elegir «independiente» emite la afiliación")
 	_elegida = []
 	a._elegir("existente")
@@ -98,3 +100,9 @@ func _correr() -> void:
 	if _fallos == 0:
 		print("test_paneles_gestion: OK")
 	quit(1 if _fallos > 0 else 0)
+
+
+func _completar_personaje(a: PantallaAfiliacion) -> void:
+	for p in a.find_children("*", "", true, false):
+		if p is PasoPersonaje and not p.is_queued_for_deletion():
+			(p as PasoPersonaje).listo.emit({})

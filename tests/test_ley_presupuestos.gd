@@ -98,7 +98,7 @@ func _init() -> void:
 	n0 = e.entradas.size()
 	_check(String(lp.presentar("despilfarro").get("razon", "")) == "lp_orientacion_invalida", "orientación inexistente")
 	_check(String(lp.presentar("", {}, {}).get("razon", "")) == "lp_orientacion_invalida", "orientación vacía")
-	_check(String(lp.presentar("neutro", {"codelco": 50}, {}).get("razon", "")) == "lp_subdecision_no_disponible", "retiros aún no disponibles")
+	_check(String(lp.presentar("neutro", {"no_existe": 50}, {}).get("razon", "")) == "empresa_invalida", "V3-10: retiros de una empresa que no existe se rechazan")
 	_check(String(lp.presentar("neutro", {}, [1]).get("razon", "")) == "lp_subdecision_no_disponible", "ajustes con otro tipo")
 	_check(lp.opciones().size() == 3 and e.calcular_huella() == h0 and e.entradas.size() == n0, "las 3 orientaciones se miran sin cambiar nada")
 	# Cada orientación desde el mismo punto (replay del guardado en el plazo): signos esperados.
@@ -131,8 +131,14 @@ func _init() -> void:
 	var bn := sec.find_child("Orientacion_expansivo", true, false) as Button
 	_check(bn != null and bn.text.contains("US$990 M") and bn.text.contains("cifra ilustrativa") and sec.find_child("Orientacion_austero", true, false) != null, "la sección muestra las orientaciones con su costo en dólares")
 	if bn != null:
-		bn.pressed.emit()
-	_check(avisado.size() == 1 and u.mod.ley_presupuestos.registro(2026).get("orientacion", "") == "expansivo", "tocar la orientación presenta la ley")
+		bn.pressed.emit()  # marca la orientación (V3-26: el modo de reparto o «sin debate» la presenta)
+	sec.free()
+	sec = SeccionLeyPresupuestos.crear(u, func(t: String) -> void: avisado.append(t), func() -> void: pass)
+	_check(u.mod.ley_presupuestos.registro(2026).is_empty() and (sec.find_child("Orientacion_expansivo", true, false) as Button).text.begins_with("» "), "tocar la orientación solo la marca")
+	var bsd := sec.find_child("SinDebate", true, false) as Button
+	if bsd != null:
+		bsd.pressed.emit()
+	_check(avisado.size() == 1 and u.mod.ley_presupuestos.registro(2026).get("orientacion", "") == "expansivo", "«sin debate» presenta la ley marcada")
 	sec.free()
 	var sec2 := SeccionLeyPresupuestos.crear(u, func(_t: String) -> void: pass, func() -> void: pass)
 	_check(sec2.find_child("Orientacion_neutro", true, false) == null, "presentada, la sección solo informa el resultado")

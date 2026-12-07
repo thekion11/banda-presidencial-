@@ -4,7 +4,7 @@ extends RefCounted
 ## Se abre con Esc cuando el día está a la vista y nada lo tapa. Esc de nuevo (o «Continuar») lo cierra. En el teléfono no existe: allí Atrás pide un segundo toque.
 
 
-static func crear(al_opciones: Callable, al_menu: Callable, al_salir: Callable) -> Control:
+static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callable, al_salir: Callable, motor: MotorTurno = null) -> Control:
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.set_meta("pausa", true)
@@ -26,8 +26,8 @@ static func crear(al_opciones: Callable, al_menu: Callable, al_salir: Callable) 
 	hoja.set_anchors_preset(Control.PRESET_CENTER)
 	hoja.offset_left = -210.0
 	hoja.offset_right = 210.0
-	hoja.offset_top = -168.0
-	hoja.offset_bottom = 168.0
+	hoja.offset_top = -198.0
+	hoja.offset_bottom = 198.0
 	raiz.add_child(hoja)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
@@ -42,6 +42,14 @@ static func crear(al_opciones: Callable, al_menu: Callable, al_salir: Callable) 
 	var opciones := Tema.boton("Opciones", Tema.PANEL, Tema.TEXTO, 15, 50)
 	opciones.pressed.connect(func() -> void: al_opciones.call(raiz))
 	v.add_child(opciones)
+	if motor != null and not motor.mod.habilidad.arbol().is_empty():  # V3-22: vista de solo lectura del árbol de habilidades
+		var hab := Tema.boton("Tus habilidades", Tema.PANEL, Tema.TEXTO, 15, 50)
+		hab.pressed.connect(func() -> void: _ver_habilidades(raiz, motor, cerrar))
+		v.add_child(hab)
+	var pj := Tema.boton("Tu personaje", Tema.PANEL, Tema.TEXTO, 15, 50)  # V3-20: ficha del personaje
+	pj.name = "PausaPersonaje"
+	pj.pressed.connect(func() -> void: al_personaje.call(raiz))
+	v.add_child(pj)
 	var menu := Tema.boton("Guardar y volver al menú", Tema.PANEL, Tema.TEXTO, 15, 50)
 	menu.pressed.connect(func() -> void:
 		raiz.queue_free()
@@ -53,3 +61,33 @@ static func crear(al_opciones: Callable, al_menu: Callable, al_salir: Callable) 
 		al_salir.call())
 	v.add_child(salir)
 	return raiz
+
+
+static func _ver_habilidades(raiz: Control, motor: MotorTurno, cerrar: Callable) -> void:
+	## Capa opaca con el árbol en solo lectura; Atrás (o Esc) vuelve a la pausa.
+	var capa := FilasUI.capa_opaca()
+	capa.set_meta("habilidades_pausa", true)
+	var lista := FilasUI.col(8)
+	lista.add_child(SeccionHabilidades.crear(motor, false))
+	var sc := FilasUI.scroll(lista)
+	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sc.offset_left = 20.0
+	sc.offset_right = -20.0
+	sc.offset_top = Tema.margen_superior(24.0)
+	sc.offset_bottom = -76.0
+	capa.add_child(sc)
+	var volver := func() -> void:
+		capa.queue_free()
+		raiz.set_meta("atras", cerrar)
+	var atras := Tema.boton("Atrás", Tema.PANEL, Tema.TEXTO, 15, 48)
+	atras.anchor_top = 1.0
+	atras.anchor_bottom = 1.0
+	atras.anchor_right = 1.0
+	atras.offset_left = 20.0
+	atras.offset_right = -20.0
+	atras.offset_top = -66.0
+	atras.offset_bottom = -18.0
+	atras.pressed.connect(volver)
+	capa.add_child(atras)
+	raiz.set_meta("atras", volver)
+	raiz.add_child(capa)

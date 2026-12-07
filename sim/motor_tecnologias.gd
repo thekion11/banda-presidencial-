@@ -1,0 +1,242 @@
+class_name MotorTecnologias
+extends RefCounted
+## Investigación de tecnologías (docs/DISENO_SISTEMAS_V3.md §B, paso V3-24; autorizado por el dueño el 4-dic-2026). El gobierno financia
+## programas de I+D con un costo fiscal semanal; tras sus semanas el programa se completa: sus cartas pasan al tope del mazo (MotorMazo.incorporar),
+## empuja una vez la economía (MotorEconomia.ajustar), aplica sus efectos y un titular de aprobación. Hay `cupos_base` programas a la vez; cada
+## semana un programa puede retrasarse (`prob_retraso_semanal`, azar propio sembrado con la semilla, el ciclo, la semana y el id). Cancelar no
+## devuelve lo gastado. Cifras ilustrativas en data/leyes.json › tecnologias.
+## Estado: estado.extra["tec"] = {activos: {id: semanas_avanzadas}, completas: [ids]}. Cada decisión es una entrada «ext» (módulo «tec»).
+
+var _ref: WeakRef
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
+var _azar := RandomNumberGenerator.new()
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func _cfg() -> Dictionary:
+	return m.catalogo_leyes.get("tecnologias", {})
+
+
+func _est() -> Dictionary:
+	## Estado de lectura (no crea la clave en estado.extra).
+	return m.estado.extra.get("tec", {"activos": {}, "completas": []})
+
+
+func _est_rw() -> Dictionary:
+	if not m.estado.extra.has("tec"):
+		m.estado.extra["tec"] = {"activos": {}, "completas": []}
+	return m.estado.extra["tec"]
+
+
+func definicion(id: String) -> Dictionary:
+	## Tecnología del catálogo por id, o {} si no existe.
+	for t: Dictionary in _cfg().get("catalogo", []):
+		if String(t["id"]) == id:
+			return t
+	return {}
+
+
+func cupos() -> int:
+	## Programas que pueden investigarse a la vez.
+	return int(_cfg().get("cupos_base", 0))
+
+
+func activos() -> Dictionary:
+	## {id: semanas avanzadas} de los programas en curso.
+	return _est()["activos"]
+
+
+func completas() -> Array:
+	## Ids de las tecnologías ya completadas.
+	return _est()["completas"]
+
+
+func estado_de(id: String) -> String:
+	## «completa», «activa», «disponible» o «bloqueada» (le falta un requisito).
+	if completas().has(id):
+		return "completa"
+	if activos().has(id):
+		return "activa"
+	return "disponible" if _requisitos_ok(definicion(id)) else "bloqueada"
+
+
+func _requisitos_ok(t: Dictionary) -> bool:
+	for r in t.get("requisitos", []):
+		if not completas().has(String(r)):
+			return false
+	return true
+
+
+func semanas_restantes(id: String) -> int:
+	## Semanas que le faltan a un programa activo (o su duración total si no ha empezado).
+	return int(definicion(id).get("semanas", 0)) - int(activos().get(id, 0))
+
+
+func verificar_inicio(id: String) -> Dictionary:
+	## ¿Se puede iniciar este programa ahora? {ok} o {ok:false, razon}.
+	var t := definicion(id)
+	if t.is_empty():
+		return {"ok": false, "razon": "tec_desconocida"}
+	if m.estado.etapa != "gobierno":
+		return {"ok": false, "razon": "tec_solo_gobierno"}
+	if completas().has(id) or activos().has(id):
+		return {"ok": false, "razon": "tec_ya_investigada"}
+	if not _requisitos_ok(t):
+		return {"ok": false, "razon": "tec_sin_requisitos"}
+	if activos().size() >= cupos():
+		return {"ok": false, "razon": "tec_sin_cupo"}
+	return {"ok": true}
+
+
+func iniciar(id: String) -> Dictionary:
+	## Inicia un programa de investigación. {ok} o {ok:false, razon} sin cambiar nada.
+	var v := verificar_inicio(id)
+	if not bool(v["ok"]):
+		return v
+	m.estado.registrar_entrada("ext", {"modulo": "tec", "accion": "iniciar", "a": id, "b": ""})
+	_iniciar(id)
+	return v
+
+
+func cancelar(id: String) -> Dictionary:
+	## Cancela un programa en curso: lo gastado no se devuelve. {ok} o {ok:false, razon}.
+	if not activos().has(id):
+		return {"ok": false, "razon": "tec_no_activa"}
+	m.estado.registrar_entrada("ext", {"modulo": "tec", "accion": "cancelar", "a": id, "b": ""})
+	_cancelar(id)
+	return {"ok": true}
+
+
+func _iniciar(id: String) -> void:
+	_est_rw()["activos"][id] = 0
+	m.estado.registrar_accion("tec", {"id": id, "accion": "iniciar"})
+
+
+func _cancelar(id: String) -> void:
+	_est_rw()["activos"].erase(id)
+	m.estado.registrar_accion("tec", {"id": id, "accion": "cancelar"})
+
+
+func amanecer() -> void:
+	## Paso semanal en gobierno: cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
+	if _cfg().is_empty() or m.estado.etapa != "gobierno" or activos().is_empty():
+		return
+	var c := _cfg()
+	var ids: Array = activos().keys()
+	ids.sort()
+	for id in ids:
+		var t := definicion(String(id))
+		m.fx.sumar_ind("fiscal", -float(t["costo_fiscal_semanal"]), String(c["texto_motivo"]))
+		_azar.seed = Huella.fnv32("%d:%d:%d:%s:tec" % [m.estado.semilla, m.estado.ciclo, m.estado.turno_actual, String(id)])
+		if _azar.randf() < float(c["prob_retraso_semanal"]):
+			continue
+		var est := _est_rw()
+		est["activos"][id] = int(est["activos"][id]) + 1
+		if int(est["activos"][id]) >= int(t["semanas"]):
+			_completar(t)
+
+
+func _completar(t: Dictionary) -> void:
+	var id := String(t["id"])
+	var est := _est_rw()
+	est["activos"].erase(id)
+	est["completas"].append(id)
+	var bono: Dictionary = t.get("bono", {})
+	if not (bono.get("economia", {}) as Dictionary).is_empty():
+		m.economia.ajustar(bono["economia"])
+	for ef in bono.get("efectos", []):
+		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
+		if String(ef["ind"]) == "aprobacion":
+			e2["alcance"] = "nacional"
+		m.fx.aplicar_efecto(e2, 1.0, "")
+	m.fx.delta_aprobacion(float(_cfg()["aprobacion_titular"]), "")
+	var nuevas := m.mazo.incorporar(t.get("desbloquea", []))
+	m.estado.registrar_accion("tec", {"id": id, "accion": "completa", "cartas": nuevas})
+
+
+func reproducir(ent: Dictionary) -> void:
+	## Replay de una entrada «ext» del módulo tec.
+	var id := String(ent["a"])
+	if String(ent["accion"]) == "iniciar" and bool(verificar_inicio(id)["ok"]):
+		_iniciar(id)
+	elif String(ent["accion"]) == "cancelar" and activos().has(id):
+		_cancelar(id)
+	elif String(ent["accion"]) == "jugar" and bool(verificar_carta(id)["ok"]):
+		_jugar_carta(id)
+
+
+# --- Cartas permanentes (dueño, 7-dic-2026: «deben estar como agregado al mazo pudiendo ejecutarlas siempre») ---
+# Cada tecnología completada deja una carta fija fuera de la mano: no se baraja ni ocupa cupo; se juega con movimientos
+# y entra en recarga (estado.extra["tec"]["recarga"] = {id: semana_abs en que vuelve}).
+
+func _cfg_carta() -> Dictionary:
+	return _cfg().get("carta", {})
+
+
+func cartas_permanentes() -> Array:
+	## Ids de las cartas permanentes (una por tecnología completada, en orden de completado).
+	return completas() if not _cfg_carta().is_empty() else []
+
+
+func recarga_restante(id: String) -> int:
+	## Semanas que faltan para volver a jugar la carta permanente `id` (0 si está lista).
+	return maxi(0, int(_est().get("recarga", {}).get(id, 0)) - m.eventos.semana_abs())
+
+
+func efectos_carta(id: String) -> Array:
+	## Efectos de la carta permanente según la rama de la tecnología.
+	return _cfg_carta().get("efectos_rama", {}).get(String(definicion(id).get("rama", "")), [])
+
+
+func costo_carta() -> int:
+	## Movimientos que cuesta jugar una carta permanente.
+	return int(_cfg_carta().get("costo_movimientos", 0))
+
+
+func verificar_carta(id: String) -> Dictionary:
+	## ¿Se puede jugar la carta permanente `id`? {ok, costo} o {ok:false, razon}.
+	if not cartas_permanentes().has(id):
+		return {"ok": false, "razon": "tec_carta_no_tuya"}
+	if m.estado.etapa != "gobierno":
+		return {"ok": false, "razon": "tec_solo_gobierno"}
+	if recarga_restante(id) > 0:
+		return {"ok": false, "razon": "tec_carta_recargando", "semanas": recarga_restante(id)}
+	if m.estado.pa_actual < costo_carta():
+		return {"ok": false, "razon": "pa_insuficiente", "costo": costo_carta()}
+	return {"ok": true, "costo": costo_carta()}
+
+
+func jugar_carta(id: String) -> Dictionary:
+	## Juega la carta permanente de una tecnología: cobra movimientos, aplica sus efectos y la deja en recarga.
+	var v := verificar_carta(id)
+	if not bool(v["ok"]):
+		return v
+	m.estado.registrar_entrada("ext", {"modulo": "tec", "accion": "jugar", "a": id, "b": ""})
+	_jugar_carta(id)
+	return v
+
+
+func _jugar_carta(id: String) -> void:
+	var c := _cfg_carta()
+	m.estado.pa_actual -= costo_carta()
+	for ef in efectos_carta(id):
+		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
+		if String(ef["ind"]) == "aprobacion":
+			e2["alcance"] = "nacional"
+		m.fx.aplicar_efecto(e2, 1.0, "")
+		m.fx.anotar(String(ef["ind"]), String(c["texto_motivo"]), float(ef["delta"]))
+	var est := _est_rw()
+	if not est.has("recarga"):
+		est["recarga"] = {}
+	est["recarga"][id] = m.eventos.semana_abs() + int(c["recarga_semanas"])
+	m.estado.registrar_accion("tec", {"id": id, "accion": "jugar"})
+
+
+func titular_nueva(id: String) -> String:
+	## Titular breve al completar una tecnología: «Nueva tecnología: …».
+	return String(_cfg_carta().get("titular", "%s")) % String(definicion(id).get("nombre", id))

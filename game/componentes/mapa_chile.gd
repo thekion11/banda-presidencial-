@@ -23,6 +23,7 @@ var seleccion: String = "":
 var obras: Dictionary = {}  # id -> cantidad de obras en curso
 var bastion: String = ""
 var _ciudades: Array = []
+var _proy: Dictionary = {}  # proyección de tools/geo/simplificar_regiones.py (coslat, x0, y1, alto): ubica puntos reales (puertos, #129)
 var _este: PackedVector2Array = PackedVector2Array()  # borde oriental (Cordillera) por franjas de latitud
 var propuestas: Dictionary = {}
 var _decor: Control
@@ -64,6 +65,7 @@ var _fuegos: Array[Dictionary] = []  # {pos, inicio, color}: obra terminada (dir
 func cargar_geo(geo: Dictionary) -> void:
 	_ancho_rel = float(geo["ancho_rel"])
 	_ciudades = geo.get("ciudades", [])
+	_proy = geo.get("proy", {})
 	var ruta_relieve := "res://data/geo/relieve.png"
 	if Disposicion.escritorio and ResourceLoader.exists(RELIEVE_ALTA):  # Windows: relieve al doble de resolución (E1); Android conserva la imagen de siempre
 		ruta_relieve = RELIEVE_ALTA
@@ -120,6 +122,14 @@ func _cam() -> Transform2D:
 func a_pantalla(p: Vector2) -> Vector2:
 	## Punto del mapa (centro(), contornos) a coordenadas del control, con el zoom y la cámara aplicados.
 	return _cam() * p
+
+
+func punto_geo(lat: float, lon: float) -> Vector2:
+	## Latitud y longitud reales a píxeles del control (con zoom), con la misma proyección que las regiones; INF sin geografía.
+	if _proy.is_empty():
+		return Vector2.INF
+	var alto := float(_proy["alto"])
+	return _cam() * _transformar(Vector2((lon * float(_proy["coslat"]) - float(_proy["x0"])) / alto, (float(_proy["y1"]) - lat) / alto))
 
 
 func _transformar(p: Vector2) -> Vector2:

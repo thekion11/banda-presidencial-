@@ -43,7 +43,7 @@ func fraccion_alineada(slot: String) -> float:
 	if id == "":
 		return 0.0
 	var a: Dictionary = _cfg()["autonomia"]
-	var lealtad := clampf((m.eventos.relacion_actor(slot) + m.mod.consultas.lealtad(slot)) / 100.0, 0.0, 1.0)
+	var lealtad := clampf((m.eventos.relacion_actor(slot) + m.mod.consultas.lealtad(slot) + m.mod.personaje.reaccion("ministros_lealtad")) / 100.0, 0.0, 1.0)
 	var comp := clampf(float(m.catalogo_ministros[id]["bono_ejecucion"]) / float(a["competencia_ref"]), 0.0, 1.0)
 	var f := float(a["peso_lealtad"]) * lealtad + float(a["peso_afinidad"]) * m.gabinete.afinidad(id) + float(a["peso_competencia"]) * comp
 	return clampf(f, float(a["fraccion_min"]), float(a["fraccion_max"]))

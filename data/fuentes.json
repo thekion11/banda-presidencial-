@@ -1373,5 +1373,41 @@
   {"id": "tvn_memoria_2024", "institucion": "Televisión Nacional de Chile (TVN)", "titulo": "Memoria y estados financieros 2024", "url": "https://www.tvn.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
   {"id": "defensa_empresas_2024", "institucion": "ASMAR, ENAER y FAMAE (Ministerio de Defensa Nacional)", "titulo": "Memorias de las empresas de defensa 2024", "url": "https://www.defensa.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
   {"id": "efe_memoria_2024", "institucion": "Empresa de los Ferrocarriles del Estado (EFE)", "titulo": "Memoria 2024 de EFE y sus filiales (Merval, Trenes Metropolitanos, Fesur)", "url": "https://www.efe.cl/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
-  {"id": "novandino_2025", "institucion": "Codelco y SQM", "titulo": "Asociación público-privada en el Salar de Atacama (NovaAndino Litio)", "url": "https://www.codelco.com/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"}
+  {"id": "novandino_2025", "institucion": "Codelco y SQM", "titulo": "Asociación público-privada en el Salar de Atacama (NovaAndino Litio)", "url": "https://www.codelco.com/", "fecha_corte": "2024-12-31", "vigencia_dias": 730, "es_ilustrativa": true, "fecha_consulta": "2026-12-07"},
+  {
+    "id": "bcn_leyes_subsidios_2026",
+    "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile)",
+    "titulo": "Leyes base de subsidios permanentes: Ley 21.419 (PGU), Ley 21.091 (gratuidad), Ley 18.020 (SUF), Ley 20.743 (Aporte Familiar Permanente), Ley 21.667 (subsidio eléctrico), Ley 18.778 (subsidio al agua potable), Ley 20.378 (subsidio al transporte público) (data/subsidios.json)",
+    "url": "https://www.bcn.cl/leychile/",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "dipres_subsidios_2026",
+    "institucion": "Dirección de Presupuestos (DIPRES)",
+    "titulo": "Ley de Presupuestos y gasto comprometido por ley: programas por glosa (DS 49 y DS 52 del MINVU, PAE de Junaeb) y orden de magnitud del gasto en subsidios (montos semanales de data/subsidios.json ilustrativos)",
+    "url": "https://www.dipres.gob.cl/",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 365,
+    "es_ilustrativa": true
+  },
+  {
+    "id": "subrei_acuerdos_vigentes",
+    "institucion": "Subsecretaría de Relaciones Económicas Internacionales (SUBREI), Gobierno de Chile",
+    "titulo": "Acuerdos comerciales vigentes (data/acuerdos.json)",
+    "url": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "puertos_chile_2026",
+    "institucion": "DIRECTEMAR y Wikipedia en español (coordenadas de cada ciudad puerto)",
+    "titulo": "Puertos marítimos de Chile: Arica, Iquique, Antofagasta, Coquimbo, Valparaíso, San Antonio, Talcahuano, Puerto Montt y Punta Arenas (game/componentes/mapa_decor.gd)",
+    "url": "https://www.directemar.cl/",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
+  }
 ]

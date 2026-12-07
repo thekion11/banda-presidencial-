@@ -55,7 +55,7 @@ func multiplicador(carta: Dictionary, ef: Dictionary) -> float:
 func prob_negociar() -> float:
 	## Probabilidad de éxito al negociar una comisión o una mesa con el gobierno: sale de tu peso en el Congreso (bancada, aliados y cohesión).
 	var c: Dictionary = _cfg()["negociacion"]
-	return clampf(float(c["base"]) + float(c["peso_bloqueo"]) * m.eventos.prob_bloqueo(), float(c["min"]), float(c["max"]))
+	return clampf(float(c["base"]) + float(c["peso_bloqueo"]) * m.eventos.prob_bloqueo() + m.mod.personaje.reaccion("oposicion_mesa"), float(c["min"]), float(c["max"]))
 
 
 func bono_bloqueo() -> float:

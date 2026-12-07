@@ -39,6 +39,8 @@ static func recorrer(arbol: SceneTree, visitar: Callable, alto: int = 844) -> vo
 	await paso.call("ajustes")
 	main.mostrar_afiliacion()
 	await paso.call("afiliación")
+	main._pantalla._elegir("propio")
+	await paso.call("afiliación › tu personaje")
 	main.mostrar_partido("propio")
 	await paso.call("test ideológico")
 	main._pantalla._responder(d["ideologia"]["preguntas"][0]["opciones"][0])
@@ -60,6 +62,10 @@ static func recorrer(arbol: SceneTree, visitar: Callable, alto: int = 844) -> vo
 	main.motor.estado.turno_actual = 1
 	main.mostrar_dia()
 	await paso.call("día")
+	var ficha := FichaPersonaje.crear(main.motor, func(_t: String) -> void: pass, func() -> void: pass)
+	main._pantalla._capa.add_child(ficha)
+	await paso.call("ficha del personaje")
+	ficha.free()
 	var dia: Node = main._pantalla
 	for panel in ["comite", "congreso", "gabinete", "nacion"]:
 		dia._abrir_panel(panel)

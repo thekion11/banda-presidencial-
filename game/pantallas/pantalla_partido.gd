@@ -20,6 +20,7 @@ var _sigla: LineEdit
 var _region: OptionButton
 var _dificultad: OptionButton
 var _habilidad: OptionButton
+var personaje: Dictionary = {}  # V3-20: paso «Tu personaje» de la afiliación (trae la habilidad elegida)
 var _color: String = ""
 var _simbolo: String = ""
 var _lema: LineEdit
@@ -289,7 +290,7 @@ func _mostrar_fundacion() -> void:
 	for k in hab["opciones"]:
 		_habilidad.add_item(String(hab["opciones"][k]["nombre"]))
 		_habilidad.set_item_metadata(_habilidad.item_count - 1, String(k))
-		if k == hab["defecto"]:
+		if k == String(personaje.get("habilidad", hab["defecto"])):
 			_habilidad.select(_habilidad.item_count - 1)
 	form.add_child(_habilidad)
 	var hdesc := Tema.etiqueta("", 11, Tema.TEXTO_SUAVE)
@@ -298,6 +299,8 @@ func _mostrar_fundacion() -> void:
 	_habilidad.item_selected.connect(_mh)
 	_mh.call()
 	form.add_child(hdesc)
+	for n in [form.get_child(form.get_child_count() - 3), _habilidad, hdesc]:  # ya se eligió en «Tu personaje»
+		n.visible = personaje.is_empty()
 	form.add_child(Tema.etiqueta("Color de tu emblema", 12, Tema.TEXTO_SUAVE))
 	var fila_col := HBoxContainer.new()
 	fila_col.add_theme_constant_override("separation", 6)
@@ -348,6 +351,8 @@ func _fundar() -> void:
 	var partido := GeneradorPartido.construir_partido_afiliado(afiliacion, base, nombre, sigla, region, _respuestas, datos["ideologia"], datos["leyes"]["afiliacion"])
 	partido["dificultad"] = String(_dificultad.get_item_metadata(_dificultad.selected))
 	GeneradorPartido.aplicar_habilidad(partido, String(_habilidad.get_item_metadata(_habilidad.selected)), _color, datos["leyes"]["habilidades"])
+	if not personaje.is_empty():
+		MotorPersonaje.crear(partido, personaje, datos["leyes"])
 	if afiliacion != "existente":  # quien entra a un partido existente no cambia su símbolo, su lema ni su base
 		GeneradorPartido.aplicar_personalizacion(partido, _simbolo, _lema.text, String(_base_social.get_item_metadata(_base_social.selected)), datos["leyes"]["personalizacion_partido"])
 	fundado.emit(partido)

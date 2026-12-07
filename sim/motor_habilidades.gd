@@ -1,0 +1,208 @@
+class_name MotorHabilidades
+extends RefCounted
+## Puntos de habilidad (sistemas v3, C; docs/DISENO_SISTEMAS_V3.md §C; pedido del usuario del 4-dic-2026: «puntso de habilidades»).
+## Los puntos salen del legado de la carrera: cada gobierno cerrado da puntos según su tramo (LegadoCarrera.tramo) y, dentro del gobierno,
+## cada umbral de promesas de campaña cumplidas es un hito que da un punto (con tope por mandato). Se gastan en un árbol de 4 ramas × 4
+## niveles más el nodo «Ciencia» (gancho del 2º cupo de tecnologías). Los nodos dan modificadores pequeños sobre la dinámica semanal.
+## Estado: estado.extra["habilidad"] = {nodos: [ids comprados], hitos: {ciclo: n}}; se crea solo al comprar o al alcanzar un hito.
+## Los puntos ganados no se guardan: se recalculan de estado.carrera + hitos. Cada compra u «olvidar» es una entrada «ext» (módulo «habilidad»).
+## Cifras en data/leyes.json › puntos_habilidad.
+
+var _ref: WeakRef
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func _cfg() -> Dictionary:
+	return m.catalogo_leyes.get("puntos_habilidad", {})
+
+
+func _ext() -> Dictionary:
+	return m.estado.extra.get("habilidad", {"nodos": [], "hitos": {}})
+
+
+func _asegurar() -> Dictionary:
+	if not m.estado.extra.has("habilidad"):
+		m.estado.extra["habilidad"] = {"nodos": [], "hitos": {}}
+	return m.estado.extra["habilidad"]
+
+
+func comprados() -> Array:
+	## Ids de los nodos comprados, en el orden en que se compraron.
+	return _ext()["nodos"]
+
+
+func puntos_legado() -> int:
+	## Puntos que dejan los gobiernos cerrados de la carrera (tramo de legado × mult_puntos de la dificultad, hacia abajo).
+	var c := _cfg()
+	if c.is_empty():
+		return 0
+	var suma := 0
+	for entrada in m.estado.carrera:
+		var t := LegadoCarrera.tramo(entrada, m.catalogo_leyes["legado_carrera"])
+		if not t.is_empty():
+			suma += int(c["por_tramo"].get(String(t["id"]), 0))
+	var nivel := String(m.estado.partido.get("dificultad", m.catalogo_leyes["dificultad"]["defecto"]))
+	return floori(suma * float(c["mult_puntos"].get(nivel, 1.0)))
+
+
+func hitos_actuales() -> int:
+	## Hitos del gobierno en curso: umbrales de promesas de campaña cumplidas ya alcanzados (con tope por mandato).
+	var c := _cfg()
+	var total := m.estado.promesas_campana.size()
+	if c.is_empty() or m.estado.etapa != "gobierno" or total == 0:
+		return 0
+	var prop := float(total - m.estado.promesas_pendientes().size()) / float(total)
+	var n := 0
+	for u in c["umbrales_hito"]:
+		if prop >= float(u):
+			n += int(c["por_hito"])
+	return mini(n, int(c["tope_hitos_mandato"]))
+
+
+func puntos_hitos() -> int:
+	## Puntos por hitos de todos los gobiernos (los cerrados quedan anotados en estado.extra).
+	var suma := 0
+	var h: Dictionary = _ext()["hitos"]
+	for k in h:
+		suma += int(h[k])
+	return suma
+
+
+func puntos_ganados() -> int:
+	## Total de puntos ganados en la carrera (legado + hitos).
+	return puntos_legado() + puntos_hitos()
+
+
+func puntos_gastados() -> int:
+	## Suma del costo de los nodos comprados.
+	var suma := 0
+	for id in comprados():
+		suma += int(_cfg()["nodos"][id]["costo"])
+	return suma
+
+
+func disponibles() -> int:
+	## Puntos que puedes gastar ahora.
+	return puntos_ganados() - puntos_gastados()
+
+
+func mod(clave: String) -> float:
+	## Modificador total de una clave (p. ej. "cohesion_desgaste", "cupos_tecnologia") sumando los nodos comprados. Las claves
+	## porcentuales se acotan a ±tope_mod_indicador; los cupos se suman enteros.
+	var c := _cfg()
+	var suma := 0.0
+	for id in comprados():
+		suma += float(c["nodos"][id]["mods"].get(clave, 0.0))
+	if clave.begins_with("cupos_"):
+		return suma
+	return clampf(suma, -float(c["tope_mod_indicador"]), float(c["tope_mod_indicador"]))
+
+
+func verificar(id: String) -> Dictionary:
+	## ¿Se puede comprar el nodo `id`? {ok} o {ok:false, razon}.
+	var c := _cfg()
+	if c.is_empty() or not c["nodos"].has(id):
+		return {"ok": false, "razon": "hab_invalida"}
+	if comprados().has(id):
+		return {"ok": false, "razon": "hab_ya_comprada"}
+	for r in c["nodos"][id]["req"]:
+		if not comprados().has(String(r)):
+			return {"ok": false, "razon": "hab_sin_requisito"}
+	if disponibles() < int(c["nodos"][id]["costo"]):
+		return {"ok": false, "razon": "hab_sin_puntos"}
+	return {"ok": true}
+
+
+func comprar(id: String) -> Dictionary:
+	## Compra el nodo `id`. {ok} o {ok:false, razon} sin cambiar nada.
+	var v := verificar(id)
+	if not bool(v["ok"]):
+		return v
+	m.estado.registrar_entrada("ext", {"modulo": "habilidad", "accion": "comprar", "a": id, "b": ""})
+	_comprar(id)
+	return {"ok": true}
+
+
+func _comprar(id: String) -> void:
+	(_asegurar()["nodos"] as Array).append(id)
+	m.estado.registrar_accion("habilidad", {"accion": "comprar", "id": id})
+
+
+func verificar_olvidar() -> Dictionary:
+	## ¿Se puede «olvidar» (devolver todos los puntos)? Solo entre gobiernos.
+	if m.estado.etapa == "gobierno":
+		return {"ok": false, "razon": "hab_olvidar_en_gobierno"}
+	if comprados().is_empty():
+		return {"ok": false, "razon": "hab_nada_que_olvidar"}
+	return {"ok": true}
+
+
+func olvidar() -> Dictionary:
+	## Devuelve todos los puntos gastados. {ok} o {ok:false, razon}.
+	var v := verificar_olvidar()
+	if not bool(v["ok"]):
+		return v
+	m.estado.registrar_entrada("ext", {"modulo": "habilidad", "accion": "olvidar", "a": "", "b": ""})
+	_olvidar()
+	return {"ok": true}
+
+
+func _olvidar() -> void:
+	(_asegurar()["nodos"] as Array).clear()
+	m.estado.registrar_accion("habilidad", {"accion": "olvidar", "id": ""})
+
+
+func arbol() -> Array[Dictionary]:
+	## Salida para la UI: nodos con {id, rama, nombre, texto, costo, comprado, motivo} (motivo "" = se puede comprar).
+	var res: Array[Dictionary] = []
+	var c := _cfg()
+	if c.is_empty():
+		return res
+	for id in c["nodos"]:
+		var n: Dictionary = c["nodos"][id]
+		var comp := comprados().has(id)
+		res.append({"id": id, "rama": String(n["rama"]), "nombre": String(n["nombre"]), "texto": String(n["texto"]), "costo": int(n["costo"]),
+				"comprado": comp, "motivo": "" if comp else String(verificar(id).get("razon", ""))})
+	return res
+
+
+func amanecer() -> void:
+	## Cada semana de gobierno: anota los hitos nuevos del mandato y aplica los modificadores de los nodos sobre la dinámica semanal.
+	var c := _cfg()
+	if c.is_empty() or m.estado.etapa != "gobierno":
+		return
+	var h := hitos_actuales()
+	var clave := str(m.estado.ciclo)
+	if h > int(_ext()["hitos"].get(clave, 0)):
+		_asegurar()["hitos"][clave] = h
+		m.estado.registrar_accion("habilidad", {"accion": "hito", "id": clave})
+	if comprados().is_empty():
+		return
+	var d: Dictionary = m.catalogo_leyes["dinamica"]
+	var motivo := String(c["texto_motivo"])
+	var coh := mod("cohesion_desgaste")
+	if coh != 0.0:  # regen_cohesion_semanal es negativo (desgaste): un mod negativo lo reduce
+		m.fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]) * coh, motivo)
+	var apr := mod("aprobacion_desgaste")
+	if apr != 0.0:
+		m.fx.delta_aprobacion(float(d["desgaste_aprobacion_semanal"]) * apr, "")
+	var cap := mod("capital_regen")
+	if cap != 0.0:
+		m.fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * cap, motivo)
+	var fis := mod("fiscal_regen")
+	if fis != 0.0:
+		m.fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * fis, motivo)
+
+
+func reproducir(ent: Dictionary) -> void:
+	## Replay de una entrada «ext» del módulo habilidad.
+	if String(ent["accion"]) == "comprar" and bool(verificar(String(ent["a"]))["ok"]):
+		_comprar(String(ent["a"]))
+	elif String(ent["accion"]) == "olvidar" and bool(verificar_olvidar()["ok"]):
+		_olvidar()
