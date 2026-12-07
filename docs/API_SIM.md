@@ -2,6 +2,11 @@
 
 Índice de las funciones públicas de `sim/` con su documentación. Generado con `python3 tools/generar_api.py`; no editar a mano. Visión de conjunto y dependencias: `docs/ARQUITECTURA_SIM.md`.
 
+## `AvisosAsesores` (`sim/avisos_asesores.gd`)
+
+- `pendientes() -> Array[Dictionary]` — Todos los proyectos propios que merecen aviso, el más urgente primero: [{tipo, texto, accion, idx|carta_id, peso}].
+- `de_la_semana() -> Array[Dictionary]` — Avisos de esta semana (hasta el tope), cada uno con el asesor que lo da: [{asesor, texto, tipo, ...}]. Vacío sin asesores.
+
 ## `Datos` (`sim/datos.gd`)
 
 - `static leer_json(ruta: String) -> Variant` — Lee un archivo JSON y devuelve su contenido (Variant); null si no existe o no se puede leer.

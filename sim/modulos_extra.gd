@@ -15,6 +15,7 @@ var logros: MotorLogros  # logros con bono de aprobación (P07-02)
 var sintonia: Sintonia  # aprobación ligada a partido y sector (P07-07)
 var voceria: MotorVoceria  # vocería de gobierno (P07-03)
 var consultas: MotorConsultas  # ministros que consultan (P07-05)
+var avisos: AvisosAsesores  # asesores que avisan (P07-04)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -29,6 +30,7 @@ func _init(p_motor: MotorTurno) -> void:
 	sintonia = Sintonia.new(p_motor)
 	voceria = MotorVoceria.new(p_motor)
 	consultas = MotorConsultas.new(p_motor)
+	avisos = AvisosAsesores.new(p_motor)
 	canje = MotorCanjePromesa.new(p_motor)
 
 
