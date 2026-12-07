@@ -735,6 +735,11 @@
 - `static costo(m: MotorTurno, modo: String) -> float` — Capital político que cuesta rellenar con ese modo (0 si el modo no cobra o no existe).
 - `static cobrar(m: MotorTurno, modo: String) -> Dictionary` — Descuenta el costo del modo antes de rellenar. Sin capital suficiente no cobra y devuelve ok = false.
 - `static aplicar(m: MotorTurno, modo: String) -> void` — Aplica el cobro sin registrar la entrada (también lo usa el replay).
+- `static semanas_reembolso(m: MotorTurno, modo: String) -> int` — Semanas en que se devuelve el costo al deshacer el relleno (dueño, 7-dic-2026: «si se devuelve pero no de gol´pe»).
+- `static devolver(m: MotorTurno, modo: String) -> Dictionary` — «Deshacer» un relleno pagado: agenda la devolución del capital en cuotas iguales, una por amanecer. Queda en el guardado.
+- `static aplicar_devolucion(m: MotorTurno, modo: String) -> void` — Agenda las cuotas sin registrar la entrada (también lo usa el replay).
+- `static reproducir(m: MotorTurno, ent: Dictionary) -> void` — Replay de la entrada «ext» del módulo «relleno»: cobro o devolución agendada.
+- `static amanecer(m: MotorTurno) -> void` — Paga una cuota de cada devolución pendiente; las terminadas salen de la lista.
 
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 

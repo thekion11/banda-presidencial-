@@ -2480,11 +2480,11 @@
       "estrella_bono": 0.2
     },
     "relleno": {
-      "nota": "PR-05: pesos del botón Rellenar. cobertura: ministerio de un área aún sin ministro; ejecucion: bono de ejecución; ahorro: reducción de costo en movimientos; escandalo: penaliza el riesgo de escándalo. equilibrado prioriza cubrir áreas; eficaz prioriza el rendimiento puro. costo_capital: capital político que cobra el modo al usarlo (dueño, 7-dic-2026: «ocho sip debe costar»; cifra ilustrativa baja; RellenoGabinete).",
+      "nota": "PR-05: pesos del botón Rellenar. cobertura: ministerio de un área aún sin ministro; ejecucion: bono de ejecución; ahorro: reducción de costo en movimientos; escandalo: penaliza el riesgo de escándalo. equilibrado prioriza cubrir áreas; eficaz prioriza el rendimiento puro. costo_capital: capital político que cobra el modo al usarlo (dueño, 7-dic-2026: «ocho sip debe costar»; cifra ilustrativa baja; RellenoGabinete). semanas_reembolso: al «Deshacer» ese relleno el capital se devuelve en cuotas iguales durante esas semanas, no de golpe (dueño, 7-dic-2026: «si se devuelve pero no de gol´pe»).",
       "defecto": "equilibrado",
       "modos": {
         "equilibrado": {"nombre": "Equilibrado", "cobertura": 3.0, "ejecucion": 4.0, "ahorro": 0.5, "escandalo": 6.0, "afinidad": 1.5},
-        "eficaz": {"nombre": "Máxima eficacia", "costo_capital": 3.0, "cobertura": 0.5, "ejecucion": 8.0, "ahorro": 1.5, "escandalo": 1.0, "afinidad": 0.3}
+        "eficaz": {"nombre": "Máxima eficacia", "costo_capital": 3.0, "semanas_reembolso": 3, "cobertura": 0.5, "ejecucion": 8.0, "ahorro": 1.5, "escandalo": 1.0, "afinidad": 0.3}
       }
     },
     "titular": {"peso_reduccion_costo": 0.1, "peso_riesgo_escandalo": 0.1, "nota": "Quién lleva las cartas de un área: bono_ejecucion + peso_reduccion_costo x reduccion_costo_pa - peso_riesgo_escandalo x riesgo_escandalo (desempata el id)."},

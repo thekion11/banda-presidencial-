@@ -1832,6 +1832,7 @@
 "/gabinete/relleno/modos/eficaz/ejecucion": "num",
 "/gabinete/relleno/modos/eficaz/escandalo": "num",
 "/gabinete/relleno/modos/eficaz/nombre": "texto",
+"/gabinete/relleno/modos/eficaz/semanas_reembolso": "num",
 "/gabinete/relleno/modos/equilibrado": "dic",
 "/gabinete/relleno/modos/equilibrado/afinidad": "num",
 "/gabinete/relleno/modos/equilibrado/ahorro": "num",

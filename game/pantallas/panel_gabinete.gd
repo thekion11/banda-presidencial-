@@ -31,6 +31,7 @@ static func transicion_pendiente(motor: MotorTurno) -> bool:
 static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: Array, refrescar: Callable, auto: Dictionary = {}) -> void:
 	## PR-05: «Rellenar» completa solo los vacíos (nunca pisa lo escogido), explica por qué y se puede deshacer.
 	var previo: Array = []
+	var pagado := [""]  # modo del último relleno con costo, para devolver su capital al deshacer
 	var motivos := Tema.etiqueta("", 11, Tema.TEXTO_SUAVE)
 	motivos.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var fila := HBoxContainer.new()
@@ -51,6 +52,9 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 			previo.assign(elegidos)
 			var nuevos := motor.gabinete.rellenar(elegidos, String(modo))
 			motivos.text = "\n".join(nuevos.map(func(n: Dictionary) -> String: return String(n["motivo"])))
+			pagado[0] = String(modo) if float(cobro["costo"]) > 0.0 else ""
+			if not pagado[0].is_empty():  # dueño, 7-dic-2026: se devuelve, pero no de golpe
+				motivos.text += "\nSi deshaces, el capital se devuelve en %d cuotas semanales." % RellenoGabinete.semanas_reembolso(motor, pagado[0])
 			for n in nuevos:
 				elegidos.append(String(n["id"]))
 				auto[String(n["id"])] = true  # en el tablero se ven punteados: los puso el relleno, no tú
@@ -64,6 +68,10 @@ static func _agregar_relleno(raiz: VBoxContainer, motor: MotorTurno, elegidos: A
 			elegidos.assign(previo)
 			previo.clear()
 			motivos.text = ""
+			if not String(pagado[0]).is_empty():
+				var dev := RellenoGabinete.devolver(motor, String(pagado[0]))
+				pagado[0] = ""
+				motivos.text = "Se devolverán %d de capital en %d cuotas semanales." % [roundi(float(dev["costo"])), int(dev["semanas"])]
 			refrescar.call())
 	fila.add_child(deshacer)
 	raiz.add_child(Tema.etiqueta("Rellenar los cargos vacíos (no cambia lo que elegiste):", 11, Tema.TEXTO_SUAVE))

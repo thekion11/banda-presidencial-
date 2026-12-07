@@ -45,5 +45,23 @@ func _init() -> void:
 	motor.estado.indicadores["capital"] = 50.0
 	motor.mod.reproducir({"modulo": "relleno", "accion": "eficaz", "a": "", "b": ""})
 	_check(is_equal_approx(motor.estado.ind("capital"), 50.0 - costo), "el replay repite el cobro")
+	# 7-dic-2026 (b): al deshacer, el capital vuelve en cuotas semanales, no de golpe; el replay agenda lo mismo
+	var sem := RellenoGabinete.semanas_reembolso(motor, "eficaz")
+	_check(sem >= 2, "la devolución dura varias semanas (%d)" % sem)
+	motor.estado.indicadores["capital"] = 50.0
+	var n_dev := motor.estado.entradas.size()
+	var dev := RellenoGabinete.devolver(motor, "eficaz")
+	_check(bool(dev["ok"]) and motor.estado.ind("capital") == 50.0, "deshacer no devuelve de golpe")
+	_check(motor.estado.entradas.size() == n_dev + 1, "la devolución queda en el guardado")
+	_check(not bool(RellenoGabinete.devolver(motor, "equilibrado")["ok"]), "el equilibrado no tiene nada que devolver")
+	var copia_extra: Dictionary = motor.estado.extra.duplicate(true)
+	for i in sem:
+		RellenoGabinete.amanecer(motor)
+		_check(is_equal_approx(motor.estado.ind("capital"), 50.0 + costo * float(i + 1) / float(sem)), "cuota %d de %d" % [i + 1, sem])
+	RellenoGabinete.amanecer(motor)
+	_check(is_equal_approx(motor.estado.ind("capital"), 50.0 + costo) and not motor.estado.extra.has("reembolso_relleno"), "se devuelve exactamente el costo")
+	motor.estado.extra.erase("reembolso_relleno")
+	motor.mod.reproducir({"modulo": "relleno", "accion": "eficaz", "a": "devolver", "b": ""})
+	_check(motor.estado.extra.get("reembolso_relleno") == copia_extra.get("reembolso_relleno"), "el replay agenda las mismas cuotas")
 	print("DECISIONES 07DIC OK" if _fallos == 0 else "DECISIONES 07DIC FALLÓ")
 	quit(1 if _fallos > 0 else 0)
