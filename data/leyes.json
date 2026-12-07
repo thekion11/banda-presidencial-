@@ -1425,7 +1425,11 @@
             "delta": -1.0
           }
         ]
-      }
+      },
+      {"id": "mod_gobierno_digital", "institucion": "presidencia", "nombre": "Modernización 1: gobierno digital", "descripcion": "Trámites y expedientes en línea, con identidad digital única. Primera etapa de la modernización del Estado.", "tipo_ley": "ley_simple", "modernizacion": 1, "efectos": [{"ind": "riesgo_ejecucion", "delta": -3.0}, {"ind": "fiscal", "delta": -1.0}, {"ind": "aprobacion", "delta": 0.5}]},
+      {"id": "mod_compras_publicas", "institucion": "presidencia", "nombre": "Modernización 2: compras públicas", "descripcion": "Licitaciones abiertas y comparables. Menos sobrecostos en obras; los proveedores de siempre reclaman.", "tipo_ley": "ley_simple", "modernizacion": 2, "requiere": "mod_gobierno_digital", "efectos": [{"ind": "riesgo_ejecucion", "delta": -3.0}, {"ind": "fiscal", "delta": 1.5}, {"ind": "capital", "delta": -1.5}]},
+      {"id": "mod_servicio_civil", "institucion": "presidencia", "nombre": "Modernización 3: servicio civil", "descripcion": "Concursos por mérito y evaluación de desempeño. Los gremios de funcionarios resisten.", "tipo_ley": "ley_organica_constitucional", "modernizacion": 3, "requiere": "mod_compras_publicas", "efectos": [{"ind": "riesgo_ejecucion", "delta": -4.0}, {"ind": "cohesion", "delta": -2.0}, {"ind": "fiscal", "delta": 1.0}]},
+      {"id": "mod_simplificacion", "institucion": "presidencia", "nombre": "Modernización 4: simplificación de trámites", "descripcion": "Permisos con plazo y silencio positivo. Cierra la modernización del Estado.", "tipo_ley": "ley_simple", "modernizacion": 4, "requiere": "mod_servicio_civil", "efectos": [{"ind": "riesgo_ejecucion", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.0}, {"ind": "capital", "delta": 2.0}]}
     ]
   },
   "oposicion_activa": {

@@ -13,7 +13,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] P07-05 Ministros que hablan y consultan (eventos `consulta_ministro_*`).
 - [x] P07-06 Internos: «Empujar una promesa» y canje de carta por la de la promesa.
 - [x] P07-07 Aprobación ligada al partido, al sector político y al personaje (peso del personaje 0 hasta V3-15).
-- [ ] P07-10 Modernizar el Estado (reforma por etapas, ligada a instituciones).
+- [x] P07-10 Modernizar el Estado (reforma por etapas, ligada a instituciones).
 - [ ] P07-08 Países que proponen acuerdos económicos (después de V3-13).
 - [ ] P07-09 Empresas del Estado: modelo de gestión al aprobar y «Estado empresario» — **se hace dentro de V3-03..V3-10** (Bloque 2), no aparte.
 - [ ] P07-11 Pantalla de empresas del Estado: ver todas, **Potenciar, Expandir y Modernizar** — dentro de V3-05..V3-08 (Bloque 2), adelantados al inicio del Bloque 2.

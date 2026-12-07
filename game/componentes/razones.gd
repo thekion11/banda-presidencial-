@@ -43,6 +43,7 @@ const TEXTOS := {
 	"opo_ya_esta_semana": "Ya lo hiciste hace poco: vuelve a intentarlo en unas semanas.",
 	"inst_fuera_de_etapa": "Las reformas a las instituciones se proponen desde el gobierno: vuelve cuando estés en La Moneda.",
 	"inst_opcion_invalida": "Esa reforma no existe: elige una de la ficha de la institución.",
+	"inst_requiere_etapa": "Esa etapa de la modernización viene después: aprueba primero la etapa anterior.",
 	"inst_ya_vigente": "Esa reforma ya está vigente: elige otra.",
 	"lp_fuera_de_etapa": "La Ley de Presupuestos se presenta en el gobierno: espera a gobernar.",
 	"lp_orientacion_invalida": "Esa orientación no existe: elige expansivo, neutro o austero.",

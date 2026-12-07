@@ -306,6 +306,7 @@
 - `reforma(id: String) -> Dictionary` — Definición de una reforma ({id, institucion, nombre, descripcion, tipo_ley, efectos}) o {} si no existe.
 - `reformas_de(institucion_id: String) -> Array[Dictionary]` — Reformas posibles de una institución, con su situación: [{…definición, vigente, prob_senado, prob_camara}].
 - `vigentes() -> Array[String]` — Ids de las reformas aprobadas en esta partida, en orden alfabético.
+- `modernizacion() -> Dictionary` — Avance de la modernización del Estado (P07-10): {hechas, total, siguiente} con la siguiente etapa por aprobar ("" si terminó).
 - `semanas_para_reforma() -> int` — Semanas que faltan para poder proponer otra reforma institucional (0 = ya se puede).
 - `verificar(id: String) -> Dictionary` — ¿Se puede proponer esta reforma ahora? {ok, costo, costo_capital, tipo_ley} o {ok:false, razon}.
 - `proponer(id: String) -> Dictionary` — Propone la reforma: gasta movimientos y capital y se vota en el Senado y la Cámara con el quórum de su tipo de norma. Si se aprueba queda
