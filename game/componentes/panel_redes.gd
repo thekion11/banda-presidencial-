@@ -42,6 +42,11 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable) 
 	for h in col.get_children():
 		col.remove_child(h)
 		h.queue_free()
+	if motor.estado.etapa == "gobierno" and motor.catalogo_leyes.has("voceria"):  # P07-03: la vocería va sobre el muro
+		col.add_child(SeccionVoceria.crear(motor, func(txt: String) -> void:
+			if al_cambiar.is_valid():
+				al_cambiar.call(txt)
+			_armar(col, motor, al_cambiar)))
 	var cfg: Dictionary = motor.catalogo_leyes["redes"]
 	var puede := motor.redes.restantes() > 0
 	var cupo := Tema.etiqueta(texto_cupo(motor), 12, Tema.ORO if puede else Tema.TEXTO_SUAVE, false, 600)

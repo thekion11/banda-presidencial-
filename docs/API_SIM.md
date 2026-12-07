@@ -499,6 +499,17 @@
 - `asignar_cuota(id: String, tipo: String, valor: String) -> Dictionary` — Entrega a un aliado un ministerio o asesor que pide.
 - `quitar_cuota(id: String, tipo: String, valor: String) -> Dictionary` — Retira esa cuota a un aliado.
 
+## `MotorVoceria` (`sim/motor_voceria.gd`)
+
+- `tipo(id: String) -> Dictionary` — Datos de un tipo de vocería ({} si no existe).
+- `usada_esta_semana() -> bool` — Verdadero si ya se usó la vocería en la semana actual (una por semana).
+- `hay_logro() -> bool` — ¿Hay algo que defender? Una promesa cumplida o una obra terminada.
+- `rendimiento(id: String) -> float` — Multiplicador por repetir: 1 la primera vez, decaimiento^n si se repite n semanas seguidas.
+- `riesgo(id: String) -> float` — Probabilidad de que salga mal ahora.
+- `verificar(id: String) -> Dictionary` — ¿Se puede usar la vocería de tipo `id` ahora? {ok, costo, efecto, riesgo} o {ok:false, razon}.
+- `usar(id: String) -> Dictionary` — Usa la vocería. {ok, salio_mal, delta} o {ok:false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo vocería.
+
 ## `Partida` (`sim/partida.gd`)
 
 - `static armar(datos: Dictionary, semilla: int) -> MotorTurno` — Motor con los catálogos cargados y el estado vacío (sin partido ni primer turno).

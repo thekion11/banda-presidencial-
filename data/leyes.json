@@ -3421,6 +3421,19 @@
     "efecto_max": 3.0,
     "texto_motivo": "sintonía con tu partido y tu sector"
   },
+  "voceria": {
+    "nota": "P07-03 (dueño, 7-dic-2026: «la vocería debería de buscar subir la aprobación»). Una acción por semana en gobierno, cuesta movimientos. Repetir el mismo tipo rinde menos (decaimiento por cada repetición seguida). Con aprobación bajo umbral_credibilidad el riesgo sube; si sale mal, resta. Cifras ILUSTRATIVAS.",
+    "costo_movimientos": 1,
+    "decaimiento": 0.6,
+    "umbral_credibilidad": 35.0,
+    "riesgo_extra_baja_credibilidad": 0.2,
+    "texto_motivo": "vocería de gobierno",
+    "tipos": [
+      {"id": "instalar", "texto": "Instalar un mensaje", "detalle": "La vocera fija el tema de la semana en los medios.", "efecto": 0.8, "riesgo": 0.1, "mal": -0.6},
+      {"id": "desmentir", "texto": "Desmentir una crítica", "detalle": "Responde a la oposición con datos. Si no convence, la crítica crece.", "efecto": 1.0, "riesgo": 0.25, "mal": -1.2},
+      {"id": "defender", "texto": "Defender un logro", "detalle": "Muestra una promesa cumplida u obra terminada. Necesita algo que mostrar.", "efecto": 1.4, "riesgo": 0.05, "mal": -0.4, "requiere_logro": true}
+    ]
+  },
   "logros": {
     "nota": "P07-02 (dueño, 7-dic-2026: «de cumplir todas las promesas se agrega un logro y da un beneficio de 1 por ciento de aprobación por semana», «agregar logros, por cada logro un 0,4 de aprobación por semana» y «sin tope»). Los bonos se suman tal cual cada semana de gobierno, después del piso ideológico y de la luna de miel; la aprobación solo respeta su techo de 100. Una partida «con trucos» no gana logros. Condiciones: promesas_todas, promesas_frac (valor), ind_min (ind, valor), conteo_min (campo, valor) y semanas_gobierno (valor). Cifras ILUSTRATIVAS.",
     "bono_promesas": 1.0,
