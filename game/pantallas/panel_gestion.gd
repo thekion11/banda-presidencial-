@@ -23,8 +23,9 @@ static func crear(p_motor: MotorTurno, p_avisar: Callable, p_cambio: Callable) -
 
 
 func construir() -> void:
-	var fila := HBoxContainer.new()
-	fila.add_theme_constant_override("separation", 4)
+	var fila := GridContainer.new()  # seis pestañas no caben en una fila de 358 px: dos filas de tres
+	fila.add_theme_constant_override("h_separation", 4)
+	fila.add_theme_constant_override("v_separation", 4)
 	var tabs: Array = TABS
 	if motor.estado.etapa == "oposicion":  # sin gabinete ni movimientos internos: solo alianzas
 		tabs = [["coalicion", "Coalición"]]
@@ -37,16 +38,11 @@ func construir() -> void:
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
 		if pestana == "ciencia":
 			pestana = "gabinete"
+	fila.columns = mini(tabs.size(), 3)
 	for t in tabs:
 		var b := Tema.boton(t[1], Tema.ORO if pestana == t[0] else Tema.PANEL, Tema.TINTA if pestana == t[0] else Tema.TEXTO, 12, 44)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.x = 0.0
-		for st in ["normal", "hover", "pressed", "focus", "disabled"]:  # seis pestañas en 358 px: relleno lateral mínimo
-			if b.has_theme_stylebox_override(st):
-				var sb := b.get_theme_stylebox(st).duplicate() as StyleBox
-				sb.content_margin_left = 3.0
-				sb.content_margin_right = 3.0
-				b.add_theme_stylebox_override(st, sb)
 		b.pressed.connect(func() -> void:
 			pestana = t[0]
 			reconstruir())
