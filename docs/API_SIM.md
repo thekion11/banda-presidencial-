@@ -439,7 +439,17 @@
 - `amanecer() -> void` — Gobierno: al empezar cada gobierno aplica los mods de biografía y rasgos; cada semana, los del estilo.
 - `verificar_cambio(nuevo: String) -> Dictionary` — ¿Se puede cambiar al estilo `nuevo`? Una vez por gobierno, con capital suficiente.
 - `cambiar_estilo(nuevo: String) -> Dictionary` — Cambia el estilo de liderazgo pagando capital; se registra como entrada «ext». {ok} o {ok:false, razon} sin cambiar nada.
-- `reproducir(ent: Dictionary) -> void` — Replay de un cambio de estilo.
+- `reproducir(ent: Dictionary) -> void` — Replay de un cambio de estilo o de un gesto con una figura.
+- `reaccion(clave: String) -> float` — Reacción de los actores a tu estilo (ministros_lealtad, congreso, oposicion_mesa); 0 sin personaje propio. No crea estado.
+- `static apoyo_congreso(estado: EstadoSimulacion, leyes: Dictionary) -> float` — Apoyo extra (o menos) del Congreso por tu estilo de liderazgo, gobernando con personaje propio; 0 en otro caso.
+- `eventos_semana() -> Array[Dictionary]` — Eventos de la semana del personaje (esqueletos, relaciones, prensa) para la lista de MotorEventos; los entrega una vez.
+- `pasado() -> Array` — Esqueletos en el clóset: los de partido.personaje.pasado o, si no se eligieron, los sorteados con la semilla (0 a max_esqueletos).
+- `revelados() -> Array` — Esqueletos que ya salieron a la luz.
+- `reputacion() -> float` — Reputación 0 (quemado) a 100 (limpio): parte de reputacion_ini, baja por cada esqueleto y más por cada uno revelado.
+- `figuras() -> Array` — Las figuras ficticias de tu personaje (ids): las de partido.personaje.relaciones o las sorteadas con la semilla.
+- `relacion(id: String) -> float` — Vínculo con una figura (−100..100): valor inicial más lo que movieron el estilo, los gestos y el pasado.
+- `verificar_gesto(id: String, tipo: String) -> Dictionary` — ¿Se puede hacer un gesto («acercar» cuesta capital, «enfrentar» da cohesión) con esa figura? Uno por semana, gobernando.
+- `gesto(id: String, tipo: String) -> Dictionary` — Gesto con una figura (entrada «ext», accion «relacion»): mueve el vínculo y puede gatillar su evento. {ok} o {ok:false, razon}.
 
 ## `MotorPresupuesto` (`sim/motor_presupuesto.gd`)
 

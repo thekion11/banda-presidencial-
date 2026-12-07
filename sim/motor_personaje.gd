@@ -6,12 +6,19 @@ extends RefCounted
 ## que se aplican una vez al empezar cada gobierno sobre el valor del indicador, con tope ±tope_mod_indicador por indicador. Estilo de
 ## liderazgo (base de V3-19): deltas semanales en gobierno; se cambia una vez por gobierno pagando capital (entrada «ext», módulo
 ## «personaje»). Sin `partido.personaje` (guardados viejos) no hace nada: la UI ve la trayectoria derivada de la habilidad.
-## Estado: estado.extra["personaje"] = {aplicado: ciclo, estilo: S, cambio: ciclo}. Cifras en data/leyes.json › personaje.
+## V3-17: esqueletos en el clóset sorteados con azar propio (Huella.fnv32 de la semilla) que pueden salir a la luz cada semana de gobierno;
+## la reputación modula el daño. V3-18: 3 figuras ficticias con vínculo −100..100 que cambia con el estilo, los gestos (entrada «ext»
+## accion «relacion») y el pasado; al cruzar ±umbral dan su evento una vez por gobierno. V3-19: el estilo cambia la lealtad de los
+## ministros (presupuesto), el apoyo del Congreso (MotorLegal), la mesa de la oposición (oposicion_mesa) y el tono de la prensa.
+## Estado: estado.extra["personaje"] = {aplicado: ciclo, estilo: S, cambio: ciclo[, revelados: [id], rel: {id: delta}, gatillo: {clave: ciclo},
+## gesto: semana]} (las claves opcionales se crean solo al ocurrir algo). Cifras en data/leyes.json › personaje.
 
 const INDICADORES := ["aprobacion", "capital", "cohesion", "fiscal"]
 const ETAPAS := ["formacion", "oficio", "politica"]
 
 var _ref: WeakRef
+var _azar := RandomNumberGenerator.new()
+var _eventos: Array[Dictionary] = []  # eventos de la semana (pasado, relaciones, prensa), los entrega eventos_semana()
 var m: MotorTurno:
 	get:
 		return _ref.get_ref() as MotorTurno
@@ -68,6 +75,9 @@ static func crear(partido: Dictionary, pj: Dictionary, leyes: Dictionary) -> Dic
 		return v
 	partido["personaje"] = {"nombre": MotorCartas.limpiar_nombre(String(pj.get("nombre", "")), int(cfg["largo_nombre_max"])),
 		"etapas": (pj["etapas"] as Dictionary).duplicate(), "rasgos": (pj["rasgos"] as Array).duplicate(), "estilo": String(pj["estilo"])}
+	for k in ["pasado", "relaciones"]:  # opcionales (V3-17/18): sin ellos se sortean con la semilla
+		if pj.has(k):
+			partido["personaje"][k] = pj[k].duplicate()
 	return {"ok": true}
 
 
@@ -136,6 +146,8 @@ func amanecer() -> void:
 	var st := _st()
 	var c := _cfg()
 	if int(st["aplicado"]) != m.estado.ciclo:
+		if int(st["aplicado"]) == 0:  # puntos de creación de los esqueletos: una sola vez, en el primer gobierno
+			m.fx.sumar_ind("capital", float(c["pasado"]["capital_por_esqueleto"]) * float(pasado().size()), String(c["texto_motivo_pasado"]))
 		st["aplicado"] = m.estado.ciclo
 		var md := mods(m.estado.partido["personaje"], c)
 		for k in md:
@@ -143,6 +155,9 @@ func amanecer() -> void:
 	var sem: Dictionary = c["estilos"][String(st["estilo"])]["semanal"]
 	for k in sem:
 		m.fx.sumar_ind(String(k), float(sem[k]), String(c["texto_motivo_estilo"]))
+	_semana_pasado()
+	_semana_relaciones()
+	_semana_prensa()
 
 
 func verificar_cambio(nuevo: String) -> Dictionary:
@@ -177,6 +192,199 @@ func _aplicar_cambio(nuevo: String) -> void:
 
 
 func reproducir(ent: Dictionary) -> void:
-	## Replay de un cambio de estilo.
+	## Replay de un cambio de estilo o de un gesto con una figura.
 	if String(ent["accion"]) == "estilo" and bool(verificar_cambio(String(ent["a"]))["ok"]):
 		_aplicar_cambio(String(ent["a"]))
+	elif String(ent["accion"]) == "relacion" and bool(verificar_gesto(String(ent["a"]), String(ent["b"]))["ok"]):
+		_aplicar_gesto(String(ent["a"]), String(ent["b"]))
+
+
+
+# ---------------------------------------------------------------- V3-19: reacciones al estilo
+func reaccion(clave: String) -> float:
+	## Reacción de los actores a tu estilo (ministros_lealtad, congreso, oposicion_mesa); 0 sin personaje propio. No crea estado.
+	if not activo():
+		return 0.0
+	var est := String(m.estado.extra.get("personaje", {}).get("estilo", m.estado.partido["personaje"]["estilo"]))
+	return float(_cfg()["estilos"].get(est, {}).get(clave, 0.0))
+
+
+static func apoyo_congreso(estado: EstadoSimulacion, leyes: Dictionary) -> float:
+	## Apoyo extra (o menos) del Congreso por tu estilo de liderazgo, gobernando con personaje propio; 0 en otro caso.
+	var pj: Dictionary = estado.partido.get("personaje", {})
+	if pj.is_empty() or estado.etapa != "gobierno" or not leyes.has("personaje"):
+		return 0.0
+	var est := String(estado.extra.get("personaje", {}).get("estilo", pj.get("estilo", "")))
+	return float(leyes["personaje"]["estilos"].get(est, {}).get("congreso", 0.0))
+
+
+func _semana_prensa() -> void:
+	var c := _cfg()
+	var sem := m.eventos.semana_abs()
+	if sem % int(c["prensa_cada_semanas"]) != 0:
+		return
+	var pr: Dictionary = c["estilos"][estilo()]["prensa"]
+	m.fx.sumar_ind("aprobacion", float(pr["aprobacion"]), String(c["texto_motivo_prensa"]))
+	_eventos.append(_evento("pj_prensa_%d" % sem, String(pr["titular"]), String(c["estilos"][estilo()]["reaccion"]), true))
+
+
+func _evento(id: String, titulo: String, desc: String, menor: bool) -> Dictionary:
+	return {"id": id, "titulo": titulo, "descripcion": desc, "hora": String(_cfg()["hora_evento"]), "votacion": null, "efectos": [], "menor": menor}
+
+
+func eventos_semana() -> Array[Dictionary]:
+	## Eventos de la semana del personaje (esqueletos, relaciones, prensa) para la lista de MotorEventos; los entrega una vez.
+	var r := _eventos.duplicate()
+	_eventos.clear()
+	return r
+
+
+func _aplicar(efectos: Dictionary, motivo: String) -> void:
+	for k in efectos:
+		m.fx.sumar_ind(String(k), float(efectos[k]), motivo)
+
+
+# ---------------------------------------------------------------- V3-17: pasado y reputación
+func _sorteo(clave: String, ids: Array, n: int) -> Array:
+	var orden := ids.duplicate()
+	orden.sort()
+	_azar.seed = Huella.fnv32("%d:pj:%s" % [m.estado.semilla, clave])
+	for i in range(orden.size() - 1, 0, -1):
+		var j := _azar.randi_range(0, i)
+		var t: Variant = orden[i]
+		orden[i] = orden[j]
+		orden[j] = t
+	return orden.slice(0, n)
+
+
+func pasado() -> Array:
+	## Esqueletos en el clóset: los de partido.personaje.pasado o, si no se eligieron, los sorteados con la semilla (0 a max_esqueletos).
+	if not activo():
+		return []
+	var pj: Dictionary = m.estado.partido["personaje"]
+	if pj.has("pasado"):
+		return pj["pasado"]
+	var c: Dictionary = _cfg()["pasado"]
+	_azar.seed = Huella.fnv32("%d:pj:n_pasado" % m.estado.semilla)
+	return _sorteo("pasado", c["esqueletos"].keys(), _azar.randi_range(0, int(c["max_esqueletos"])))
+
+
+func revelados() -> Array:
+	## Esqueletos que ya salieron a la luz.
+	return m.estado.extra.get("personaje", {}).get("revelados", [])
+
+
+func reputacion() -> float:
+	## Reputación 0 (quemado) a 100 (limpio): parte de reputacion_ini, baja por cada esqueleto y más por cada uno revelado.
+	var c: Dictionary = _cfg().get("pasado", {})
+	if c.is_empty():
+		return 0.0
+	return clampf(float(c["reputacion_ini"]) - float(c["reputacion_por_esqueleto"]) * pasado().size()
+			- float(c["reputacion_por_revelado"]) * revelados().size(), 0.0, 100.0)
+
+
+func _semana_pasado() -> void:
+	var c: Dictionary = _cfg()["pasado"]
+	var sem := m.eventos.semana_abs()
+	for id in pasado():
+		if revelados().has(id):
+			continue
+		var e: Dictionary = c["esqueletos"][String(id)]
+		_azar.seed = Huella.fnv32("%d:%d:pj:esq:%s" % [m.estado.semilla, sem, id])
+		if _azar.randf() >= float(e["prob_semana"]):
+			continue
+		var dano := float(c["dano_aprobacion"]) * (2.0 - reputacion() / 100.0)  # buena reputación amortigua
+		var st := _st()
+		if not st.has("revelados"):
+			st["revelados"] = []
+		(st["revelados"] as Array).append(String(id))
+		var motivo := String(_cfg()["texto_motivo_pasado"])
+		m.fx.sumar_ind("aprobacion", -dano, motivo)
+		_aplicar(e["efectos"], motivo)
+		for f in c["rel_al_revelar"]:
+			_mover(String(f), float(c["rel_al_revelar"][f]))
+		_eventos.append(_evento("pj_esq_%s" % id, String(e["titulo"]), String(e["descripcion"]), false))
+
+
+# ---------------------------------------------------------------- V3-18: relaciones con figuras ficticias
+func figuras() -> Array:
+	## Las figuras ficticias de tu personaje (ids): las de partido.personaje.relaciones o las sorteadas con la semilla.
+	if not activo():
+		return []
+	var pj: Dictionary = m.estado.partido["personaje"]
+	if pj.has("relaciones"):
+		return (pj["relaciones"] as Dictionary).keys()
+	var c: Dictionary = _cfg()["relaciones"]
+	return _sorteo("relaciones", c["figuras"].keys(), int(c["cantidad"]))
+
+
+func relacion(id: String) -> float:
+	## Vínculo con una figura (−100..100): valor inicial más lo que movieron el estilo, los gestos y el pasado.
+	var c: Dictionary = _cfg()["relaciones"]
+	var ini := float(m.estado.partido["personaje"].get("relaciones", {}).get(id, c["figuras"][id]["ini"]))
+	var d := float(m.estado.extra.get("personaje", {}).get("rel", {}).get(id, 0.0))
+	return clampf(ini + d, float(c["rango_min"]), float(c["rango_max"]))
+
+
+func _mover(id: String, delta: float) -> void:
+	if not figuras().has(id) or delta == 0.0:
+		return
+	var st := _st()
+	if not st.has("rel"):
+		st["rel"] = {}
+	var c: Dictionary = _cfg()["relaciones"]
+	var antes := relacion(id)
+	var nuevo := clampf(antes + delta, float(c["rango_min"]), float(c["rango_max"]))
+	st["rel"][id] = float(st["rel"].get(id, 0.0)) + nuevo - antes  # acotado: el vínculo no se acumula fuera del rango
+	var u := float(c["umbral"])
+	for lado in [["aliado", nuevo >= u and antes < u], ["enemigo", nuevo <= -u and antes > -u]]:
+		var clave := "%s:%s" % [id, lado[0]]
+		if not bool(lado[1]) or int(st.get("gatillo", {}).get(clave, -1)) == m.estado.ciclo:
+			continue
+		if not st.has("gatillo"):
+			st["gatillo"] = {}
+		st["gatillo"][clave] = m.estado.ciclo
+		var ev: Dictionary = c["figuras"][id][lado[0]]
+		_aplicar(ev["efectos"], String(_cfg()["texto_motivo_relacion"]))
+		_eventos.append(_evento("pj_rel_%s" % clave.replace(":", "_"), String(ev["titulo"]), String(ev["descripcion"]), false))
+
+
+func _semana_relaciones() -> void:
+	var c: Dictionary = _cfg()["relaciones"]
+	for id in figuras():
+		_mover(String(id), float(c["figuras"][id]["por_estilo"].get(estilo(), 0.0)))
+
+
+func verificar_gesto(id: String, tipo: String) -> Dictionary:
+	## ¿Se puede hacer un gesto («acercar» cuesta capital, «enfrentar» da cohesión) con esa figura? Uno por semana, gobernando.
+	if not activo() or m.estado.etapa != "gobierno":
+		return {"ok": false, "razon": "personaje_sin_gobierno"}
+	if not figuras().has(id) or not tipo in ["acercar", "enfrentar"]:
+		return {"ok": false, "razon": "personaje_figura"}
+	if int(m.estado.extra.get("personaje", {}).get("gesto", -1)) == m.eventos.semana_abs():
+		return {"ok": false, "razon": "personaje_gesto_usado"}
+	if tipo == "acercar" and m.estado.ind("capital") < float(_cfg()["relaciones"]["gesto_costo_capital"]):
+		return {"ok": false, "razon": "personaje_gesto_sin_capital"}
+	return {"ok": true}
+
+
+func gesto(id: String, tipo: String) -> Dictionary:
+	## Gesto con una figura (entrada «ext», accion «relacion»): mueve el vínculo y puede gatillar su evento. {ok} o {ok:false, razon}.
+	var v := verificar_gesto(id, tipo)
+	if not bool(v["ok"]):
+		return v
+	m.estado.registrar_entrada("ext", {"modulo": "personaje", "accion": "relacion", "a": id, "b": tipo})
+	_aplicar_gesto(id, tipo)
+	return {"ok": true}
+
+
+func _aplicar_gesto(id: String, tipo: String) -> void:
+	var c: Dictionary = _cfg()["relaciones"]
+	var motivo := String(_cfg()["texto_motivo_relacion"])
+	_st()["gesto"] = m.eventos.semana_abs()
+	if tipo == "acercar":
+		m.fx.sumar_ind("capital", -float(c["gesto_costo_capital"]), motivo)
+	else:
+		m.fx.sumar_ind("cohesion", float(c["enfrentar_cohesion"]), motivo)
+	_mover(id, float(c["gesto_" + tipo]))
+	m.estado.registrar_accion("personaje_relacion", {"figura": id, "gesto": tipo})

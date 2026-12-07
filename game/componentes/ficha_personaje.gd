@@ -2,7 +2,8 @@ class_name FichaPersonaje
 extends RefCounted
 ## V3-20: ficha del personaje del jugador (biografía, habilidad, rasgos, estilo vigente). Se abre desde la pausa (escritorio) y desde la
 ## pestaña Gabinete (teléfono). Gobernando ofrece cambiar de estilo una vez por gobierno pagando capital (MotorPersonaje.cambiar_estilo,
-## entrada «ext»). Atrás (meta «atras») o «Cerrar» la quitan.
+## entrada «ext»). V3-17/18/19: reputación y pasado, relaciones con figuras ficticias (gestos «Acercarte» y «Enfrentar», uno por semana)
+## y cómo reaccionan ministros, Congreso, oposición y prensa a tu estilo. Atrás (meta «atras») o «Cerrar» la quitan.
 
 
 static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
@@ -69,8 +70,12 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 		_linea(col, "Rasgos", "\n".join(rs))
 	var est := mp.estilo()
 	if cfg["estilos"].has(est):
-		_linea(col, "Estilo de liderazgo", String(cfg["estilos"][est]["nombre"]))
-	if not mp.activo() or motor.estado.etapa != "gobierno":
+		_linea(col, "Estilo de liderazgo", "%s. %s" % [cfg["estilos"][est]["nombre"], cfg["estilos"][est].get("reaccion", "")])
+	if not mp.activo():
+		return
+	_pasado(col, mp, cfg)
+	_relaciones(col, motor, mp, cfg, avisar, tras_cambio)
+	if motor.estado.etapa != "gobierno":
 		return
 	col.add_child(Tema.etiqueta("Cambiar de estilo (una vez por gobierno, cuesta %d de capital)" % roundi(float(cfg["costo_cambio_estilo"])), 12, Tema.TEXTO_SUAVE))
 	for id in cfg["estilos"]:
@@ -89,3 +94,41 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 			else:
 				avisar.call(Razones.texto(r)))
 		col.add_child(b)
+
+
+static func _pasado(col: VBoxContainer, mp: MotorPersonaje, cfg: Dictionary) -> void:
+	var rep := mp.reputacion()
+	var lin: Array = ["Reputación: %d de 100 (%s)" % [roundi(rep), "limpia" if rep >= 60.0 else ("dañada" if rep >= 30.0 else "quemada")]]
+	for id in mp.pasado():
+		lin.append("%s: %s" % [cfg["pasado"]["esqueletos"][id]["nombre"], "salió a la luz" if mp.revelados().has(id) else "aún oculto"])
+	if mp.pasado().is_empty():
+		lin.append("Sin esqueletos en el clóset.")
+	_linea(col, "Pasado y reputación", "\n".join(lin))
+	col.add_child(FilasUI.nota("Hechos ficticios. Un esqueleto puede salir a la luz cualquier semana de gobierno."))
+
+
+static func _relaciones(col: VBoxContainer, motor: MotorTurno, mp: MotorPersonaje, cfg: Dictionary, avisar: Callable, tras: Callable) -> void:
+	var rc: Dictionary = cfg["relaciones"]
+	col.add_child(Tema.etiqueta("Relaciones (al llegar a ±%d dan su evento)" % roundi(float(rc["umbral"])), 12, Tema.TEXTO_SUAVE))
+	col.add_child(FilasUI.nota("Personajes ficticios. Cifras ilustrativas."))
+	for id in mp.figuras():
+		var f: Dictionary = rc["figuras"][id]
+		_linea(col, "%s, %s" % [f["nombre"], f["papel"]], "Vínculo: %+d" % roundi(mp.relacion(String(id))))
+		if motor.estado.etapa != "gobierno":
+			continue
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 8)
+		for tipo in [["acercar", "Acercarte (%d de capital)" % roundi(float(rc["gesto_costo_capital"]))], ["enfrentar", "Enfrentar"]]:
+			var b := Tema.boton(String(tipo[1]), Tema.PANEL, Tema.TEXTO, 13, 48)
+			b.name = "Gesto_%s_%s" % [id, tipo[0]]
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			var ver := mp.verificar_gesto(String(id), String(tipo[0]))
+			b.disabled = not bool(ver["ok"])
+			b.tooltip_text = "" if bool(ver["ok"]) else Razones.texto(ver)
+			b.pressed.connect(func() -> void:
+				var r := mp.gesto(String(id), String(tipo[0]))
+				avisar.call("Tu vínculo con %s ahora es %+d." % [f["nombre"], roundi(mp.relacion(String(id)))] if bool(r["ok"]) else Razones.texto(r))
+				if bool(r["ok"]):
+					tras.call())
+			fila.add_child(b)
+		col.add_child(fila)

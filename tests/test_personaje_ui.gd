@@ -100,6 +100,12 @@ func _correr() -> void:
 	_check(not b.disabled, "con capital y gobernando el cambio está disponible")
 	b.pressed.emit()
 	_check(m.mod.personaje.estilo() != String(cfg["estilo_defecto"]) and m.estado.entradas.any(func(e: Dictionary) -> bool: return String(e.get("tipo", "")) == "ext"), "cambiar el estilo registra la entrada")
+	_check(textos.any(func(t: String) -> bool: return t.begins_with("Reputación:")), "la ficha muestra la reputación (V3-17)")
+	var gestos := f.find_children("Gesto_*", "Button", true, false)
+	_check(gestos.size() == 2 * int(cfg["relaciones"]["cantidad"]), "la ficha ofrece gestos con cada figura (V3-18)")
+	var ge: Button = gestos[1]
+	ge.pressed.emit()
+	_check(m.estado.extra["personaje"].has("gesto"), "un gesto desde la ficha queda en el estado")
 	for bb in f.find_children("*", "Button", true, false):
 		_check((bb as Button).get_global_rect().size.y >= Tema.TACTIL - 0.5, "botón de la ficha ≥ 44 px")
 	f.queue_free()

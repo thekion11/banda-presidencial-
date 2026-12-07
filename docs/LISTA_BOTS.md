@@ -54,4 +54,6 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 ## Bloque 3 — Resto de Sistemas v3 (V3-15 a V3-28), en el orden de `docs/PENDIENTES_USUARIO.md`.
 - [x] V3-15 Base del personaje (`sim/motor_personaje.gd`, `partido.personaje`, trayectoria que propone la habilidad sin apilar bonos).
 - [x] V3-16 Biografía por etapas y rasgos con pro y contra; tope 15 % por indicador.
-- [ ] V3-19 Estilo de liderazgo: base hecha (deltas semanales y cambio con capital, entrada `ext` «personaje»); faltan reacciones de ministros, prensa y Congreso.
+- [x] V3-17 Pasado y reputación: esqueletos sorteados con azar propio que salen a la luz como eventos.
+- [x] V3-18 Relaciones con 3 figuras ficticias (estilo, gestos y pasado las mueven; eventos al cruzar ±60).
+- [x] V3-19 Estilo de liderazgo: reacciones de ministros (lealtad), Congreso (apoyo), oposición (`oposicion_mesa`) y prensa.

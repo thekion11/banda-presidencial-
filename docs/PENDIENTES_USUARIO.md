@@ -181,9 +181,9 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [ ] V3-14 (F) Negociar, modernizar capítulos de los vigentes y ratificar; entrada `acuerdo`; pestaña «Acuerdos».
 - [x] V3-15 (A) Base: `personaje` en datos, trayectoria a′ (propone la habilidad, se puede cambiar, sin apilar bonos), `partido.personaje`, migración de guardados.
 - [x] V3-16 (A) Biografía por etapas y rasgos con trade-off; tope 15 % por indicador.
-- [ ] V3-17 (A) Reputación y pasado (esqueletos en el clóset como eventos).
-- [ ] V3-18 (A) Relaciones con figuras ficticias y sus eventos.
-- [ ] V3-19 (A) Estilo de liderazgo: reacciones de ministros, prensa y Congreso; entrada `personaje`.
+- [x] V3-17 (A) Reputación y pasado (esqueletos en el clóset como eventos).
+- [x] V3-18 (A) Relaciones con figuras ficticias y sus eventos.
+- [x] V3-19 (A) Estilo de liderazgo: reacciones de ministros, prensa y Congreso; entrada `personaje`.
 - [x] V3-20 (A) Paso «Tu personaje» en la afiliación y ficha en pausa.
 - [ ] V3-21 (C) `sim/puntos_habilidad.gd`: puntos por legado y por hitos; árbol; entrada `habilidad`.
 - [ ] V3-22 (C) Gastar puntos en `pantalla_fin` y vista en pausa.
