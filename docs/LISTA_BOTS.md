@@ -39,7 +39,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 
 ## Bloque 2 — Sistemas v3: Estado y economía (`docs/PENDIENTES_USUARIO.md`, `docs/DISENO_SISTEMAS_V3.md`)
 - [x] V3-03 Catálogo `data/empresas_estado.json` (todas las reales, control total y parcial, con fuente).
-- [ ] V3-04 `motor_empresas.gd`: resultado semanal a fiscal (Codelco ↔ cobre, ENAP ↔ petróleo), sin doble conteo.
+- [x] V3-04 `motor_empresas.gd`: resultado semanal a fiscal (Codelco ↔ cobre, ENAP ↔ petróleo), sin doble conteo.
 - [ ] V3-05 Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha.
 - [ ] V3-06 Retiro de utilidades y mejoras; entrada `empresa`.
 - [ ] V3-07 Expansiones y servicios.
