@@ -481,6 +481,13 @@
 - `cancelar(id: String) -> Dictionary` — Cancela un programa en curso: lo gastado no se devuelve. {ok} o {ok:false, razon}.
 - `amanecer() -> void` — Paso semanal en gobierno: cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo tec.
+- `cartas_permanentes() -> Array` — Ids de las cartas permanentes (una por tecnología completada, en orden de completado).
+- `recarga_restante(id: String) -> int` — Semanas que faltan para volver a jugar la carta permanente `id` (0 si está lista).
+- `efectos_carta(id: String) -> Array` — Efectos de la carta permanente según la rama de la tecnología.
+- `costo_carta() -> int` — Movimientos que cuesta jugar una carta permanente.
+- `verificar_carta(id: String) -> Dictionary` — ¿Se puede jugar la carta permanente `id`? {ok, costo} o {ok:false, razon}.
+- `jugar_carta(id: String) -> Dictionary` — Juega la carta permanente de una tecnología: cobra movimientos, aplica sus efectos y la deja en recarga.
+- `titular_nueva(id: String) -> String` — Titular breve al completar una tecnología: «Nueva tecnología: …».
 
 ## `MotorTrucos` (`sim/motor_trucos.gd`)
 

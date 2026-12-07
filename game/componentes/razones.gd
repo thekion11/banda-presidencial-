@@ -71,6 +71,8 @@ const TEXTOS := {
 	"tec_sin_requisitos": "Primero completa la tecnología que este programa necesita.",
 	"tec_sin_cupo": "Ya tienes un programa de investigación en curso: espera a que termine o cancélalo.",
 	"tec_no_activa": "Ese programa no está en curso: elige uno en curso para cancelarlo.",
+	"tec_carta_no_tuya": "Esa carta de tecnología todavía no es tuya: completa su programa en Ciencia e innovación.",
+	"tec_carta_recargando": "Esa tecnología se está recargando: vuelve a jugarla cuando termine la recarga (lo dice la carta).",
 	"veto_sin_mocion":"No hay ningún proyecto del Congreso esperando tu firma: espera el próximo despacho.",
 	"veto_sin_capital": "Vetar cuesta capital político y no te alcanza: promulga o junta capital antes de que venza el plazo.",
 	"veto_invalido": "Esa decisión no existe: elige promulgar o vetar.",

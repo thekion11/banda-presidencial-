@@ -166,3 +166,77 @@ func reproducir(ent: Dictionary) -> void:
 		_iniciar(id)
 	elif String(ent["accion"]) == "cancelar" and activos().has(id):
 		_cancelar(id)
+	elif String(ent["accion"]) == "jugar" and bool(verificar_carta(id)["ok"]):
+		_jugar_carta(id)
+
+
+# --- Cartas permanentes (dueño, 7-dic-2026: «deben estar como agregado al mazo pudiendo ejecutarlas siempre») ---
+# Cada tecnología completada deja una carta fija fuera de la mano: no se baraja ni ocupa cupo; se juega con movimientos
+# y entra en recarga (estado.extra["tec"]["recarga"] = {id: semana_abs en que vuelve}).
+
+func _cfg_carta() -> Dictionary:
+	return _cfg().get("carta", {})
+
+
+func cartas_permanentes() -> Array:
+	## Ids de las cartas permanentes (una por tecnología completada, en orden de completado).
+	return completas() if not _cfg_carta().is_empty() else []
+
+
+func recarga_restante(id: String) -> int:
+	## Semanas que faltan para volver a jugar la carta permanente `id` (0 si está lista).
+	return maxi(0, int(_est().get("recarga", {}).get(id, 0)) - m.eventos.semana_abs())
+
+
+func efectos_carta(id: String) -> Array:
+	## Efectos de la carta permanente según la rama de la tecnología.
+	return _cfg_carta().get("efectos_rama", {}).get(String(definicion(id).get("rama", "")), [])
+
+
+func costo_carta() -> int:
+	## Movimientos que cuesta jugar una carta permanente.
+	return int(_cfg_carta().get("costo_movimientos", 0))
+
+
+func verificar_carta(id: String) -> Dictionary:
+	## ¿Se puede jugar la carta permanente `id`? {ok, costo} o {ok:false, razon}.
+	if not cartas_permanentes().has(id):
+		return {"ok": false, "razon": "tec_carta_no_tuya"}
+	if m.estado.etapa != "gobierno":
+		return {"ok": false, "razon": "tec_solo_gobierno"}
+	if recarga_restante(id) > 0:
+		return {"ok": false, "razon": "tec_carta_recargando", "semanas": recarga_restante(id)}
+	if m.estado.pa_actual < costo_carta():
+		return {"ok": false, "razon": "pa_insuficiente", "costo": costo_carta()}
+	return {"ok": true, "costo": costo_carta()}
+
+
+func jugar_carta(id: String) -> Dictionary:
+	## Juega la carta permanente de una tecnología: cobra movimientos, aplica sus efectos y la deja en recarga.
+	var v := verificar_carta(id)
+	if not bool(v["ok"]):
+		return v
+	m.estado.registrar_entrada("ext", {"modulo": "tec", "accion": "jugar", "a": id, "b": ""})
+	_jugar_carta(id)
+	return v
+
+
+func _jugar_carta(id: String) -> void:
+	var c := _cfg_carta()
+	m.estado.pa_actual -= costo_carta()
+	for ef in efectos_carta(id):
+		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
+		if String(ef["ind"]) == "aprobacion":
+			e2["alcance"] = "nacional"
+		m.fx.aplicar_efecto(e2, 1.0, "")
+		m.fx.anotar(String(ef["ind"]), String(c["texto_motivo"]), float(ef["delta"]))
+	var est := _est_rw()
+	if not est.has("recarga"):
+		est["recarga"] = {}
+	est["recarga"][id] = m.eventos.semana_abs() + int(c["recarga_semanas"])
+	m.estado.registrar_accion("tec", {"id": id, "accion": "jugar"})
+
+
+func titular_nueva(id: String) -> String:
+	## Titular breve al completar una tecnología: «Nueva tecnología: …».
+	return String(_cfg_carta().get("titular", "%s")) % String(definicion(id).get("nombre", id))
