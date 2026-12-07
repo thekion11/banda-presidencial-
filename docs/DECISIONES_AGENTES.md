@@ -162,3 +162,8 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## Margen de la prueba de rendimiento (7-dic-2026)
 El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: main medía 0,97–1,01 ms y el CI fallaba por ruido. Dueño: «si sube el margen y sigue». El tope del peor caso (2,0 ms) no cambia.
+
+## Bugs y herramientas de la prueba del 03-dic (ítems 262–288, 7-dic-2026)
+- Revisados contra el código; casi todos ya estaban resueltos (anotados en `docs/MEJORAS_PRUEBA_03DIC.md` §14 y §15 con «YA RESUELTO», «HECHO (commit)» o «DESCARTADO: motivo»).
+- Arreglados: 271 (la ficha regional cuenta las propuestas abiertas por su propia región, `PanelesDia._propuestas_texto`), 272 (un doble toque en un evento ya no llama dos veces a `al_continuar`: se ignora si la hoja ya está por liberarse) y 264 (la proyección de escaños de la pantalla de fundación usa `escanos_fijos` de la afiliación, como el motor). Pruebas en `tests/test_regresion_03dic.gd`. Solo `game/`: sin cambios en `sim/` ni `data/`, las huellas de oro no cambian.
+- Casillas marcadas tras verificarlas en el código: V3-03 (`docs/PENDIENTES_USUARIO.md`), #8 alcaldes (`docs/LISTA_BOTS.md`) y filas 7, 30, 31 y 32 de `docs/PENDIENTES_RAPIDAS.md`.

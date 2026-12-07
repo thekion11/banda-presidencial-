@@ -33,7 +33,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] #18 El detalle de regiones que no son la RM abre la ficha de esa región.
 - [ ] #3 Las obras de Metro quedan como proyectos de la Región Metropolitana.
 - [x] #5 / #45 / #89 Firma presidencial con animación (ya existía, `firma_ley.gd`) y decisión Firmar/Vetar (veto a mociones del Congreso).
-- [ ] #8 Alcaldes visibles (lista ilustrativa por región, sin pantalla nueva).
+- [x] #8 Alcaldes visibles (lista ilustrativa por región, sin pantalla nueva). HECHO: `game/componentes/alcaldias_texto.gd` en la ficha regional (issue #111).
 - [ ] #129 Puertos reales en `mapa_decor.gd` (Valparaíso, San Antonio, Antofagasta, Iquique…), con fuente.
 - [ ] El resto de `docs/PENDIENTES_RAPIDAS.md` que no diga HECHO, de lo más sencillo a lo más complejo.
 
