@@ -428,9 +428,9 @@
 - `pendiente() -> bool` — true si el plazo está abierto y la ley de este año aún no se presenta.
 - `registro(anio: int) -> Dictionary` — Ley presentada ese año ({orientacion, aprobada, semana, meta, evaluada}) o {} si no hubo.
 - `opciones() -> Array[Dictionary]` — Las orientaciones en su orden, con sus efectos y la probabilidad de aprobación en cada cámara (para la interfaz).
-- `verificar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary` — ¿Se puede presentar ahora? {ok} o {ok:false, razon}. Retiros (empresas) y ajustes (subsidios) llegan con V3-06 y V3-12: hoy deben ir vacíos.
+- `verificar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary` — ¿Se puede presentar ahora? {ok} o {ok:false, razon}. Retiros {id: porcentaje} de empresas (V3-10) se validan con EmpresasPropiedad; ajustes (subsidios) aún deben ir vacíos.
 - `presentar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary` — Presenta la ley con esa orientación: aplica sus efectos, la vota el Congreso y, si la rechaza, rige igual con costo de capital. Se registra
-- `aplicar(anio: int, orientacion: String, apoyo: float = 0.0) -> Dictionary` — Aplica la ley de ese año sin registrar entrada ni verificar el plazo (lo usan presentar() y el cierre del debate, sim/debate_presupuestos.gd):
+- `aplicar(anio: int, orientacion: String, apoyo: float = 0.0, retiros: Dictionary = {}) -> Dictionary` — Aplica la ley de ese año sin registrar entrada ni verificar el plazo (lo usan presentar() y el cierre del debate, sim/debate_presupuestos.gd):
 - `amanecer() -> void` — Paso semanal (gobierno): al abrirse el plazo del año siguiente se revisa la meta de balance de cada ley aún no evaluada.
 - `evento() -> Dictionary` — Aviso de la semana de ingreso (una vez por año, si aún no se presenta), con el formato de los avisos sin decisión; si no toca, {}.
 

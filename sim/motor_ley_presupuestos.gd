@@ -96,13 +96,17 @@ func opciones() -> Array[Dictionary]:
 
 
 func verificar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}) -> Dictionary:
-	## ¿Se puede presentar ahora? {ok} o {ok:false, razon}. Retiros (empresas) y ajustes (subsidios) llegan con V3-06 y V3-12: hoy deben ir vacíos.
+	## ¿Se puede presentar ahora? {ok} o {ok:false, razon}. Retiros {id: porcentaje} de empresas (V3-10) se validan con EmpresasPropiedad; ajustes (subsidios) aún deben ir vacíos.
 	if m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "lp_fuera_de_etapa"}
 	if not (_cfg()["orientaciones"] as Dictionary).has(orientacion):
 		return {"ok": false, "razon": "lp_orientacion_invalida"}
-	if not (retiros is Dictionary) or not (ajustes is Dictionary) or not (retiros as Dictionary).is_empty() or not (ajustes as Dictionary).is_empty():
+	if not (retiros is Dictionary) or not (ajustes is Dictionary) or not (ajustes as Dictionary).is_empty():
 		return {"ok": false, "razon": "lp_subdecision_no_disponible"}
+	if not (retiros as Dictionary).is_empty():
+		var vr: Dictionary = m.mod.empresas.prop.verificar_retiros(retiros)
+		if not bool(vr["ok"]):
+			return vr
 	var v := ventana()
 	if not bool(v["abierta"]):
 		return {"ok": false, "razon": "lp_fuera_de_plazo"}
@@ -119,16 +123,18 @@ func presentar(orientacion: String, retiros: Variant = {}, ajustes: Variant = {}
 	var v := verificar(orientacion, retiros, ajustes)
 	if not bool(v["ok"]):
 		return v
-	m.estado.registrar_entrada("ley_presupuestos", {"anio": int(v["anio"]), "orientacion": orientacion, "retiros": {}, "ajustes": {}})
-	return aplicar(int(v["anio"]), orientacion)
+	m.estado.registrar_entrada("ley_presupuestos", {"anio": int(v["anio"]), "orientacion": orientacion, "retiros": retiros, "ajustes": {}})
+	return aplicar(int(v["anio"]), orientacion, 0.0, retiros)
 
 
-func aplicar(anio: int, orientacion: String, apoyo: float = 0.0) -> Dictionary:
+func aplicar(anio: int, orientacion: String, apoyo: float = 0.0, retiros: Dictionary = {}) -> Dictionary:
 	## Aplica la ley de ese año sin registrar entrada ni verificar el plazo (lo usan presentar() y el cierre del debate, sim/debate_presupuestos.gd):
-	## efectos de la orientación, votación con `apoyo` (fracción de cada cámara ganada en el debate) y costo si no se despacha. Gancho V3-10: el
-	## retiro anual de empresas entrará aquí como otra subdecisión.
+	## efectos de la orientación, votación con `apoyo` (fracción de cada cámara ganada en el debate) y costo si no se despacha. Gancho V3-10: los
+	## `retiros` {id: porcentaje} fijan el retiro anual de las empresas (MotorEmpresas.fijar_retiros_ley).
 	var e := m.estado
 	var cfg := _cfg()
+	if not retiros.is_empty():
+		m.mod.empresas.fijar_retiros_ley(anio, retiros)
 	var meta := e.ind("fiscal")
 	var o: Dictionary = cfg["orientaciones"][orientacion]
 	var hechos: Array = []

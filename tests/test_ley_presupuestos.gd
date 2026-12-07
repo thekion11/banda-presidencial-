@@ -98,7 +98,7 @@ func _init() -> void:
 	n0 = e.entradas.size()
 	_check(String(lp.presentar("despilfarro").get("razon", "")) == "lp_orientacion_invalida", "orientación inexistente")
 	_check(String(lp.presentar("", {}, {}).get("razon", "")) == "lp_orientacion_invalida", "orientación vacía")
-	_check(String(lp.presentar("neutro", {"codelco": 50}, {}).get("razon", "")) == "lp_subdecision_no_disponible", "retiros aún no disponibles")
+	_check(String(lp.presentar("neutro", {"no_existe": 50}, {}).get("razon", "")) == "empresa_invalida", "V3-10: retiros de una empresa que no existe se rechazan")
 	_check(String(lp.presentar("neutro", {}, [1]).get("razon", "")) == "lp_subdecision_no_disponible", "ajustes con otro tipo")
 	_check(lp.opciones().size() == 3 and e.calcular_huella() == h0 and e.entradas.size() == n0, "las 3 orientaciones se miran sin cambiar nada")
 	# Cada orientación desde el mismo punto (replay del guardado en el plazo): signos esperados.
