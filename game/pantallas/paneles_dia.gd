@@ -65,6 +65,10 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	col.add_theme_constant_override("separation", 10)
 	if est.etapa == "oposicion":  # oposición activa (§CS): postura, comisiones, mesa con el gobierno, crítica y bancada
 		col.add_child(PanelOposicion.crear(motor, al_presentar))
+	if est.etapa == "gobierno" and motor.catalogo_leyes.has("veto"):  # veto presidencial: proyecto del Congreso por firmar
+		var sv := SeccionVeto.crear(motor, al_presentar)
+		if sv != null:
+			col.add_child(sv)
 	var der := col  # lo que va después de las cámaras: en el teléfono sigue en la misma columna
 	var raiz: BoxContainer = col
 	if Disposicion.activa():  # escritorio ancho: las cámaras a la izquierda y la tramitación, las obras y el legado a la derecha

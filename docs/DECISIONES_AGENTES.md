@@ -141,3 +141,11 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #1 / #13 Botón «Transporte» fijo: ya estaba hecho (7-dic-2026)
 - Ya resuelto por el issue #99 (commit 3df8838): `CuerpoDia._accesos` pone el botón redondo «BotonTransporte» (48 px) en la esquina del mapa, en campaña y gobierno, y abre `PantallaUrbano`. Comprobado con `tests/test_accesos_mapa.gd`. Solo se marca en la lista; no se agrega un sexto botón a la barra inferior (eso sería una decisión de diseño).
+## Veto presidencial (7-dic-2026)
+- Dueño: «si haz el veto». La firma animada ya existía (`game/componentes/firma_ley.gd`); faltaba decidir Firmar o Vetar.
+- `sim/motor_veto.gd` (`motor.mod.veto`): desde la semana 3 de gobierno y cada 6 semanas el Congreso despacha una moción parlamentaria ilustrativa a tu escritorio. Promulgar aplica sus efectos; vetar cuesta 3 de capital y la moción cae, salvo que las Cámaras insistan con dos tercios (probabilidad mayor con baja aprobación): entonces se promulga igual y pierdes más capital y algo de aprobación. Sin decisión en 4 semanas se promulga sola (art. 73 y 75 CPR). Cifras y mociones en `data/leyes.json › veto`; entrada `ext` (módulo «veto»).
+- Interfaz: tarjeta arriba de la pestaña «Congreso» cuando hay proyecto pendiente. Huella de oro completa regenerada a propósito. Prueba: `tests/test_veto.gd`.
+
+## #18 Ficha de región (7-dic-2026)
+- Dueño: «si crea la ficha de region».
+- `game/componentes/ficha_region.gd`: tocar otra vez una región elegida en el riel (que no sea la Metropolitana, que sigue abriendo el mapa urbano) abre una ficha propia: población, aprobación regional frente a la nacional, piso del voto duro, obras en curso y terminadas en la región y alcaldías, con «Ver todo el país» (Nación) y «Cerrar». La región queda elegida para la próxima carta. Solo presentación. Prueba: `tests/test_ficha_region.gd`; `tests/test_mapa_zoom.gd` actualizado.

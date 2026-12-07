@@ -515,6 +515,17 @@
 - `asignar_cuota(id: String, tipo: String, valor: String) -> Dictionary` — Entrega a un aliado un ministerio o asesor que pide.
 - `quitar_cuota(id: String, tipo: String, valor: String) -> Dictionary` — Retira esa cuota a un aliado.
 
+## `MotorVeto` (`sim/motor_veto.gd`)
+
+- `mocion_de(inicio: int) -> Dictionary` — Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
+- `pendiente() -> Dictionary` — Moción en tu escritorio: {inicio, mocion, vence, prob_insistencia} o {} si no hay.
+- `prob_insistencia() -> float` — Probabilidad de que las Cámaras insistan con dos tercios: más alta cuanto más baja tu aprobación.
+- `verificar_veto() -> Dictionary` — ¿Se puede vetar ahora? {ok} o {ok:false, razon}.
+- `decidir(accion: String) -> Dictionary` — «promulgar» o «vetar» la moción pendiente. {ok, resultado} o {ok:false, razon} sin cambiar nada.
+- `amanecer() -> void` — Si la moción venció sin decisión, se promulga sola (art. 75 CPR).
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo veto.
+- `decidir_sin_registro(accion: String) -> void` — Aplica la decisión sin registrar la entrada (solo para el replay).
+
 ## `MotorVoceria` (`sim/motor_voceria.gd`)
 
 - `tipo(id: String) -> Dictionary` — Datos de un tipo de vocería ({} si no existe).
