@@ -52,3 +52,4 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [ ] V3-14 Negociar, modernizar y ratificar acuerdos.
 
 ## Bloque 3 — Resto de Sistemas v3 (V3-15 a V3-28), en el orden de `docs/PENDIENTES_USUARIO.md`.
+- [x] V3-21 (C) Puntos de habilidad en sim (`sim/motor_habilidades.gd`): legado + hitos, árbol con nodo «Ciencia», entradas «ext» `habilidad`. Falta V3-22 (UI en `pantalla_fin` y pausa).

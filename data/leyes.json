@@ -3501,5 +3501,33 @@
       "austero": {"nombre": "Austero", "texto": "Recorte: mejora la caja fiscal a costa de aprobación y crecimiento.", "efectos": [{"ind": "fiscal", "delta": 2.5}, {"ind": "aprobacion", "delta": -1.5}], "economia": {"crecimiento": -0.15}}
     },
     "meta_balance": {"tolerancia": 2.0, "riesgo_por_punto": 0.5, "texto_motivo": "meta de balance de la Ley de Presupuestos incumplida"}
+  },
+  "puntos_habilidad": {
+    "nota": "Sistemas v3, C (4-dic-2026, pedido del usuario: «puntso de habilidades»; docs/DISENO_SISTEMAS_V3.md §C). Puntos que salen del legado de la carrera: cada gobierno cerrado da por_tramo según su tramo de legado_carrera (x mult_puntos de la dificultad, redondeado hacia abajo) y, dentro del gobierno, por_hito punto por cada umbral de promesas de campaña cumplidas alcanzado (umbrales_hito, proporción), con tope_hitos_mandato. Árbol de 4 ramas x 4 niveles más el nodo Ciencia (gancho del 2º cupo de tecnologías, B): cada nodo cuesta costo puntos y requiere los de req. mods: proporción sobre la dinámica semanal que ya existe (cohesion_desgaste y aprobacion_desgaste negativos = menos desgaste; capital_regen y fiscal_regen = más recuperación); costo_subsidios y cupos_tecnologia son ganchos para E y B. La suma por indicador se acota a tope_mod_indicador. Olvidar devuelve todos los puntos y solo se puede fuera del gobierno. Cifras ilustrativas.",
+    "por_tramo": {"recordado": 3, "correcto": 2, "sin_huella": 1, "caido": 0},
+    "mult_puntos": {"facil": 0.75, "normal": 1.0, "dificil": 1.0},
+    "por_hito": 1, "umbrales_hito": [0.5, 1.0], "tope_hitos_mandato": 2,
+    "tope_mod_indicador": 0.15,
+    "ramas": {"negociacion": "Negociación", "comunicacion": "Comunicación", "gestion": "Gestión", "hacienda": "Hacienda"},
+    "texto_motivo": "habilidades del presidente",
+    "nodos": {
+      "neg_1": {"rama": "negociacion", "nombre": "Puentes con la bancada", "texto": "Tu coalición se desgasta menos cada semana (3 %).", "costo": 1, "req": [], "mods": {"cohesion_desgaste": -0.03}},
+      "neg_2": {"rama": "negociacion", "nombre": "Mesa de coalición", "texto": "Tu coalición se desgasta menos cada semana (3 %).", "costo": 2, "req": ["neg_1"], "mods": {"cohesion_desgaste": -0.03}},
+      "neg_3": {"rama": "negociacion", "nombre": "Operador político", "texto": "Tu coalición se desgasta menos cada semana (4 %).", "costo": 2, "req": ["neg_2"], "mods": {"cohesion_desgaste": -0.04}},
+      "neg_4": {"rama": "negociacion", "nombre": "Pacto de gobernabilidad", "texto": "Tu coalición se desgasta menos cada semana (5 %).", "costo": 3, "req": ["neg_3"], "mods": {"cohesion_desgaste": -0.05}},
+      "com_1": {"rama": "comunicacion", "nombre": "Vocería ordenada", "texto": "Tu aprobación se desgasta menos cada semana (3 %).", "costo": 1, "req": [], "mods": {"aprobacion_desgaste": -0.03}},
+      "com_2": {"rama": "comunicacion", "nombre": "Relato de gobierno", "texto": "Tu aprobación se desgasta menos cada semana (3 %).", "costo": 2, "req": ["com_1"], "mods": {"aprobacion_desgaste": -0.03}},
+      "com_3": {"rama": "comunicacion", "nombre": "Equipo digital", "texto": "Tu aprobación se desgasta menos cada semana (4 %).", "costo": 2, "req": ["com_2"], "mods": {"aprobacion_desgaste": -0.04}},
+      "com_4": {"rama": "comunicacion", "nombre": "Cercanía en terreno", "texto": "Tu aprobación se desgasta menos cada semana (5 %).", "costo": 3, "req": ["com_3"], "mods": {"aprobacion_desgaste": -0.05}},
+      "ges_1": {"rama": "gestion", "nombre": "Segundo piso", "texto": "Recuperas más capital político cada semana (3 %).", "costo": 1, "req": [], "mods": {"capital_regen": 0.03}},
+      "ges_2": {"rama": "gestion", "nombre": "Control de gestión", "texto": "Recuperas más capital político cada semana (3 %).", "costo": 2, "req": ["ges_1"], "mods": {"capital_regen": 0.03}},
+      "ges_3": {"rama": "gestion", "nombre": "Unidad de cumplimiento", "texto": "Recuperas más capital político cada semana (4 %).", "costo": 2, "req": ["ges_2"], "mods": {"capital_regen": 0.04}},
+      "ges_4": {"rama": "gestion", "nombre": "Gestión por resultados", "texto": "Recuperas más capital político cada semana (5 %).", "costo": 3, "req": ["ges_3"], "mods": {"capital_regen": 0.05}},
+      "ges_ciencia": {"rama": "gestion", "nombre": "Ciencia", "texto": "Abre un segundo programa de investigación a la vez (sistema de tecnologías).", "costo": 2, "req": ["ges_1"], "mods": {"cupos_tecnologia": 1}},
+      "hac_1": {"rama": "hacienda", "nombre": "Equipo de Hacienda", "texto": "La caja fiscal se recupera más cada semana (3 %).", "costo": 1, "req": [], "mods": {"fiscal_regen": 0.03}},
+      "hac_2": {"rama": "hacienda", "nombre": "Control del gasto", "texto": "La caja fiscal se recupera más cada semana (3 %).", "costo": 2, "req": ["hac_1"], "mods": {"fiscal_regen": 0.03, "costo_subsidios": -0.05}},
+      "hac_3": {"rama": "hacienda", "nombre": "Disciplina fiscal", "texto": "La caja fiscal se recupera más cada semana (4 %).", "costo": 2, "req": ["hac_2"], "mods": {"fiscal_regen": 0.04}},
+      "hac_4": {"rama": "hacienda", "nombre": "Regla fiscal creíble", "texto": "La caja fiscal se recupera más cada semana (5 %).", "costo": 3, "req": ["hac_3"], "mods": {"fiscal_regen": 0.05}}
+    }
   }
 }
