@@ -326,3 +326,7 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 ## PR-07 / PR-09 / PR-13: eventos con cuenta regresiva, cadenas, ventanas, sabor y cartas de oposición (7-dic-2026)
 - Rama `feat/propuestas-eventos`. Campos opcionales `plazo` y `ventana` en eventos (`sim/motor_eventos.gd`, sin estado nuevo en el guardado), 10 eventos, 8 cartas de oposición, sabor en las 97 cartas generales y 14 efectos a futuro por sector. Detalle y cita en `docs/DECISIONES.md` §DI.
 - PR-04/05 («máxima eficacia» cuesta capital) no se hizo: requiere una entrada nueva del guardado. No se tocaron empresas, subsidios, acuerdos, tecnologías, Ley de Presupuestos, habilidades ni personaje.
+
+## PR-06 / PR-24 / PR-17: política exterior, consecuencias de actores y resultado del baúl (7-dic-2026)
+- Rama `feat/propuestas-actores`. Detalle y cita de autorización en `docs/DECISIONES.md` §DK. Sin tocar `main.gd` ni `pantalla_dia.gd`, ni los sistemas v3 ni PR-07/09/13/04-05 (otro agente).
+- 4 cartas exteriores con pin en el mapa del continente; `sim/motor_actores.gd` con consecuencias semanales; resultado de cada bala en el baúl. Huellas de oro regeneradas. Prueba: `tests/test_actores_exterior.gd`.
