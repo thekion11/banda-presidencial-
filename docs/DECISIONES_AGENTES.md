@@ -144,3 +144,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #6 / #121 Acceso directo al continente (7-dic-2026)
 - Junto a «Transporte» y «Mundo», en la esquina del mapa (`CuerpoDia._accesos`), un tercer botón redondo de 48 px «AccesoContinente» abre Nación › Continente (vista 1), en campaña y gobierno. Prueba ampliada: `tests/test_accesos_mapa.gd`. Sin cambios en `data/`.
+
+## #3 Obras de Metro en la Región Metropolitana: ya estaba hecho (7-dic-2026)
+- Resuelto en el commit 23aec98: `MotorCartas.aprobar_propuesta` usa `prop.region` antes que la región elegida en el mapa, y las 5 propuestas de `data/propuestas.json` traen región (4 en la RM, el tren a Valparaíso en Valparaíso). Solo se marca en la lista; sin cambios de código ni en `data/`.
