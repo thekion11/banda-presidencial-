@@ -3413,6 +3413,14 @@
       "bajar": [{"ind": "fiscal", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.0}]
     }
   },
+  "aprobacion_sintonia": {
+    "nota": "P07-07 (dueño, 7-dic-2026: «la aprobación también debe estar ligada a la opinión del partido, sector político y al jugador»). Suma semanal a la aprobación nacional en gobierno: peso_partido × ánimo de tu partido (-1..1) + peso_sector × ánimo de los aliados pesado por afinidad + peso_personaje × imagen (0 hasta V3-15), acotado a ±efecto_max. Cifras ILUSTRATIVAS.",
+    "peso_partido": 0.4,
+    "peso_sector": 0.3,
+    "peso_personaje": 0.0,
+    "efecto_max": 3.0,
+    "texto_motivo": "sintonía con tu partido y tu sector"
+  },
   "logros": {
     "nota": "P07-02 (dueño, 7-dic-2026: «de cumplir todas las promesas se agrega un logro y da un beneficio de 1 por ciento de aprobación por semana», «agregar logros, por cada logro un 0,4 de aprobación por semana» y «sin tope»). Los bonos se suman tal cual cada semana de gobierno, después del piso ideológico y de la luna de miel; la aprobación solo respeta su techo de 100. Una partida «con trucos» no gana logros. Condiciones: promesas_todas, promesas_frac (valor), ind_min (ind, valor), conteo_min (campo, valor) y semanas_gobierno (valor). Cifras ILUSTRATIVAS.",
     "bono_promesas": 1.0,

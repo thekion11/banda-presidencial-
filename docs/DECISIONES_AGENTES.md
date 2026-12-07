@@ -92,3 +92,10 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 - UI: sección «Logros» en Gestión › Internos, junto a «Empujar una promesa» (`game/componentes/seccion_logros.gd`).
 - Balance: `test_balance` sigue OK. Las huellas de oro (4 semanas, 30 días, integral y `tests/oro/huellas.json`) se regeneraron a propósito porque el bono cambia la aprobación de los bots.
 - Prueba: `tests/test_logros.gd`.
+
+## 7-dic-2026 — P07-07: aprobación ligada al partido y al sector
+
+- Dueño (textual): «la aprobación también debe estar ligada a la opinión del partido, sector político y al jugador».
+- `sim/sintonia.gd` (`motor.mod.sintonia`): cada semana de gobierno suma a la aprobación nacional 0,4 × ánimo de tu partido + 0,3 × ánimo de tus aliados (pesado por afinidad), acotado a ±3 (`data/leyes.json › aprobacion_sintonia`). Va en los motivos de la semana («sintonía con tu partido y tu sector»). El peso del personaje es 0 hasta que exista V3-15.
+- No se tocó el piso ideológico (ya sube o baja con la satisfacción de la coalición en `sim/piso_ideologico.gd`).
+- Huellas de oro regeneradas a propósito. `test_balance` OK. Prueba: `tests/test_sintonia.gd`.

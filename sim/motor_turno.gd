@@ -152,7 +152,7 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]), "desgaste semanal del gobierno")
 	gabinete.amanecer()  # estilos y afinidad de los ministros (Fase C)
 	presupuesto.amanecer()  # presupuesto extra a ministerios: aceleran sus proyectos y a veces se desvían
-	mod.logros.amanecer()  # logros: bono semanal de aprobación, después del piso y de la luna de miel (P07-02)
+	mod.amanecer_gobierno()  # sintonía con partido y sector (P07-07) y logros (P07-02), después del piso y de la luna de miel
 	movimientos.fijar_movimientos()
 
 

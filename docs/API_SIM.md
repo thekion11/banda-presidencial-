@@ -108,6 +108,7 @@
 
 ## `ModulosExtra` (`sim/modulos_extra.gd`)
 
+- `amanecer_gobierno() -> void` — Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), después del piso y de la luna de miel.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
 
 ## `MotorAgenda` (`sim/motor_agenda.gd`)
@@ -531,6 +532,13 @@
 ## `ResumenEstado` (`sim/resumen_estado.gd`)
 
 - `static de(e: EstadoSimulacion) -> Dictionary` — Diccionario resumen de un estado para informes y la interfaz.
+
+## `Sintonia` (`sim/sintonia.gd`)
+
+- `animo_partido() -> float` — -1..1: satisfacción de tu propio partido (o la cohesión si no está en la coalición).
+- `animo_sector() -> float` — -1..1: satisfacción media de los aliados, pesada por su afinidad ideológica contigo (0 sin aliados).
+- `efecto() -> float` — Puntos de aprobación nacional que suma (o resta) la sintonía esta semana.
+- `amanecer() -> void` — Paso 1 (gobierno): aplica la sintonía y la anota en los motivos de la semana.
 
 ## `UnidadFiscal` (`sim/unidad_fiscal.gd`)
 
