@@ -1409,5 +1409,41 @@
     "fecha_corte": "2026-12-07",
     "vigencia_dias": 365,
     "es_ilustrativa": false
+  },
+  {
+    "id": "ley_20840_sistema_electoral",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Ley 20.840: sustituye el sistema binominal por uno proporcional inclusivo (28 distritos, 155 diputados, 16 circunscripciones, 50 senadores, método D'Hondt, cuota de género 40/60)",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1077039",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 1825,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "loc_18700_votaciones",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Ley 18.700 Orgánica Constitucional sobre Votaciones Populares y Escrutinios (distritos, circunscripciones y escrutinio D'Hondt)",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=30082",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 1825,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "servel_elecciones_2025",
+    "institucion": "Servicio Electoral de Chile (Servel)",
+    "titulo": "Elecciones Presidencial y Parlamentarias del 16-nov-2025 (inscripción de candidaturas hasta el 18-ago-2025; segunda vuelta 14-dic-2025)",
+    "url": "https://www.servel.cl/",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 1460,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "prensa_senado_2025_regiones",
+    "institucion": "BioBioChile",
+    "titulo": "Regiones que renovaron senadores en 2025: Arica y Parinacota, Tarapacá, Atacama, Valparaíso, Maule, La Araucanía y Aysén (circunscripciones impares)",
+    "url": "https://www.biobiochile.cl/noticias/servicios/toma-nota/2025/11/04/cuales-son-las-regiones-que-renovaran-senadores-estas-elecciones-presidenciales.shtml",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 1460,
+    "es_ilustrativa": false
   }
 ]
