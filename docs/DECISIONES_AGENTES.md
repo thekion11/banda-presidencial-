@@ -147,3 +147,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #3 Obras de Metro en la Región Metropolitana: ya estaba hecho (7-dic-2026)
 - Resuelto en el commit 23aec98: `MotorCartas.aprobar_propuesta` usa `prop.region` antes que la región elegida en el mapa, y las 5 propuestas de `data/propuestas.json` traen región (4 en la RM, el tren a Valparaíso en Valparaíso). Solo se marca en la lista; sin cambios de código ni en `data/`.
+
+## #8 Alcaldes visibles, ilustrativos (7-dic-2026)
+- Sin pantalla nueva: al pedir el detalle de una región (que no sea la RM, que abre el Metro) desde el riel del mapa, el aviso con la ficha breve suma «Alcaldes (ilustrativo): <comuna>, <nombre> · <comuna>, <nombre>»: la capital regional y otra comuna grande, con **nombres ficticios** (`AlcaldiasTexto.ALCALDES` / `alcaldes()`, `game/componentes/alcaldias_texto.gd`). Solo presentación: no entra en la simulación, el guardado ni la huella. Prueba: `tests/test_alcaldias_gira.gd`. Sin cambios en `data/`.
