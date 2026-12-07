@@ -23,7 +23,7 @@ func construir(regiones: Array) -> void:
 	for r in regiones:
 		var id := String(r["id"])
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
+		b.custom_minimum_size = Vector2(48.0, 48.0)  # #222: 48×48 dp en el riel (sobre el mínimo general de 44)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		var fila := HBoxContainer.new()

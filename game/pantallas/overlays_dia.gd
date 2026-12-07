@@ -40,6 +40,8 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 	if favor < minimo:  # el porqué del rechazo, en una cifra y en la misma línea (no suma alto)
 		req.text += " · faltaron %d" % (minimo - favor)
 		req.add_theme_color_override("font_color", Tema.mal())
+	elif favor > minimo:  # #107: el margen con que pasa, en la misma línea
+		req.text += " · margen de %d" % (favor - minimo)
 	col.add_child(req)
 	var h := Hemiciclo.new()
 	h.custom_minimum_size = Vector2(0, 230.0 if Disposicion.activa() else (clampf(170.0 - (693.0 - Tema.alto_util()), 90.0, 170.0) if Tema.pantalla_baja() else 205.0))  # con muesca y barra de gestos se achica más; en escritorio horizontal es más grande
@@ -66,7 +68,7 @@ static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Diction
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 6)
 	cv.add_child(Tema.etiqueta("Camino de la ley", 14, Tema.TEXTO, true))
-	var pasos := [["1", "%s (cámara de origen)" % nombres[paginas[0]]], ["2", "%s (cámara revisora)" % nombres[paginas[1]]], ["3", "Tribunal Constitucional (control o recurso, si corresponde)"], ["4", "Promulgación"]]  # #92: dos pasos separados
+	var pasos := [["1", "%s (cámara de origen)" % nombres[paginas[0]]], ["2", "%s (cámara revisora)" % nombres[paginas[1]]], ["3", "Tribunal Constitucional (control o recurso, si corresponde)"], ["4", "Promulgación (dentro de 10 días, Art. 75)"]]  # #92: dos pasos separados; #91: plazo real de promulgación
 	for k in range(pasos.size()):
 		var f := HBoxContainer.new()
 		f.add_theme_constant_override("separation", 8)

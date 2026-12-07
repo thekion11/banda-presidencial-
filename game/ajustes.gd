@@ -9,6 +9,7 @@ static var animaciones: bool = true
 static var texto_grande: bool = false  # letra un 15 % mayor en las etiquetas con ajuste de línea
 static var daltonico: bool = false  # escala de aprobación azul-naranja (Okabe-Ito) en lugar de verde-rojo
 static var musica: bool = true  # música ambiente por etapa (Musica)
+static var avisos_largos: bool = false  # los avisos breves (Toast) duran el doble (#219)
 static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de cámara, destellos ni partículas
 static var escala_prueba: float = 0.0  # solo pruebas: fuerza la escala de la letra (1,3 o 1,5, como la letra grande de Android)
 
@@ -32,12 +33,13 @@ static func cargar() -> void:
 		daltonico = bool(d.get("daltonico", false))
 		musica = bool(d.get("musica", true))
 		reducir = bool(d.get("reducir", false))
+		avisos_largos = bool(d.get("avisos_largos", false))
 
 
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir}))
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos}))
 
 
 static func leer(clave: String) -> bool:
@@ -48,6 +50,7 @@ static func leer(clave: String) -> bool:
 		"daltonico": return daltonico
 		"musica": return musica
 		"reducir": return reducir
+		"avisos_largos": return avisos_largos
 		_: return animaciones
 
 
@@ -61,4 +64,5 @@ static func poner(clave: String, valor: bool) -> void:
 			musica = valor
 			Musica.al_cambiar_ajuste()
 		"reducir": reducir = valor
+		"avisos_largos": avisos_largos = valor
 		_: animaciones = valor
