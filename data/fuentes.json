@@ -1363,5 +1363,14 @@
     "fecha_corte": "2026-12-05",
     "vigencia_dias": 365,
     "es_ilustrativa": false
+  },
+  {
+    "id": "subrei_acuerdos_vigentes",
+    "institucion": "Subsecretaría de Relaciones Económicas Internacionales (SUBREI), Gobierno de Chile",
+    "titulo": "Acuerdos comerciales vigentes (data/acuerdos.json)",
+    "url": "https://www.subrei.gob.cl/acuerdos-comerciales/acuerdos-comerciales-vigentes",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
   }
 ]
