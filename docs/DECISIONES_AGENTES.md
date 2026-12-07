@@ -323,6 +323,9 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 - 179: `Tema.pct_frac` (fracción a «37 %») y `Tema.dec_signo` («−1,5»); los porcentajes, decimales con `replace(".", ",")` y miles hechos a mano en `game/` pasan por `Tema`. El puntaje final usa punto de miles.
 - Solo `game/`: sin cambios en `sim/` ni `data/`; las huellas de oro no cambian. Prueba: `tests/test_mejoras_197_172_179.gd` (incluye una auditoría que impide volver a armar porcentajes a mano).
 
+## PR-07 / PR-09 / PR-13: eventos con cuenta regresiva, cadenas, ventanas, sabor y cartas de oposición (7-dic-2026)
+- Rama `feat/propuestas-eventos`. Campos opcionales `plazo` y `ventana` en eventos (`sim/motor_eventos.gd`, sin estado nuevo en el guardado), 10 eventos, 8 cartas de oposición, sabor en las 97 cartas generales y 14 efectos a futuro por sector. Detalle y cita en `docs/DECISIONES.md` §DI.
+- PR-04/05 («máxima eficacia» cuesta capital) no se hizo: requiere una entrada nueva del guardado. No se tocaron empresas, subsidios, acuerdos, tecnologías, Ley de Presupuestos, habilidades ni personaje.
 ## V3-25: pestaña «Ciencia» y 2º cupo de investigación (7-dic-2026)
 - `MotorTecnologias.cupos()` = `cupos_base` + `MotorHabilidades.mod("cupos_tecnologia")` (nodo `ges_ciencia` de C), con tope nuevo `data/leyes.json › tecnologias › cupos_max` = 2 (editado a mano; esqueleto regenerado). Sin entradas nuevas: el nodo se compra con la entrada «ext» `habilidad` y los programas con «ext» `tec`, así que el replay es el mismo.
 - La sección `SeccionCiencia` pasa de la pestaña «Fondos» a una pestaña propia «Ciencia» en `panel_gestion.gd` (solo en gobierno), con «En curso: N de M programas» y una pista del nodo si no se ha comprado. Diseño: `docs/DISENO_SISTEMAS_V3.md` §B (UI) y §C.
