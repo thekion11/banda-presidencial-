@@ -72,6 +72,14 @@ func _correr() -> void:
 			_check(bc != null and bc.is_visible_in_tree(), "en campaña sigue el botón Campaña")
 		dia._abrir_panel("mapa")
 		await _cuadros(2)
+		var co := dia.find_child("AccesoContinente", true, false) as Button
+		_check(co != null and co.is_visible_in_tree() and co.size.y >= 48.0, "el mapa muestra el acceso «Continente» de 48 px (%s)" % etapa)
+		if co != null:
+			co.pressed.emit()
+			await _cuadros(6)
+			_check(dia._panel_actual == "nacion" and not dia.has_meta("vista_nacion"), "«Continente» abre Nación › Continente (%s)" % etapa)
+			dia._abrir_panel("mapa")
+			await _cuadros(2)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	if _fallos == 0:
 		print("ACCESOS MAPA OK")

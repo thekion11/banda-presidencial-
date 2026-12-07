@@ -141,3 +141,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #1 / #13 Botón «Transporte» fijo: ya estaba hecho (7-dic-2026)
 - Ya resuelto por el issue #99 (commit 3df8838): `CuerpoDia._accesos` pone el botón redondo «BotonTransporte» (48 px) en la esquina del mapa, en campaña y gobierno, y abre `PantallaUrbano`. Comprobado con `tests/test_accesos_mapa.gd`. Solo se marca en la lista; no se agrega un sexto botón a la barra inferior (eso sería una decisión de diseño).
+
+## #6 / #121 Acceso directo al continente (7-dic-2026)
+- Junto a «Transporte» y «Mundo», en la esquina del mapa (`CuerpoDia._accesos`), un tercer botón redondo de 48 px «AccesoContinente» abre Nación › Continente (vista 1), en campaña y gobierno. Prueba ampliada: `tests/test_accesos_mapa.gd`. Sin cambios en `data/`.

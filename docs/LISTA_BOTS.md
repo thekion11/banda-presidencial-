@@ -29,7 +29,7 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] #174 Mostrar siempre la alternativa que devuelve `motor_presupuesto.gd`.
 - [x] #92 Separar «Promulgación» y «Tribunal Constitucional» en el paso 3 del camino de la ley.
 - [x] #1 / #13 Botón «Transporte» fijo para abrir el mapa del Metro.
-- [ ] #6 / #121 Acceso directo al mapa del continente.
+- [x] #6 / #121 Acceso directo al mapa del continente.
 - [ ] #18 El detalle de regiones que no son la RM abre la ficha de esa región.
 - [ ] #3 Las obras de Metro quedan como proyectos de la Región Metropolitana.
 - [ ] #5 / #45 / #89 Firma presidencial con animación (reutiliza `sello_voto.gd`) y decisión Firmar/Vetar.
