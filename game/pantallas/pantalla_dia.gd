@@ -96,7 +96,7 @@ func _refrescar() -> void:
 	elif est.etapa == "oposicion":
 		_r["dia"].text = "Oposición · Sem. %d/%d" % [est.turno_actual, motor.oposicion.semanas()]
 	else:
-		_r["dia"].text = "Día %d" % est.dia_actual
+		_r["dia"].text = "Semana %d" % est.turno_actual  # 1 turno = 1 semana (dueño, 7-dic-2026: «debería decir semanas no días»)
 	_r["fecha"].text = Barras.fecha_texto(datos["leyes"], est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera)
 	var cri := Barras.crisis(est, datos["leyes"]["dinamica"])  # la cuenta regresiva reemplaza la fecha, en coral
 	if not cri.is_empty():

@@ -65,7 +65,10 @@ static func _legislar(motor: MotorTurno) -> void:
 	var mejor := ""
 	var mejor_v := 0.0
 	for e in motor.agenda.agenda_catalogo():
-		var v := _valor(motor._cartas_por_id[e["carta_id"]], motor.estado)
+		var c: Dictionary = motor._cartas_por_id[e["carta_id"]]
+		if not motor.legal.presupuesto(c["efectos"], motor.estado).is_empty():
+			continue  # sin caja fiscal no se presenta
+		var v := _valor(c, motor.estado)
 		if v > mejor_v and int(e["costo_mov"]) <= motor.estado.pa_actual:
 			mejor_v = v
 			mejor = String(e["carta_id"])
@@ -252,6 +255,9 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			var c: Dictionary = est.mano[i]
 			if est.etapa == "gobierno" and motor.es_unica(c) and est.cartas_ejecutadas.has(String(c["id"])):
 				continue
+			var caja := motor.legal.presupuesto(c["efectos"], est) if est.etapa == "gobierno" else {}
+			if not caja.is_empty() and not motor.cartas._version_viable(c, caja):
+				continue  # sin caja fiscal la carta se rechaza (fiscal_insuficiente): el jugador la ve marcada y elige otra
 			if c.has("obra") and est.etapa == "gobierno" and politica != "azar" and est.obras_en_curso.size() >= int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]):
 				continue  # el jugador competente no satura la capacidad de ejecución con obras simultáneas
 			var v := rng.randf() if politica == "azar" else _valor(c, est)

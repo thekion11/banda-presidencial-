@@ -45,7 +45,7 @@ func _correr() -> void:
 		est.pa_actual += 1  # cambio hecho mientras el mapa urbano está abierto
 		var esperado := ManoUI.texto_pastilla(est, int(dia.motor.movimientos.ahorro_movimientos()["tope_efectivo"]))
 		_check(String(dia._r["pa"].text) != esperado, "precondición: la pastilla aún no refleja el cambio")
-		var bs: Array = dia._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "2D")
+		var bs: Array = dia._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Salir")
 		_check(bs.size() == 1, "el mapa urbano ofrece el botón de volver (2D)")
 		if bs.size() == 1:
 			bs[0].pressed.emit()

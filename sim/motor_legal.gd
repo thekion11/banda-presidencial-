@@ -178,3 +178,34 @@ func corregir(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary:
 	else:
 		msg += "Te propongo una versión viable (%d %% de la meta)." % roundi(ratio * 100.0)
 	return {"aplica": true, "ratio": ratio, "mensaje": msg, "modo": corr["modo"]}
+
+
+static func costo_fiscal(efectos: Array) -> float:
+	## Puntos de fiscal que consume un conjunto de efectos (la suma de sus deltas negativos de `fiscal`, sin escalar).
+	var c := 0.0
+	for ef in efectos:
+		if String(ef["ind"]) == "fiscal" and float(ef["delta"]) < 0.0:
+			c -= float(ef["delta"])
+	return c
+
+
+func presupuesto(efectos: Array, estado: EstadoSimulacion) -> Dictionary:
+	## Paso Presupuesto (tras Legal): si la caja fiscal no cubre lo que pide la acción, se rechaza con el Corrector
+	## (nunca un «no» seco: dice cuánto falta y qué hacer). Vacío si alcanza. Dueño, 7-dic-2026: «cuando el fiscal llega a 0
+	## nos sigue permitiendo usar cartas con fisco y eso está mal».
+	var c := costo_fiscal(efectos)
+	var caja := estado.ind("fiscal")
+	if c <= 0.0 or c <= caja:
+		return {}
+	var msg := "La caja fiscal tiene %s puntos y esta acción pide %s." % [_coma(caja), _coma(c)]
+	var alt := "Juega antes cartas sin costo fiscal o que recauden, o espera a que la caja se recupere."
+	var ratio := caja / c
+	if ratio >= float(leyes["dinamica"]["ratio_obra_min"]):  # versión viable: lo que la caja alcanza a pagar
+		msg += " Te propongo una versión viable: el %d %% de la carta, lo que la caja alcanza a pagar." % roundi(ratio * 100.0)
+	return {"ok": false, "razon": "fiscal_insuficiente", "ratio": ratio, "costo_fiscal": c, "fiscal": caja,
+			"corrector": {"aplica": true, "mensaje": msg, "alternativa": alt}, "mensaje": msg, "alternativa": alt}
+
+
+static func _coma(x: float) -> String:
+	## Una cifra con un decimal y coma (sin «,0»), como lee la interfaz.
+	return ("%.1f" % x).replace(".", ",").trim_suffix(",0")
