@@ -114,6 +114,8 @@ func verificar(id: String) -> Dictionary:
 	for r in c["nodos"][id]["req"]:
 		if not comprados().has(String(r)):
 			return {"ok": false, "razon": "hab_sin_requisito"}
+	if m.mod.evolucion.experiencia() < int(c["nodos"][id].get("exp_min", 0)):  # nodos de personaje (V3-23)
+		return {"ok": false, "razon": "hab_sin_experiencia"}
 	if disponibles() < int(c["nodos"][id]["costo"]):
 		return {"ok": false, "razon": "hab_sin_puntos"}
 	return {"ok": true}
@@ -167,7 +169,7 @@ func arbol() -> Array[Dictionary]:
 	for id in c["nodos"]:
 		var n: Dictionary = c["nodos"][id]
 		var comp := comprados().has(id)
-		res.append({"id": id, "rama": String(n["rama"]), "nombre": String(n["nombre"]), "texto": String(n["texto"]), "costo": int(n["costo"]),
+		res.append({"id": id, "rama": String(n["rama"]), "nombre": String(n["nombre"]), "texto": String(n["texto"]), "costo": int(n["costo"]), "exp_min": int(n.get("exp_min", 0)),
 				"comprado": comp, "motivo": "" if comp else String(verificar(id).get("razon", ""))})
 	return res
 

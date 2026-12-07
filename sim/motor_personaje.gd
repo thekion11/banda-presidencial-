@@ -91,8 +91,8 @@ static func cambiar_habilidad(partido: Dictionary, nueva: String, cfg_hab: Dicti
 	GeneradorPartido.aplicar_habilidad(partido, nueva, String(partido.get("color_emblema", "")), cfg_hab)
 
 
-static func mods(pj: Dictionary, cfg: Dictionary) -> Dictionary:
-	## Suma de mods de etapas y rasgos (pro y contra) por indicador, acotada a ±tope_mod_indicador.
+static func mods(pj: Dictionary, cfg: Dictionary, factor_contra: float = 1.0) -> Dictionary:
+	## Suma de mods de etapas y rasgos (pro y contra × factor_contra: rasgos maduros, V3-23) por indicador, acotada a ±tope_mod_indicador.
 	var tot := {}
 	var fuentes: Array = []
 	for et in ETAPAS:
@@ -100,7 +100,10 @@ static func mods(pj: Dictionary, cfg: Dictionary) -> Dictionary:
 	for id in pj.get("rasgos", []):
 		var r: Dictionary = cfg["rasgos"].get(String(id), {})
 		fuentes.append(r.get("pro", {}))
-		fuentes.append(r.get("contra", {}))
+		var contra := {}
+		for k in r.get("contra", {}):
+			contra[k] = float(r["contra"][k]) * factor_contra
+		fuentes.append(contra)
 	for f in fuentes:
 		for k in f:
 			tot[k] = float(tot.get(k, 0.0)) + float(f[k])
@@ -134,6 +137,11 @@ func _st() -> Dictionary:
 	return m.estado.extra["personaje"]
 
 
+func fijar_estilo(nuevo: String) -> void:
+	## Fija el estilo vigente sin costo (lo usa EvolucionPersonaje entre gobiernos, que cobra experiencia).
+	_st()["estilo"] = nuevo
+
+
 func estilo() -> String:
 	## Estilo de liderazgo vigente (el elegido o el último cambio).
 	return String(_st()["estilo"]) if activo() else String(personaje().get("estilo", ""))
@@ -149,7 +157,7 @@ func amanecer() -> void:
 		if int(st["aplicado"]) == 0:  # puntos de creación de los esqueletos: una sola vez, en el primer gobierno
 			m.fx.sumar_ind("capital", float(c["pasado"]["capital_por_esqueleto"]) * float(pasado().size()), String(c["texto_motivo_pasado"]))
 		st["aplicado"] = m.estado.ciclo
-		var md := mods(m.estado.partido["personaje"], c)
+		var md := mods(m.estado.partido["personaje"], c, m.mod.evolucion.factor_contra())
 		for k in md:
 			m.fx.sumar_ind(String(k), m.estado.ind(String(k)) * float(md[k]), String(c["texto_motivo"]))
 	var sem: Dictionary = c["estilos"][String(st["estilo"])]["semanal"]
