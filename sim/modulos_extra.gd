@@ -8,6 +8,7 @@ var mundo: MotorMundo
 var diplomacia: MotorDiplomacia
 var instituciones: MotorInstituciones
 var ajustes: MotorAjustes
+var canje: MotorCanjePromesa  # «Empujar una promesa» (P07-06)
 var ley_presupuestos: MotorLeyPresupuestos  # Ley de Presupuestos anual (sistemas v3, G)
 
 
@@ -18,6 +19,7 @@ func _init(p_motor: MotorTurno) -> void:
 	instituciones = MotorInstituciones.new(p_motor)
 	ajustes = MotorAjustes.new(p_motor)
 	ley_presupuestos = MotorLeyPresupuestos.new(p_motor)
+	canje = MotorCanjePromesa.new(p_motor)
 
 
 func reproducir(ent: Dictionary) -> void:

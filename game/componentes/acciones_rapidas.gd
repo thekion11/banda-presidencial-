@@ -19,7 +19,7 @@ static func cambiar_carta(d: Node) -> void:
 
 static func ir_a_promesa(d: Node, carta_id: String) -> void:
 	## Desde una promesa de campaña: si su carta está en la mano, vuelve al mapa con ella elegida; si es una ley, abre la agenda en ella;
-	## si no, explica cómo traerla (cambiar cartas o esperar a que salga del mazo).
+	## en gobierno, si se puede, ofrece el canje de «Empujar una promesa» (P07-06); si no, explica cómo traerla (cambiar cartas o esperar a que salga del mazo).
 	var mano: Array = d.motor.estado.mano
 	for i in mano.size():
 		if String(mano[i]["id"]) == carta_id:
@@ -34,6 +34,12 @@ static func ir_a_promesa(d: Node, carta_id: String) -> void:
 	if not carta.is_empty() and carta["requisitos"]["ley"] != null and d.motor.estado.etapa == "gobierno":
 		d._abrir_panel("congreso")
 		d._avisar("Tu promesa es una ley: preséntala desde la agenda legislativa de esta pestaña.")
+		return
+	if d.motor.estado.etapa == "gobierno" and d.motor.mod.canje.motivo_promesa(carta_id) == "" and d.motor.mod.canje.restantes() > 0:
+		PanelGestion.pestana = "internos"  # P07-06: ofrece el canje de una carta de la mano por la de la promesa
+		PanelCanjePromesa.destacada = carta_id
+		d._abrir_panel("gabinete")
+		d._avisar("Esa carta no está en tu mano: en «Empujar una promesa» puedes canjear una de tus cartas por ella.")
 		return
 	d._abrir_panel("mapa")
 	d._avisar("Esa carta no está en tu mano: usa «Cambiar» para sacar cartas nuevas del mazo hasta que salga.")

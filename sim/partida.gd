@@ -96,6 +96,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 					motor.presupuesto.fijar_prioridades(String(e["slot"]), e["prio"])
 			"ley_presupuestos":
 				motor.mod.ley_presupuestos.presentar(String(e["orientacion"]), e["retiros"], e["ajustes"])
+			"canje_promesa":
+				motor.mod.canje.canjear(int(e["idx"]), String(e["carta"]), String(e["pago"]))
 			"cerrar":
 				motor.terminar_turno()
 			"eleccion":
