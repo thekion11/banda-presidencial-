@@ -135,3 +135,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #174 La alternativa del Corrector siempre a la vista (7-dic-2026)
 - `Razones.texto` agrega la `alternativa` de cualquier rechazo que la traiga (antes solo con `fiscal_insuficiente`), sin repetirla. En el panel de presupuesto, si el motor no trae alternativa se muestra una salida genérica. `sim/motor_presupuesto.gd` no cambia.
+
+## #92 Tribunal Constitucional y Promulgación en pasos separados (7-dic-2026)
+- El «Camino de la ley» (`OverlaysDia._camino`) pasa de 3 a 4 pasos: origen, revisora, «Tribunal Constitucional (control o recurso, si corresponde)» y «Promulgación», en el orden real. Sin cambios en `data/`.

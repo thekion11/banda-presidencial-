@@ -60,14 +60,14 @@ static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionar
 
 
 static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Dictionary) -> void:
-	## Camino de la ley: cámara de origen -> cámara revisora -> promulgación (con posible Tribunal Constitucional).
+	## Camino de la ley: cámara de origen -> cámara revisora -> Tribunal Constitucional (si corresponde) -> promulgación.
 	var tarjeta := PanelContainer.new()
 	tarjeta.add_theme_stylebox_override("panel", Tema.caja(Color(0.06, 0.18, 0.3, 0.55), 14, Color("#2B5D86"), 1))
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 6)
 	cv.add_child(Tema.etiqueta("Camino de la ley", 14, Tema.TEXTO, true))
-	var pasos := [["1", "%s (cámara de origen)" % nombres[paginas[0]]], ["2", "%s (cámara revisora)" % nombres[paginas[1]]], ["3", "Promulgación · posible Tribunal Constitucional"]]
-	for k in range(3):
+	var pasos := [["1", "%s (cámara de origen)" % nombres[paginas[0]]], ["2", "%s (cámara revisora)" % nombres[paginas[1]]], ["3", "Tribunal Constitucional (control o recurso, si corresponde)"], ["4", "Promulgación"]]  # #92: dos pasos separados
+	for k in range(pasos.size()):
 		var f := HBoxContainer.new()
 		f.add_theme_constant_override("separation", 8)
 		var hecho := k < i or (k == i and i == 0)
