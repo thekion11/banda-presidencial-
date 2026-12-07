@@ -64,6 +64,9 @@ def main() -> None:
     guardar("decision", secuencia([(tono(440, 0.09, decay=14), 0.0), (tono(587, 0.14, decay=10), 0.0)]))
     guardar("turno", secuencia([(tono(392, 0.1, decay=9), 0.0), (tono(494, 0.1, decay=9), 0.0), (tono(392, 0.2, decay=6), 0.0)]))
     guardar("error", tono(180, 0.18, 0.5, decay=14, arm=1.5))
+    # Ítems 206 y 207 de MEJORAS_PRUEBA_03DIC: pluma de la firma (roce de ruido agudo en tres trazos) y mazo de la votación (dos golpes graves)
+    guardar("pluma", secuencia([(ruido(0.16, 0.4, decay=8, lp=0.7), 0.04), (ruido(0.12, 0.35, decay=10, lp=0.7), 0.03), (ruido(0.22, 0.4, decay=6, lp=0.7), 0.0)]))
+    guardar("mazo", secuencia([(mezcla(tono(110, 0.18, 0.6, decay=22, arm=2.7), ruido(0.05, 0.5, decay=60, lp=0.2)), 0.12), (mezcla(tono(110, 0.3, 0.7, decay=16, arm=2.7), ruido(0.06, 0.6, decay=50, lp=0.2)), 0.0)]))
 
 
 if __name__ == "__main__":

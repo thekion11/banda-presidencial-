@@ -3,7 +3,7 @@ extends RefCounted
 ## Sonido, vibración y textos flotantes. Respeta Ajustes; si faltan los audios o no hay dispositivo de audio, no hace nada.
 
 static var _jugadores: Dictionary = {}  # nombre -> AudioStreamPlayer
-const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error"]
+const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error", "pluma", "mazo"]  # pluma y mazo: ítems 206 y 207
 
 
 static func iniciar(raiz: Node) -> void:
