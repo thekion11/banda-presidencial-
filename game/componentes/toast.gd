@@ -28,5 +28,10 @@ func mostrar(txt: String) -> void:
 	if _tween != null and _tween.is_valid():
 		_tween.kill()  # un aviso nuevo no debe ser ocultado por el temporizador del anterior
 	_tween = create_tween()
-	_tween.tween_interval(2.6)
+	_tween.tween_interval(Toast.duracion())
 	_tween.tween_callback(func() -> void: visible = false)
+
+
+static func duracion() -> float:
+	## Segundos que queda a la vista un aviso: 2,6 s, o el doble con «Avisos más largos» en Ajustes (#219).
+	return 5.2 if Ajustes.avisos_largos else 2.6

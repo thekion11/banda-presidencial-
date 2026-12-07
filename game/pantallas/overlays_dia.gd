@@ -68,7 +68,7 @@ static func _camino(col: VBoxContainer, paginas: Array, i: int, nombres: Diction
 	var cv := VBoxContainer.new()
 	cv.add_theme_constant_override("separation", 6)
 	cv.add_child(Tema.etiqueta("Camino de la ley", 14, Tema.TEXTO, true))
-	var pasos := [["1", "%s (cámara de origen)" % nombres[paginas[0]]], ["2", "%s (cámara revisora)" % nombres[paginas[1]]], ["3", "Tribunal Constitucional (control o recurso, si corresponde)"], ["4", "Promulgación"]]  # #92: dos pasos separados
+	var pasos := [["1", "%s (cámara de origen)" % nombres[paginas[0]]], ["2", "%s (cámara revisora)" % nombres[paginas[1]]], ["3", "Tribunal Constitucional (control o recurso, si corresponde)"], ["4", "Promulgación (dentro de 10 días, Art. 75)"]]  # #92: dos pasos separados; #91: plazo real de promulgación
 	for k in range(pasos.size()):
 		var f := HBoxContainer.new()
 		f.add_theme_constant_override("separation", 8)
@@ -272,6 +272,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				var ob := Tema.boton(String(ops[k]["texto"]) + (("\n" + " · ".join(marcas)) if not marcas.is_empty() else ""), Tema.ROJO if k == 0 else Tema.PANEL, Tema.TEXTO, 13, 56)
 				ob.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				ob.pressed.connect(func() -> void:
+					if capa.is_queued_for_deletion(): return  # ítem 272: un doble toque no decide ni avanza la cola dos veces
 					estado.erase("armar")
 					al_decidir.call(k)
 					capa.queue_free()
@@ -283,6 +284,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		var ultima := v == null or int(estado["i"]) == 1 or not _pasa(v, paginas, int(estado["i"]))
 		b.text = "Continuar" if ultima else "Pasa %s" % con_articulo("a", nombres[paginas[1]])
 		b.pressed.connect(func() -> void:
+			if capa.is_queued_for_deletion(): return  # ítem 272: un segundo toque rápido no llama dos veces a al_continuar
 			if ultima:
 				estado.erase("armar")  # rompe el ciclo diccionario -> lambda -> diccionario (si no, la pantalla nunca se libera)
 				capa.queue_free()

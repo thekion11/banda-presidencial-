@@ -52,7 +52,8 @@ static func construir(d: PantallaDia) -> Control:
 		col_tarjetas.add_child(Barras.tarjeta_evento(d._r))
 		col_tarjetas.add_child(Barras.tarjeta_region(d._r))
 		d._mapa.add_child(col_tarjetas)
-	d._mapa.leyenda = false  # el riel ya dice el porcentaje y el color de cada región
+	d._mapa.leyenda = horizontal  # rápida #25: en vertical el riel ya dice el porcentaje; en horizontal sobra espacio y la escala de color ayuda
+	d._mapa.margen_leyenda = 190.0  # a la izquierda del riel (178 px)
 	d._riel = RielRegiones.new()  # riel de las 16 regiones (pedido del usuario del 27-nov, «Mapa A + riel»)
 	d._riel.construir(d.datos["regiones"])
 	d._riel.anchor_left = 1.0

@@ -261,7 +261,6 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 - Estado en `estado.extra["personaje"]` con claves opcionales `revelados`, `rel`, `gatillo` y `gesto` creadas solo al ocurrir algo. Sin personaje nada cambia: las huellas de oro no cambiaron. Cifras ilustrativas en `data/leyes.json › personaje` (insertadas textualmente; esqueleto regenerado). Ficha del personaje: reputación y pasado, relaciones con botones «Acercarte» y «Enfrentar», y la reacción de los actores al estilo, con rótulos `FilasUI.nota`.
 - `test_textos`: no falla ni en esta rama ni en `origin/main` (copia limpia importada) en este entorno; no se tocó el texto del menú. Pruebas: `tests/test_personaje_profundo.gd` y `tests/test_personaje_ui.gd` ampliado.
 
-
 ## #6 / #121 Acceso directo al continente (7-dic-2026)
 - Junto a «Transporte» y «Mundo», en la esquina del mapa (`CuerpoDia._accesos`), un tercer botón redondo de 48 px «AccesoContinente» abre Nación › Continente (vista 1), en campaña y gobierno. Prueba ampliada: `tests/test_accesos_mapa.gd`. Sin cambios en `data/`.
 
@@ -288,3 +287,25 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 
 ## Pendiente rápida 29: «¿Sabías que…?» con el artículo de la CPR (7-dic-2026)
 - Al promulgarse una ley votada en la semana, la tarjeta de consecuencias suma «¿Sabías que…? Este tipo de norma se rige por el <artículo>.», leído de `data/leyes.json › tipos_ley › articulo_constitucional` (solo lectura; `OverlaysDia.eventos_de_votaciones` lo pasa en `votacion.articulo`). Prueba ampliada: `tests/test_claridad.gd`.
+
+## Top 20 para la Beta: revisión (7-dic-2026)
+- Rama `feat/top20-beta`. Se revisó cada ítem del «Top 20 para la Beta» de `docs/MEJORAS_PRUEBA_03DIC.md` contra el código de main: 19 ya estaban resueltos (se anota el commit en cada uno) y el 20 (video de 60 s) queda pendiente del arte definitivo. Sin cambios de código, de `data/` ni de huellas.
+
+## Mejoras de accesibilidad, rendimiento, guardado y textos (7-dic-2026)
+- Rama `feat/mejoras-a11y` (desde `feat/top20-beta`). Se revisaron los ítems 212–261 de `docs/MEJORAS_PRUEBA_03DIC.md` (secciones 10 a 13) y se anotó el estado de cada uno.
+- Hechos: #219 «Avisos más largos» en Ajustes (los avisos duran 5,2 s en vez de 2,6; clave opcional `avisos_largos` en `user://ajustes.json`) y #222 riel de regiones con botones de 48 px. Sin cambios en `data/`, `main.gd` ni `pantalla_dia.gd`; huellas intactas.
+- Quedan como decisión del dueño: tres tamaños de texto (#213), fuente para dislexia (#221), modo ahorro que apague el mapa (#233), varios espacios de guardado (#245) y exportar la partida en Android (#246).
+
+## Mejoras de las secciones 1 a 5: interfaz, juice, tutorial, Congreso y mapa (7-dic-2026)
+- Rama `feat/mejoras-s1-5` (desde `feat/mejoras-a11y`). Se revisaron los ítems 13–137 de `docs/MEJORAS_PRUEBA_03DIC.md` y se anotó el estado de cada uno (ya resuelto con su commit, decisión del dueño o pendiente con motivo).
+- Hechos (un commit por ítem): #83 la fundación dice que propio e independiente parten con 0 escaños (antes mostraba una proyección ideológica que el motor no usa; era un error de claridad), #91 plazo de promulgación de 10 días (Art. 75) en el camino de la ley, #101 explicación de la comisión mixta en la agenda y #107 margen de votos al aprobarse.
+- Sin cambios en `data/`, `main.gd`, `pantalla_dia.gd`, `razones.gd` ni `modulos_extra.gd`; huellas de oro intactas. Muchos pendientes quedan así porque viven en `pantalla_dia.gd` (tope de 450 líneas).
+## Bugs y herramientas de la prueba del 03-dic (ítems 262–288, 7-dic-2026)
+- Revisados contra el código; casi todos ya estaban resueltos (anotados en `docs/MEJORAS_PRUEBA_03DIC.md` §14 y §15 con «YA RESUELTO», «HECHO (commit)» o «DESCARTADO: motivo»).
+- Arreglados: 271 (la ficha regional cuenta las propuestas abiertas por su propia región, `PanelesDia._propuestas_texto`), 272 (un doble toque en un evento ya no llama dos veces a `al_continuar`: se ignora si la hoja ya está por liberarse) y 264 (la proyección de escaños de la pantalla de fundación usa `escanos_fijos` de la afiliación, como el motor). Pruebas en `tests/test_regresion_03dic.gd`. Solo `game/`: sin cambios en `sim/` ni `data/`, las huellas de oro no cambian.
+- Casillas marcadas tras verificarlas en el código: V3-03 (`docs/PENDIENTES_USUARIO.md`), #8 alcaldes (`docs/LISTA_BOTS.md`) y filas 7, 30, 31 y 32 de `docs/PENDIENTES_RAPIDAS.md`.
+## E2 parcial: test ideológico y panel Nación en horizontal; leyenda del mapa (7-dic-2026)
+- Test ideológico (`pantalla_partido.gd`): en horizontal, imagen, dilema y brújula a la izquierda; opciones A–E a la derecha. Ancho de lectura 900 → 1100 px (`Disposicion.ANCHOS`). El formulario de fundación sigue en una columna.
+- Panel Nación (`panel_nacion.gd`): en horizontal y con 760 px o más, la lista de regiones va en dos columnas de 8 y el mapa se corre a la izquierda.
+- Rápida #25: la leyenda de colores del mapa del día es visible solo en horizontal, a la izquierda del riel (`MapaChile.margen_leyenda`); en vertical sigue apagada porque el riel ya dice porcentaje y color y no hay espacio. Sin interruptor en Ajustes: no hace falta.
+- En Android (vertical 390×844) nada cambia. No se tocaron empresas, personaje, habilidades, subsidios, acuerdos, tecnologías, presupuesto, `main.gd` ni `pantalla_dia.gd`. Prueba nueva: `tests/test_horizontal_partido.gd`.
