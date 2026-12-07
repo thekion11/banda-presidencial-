@@ -30,11 +30,13 @@ static func alcance(carta: Dictionary) -> String:
 
 
 static func etiquetas(carta: Dictionary) -> String:
-	## Línea extra de la ficha ampliada: alcance de la aprobación.
+	## Línea extra de la ficha ampliada: alcance de la aprobación y si es un proyecto real.
 	var partes: Array[String] = []
 	var al := alcance(carta)
 	if al != "":
 		partes.append(al)
+	if String(carta.get("id", "")).begins_with("real_"):  # ítem 157: carta de data/cartas_reales.json (proyecto con fuente)
+		partes.append("proyecto real")
 	return " · ".join(partes)
 
 
