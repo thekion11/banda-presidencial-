@@ -314,6 +314,8 @@
 - `resolver_tc(tipo_id: String, prob_exito_override: float = -1.0) -> Dictionary` — recurso: la oposición acude al TC. cae: el TC declara inconstitucional (el gobierno pierde).
 - `static fmt_cifra(n: float, unidad: String) -> String` — Formatea una cifra para los mensajes del corrector («12 mil km»).
 - `corregir(carta: Dictionary, estado: EstadoSimulacion) -> Dictionary` — Nunca responde con un "no" seco: ofrece una versión viable o por tramos.
+- `static costo_fiscal(efectos: Array) -> float` — Puntos de fiscal que consume un conjunto de efectos (la suma de sus deltas negativos de `fiscal`, sin escalar).
+- `presupuesto(efectos: Array, estado: EstadoSimulacion) -> Dictionary` — Paso Presupuesto (tras Legal): si la caja fiscal no cubre lo que pide la acción, se rechaza con el Corrector
 
 ## `MotorLeyPresupuestos` (`sim/motor_ley_presupuestos.gd`)
 

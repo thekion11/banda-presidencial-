@@ -75,7 +75,7 @@ func _correr() -> void:
 			est.mano.remove_at(n_antes - 1)
 			est.pa_actual += 1
 			esperado = ManoUI.texto_pastilla(est, tope)
-			var atras: Array = dia._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "2D")
+			var atras: Array = dia._capa.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Salir")
 			_check(atras.size() == 1, "el mapa urbano ofrece volver (2D)")
 			if atras.size() == 1:
 				atras[0].pressed.emit()

@@ -97,6 +97,7 @@ const TEXTOS := {
 	"limite_delegaciones": "Ya delegaste el máximo de cartas este turno; se renueva cada semana.",
 	"ministro_fuera_del_gabinete": "Ese ministro no está en tu gabinete: delega en uno de los que aparecen en la lista.",
 	"ministro_no_disponible": "Delegar solo se puede en gobierno: en campaña juega la carta con tus movimientos.",
+	"fiscal_insuficiente": "No alcanza la caja fiscal: juega cartas sin costo fiscal o que recauden, o espera a que la caja se recupere.",
 	"pa_insuficiente": "No te alcanzan los movimientos: termina la semana, delega la carta o elige una más barata.",
 	"ya_ejecutada": "Esa meta ya está en marcha: espera a que termine.",
 	"region_invalida": "Esa región no sirve para esta carta: toca otra región en el mapa.",
@@ -141,4 +142,6 @@ static func texto(r: Dictionary) -> String:
 	var t := String(TEXTOS.get(String(r.get("razon", "")), "No se pudo realizar la acción: vuelve a intentarlo."))
 	if String(r.get("razon", "")) == "pa_insuficiente" and r.has("costo"):  # con la cifra: cuánto pide la carta
 		t = "Esta carta cuesta %d %s. %s" % [int(r["costo"]), "movimiento" if int(r["costo"]) == 1 else "movimientos", t]
+	if String(r.get("razon", "")) == "fiscal_insuficiente" and r.has("mensaje"):  # el Corrector: cuánto hay, cuánto pide y qué hacer
+		t = "%s %s" % [String(r["mensaje"]), String(r.get("alternativa", t))]
 	return t
