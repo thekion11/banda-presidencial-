@@ -129,3 +129,8 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 ## #18 Ficha de región (7-dic-2026)
 - Dueño: «si crea la ficha de region».
 - `game/componentes/ficha_region.gd`: tocar otra vez una región elegida en el riel (que no sea la Metropolitana, que sigue abriendo el mapa urbano) abre una ficha propia: población, aprobación regional frente a la nacional, piso del voto duro, obras en curso y terminadas en la región y alcaldías, con «Ver todo el país» (Nación) y «Cerrar». La región queda elegida para la próxima carta. Solo presentación. Prueba: `tests/test_ficha_region.gd`; `tests/test_mapa_zoom.gd` actualizado.
+
+## V3-15 y V3-16 Personaje del jugador (7-dic-2026)
+- Dueño (4-dic-2026): «a′: y que sea mas profundo» (`docs/DISENO_SISTEMAS_V3.md` §A).
+- `sim/motor_personaje.gd` (`motor.mod.personaje`): `partido.personaje = {nombre, etapas, rasgos, estilo}` fijado con `MotorPersonaje.crear`. Las 3 etapas (formación, oficio, carrera) suman puntos de habilidad y la trayectoria propone la habilidad de PR-16; `cambiar_habilidad` quita el bono anterior antes de sumar el nuevo (nunca se apilan). 2 a 3 rasgos con pro y contra. Los mods de etapas y rasgos se aplican una vez al empezar cada gobierno como fracción del indicador, con tope ±15 % por indicador. Estilo de liderazgo (base de V3-19): deltas semanales y un cambio por gobierno pagando capital (entrada `ext`, módulo «personaje»). Cifras ilustrativas en `data/leyes.json › personaje`.
+- Adaptación: sin cambio de VERSION; `partido.personaje` es opcional y un guardado viejo (sin él) no cambia en nada y ve la trayectoria derivada de su habilidad. Por eso las huellas de oro no cambiaron. Falta la UI (V3-20) y las reacciones del estilo (V3-19). Prueba: `tests/test_personaje.gd`.

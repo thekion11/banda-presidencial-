@@ -52,3 +52,6 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [ ] V3-14 Negociar, modernizar y ratificar acuerdos.
 
 ## Bloque 3 — Resto de Sistemas v3 (V3-15 a V3-28), en el orden de `docs/PENDIENTES_USUARIO.md`.
+- [x] V3-15 Base del personaje (`sim/motor_personaje.gd`, `partido.personaje`, trayectoria que propone la habilidad sin apilar bonos).
+- [x] V3-16 Biografía por etapas y rasgos con pro y contra; tope 15 % por indicador.
+- [ ] V3-19 Estilo de liderazgo: base hecha (deltas semanales y cambio con capital, entrada `ext` «personaje»); faltan reacciones de ministros, prensa y Congreso.

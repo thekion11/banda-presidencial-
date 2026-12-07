@@ -179,8 +179,8 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [ ] V3-12 (E) «Gasto permanente» en `panel_presupuesto`: ajustar/derogar solo los flexibles; los inflexibles solo por ley; entrada `subsidio`.
 - [ ] V3-13 (F) Acuerdos reales con fuente + inventados rotulados; `motor_acuerdos.gd` con efecto en inversión y crecimiento.
 - [ ] V3-14 (F) Negociar, modernizar capítulos de los vigentes y ratificar; entrada `acuerdo`; pestaña «Acuerdos».
-- [ ] V3-15 (A) Base: `personaje` en datos, trayectoria a′ (propone la habilidad, se puede cambiar, sin apilar bonos), `partido.personaje`, migración de guardados.
-- [ ] V3-16 (A) Biografía por etapas y rasgos con trade-off; tope 15 % por indicador.
+- [x] V3-15 (A) Base: `personaje` en datos, trayectoria a′ (propone la habilidad, se puede cambiar, sin apilar bonos), `partido.personaje`, migración de guardados.
+- [x] V3-16 (A) Biografía por etapas y rasgos con trade-off; tope 15 % por indicador.
 - [ ] V3-17 (A) Reputación y pasado (esqueletos en el clóset como eventos).
 - [ ] V3-18 (A) Relaciones con figuras ficticias y sus eventos.
 - [ ] V3-19 (A) Estilo de liderazgo: reacciones de ministros, prensa y Congreso; entrada `personaje`.

@@ -17,6 +17,7 @@ var voceria: MotorVoceria  # vocería de gobierno (P07-03)
 var consultas: MotorConsultas  # ministros que consultan (P07-05)
 var avisos: AvisosAsesores  # asesores que avisan (P07-04)
 var veto: MotorVeto  # veto presidencial a mociones del Congreso
+var personaje: MotorPersonaje  # personaje del jugador (sistemas v3, A)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -34,6 +35,7 @@ func _init(p_motor: MotorTurno) -> void:
 	avisos = AvisosAsesores.new(p_motor)
 	veto = MotorVeto.new(p_motor)
 	canje = MotorCanjePromesa.new(p_motor)
+	personaje = MotorPersonaje.new(p_motor)
 
 
 func amanecer_gobierno() -> void:
@@ -42,6 +44,7 @@ func amanecer_gobierno() -> void:
 	logros.amanecer()
 	consultas.amanecer()
 	veto.amanecer()
+	personaje.amanecer()
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -58,6 +61,8 @@ func reproducir(ent: Dictionary) -> void:
 		trucos.reproducir(ent)
 	elif String(ent["modulo"]) == "voceria":
 		voceria.reproducir(ent)
+	elif String(ent["modulo"]) == "personaje":
+		personaje.reproducir(ent)
 	elif String(ent["modulo"]) == "veto":
 		veto.reproducir(ent)
 	elif String(ent["modulo"]) == "consultas":
