@@ -102,6 +102,7 @@ func procesar_semana() -> Array[Dictionary]:
 	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
 	if not lp.is_empty():
 		ocurridos.append(lp)
+	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # pasado, relaciones y prensa del personaje (V3-17..19)
 	return ocurridos
 
 

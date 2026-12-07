@@ -189,12 +189,13 @@ func mostrar_menu(aviso: String = "") -> void:
 func mostrar_afiliacion() -> void:
 	var a := PantallaAfiliacion.new()
 	a.datos = datos
-	a.elegida.connect(mostrar_partido)
+	a.elegida.connect(func(k: String, b: Dictionary) -> void: mostrar_partido(k, b, a.personaje))
 	_cambiar(a)
 
 
-func mostrar_partido(afiliacion: String = "propio", base: Dictionary = {}) -> void:
+func mostrar_partido(afiliacion: String = "propio", base: Dictionary = {}, personaje: Dictionary = {}) -> void:
 	var p := PantallaPartido.new()
+	p.personaje = personaje  # V3-20
 	p.datos = datos
 	p.afiliacion = afiliacion
 	p.base = base
@@ -393,6 +394,7 @@ func atras() -> void:
 func _abrir_pausa(dia: PantallaDia) -> void:
 	dia._capa.add_child(PanelPausa.crear(
 		func(raiz: Control) -> void: raiz.add_child(PantallaAjustes.new()),  # Opciones: Ajustes encima de la pausa
+		func(raiz: Control) -> void: raiz.add_child(FichaPersonaje.crear(motor, dia._toast.mostrar, func() -> void: guardar())),
 		func() -> void:
 			guardar()
 			mostrar_menu(),

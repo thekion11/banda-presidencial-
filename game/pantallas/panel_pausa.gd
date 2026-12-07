@@ -4,7 +4,7 @@ extends RefCounted
 ## Se abre con Esc cuando el día está a la vista y nada lo tapa. Esc de nuevo (o «Continuar») lo cierra. En el teléfono no existe: allí Atrás pide un segundo toque.
 
 
-static func crear(al_opciones: Callable, al_menu: Callable, al_salir: Callable, motor: MotorTurno = null) -> Control:
+static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callable, al_salir: Callable, motor: MotorTurno = null) -> Control:
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.set_meta("pausa", true)
@@ -46,6 +46,10 @@ static func crear(al_opciones: Callable, al_menu: Callable, al_salir: Callable, 
 		var hab := Tema.boton("Tus habilidades", Tema.PANEL, Tema.TEXTO, 15, 50)
 		hab.pressed.connect(func() -> void: _ver_habilidades(raiz, motor, cerrar))
 		v.add_child(hab)
+	var pj := Tema.boton("Tu personaje", Tema.PANEL, Tema.TEXTO, 15, 50)  # V3-20: ficha del personaje
+	pj.name = "PausaPersonaje"
+	pj.pressed.connect(func() -> void: al_personaje.call(raiz))
+	v.add_child(pj)
 	var menu := Tema.boton("Guardar y volver al menú", Tema.PANEL, Tema.TEXTO, 15, 50)
 	menu.pressed.connect(func() -> void:
 		raiz.queue_free()

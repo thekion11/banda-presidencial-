@@ -70,7 +70,7 @@ func _correr() -> void:
 	# Pausa: solo lectura y Atrás
 	m.estado.etapa = "gobierno"
 	m.mod.habilidad.comprar("neg_1")
-	var pausa := PanelPausa.crear(func(_r: Control) -> void: pass, func() -> void: pass, func() -> void: pass, m)
+	var pausa := PanelPausa.crear(func(_r: Control) -> void: pass, func(_r: Control) -> void: pass, func() -> void: pass, func() -> void: pass, m)
 	root.add_child(pausa)
 	await _cuadros(2)
 	var hab: Array = pausa.find_children("*", "Button", true, false).filter(func(x: Button) -> bool: return x.text == "Tus habilidades")

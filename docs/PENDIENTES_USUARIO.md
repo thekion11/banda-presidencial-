@@ -188,12 +188,12 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [x] V3-12 (E) «Gasto permanente» en `panel_presupuesto`: ajustar/derogar solo los flexibles; los inflexibles solo por ley; entrada `subsidio`.
 - [x] V3-13 (F) Acuerdos reales con fuente + inventados rotulados; `motor_acuerdos.gd` con efecto en inversión y crecimiento.
 - [x] V3-14 (F) Negociar, modernizar capítulos de los vigentes y ratificar; entrada `acuerdo`; pestaña «Acuerdos».
-- [ ] V3-15 (A) Base: `personaje` en datos, trayectoria a′ (propone la habilidad, se puede cambiar, sin apilar bonos), `partido.personaje`, migración de guardados.
-- [ ] V3-16 (A) Biografía por etapas y rasgos con trade-off; tope 15 % por indicador.
-- [ ] V3-17 (A) Reputación y pasado (esqueletos en el clóset como eventos).
-- [ ] V3-18 (A) Relaciones con figuras ficticias y sus eventos.
-- [ ] V3-19 (A) Estilo de liderazgo: reacciones de ministros, prensa y Congreso; entrada `personaje`.
-- [ ] V3-20 (A) Paso «Tu personaje» en la afiliación y ficha en pausa.
+- [x] V3-15 (A) Base: `personaje` en datos, trayectoria a′ (propone la habilidad, se puede cambiar, sin apilar bonos), `partido.personaje`, migración de guardados.
+- [x] V3-16 (A) Biografía por etapas y rasgos con trade-off; tope 15 % por indicador.
+- [x] V3-17 (A) Reputación y pasado (esqueletos en el clóset como eventos).
+- [x] V3-18 (A) Relaciones con figuras ficticias y sus eventos.
+- [x] V3-19 (A) Estilo de liderazgo: reacciones de ministros, prensa y Congreso; entrada `personaje`.
+- [x] V3-20 (A) Paso «Tu personaje» en la afiliación y ficha en pausa.
 - [x] V3-21 (C) `sim/motor_habilidades.gd` (`motor.mod.habilidad`): puntos por legado y por hitos; árbol de 4 ramas × 4 niveles + nodo «Ciencia» (gancho del 2º cupo de B); entradas «ext» módulo `habilidad` (comprar, olvidar). UI (V3-22) pendiente.
 - [x] V3-22 (C) Gastar puntos en `pantalla_fin` y vista en pausa (`game/componentes/seccion_habilidades.gd`, `tests/test_habilidades_ui.gd`).
 - [ ] V3-23 (A+C) Evolución del personaje en la carrera (experiencia, nodos de personaje, cambio de estilo, maduración de rasgos).

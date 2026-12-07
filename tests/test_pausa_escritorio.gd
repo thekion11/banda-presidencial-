@@ -53,7 +53,7 @@ func _correr() -> void:
 	await _cuadros(3)
 	_check(_pausas(dia).size() == 1, "Esc con el día a la vista abre la pausa en Windows")
 	var textos: Array = _pausas(dia)[0].find_children("*", "Button", true, false).map(func(b: Button) -> String: return b.text)
-	_check(textos == ["Continuar", "Opciones", "Tus habilidades", "Guardar y volver al menú", "Guardar y salir del juego"], "la pausa ofrece sus cinco opciones (%s)" % [textos])
+	_check(textos == ["Continuar", "Opciones", "Tus habilidades", "Tu personaje", "Guardar y volver al menú", "Guardar y salir del juego"], "la pausa ofrece las seis opciones (V3-20 y V3-22: «Tu personaje») (%s)" % [textos])
 	var botones: Array = _pausas(dia)[0].find_children("*", "Button", true, false)
 	_check(botones.all(func(b: Button) -> bool: return b.get_global_rect().size.y >= 44.0), "los botones de la pausa mantienen la zona táctil de 44 px")
 	_check(_pausas(dia)[0].get_child(1).get_global_rect().size.x > 300.0, "la pausa es un cuadro centrado")

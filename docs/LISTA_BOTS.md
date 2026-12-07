@@ -56,3 +56,8 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [x] V3-26 Reparto de la Ley de Presupuestos por temas y ministerios (recomendaciones, relleno automático o manual).
 - [x] V3-27 Debate presupuestario vivo (ministros, oposición, comisión mixta, prensa; votación con el apoyo ganado).
 - [x] V3-21 (C) Puntos de habilidad en sim (`sim/motor_habilidades.gd`): legado + hitos, árbol con nodo «Ciencia», entradas «ext» `habilidad`. Falta V3-22 (UI en `pantalla_fin` y pausa).
+- [x] V3-15 Base del personaje (`sim/motor_personaje.gd`, `partido.personaje`, trayectoria que propone la habilidad sin apilar bonos).
+- [x] V3-16 Biografía por etapas y rasgos con pro y contra; tope 15 % por indicador.
+- [x] V3-17 Pasado y reputación: esqueletos sorteados con azar propio que salen a la luz como eventos.
+- [x] V3-18 Relaciones con 3 figuras ficticias (estilo, gestos y pasado las mueven; eventos al cruzar ±60).
+- [x] V3-19 Estilo de liderazgo: reacciones de ministros (lealtad), Congreso (apoyo), oposición (`oposicion_mesa`) y prensa.

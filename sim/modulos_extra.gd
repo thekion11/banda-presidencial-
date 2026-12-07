@@ -23,6 +23,7 @@ var subsidios: MotorSubsidios  # gasto permanente en subsidios (sistemas v3, E)
 var acuerdos: MotorAcuerdos  # acuerdos comerciales y TLC (V3-13, V3-14, P07-08)
 var tecnologias: MotorTecnologias  # investigación de tecnologías (sistemas v3, B)
 var habilidad: MotorHabilidades  # puntos de habilidad (sistemas v3, C)
+var personaje: MotorPersonaje  # personaje del jugador (sistemas v3, A)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -46,6 +47,7 @@ func _init(p_motor: MotorTurno) -> void:
 	canje = MotorCanjePromesa.new(p_motor)
 	acuerdos = MotorAcuerdos.new(p_motor)
 	habilidad = MotorHabilidades.new(p_motor)
+	personaje = MotorPersonaje.new(p_motor)
 
 
 func amanecer_gobierno() -> void:
@@ -60,6 +62,7 @@ func amanecer_gobierno() -> void:
 	tecnologias.amanecer()
 	debate_lp.amanecer()
 	habilidad.amanecer()
+	personaje.amanecer()
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -76,6 +79,8 @@ func reproducir(ent: Dictionary) -> void:
 		trucos.reproducir(ent)
 	elif String(ent["modulo"]) == "voceria":
 		voceria.reproducir(ent)
+	elif String(ent["modulo"]) == "personaje":
+		personaje.reproducir(ent)
 	elif String(ent["modulo"]) == "veto":
 		veto.reproducir(ent)
 	elif String(ent["modulo"]) == "tec":

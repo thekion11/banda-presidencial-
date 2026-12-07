@@ -103,6 +103,19 @@ func _gabinete() -> Control:
 		var l := Tema.etiqueta(rel, 11, Tema.TEXTO_SUAVE)
 		l.name = "RelacionesActores"
 		col.add_child(l)
+	if motor.catalogo_leyes.has("personaje"):  # V3-20: ficha del personaje (en el teléfono no hay menú de pausa)
+		var bp := Tema.boton("Tu personaje", Tema.PANEL, Tema.TEXTO, 13, 44)
+		bp.name = "AbrirFichaPersonaje"
+		bp.pressed.connect(func() -> void:
+			var dia := find_parent("*") as Node
+			while dia != null and not dia is PantallaDia:
+				dia = dia.get_parent()
+			var f := FichaPersonaje.crear(motor, avisar, cambio)
+			if dia != null:
+				(dia as PantallaDia)._capa.add_child(f)
+			else:
+				add_child(f))
+		col.add_child(bp)
 	return col
 
 
