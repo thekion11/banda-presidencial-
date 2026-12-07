@@ -354,6 +354,9 @@
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Responde a un evento con opciones (no gasta movimientos): aplica los efectos de la opción y queda registrado para el replay.
 - `prob_bloqueo() -> float` — Probabilidad de que tu postura prospere en el Congreso (oposición): bancada propia y aliados del Senado más la cohesión del partido.
 - `relaciones_actores() -> Array[Dictionary]` — Marco de actores (PR-24): [{id, nombre, relacion}] solo de los actores con quienes ya decidiste algo; derivado de estado.decisiones.
+- `cuentas_regresivas() -> Array[Dictionary]` — Crisis con cuenta regresiva aún abiertas (PR-07): [{id, titulo, semanas}] con las semanas que faltan para que escalen.
+- `mult_ventana(categoria: String) -> float` — Multiplicador de las cartas de una categoría por las ventanas de oportunidad abiertas (PR-07). Se deriva de lo ocurrido y
+- `ventanas_abiertas() -> Array[Dictionary]` — Ventanas de oportunidad abiertas (PR-07): [{id, titulo, categoria, factor, semanas}] con las semanas que les quedan.
 
 ## `MotorGabinete` (`sim/motor_gabinete.gd`)
 

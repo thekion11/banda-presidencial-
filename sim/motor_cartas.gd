@@ -218,7 +218,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 	var res := {"escandalo": false, "fallo": false, "corrector": {}, "proyecto": null, "propuesta": null}
 	var corr := _m.legal.corregir(carta, _m.estado)
 	res["corrector"] = corr
-	var escala := escala_caja * float(corr["ratio"]) * _m.equipo.mult_categoria(String(carta["categoria"])) * _m.coalicion.mult_carta(carta)  # asesores y aliados
+	var escala := escala_caja * float(corr["ratio"]) * _m.equipo.mult_categoria(String(carta["categoria"])) * _m.coalicion.mult_carta(carta) * _m.eventos.mult_ventana(String(carta["categoria"]))  # asesores, aliados y ventanas (PR-07)
 	if delegada:
 		var d := _m.gabinete.resolver_delegacion(carta, ministro_id)
 		escala *= float(d["escala"])
