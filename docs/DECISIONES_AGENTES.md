@@ -165,3 +165,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## Pendiente rápida 23: distintivos en Comité y Congreso (7-dic-2026)
 - `Barras.distintivos(nav, motor)` pone un número en oro sobre «Comité» (propuestas abiertas) y «Congreso» (proyectos propios de la agenda en trámite), solo en gobierno; se repinta al cambiar de pestaña y con la cabecera (`pantalla_dia.gd`). Prueba: `tests/test_distintivos.gd`. Se marcan como ya hechas la 16 (el tutorial ya dice «PASO N DE M») y la 24 (la agenda y la coalición ya tenían textos de vacío; Cartera no tiene listas vacías). Sin cambios en `data/`.
+
+## Pendiente rápida 29: «¿Sabías que…?» con el artículo de la CPR (7-dic-2026)
+- Al promulgarse una ley votada en la semana, la tarjeta de consecuencias suma «¿Sabías que…? Este tipo de norma se rige por el <artículo>.», leído de `data/leyes.json › tipos_ley › articulo_constitucional` (solo lectura; `OverlaysDia.eventos_de_votaciones` lo pasa en `votacion.articulo`). Prueba ampliada: `tests/test_claridad.gd`.
