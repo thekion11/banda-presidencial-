@@ -10073,6 +10073,10 @@
     "texto": "Tomar el crédito ahora",
     "efectos": [
      {
+      "ind": "aprobacion",
+      "delta": 0.5
+     },
+     {
       "ind": "fiscal",
       "delta": -1
      },
@@ -10116,6 +10120,10 @@
    {
     "texto": "Firmar el acuerdo con el gremio",
     "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     },
      {
       "ind": "capital",
       "delta": -1
