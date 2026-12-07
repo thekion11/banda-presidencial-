@@ -429,7 +429,7 @@ func _aprobar(pid: String, variante: String, custom: Dictionary = {}, nombres: D
 
 
 func _abrir_cartera() -> void:
-	_capa.add_child(PantallaCartera.crear(datos, motor))
+	_capa.add_child(PantallaCartera.crear(datos, motor, _region))
 
 
 func _abrir_hito(obra: Dictionary) -> void:
