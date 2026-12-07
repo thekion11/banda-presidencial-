@@ -3423,6 +3423,13 @@
     "paso_satisfaccion": 10.0,
     "paso_movimientos": 1
   },
+  "internos_promesas": {
+    "nota": "P07-06 (docs/PEDIDOS_07DIC.md, pedido del dueño del 7-dic-2026: «en la parte de internos deben haber facilidades para cumplir nuestras promesas incluso pudiendo canjear la carta que nos lleva a cumplirla»). Movimiento interno «Empujar una promesa»: canjea una carta de la mano por la carta de una promesa de campaña pendiente. Cuesta costo_internos movimientos internos y, a elección, costo_capital de capital político o costo_satisfaccion de satisfacción de un aliado. Tope de canjes por mandato. Las leyes no se canjean: van por la agenda legislativa. Cifras ILUSTRATIVAS.",
+    "costo_internos": 1,
+    "costo_capital": 2.0,
+    "costo_satisfaccion": 6.0,
+    "tope_por_mandato": 4
+  },
   "unidad_fiscal": {
     "nota": "Sistemas v3, autorizados por el usuario el 4-dic-2026 («si», pregunta 1 de docs/DISENO_SISTEMAS_V3.md). El índice fiscal (0-100) se traduce a dinero con una sola escala para toda la interfaz: 1 punto ≈ 0,1 % del PIB ≈ US$330 millones (PIB de Chile del orden de US$330 mil millones). Cifra ilustrativa, rotulada así en pantalla.",
     "fuente": "fuentes.json#bcch_pib_2024",

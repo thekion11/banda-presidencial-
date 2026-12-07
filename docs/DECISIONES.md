@@ -837,3 +837,6 @@ Cambia la huella: se actualizaron las de las pruebas de oro.
 - `eventos.json`: los cuatro eventos de Fiestas Patrias suman dos opciones (celebración sobria o aporte fiscal a fondas en regiones; issue #112).
 - `trenes_efe.json` (archivo nuevo, solo lectura): servicios de EFE con estaciones, fuente y corte (issue #113), validado con `tools/validar_trenes.py`.
 **Cambia la huella de datos:** los guardados de los testers de la versión anterior se descartan al actualizar (`docs/FORMATO_GUARDADO.md`).
+
+## DH. P07-06: «Empujar una promesa» (7-dic-2026)
+**Cita:** «en la parte de internos deben haber facilidades para cumplir nuestras promesas incluso pudiendo canjear la carta que nos lleva a cumplirla» y «hace lo del canjeo de la carta para cumplir promesa». **Cambio en `data/` (autorización §CG, «autorizo lo de tocar data»):** nueva sección `leyes.json › internos_promesas` (costo 1 movimiento interno + 2,0 de capital o 6,0 de satisfacción de un aliado; tope 4 canjes por mandato; ilustrativas). Validada con `tools/validate_data.py` y `tools/validate_tipos.py`. Detalle en `docs/DECISIONES_AGENTES.md`. Guardado versión 11 (entrada `canje_promesa`).
