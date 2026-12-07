@@ -157,6 +157,15 @@
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «camp» del guardado.
 - `vista() -> Dictionary` — Para la interfaz (solo lectura): {fondo, spots_restantes, spot_esta_semana, terreno_esta_semana}.
 
+## `MotorCanjePromesa` (`sim/motor_canje_promesa.gd`)
+
+- `usados() -> int` — Canjes hechos en el mandato actual (el contador se reinicia con cada periodo de la carrera).
+- `restantes() -> int` — Canjes que quedan en este mandato.
+- `motivo_promesa(carta_id: String) -> String` — "" si la promesa de esa carta se puede empujar con un canje; si no, la razón (texto en game/componentes/razones.gd).
+- `promesas() -> Array[Dictionary]` — Salida para la UI: promesas pendientes (sin repetir carta) con {carta_id, titulo, motivo}; motivo "" = se puede canjear.
+- `verificar(idx: int, carta_id: String, pago: String) -> Dictionary` — ¿Se puede canjear la carta `idx` de la mano por la de la promesa `carta_id`, pagando con `pago` ("capital" o id de un aliado)?
+- `canjear(idx: int, carta_id: String, pago: String) -> Dictionary` — Saca la carta `idx` de la mano (al descarte) y pone en su lugar la carta de la promesa. {ok, sale, entra} o {ok:false, razon} sin cambios.
+
 ## `MotorCartas` (`sim/motor_cartas.gd`)
 
 - `costo_carta(carta: Dictionary, ministro_id: String = "") -> int` — Costo en movimientos de una carta, con el descuento del ministro y los bonos del gabinete y los asesores.
