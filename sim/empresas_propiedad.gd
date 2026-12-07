@@ -39,7 +39,7 @@ func _guardar(st: Dictionary) -> void:
 
 func modelo_de(id: String) -> String:
 	## Modelo de gestión elegido para la empresa ("" si conserva el de partida).
-	return String(_st()["modelos"].get(id, ""))
+	return String(m.estado.extra.get("empresas_prop", {}).get("modelos", {}).get(id, ""))  # sin copiar el estado (se llama por empresa en cada periodo)
 
 
 func resultado_modelo(id: String) -> float:
