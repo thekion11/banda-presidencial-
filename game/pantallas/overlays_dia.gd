@@ -270,6 +270,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 				var ob := Tema.boton(String(ops[k]["texto"]) + (("\n" + " · ".join(marcas)) if not marcas.is_empty() else ""), Tema.ROJO if k == 0 else Tema.PANEL, Tema.TEXTO, 13, 56)
 				ob.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				ob.pressed.connect(func() -> void:
+					if capa.is_queued_for_deletion(): return  # ítem 272: un doble toque no decide ni avanza la cola dos veces
 					estado.erase("armar")
 					al_decidir.call(k)
 					capa.queue_free()
@@ -281,6 +282,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 		var ultima := v == null or int(estado["i"]) == 1 or not _pasa(v, paginas, int(estado["i"]))
 		b.text = "Continuar" if ultima else "Pasa %s" % con_articulo("a", nombres[paginas[1]])
 		b.pressed.connect(func() -> void:
+			if capa.is_queued_for_deletion(): return  # ítem 272: un segundo toque rápido no llama dos veces a al_continuar
 			if ultima:
 				estado.erase("armar")  # rompe el ciclo diccionario -> lambda -> diccionario (si no, la pantalla nunca se libera)
 				capa.queue_free()
