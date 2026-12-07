@@ -6,7 +6,7 @@ No toques lo que dependa de `docs/DECISIONES_PENDIENTES.md` (D30 armar pantallas
 
 ## Bloque 0 — Pedidos del dueño 7-dic (prioridad, `docs/PEDIDOS_07DIC.md`)
 Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más complejo).
-- [ ] P07-01 Consola de trucos (por ahora solo pruebas, quizás fija más adelante; oculta en release; marca la partida «con trucos»; sin tocar el RNG).
+- [x] P07-01 Consola de trucos (por ahora solo pruebas, quizás fija más adelante; oculta en release; marca la partida «con trucos»; sin tocar el RNG).
 - [ ] P07-02 Logros: «Palabra cumplida» +1 %/semana, cada otro logro +0,4 %/semana, SIN tope (dueño); sin logros con trucos.
 - [ ] P07-03 Vocería semanal que sube la aprobación (rendimiento decreciente, riesgo con escándalo).
 - [ ] P07-04 Asesores que avisan de los proyectos propios sin terminar (tope 2 mensajes/semana).

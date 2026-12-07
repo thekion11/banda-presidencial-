@@ -3413,6 +3413,16 @@
       "bajar": [{"ind": "fiscal", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.0}]
     }
   },
+  "trucos": {
+    "nota": "P07-01 (dueño, 7-dic-2026: «falta agregar una consola de trucos para subir cada estadística de forma artificial»; «la consola de trucos es por ahora solo de prueba, quizás más adelante sea fija»; «debe estar escondida, y debe poder abrirse de forma secreta»). Se abre con toques_para_abrir toques seguidos sobre la cabecera «Semana N» dentro de ventana_s segundos. No aparece en ningún menú. Marca la partida como «con trucos» desde el primer uso.",
+    "habilitada_release": false,
+    "toques_para_abrir": 7,
+    "ventana_s": 3.0,
+    "paso_indicador": 5.0,
+    "paso_economia": 0.5,
+    "paso_satisfaccion": 10.0,
+    "paso_movimientos": 1
+  },
   "internos_promesas": {
     "nota": "P07-06 (docs/PEDIDOS_07DIC.md, pedido del dueño del 7-dic-2026: «en la parte de internos deben haber facilidades para cumplir nuestras promesas incluso pudiendo canjear la carta que nos lleva a cumplirla»). Movimiento interno «Empujar una promesa»: canjea una carta de la mano por la carta de una promesa de campaña pendiente. Cuesta costo_internos movimientos internos y, a elección, costo_capital de capital político o costo_satisfaccion de satisfacción de un aliado. Tope de canjes por mandato. Las leyes no se canjean: van por la agenda legislativa. Cifras ILUSTRATIVAS.",
     "costo_internos": 1,

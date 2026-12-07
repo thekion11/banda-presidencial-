@@ -107,6 +107,7 @@ static func cabecera(refs: Dictionary) -> Control:
 	titulo.add_theme_constant_override("separation", 6)
 	refs["dia"].size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titulo.add_child(refs["dia"])
+	ConsolaTrucos.vigilar(refs["dia"])  # gesto secreto de la consola de trucos (P07-01)
 	var luna := Tema.etiqueta_corta("", 10, Tema.TINTA, true)  # «Luna de miel · N sem»
 	luna.add_theme_stylebox_override("normal", Tema.caja(Tema.ORO, 8, Color(0, 0, 0, 0), 0))
 	(luna.get_theme_stylebox("normal") as StyleBoxFlat).content_margin_left = 6.0

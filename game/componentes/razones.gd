@@ -64,6 +64,7 @@ const TEXTOS := {
 	"mundo_opcion_invalida": "Ese país o ese objetivo no existe: elige uno de la lista.",
 	"mundo_muy_pronto": "Acabas de volver de una visita de Estado: espera unas semanas antes de la próxima.",
 	"ajuste_invalido": "Esa acción no se puede hacer ahora: elige una carta de la mano.",
+	"truco_invalido": "Ese truco no existe en esta etapa: elige otra estadística de la lista.",
 	"canje_promesa_no_pendiente": "Esa promesa ya está cumplida o no es tuya: elige otra promesa pendiente.",
 	"canje_carta_no_disponible": "La carta de esa promesa no está disponible ahora (falta el ministro del área o ya se usó): nombra al ministro o espera su ventana.",
 	"canje_es_ley": "Esa promesa es una ley: usa la agenda legislativa y preséntala desde la agenda legislativa de la pestaña «Congreso».",

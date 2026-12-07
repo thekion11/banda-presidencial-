@@ -10,6 +10,7 @@ var instituciones: MotorInstituciones
 var ajustes: MotorAjustes
 var canje: MotorCanjePromesa  # «Empujar una promesa» (P07-06)
 var ley_presupuestos: MotorLeyPresupuestos  # Ley de Presupuestos anual (sistemas v3, G)
+var trucos: MotorTrucos  # consola de trucos escondida (P07-01)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -19,6 +20,7 @@ func _init(p_motor: MotorTurno) -> void:
 	instituciones = MotorInstituciones.new(p_motor)
 	ajustes = MotorAjustes.new(p_motor)
 	ley_presupuestos = MotorLeyPresupuestos.new(p_motor)
+	trucos = MotorTrucos.new(p_motor)
 	canje = MotorCanjePromesa.new(p_motor)
 
 
@@ -32,3 +34,5 @@ func reproducir(ent: Dictionary) -> void:
 		instituciones.reproducir(ent)
 	elif String(ent["modulo"]) == "ajustes":
 		ajustes.reproducir(ent)
+	elif String(ent["modulo"]) == "trucos":
+		trucos.reproducir(ent)
