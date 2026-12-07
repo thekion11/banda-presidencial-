@@ -11,10 +11,10 @@ const CLAVES := ["tutorial_visto", "ayuda_gobierno"]
 const PASOS := [
 	["Tu mano", "Cada carta es una acción de gobierno. Toca una para verla; deslízala hacia arriba para jugarla. Al jugarla entra otra."],
 	["Movimientos", "Cada carta cuesta de 1 a 3. Tienes {pa} por semana (más bonos) y lo que no gastes se guarda, hasta {tope}."],
-	["Delegación", "Hasta {deleg} cartas por turno: suéltalas sobre el ícono izquierdo. No gastan movimientos, pero pueden fallar. Se activa al ganar la elección."],
+	["Delegación", "Hasta {deleg} cartas por semana: suéltalas sobre el ícono izquierdo. No gastan movimientos, pero pueden fallar. Se activa al ganar la elección."],
 	["Gabinete", "Tu gabinete de {gab} ministerios se puede rellenar solo. Ahí cambias también asesores, coalición y movimientos internos."],
 	["Tu campaña", "En Mapa, la vista «Campaña»: arma el spot de la franja con apertura, mensaje y cierre, y sal a terreno con tu presupuesto."],
-	["Tu turno", "Cuando termines tus jugadas, cierra la semana con el botón del centro. En la {sem}.ª se vota: hacen falta unos {umbral} %. Vigila la caja fiscal: bajo {fiscal_critico} resta aprobación."],
+	["Cerrar la semana", "Cuando termines tus jugadas, cierra la semana con el botón del centro. En la {sem}.ª se vota: hacen falta unos {umbral} %. Vigila la caja fiscal: bajo {fiscal_critico} resta aprobación."],
 ]
 const PASOS_GOBIERNO := [
 	["Ya gobiernas", "Ahora puedes delegar: suelta una carta sobre el ícono izquierdo y un ministro la ejecuta sin gastar movimientos (puede fallar)."],
