@@ -206,14 +206,14 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 169. [S] Regla de balance estructural como texto educativo.
 170. [S] Indicar la deuda pública (% PIB) como indicador de solo lectura.
 171. [S] Mostrar el IPC y el desempleo de la semana en el informe.
-172. [S] Explicar «Credibilidad fiscal» en una línea dentro del indicador.
+172. [S] Explicar «Credibilidad fiscal» en una línea dentro del indicador. — **HECHO (bbaf2d6): tooltip y toque en el chip «Fiscal» (`Barras.EXPLICA_FISCAL`)**
 173. [S] Advertir antes de asignar presupuesto extra si eso baja lo fiscal por debajo del umbral crítico.
 174. [V] `motor_presupuesto.gd` devuelve mensajes con alternativa: mostrar siempre la alternativa en la UI (verificar que `panel_presupuesto.gd` la pinte).
 175. [S] Reajuste del sector público como evento anual (noviembre–diciembre).
 176. [S] Salario mínimo como evento anual con votación.
 177. [S] Fondo de Estabilización (FEES) como «colchón» visible.
 178. [S] Mostrar las exportaciones por sector (cobre, fruta, celulosa, salmón).
-179. [S] Unificar el formato de miles con punto y decimales con coma en todo el juego (`Tema.dec`, `Tema.pct`: auditar los usos directos de `%d`).
+179. [S] Unificar el formato de miles con punto y decimales con coma en todo el juego (`Tema.dec`, `Tema.pct`: auditar los usos directos de `%d`). — **HECHO (10e943d): `Tema.pct_frac`, `Tema.dec_signo`; porcentajes, decimales y miles a mano pasan por `Tema`**
 
 ## 8. Precisión cívica (Constitución, quórums, feriados legales)
 
@@ -234,7 +234,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 194. [S] Delegados presidenciales regionales: el Presidente los designa (dato útil para las giras).
 195. [S] Ministerios: 25 en `gabinete.tamano` [V]: revisar que la lista corresponda a la estructura vigente de 2026.
 196. [S] Rotular todas las cifras ilustrativas con «(ilustrativo)» de forma consistente, como pide `CLAUDE.md`.
-197. [S] Ficha «¿Sabías que…?» al final de cada ley aprobada, con el artículo constitucional (`articulo_constitucional` ya está en los datos [V]).
+197. [S] Ficha «¿Sabías que…?» al final de cada ley aprobada, con el artículo constitucional (`articulo_constitucional` ya está en los datos [V]). — **HECHO (f50c45b): `OverlaysDia.sabias_que`, bajo las consecuencias cuando la ley se promulga**
 198. [S] Revisar el uso de «Cámara de Diputadas y Diputados» (nombre oficial desde 2022) en `congreso.nombres.camara` [V: hoy dice «Cámara de Diputados»].
 199. [S] Cargo de «Ministra o Ministro del Interior» (desde 2025 existe el Ministerio de Seguridad Pública separado: verificar la lista).
 200. [S] Votación obligatoria desde 2022: mencionarla en la elección y en la participación.
