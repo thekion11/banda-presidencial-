@@ -159,3 +159,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 - `sim/motor_empresas.gd` (`motor.mod.empresas`) sobre el catálogo real `data/empresas_estado.json` (V3-03, ahora cargado por `Datos` y en la huella de datos). El resultado anual base de cada empresa ya está en la caja de partida; el motor solo suma su desvío: Codelco y ENAMI según el cobre, ENAP según el petróleo (margen invertido), con elasticidad, cada 4 semanas de gobierno y acotado (`data/leyes.json › empresas_estado`).
 - Sin doble conteo: `economia › efectos › fiscal › cobre` pasa de 0,08 a 0. `MotorEconomia.media(id)` nuevo.
 - Huellas de oro regeneradas a propósito (cambia la huella de datos). Prueba: `tests/test_empresas.gd`. Falta: pantalla propia (V3-05) y decisiones (V3-06..V3-10).
+
+## Margen de la prueba de rendimiento (7-dic-2026)
+El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: main medía 0,97–1,01 ms y el CI fallaba por ruido. Dueño: «si sube el margen y sigue». El tope del peor caso (2,0 ms) no cambia.
