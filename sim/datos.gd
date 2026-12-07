@@ -2,7 +2,7 @@ class_name Datos
 extends RefCounted
 ## Carga de los JSON de data/ (única fuente de números del juego).
 
-const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado"]
+const ARCHIVOS: Array[String] = ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "fuentes", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios"]
 
 
 static func leer_json(ruta: String) -> Variant:
@@ -38,7 +38,7 @@ static func cargar_todo(base: String = "res://data/") -> Dictionary:
 static func huella(d: Dictionary) -> String:
 	## SHA-256 de los datos que afectan al resultado de la simulación. Un guardado solo es reproducible con la misma huella.
 	var partes := {}
-	for n in ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "sectra", "grafo", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado"]:
+	for n in ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "sectra", "grafo", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios"]:
 		partes[n] = d.get(n, {})
 	return Huella.sha(partes)
 

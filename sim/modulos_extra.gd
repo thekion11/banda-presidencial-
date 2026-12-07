@@ -18,6 +18,7 @@ var consultas: MotorConsultas  # ministros que consultan (P07-05)
 var avisos: AvisosAsesores  # asesores que avisan (P07-04)
 var veto: MotorVeto  # veto presidencial a mociones del Congreso
 var empresas: MotorEmpresas  # empresas del Estado (V3-04)
+var subsidios: MotorSubsidios  # gasto permanente en subsidios (sistemas v3, E)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -35,16 +36,18 @@ func _init(p_motor: MotorTurno) -> void:
 	avisos = AvisosAsesores.new(p_motor)
 	veto = MotorVeto.new(p_motor)
 	empresas = MotorEmpresas.new(p_motor)
+	subsidios = MotorSubsidios.new(p_motor)
 	canje = MotorCanjePromesa.new(p_motor)
 
 
 func amanecer_gobierno() -> void:
-	## Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), después del piso y de la luna de miel.
+	## Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
 	sintonia.amanecer()
 	logros.amanecer()
 	consultas.amanecer()
 	veto.amanecer()
 	empresas.amanecer()
+	subsidios.amanecer()
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -67,3 +70,5 @@ func reproducir(ent: Dictionary) -> void:
 		consultas.reproducir(ent)
 	elif String(ent["modulo"]) == "empresas":
 		empresas.reproducir(ent)
+	elif String(ent["modulo"]) == "subsidios":
+		subsidios.reproducir(ent)

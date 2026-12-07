@@ -177,6 +177,15 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [x] V3-10 (D+G) Retiro anual por empresa dentro de la Ley de Presupuestos.
 - [ ] V3-11 (E) `motor_subsidios.gd` + `data/subsidios.json` con `flexible`, `base_legal` y fuente; costo semanal y habituación.
 - [ ] V3-12 (E) «Gasto permanente» en `panel_presupuesto`: ajustar/derogar solo los flexibles; los inflexibles solo por ley; entrada `subsidio`.
+- [ ] V3-04 (D) `motor_empresas.gd`: resultado semanal (utilidad o déficit) a fiscal; Codelco ligado al cobre, ENAP al petróleo; sin doble conteo.
+- [ ] V3-05 (D) Pantalla propia `pantalla_empresas.gd` (autorizada): lista y ficha de solo lectura; acceso desde gestión e informe.
+- [ ] V3-06 (D) Retiro de utilidades («cuánto sacar») y mejoras/inversiones; entrada `empresa`.
+- [ ] V3-07 (D) Expansiones y servicios (tarifa, cobertura, calidad).
+- [ ] V3-08 (D) Dotación, funcionarios y puestos (directorio, gerente), con eventos sindicales y escándalos.
+- [ ] V3-09 (D) Crear empresa del Estado (ley de quórum calificado) y privatizar/cerrar.
+- [ ] V3-10 (D+G) Retiro anual por empresa dentro de la Ley de Presupuestos.
+- [x] V3-11 (E) `motor_subsidios.gd` + `data/subsidios.json` con `flexible`, `base_legal` y fuente; costo semanal y habituación.
+- [x] V3-12 (E) «Gasto permanente» en `panel_presupuesto`: ajustar/derogar solo los flexibles; los inflexibles solo por ley; entrada `subsidio`.
 - [ ] V3-13 (F) Acuerdos reales con fuente + inventados rotulados; `motor_acuerdos.gd` con efecto en inversión y crecimiento.
 - [ ] V3-14 (F) Negociar, modernizar capítulos de los vigentes y ratificar; entrada `acuerdo`; pestaña «Acuerdos».
 - [ ] V3-15 (A) Base: `personaje` en datos, trayectoria a′ (propone la habilidad, se puede cambiar, sin apilar bonos), `partido.personaje`, migración de guardados.

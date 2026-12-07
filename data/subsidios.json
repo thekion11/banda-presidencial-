@@ -1,0 +1,12 @@
+[
+  {"id": "pgu", "nombre": "Pensión Garantizada Universal", "ministerio": "trabajo", "costo_semanal": 0.45, "costo_retiro": 6.0, "flexible": false, "base_legal": "Ley 21.419", "fuente": "bcn_leyes_subsidios_2026"},
+  {"id": "gratuidad", "nombre": "Gratuidad en la educación superior", "ministerio": "educacion", "costo_semanal": 0.12, "costo_retiro": 5.0, "flexible": false, "base_legal": "Ley 21.091", "fuente": "bcn_leyes_subsidios_2026"},
+  {"id": "suf", "nombre": "Subsidio Único Familiar", "ministerio": "desarrollo_social", "costo_semanal": 0.02, "costo_retiro": 2.0, "flexible": false, "base_legal": "Ley 18.020", "fuente": "bcn_leyes_subsidios_2026"},
+  {"id": "aporte_familiar", "nombre": "Aporte Familiar Permanente (bono marzo)", "ministerio": "desarrollo_social", "costo_semanal": 0.02, "costo_retiro": 2.5, "flexible": false, "base_legal": "Ley 20.743", "fuente": "bcn_leyes_subsidios_2026"},
+  {"id": "subsidio_electrico", "nombre": "Subsidio eléctrico", "ministerio": "energia", "costo_semanal": 0.02, "costo_retiro": 2.0, "flexible": false, "base_legal": "Ley 21.667", "fuente": "bcn_leyes_subsidios_2026"},
+  {"id": "agua_potable", "nombre": "Subsidio al consumo de agua potable", "ministerio": "desarrollo_social", "costo_semanal": 0.01, "costo_retiro": 1.5, "flexible": false, "base_legal": "Ley 18.778", "fuente": "bcn_leyes_subsidios_2026"},
+  {"id": "transporte_publico", "nombre": "Subsidio al transporte público (y espejo regional)", "ministerio": "transportes", "costo_semanal": 0.06, "costo_retiro": 3.0, "flexible": false, "base_legal": "Ley 20.378", "fuente": "bcn_leyes_subsidios_2026"},
+  {"id": "ds49", "nombre": "Subsidio habitacional Fondo Solidario (DS 49)", "ministerio": "vivienda", "costo_semanal": 0.05, "costo_retiro": 2.5, "flexible": true, "base_legal": "Decreto Supremo 49 (V. y U.); monto por glosa de la Ley de Presupuestos", "fuente": "dipres_subsidios_2026"},
+  {"id": "ds52_arriendo", "nombre": "Subsidio de arriendo (DS 52)", "ministerio": "vivienda", "costo_semanal": 0.01, "costo_retiro": 1.0, "flexible": true, "base_legal": "Decreto Supremo 52 (V. y U.); monto por glosa de la Ley de Presupuestos", "fuente": "dipres_subsidios_2026"},
+  {"id": "pae_junaeb", "nombre": "Programa de Alimentación Escolar (Junaeb)", "ministerio": "educacion", "costo_semanal": 0.04, "costo_retiro": 3.0, "flexible": true, "base_legal": "Programa por glosa de la Ley de Presupuestos (Junaeb)", "fuente": "dipres_subsidios_2026"}
+]

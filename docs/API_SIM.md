@@ -132,7 +132,7 @@
 
 ## `ModulosExtra` (`sim/modulos_extra.gd`)
 
-- `amanecer_gobierno() -> void` — Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), después del piso y de la luna de miel.
+- `amanecer_gobierno() -> void` — Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
 
 ## `MotorAgenda` (`sim/motor_agenda.gd`)
@@ -505,6 +505,19 @@
 - `en_curso() -> int` — Cantidad de proyectos SECTRA en trámite.
 - `impulsar(pid: String) -> Dictionary` — Gasta movimientos para impulsar un proyecto SECTRA; devuelve {ok, razon}.
 - `avanzar() -> void` — Cierre de turno: los proyectos cuyo trámite vence esta semana pasan a la etapa siguiente.
+
+## `MotorSubsidios` (`sim/motor_subsidios.gd`)
+
+- `subsidio(id: String) -> Dictionary` — Datos de un subsidio del catálogo ({} si no existe).
+- `factor(id: String) -> float` — Multiplicador vigente del monto (1 al empezar, 0 si se derogó).
+- `costo_total() -> float` — Costo semanal vigente de todo el gasto permanente, en puntos de fiscal.
+- `costo_base() -> float` — Costo semanal de partida (ya incluido en el fiscal inicial), en puntos de fiscal.
+- `verificar(accion: String, id: String, dir: int) -> Dictionary` — ¿Se puede ajustar (dir ±1) o derogar ese subsidio ahora? {ok} o {ok:false, razon}.
+- `ajustar(id: String, dir: int) -> Dictionary` — Sube (dir 1) o baja (dir −1) el monto de un subsidio flexible. {ok, factor} o {ok:false, razon} sin cambiar nada.
+- `derogar(id: String) -> Dictionary` — Deroga un subsidio flexible: deja de costar y resta su costo de retiro en aprobación. {ok} o {ok:false, razon}.
+- `amanecer() -> void` — Cobra cada semana de gobierno la diferencia de gasto permanente respecto de la partida (ahorro si se recortó).
+- `panel() -> Dictionary` — Lista para la interfaz: {costo_total, costo_base, filas: [{id, nombre, base_legal, flexible, factor, costo, derogado, puede_subir, puede_bajar, puede_derogar}]}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo subsidios.
 
 ## `MotorTrucos` (`sim/motor_trucos.gd`)
 

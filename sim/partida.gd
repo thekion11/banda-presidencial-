@@ -13,6 +13,7 @@ static func armar(datos: Dictionary, semilla: int) -> MotorTurno:
 	motor.mod.mundo.catalogo = datos.get("mundo", {})
 	motor.mod.instituciones.catalogo = datos.get("instituciones", [])
 	motor.mod.empresas.catalogo = datos.get("empresas_estado", {})
+	motor.mod.subsidios.catalogo = datos.get("subsidios", [])
 	return motor
 
 
