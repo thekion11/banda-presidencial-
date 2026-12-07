@@ -3,16 +3,16 @@
 |---|---|---|
 | PR-01 dificultad y afiliación | Hecha | — |
 | PR-02 (y 02b) jugar deslizando, botón del medio, delegar | Hecha | sonido y vibración (sesión visual) |
-| PR-04 / PR-05 gabinete de 25 y «Rellenar» | Hecha | que «máxima eficacia» cueste capital |
+| PR-04 / PR-05 gabinete de 25 y «Rellenar» | Hecha | que «máxima eficacia» cueste capital (necesita entrada nueva del guardado; DECISIONES §DI) |
 | PR-05b ministros reales con sobrenombre | Criterio vigente | recreación de candidatos reales: no implementada |
 | PR-06 / PR-06b / PR-06c mapa, vecinos, continente | Hecha en 2 etapas | cartas de política exterior, pines internacionales, 2,5D |
-| PR-07 eventos con opciones y sorpresa | Hecha (4 externos) | cadenas, cuenta regresiva, ventanas de oportunidad |
+| PR-07 eventos con opciones y sorpresa | Hecha: cadenas de varios pasos, crisis con cuenta regresiva y ventanas de oportunidad (DECISIONES §DI) | mostrar las cuentas regresivas abiertas fuera de la pantalla del evento |
 | PR-08 ministros con peticiones | Hecha | retratos (arte, U7), eventos propios más variados |
-| PR-09 estadísticas de cartas | Parcial | efectos por sector, a futuro, texto de sabor |
+| PR-09 estadísticas de cartas | Hecha en cartas generales y curadas: sabor, efectos a futuro con perfil por sector (DECISIONES §DI) | cartas reales por plantilla (D18: no se regeneran) |
 | PR-10 campaña con escenas | Hecha (rondas) | audiencia por debate (D7) |
 | PR-11 cierre del mandato | Hecha | bono de legado entre partidas (U9) |
 | PR-12 reelección por reforma | Hecha (ilustrativa) | art. 25 sin contrastar (D11); ¿segundo mandato en la misma partida? |
-| PR-13 oposición | Hecha, con Congreso en oposición | cartas propias más variadas |
+| PR-13 oposición | Hecha, con Congreso en oposición y 34 cartas propias (DECISIONES §DI) | — |
 | PR-14 movimientos internos | Sin cambios; los gestiona el panel Gabinete | vincular a personas con PR-24 |
 | PR-15 apariencia | Parcial (color del emblema) | retratos modulares (arte) |
 | PR-16 habilidades | Hecha (4) | — |
