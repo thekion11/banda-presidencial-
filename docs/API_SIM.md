@@ -76,6 +76,19 @@
 - `exportar_guardado(huella_datos: String = "") -> Dictionary` — Guardado por eventos: semilla, partido, historial de entradas y huella de los datos con que se jugó.
 - `exportar_json(huella_datos: String = "") -> String` — Igual que JSON.stringify(exportar_guardado()), pero cada entrada se serializa una sola vez (el juego guarda en cada acción: reescribir ~2.000 entradas costaba ~6 ms).
 
+## `EvolucionPersonaje` (`sim/evolucion_personaje.gd`)
+
+- `experiencia() -> int` — Experiencia ganada en toda la carrera (gobiernos completos + hechos de cada gobierno, con tope por gobierno). 0 sin personaje propio.
+- `disponible() -> int` — Experiencia que aún puedes gastar (cambios de estilo entre gobiernos).
+- `exp_gobierno() -> int` — Experiencia del gobierno en curso según lo vivido hasta ahora (acotada a tope_por_gobierno).
+- `semanas_sin_tropiezo() -> int` — Semanas de la carrera desde que salió a la luz el último esqueleto (o desde el inicio).
+- `madurado() -> bool` — ¿Los rasgos ya maduraron (su contra se atenúa)?
+- `factor_contra() -> float` — Multiplicador del contra de los rasgos: factor_contra_madurado si maduraron, 1 si no.
+- `amanecer() -> void` — Cada semana de gobierno: anota crisis superadas, escándalos sobrevividos y la experiencia del gobierno en curso.
+- `verificar_cambio(nuevo: String) -> Dictionary` — ¿Se puede cambiar al estilo `nuevo` entre gobiernos? Una vez por periodo, pagando experiencia. En gobierno se usa MotorPersonaje.
+- `cambiar_estilo(nuevo: String) -> Dictionary` — Cambia el estilo entre gobiernos pagando experiencia (entrada «ext», módulo «evolucion»). {ok} o {ok:false, razon} sin cambiar nada.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo evolucion.
+
 ## `GeneradorPartido` (`sim/generador_partido.gd`)
 
 - `static calcular_ejes(respuestas: Array) -> Vector2` — Ejes ideológicos (económico, institucional) a partir de las respuestas del test.
@@ -521,9 +534,10 @@
 - `static validar(pj: Dictionary, cfg: Dictionary) -> Dictionary` — ¿Es válido el personaje? {ok} o {ok:false, razon}: etapas conocidas, 2 a 3 rasgos distintos y conocidos, estilo conocido.
 - `static crear(partido: Dictionary, pj: Dictionary, leyes: Dictionary) -> Dictionary` — Fija partido.personaje (nombre acortado, etapas, rasgos, estilo) si es válido; la habilidad queda la del partido. {ok} o {ok:false, razon}.
 - `static cambiar_habilidad(partido: Dictionary, nueva: String, cfg_hab: Dictionary) -> void` — Cambia la habilidad del partido quitando el bono de la anterior antes de sumar el de la nueva (nunca se apilan).
-- `static mods(pj: Dictionary, cfg: Dictionary) -> Dictionary` — Suma de mods de etapas y rasgos (pro y contra) por indicador, acotada a ±tope_mod_indicador.
+- `static mods(pj: Dictionary, cfg: Dictionary, factor_contra: float = 1.0) -> Dictionary` — Suma de mods de etapas y rasgos (pro y contra × factor_contra: rasgos maduros, V3-23) por indicador, acotada a ±tope_mod_indicador.
 - `personaje() -> Dictionary` — Personaje de la partida; sin uno guardado, el derivado de la habilidad (solo lectura, sin efectos).
 - `activo() -> bool` — ¿La partida tiene personaje propio (con efectos)?
+- `fijar_estilo(nuevo: String) -> void` — Fija el estilo vigente sin costo (lo usa EvolucionPersonaje entre gobiernos, que cobra experiencia).
 - `estilo() -> String` — Estilo de liderazgo vigente (el elegido o el último cambio).
 - `amanecer() -> void` — Gobierno: al empezar cada gobierno aplica los mods de biografía y rasgos; cada semana, los del estilo.
 - `verificar_cambio(nuevo: String) -> Dictionary` — ¿Se puede cambiar al estilo `nuevo`? Una vez por gobierno, con capital suficiente.

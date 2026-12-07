@@ -4,7 +4,7 @@ extends RefCounted
 ## entre gobiernos) cada nodo es un botón para comprarlo y hay un botón para «olvidar» (devuelve los puntos). Sin `editable` (pausa) es
 ## una vista de solo lectura. Solo lee y llama a motor.mod.habilidad; las razones de rechazo salen de Razones.
 
-const RAMAS := {"negociacion": "Negociación", "comunicacion": "Comunicación", "gestion": "Gestión", "hacienda": "Hacienda"}
+const RAMAS := {"negociacion": "Negociación", "comunicacion": "Comunicación", "gestion": "Gestión", "hacienda": "Hacienda", "personaje": "Personaje"}
 
 
 static func crear(motor: MotorTurno, editable: bool) -> Control:
@@ -31,6 +31,8 @@ static func _llenar(caja: VBoxContainer, motor: MotorTurno, editable: bool) -> v
 			if String(n["rama"]) != rama:
 				continue
 			var estado := "Tienes esta habilidad" if bool(n["comprado"]) else ("Cuesta %s" % Tema.cuantos(int(n["costo"]), "punto", "puntos"))
+			if int(n["exp_min"]) > 0 and not bool(n["comprado"]):
+				estado += " · requiere %d de experiencia (tienes %d)" % [int(n["exp_min"]), motor.mod.evolucion.experiencia()]
 			var fondo := Tema.PANEL.lightened(0.12) if bool(n["comprado"]) else Tema.PANEL
 			var b := FilasUI.fila_boton([[String(n["nombre"]), 13, Tema.ORO if bool(n["comprado"]) else Tema.TEXTO, true], [String(n["texto"]), 10, Tema.TEXTO_SUAVE], [estado, 10, Tema.TEXTO_SUAVE]], fondo, 64.0)
 			b.set_meta("nodo", String(n["id"]))

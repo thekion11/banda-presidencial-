@@ -75,6 +75,7 @@ static func _contenido(col: VBoxContainer, motor: MotorTurno, avisar: Callable, 
 		return
 	_pasado(col, mp, cfg)
 	_relaciones(col, motor, mp, cfg, avisar, tras_cambio)
+	_evolucion(col, motor, cfg, avisar, tras_cambio)
 	if motor.estado.etapa != "gobierno":
 		return
 	col.add_child(Tema.etiqueta("Cambiar de estilo (una vez por gobierno, cuesta %d de capital)" % roundi(float(cfg["costo_cambio_estilo"])), 12, Tema.TEXTO_SUAVE))
@@ -132,3 +133,30 @@ static func _relaciones(col: VBoxContainer, motor: MotorTurno, mp: MotorPersonaj
 					tras.call())
 			fila.add_child(b)
 		col.add_child(fila)
+
+
+static func _evolucion(col: VBoxContainer, motor: MotorTurno, cfg: Dictionary, avisar: Callable, tras: Callable) -> void:
+	## Evolución en la carrera (V3-23): experiencia, rasgos maduros y, entre gobiernos, cambio de estilo pagando experiencia.
+	var ev := motor.mod.evolucion
+	var ce: Dictionary = motor.catalogo_leyes["evolucion_personaje"]
+	var lin: Array = ["Experiencia: %d (puedes gastar %d)" % [ev.experiencia(), ev.disponible()]]
+	lin.append("Tus rasgos maduraron: sus defectos pesan menos." if ev.madurado() else "Tus rasgos maduran tras %d semanas sin escándalos (llevas %d)." % [int(ce["semanas_madurar_rasgo"]), ev.semanas_sin_tropiezo()])
+	_linea(col, "Evolución en la carrera", "\n".join(lin))
+	col.add_child(FilasUI.nota("Ganas experiencia al cumplir promesas, superar crisis, sobrevivir escándalos y terminar gobiernos."))
+	if motor.estado.etapa == "gobierno":
+		return
+	col.add_child(Tema.etiqueta("Cambiar de estilo antes del próximo gobierno (cuesta %d de experiencia)" % int(ce["costo_cambio_estilo_exp"]), 12, Tema.TEXTO_SUAVE))
+	for id in cfg["estilos"]:
+		if String(id) == motor.mod.personaje.estilo():
+			continue
+		var b := Tema.boton(String(cfg["estilos"][id]["nombre"]), Tema.PANEL, Tema.TEXTO, 14, 48)
+		b.name = "EstiloEntre_%s" % id
+		var ver := ev.verificar_cambio(String(id))
+		b.disabled = not bool(ver["ok"])
+		b.tooltip_text = "" if bool(ver["ok"]) else Razones.texto(ver)
+		b.pressed.connect(func() -> void:
+			var r := ev.cambiar_estilo(String(id))
+			avisar.call("Ahora tu estilo es %s." % String(cfg["estilos"][id]["nombre"]).to_lower() if bool(r["ok"]) else Razones.texto(r))
+			if bool(r["ok"]):
+				tras.call())
+		col.add_child(b)
