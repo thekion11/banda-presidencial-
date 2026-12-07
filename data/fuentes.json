@@ -1363,5 +1363,23 @@
     "fecha_corte": "2026-12-05",
     "vigencia_dias": 365,
     "es_ilustrativa": false
+  },
+  {
+    "id": "bcn_leyes_subsidios_2026",
+    "institucion": "Biblioteca del Congreso Nacional (BCN Ley Chile)",
+    "titulo": "Leyes base de subsidios permanentes: Ley 21.419 (PGU), Ley 21.091 (gratuidad), Ley 18.020 (SUF), Ley 20.743 (Aporte Familiar Permanente), Ley 21.667 (subsidio eléctrico), Ley 18.778 (subsidio al agua potable), Ley 20.378 (subsidio al transporte público) (data/subsidios.json)",
+    "url": "https://www.bcn.cl/leychile/",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 365,
+    "es_ilustrativa": false
+  },
+  {
+    "id": "dipres_subsidios_2026",
+    "institucion": "Dirección de Presupuestos (DIPRES)",
+    "titulo": "Ley de Presupuestos y gasto comprometido por ley: programas por glosa (DS 49 y DS 52 del MINVU, PAE de Junaeb) y orden de magnitud del gasto en subsidios (montos semanales de data/subsidios.json ilustrativos)",
+    "url": "https://www.dipres.gob.cl/",
+    "fecha_corte": "2026-12-07",
+    "vigencia_dias": 365,
+    "es_ilustrativa": true
   }
 ]

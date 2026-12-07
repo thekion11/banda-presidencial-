@@ -46,8 +46,8 @@ Van **antes** que todo lo demás, en este orden (de lo más sencillo a lo más c
 - [ ] V3-08 Dotación, funcionarios y puestos.
 - [ ] V3-09 Crear, privatizar o cerrar empresas.
 - [ ] V3-10 Retiro anual dentro de la Ley de Presupuestos.
-- [ ] V3-11 `motor_subsidios.gd` + `data/subsidios.json`.
-- [ ] V3-12 «Gasto permanente» en `panel_presupuesto`.
+- [x] V3-11 `motor_subsidios.gd` + `data/subsidios.json`.
+- [x] V3-12 «Gasto permanente» en `panel_presupuesto`.
 - [ ] V3-13 Acuerdos y TLC reales + inventados rotulados.
 - [ ] V3-14 Negociar, modernizar y ratificar acuerdos.
 
