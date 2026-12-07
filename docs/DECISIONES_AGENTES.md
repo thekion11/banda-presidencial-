@@ -129,3 +129,6 @@ Efecto secundario corregido: con menos regeneración fiscal, una carta con `fisc
 
 ## #77 El tutorial resalta el botón exacto (7-dic-2026)
 - Los botones de `Barras.nav` llevan nombre `Nav_<pestaña>` y `Barras.boton_nav(nav, id)` los busca (si no está, devuelve la barra). Los objetivos del tutorial y de la ayuda de gobierno apuntan a Gabinete, Mapa o Congreso según el texto del paso, en vez de repetir `_nav`. Sin cambios en `data/`.
+
+## #106 Asistencia de presentes rotulada como supuesto (7-dic-2026)
+- Bajo el hemiciclo del Congreso, una línea: «Asistencia a las votaciones: 90 % de presentes (supuesto ilustrativo).», leída de `data/leyes.json › congreso › asistencia_presentes` (solo lectura; `game/pantallas/paneles_dia.gd`).
