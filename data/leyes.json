@@ -3413,6 +3413,25 @@
       "bajar": [{"ind": "fiscal", "delta": -3.0}, {"ind": "aprobacion", "delta": 1.0}]
     }
   },
+  "logros": {
+    "nota": "P07-02 (dueño, 7-dic-2026: «de cumplir todas las promesas se agrega un logro y da un beneficio de 1 por ciento de aprobación por semana», «agregar logros, por cada logro un 0,4 de aprobación por semana» y «sin tope»). Los bonos se suman tal cual cada semana de gobierno, después del piso ideológico y de la luna de miel; la aprobación solo respeta su techo de 100. Una partida «con trucos» no gana logros. Condiciones: promesas_todas, promesas_frac (valor), ind_min (ind, valor), conteo_min (campo, valor) y semanas_gobierno (valor). Cifras ILUSTRATIVAS.",
+    "bono_promesas": 1.0,
+    "bono_por_logro": 0.4,
+    "id_promesas": "palabra_cumplida",
+    "texto_motivo": "logros del gobierno",
+    "catalogo": [
+      {"id": "palabra_cumplida", "nombre": "Palabra cumplida", "texto": "Cumpliste todas tus promesas de campaña.", "condicion": {"tipo": "promesas_todas"}},
+      {"id": "media_palabra", "nombre": "A mitad de camino", "texto": "Cumpliste la mitad de tus promesas de campaña.", "condicion": {"tipo": "promesas_frac", "valor": 0.5}},
+      {"id": "primera_obra", "nombre": "Primera piedra", "texto": "Terminaste tu primera obra.", "condicion": {"tipo": "conteo_min", "campo": "obras_terminadas", "valor": 1}},
+      {"id": "constructor", "nombre": "Gobierno constructor", "texto": "Terminaste cinco obras.", "condicion": {"tipo": "conteo_min", "campo": "obras_terminadas", "valor": 5}},
+      {"id": "metro_propio", "nombre": "Línea propia", "texto": "Creaste una línea de Metro.", "condicion": {"tipo": "conteo_min", "campo": "lineas_jugador", "valor": 1}},
+      {"id": "respaldo_popular", "nombre": "Respaldo popular", "texto": "Llegaste a 60 % de aprobación nacional.", "condicion": {"tipo": "ind_min", "ind": "aprobacion", "valor": 60.0}},
+      {"id": "caja_sana", "nombre": "Cuentas sanas", "texto": "La caja fiscal llegó a 75.", "condicion": {"tipo": "ind_min", "ind": "fiscal", "valor": 75.0}},
+      {"id": "coalicion_unida", "nombre": "Coalición unida", "texto": "La cohesión llegó a 90.", "condicion": {"tipo": "ind_min", "ind": "cohesion", "valor": 90.0}},
+      {"id": "primer_anio", "nombre": "Primer año", "texto": "Cumpliste 52 semanas de gobierno.", "condicion": {"tipo": "semanas_gobierno", "valor": 52}},
+      {"id": "mitad_mandato", "nombre": "Medio mandato", "texto": "Cumpliste 104 semanas de gobierno.", "condicion": {"tipo": "semanas_gobierno", "valor": 104}}
+    ]
+  },
   "trucos": {
     "nota": "P07-01 (dueño, 7-dic-2026: «falta agregar una consola de trucos para subir cada estadística de forma artificial»; «la consola de trucos es por ahora solo de prueba, quizás más adelante sea fija»; «debe estar escondida, y debe poder abrirse de forma secreta»). Se abre con toques_para_abrir toques seguidos sobre la cabecera «Semana N» dentro de ventana_s segundos. No aparece en ningún menú. Marca la partida como «con trucos» desde el primer uso.",
     "habilitada_release": false,

@@ -11,6 +11,7 @@ var ajustes: MotorAjustes
 var canje: MotorCanjePromesa  # «Empujar una promesa» (P07-06)
 var ley_presupuestos: MotorLeyPresupuestos  # Ley de Presupuestos anual (sistemas v3, G)
 var trucos: MotorTrucos  # consola de trucos escondida (P07-01)
+var logros: MotorLogros  # logros con bono de aprobación (P07-02)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -21,6 +22,7 @@ func _init(p_motor: MotorTurno) -> void:
 	ajustes = MotorAjustes.new(p_motor)
 	ley_presupuestos = MotorLeyPresupuestos.new(p_motor)
 	trucos = MotorTrucos.new(p_motor)
+	logros = MotorLogros.new(p_motor)
 	canje = MotorCanjePromesa.new(p_motor)
 
 

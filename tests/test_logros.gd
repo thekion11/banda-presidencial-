@@ -1,0 +1,85 @@
+extends SceneTree
+## P07-02: logros. Cumplir todas las promesas suma 1,0 por semana; cada otro logro 0,4; sin tope (solo el techo de 100);
+## una partida con trucos no gana logros; los logros salen del estado y el replay da lo mismo.
+
+var _fallos := 0
+
+
+func _check(c: bool, msg: String) -> void:
+	if not c:
+		print("FALLO: ", msg)
+		_fallos += 1
+
+
+func _motor(datos: Dictionary) -> MotorTurno:
+	var estado := EstadoSimulacion.new()
+	estado.configurar(20261207, int(datos["leyes"]["hemiciclo"]["dias_por_turno"]), datos["leyes"])
+	estado.etapa = "gobierno"
+	var motor := MotorTurno.new()
+	motor.inicializar(estado, datos["cartas"], datos["eventos"], datos["leyes"], datos["ministros"], {"regiones": datos["regiones"], "propuestas": datos["propuestas"]})
+	motor.regiones.inicializar(estado, estado.ind("aprobacion"), "", 0.0)
+	return motor
+
+
+func _init() -> void:
+	var datos := Datos.cargar_todo()
+	var cfg: Dictionary = datos["leyes"]["logros"]
+	var m := _motor(datos)
+	var lg: MotorLogros = m.mod.logros
+	m.estado.indicadores["aprobacion"] = 40.0
+	m.estado.indicadores["fiscal"] = 50.0
+	m.estado.indicadores["cohesion"] = 50.0
+	m.estado.promesas_campana.append({"carta_id": "a", "cumplida": true})
+	m.estado.promesas_campana.append({"carta_id": "b", "cumplida": false})
+	_check(lg.revisar() == ["media_palabra"], "con la mitad de las promesas sale solo «A mitad de camino»")
+	_check(is_equal_approx(lg.bono_semanal(), float(cfg["bono_por_logro"])), "un logro común suma 0,4")
+	m.estado.promesas_campana[1]["cumplida"] = true
+	_check(lg.revisar() == ["palabra_cumplida"], "todas las promesas dan «Palabra cumplida»")
+	_check(is_equal_approx(lg.bono_semanal(), float(cfg["bono_promesas"]) + float(cfg["bono_por_logro"])), "1,0 + 0,4")
+	m.estado.indicadores["fiscal"] = 80.0
+	m.estado.obras_terminadas.append({"id": "x"})
+	lg.revisar()
+	_check(is_equal_approx(lg.bono_semanal(), 1.0 + 3.0 * 0.4), "sin tope: los bonos se suman (1 + 3 × 0,4)")
+	m.estado.indicadores["fiscal"] = 10.0
+	lg.revisar()
+	_check(lg.desbloqueados().has("caja_sana"), "un logro no se pierde aunque la condición deje de cumplirse")
+	var antes := m.estado.ind("aprobacion")
+	m.mod.logros.amanecer()
+	_check(m.estado.ind("aprobacion") > antes, "el amanecer suma el bono")
+	m.estado.indicadores["aprobacion"] = 99.9
+	m.mod.logros.amanecer()
+	_check(m.estado.ind("aprobacion") <= 100.0, "la aprobación no pasa de 100")
+	# Con trucos: ni logros nuevos ni bono.
+	var t := _motor(datos)
+	t.estado.promesas_campana.append({"carta_id": "a", "cumplida": true})
+	t.mod.trucos.aplicar("capital", 1.0)
+	_check(t.mod.logros.revisar().is_empty() and t.mod.logros.bono_semanal() == 0.0, "una partida con trucos no gana logros")
+	# Partida real de bots: la serie de aprobación no se dispara y el replay es idéntico.
+	var resp: Array[Dictionary] = []
+	for pr in datos["ideologia"]["preguntas"]:
+		resp.append(pr["opciones"][1])
+	var p: MotorTurno = null
+	var rng := RandomNumberGenerator.new()
+	for sd in range(4242, 4262):
+		rng.seed = sd
+		p = Partida.crear(datos, sd, GeneradorPartido.construir_partido("Log", "LOG", "metropolitana", resp, datos["ideologia"]))
+		for _s in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
+			Bots.jugar_turno(p, "codicioso", rng)
+			p.terminar_turno()
+		if Bots.elegir(p, datos, "codicioso", rng) and p.estado.etapa == "gobierno":
+			break
+	_check(p.estado.etapa == "gobierno", "un bot llega al gobierno")
+	for _i in 200:
+		if p.estado.etapa != "gobierno":
+			break
+		Bots.jugar_turno(p, "codicioso", rng)
+		p.terminar_turno()
+		_check(p.estado.ind("aprobacion") <= 100.0 and p.estado.ind("aprobacion") >= 0.0, "aprobación dentro de 0..100")
+	print("logros del bot: ", p.mod.logros.desbloqueados().keys(), " aprobación final ", p.estado.ind("aprobacion"))
+	var g: Dictionary = JSON.parse_string(JSON.stringify(p.estado.exportar_guardado(Datos.huella(datos))))
+	var r := Partida.reproducir(datos, g)
+	_check(r != null and r.estado.calcular_huella() == p.estado.calcular_huella(), "el replay con logros es idéntico")
+	_check(r != null and r.mod.logros.desbloqueados() == p.mod.logros.desbloqueados(), "el replay recalcula los mismos logros")
+	if _fallos == 0:
+		print("PRUEBA DE LOGROS SUPERADA")
+	quit(1 if _fallos > 0 else 0)

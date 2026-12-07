@@ -328,6 +328,14 @@
 - `amanecer() -> void` — Paso semanal (gobierno): al abrirse el plazo del año siguiente se revisa la meta de balance de cada ley aún no evaluada.
 - `evento() -> Dictionary` — Aviso de la semana de ingreso (una vez por año, si aún no se presenta), con el formato de los avisos sin decisión; si no toca, {}.
 
+## `MotorLogros` (`sim/motor_logros.gd`)
+
+- `desbloqueados() -> Dictionary` — {id: semana absoluta en que se desbloqueó}.
+- `catalogo() -> Array` — Lista de logros con su estado: [{id, nombre, texto, logrado, semana}].
+- `bono_semanal() -> float` — Aprobación que suman los logros cada semana (0 en una partida con trucos).
+- `revisar() -> Array[String]` — Desbloquea los logros cuyas condiciones se cumplen ahora. Devuelve los ids nuevos.
+- `amanecer() -> void` — Paso 1 (gobierno): revisa logros y aplica el bono semanal, después del piso y de la luna de miel.
+
 ## `MotorMandato` (`sim/motor_mandato.gd`)
 
 - `evaluar_legado() -> void` — En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente.
