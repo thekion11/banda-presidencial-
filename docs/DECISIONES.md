@@ -1096,6 +1096,34 @@ Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso to
 - **Huellas regeneradas** (`tests/oro/huellas.json` y `ORO` de `tests/test_prueba_oro_completa.gd`): D'Hondt en distritos de 3 a 8 escaños da otra bancada que D'Hondt sobre la región entera, y esa bancada entra en las votaciones del Congreso de toda la carrera. Las pruebas de oro de 4 semanas y 30 días no cambian (no llegan a la elección).
 - **Con pactos (etapa 4, §EA) y partido estructurado (etapa 5, §EB).** Al fusionar main, la lista común del pacto se reparte también por distrito: en cada distrito suma los aportes de los aliados, gana escaños por D'Hondt y los reparte dentro del pacto (`_dentro_pacto`) con el tope de tus candidatos en el distrito. Este cambio solo toca el reparto dentro de `sim/eleccion_parlamentaria.gd`, una línea de `sim/motor_mandato.gd` y la pantalla del Congreso electo.
 
+## EK — Pulido de balance (8-dic-2026)
+
+Cita del dueño: «después de eso no nuevas mecánicas, solo pulir y optimizar». Solo se tocan cifras de cartas (`data/cartas.json`, `data/cartas_curadas.json`); ninguna mecánica, pantalla ni sistema nuevo, y `data/leyes.json` no cambia.
+
+**Medición antes** (`tests/montecarlo.gd -- 200`, `tests/informe_dificultad.gd -- 60`, `tests/informe_afiliacion.gd -- 40`, `tests/analisis_cartas_muertas.gd -- 20 normal humano`):
+- Elección: codicioso 94 %, azar 46 %, pasivo 0 %. Dificultad (humano): fácil 100 %, normal 88 %, difícil 32 %; azar difícil 3 %. Escalera sana, sin ajuste.
+- Afiliación (humano, difícil): propio 35 %, independiente 45 %, existente 50 % (n = 40, dentro del ruido; normal 88-93 % en las tres). Sin ajuste.
+- Crisis 0 % en todas las políticas activas (ya anotado en §DQ como decisión pendiente del dueño; no se corrige con cifras de cartas).
+- Cartas muertas: 28 cartas diseñadas o curadas vistas ≥ 12 veces y nunca jugadas; la categoría «estado» se juega el 9 % de las veces que aparece. La causa común es un costo inmediato de caja o capital muy alto frente a un beneficio solo diferido.
+
+**Cambios** (solo el efecto inmediato; riesgo y diferido intactos, la identidad de cada carta se conserva):
+
+| Carta | Cambio |
+|---|---|
+| `plan_desaladoras` | fiscal −5 → −4, riesgo_ejecucion 2 → 1 |
+| `plan_carretera_hidrica` | fiscal −5 → −4 |
+| `plan_megapuertos` | fiscal −4 → −3 |
+| `plan_empresa_ia` | fiscal −3 → −2 |
+| `plan_refinacion_cobre`, `plan_hidrogeno_enap`, `plan_construccion_prefab` | fiscal −4 → −3 |
+| `estado_empresa_litio` | fiscal −6 → −5, capital −3 → −2 |
+| `estado_empresa_conectividad` | fiscal −5 → −4 |
+| `estado_expro_activos` | fiscal −7 → −6 |
+| `cur_energia_baterias_almacenamiento` | fiscal −2,0 → −1,5 |
+| `cur_economia_hidrogeno_verde` | fiscal −2,5 → −2,0 |
+| `ext_mesa_bolivia` | capital −2 → −1,5 |
+| `pol_ley_interpretativa` | capital −3 → −2 |
+
+**Medición después:** cartas muertas 28 → 25 (vuelven a jugarse, entre otras, `cur_economia_hidrogeno_verde`, `cur_energia_baterias_almacenamiento` y `plan_refinacion_cobre`); curadas jugadas 69 % → 71 %. Las cartas «estado» siguen poco jugadas (9 %): el bot no valora el efecto diferido, así que bajar más su costo las volvería dominantes para un humano; se deja así. `test_balance` sin cambio de veredicto. Huellas de `tests/test_determinismo.gd` regeneradas (`--regenerar`) porque cambian los datos de cartas.
 ## EJ. Congelamiento definitivo de mecánicas y último informe del dueño (8-dic-2026)
 Cita del dueño (8-dic-2026): «te envio el ultimo informe y despues de eso no nuevas mecanicas, solo pulir y optimizar».
 
