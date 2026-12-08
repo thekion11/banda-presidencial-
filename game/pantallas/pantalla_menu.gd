@@ -27,7 +27,7 @@ func _ready() -> void:
 		col.offset_right = 64.0 + 520.0
 	col.offset_top = 60.0 if Tema.pantalla_baja() else 84.0  # teléfono bajo con letra grande: el pie legal no cabía
 	col.offset_bottom = -40
-	col.add_theme_constant_override("separation", 6)  # 6 px: con letra ×1,5 el aviso legal completo cabe sobre el borde (test_textos)
+	col.add_theme_constant_override("separation", 12)
 	add_child(col)
 	var marca := HBoxContainer.new()
 	marca.add_theme_constant_override("separation", 10)

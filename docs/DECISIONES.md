@@ -1116,4 +1116,4 @@ Cita del dueño: «solo pulir y optimizar». Correcciones de texto sin cambiar n
 - `data/cartas_curadas.json` y `data/curadas/grupo_C.json`: «vertirse» -> «verterse».
 - `data/eventos.json`: «Ministerio: Mineria» -> «Ministerio: Minería»; «Dejar que la mediación técnica trabaje».
 - `data/leyes.json`: «(4/7 de los en ejercicio)» -> «(4/7 de los miembros en ejercicio)».
-- Menú (`game/pantallas/pantalla_menu.gd`): el aviso de ficción completo se mantiene; la separación de la columna baja de 12 a 6 px para que quepa con letra ×1,5.
+- Huella de oro regenerada (`ORO` de `tests/test_prueba_oro_completa.gd`): los textos corregidos entran en la huella de la partida integral; `test_determinismo` no cambia.
