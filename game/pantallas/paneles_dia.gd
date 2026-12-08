@@ -85,6 +85,9 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	col.add_child(Tema.etiqueta("CONGRESO NACIONAL · BICAMERAL", 10, Tema.ORO, true))
 	_camara_bloques(motor, true, String(nombres["camara"]), col)
 	_camara_bloques(motor, false, String(nombres["senado"]), col)
+	var electo := PantallaCongresoElecto.vista(motor, true)  # §DR: resultado de la elección parlamentaria, regiones tocables
+	if electo != null:
+		col.add_child(_tarjeta(electo))
 	der.add_child(Tema.etiqueta("Proyectos en tramitación", 15, Tema.TEXTO, true))
 	if est.proyectos_ley.is_empty():
 		der.add_child(Tema.etiqueta("Ninguno. Las cartas con ley entran por una cámara, pasan a la otra y se votan en ambas; luego puede intervenir el Tribunal Constitucional.", 12, Tema.TEXTO_SUAVE))
