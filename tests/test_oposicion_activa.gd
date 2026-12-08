@@ -15,12 +15,18 @@ func _en_oposicion(datos: Dictionary, semilla: int) -> MotorTurno:
 	var resp: Array[Dictionary] = []
 	for pr in datos["ideologia"]["preguntas"]:
 		resp.append(pr["opciones"][1])
-	var m := Partida.crear(datos, semilla, GeneradorPartido.construir_partido("Opo", "OPO", "metropolitana", resp, datos["ideologia"]))
-	for _i in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
-		m.terminar_turno()
-	m.resolver_eleccion_presidencial()  # sin promesas: derrota
-	m.continuar_carrera()
-	m.iniciar_turno()
+	# La semilla es un punto de partida: con otro mazo una campaña sin cartas puede no terminar en la oposición
+	# (p. ej. pasa a segunda vuelta), así que se prueba la siguiente hasta llegar a ella.
+	var m: MotorTurno = null
+	for k in range(20):
+		m = Partida.crear(datos, semilla + k * 1000, GeneradorPartido.construir_partido("Opo", "OPO", "metropolitana", resp, datos["ideologia"]))
+		for _i in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
+			m.terminar_turno()
+		m.resolver_eleccion_presidencial()  # sin promesas: derrota
+		m.continuar_carrera()
+		m.iniciar_turno()
+		if m.estado.etapa == "oposicion":
+			return m
 	return m
 
 

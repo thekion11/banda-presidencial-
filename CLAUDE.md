@@ -80,7 +80,7 @@ Si un paso falla, entra el Corrector antes.
 
 ## 5. Presupuesto Técnico y Reglas de Interfaz (390×844)
 - Paleta congelada: océano `#0B2236`, panel `#16405F`, oro `#F2C14E`, rojo `#C23B2E`, crema `#FBF7EC`, celeste `#5BC0EB` (solo cartas permanentes de tecnología; dueño, 7-dic-2026: «una carta con borde celeste» y «si autorizo», `docs/DECISIONES.md` §DI), escala de aprobación `#4CC38A` a `#E8705A`.
-- Tipografías: Space Grotesk 700 (títulos) e Inter 400–600 (texto). Mínimo 10 pt. Zonas táctiles ≥ 44 px. Contraste ≥ 4.5:1. Sin emojis.
+- Tipografías: Space Grotesk 700 (títulos) e Inter 400–600 (texto); excepción: Atkinson Hyperlegible solo en el modo de letra para dislexia (dueño, 7-dic-2026: «7 si apruebo»). Mínimo 10 pt. Zonas táctiles ≥ 44 px. Contraste ≥ 4.5:1. Sin emojis.
 - APK < 150 MB (regiones vía Play Asset Delivery). RAM ≤ 800 MB. 30 fps estables en la escena urbana 3D.
 - Renderizador: `gl_compatibility` (decisión del usuario del 27-nov-2026; `docs/RENDERIZADORES.md`): es lo que se mide y se compara con la maqueta.
 - El mapa ocupa siempre más de un tercio de la pantalla. El botón principal está siempre en la misma posición. **Decisión del usuario del 25-nov-2026 (PR-02):** en la pantalla del día el botón del medio es «Terminar semana» (pide confirmar si sobran movimientos), la esquina inferior derecha queda vacía y las cartas se juegan deslizándolas hacia arriba o tocándolas dos veces; soltar sobre el ícono izquierdo delega.

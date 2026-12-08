@@ -23,6 +23,7 @@ const ANCHO := 390.0
 const ALTO := 844.0
 const TACTIL := 44.0  # zona táctil mínima
 const TAG_WGHT := 2003265652  # etiqueta OpenType "wght"
+const FUENTE_DISLEXIA := "res://game/fuentes/AtkinsonHyperlegible.ttf"
 
 static var _fuente_titulo: FontVariation
 static var _fuentes_texto: Dictionary = {}
@@ -42,10 +43,31 @@ static func fuente_titulo() -> Font:
 static func fuente_texto(peso: int = 400) -> Font:
 	if not _fuentes_texto.has(peso):  # una sola fuente por peso: se pide dentro de _draw en cada cuadro
 		var f := FontVariation.new()
-		f.base_font = load("res://game/fuentes/Inter.ttf") as FontFile
 		f.variation_opentype = {TAG_WGHT: peso}
 		_fuentes_texto[peso] = f
+		_base_texto(f, peso)
 	return _fuentes_texto[peso]
+
+
+static func _base_texto(f: FontVariation, peso: int) -> void:
+	## Inter variable, o Atkinson Hyperlegible (OFL) con Ajustes › «Letra para dislexia»: esta no tiene eje de peso y el
+	## semibold se simula engrosando el trazo.
+	f.base_font = load(FUENTE_DISLEXIA if Ajustes.dislexia else "res://game/fuentes/Inter.ttf") as FontFile
+	f.variation_embolden = clampf(float(peso - 400) / 400.0, 0.0, 0.6) if Ajustes.dislexia else 0.0
+
+
+static func reiniciar_fuentes() -> void:
+	## Cambió «Letra para dislexia»: las fuentes ya entregadas cambian de base en el acto (todas las etiquetas se
+	## actualizan solas) y el tema raíz pasa a usar la misma letra en los controles sin fuente propia.
+	for peso in _fuentes_texto:
+		_base_texto(_fuentes_texto[peso], int(peso))
+	var raiz := Engine.get_main_loop() as SceneTree
+	if raiz != null and raiz.root != null:
+		var t: Theme = null
+		if Ajustes.dislexia:
+			t = Theme.new()
+			t.default_font = fuente_texto()
+		raiz.root.theme = t
 
 
 static func bien() -> Color:

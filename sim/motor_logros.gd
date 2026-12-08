@@ -46,15 +46,24 @@ func bono_semanal() -> float:
 	return total
 
 
-func _cumple(cond: Dictionary) -> bool:
-	var e := m.estado
+func _pendientes(e: EstadoSimulacion) -> int:
+	## Promesas sin cumplir, contadas una vez por revisión (-1 = aún no contadas).
+	if _n_pend < 0:
+		_n_pend = e.promesas_pendientes().size()
+	return _n_pend
+
+
+var _n_pend := -1
+
+
+func _cumple(cond: Dictionary, e: EstadoSimulacion) -> bool:
 	match String(cond["tipo"]):
 		"promesas_todas":
-			return not e.promesas_campana.is_empty() and e.promesas_pendientes().is_empty()
+			return not e.promesas_campana.is_empty() and _pendientes(e) == 0
 		"promesas_frac":
 			if e.promesas_campana.is_empty():
 				return false
-			return float(e.promesas_campana.size() - e.promesas_pendientes().size()) / float(e.promesas_campana.size()) >= float(cond["valor"])
+			return float(e.promesas_campana.size() - _pendientes(e)) / float(e.promesas_campana.size()) >= float(cond["valor"])
 		"ind_min":
 			return e.ind(String(cond["ind"])) >= float(cond["valor"])
 		"conteo_min":
@@ -69,13 +78,19 @@ func revisar() -> Array[String]:
 	var nuevos: Array[String] = []
 	if _cfg().is_empty() or m.estado.etapa != "gobierno" or m.mod.trucos.con_trucos():
 		return nuevos
-	var d: Dictionary = desbloqueados().duplicate()
+	var _m := m  # una sola resolución de la referencia débil
+	var e := _m.estado
+	var ya := desbloqueados()
+	var d: Dictionary = {}  # copia solo si algo se desbloquea
+	_n_pend = -1
 	for l in _cfg()["catalogo"]:
-		if not d.has(l["id"]) and _cumple(l["condicion"]):
-			d[l["id"]] = m.eventos.semana_abs()
+		if not ya.has(l["id"]) and not d.has(l["id"]) and _cumple(l["condicion"], e):
+			if d.is_empty():
+				d = ya.duplicate()
+			d[l["id"]] = _m.eventos.semana_abs()
 			nuevos.append(String(l["id"]))
 	if not nuevos.is_empty():
-		m.estado.extra["logros"] = d
+		e.extra["logros"] = d
 	return nuevos
 
 

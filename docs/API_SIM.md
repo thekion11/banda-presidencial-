@@ -169,6 +169,13 @@
 - `amanecer_gobierno() -> void` — Final del amanecer: sintonía con partido y sector (P07-07) y logros (P07-02), consultas y gasto permanente en subsidios (V3-11), después del piso y de la luna de miel.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del guardado: la entrega al módulo que la registró.
 
+## `MotorActores` (`sim/motor_actores.gd`)
+
+- `regla(id: String) -> Dictionary` — Regla de consecuencias de un actor ({} si no tiene): primero el id exacto, luego una clave-prefijo terminada en «_».
+- `consecuencias() -> Array[Dictionary]` — [{id, nombre, relacion, estado: aliado|hostil|neutral, ind, delta, texto}] de los actores con regla y relación conocida.
+- `estado_de(id: String) -> String` — «aliado», «hostil» o «neutral» (también para un actor sin regla o sin decisiones).
+- `amanecer() -> void` — Cada semana de gobierno: aplica la ayuda o el estorbo de cada institución aliada u hostil, con su causa en los motivos.
+
 ## `MotorAcuerdos` (`sim/motor_acuerdos.gd`)
 
 - `acuerdo(id: String) -> Dictionary` — Ficha del catálogo ({id, nombre, tipo, socios, vigor, peso, real, vigente, rotulo, fuente}) o {} si no existe.
@@ -358,6 +365,7 @@
 - `reconstruir() -> void` — Reconstruye la memoria del director de eventos a partir de lo ocurrido (tras restaurar un estado).
 - `aplicar_evento(evt: Dictionary) -> Dictionary` — Aplica un evento (efectos, votación y TC si los tiene), lo registra y desbloquea cartas ligadas; devuelve lo que muestra la interfaz.
 - `relacion_exterior(iso: String, base: float) -> float` — Relación con un país vecino: valor base (data/vecinos.json) + efecto de los eventos «vecino» ya ocurridos en la partida (sin estado nuevo).
+- `gestiones_exteriores() -> Dictionary` — PR-06: cartas de política exterior jugadas en la partida, por país: {iso: [{carta, titulo, relacion, turno}]}. Sirve para
 - `decidir(evento_id: String, idx: int) -> Dictionary` — Responde a un evento con opciones (no gasta movimientos): aplica los efectos de la opción y queda registrado para el replay.
 - `prob_bloqueo() -> float` — Probabilidad de que tu postura prospere en el Congreso (oposición): bancada propia y aliados del Senado más la cohesión del partido.
 - `relaciones_actores() -> Array[Dictionary]` — Marco de actores (PR-24): [{id, nombre, relacion}] solo de los actores con quienes ya decidiste algo; derivado de estado.decisiones.

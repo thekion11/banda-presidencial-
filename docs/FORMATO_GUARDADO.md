@@ -2,6 +2,9 @@
 
 El juego guarda **solo lo que el jugador decidió**; todo lo demás se reconstruye jugando de nuevo, de forma exacta, porque el núcleo es determinista (misma semilla + mismas entradas = mismo resultado).
 
+## Ranuras de guardado (7-dic-2026, decisión 11)
+Hay tres ranuras (`game/componentes/ranuras.gd`, elegidas en Opciones). La **ranura 1 es `user://guardado.json`** con su `.bak` y `.cache` de siempre: el guardado que ya existía pasa a ser la ranura 1 sin mover ni reescribir nada. Las ranuras 2 y 3 son `user://guardado_2.*` y `user://guardado_3.*`, con el mismo formato y las mismas reglas de respaldo e instantánea. La ranura activa se guarda en `user://ajustes.json` (`ranura`) y `Main` la toma al mostrar el menú. El formato del archivo no cambia (versión igual).
+
 ## Archivo `user://guardado.json`
 | Clave | Tipo | Qué es |
 |---|---|---|
