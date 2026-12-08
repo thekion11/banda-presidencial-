@@ -45,6 +45,10 @@
 - `static grupo_senado(ciclo: int) -> String` — Mitad del Senado que se renueva en la elección de este ciclo de la carrera.
 - `static diputados_del_ciclo(cfg: Dictionary, ciclo: int) -> Dictionary` — Escaños por región que rigen en la elección de este ciclo: los de la Ley 20.840 (2017 a 2025) y, desde el ciclo
 - `static calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}, listas: Dictionary = {}) -> Dictionary` — `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
+- `static con_distritos(ce: Dictionary, catalogo: Dictionary) -> Dictionary` — congreso_electo con la fila distritos_electorales de leyes.json (etapa 6, §EC); igual que ce si no existe o está inactiva.
+- `static distritos_de(cfg: Dictionary, region: String) -> Array` — Distritos reales de la región (leyes.json › distritos_electorales), en orden de número; [] si no hay datos por distrito.
+- `static ruido_distrito(numero: int, ciclo: int, puntos: float) -> float` — Desvío ILUSTRATIVO del voto del distrito respecto del regional: determinista (solo depende del distrito y del ciclo; no usa el azar de la partida).
+- `static por_distritos(cfg: Dictionary, ciclo: int, region: String, voto_region: float, cupos: int) -> Array` — Reparto de los diputados de la región distrito por distrito. Voto del distrito = voto regional + ruido centrado (el promedio ponderado
 
 ## `EmpresasPropiedad` (`sim/empresas_propiedad.gd`)
 

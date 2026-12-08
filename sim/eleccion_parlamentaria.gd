@@ -68,6 +68,11 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		for w in rivales:
 			votos.append((100.0 - propia) * float(w))
 		var d := mini(dhondt(votos, int(dip_cfg[id]))[0], cupos)
+		var dist := por_distritos(cfg, ciclo, id, propia, cupos)
+		if not dist.is_empty():  # etapa 6: D'Hondt en cada uno de los distritos reales de la región
+			d = 0
+			for x in dist:
+				d += int(x["listas"][0])
 		var renovado := renovadas.has(id)
 		var s := 0
 		if renovado:
@@ -77,8 +82,81 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		por_region[id] = {"voto_lista": propia, "diputados": d, "senadores": s, "renovado": renovado}
 		if not listas.is_empty():
 			por_region[id]["candidatos"] = maxi(0, cupos)
+		if not dist.is_empty():
+			por_region[id]["distritos"] = dist
 		dip += d
 		sen += s
 	if prev_reg.is_empty():
 		sen += heredado  # primera elección: la mitad que no se vota se reparte según la afiliación (escaños de 2021)
 	return {"diputados": dip, "senadores": sen, "por_region": por_region, "grupo": grupo, "heredado": heredado if prev_reg.is_empty() else 0}
+
+
+static func con_distritos(ce: Dictionary, catalogo: Dictionary) -> Dictionary:
+	## congreso_electo con la fila distritos_electorales de leyes.json (etapa 6, §EC); igual que ce si no existe o está inactiva.
+	var de: Dictionary = catalogo.get("distritos_electorales", {})
+	if de.is_empty() or not bool(de.get("activo", false)):
+		return ce
+	var r := ce.duplicate()
+	r["distritos_electorales"] = de
+	return r
+
+
+static func distritos_de(cfg: Dictionary, region: String) -> Array:
+	## Distritos reales de la región (leyes.json › distritos_electorales), en orden de número; [] si no hay datos por distrito.
+	var r: Array = []
+	for x in cfg.get("distritos_electorales", {}).get("distritos", []):
+		if String(x["region"]) == region:
+			r.append(x)
+	return r
+
+
+static func ruido_distrito(numero: int, ciclo: int, puntos: float) -> float:
+	## Desvío ILUSTRATIVO del voto del distrito respecto del regional: determinista (solo depende del distrito y del ciclo; no usa el azar de la partida).
+	var g := RandomNumberGenerator.new()
+	g.seed = hash("distrito_%d_ciclo_%d" % [numero, ciclo])
+	return g.randf_range(-puntos, puntos)
+
+
+static func por_distritos(cfg: Dictionary, ciclo: int, region: String, voto_region: float, cupos: int) -> Array:
+	## Reparto de los diputados de la región distrito por distrito. Voto del distrito = voto regional + ruido centrado (el promedio ponderado
+	## por escaños sigue siendo el regional). Las candidaturas de la región se reparten entre distritos por D'Hondt sobre el tope real de cada
+	## uno (escaños + 1) y la lista no gana más escaños que candidatos en el distrito. Devuelve [{id, numero, escanos, voto_lista, candidatos,
+	## listas: [tuyos, A, B, C]}]; [] si no hay datos por distrito (reparto regional de la etapa 1).
+	var ds := distritos_de(cfg, region)
+	if ds.is_empty():
+		return []
+	var clave := "escanos_2029" if cfg.has("diputados_por_region_2029") and ciclo >= int(cfg.get("ciclo_redistribucion", 2)) else "escanos"
+	var puntos := float(cfg["distritos_electorales"].get("ruido_puntos", 0.0))
+	var rivales: Array = cfg["reparto_rivales"]
+	var ruidos: Array = []
+	var topes: Array = []
+	var media := 0.0
+	var total := 0
+	for x in ds:
+		var n := int(x[clave])
+		ruidos.append(ruido_distrito(int(x["numero"]), ciclo, puntos))
+		topes.append(n + 1)
+		media += float(ruidos[-1]) * float(n)
+		total += n
+	media /= float(maxi(1, total))
+	var cand := dhondt(topes, mini(maxi(0, cupos), _suma(topes)))
+	var r: Array = []
+	for i in ds.size():
+		var n := int(ds[i][clave])
+		var v := clampf(voto_region + float(ruidos[i]) - media, 0.0, 100.0) if voto_region > 0.0 else 0.0
+		var votos: Array = [v]
+		for w in rivales:
+			votos.append((100.0 - v) * float(w))
+		var reparto: Array = Array(dhondt(votos, n))
+		if int(reparto[0]) > int(cand[i]):  # menos candidatos que escaños ganados: el resto va a los rivales
+			reparto = [int(cand[i])]
+			reparto.append_array(dhondt(rivales, n - int(cand[i])))
+		r.append({"id": String(ds[i]["id"]), "numero": int(ds[i]["numero"]), "escanos": n, "voto_lista": v, "candidatos": int(cand[i]), "listas": reparto})
+	return r
+
+
+static func _suma(a: Array) -> int:
+	var s := 0
+	for x in a:
+		s += int(x)
+	return s
