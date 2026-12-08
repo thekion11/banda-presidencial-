@@ -35,6 +35,10 @@ jobs:
           python3 tools/validar_metro.py --verificar
           python3 tools/validar_trenes.py
           python3 tools/informe_alcanzabilidad.py
+      - name: Analizar GDScript (gdlint, solo reglas de fallos; ver gdlintrc)
+        run: |
+          pip install "gdtoolkit==4.5.0"
+          gdlint sim game
       - name: "Estado del proyecto (no bloqueante)"
         continue-on-error: true
         env:

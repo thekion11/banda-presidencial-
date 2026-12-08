@@ -28,7 +28,7 @@ static func _centrada(texto: String, tam: int, color: Color, titulo: bool = fals
 	return l
 
 
-static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionary, nombres: Dictionary, requiere: String) -> void:
+static func _pagina_votacion(col: VBoxContainer, camara: String, voto: Dictionary, nombres: Dictionary, _requiere: String) -> void:
 	var es_cam := camara == "camara"
 	var total := int(voto["total_camara"]) if es_cam else int(voto["total_senado"])
 	var favor := int(voto["camara"]) if es_cam else int(voto["senado"])

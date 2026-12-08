@@ -33,7 +33,7 @@ static func lecturas_disco() -> int:
 	return _lecturas
 
 
-static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_evento: String, al_avanzar: Callable, al_cambiar: Callable = Callable(), vista_inicial: int = 0) -> Control:
+static func crear(motor: MotorTurno, geo: Dictionary, regiones: Array, texto_evento: String, _al_avanzar: Callable, al_cambiar: Callable = Callable(), vista_inicial: int = 0) -> Control:
 	## vista_inicial: 0 Chile, 1 Continente, 2 Redes, 3 Campaña, 4 Mundo (el acceso directo del mapa abre Mundo, issue #100).
 	var pn := PanelNacion.new()
 	pn.size_flags_vertical = Control.SIZE_EXPAND_FILL
