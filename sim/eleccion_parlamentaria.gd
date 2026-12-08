@@ -56,6 +56,9 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 	var por_region := {}
 	var dip := 0
 	var sen := 0
+	var pdip := 0
+	var psen := 0
+	var hay_pacto := false
 	for f in filas:
 		var id := String(f["id"])
 		if not dip_cfg.has(id):
@@ -64,21 +67,50 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		var sin_tope := int(dip_cfg[id]) + int(sen_cfg.get(id, 0))  # candidaturas automáticas: nunca limitan
 		var cupos := int(li.get("cupos", sin_tope)) if not listas.is_empty() else sin_tope
 		var propia := clampf(float(f["voto"]) * arrastre + float(li.get("bono", 0.0)), 0.0, 100.0) if cupos > 0 else 0.0
-		var votos: Array = [propia]
+		var aportes: Array = li.get("pacto", [])  # pacto electoral (etapa 4, §EA): votos de los aliados de la lista común
+		var lista := propia
+		for a in aportes:
+			lista += float(a)
+		lista = clampf(lista, 0.0, 100.0)
+		var votos: Array = [lista]
 		for w in rivales:
-			votos.append((100.0 - propia) * float(w))
-		var d := mini(dhondt(votos, int(dip_cfg[id]))[0], cupos)
+			votos.append((100.0 - lista) * float(w))
+		var dd := _dentro_pacto(dhondt(votos, int(dip_cfg[id]))[0], propia, aportes, cupos)
 		var renovado := renovadas.has(id)
-		var s := 0
+		var ss := [0, 0]
 		if renovado:
-			s = mini(dhondt(votos, int(sen_cfg[id]))[0], cupos)
+			ss = _dentro_pacto(dhondt(votos, int(sen_cfg[id]))[0], propia, aportes, cupos)
 		elif prev_reg.has(id):
-			s = int(prev_reg[id]["senadores"])
-		por_region[id] = {"voto_lista": propia, "diputados": d, "senadores": s, "renovado": renovado}
+			ss = [int(prev_reg[id]["senadores"]), 0]
+		por_region[id] = {"voto_lista": lista, "diputados": dd[0], "senadores": ss[0], "renovado": renovado}
 		if not listas.is_empty():
 			por_region[id]["candidatos"] = maxi(0, cupos)
-		dip += d
-		sen += s
+		if not aportes.is_empty():
+			hay_pacto = true
+			por_region[id]["pacto_diputados"] = dd[1]
+			por_region[id]["pacto_senadores"] = ss[1]
+		dip += dd[0]
+		sen += ss[0]
+		pdip += dd[1]
+		psen += ss[1]
 	if prev_reg.is_empty():
 		sen += heredado  # primera elección: la mitad que no se vota se reparte según la afiliación (escaños de 2021)
-	return {"diputados": dip, "senadores": sen, "por_region": por_region, "grupo": grupo, "heredado": heredado if prev_reg.is_empty() else 0}
+	var res := {"diputados": dip, "senadores": sen, "por_region": por_region, "grupo": grupo, "heredado": heredado if prev_reg.is_empty() else 0}
+	if hay_pacto:  # solo con pacto (§EA): sin él, el resultado es el mismo de antes y las huellas de oro no cambian
+		res["pacto_diputados"] = pdip
+		res["pacto_senadores"] = psen
+	return res
+
+
+static func _dentro_pacto(escanos_lista: int, propia: float, aportes: Array, cupos: int) -> Array:
+	## Reparto dentro de la lista común: D'Hondt entre tu partido y cada aliado del pacto según su aporte de votos
+	## (Ley 18.700: dentro de la lista, entre partidos). Devuelve [tuyos (a lo más tus candidatos), de los aliados].
+	if aportes.is_empty():
+		return [mini(escanos_lista, cupos), 0]
+	var partes: Array = [propia]
+	partes.append_array(aportes)
+	var r := dhondt(partes, escanos_lista)
+	var aliados := 0
+	for i in range(1, r.size()):
+		aliados += r[i]
+	return [mini(r[0], cupos), aliados]

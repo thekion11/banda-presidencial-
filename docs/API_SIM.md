@@ -105,6 +105,11 @@
 - `tras_cerrar() -> void` — Después de avanzar el turno: cierra la inscripción al pasar la fecha del Servel (verifica la cuota) y, al completar las semanas, abre la campaña.
 - `bono(region: String) -> float` — Puntos de voto que suma la lista de la región: lista completa (proporcional a los cupos llenados) + preparación con cartas.
 - `listas_para_eleccion() -> Dictionary` — {region: {cupos, bono}} para EleccionParlamentaria.calcular; {} = candidaturas automáticas (sin etapa previa en este periodo).
+- `pacto() -> Array[String]` — Ids de los partidos ficticios (data/coalicion.json) con que vas en lista común; vacío si no hay pacto.
+- `distancia(id: String) -> float` — Distancia ideológica entre tu partido y el aliado (suma de diferencias en los dos ejes, 0 a 4).
+- `aporte(id: String) -> float` — Puntos de voto que el aliado suma a la lista común en cada región (ilustrativo: proporcional a sus diputados).
+- `verificar_pacto(id: String, firmar: bool) -> Dictionary` — {ok} o {ok: false, razon}: solo en la etapa previa hasta el cierre de inscripción, con partidos afines y un tope de aliados.
+- `pactar(id: String, firmar: bool) -> Dictionary` — Firma (o deja) una lista común con un partido ficticio. Sin costo en movimientos; se registra la entrada «pacto».
 - `vista() -> Dictionary` — Resumen para la interfaz: semana, cierre, cuota y regiones sin inscribir.
 
 ## `EvolucionPersonaje` (`sim/evolucion_personaje.gd`)

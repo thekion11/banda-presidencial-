@@ -3679,5 +3679,6 @@
       "campana": {"equipo": 2, "redes": 2, "coalicion": 3, "continente": 4, "mundo": 5},
       "gobierno": {"nombramientos": 1, "fondos": 3, "empresas": 5, "ciencia": 8}
     }
-  }
+  },
+  "pactos_electorales": {"nota": "Etapa 4 de docs/DISENO_CONGRESO_ELECCION.md (§EA de docs/DECISIONES.md, 8-dic-2026): pactos electorales con los partidos ficticios de data/coalicion.json en la etapa previa. REAL (Ley 18.700 tras la Ley 20.840, fuentes.json#loc_18700_art3bis_candidaturas): los partidos pueden ir en pacto (lista común) declarado junto con las candidaturas, hasta el cierre de inscripción; el escrutinio reparte primero entre listas por D'Hondt y luego, dentro de la lista, entre los partidos del pacto. ILUSTRATIVO: max_aliados, distancia_max (suma de diferencias de ejes con tu partido) y aporte_por_diputado (puntos de voto regional que cada aliado suma a la lista común por cada diputado ficticio que tiene). Los escaños de los aliados del pacto votan con tu bancada y no se cuentan dos veces si luego entran a tu coalición.", "activo": true, "max_aliados": 2, "distancia_max": 0.8, "aporte_por_diputado": 0.25, "cifras_ilustrativas": true}
 }
