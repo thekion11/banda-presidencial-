@@ -3,8 +3,8 @@ extends RefCounted
 ## Preferencias del jugador (sonido, vibración, animaciones). Se guardan en user://ajustes.json; todo es opcional y el juego funciona igual sin el archivo.
 
 const RUTA := "user://ajustes.json"
-const ESCALAS: Array[float] = [1.0, 1.15, 1.3]  # factor de la letra por tamaño (normal, grande, muy grande)
-const NOMBRES_TAMANO: Array[String] = ["Normal", "Grande", "Muy grande"]
+const ESCALAS: Array[float] = [1.0, 1.15, 1.3, 1.5]  # factor de la letra por tamaño (normal, grande, muy grande, máxima ×1,5)
+const NOMBRES_TAMANO: Array[String] = ["Normal", "Grande", "Muy grande", "Máxima"]
 const FPS_AHORRO := 30  # tope de cuadros por segundo con ahorro de batería (en reposo Godot además no repinta: modo bajo consumo)
 static var sonido: bool = true
 static var vibracion: bool = true
@@ -28,7 +28,8 @@ static var escala_prueba: float = 0.0  # solo pruebas: fuerza la escala de la le
 
 
 static func escala_texto() -> float:
-	## Factor de la letra en las etiquetas con ajuste de línea: «Grande» la sube un 15 % y «Muy grande» un 30 %.
+	## Factor de la letra en las etiquetas con ajuste de línea: «Grande» +15 %, «Muy grande» +30 % y «Máxima» +50 %
+	## (la misma escala ×1,5 con la que ya se prueban todas las pantallas: tests/fuzz_ui_total.gd, test_fichas_largas.gd).
 	if escala_prueba > 0.0:
 		return escala_prueba
 	return ESCALAS[clampi(tamano_letra, 0, ESCALAS.size() - 1)]

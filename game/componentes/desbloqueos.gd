@@ -83,13 +83,24 @@ static func pendientes(motor: MotorTurno) -> Array[String]:
 
 
 static func texto_aviso(claves: Array[String]) -> String:
-	## Un solo aviso por semana: «Nuevo: Redes. …» o, si llegan varias, sus nombres y la explicación de la primera.
+	## Un solo aviso por semana: «Nuevo: Redes. …» o, si llegan varias, la explicación de la primera y dónde está cada una
+	## de las demás («También: Equipo, en Gabinete.»), para que el jugador nuevo sepa qué pestaña tocar.
 	if claves.is_empty():
 		return ""
 	var nombres: Array[String] = []
 	for k in claves:
 		nombres.append(String(TEXTOS[k][0]))
-	return "Nuevo: %s. %s %s" % [", ".join(nombres), String(TEXTOS[claves[0]][1]), PISTA]
+	var otras: Array[String] = []
+	for k in claves.slice(1):
+		otras.append("%s, en %s" % [String(TEXTOS[k][0]), donde(k)])
+	var tambien := (" También: %s." % "; ".join(otras)) if not otras.is_empty() else ""
+	return "Nuevo: %s. %s%s %s" % [", ".join(nombres), String(TEXTOS[claves[0]][1]), tambien, PISTA]
+
+
+static func donde(clave: String) -> String:
+	## Pestaña donde vive lo desbloqueado («Mapa», «Gabinete»), leída del propio texto «En Mapa › …».
+	var t := String(TEXTOS[clave][1])
+	return t.substr(3, t.find(" ›") - 3) if t.begins_with("En ") and t.find(" ›") > 3 else ""
 
 
 static func anunciar(motor: MotorTurno, avisar: Callable) -> void:
