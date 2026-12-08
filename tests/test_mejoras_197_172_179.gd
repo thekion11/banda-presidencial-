@@ -61,13 +61,16 @@ func _init() -> void:
 	if refs.has("chips") and refs.has("pa"):
 		var oido: Array[String] = []
 		Barras.conectar_ayudas(refs, func(t: String) -> void: oido.append(t))
+		var capa := Control.new()
+		PanelPorQue.conectar(refs, func() -> Control: return capa, func() -> MotorTurno: return null)
 		var chip := (refs["chips"]["fiscal"] as Control).get_parent().get_parent() as Control
 		_check(chip.tooltip_text == Barras.EXPLICA_FISCAL, "tooltip del chip fiscal")
 		var clic := InputEventMouseButton.new()
 		clic.pressed = true
 		clic.button_index = MOUSE_BUTTON_LEFT
-		chip.gui_input.emit(clic)
-		_check(oido.has(Barras.EXPLICA_FISCAL), "tocar «Fiscal» explica la credibilidad fiscal")
+		(refs["pa"] as Control).get_parent().get_parent().gui_input.emit(clic)
+		_check(oido.has(ManoUI.AYUDA_MOVIMIENTOS), "tocar el rayo explica los movimientos")
+		capa.free()  # tocar «Fiscal» abre «¿Por qué pasó esto?», que incluye la explicación (tests/test_por_que.gd)
 	if cab != null:
 		cab.free()
 	print("MEJORAS 197/172/179: ", "OK" if _fallos == 0 else "%d fallos" % _fallos)
