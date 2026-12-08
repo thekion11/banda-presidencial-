@@ -16,6 +16,9 @@ func robar(n: int) -> void:
 	## Roba cartas disponibles hasta completar la mano, rearmando el mazo desde el descarte si hace falta.
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var e := _m.estado
+	if e.mano.size() >= n:  # mano llena: no se roba nada (no hace falta preparar la disponibilidad)
+		_asegurar_disenadas()
+		return
 	var intentos := e.mazo.size() + e.descarte.size() + _m.catalogo_cartas.size()  # tope: si nada está disponible, no se cuelga
 	var por_id: Dictionary = _m._cartas_por_id
 	var gab := _m.gabinete

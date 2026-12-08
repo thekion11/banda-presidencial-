@@ -97,6 +97,9 @@
       },
       "alias_bloque": {
         "type": "string"
+      },
+      "exige_cargos": {
+        "type": "boolean"
       }
     },
     "additionalProperties": false

@@ -9,7 +9,7 @@
 5. **`ESTADO_ACTUAL.md`**: foto generada del proyecto (código, pruebas, datos, cobertura, rendimiento, PR abiertos).
 6. **`CHANGELOG.md`**: todo lo hecho hoy, por área.
 7. **`DECISIONES_PENDIENTES.md`**: la tabla completa (D1 a D16, U4 a U10) con costos de cada opción.
-8. **`GUIA_PROBADOR.md`** (para quien prueba) y **`FIRMA_APK_PRUEBA_CERRADA.md`**, **`RIESGOS_PLAY_STORE.md`**, **`LICENCIAS.md`**: lo necesario para publicar.
+8. **`GUIA_PROBADOR.md`** (para quien prueba: Android y Windows), **`MANUAL_JUGADOR.md`** (manual breve), **`FICHA_STEAM_ITCH.md`** (borrador de tienda, US$4) y **`FIRMA_APK_PRUEBA_CERRADA.md`**, **`RIESGOS_PLAY_STORE.md`**, **`LICENCIAS.md`**: lo necesario para publicar.
 
 ## Reglas y diseño (referencia)
 | Documento | Qué es |

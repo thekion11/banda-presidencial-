@@ -45,6 +45,10 @@
 - `static grupo_senado(ciclo: int) -> String` — Mitad del Senado que se renueva en la elección de este ciclo de la carrera.
 - `static diputados_del_ciclo(cfg: Dictionary, ciclo: int) -> Dictionary` — Escaños por región que rigen en la elección de este ciclo: los de la Ley 20.840 (2017 a 2025) y, desde el ciclo
 - `static calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}, listas: Dictionary = {}) -> Dictionary` — `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
+- `static con_distritos(ce: Dictionary, catalogo: Dictionary) -> Dictionary` — congreso_electo con la fila distritos_electorales de leyes.json (etapa 6, §EC); igual que ce si no existe o está inactiva.
+- `static distritos_de(cfg: Dictionary, region: String) -> Array` — Distritos reales de la región (leyes.json › distritos_electorales), en orden de número; [] si no hay datos por distrito.
+- `static ruido_distrito(numero: int, ciclo: int, puntos: float) -> float` — Desvío ILUSTRATIVO del voto del distrito respecto del regional: determinista (solo depende del distrito y del ciclo; no usa el azar de la partida).
+- `static por_distritos(cfg: Dictionary, ciclo: int, region: String, voto_region: float, cupos: int, aportes: Array = []) -> Array` — Reparto de los diputados de la región distrito por distrito. Voto del distrito = voto regional + ruido centrado (el promedio ponderado
 
 ## `EmpresasPropiedad` (`sim/empresas_propiedad.gd`)
 
@@ -333,6 +337,8 @@
 - `carta_jugada(carta: Dictionary) -> void` — Jugar cartas de las categorías que pide un aliado mejora su satisfacción.
 - `mult_carta(carta: Dictionary) -> float` — Multiplicador del efecto de una carta de gobierno: un aliado satisfecho potencia las cartas de las categorías que pide;
 - `amanecer() -> void` — Cada turno de gobierno: la satisfacción converge a su objetivo y se aplican cohesión, votos y movimientos internos.
+- `dependencia() -> float` — §ED («3 menos dependencia»): multiplicador de lo que te cuestan los aliados enojados (1 = normal; menor si tu afiliación lo fija).
+- `exige_cargos(id: String) -> bool` — Partido que pide poder y castiga (§ED, «4 si»): el marcado en data/coalicion.json y tu partido si entraste a uno existente.
 
 ## `MotorConsultas` (`sim/motor_consultas.gd`)
 
@@ -544,6 +550,7 @@
 - `turnos_mandato() -> int` — Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
 - `evaluar_crisis() -> void` — Cuenta las semanas con aprobación bajo el umbral y termina el gobierno por crisis al completar la racha.
 - `calcular_puntaje() -> int` — Puntaje del mandato: aprobación, legado, obras, fiscal y capital con los pesos de leyes.json.
+- `fraccion_legado() -> float` — Proporción de promesas cumplidas (0 a 1). Sin promesas, legado reducido: legado.fraccion_sin_promesas (§ED, «1 reducido»).
 - `finalizar(motivo: String) -> void` — Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
 - `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
 - `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
@@ -797,6 +804,22 @@
 - `static crear(datos: Dictionary, semilla: int, partido: Dictionary) -> MotorTurno` — Crea una partida lista para jugar: motor armado, partido aplicado y primer turno iniciado.
 - `static cargar(datos: Dictionary, guardado: Dictionary, instantanea: Dictionary = {}, huella_datos: String = "", sha_guardado: String = "") -> MotorTurno` — Continúa un guardado: con una instantánea válida (ver Instantanea) restaura el estado directamente; si no, reproduce el historial.
 - `static reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno` — Reconstruye la partida exacta desde semilla + partido + entradas del jugador.
+
+## `PartidoEstructura` (`sim/partido_estructura.gd`)
+
+- `cfg() -> Dictionary` — Fila data/leyes.json › partido_estructura ({} si no existe).
+- `iniciar() -> void` — Al empezar la etapa previa: crea la estructura del partido con la militancia inicial.
+- `activa() -> bool` — true si este periodo tiene partido estructurado (partida nueva con etapa previa).
+- `directiva() -> String` — Estilo de directiva elegido («tecnica», «territorial», «mediatica») o vacío.
+- `figura(region: String) -> String` — Tipo de cabeza de lista de la región o vacío.
+- `militantes() -> int` — Afiliados al partido (ilustrativo).
+- `verificar(accion: String, region: String, valor: String) -> Dictionary` — {ok} o {ok: false, razon}: directiva una vez; figura solo en regiones con lista inscrita y con tope de rostros nacionales.
+- `actuar(accion: String, region: String, valor: String) -> Dictionary` — Elige la directiva o un cabeza de lista. Sin costo en movimientos; se registra la entrada «partido_org».
+- `calidad_extra() -> float` — Preparación extra por carta jugada en la etapa previa (directiva técnica).
+- `bono(region: String) -> float` — Puntos de voto que la estructura suma a la lista de la región: directiva, cabeza de lista y militancia (con tope).
+- `semana() -> void` — Cierre de semana de la etapa previa o de la campaña: la militancia crece con la aprobación (y la directiva mediática).
+- `cobrar_fondos(resultado: Dictionary) -> float` — Tras la elección parlamentaria: aporte estatal por voto de tus listas (votos ilustrativos por región), en capital y con tope.
+- `vista() -> Dictionary` — Resumen para la interfaz.
 
 ## `PisoIdeologico` (`sim/piso_ideologico.gd`)
 
