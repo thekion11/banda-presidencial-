@@ -33,6 +33,7 @@ func iniciar() -> void:
 		return
 	e.etapa = "previa"
 	e.extra["previa"] = {"ciclo": e.ciclo, "listas": {}, "calidad": {}, "cerrada": false, "rechazada": false, "pacto": []}
+	m.mod.partido.iniciar()  # partido estructurado (§EB)
 
 
 func _st() -> Dictionary:
@@ -160,13 +161,15 @@ func jugar_carta(carta: Dictionary, region_id: String) -> Dictionary:
 		reg = String(regiones()[0]) if not regiones().is_empty() else ""
 	var cal: Dictionary = st["calidad"]
 	var antes := float(cal.get(reg, 0.0))
-	cal[reg] = minf(float(cfg()["tope_calidad"]), antes + float(cfg()["calidad_por_carta"]) * float(carta.get("costo_pa", 1)))
+	cal[reg] = minf(float(cfg()["tope_calidad"]), antes + (float(cfg()["calidad_por_carta"]) + m.mod.partido.calidad_extra()) * float(carta.get("costo_pa", 1)))
 	return {"previa": true, "region": reg, "calidad": float(cal[reg]), "sube": float(cal[reg]) - antes}
 
 
 func tras_cerrar() -> void:
 	## Después de avanzar el turno: cierra la inscripción al pasar la fecha del Servel (verifica la cuota) y, al completar las semanas, abre la campaña.
 	var e := m.estado
+	if e.etapa == "previa" or e.etapa == "campana":
+		m.mod.partido.semana()  # la militancia crece hasta la elección (§EB)
 	if e.etapa != "previa":
 		return
 	var st := _st()
@@ -186,7 +189,7 @@ func bono(region: String) -> float:
 	if l.is_empty():
 		return 0.0
 	var lleno := float(int(l["m"]) + int(l["h"])) / float(maxi(1, cupo_max(region)))
-	return float(cfg()["bono_lista_completa"]) * lleno + float(_st()["calidad"].get(region, 0.0))
+	return float(cfg()["bono_lista_completa"]) * lleno + float(_st()["calidad"].get(region, 0.0)) + m.mod.partido.bono(region)
 
 
 func listas_para_eleccion() -> Dictionary:

@@ -1037,3 +1037,12 @@ Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso to
 - **Guardado.** Versión 14: entrada `pacto` (accion «firmar» o «salir», id). Las versiones ≤ 13 no tienen pactos y se reproducen igual; no hace falta migración. Sin etapa previa no hay pacto y las huellas de oro no cambian.
 - **Fuera de esta etapa.** Partido estructurado (etapa 5) y reparto por distritos (etapa 6).
 
+
+## EB. Partido estructurado: directiva, militancia, cabezas de lista y aporte por voto (etapa 5 de #190, 8-dic-2026)
+Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso todavia faltan 3 etapas». Autorización original (7-dic-2026, §DJ): «… se deberia de estructurar mucho mas lo de los partidos».
+
+- **Qué se hizo.** Con etapa previa el partido tiene estructura (`sim/partido_estructura.gd`, `motor.mod.partido`; sección «Tu partido» de la pestaña Congreso, `game/componentes/panel_partido.gd`): (1) **directiva central**, una vez por elección: técnica (más cohesión y más preparación por carta), territorial (voto en todas las listas) o mediática (más militancia nueva, menos cohesión); (2) **cabeza de lista por región** inscrita: figura local, rostro nacional (más voto, cuesta capital, hasta 3) o dirigente del partido (algo de cohesión); (3) **militancia** que crece cada semana con la aprobación hasta la elección y suma un poco de voto a todas las listas (con tope); (4) **aporte estatal por voto** cobrado una vez, en capital y con tope, tras la elección parlamentaria (votos ilustrativos: voto de la lista × habitantes × electores por mil).
+- **Real y no real.** Directiva central y afiliados existen en la Ley 18.603 (`fuentes.json#ley_18603_partidos`) y el aporte estatal por voto en la Ley 19.884; no se usó ninguna cifra legal: todos los números son ilustrativos (`leyes.json › partido_estructura`, `cifras_ilustrativas`).
+- **Guardado.** Versión 15: entrada `partido_org` (accion «directiva» o «figura», region, valor). Las versiones ≤ 14 no tienen estructura y se reproducen igual. Sin etapa previa no hay estructura y las huellas de oro no cambian.
+- **Fuera de esta etapa.** Reparto por los 28 distritos (etapa 6, otra rama).
+
