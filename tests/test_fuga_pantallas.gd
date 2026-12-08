@@ -5,6 +5,7 @@ extends SceneTree
 ## columna derecha también en el teléfono. PanelCoalicion creaba una fila por cada partido no aliado que nunca añadía (6-dic-2026). Además: todas las pantallas de RecorridoUI y partidas largas mantienen planos objetos y huérfanos. Aquí: un motor soltado se libera, y armar y cerrar esas pantallas no deja nodos huérfanos.
 
 var _fallos := 0
+const ESPERA_TEMPORIZADORES_MS := 5200
 
 
 func _check(c: bool, msg: String) -> void:
@@ -76,20 +77,35 @@ func _objetos() -> int:
 	return int(Performance.get_monitor(Performance.OBJECT_COUNT))
 
 
+func _asentar() -> void:
+	## Espera a que la interfaz quede quieta antes de contar: sin tweens en curso y con todos los SceneTreeTimer vencidos (el más largo
+	## del juego dura 5 s: «Borrar la partida guardada»; el de la transición del gabinete, 2,6 s). Esos objetos viven según el reloj
+	## real, no según los cuadros: contarlos en un instante cualquiera daba ruido que dependía de la carga de la máquina.
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < ESPERA_TEMPORIZADORES_MS or not get_processed_tweens().is_empty():
+		await process_frame
+		if Time.get_ticks_msec() - t0 > 4 * ESPERA_TEMPORIZADORES_MS:
+			break  # un tween infinito no debe colgar la prueba: se cuenta igual en todas las vueltas
+
+
 func _recorrido_completo() -> void:
-	## 3) Todas las pantallas de RecorridoUI: tras el calentamiento, otra vuelta no deja huérfanos ni objetos de más.
+	## 3) Todas las pantallas de RecorridoUI: tras el calentamiento, más vueltas no dejan huérfanos ni objetos de más.
+	## Una sola muestra de OBJECT_COUNT oscila ±1-5 objetos entre vueltas idénticas (objetos internos de vida corta: reproducciones de
+	## sonido, temporizadores), así que se comparan los mínimos de dos pares de vueltas: una fuga de k objetos por vuelta suma 2k y
+	## se detecta desde k = 3 (antes, con una sola vuelta, recién desde k = 6).
 	var nada := func(_main: Node, _paso: String) -> void: pass
 	for v in range(2):  # dos vueltas de calentamiento: cachés estáticos (mapa urbano, preparar) se llenan una vez
 		await RecorridoUI.recorrer(self, nada)
-	for i in range(3):
-		await process_frame
-	var obj := _objetos()
+	await _asentar()
 	var orf := _huerfanos()
-	await RecorridoUI.recorrer(self, nada)
-	for i in range(3):
-		await process_frame
-	_check(_huerfanos() - orf == 0, "recorrido completo: la 2ª vuelta deja %d nodos huérfanos" % (_huerfanos() - orf))
-	_check(_objetos() - obj <= 5, "recorrido completo: la 2ª vuelta deja %d objetos vivos de más" % (_objetos() - obj))
+	var muestras: Array[int] = []
+	for v in range(4):
+		await RecorridoUI.recorrer(self, nada)
+		await _asentar()
+		muestras.append(_objetos())
+	_check(_huerfanos() - orf == 0, "recorrido completo: 4 vueltas más dejan %d nodos huérfanos" % (_huerfanos() - orf))
+	var crece := mini(muestras[2], muestras[3]) - mini(muestras[0], muestras[1])
+	_check(crece <= 5, "recorrido completo: los objetos vivos crecen %d en dos vueltas %s" % [crece, str(muestras)])
 
 
 func _partidas_largas(datos: Dictionary, partido: Dictionary) -> void:
