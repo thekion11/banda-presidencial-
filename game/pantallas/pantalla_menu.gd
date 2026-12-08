@@ -59,7 +59,15 @@ func _ready() -> void:
 		col.add_child(c)
 	var rp := Tema.boton_secundario("Partida rápida (como la última vez)" if hay_ultima else "Partida rápida")
 	rp.pressed.connect(func() -> void: repetir.emit())
-	col.add_child(rp)
+	rp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var fila_rp := HBoxContainer.new()  # «Colección» (finales y logros, mejora 3 del estudio de mercado) junto a la partida rápida: no agrega una fila
+	fila_rp.add_theme_constant_override("separation", 8)
+	fila_rp.add_child(rp)
+	var colec := Tema.boton_secundario("Colección", Tema.ORO)
+	colec.name = "Coleccion"
+	colec.pressed.connect(func() -> void: add_child(GaleriaFinales.crear(datos["leyes"])))
+	fila_rp.add_child(colec)
+	col.add_child(fila_rp)
 	var grilla := GridContainer.new()
 	grilla.columns = 2
 	grilla.add_theme_constant_override("h_separation", 8)
