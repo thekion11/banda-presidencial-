@@ -932,6 +932,12 @@ Respuesta del dueño (7-dic-2026), cita literal: «3 si pero primero hagamos un 
 - Solo lectura: `sim/` no cambia. Los escaños de las listas rivales se rearman en la interfaz con `EleccionParlamentaria.dhondt` y la misma `congreso_electo › reparto_rivales`; en la primera elección, la mitad del Senado que no se votó se reparte entre tu partido (los `heredado`) y las rivales según su peso. Nombres de listas rivales y su reparto: ilustrativos (rotulado).
 - Sin cambio de resultados ni de huellas. Prueba nueva `tests/test_congreso_pantalla.gd`; la pantalla entra al recorrido de interfaz (`tests/recorrido_ui.gd`, con `tests/prueba_congreso.gd`) para táctil, zonas seguras y fichas largas.
 
+## EM1. Partida corta elegible al fundar (mejora 1 del estudio de mercado, 8-dic-2026)
+**Cita del dueño (8-dic-2026):** «si lanza las mejoras de estudio de mercado» (mejora 1 de `docs/ESTUDIO_MERCADO.md` §5: «Tutorial jugado de 3 minutos + modo "partida corta" (campaña sola o un año de gobierno)»). Cambio en `data/` bajo la autorización «autorizo lo de tocar data» (§CG, 1-dic-2026).
+- **Tutorial:** ya existe el de la primera partida (`game/componentes/tutorial.gd`: 6 pasos sobre la mano y la ayuda del primer día de gobierno, saltable); no se duplica.
+- **Partida corta:** en la fundación, después de la dificultad, «Duración de la partida»: completa (campaña y 4 años) o corta (campaña y 1 año). Queda en `partido.duracion = "corta"` (la completa no agrega nada: mismo guardado y misma huella que antes). `MotorMandato.turnos_mandato()` devuelve `data/leyes.json › partida_corta › semanas_gobierno` (52) y las metas de legado se evalúan en esa última semana (`evaluar_legado`). La campaña, la elección y el resto no cambian. Textos del cambio de mando y del fin de partida dicen «un año» en la corta.
+- `data/leyes.json`: bloque nuevo `partida_corta` (semanas y textos del selector). No cambia ninguna huella de oro (bloque nuevo que el juego solo lee si el partido es corto).
+- Prueba: `tests/test_partida_corta.gd` (la completa sigue en 208; la corta termina tras la semana 52 con el legado evaluado).
 ## EM3. Finales y logros coleccionables entre partidas (mejora 3 del estudio de mercado, 8-dic-2026)
 **Cita del dueño (8-dic-2026):** «si lanza las mejoras de estudio de mercado» (mejora 3 de `docs/ESTUDIO_MERCADO.md` §5: «Logros (Play Games) y finales con nombre que se coleccionan entre partidas»).
 - No se duplica el sistema de logros (P07-02, `sim/motor_logros.gd`) ni los epílogos (`data/leyes.json › finales`): se reutilizan sus ids y textos.

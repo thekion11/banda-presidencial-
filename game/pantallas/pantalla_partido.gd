@@ -19,6 +19,7 @@ var _nombre: LineEdit
 var _sigla: LineEdit
 var _region: OptionButton
 var _dificultad: OptionButton
+var _duracion: OptionButton  # partida corta o completa (SelectorDuracion)
 var _habilidad: OptionButton
 var personaje: Dictionary = {}  # V3-20: paso «Tu personaje» de la afiliación (trae la habilidad elegida)
 var _color: String = ""
@@ -334,6 +335,7 @@ func _mostrar_fundacion() -> void:
 	_dificultad.item_selected.connect(_mostrar)
 	_mostrar.call()
 	form.add_child(desc)
+	_duracion = SelectorDuracion.agregar(form, datos["leyes"])
 	var ir := Tema.boton("Iniciar Campaña · %d Semanas" % int(datos["leyes"]["hemiciclo"]["semanas_campana"]), Tema.ROJO)
 	ir.pressed.connect(_fundar)
 	_contenido.add_child(ir)
@@ -356,6 +358,7 @@ func _fundar() -> void:
 	var region := String(_region.get_item_metadata(_region.selected))
 	var partido := GeneradorPartido.construir_partido_afiliado(afiliacion, base, nombre, sigla, region, _respuestas, datos["ideologia"], datos["leyes"]["afiliacion"])
 	partido["dificultad"] = String(_dificultad.get_item_metadata(_dificultad.selected))
+	SelectorDuracion.aplicar(partido, _duracion)
 	GeneradorPartido.aplicar_habilidad(partido, String(_habilidad.get_item_metadata(_habilidad.selected)), _color, datos["leyes"]["habilidades"])
 	if not personaje.is_empty():
 		MotorPersonaje.crear(partido, personaje, datos["leyes"])
