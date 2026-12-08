@@ -18,8 +18,13 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes["actores"].get("consecuencias", {})
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes["actores"].get("consecuencias", {})
+	return _cfg_c
 
 
 func regla(id: String) -> Dictionary:
@@ -35,14 +40,23 @@ func regla(id: String) -> Dictionary:
 
 func consecuencias() -> Array[Dictionary]:
 	## [{id, nombre, relacion, estado: aliado|hostil|neutral, ind, delta, texto}] de los actores con regla y relación conocida.
+	_llenar()
+	return _cache.duplicate(true)
+
+
+func _llenar() -> void:
+	## Recalcula la caché solo si cambiaron las decisiones (amanecer la recorre sin copiarla).
 	var _m := m
 	var clave: int = _m.estado.decisiones.hash()
 	if _hay_cache and clave == _clave_cache:
-		return _cache.duplicate(true)
+		return
 	var c := _cfg()
 	var res: Array[Dictionary] = []
 	if c.is_empty():
-		return res
+		_cache = res
+		_clave_cache = clave
+		_hay_cache = true
+		return
 	for a in _m.eventos.relaciones_actores():
 		var r := regla(String(a["id"]))
 		if r.is_empty():
@@ -60,15 +74,15 @@ func consecuencias() -> Array[Dictionary]:
 			delta = float(r["hostil"])
 			texto = String(r["texto_hostil"])
 		res.append({"id": String(a["id"]), "nombre": String(a["nombre"]), "relacion": rel, "estado": est, "ind": String(r["ind"]), "delta": delta, "texto": texto})
-	_cache = res.duplicate(true)
+	_cache = res
 	_clave_cache = clave
 	_hay_cache = true
-	return res
 
 
 func estado_de(id: String) -> String:
 	## «aliado», «hostil» o «neutral» (también para un actor sin regla o sin decisiones).
-	for x in consecuencias():
+	_llenar()
+	for x in _cache:
 		if String(x["id"]) == id:
 			return String(x["estado"])
 	return "neutral"
@@ -76,7 +90,7 @@ func estado_de(id: String) -> String:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: aplica la ayuda o el estorbo de cada institución aliada u hostil, con su causa en los motivos.
-	consecuencias()  # llena la caché si cambiaron las decisiones; se recorre sin copiarla
+	_llenar()  # llena la caché si cambiaron las decisiones; se recorre sin copiarla
 	for x in _cache:
 		if float(x["delta"]) != 0.0:
 			m.fx.sumar_ind(String(x["ind"]), float(x["delta"]), String(x["texto"]))
