@@ -1,6 +1,6 @@
 class_name PanelPactos
 extends RefCounted
-## Pactos electorales de la etapa previa (docs/DECISIONES.md §DX; sim/etapa_previa.gd): lista común con hasta dos partidos ficticios
+## Pactos electorales de la etapa previa (docs/DECISIONES.md §EA; sim/etapa_previa.gd): lista común con hasta dos partidos ficticios
 ## afines de data/coalicion.json, firmada hasta el cierre de inscripción. Solo presentación: todo pasa por motor.mod.previa.
 
 
