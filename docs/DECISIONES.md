@@ -1038,6 +1038,23 @@ Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso to
 - **Fuera de esta etapa.** Partido estructurado (etapa 5) y reparto por distritos (etapa 6).
 
 
+## EH. Metro: mapa del dueño, fechas proyectadas y Línea A (8-dic-2026)
+Cita del dueño (8-dic-2026): «Mapa Metro de Santiago: Líneas 7, 8 y 9. Extensión de Líneas 2, 3, 4, 4A, 5, 6 y 7. Metrotren Alameda-Nos, Melipilla, Santiago-Batuco. falta buscar la futura linea a y buscare las fechas». Luego aportó una tabla de fechas proyectadas (L7 dic-2028; L9 tramo 1 2030, tramo 2 2032, tramo 3 2033; L8 tramo 1 2032 y tramo 2 2033; Línea A 2032) y el PDF «Mapa 7, zoom base 2050, PNIM 2050» (MOP, 2020). Autorización para cambiar `data/`: §CG («autorizo lo de tocar data»).
+
+- **El mapa del dueño no es oficial.** Se usó como referencia; sus diferencias con el juego quedan listadas en `data/metro_oficial.json › mapa_dueno` y **no se aplicaron** salvo donde una fuente oficial coincide. Las principales: L4 a Bajos de Mena (plan de 2018, reemplazado en 2023 por el tramo 3 de la L9), extensiones de L7 a Lo Barnechea y al aeropuerto, de L6 a Maipú, de L4A a Del Sol, de L5 a Pajaritos Sur, ramal de L1 a Neptuno, estación Cementerio Metropolitano en el tren a Nos, y nombres distintos de estaciones de L8 y L9.
+- **Verificado en fuente oficial:** ficha de Metro «Línea 8 en Ñuñoa» (metro.cl, mayo 2024; `fuentes.json#metro_l8_ficha_2024`): L8 en dos tramos, sur (Terminal Sur–Chile España, 11 estaciones) en 2032 y norte (Chile España–Los Leones, 3 estaciones) en 2033; extensión L6 de 4 km y 2 estaciones en construcción. EFE (efe.cl): Melipilla 61 km y 11 estaciones, Talagante–Lo Errázuriz en 2028 y Melipilla desde el 2.º semestre de 2029; Batuco 8 estaciones (sin lista de nombres en la página).
+- **Solo prensa con cita de Metro** (`fuentes.json#prensa_metro_fechas_2026`): L7 dic-2028 (el presidente de Metro advierte posibles atrasos por hallazgos arqueológicos y la tuneladora), L9 por tramos 2030/2032/2033, Línea A 2032.
+- **Línea A**: 6,5 km y 2 estaciones desde la futura estación Huelén (L7, Cerro Navia) al Aeropuerto AMB; anunciada por el Presidente en la Cuenta Pública de 2025. No hallé una página oficial legible (metro.cl responde 403 a consultas automáticas), así que queda como proyecto futuro **sin verificar** (ya existía en `data/proyectos/metro_santiago.json`; se corrigió su descripción y fecha). No se dibuja en el mapa (falta su trazado).
+- **PNIM 2050** (`fuentes.json#pnim2050_mapa7_2020`): es un mapa de flujo y saturación vial de la macrozona central; no trae Metro ni trenes, así que no confirma ninguna estación.
+- **Cambios en datos:** `data/geo/metro_futuro.json` (L7 abre en el mapa el 2028-12-01; L8 en 2032 y L9 en 2030; campo `tramos` con fechas, fuente y verificación; el día exacto queda «por confirmar»), `data/metro_oficial.json` (`futuras` con tramos y Línea A; `mapa_dueno`), `data/proyectos/metro_santiago.json` (L7 fin 2028-12; Línea A) y cuatro fuentes nuevas. El mapa abre cada línea desde su primer tramo; los tramos siguientes quedan registrados, pero todavía no se abren por separado. El cambio es solo de presentación: no toca `sim/`, el guardado ni las huellas de oro.
+- **Memoria Integrada 2025 de Metro** (aportada por el dueño; `fuentes.json#metro_memoria_2025`), contrastada primero:
+  - Verifica la L9 en tres tramos: tramo 1, Plaza de La Pintana–Bío Bío, 10 estaciones, 2030; tramo 2, Bío Bío–Puente Cal y Canto, 4 estaciones, 2032; tramo 3, Plaza de La Pintana–Plaza de Puente Alto, 5 estaciones, 2033.
+  - Verifica la extensión de L6: Lo Errázuriz al poniente, con combinación con el Tren Melipilla, e Isidora Goyenechea al oriente, con combinación con L7.
+  - Verifica la L7 (26 km, 19 estaciones, 39 % de avance) y la L8 (14 estaciones), sin fechas.
+  - Verifica la Línea A: Huelén–aeropuerto, 6,5 km, 2 estaciones, sin ingreso de EIA. Su fecha (2032) sigue solo en prensa.
+  - Su mapa confirma las familias de color: L7 gris, L8 naranjo, L9 rosado y Línea A verde agua. No trae códigos hex.
+  - Su mapa no trae la L4 a Bajos de Mena ni la L7 a Lo Barnechea o al aeropuerto.
+- **PNIM 2020-2050** (informe, Mapa 2 y Figura 14) y **«Plan Mejores Obras para Chile 2050»**: quedan registrados en `fuentes.json`. Son planes viales, portuarios, aeroportuarios y ferroviarios que no detallan Metro.
 ## EB. Partido estructurado: directiva, militancia, cabezas de lista y aporte por voto (etapa 5 de #190, 8-dic-2026)
 Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso todavia faltan 3 etapas». Autorización original (7-dic-2026, §DJ): «… se deberia de estructurar mucho mas lo de los partidos».
 
