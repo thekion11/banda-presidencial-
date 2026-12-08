@@ -8,6 +8,7 @@ extends RefCounted
 
 const PREF := "progresivo"  # en user://preferencias.json (Tutorial.ruta): {"semilla": int, "vistos": [claves anunciadas]}
 const PISTA := "¿Prefieres verlo todo ya? Toca «Mostrar todo» en Gabinete."  # dueño, 8-dic-2026 (§DW): «poder sacarlo con un boton»
+const SIMPLES := ["mundo", "empresas", "ciencia", "fondos", "instituciones"]  # §EG (dueño, 8-dic-2026, «3 a»): «Modo simple» las oculta siempre
 const TEXTOS := {
 	"equipo": ["Equipo", "En Gabinete › Equipo contratas asesores que suman movimientos cada semana."],
 	"redes": ["Redes", "En Mapa › Redes ves el muro de la semana: lo que se comenta de tu gobierno y de tus rivales."],
@@ -43,6 +44,9 @@ static func activo(motor: MotorTurno) -> bool:
 static func visible(motor: MotorTurno, clave: String) -> bool:
 	## ¿Se muestra ya esta pestaña o vista? Lo ya anunciado queda a la vista (también en la campaña siguiente de la carrera);
 	## lo de campaña se ve al gobernar; lo de gobierno espera su semana de gobierno. Claves sin semana se ven siempre.
+	## «Modo simple» (§EG) oculta los paneles avanzados de SIMPLES siempre, también fuera del tutorial progresivo.
+	if Ajustes.leer("modo_simple") and SIMPLES.has(clave):
+		return false
 	if not activo(motor) or _vistos().has(clave):
 		return true
 	var sem := _semanas(motor)
@@ -79,13 +83,24 @@ static func pendientes(motor: MotorTurno) -> Array[String]:
 
 
 static func texto_aviso(claves: Array[String]) -> String:
-	## Un solo aviso por semana: «Nuevo: Redes. …» o, si llegan varias, sus nombres y la explicación de la primera.
+	## Un solo aviso por semana: «Nuevo: Redes. …» o, si llegan varias, la explicación de la primera y dónde está cada una
+	## de las demás («También: Equipo, en Gabinete.»), para que el jugador nuevo sepa qué pestaña tocar.
 	if claves.is_empty():
 		return ""
 	var nombres: Array[String] = []
 	for k in claves:
 		nombres.append(String(TEXTOS[k][0]))
-	return "Nuevo: %s. %s %s" % [", ".join(nombres), String(TEXTOS[claves[0]][1]), PISTA]
+	var otras: Array[String] = []
+	for k in claves.slice(1):
+		otras.append("%s, en %s" % [String(TEXTOS[k][0]), donde(k)])
+	var tambien := (" También: %s." % "; ".join(otras)) if not otras.is_empty() else ""
+	return "Nuevo: %s. %s%s %s" % [", ".join(nombres), String(TEXTOS[claves[0]][1]), tambien, PISTA]
+
+
+static func donde(clave: String) -> String:
+	## Pestaña donde vive lo desbloqueado («Mapa», «Gabinete»), leída del propio texto «En Mapa › …».
+	var t := String(TEXTOS[clave][1])
+	return t.substr(3, t.find(" ›") - 3) if t.begins_with("En ") and t.find(" ›") > 3 else ""
 
 
 static func anunciar(motor: MotorTurno, avisar: Callable) -> void:
@@ -106,7 +121,7 @@ static func quedan_ocultas(motor: MotorTurno) -> bool:
 	if not activo(motor):
 		return false
 	for k in TEXTOS.keys():
-		if not visible(motor, String(k)):
+		if not visible(motor, String(k)) and not (Ajustes.leer("modo_simple") and SIMPLES.has(k)):
 			return true
 	return false
 

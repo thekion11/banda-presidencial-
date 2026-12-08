@@ -13,7 +13,7 @@ const HOJAS := [["hacienda", "Hacienda"], ["mundo", "Mundo"], ["partido", "Parti
 
 static func disponibles(motor: MotorTurno) -> Array:
 	## Las hojas que tienen contenido en esta etapa: Hacienda no existe en la oposición.
-	return HOJAS.filter(func(h: Array) -> bool: return not (h[0] == "hacienda" and (motor.estado.etapa == "oposicion" or not Desbloqueos.visible(motor, "fondos"))))  # §DW
+	return HOJAS.filter(func(h: Array) -> bool: return not (h[0] == "hacienda" and (motor.estado.etapa == "oposicion" or not Desbloqueos.visible(motor, "fondos")) or (h[0] == "mundo" and not Desbloqueos.visible(motor, "mundo"))))  # §DW, §EG
 
 
 static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:

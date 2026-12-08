@@ -15,6 +15,7 @@ static var _actual: String = ""  # pista que suena
 static var _base: String = ""  # pista de la etapa (vuelve aquí al terminar la tensión)
 static var _tension: int = 0  # capas de tensión abiertas (votaciones encadenadas)
 static var _streams: Dictionary = {}
+static var _fundido: Tween  # fundido en curso: se corta si llega otro cambio, para que no peleen dos tweens por el volumen
 static var atenuada := false  # foco perdido (llamada entrante, cortina de notificaciones): la música baja y vuelve al recuperarlo
 const BUS := "Musica"
 const ATENUACION := -14.0  # dB sobre el bus de la música mientras la app no tiene el foco
@@ -101,9 +102,12 @@ static func _poner(pista: String) -> void:
 	var sale := _a if _a.playing else _b
 	var entra := _b if sale == _a else _a
 	entra.stream = s
+	if _fundido != null and _fundido.is_valid():
+		_fundido.kill()
 	entra.volume_db = -40.0
 	entra.play()
 	var tw := entra.create_tween().set_parallel(true)
+	_fundido = tw
 	tw.tween_property(entra, "volume_db", VOLUMEN, FUNDIDO).set_trans(Tween.TRANS_SINE)
 	if sale.playing and sale != entra:
 		tw.tween_property(sale, "volume_db", -60.0, FUNDIDO).set_trans(Tween.TRANS_SINE)

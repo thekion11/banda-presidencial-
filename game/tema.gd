@@ -387,8 +387,22 @@ static func boton(texto: String, fondo: Color, color_texto: Color = TEXTO, tam: 
 	b.add_theme_stylebox_override("hover", caja(fondo.lightened(0.08), 18))
 	b.add_theme_stylebox_override("pressed", caja(fondo.darkened(0.15), 18))
 	b.add_theme_stylebox_override("disabled", caja(fondo.darkened(0.5), 18))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", foco())
 	return b
+
+
+static func foco() -> StyleBox:
+	## Foco de teclado: en Windows (Tab / Mayús+Tab recorren los botones y Enter o Espacio los pulsan) un filo dorado
+	## marca el botón con foco; en Android no hay foco visible (táctil), igual que antes.
+	if not Disposicion.escritorio:
+		return StyleBoxEmpty.new()
+	var f := StyleBoxFlat.new()
+	f.draw_center = false
+	f.set_border_width_all(2)
+	f.border_color = ORO
+	f.set_corner_radius_all(18)
+	f.set_expand_margin_all(2.0)
+	return f
 
 
 static func boton_secundario(texto: String, color_texto: Color = CREMA, alto: float = 46.0) -> Button:
