@@ -290,6 +290,8 @@ func _terminar_turno() -> void:
 		_avisar(String(cri["largo"]))
 	elif not corte.is_empty() and int(corte["faltan"]) <= 4:  # se acerca el corte de legado: cuánto costarán las promesas pendientes
 		_avisar(String(corte["texto"]))
+	elif PistasDia.pista(est) != "":  # mejoras #85 y #86: sin cartas 2 semanas o aprobación cayendo 3
+		_avisar(PistasDia.pista(est))
 	_cola_eventos.append_array(nuevos)
 	_refrescar()
 	var telon := func() -> void: TelonSemana.mostrar(_capa, antes, [String(_r["dia"].text), String(_r["fecha"].text)], ind_antes, est.indicadores, est.etapa == "oposicion", func() -> void: Noticiero.mostrar(_capa, _cola_eventos, _siguiente_evento), est.encuestas if est.etapa in ["campana", "oposicion"] else [], datos["regiones"], sem, motor.motivos_semana(),
