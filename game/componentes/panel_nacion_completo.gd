@@ -66,12 +66,14 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var b_cont := Tema.boton("Continente", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
 	var b_redes := Tema.boton("Redes", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
 	b_redes.name = "BotonRedes"
-	b_redes.visible = motor.redes.activa()
+	b_redes.visible = motor.redes.activa() and Desbloqueos.visible(motor, "redes")
+	b_cont.visible = Desbloqueos.visible(motor, "continente")  # §DV: entrada gradual
 	var b_camp := Tema.boton("Campaña", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)
 	b_camp.name = "BotonCampana"
 	b_camp.visible = motor.estado.etapa == "campana"
 	var b_mundo := Tema.boton("Mundo", Tema.PANEL, Tema.TEXTO, 13, ALTO_FILA)  # §CX; desde el issue #100 también se ve en campaña (antes lo reemplazaba «Campaña»)
 	b_mundo.name = "BotonMundo"
+	b_mundo.visible = Desbloqueos.visible(motor, "mundo")
 	if b_camp.visible:  # cinco botones en 390 px: letra un punto menor para que «Continente» no se corte
 		for b in [b_chile, b_cont, b_redes, b_camp, b_mundo]:
 			b.add_theme_font_size_override("font_size", 12)
