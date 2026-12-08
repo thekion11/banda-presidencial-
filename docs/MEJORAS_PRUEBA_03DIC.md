@@ -181,7 +181,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 147. [S] Evento de llegada de buses eléctricos para Red Movilidad. **HECHO (7-dic-2026, rama feat/eventos-mejoras: evt_buses_electricos (aleatorio, flota ilustrativa; fuente DTPM rotulada ilustrativa); tests/test_eventos_mejoras.gd).**
 148. [S] Revisar que cada carta tenga una línea educativa «Dato real» con su fuente (`data/fuentes.json`). **PENDIENTE: auditoría de 1.685 cartas reales y las curadas; exige cambios masivos en `data/` (tarea de datos aparte).**
 149. [S] Filtrar las cartas «muertas» detectadas por `tests/analisis_cartas_muertas.gd`. **PENDIENTE: depurar cartas muertas cambia `data/cartas*.json` y el balance; correr `tests/analisis_cartas_muertas.gd` en el PR de datos.**
-150. [S] Equilibrar el costo de las cartas de 3 PA con baja utilidad (usar `tools/informe_cartas.py`). **DECISIÓN DEL DUEÑO: reequilibrar costos de 3 movimientos es balance (`tools/informe_cartas.py` da la lista).**
+150. [S] Equilibrar el costo de las cartas de 3 PA con baja utilidad (usar `tools/informe_cartas.py`). **DECISIÓN DEL DUEÑO: reequilibrar costos de 3 movimientos es balance (`tools/informe_cartas.py` da la lista).** **HECHO (§DJ-4 de docs/DECISIONES.md: `informe_cartas.py --costo3`; 8 cartas bajan a costo 2 y 2 moderan su efecto).**
 151. [S] Indicar en la carta si su efecto es nacional o regional (ícono). **HECHO (8b25e8c: la ficha ampliada dice «aprobación nacional» o «aprobación regional»).**
 152. [S] Mostrar en la carta la etapa en que se puede jugar (campaña, gobierno, oposición). **PENDIENTE: las cartas no declaran etapa en los datos; la ventana vive en `disponibilidad` y el filtro de la mano en `sim/`, fuera del alcance.**
 153. [S] Ilustraciones faltantes: listar las cartas sin arte con `tools/cartas_arte.py`. **PENDIENTE: tarea de arte (Hito 1); la lista sale de `python3 tools/cartas_arte.py`.**
@@ -256,7 +256,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 ## 10. Accesibilidad
 
 212. [S] Modo daltónico: el verde y coral de `mapa_vivo.gd` cuesta distinguirlos con deuteranopía; agregar un patrón o flecha ▲/▼. **YA RESUELTO (66badf5: «Colores para daltonismo» en Ajustes pasa la escala a azul-naranja Okabe-Ito, y el riel de regiones muestra flechas de subida y bajada).**
-213. [S] Tamaño de texto ajustable (85 %, 100 %, 120 %) en Ajustes. **DECISIÓN DEL DUEÑO: hoy hay «Texto grande» (×1,15, 66badf5); pasar a tres tamaños (85/100/120 %) cambia el diseño de todas las pantallas y la maqueta.**
+213. [S] Tamaño de texto ajustable (85 %, 100 %, 120 %) en Ajustes. **DECISIÓN DEL DUEÑO: hoy hay «Texto grande» (×1,15, 66badf5); pasar a tres tamaños (85/100/120 %) cambia el diseño de todas las pantallas y la maqueta.** **HECHO (7-dic-2026, decisión 11): Normal, Grande y Muy grande (×1; ×1,15; ×1,3) en Opciones; `docs/DECISIONES.md` «Accesibilidad: decisión 11».**
 214. [S] Contraste: revisar `TEXTO_SUAVE` sobre `PANEL` (mínimo 4,5:1). **YA RESUELTO (66badf5: `TEXTO_SUAVE` #B9C9D8 sobre `PANEL` #16405F da 6,4:1).**
 215. [V] Ya existe «Reducir movimiento» (`Movimiento.activo()`): aplicarlo también en `mapa_decor.gd` (ver bug 268). **YA RESUELTO (f55b5d5, ver Top 20 n.º 12).**
 216. [S] Etiquetas `tooltip_text` o `accessibility_name` en los botones de solo ícono (`icono.gd`). **YA RESUELTO (66badf5: los botones de solo ícono llevan `tooltip_text`: transporte, mundo, cambio de carta, capital, barra de navegación).**
@@ -264,7 +264,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 218. [S] Evitar que la información dependa solo del color en el hemiciclo. **PENDIENTE: agregar patrón o rótulo por bloque toca el dibujo del hemiciclo y la maqueta (siguiente PR).**
 219. [S] Duración ajustable de los toasts. **HECHO (1e86267: «Avisos más largos» en Ajustes duplica la duración de los avisos, de 2,6 a 5,2 s; `tests/test_accesibilidad.gd`).**
 220. [S] Opción para desactivar la vibración. **YA RESUELTO (66badf5: interruptor «Vibración» en Ajustes; `Feedback.vibrar` lo respeta).**
-221. [S] Fuente legible para dislexia como opción (si la licencia lo permite). **DECISIÓN DEL DUEÑO: elegir la fuente (licencia OFL) y aceptar una tipografía fuera de Space Grotesk e Inter (CLAUDE.md §5).**
+221. [S] Fuente legible para dislexia como opción (si la licencia lo permite). **DECISIÓN DEL DUEÑO: elegir la fuente (licencia OFL) y aceptar una tipografía fuera de Space Grotesk e Inter (CLAUDE.md §5).** **HECHO (7-dic-2026, decisión 11): «Letra para dislexia» con Atkinson Hyperlegible (OFL).**
 222. [S] Zonas táctiles mínimas de 48×48 dp en el riel de regiones. **HECHO (76738df: los botones del riel de regiones pasan de 44 a 48 px de alto).**
 223. [S] Texto alternativo en las fichas de cartas para lectores de pantalla. **PENDIENTE: depende de la revisión con TalkBack del n.º 217.**
 224. [S] Pausar el juego al abrir el teclado o una notificación. **YA RESUELTO (66badf5: `main.gd` atenúa la música con `NOTIFICATION_APPLICATION_FOCUS_OUT` y detiene todo con `NOTIFICATION_APPLICATION_PAUSED`; el juego es por turnos).**
@@ -279,7 +279,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 230. [S] Cachear `sudamerica.json` igual (`panel_nacion_completo.gd`) [V]. **YA RESUELTO (100448c: caché estática de `sudamerica.json`).**
 231. [S] Medir el tiempo de arranque y diferir la carga de `cartas_reales.json` hasta que se necesite. **PENDIENTE: `cartas_reales.json` se carga en `sim/datos.gd` y entra en la huella de datos; diferirlo toca el núcleo y las huellas de oro.**
 232. [S] Limitar los FPS a 30 en los menús y a 60 en el mapa (`Engine.max_fps`). **PENDIENTE: requiere medir en el teléfono (`docs/MEDICION_TELEFONO.md`) y tocar `main.gd` (tope de líneas).**
-233. [S] Modo «ahorro de batería» que apague el mapa vivo. **DECISIÓN DEL DUEÑO: ya existen «Reducir movimiento» y «Animaciones»; apagar el mapa vivo choca con la regla del mapa de más de un tercio de pantalla.**
+233. [S] Modo «ahorro de batería» que apague el mapa vivo. **DECISIÓN DEL DUEÑO: ya existen «Reducir movimiento» y «Animaciones»; apagar el mapa vivo choca con la regla del mapa de más de un tercio de pantalla.** **HECHO (7-dic-2026, decisión 11): «Ahorro de batería» (30 fps, bajo consumo, sin animaciones decorativas, mapa vivo a 10 Hz pero visible).**
 234. [S] Comprimir texturas a ETC2 (ya está activo [V]) y revisar el tamaño del APK con `tools/auditar_apk.py`. **YA RESUELTO (ETC2 activo y `tools/auditar_apk.py` existe; la revisión se hace en cada exportación).**
 235. [S] Dividir los JSON grandes de cartas por etapa. **PENDIENTE: dividir los JSON toca `data/` y la huella (fuera de este PR).**
 236. [S] Evitar `queue_free` y la reconstrucción completa de paneles en cada `_abrir_panel` (`pantalla_dia.gd` libera y rehace todo) [V]: reutilizar el panel si no cambió el estado. **PENDIENTE: el cambio vive en `pantalla_dia.gd` (tope de 450 líneas), excluido de este PR.**

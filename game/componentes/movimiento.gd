@@ -2,7 +2,7 @@ class_name Movimiento
 extends RefCounted
 ## Sistema de movimiento de la dirección visual v4 (lienzo de Claude Design «Dirección visual v4», 25-nov-2026):
 ## entradas escalonadas, presión de botones, halo del botón principal, cifras que cuentan, barras que se llenan.
-## Solo presentación (nunca toca sim/). Se apaga con Ajustes › Animaciones y en modo headless: las pruebas
+## Solo presentación (nunca toca sim/). Se apaga con Ajustes › Animaciones, con «Ahorro de batería» y en modo headless: las pruebas
 ## miden siempre el estado final, sin escalas ni desplazamientos a medio camino.
 
 const RAPIDO := 0.12  # toque, presión de botón
@@ -16,6 +16,8 @@ static var forzado: int = -1  # solo pruebas: -1 automático, 0 apagado, 1 encen
 
 
 static func activo() -> bool:
+	if Ajustes.ahorro:  # ahorro de batería: sin animaciones decorativas, ni siquiera forzadas
+		return false
 	if forzado >= 0:
 		return forzado == 1
 	return Ajustes.animaciones and DisplayServer.get_name() != "headless"
@@ -30,6 +32,8 @@ static func intenso() -> bool:
 static func toca_redibujar(nodo: Object, delta: float, hz: float = 30.0) -> bool:
 	## Limita el redibujado de las capas animadas (pulsos, focos, motas) a `hz` cuadros por segundo: en teléfonos
 	## de 60 o 120 Hz no hace falta repintar todo cada cuadro. Guarda el acumulado en el propio nodo.
+	if Ajustes.ahorro:  # ahorro de batería: las capas vivas se repintan a lo sumo 10 veces por segundo
+		hz = minf(hz, 10.0)
 	var acum := float(nodo.get_meta("_acum_redibujo", 0.0)) + delta
 	if acum < 1.0 / hz:
 		nodo.set_meta("_acum_redibujo", acum)
