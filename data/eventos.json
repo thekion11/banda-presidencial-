@@ -9662,7 +9662,7 @@
   "tipo": "aleatorio_semilla",
   "dia_objetivo": null,
   "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.03,
+  "peso_sorteo": 0.06,
   "titulo": "Derrame de petróleo frente a la costa",
   "descripcion": "Un buque pierde combustible cerca de una bahía con caletas de pescadores.",
   "votacion": null,
@@ -9776,7 +9776,7 @@
   "tipo": "aleatorio_semilla",
   "dia_objetivo": null,
   "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.03,
+  "peso_sorteo": 0.06,
   "titulo": "Un puente clave queda inhabilitado",
   "descripcion": "Una crecida daña un puente de la ruta principal y varios pueblos quedan con un solo acceso.",
   "votacion": null,
@@ -11125,5 +11125,334 @@
         ]
       }
     ]
+  },
+ {
+  "id": "evt_cri_apagon",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.05,
+  "titulo": "Apagón en el Norte Grande",
+  "descripcion": "Una falla en una subestación deja sin luz a tres regiones del norte; hospitales y faenas funcionan con generadores.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Ingenio: pedir a las mineras que inyecten su generación de respaldo a la red",
+    "ingenio": true,
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Racionamiento por sectores mientras se repara",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -0.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Esperar el informe de la empresa transmisora",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ],
+  "familia": "externo",
+  "plazo": {
+   "semanas": 2,
+   "evento": "evt_cad_apagon_largo",
+   "resuelven": [
+    0,
+    1
+   ]
   }
+ },
+ {
+  "id": "evt_cad_apagon_largo",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El apagón se alarga una semana más",
+  "descripcion": "Sin respuesta a tiempo, se pierden alimentos refrigerados y las faenas paran.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Compensación a hogares y comercios",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "texto": "Culpar a la empresa y multarla",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.4,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1.5
+      }
+     ]
+    }
+   }
+  ],
+  "familia": "cadena"
+ },
+ {
+  "id": "evt_cri_ciberataque",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.05,
+  "titulo": "Ciberataque a los servicios del Estado",
+  "descripcion": "Un secuestro de datos bloquea trámites en línea y amenaza con publicar información de ciudadanos.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Ingenio: convocar a equipos universitarios de seguridad informática",
+    "ingenio": true,
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Contratar una empresa extranjera de respuesta a incidentes",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "texto": "Negar que haya datos comprometidos",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ],
+  "familia": "externo",
+  "plazo": {
+   "semanas": 2,
+   "evento": "evt_cad_datos_filtrados",
+   "resuelven": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "id": "evt_cad_datos_filtrados",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "Se publican datos de ciudadanos",
+  "descripcion": "Los atacantes cumplen su amenaza y la prensa revisa los archivos filtrados.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Pedir perdón y notificar a cada afectado",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -0.5
+     }
+    ]
+   },
+   {
+    "texto": "Minimizar la filtración",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.45,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -2
+      }
+     ]
+    }
+   }
+  ],
+  "familia": "cadena"
+ },
+ {
+  "id": "evt_cri_incendio",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.05,
+  "titulo": "Incendio forestal fuera de control",
+  "descripcion": "El viento empuja un incendio hacia las casas de una comuna rural y las brigadas no dan abasto.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Ingenio: cortafuegos con la maquinaria agrícola de los vecinos",
+    "ingenio": true,
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ]
+   },
+   {
+    "texto": "Arrendar aviones cisterna",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Dejar la emergencia a las brigadas existentes",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ]
+   }
+  ],
+  "familia": "externo",
+  "plazo": {
+   "semanas": 2,
+   "evento": "evt_cad_incendio_urbano",
+   "resuelven": [
+    0,
+    1
+   ]
+  }
+ },
+ {
+  "id": "evt_cad_incendio_urbano",
+  "tipo": "cadena",
+  "dia_objetivo": null,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 0.0,
+  "titulo": "El fuego llega a las casas",
+  "descripcion": "El incendio alcanza un sector poblado y decenas de familias pierden su vivienda.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#ficticio_2026",
+  "opciones": [
+   {
+    "texto": "Zona de catástrofe y viviendas de emergencia",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -3
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "texto": "Visitar la zona y pedir calma",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.35,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1.5
+      }
+     ]
+    }
+   }
+  ],
+  "familia": "cadena"
+ }
 ]

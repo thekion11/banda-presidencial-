@@ -204,7 +204,7 @@ func agenda_catalogo(categoria: String = "") -> Array[Dictionary]:
 
 
 func en_tramite() -> Array[Dictionary]:
-	## Proyectos de la agenda en trámite: {carta_id, titulo, tipo_ley, urgencia, etapa, etapa_nombre, camara, semanas_restantes, prob_aprobacion, delegada}. Solo lectura.
+	## Proyectos de la agenda en trámite: {carta_id, titulo, categoria, tipo_ley, urgencia, etapa, etapa_nombre, camara, semanas_restantes, prob_aprobacion, delegada}. Solo lectura.
 	var _m := m
 	var res: Array[Dictionary] = []
 	for p in _m.estado.agenda:
@@ -214,7 +214,8 @@ func en_tramite() -> Array[Dictionary]:
 		if p["etapa"] == "primer_tramite" or p["etapa"] == "segundo_tramite" or p["etapa"] == "comision_mixta" or p["etapa"] == "tc":
 			dias += int(_cfg()["dias_promulgacion"])
 		var voto := ETAPAS_VOTO.has(p["etapa"])
-		res.append({"carta_id": p["carta_id"], "titulo": _m._cartas_por_id[p["carta_id"]]["titulo"], "tipo_ley": p["tipo_ley"], "urgencia": p["urgencia"],
+		res.append({"carta_id": p["carta_id"], "titulo": _m._cartas_por_id[p["carta_id"]]["titulo"],
+				"categoria": String(_m._cartas_por_id[p["carta_id"]].get("categoria", "")), "tipo_ley": p["tipo_ley"], "urgencia": p["urgencia"],
 				"etapa": p["etapa"], "etapa_nombre": NOMBRES_ETAPA[p["etapa"]], "camara": _camara_de(p) if voto else "", "dia_etapa_fin": p["dia_etapa_fin"],
 				"semanas_restantes": maxi(1, ceili(float(dias) / float(_m.estado.dias_por_turno))), "delegada": p["delegada"],
 				"prob_aprobacion": prob_estimada(String(p["tipo_ley"]), urgencia(String(p["urgencia"])), String(p["etapa"]))})

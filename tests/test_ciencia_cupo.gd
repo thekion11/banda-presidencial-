@@ -70,10 +70,9 @@ func _correr() -> void:
 		_check((b as Button).custom_minimum_size.y >= 44.0, "fila táctil ≥ 44 px")
 	_check(filas == (cfg["catalogo"] as Array).size(), "una fila por tecnología")
 	g.free()
-	# Fondos ya no repite la sección.
-	PanelGestion.pestana = "fondos"
-	var gf := PanelGestion.crear(m, func(_t: String) -> void: pass, func() -> void: pass)
-	_check(gf.find_child("SeccionCiencia", true, false) == null, "Fondos ya no lleva la sección Ciencia")
+	# Hacienda (antes «Fondos») no repite la sección.
+	var gf := HojasGestion.crear("hacienda", m, func(_t: String) -> void: pass, func() -> void: pass)
+	_check(gf.find_child("SeccionCiencia", true, false) == null, "Hacienda no lleva la sección Ciencia")
 	gf.free()
 	PanelGestion.pestana = "gabinete"
 	if _fallos == 0:

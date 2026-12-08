@@ -3,7 +3,8 @@ extends RefCounted
 ## Recompensa voluntaria por ver un video (D30, docs/DECISIONES.md §CK): un pequeño empujón de aprobación nacional, con tope por semana y por periodo.
 ## El motor no sabe de anuncios: la interfaz llama a `cobrar()` solo cuando el proveedor confirma que el video se vio entero. Queda en el guardado
 ## como una entrada más, así que la partida se reproduce igual. Cifras en data/leyes.json › recompensa_video (apagada mientras `activo` sea false).
-## Estado: estado.recompensas = {ciclo, etapa, total, turno, en_turno}.
+## Estado: estado.recompensas = {ciclo, etapa, total, turno, en_turno, historico}. §DT (8-dic-2026): el video da solo aprobación y cosméticos;
+## `historico` cuenta los videos de toda la carrera y desbloquea los cosméticos de recompensa_video › cosmeticos (solo apariencia).
 
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
@@ -22,6 +23,25 @@ func _cfg() -> Dictionary:
 func activa() -> bool:
 	## ¿Está encendida la recompensa en los datos? Con `activo` en false la interfaz no la ofrece y `cobrar` la rechaza.
 	return bool(_cfg()["activo"])
+
+
+func activa_en(plataforma: String) -> bool:
+	## ¿Se ofrece en esta plataforma? Encendida en los datos y la plataforma no está en `sin_plataformas` (Windows no tiene anuncios).
+	return activa() and not (_cfg().get("sin_plataformas", []) as Array).has(plataforma)
+
+
+func historico() -> int:
+	## Videos vistos en toda la carrera (no se reinicia por periodo).
+	return int(m.estado.recompensas.get("historico", 0))
+
+
+func cosmeticos() -> Array[Dictionary]:
+	## Cosméticos de la recompensa con su estado: [{id, nombre, videos, desbloqueado}]. Solo apariencia: la simulación no los lee.
+	var res: Array[Dictionary] = []
+	var h := historico()
+	for c in _cfg().get("cosmeticos", []):
+		res.append({"id": String(c["id"]), "nombre": String(c["nombre"]), "videos": int(c["videos"]), "desbloqueado": h >= int(c["videos"])})
+	return res
 
 
 func usadas_periodo() -> int:
@@ -72,8 +92,9 @@ func cobrar() -> Dictionary:
 		return v
 	var e := m.estado
 	var antes := e.ind("aprobacion")
-	e.recompensas = {"ciclo": e.ciclo, "etapa": e.etapa, "total": usadas_periodo() + 1, "turno": e.turno_actual, "en_turno": usadas_semana() + 1}
+	e.recompensas = {"ciclo": e.ciclo, "etapa": e.etapa, "total": usadas_periodo() + 1, "turno": e.turno_actual, "en_turno": usadas_semana() + 1, "historico": historico() + 1}
 	e.registrar_entrada("recompensa", {})
 	m.fx.delta_aprobacion(float(_cfg()["delta_aprobacion"]), "")  # lo anunciado, sin rendimientos decrecientes; respeta el máximo y el piso de cada región
 	e.registrar_accion("recompensa_video", {"total": int(e.recompensas["total"])})
-	return {"ok": true, "delta": e.ind("aprobacion") - antes}
+	var nuevos: Array = cosmeticos().filter(func(c: Dictionary) -> bool: return int(c["videos"]) == historico()).map(func(c: Dictionary) -> String: return String(c["id"]))
+	return {"ok": true, "delta": e.ind("aprobacion") - antes, "cosmeticos_nuevos": nuevos}

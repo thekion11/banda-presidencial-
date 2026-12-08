@@ -1,7 +1,7 @@
 class_name PanelMundo
 extends RefCounted
 ## El mundo (docs/DECISIONES.md §CX): los 193 Estados Miembros de la ONU por continente, con la relación de cada uno con Chile, y las visitas
-## de Estado como misiones con objetivo. Vive en el panel «Nación» (vista «Mundo»). Solo presentación: todo lo decide MotorMundo.
+## de Estado como misiones con objetivo. Vive en el panel «Nación» (vista «Mundo») y en la hoja «Mundo» de Gestión (HojasGestion). Solo presentación: todo lo decide MotorMundo.
 
 const CONTINENTES := ["América", "Europa", "Asia", "África", "Oceanía"]
 const MODOS := [["paises", "Países"], ["organismos", "Organismos"], ["consejo", "Consejo ONU"], ["acuerdos", "Acuerdos"]]

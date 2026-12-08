@@ -21,7 +21,7 @@ const PASOS_GOBIERNO := [
 	["Agenda legislativa", "En Congreso presentas proyectos de ley con urgencia simple, suma o discusión inmediata, y sigues los que van en trámite."],
 	["Ahorro", "Lo que no gastes se guarda para la semana siguiente, hasta {tope}. El número junto al rayo es lo que tienes hoy."],
 	["Transporte", "El botón del tren, arriba a la izquierda del mapa, abre el transporte de Santiago: líneas de Metro y trenes, tus obras en curso y las que propones."],
-	["El mundo", "En Mapa, la vista «Mundo»: visitas de Estado, ingreso a organismos y candidatura al Consejo de Seguridad."],
+	["El mundo", "En Mapa, la vista «Mundo», o en Gabinete › Mundo: visitas de Estado, ingreso a organismos y candidatura al Consejo de Seguridad."],
 	["Instituciones", "Al final de Congreso: abre una institución del Estado para ver qué hace y proponer reformas, que se votan con su quórum."],
 ]
 
