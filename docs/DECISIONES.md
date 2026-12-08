@@ -932,6 +932,13 @@ Respuesta del dueño (7-dic-2026), cita literal: «3 si pero primero hagamos un 
 - Solo lectura: `sim/` no cambia. Los escaños de las listas rivales se rearman en la interfaz con `EleccionParlamentaria.dhondt` y la misma `congreso_electo › reparto_rivales`; en la primera elección, la mitad del Senado que no se votó se reparte entre tu partido (los `heredado`) y las rivales según su peso. Nombres de listas rivales y su reparto: ilustrativos (rotulado).
 - Sin cambio de resultados ni de huellas. Prueba nueva `tests/test_congreso_pantalla.gd`; la pantalla entra al recorrido de interfaz (`tests/recorrido_ui.gd`, con `tests/prueba_congreso.gd`) para táctil, zonas seguras y fichas largas.
 
+## EM3. Finales y logros coleccionables entre partidas (mejora 3 del estudio de mercado, 8-dic-2026)
+**Cita del dueño (8-dic-2026):** «si lanza las mejoras de estudio de mercado» (mejora 3 de `docs/ESTUDIO_MERCADO.md` §5: «Logros (Play Games) y finales con nombre que se coleccionan entre partidas»).
+- No se duplica el sistema de logros (P07-02, `sim/motor_logros.gd`) ni los epílogos (`data/leyes.json › finales`): se reutilizan sus ids y textos.
+- `game/componentes/coleccion.gd`: `user://coleccion.json` con los finales y logros alcanzados alguna vez (fecha de la primera vez), aparte del guardado de la partida (no cambia la huella ni el formato de guardado). Se registra al ver la pantalla de fin; las partidas «con trucos» no suman. `Coleccion.al_desbloquear` es el gancho para conectar más adelante Google Play Games o Steam con los mismos ids (no se integra ningún SDK ahora).
+- `game/componentes/galeria_finales.gd`: botón «Colección» en el menú, junto a «Partida rápida» (sin agregar una fila: el menú no se alarga); lo alcanzado primero, lo demás como «???» (finales) o en gris (logros), con contador «1 de 12».
+- `game/pantallas/pantalla_fin.gd`: aviso «Nuevo en tu colección: …».
+- Prueba: `tests/test_coleccion.gd`. Sin cambios en `sim/` ni en `data/`.
 ## EM4. Panel «¿Por qué pasó esto?» al tocar un indicador (mejora 4 del estudio de mercado, 8-dic-2026)
 **Cita del dueño (8-dic-2026):** «si lanza las mejoras de estudio de mercado» (mejora 4 de `docs/ESTUDIO_MERCADO.md` §5: «Panel "por qué pasó esto" que explique causas de cada cambio de aprobación/economía»).
 - Tocar Aprobación, Capital, Cohesión o Fiscal en la cabecera abre `game/componentes/panel_por_que.gd`: cambio de la semana (desde el cierre anterior) y todas sus causas con su cifra, de mayor a menor, más «otras causas» con lo que ninguna causa anotada explica (la suma cuadra). En Fiscal incluye la explicación de credibilidad fiscal (ítem 172, antes un aviso). En oposición el chip «Rival» no abre el panel.
