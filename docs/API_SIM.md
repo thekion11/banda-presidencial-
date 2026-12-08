@@ -54,7 +54,7 @@
 - `vigentes(base: Array) -> Array` — Catálogo real sin las cerradas ni las vendidas del todo (las vendidas en parte quedan como «parcial» con su parte) más las creadas.
 - `flujo_perdido_anual(base: Array) -> float` — Resultado base anual de las empresas reales vendidas o cerradas que ya no llega a la caja (en la caja de partida sí estaba).
 - `n_creadas() -> int` — Empresas creadas en la partida (también las ya vendidas o cerradas).
-- `limite_creadas() -> int` — Empresas que se pueden crear en la carrera (§DQ): creadas_por_gobierno por cada gobierno, el actual y los cerrados (acumulable).
+- `limite_creadas() -> int` — Empresas que se pueden crear en la carrera (§DU): creadas_por_gobierno por cada gobierno, el actual y los cerrados (acumulable).
 - `costo_crear(modelo: String) -> float` — Caja fiscal que cuesta crear una empresa con ese modelo (el socio privado de la mixta pone parte); sube con cada empresa ya creada.
 - `venta(e: Dictionary, b: String) -> float` — Ingreso único por privatizar («parcial» o «total») la parte que hoy tiene el Estado: múltiplo × resultado de hoy, con piso.
 - `indemnizacion(e: Dictionary) -> float` — Costo fiscal de cerrar la empresa (indemnizaciones por su dotación).
@@ -337,7 +337,7 @@
 - `resultado_anual(e: Dictionary) -> float` — Resultado anual de la empresa hoy, en puntos fiscales: base × factor del precio + |base| × (multiplicador de gestión − 1 + modelo).
 - `desvio_semanal() -> float` — Suma de (resultado de hoy − base) / semanas del año de las reales, más el resultado completo de las creadas, menos el flujo
 - `rendimiento() -> float` — Bono sobre la parte positiva del aporte de gestión: tecnologías (bono.recurrente.rendimiento_empresas) más habilidades, con tope_rendimiento.
-- `curva(x: float) -> float` — Rendimientos decrecientes sin techo (§DQ), al año: lineal hasta `lineal_hasta` y luego lineal_hasta + escala × ln(1 + exceso / escala);
+- `curva(x: float) -> float` — Rendimientos decrecientes sin techo (§DU), al año: lineal hasta `lineal_hasta` y luego lineal_hasta + escala × ln(1 + exceso / escala);
 - `aporte_anual() -> Dictionary` — Lo que las empresas agregan a la caja al año a este ritmo: {precio (acotado), gestion_bruta, gestion (con rendimiento y curva), total}.
 - `resumen() -> Dictionary` — Solo salida: {total_base, total_hoy, utilidad, deficit, n} del conjunto, en puntos fiscales al año.
 - `amanecer() -> void` — En gobierno, cada `cada_semanas` semanas suma a la caja el aporte de esas semanas (precio acotado, gestión con la curva).
@@ -591,6 +591,9 @@
 ## `MotorRecompensa` (`sim/motor_recompensa.gd`)
 
 - `activa() -> bool` — ¿Está encendida la recompensa en los datos? Con `activo` en false la interfaz no la ofrece y `cobrar` la rechaza.
+- `activa_en(plataforma: String) -> bool` — ¿Se ofrece en esta plataforma? Encendida en los datos y la plataforma no está en `sin_plataformas` (Windows no tiene anuncios).
+- `historico() -> int` — Videos vistos en toda la carrera (no se reinicia por periodo).
+- `cosmeticos() -> Array[Dictionary]` — Cosméticos de la recompensa con su estado: [{id, nombre, videos, desbloqueado}]. Solo apariencia: la simulación no los lee.
 - `usadas_periodo() -> int` — Recompensas cobradas en el periodo actual (campaña o gobierno de este ciclo).
 - `usadas_semana() -> int` — Recompensas cobradas en la semana en curso.
 - `tope_periodo() -> int` — Tope de recompensas del periodo actual (0 si la etapa no las admite).
@@ -644,7 +647,7 @@
 - `verificar_inicio(id: String) -> Dictionary` — ¿Se puede iniciar este programa ahora? {ok} o {ok:false, razon}.
 - `iniciar(id: String) -> Dictionary` — Inicia un programa de investigación. {ok} o {ok:false, razon} sin cambiar nada.
 - `cancelar(id: String) -> Dictionary` — Cancela un programa en curso: lo gastado no se devuelve. {ok} o {ok:false, razon}.
-- `recurrente(clave: String) -> float` — Suma de bono.recurrente[clave] de las tecnologías completadas (§DQ: fiscal_semanal, rendimiento_empresas). Siguen en otros gobiernos.
+- `recurrente(clave: String) -> float` — Suma de bono.recurrente[clave] de las tecnologías completadas (§DU: fiscal_semanal, rendimiento_empresas). Siguen en otros gobiernos.
 - `amanecer() -> void` — Paso semanal en gobierno: suma el aporte recurrente a la caja, cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo tec.
 - `cartas_permanentes() -> Array` — Ids de las cartas permanentes (una por tecnología completada, en orden de completado).

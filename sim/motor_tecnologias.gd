@@ -125,7 +125,7 @@ func _cancelar(id: String) -> void:
 
 
 func recurrente(clave: String) -> float:
-	## Suma de bono.recurrente[clave] de las tecnologías completadas (§DQ: fiscal_semanal, rendimiento_empresas). Siguen en otros gobiernos.
+	## Suma de bono.recurrente[clave] de las tecnologías completadas (§DU: fiscal_semanal, rendimiento_empresas). Siguen en otros gobiernos.
 	var suma := 0.0
 	for id in completas():
 		suma += float(definicion(String(id)).get("bono", {}).get("recurrente", {}).get(clave, 0.0))

@@ -58,7 +58,7 @@ func _init() -> void:
 	var n := 0
 	var costos: Array = []
 	var ganancias: Array = []
-	for _i in range(5):  # §DQ: sin tope duro de expansiones; cada una cuesta más y suma menos capacidad
+	for _i in range(5):  # §DU: sin tope duro de expansiones; cada una cuesta más y suma menos capacidad
 		var c0 := me.costo("expandir", "polla")
 		var cap0 := float(me.estado_de("polla")["cap"])
 		var f1 := m.estado.ind("fiscal")

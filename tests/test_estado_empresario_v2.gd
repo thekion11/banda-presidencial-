@@ -1,5 +1,5 @@
 extends SceneTree
-## Estado empresario v2 (dueño, 8-dic-2026; docs/DECISIONES.md §DQ): sin tope duro del aporte de las empresas (curva lineal y luego
+## Estado empresario v2 (dueño, 8-dic-2026; docs/DECISIONES.md §DU): sin tope duro del aporte de las empresas (curva lineal y luego
 ## logarítmica, continua, creciente y cada vez más lenta), desvío por precio acotado, empresas creables acumulables por gobierno con costo
 ## creciente, sectores nuevos, tecnologías con aporte recurrente (caja semanal y rendimiento de empresas), nodos de Hacienda que no se
 ## apilan de forma rota, y las empresas creadas siguen al pasar de gobierno en la carrera. Replay idéntico.

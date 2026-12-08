@@ -99,7 +99,7 @@ func n_creadas() -> int:
 
 
 func limite_creadas() -> int:
-	## Empresas que se pueden crear en la carrera (§DQ): creadas_por_gobierno por cada gobierno, el actual y los cerrados (acumulable).
+	## Empresas que se pueden crear en la carrera (§DU): creadas_por_gobierno por cada gobierno, el actual y los cerrados (acumulable).
 	var gob := 1
 	for entrada in m.estado.carrera:
 		gob += 1 if String(entrada.get("resultado", "")) in ["fin_mandato", "crisis"] else 0

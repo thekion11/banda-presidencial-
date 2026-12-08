@@ -5,7 +5,7 @@ extends SceneTree
 ## Escenarios: base (bot normal), imp_min (impuestos a -nivel_max, sin empresas), empresario (Estado empresario máximo + ciencia +
 ## modernización + impuestos a -nivel_max) y empresario_imp0 (lo mismo sin bajar impuestos, para aislar el efecto).
 ## Uso: godot --headless --path . -s tests/informe_superavit.gd -- 10 [completo|pasivo|austero] [gobiernos]   → tabla por escenario y gobierno
-## y líneas «SEMILLA». Con gobiernos > 1 (Estado empresario v2, §DQ) la carrera sigue: oposición, campaña y elección; las empresas, sus
+## y líneas «SEMILLA». Con gobiernos > 1 (Estado empresario v2, §DU) la carrera sigue: oposición, campaña y elección; las empresas, sus
 ## capacidades, las tecnologías y las habilidades siguen; la caja vuelve a la de partida en cada campaña. En los escenarios con empresas
 ## el bot compra los nodos de Hacienda del árbol de habilidades.
 

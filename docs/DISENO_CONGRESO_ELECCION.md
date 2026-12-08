@@ -80,7 +80,7 @@ La elección parlamentaria se calcula **una vez** por elección (16 regiones × 
 | Etapa | Contenido | Estado |
 |---|---|---|
 | 1 | Elección parlamentaria conjunta: D'Hondt por región con el voto regional de la 1ª vuelta; diputados (155) y mitad del Senado que toca; los escaños propios del gobierno salen de ahí y reemplazan los fijos de la afiliación (`sim/eleccion_parlamentaria.gd`, `leyes.json › congreso_electo`) | **HECHO (7-dic-2026)** |
-| 2 | Mostrar el resultado parlamentario en la pantalla de la elección (hemiciclo por región, escaños ganados) | Pendiente |
+| 2 | Mostrar el resultado parlamentario en la pantalla de la elección (hemiciclo por región, escaños ganados) | **HECHO (7-dic-2026)**, `game/pantallas/pantalla_congreso_electo.gd`, DECISIONES §DR |
 | 3 | Etapa previa de 8 semanas antes de la campaña (desde el 27-jul-2025): inscripción de candidaturas hasta el 18-ago-2025, cuota de género 40/60; guardado versión 12 con migración | Pendiente |
 | 4 | Pactos electorales con partidos ficticios de `coalicion.json` (lista común: suman votos para el D'Hondt y reparten escaños dentro del pacto) | Pendiente |
 | 5 | Partido estructurado: directiva, militancia, candidatos por región con figura, financiamiento ilustrativo (aporte por voto) | Pendiente |

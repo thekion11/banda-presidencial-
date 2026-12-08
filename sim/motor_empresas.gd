@@ -4,7 +4,7 @@ extends RefCounted
 ## base de cada una ya está dentro de la caja fiscal de partida, así que aquí solo se suma su desvío: las ligadas a un precio
 ## (Codelco y ENAMI al cobre, ENAP al petróleo con margen invertido) ganan o pierden según el precio frente a su media y su elasticidad.
 ## Cada `cada_semanas` semanas de gobierno el desvío acumulado entra a `fiscal`: el desvío por precio acotado a ± tope_precio_periodo y el
-## aporte de gestión con rendimientos decrecientes sin tope duro (curva log, Estado empresario v2, §DQ). La economía ya no mueve la caja
+## aporte de gestión con rendimientos decrecientes sin tope duro (curva log, Estado empresario v2, §DU). La economía ya no mueve la caja
 ## con el cobre, para no contarlo dos veces. Cifras en data/leyes.json › empresas_estado.
 ## Acciones por empresa de control total (V3-06..V3-08): retiro de utilidades, potenciar (aporte de capital), modernizar (obra con
 ## plazo), expandir, tarifa del servicio, dotación (recortar puede traer huelga) y gerente (técnico u operador político, que puede
@@ -97,7 +97,7 @@ func rendimiento() -> float:
 
 
 func curva(x: float) -> float:
-	## Rendimientos decrecientes sin techo (§DQ), al año: lineal hasta `lineal_hasta` y luego lineal_hasta + escala × ln(1 + exceso / escala);
+	## Rendimientos decrecientes sin techo (§DU), al año: lineal hasta `lineal_hasta` y luego lineal_hasta + escala × ln(1 + exceso / escala);
 	## las pérdidas entran enteras.
 	var c: Dictionary = _cfg().get("curva", {})
 	var esc := float(c.get("escala_anual", 0.0))
@@ -326,7 +326,7 @@ func _cap(v: float) -> float:
 
 
 func _crecer(cap: float, g: float) -> float:
-	## Suma capacidad sin techo (§DQ): la ganancia se divide por (1 + capacidad actual / escala_capacidad), cada vez más lenta.
+	## Suma capacidad sin techo (§DU): la ganancia se divide por (1 + capacidad actual / escala_capacidad), cada vez más lenta.
 	return _cap(cap + g / (1.0 + maxf(cap, 0.0) / float(_acc()["escala_capacidad"])))
 
 
