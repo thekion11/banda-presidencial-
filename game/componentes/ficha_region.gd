@@ -68,6 +68,9 @@ func _ready() -> void:
 	var alc := AlcaldiasTexto.linea(motor, region_id)
 	if alc != "":
 		col.add_child(Tema.etiqueta(alc, 12, Tema.TEXTO_SUAVE))
+	var gob := AlcaldiasTexto.gobernador(motor, region_id)  # mejora #137
+	if gob != "":
+		col.add_child(Tema.etiqueta(gob, 12, Tema.TEXTO_SUAVE))
 	var nombres := AlcaldiasTexto.alcaldes(region_id)  # lista de bots #8: alcaldes ilustrativos (fix/rapidas-2)
 	if nombres != "":
 		col.add_child(Tema.etiqueta(nombres, 12, Tema.TEXTO_SUAVE))
