@@ -158,6 +158,7 @@ godot --headless --path . -s tests/test_tutorial_progresivo.gd   # entrada gradu
 godot --headless --path . -s tests/test_remocion.gd              # §EG: rechazo parcial del TC, remoción de ministros, jefes ADP y autónomos, replay, hoja a 390 px
 godot --headless --path . -s tests/test_pactos.gd                # pactos electorales de la etapa previa (§EA): tope, afinidad, D'Hondt dentro de la lista, replay
 godot --headless --path . -s tests/test_partido_estructura.gd    # partido estructurado (§EB): directiva, cabezas de lista, militancia, aporte por voto, replay
+godot --headless --path . -s tests/test_desarrollo_partido.gd     # §EP: pantalla «Arma tu partido» antes del juego, internos solo gobernando, tutorial ordenado
 godot --headless --path . -s tests/test_zonas_seguras.gd        # muesca y barra de gestos de 0, 24 y 48 px: nada queda tapado
 godot --headless --path . -s tests/test_fichas_largas.gd        # ficha de cada carta y pantalla de cada evento con letra ×1,15 y ×1,5
 godot --headless --path . -s tests/test_veracidad.gd           # la pantalla dice lo mismo que el motor (movimientos, semana, chips, riesgo, puntaje) y sin punto decimal

@@ -1,28 +1,34 @@
 class_name Tutorial
 extends Control
-## Tutorial de la primera partida: 6 pasos sobre mano, movimientos, delegación, gabinete, campaña y turno. Saltable.
-## Y una ayuda breve el primer día de gobierno (delegar, agenda legislativa, ahorro, transporte, mundo e instituciones).
+## Tutorial de la primera partida: 8 pasos en el orden del juego (partido, promesas, movimientos, campaña, planes nacionales,
+## crisis rápidas, cierre de semana y lo que se abre al ganar). Saltable. Y una ayuda el primer día de gobierno (promesas,
+## delegación, internos, agenda, ahorro, crisis y caja, mundo y transporte).
 ## Solo se guarda una preferencia local (user://preferencias.json) para no repetirlos; Ajustes › «Repetir tutorial» la borra.
 
 static var ruta: String = "user://preferencias.json"
 
 const CLAVES := ["tutorial_visto", "ayuda_gobierno"]
 
+## Orden (dueño, 8-dic-2026, §EP: «el tutorial debe de actualizarse y explicarle al jugador lo que debe hacer»): lo que el jugador hace,
+## en el orden en que lo hace, desde la etapa previa hasta asumir. Cada paso resalta su botón (objetivos de PantallaDia).
 const PASOS := [
-	["Tu mano", "Cada carta es una acción de gobierno. Toca una para verla; deslízala hacia arriba para jugarla. Al jugarla entra otra."],
-	["Movimientos", "Cada carta cuesta de 1 a 3. Tienes {pa} por semana (más bonos) y lo que no gastes se guarda, hasta {tope}."],
-	["Delegación", "Hasta {deleg} cartas por semana: suéltalas sobre el ícono izquierdo. No gastan movimientos, pero pueden fallar. Se activa al ganar la elección."],
-	["Gabinete", "Tu gabinete de {gab} ministerios se puede rellenar solo. Ahí cambias también asesores, coalición y movimientos internos."],
-	["Tu campaña", "En Mapa, la vista «Campaña»: arma el spot de la franja con apertura, mensaje y cierre, y sal a terreno con tu presupuesto."],
-	["Cerrar la semana", "Cuando termines tus jugadas, cierra la semana con el botón del centro. En la {sem}.ª se vota: hacen falta unos {umbral} %. Vigila la caja fiscal: bajo {fiscal_critico} resta aprobación."],
+	["1. Tu partido", "Ya elegiste directiva y listas. En Congreso › Tu partido ajustas candidaturas, pactos y cabezas de lista hasta el 18 de agosto."],
+	["2. Tus promesas", "Cada carta que juegas antes de la elección queda como promesa: al gobernar debes cumplirla. Elige las que puedas cumplir."],
+	["3. Movimientos", "Cada carta cuesta de 1 a 3. Tienes {pa} por semana (más bonos) y lo que no gastes se guarda, hasta {tope}."],
+	["4. Tu campaña", "En Mapa › Campaña arma el spot de la franja (apertura, mensaje y cierre) y sal a terreno por región con tu presupuesto."],
+	["5. Planes nacionales", "En el mazo hay cartas de los planes nacionales (movilidad, ferrocarriles, energía, clima y ciudad): obras grandes con beneficio diferido."],
+	["6. Crisis rápidas", "Algunos eventos traen cuenta regresiva: si respondes la misma semana ganas +{rap_ap} de aprobación y +{rap_cap} de capital; la respuesta ingeniosa suma más."],
+	["7. Cerrar la semana", "Termina tus jugadas con el botón del centro. En la {sem}.ª semana de campaña se vota: hacen falta unos {umbral} %."],
+	["8. Al ganar", "Nombras tu gabinete y se abren la delegación (hasta {deleg} cartas por semana) y los movimientos internos de Gabinete › Internos."],
 ]
 const PASOS_GOBIERNO := [
-	["Ya gobiernas", "Ahora puedes delegar: suelta una carta sobre el ícono izquierdo y un ministro la ejecuta sin gastar movimientos (puede fallar)."],
+	["Ya gobiernas", "Cumple tus promesas: están en Congreso y en tu mano. Lo que no cumplas pesa en tu legado."],
+	["Delegación", "Suelta una carta sobre el ícono izquierdo y un ministro la ejecuta sin gastar movimientos (puede fallar). Hasta {deleg} por semana."],
+	["Internos", "En Gabinete › Internos tienes movimientos propios: buscar metas, acelerar obras, reducir errores y empujar una promesa canjeando una carta."],
 	["Agenda legislativa", "En Congreso presentas proyectos de ley con urgencia simple, suma o discusión inmediata, y sigues los que van en trámite."],
 	["Ahorro", "Lo que no gastes se guarda para la semana siguiente, hasta {tope}. El número junto al rayo es lo que tienes hoy."],
-	["Transporte", "El botón del tren, arriba a la izquierda del mapa, abre el transporte de Santiago: líneas de Metro y trenes, tus obras en curso y las que propones."],
-	["El mundo", "En Mapa, la vista «Mundo», o en Gabinete › Mundo: visitas de Estado, ingreso a organismos y candidatura al Consejo de Seguridad."],
-	["Instituciones", "Al final de Congreso: abre una institución del Estado para ver qué hace y proponer reformas, que se votan con su quórum."],
+	["Crisis y caja", "Responde las crisis con cuenta regresiva la misma semana para el bono. Vigila la caja fiscal: bajo {fiscal_critico} resta aprobación."],
+	["El mundo y el transporte", "En Mapa: la vista «Mundo» (visitas de Estado y organismos) y el botón del tren (Metro, trenes y tus obras)."],
 ]
 
 signal cerrado
@@ -135,9 +141,9 @@ func _mostrar() -> void:
 	var p: Array = pasos[_paso]
 	_contador.text = "PASO %d DE %d" % [_paso + 1, pasos.size()]
 	_titulo.text = String(p[0])
-	_texto.text = String(p[1]).format({"pa": int(leyes.get("mano", {}).get("pa_por_turno", 5)), "deleg": int(leyes.get("delegacion", {}).get("max_por_turno", 2)), "gab": int(leyes.get("gabinete", {}).get("tamano", 8)), "tope": int(leyes.get("mano", {}).get("tope_ahorro", 10)), "sem": int(leyes.get("hemiciclo", {}).get("semanas_campana", 8)), "umbral": int(leyes.get("hemiciclo", {}).get("umbral_victoria_presidencial", 52)), "fiscal_critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30))})
+	_texto.text = String(p[1]).format({"pa": int(leyes.get("mano", {}).get("pa_por_turno", 5)), "deleg": int(leyes.get("delegacion", {}).get("max_por_turno", 2)), "gab": int(leyes.get("gabinete", {}).get("tamano", 8)), "tope": int(leyes.get("mano", {}).get("tope_ahorro", 10)), "sem": int(leyes.get("hemiciclo", {}).get("semanas_campana", 8)), "umbral": int(leyes.get("hemiciclo", {}).get("umbral_victoria_presidencial", 52)), "fiscal_critico": int(leyes.get("dinamica", {}).get("fiscal_critico", 30)), "rap_ap": Tema.dec(_bono_rapidez(leyes, "aprobacion")), "rap_cap": Tema.dec(_bono_rapidez(leyes, "capital"))})
 	_siguiente.text = "Siguiente" if _paso < pasos.size() - 1 else "Entendido"
-	if _paso < objetivos.size() and objetivos[_paso] is Control and is_instance_valid(objetivos[_paso]):
+	if _paso < objetivos.size() and is_instance_valid(objetivos[_paso]) and objetivos[_paso] is Control:
 		var r: Rect2 = (objetivos[_paso] as Control).get_global_rect().grow(6.0)
 		if Movimiento.activo() and _marco.visible and _marco.size.x > 0.0:  # el foco viaja al siguiente elemento
 			var tw := _marco.create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -149,6 +155,14 @@ func _mostrar() -> void:
 		_marco.visible = true
 	else:
 		_marco.visible = false
+
+
+static func _bono_rapidez(leyes: Dictionary, ind: String) -> float:
+	## Bono por responder rápido una crisis (leyes.json › crisis_rapidas › bono_rapidez), para el texto del paso 6.
+	for e in leyes.get("crisis_rapidas", {}).get("bono_rapidez", []):
+		if String(e["ind"]) == ind:
+			return float(e["delta"])
+	return 0.0
 
 
 func _avanzar() -> void:

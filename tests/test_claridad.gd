@@ -108,7 +108,7 @@ func _correr() -> void:
 	_check(tuts.size() == 1 and tuts[0]._velo != null and tuts[0]._marco.visible, "P9: el tutorial muestra el foco sobre el elemento")
 	if not tuts.is_empty():
 		var hueco: Rect2 = tuts[0]._marco.get_global_rect()
-		_check(hueco.intersects(dia._mano.get_global_rect()), "P9: el primer paso enfoca la mano")
+		_check(hueco.intersects(Barras.boton_nav(dia._nav, "congreso").get_global_rect()), "P9: el primer paso (tu partido, §EP) enfoca el botón Congreso")
 		tuts[0]._cerrar()
 	await _esperar(1.0)  # la mano termina de repartirse
 	# Región de nombre largo: la columna de tarjetas sobre el mapa no se sale de la pantalla (hallazgo de «Búsqueda infinita de fallas»).
