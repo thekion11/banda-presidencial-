@@ -42,6 +42,11 @@ func construir() -> void:
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "nombramientos")
 		if pestana == "nombramientos":
 			pestana = "gabinete"
+	var ocultas: Array = tabs.filter(func(t: Array) -> bool: return not Desbloqueos.visible(motor, t[0]))  # §DV: entrada gradual
+	if ocultas.size() < tabs.size():
+		tabs = tabs.filter(func(t: Array) -> bool: return not ocultas.has(t))
+		if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):
+			pestana = String(tabs[0][0])
 	fila.columns = mini(tabs.size(), 3)
 	for t in tabs:
 		var b := Tema.boton(t[1], Tema.ORO if pestana == t[0] else Tema.PANEL, Tema.TINTA if pestana == t[0] else Tema.TEXTO, 12, 44)
@@ -99,6 +104,7 @@ func _gabinete() -> Control:
 	col.add_theme_constant_override("separation", 8)
 	var emp := Tema.boton_secundario("Empresas del Estado  ›", Tema.CREMA, 44)  # V3-05: pantalla propia de solo lectura
 	emp.name = "BotonEmpresasEstado"
+	emp.visible = Desbloqueos.visible(motor, "empresas")
 	emp.pressed.connect(func() -> void: PantallaEmpresas.abrir(self, motor))
 	col.add_child(emp)
 	var sel := PanelGabinete.crear(motor, "Confirmar gabinete", func() -> void:
