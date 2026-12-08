@@ -3,6 +3,8 @@ extends RefCounted
 ## Sonido, vibración y textos flotantes. Respeta Ajustes; si faltan los audios o no hay dispositivo de audio, no hace nada.
 
 static var _jugadores: Dictionary = {}  # nombre -> AudioStreamPlayer
+static var _ultimo: Dictionary = {}  # nombre -> ms del último disparo (evita el mismo sonido doble encadenado)
+const ANTIRREBOTE_MS := 120  # dos disparos del mismo sonido más juntos que esto suenan como uno solo
 const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error", "pluma", "mazo"]  # pluma y mazo: ítems 206 y 207
 
 
@@ -22,6 +24,10 @@ static func iniciar(raiz: Node) -> void:
 
 static func sonar(nombre: String) -> void:
 	if Ajustes.sonido and _jugadores.has(nombre) and is_instance_valid(_jugadores[nombre]):
+		var ahora := Time.get_ticks_msec()
+		if ahora - int(_ultimo.get(nombre, -ANTIRREBOTE_MS)) < ANTIRREBOTE_MS:
+			return  # p. ej. el noticiero y el primer evento que llega justo detrás
+		_ultimo[nombre] = ahora
 		var p := _jugadores[nombre] as AudioStreamPlayer
 		if nombre == "toque":  # ítem 209: tono ±5 % para que el toque repetido no canse (solo presentación, fuera de la simulación)
 			p.pitch_scale = randf_range(0.95, 1.05)

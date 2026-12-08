@@ -3,8 +3,8 @@ extends RefCounted
 ## Preferencias del jugador (sonido, vibración, animaciones). Se guardan en user://ajustes.json; todo es opcional y el juego funciona igual sin el archivo.
 
 const RUTA := "user://ajustes.json"
-const ESCALAS: Array[float] = [1.0, 1.15, 1.3]  # factor de la letra por tamaño (normal, grande, muy grande)
-const NOMBRES_TAMANO: Array[String] = ["Normal", "Grande", "Muy grande"]
+const ESCALAS: Array[float] = [1.0, 1.15, 1.3, 1.5]  # factor de la letra por tamaño (normal, grande, muy grande, máxima ×1,5)
+const NOMBRES_TAMANO: Array[String] = ["Normal", "Grande", "Muy grande", "Máxima"]
 const FPS_AHORRO := 30  # tope de cuadros por segundo con ahorro de batería (en reposo Godot además no repinta: modo bajo consumo)
 static var sonido: bool = true
 static var vibracion: bool = true
@@ -22,12 +22,14 @@ static var avisos_largos: bool = false  # los avisos breves (Toast) duran el dob
 static var rapidas: bool = false  # animaciones rápidas: el telón y el noticiero entre semanas corren al doble de velocidad (dueño, 8-dic-2026: «solo las de animaciones rapidas»)
 static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de cámara, destellos ni partículas
 static var mostrar_todo: bool = false  # tutorial progresivo apagado: todas las pestañas desde la semana 1 (§DV)
+static var modo_simple: bool = false  # oculta para siempre Mundo, Empresas, Ciencia, Fondos e Instituciones (§EG, solo presentación)
 static var metricas: bool = false  # métricas anónimas de prueba (§DY): APAGADAS salvo que el jugador las active
 static var escala_prueba: float = 0.0  # solo pruebas: fuerza la escala de la letra (1,3 o 1,5, como la letra grande de Android)
 
 
 static func escala_texto() -> float:
-	## Factor de la letra en las etiquetas con ajuste de línea: «Grande» la sube un 15 % y «Muy grande» un 30 %.
+	## Factor de la letra en las etiquetas con ajuste de línea: «Grande» +15 %, «Muy grande» +30 % y «Máxima» +50 %
+	## (la misma escala ×1,5 con la que ya se prueban todas las pantallas: tests/fuzz_ui_total.gd, test_fichas_largas.gd).
 	if escala_prueba > 0.0:
 		return escala_prueba
 	return ESCALAS[clampi(tamano_letra, 0, ESCALAS.size() - 1)]
@@ -57,6 +59,7 @@ static func cargar() -> void:
 		avisos_largos = bool(d.get("avisos_largos", false))
 		rapidas = bool(d.get("rapidas", false))
 		mostrar_todo = bool(d.get("mostrar_todo", false))
+		modo_simple = bool(d.get("modo_simple", false))
 		metricas = bool(d.get("metricas", false))
 	aplicar_ahorro()
 	if dislexia:
@@ -74,7 +77,7 @@ static func aplicar_ahorro() -> void:
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "metricas": metricas,
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "modo_simple": modo_simple, "metricas": metricas,
 			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura}))
 
 
@@ -89,6 +92,7 @@ static func leer(clave: String) -> bool:
 		"avisos_largos": return avisos_largos
 		"rapidas": return rapidas
 		"mostrar_todo": return mostrar_todo
+		"modo_simple": return modo_simple
 		"metricas": return metricas
 		"dislexia": return dislexia
 		"ahorro": return ahorro
@@ -108,6 +112,7 @@ static func poner(clave: String, valor: bool) -> void:
 		"avisos_largos": avisos_largos = valor
 		"rapidas": rapidas = valor
 		"mostrar_todo": mostrar_todo = valor
+		"modo_simple": modo_simple = valor
 		"metricas": metricas = valor
 		"dislexia":
 			dislexia = valor

@@ -46,10 +46,12 @@ static func agregar(filas: VBoxContainer, al_borrar: Callable = Callable()) -> v
 			armado[0] = true
 			borrar.text = "Toca otra vez para borrar la partida (no se puede deshacer)"
 			var t := borrar.get_tree().create_timer(5.0)
+			var ref: WeakRef = weakref(borrar)  # el temporizador sobrevive al botón: capturarlo directo da «Lambda capture was freed» al cerrar los ajustes antes de 5 s
 			t.timeout.connect(func() -> void:
-				if is_instance_valid(borrar):
+				var b: Button = ref.get_ref()
+				if b != null:
 					armado[0] = false
-					borrar.text = "Borrar la partida guardada")
+					b.text = "Borrar la partida guardada")
 			return
 		var n := AjustesEscritorio.borrar_partida()
 		armado[0] = false

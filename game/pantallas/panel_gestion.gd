@@ -4,7 +4,7 @@ extends VBoxContainer
 ## Arriba, la fila de HojasGestion abre Hacienda (antes la pestaña «Fondos»), Mundo y Partido en menús propios.
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
-const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"]]
+const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"], ["remocion", "Remover"]]
 static var pestana: String = "gabinete"
 
 var motor: MotorTurno
@@ -32,8 +32,8 @@ func construir() -> void:
 		tabs = [["coalicion", "Coalición"]]
 		pestana = "coalicion"
 	elif motor.estado.etapa != "gobierno":  # la investigación y los nombramientos solo existen gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "ciencia" and t[0] != "nombramientos")
-		if pestana == "ciencia" or pestana == "nombramientos":
+		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "ciencia" and t[0] != "nombramientos" and t[0] != "remocion")
+		if pestana == "ciencia" or pestana == "nombramientos" or pestana == "remocion":
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("tecnologias"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
@@ -41,6 +41,8 @@ func construir() -> void:
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("adp"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "nombramientos")
+	if not motor.catalogo_leyes.has("remocion"):  # §EG
+		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "remocion")
 	var ocultas: Array = tabs.filter(func(t: Array) -> bool: return not Desbloqueos.visible(motor, t[0]))  # §DV: entrada gradual
 	tabs = tabs.filter(func(t: Array) -> bool: return not ocultas.has(t))
 	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
@@ -94,6 +96,8 @@ func _pintar() -> void:
 			c = PanelInternos.crear(motor, avisar, _accion)
 		"nombramientos":
 			c = PanelNombramientos.crear(motor, avisar, _accion)
+		"remocion":
+			c = PanelRemocion.crear(motor, avisar, _accion)
 		"ciencia":
 			c = FilasUI.scroll(SeccionCiencia.crear(motor, avisar, _accion))
 		_:

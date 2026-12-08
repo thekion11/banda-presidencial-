@@ -184,7 +184,7 @@
   {
     "id": "evt_cuenta_publica_a1",
     "tipo": "programado",
-    "dia_objetivo": 82,
+    "dia_objetivo": 83,
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: primer año",
@@ -230,7 +230,7 @@
   {
     "id": "evt_cuenta_publica_a2",
     "tipo": "programado",
-    "dia_objetivo": 447,
+    "dia_objetivo": 448,
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: segundo año",
@@ -276,7 +276,7 @@
   {
     "id": "evt_cuenta_publica_a3",
     "tipo": "programado",
-    "dia_objetivo": 812,
+    "dia_objetivo": 814,
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: tercer año",
@@ -345,7 +345,7 @@
   {
     "id": "evt_cuenta_publica_a4",
     "tipo": "programado",
-    "dia_objetivo": 1177,
+    "dia_objetivo": 1179,
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: último año",
@@ -748,7 +748,7 @@
   {
     "id": "evt_fiestas_patrias_a1",
     "tipo": "programado",
-    "dia_objetivo": 191,
+    "dia_objetivo": 192,
     "hora_etiqueta": "12:00",
     "peso_sorteo": 1.0,
     "titulo": "Fiestas Patrias",
@@ -803,7 +803,7 @@
   {
     "id": "evt_fiestas_patrias_a2",
     "tipo": "programado",
-    "dia_objetivo": 556,
+    "dia_objetivo": 557,
     "hora_etiqueta": "12:00",
     "peso_sorteo": 1.0,
     "titulo": "Fiestas Patrias",
@@ -858,7 +858,7 @@
   {
     "id": "evt_fiestas_patrias_a3",
     "tipo": "programado",
-    "dia_objetivo": 921,
+    "dia_objetivo": 923,
     "hora_etiqueta": "12:00",
     "peso_sorteo": 1.0,
     "titulo": "Fiestas Patrias",
@@ -913,7 +913,7 @@
   {
     "id": "evt_fiestas_patrias_a4",
     "tipo": "programado",
-    "dia_objetivo": 1286,
+    "dia_objetivo": 1288,
     "hora_etiqueta": "12:00",
     "peso_sorteo": 1.0,
     "titulo": "Fiestas Patrias",
@@ -10185,7 +10185,7 @@
   {
     "id": "evt_dia_trabajador_a1",
     "tipo": "programado",
-    "dia_objetivo": 51,
+    "dia_objetivo": 52,
     "hora_etiqueta": "10:00",
     "peso_sorteo": 1.0,
     "titulo": "1 de mayo con la CUT",
@@ -10244,7 +10244,7 @@
   {
     "id": "evt_pueblos_indigenas_a1",
     "tipo": "programado",
-    "dia_objetivo": 102,
+    "dia_objetivo": 103,
     "hora_etiqueta": "09:00",
     "peso_sorteo": 1.0,
     "titulo": "Día de los Pueblos Indígenas",
@@ -10307,7 +10307,7 @@
   {
     "id": "evt_navidad_a1",
     "tipo": "programado",
-    "dia_objetivo": 288,
+    "dia_objetivo": 289,
     "hora_etiqueta": "10:00",
     "peso_sorteo": 1.0,
     "titulo": "Navidad y aguinaldo",
@@ -10400,7 +10400,7 @@
   {
     "id": "evt_dia_trabajador_a2",
     "tipo": "programado",
-    "dia_objetivo": 416,
+    "dia_objetivo": 417,
     "hora_etiqueta": "10:00",
     "peso_sorteo": 1.0,
     "titulo": "1 de mayo con la CUT",
@@ -10459,7 +10459,7 @@
   {
     "id": "evt_pueblos_indigenas_a2",
     "tipo": "programado",
-    "dia_objetivo": 467,
+    "dia_objetivo": 468,
     "hora_etiqueta": "09:00",
     "peso_sorteo": 1.0,
     "titulo": "Día de los Pueblos Indígenas",
@@ -10522,7 +10522,7 @@
   {
     "id": "evt_navidad_a2",
     "tipo": "programado",
-    "dia_objetivo": 653,
+    "dia_objetivo": 654,
     "hora_etiqueta": "10:00",
     "peso_sorteo": 1.0,
     "titulo": "Navidad y aguinaldo",
@@ -10615,7 +10615,7 @@
   {
     "id": "evt_dia_trabajador_a3",
     "tipo": "programado",
-    "dia_objetivo": 782,
+    "dia_objetivo": 783,
     "hora_etiqueta": "10:00",
     "peso_sorteo": 1.0,
     "titulo": "1 de mayo con la CUT",
@@ -10737,7 +10737,7 @@
   {
     "id": "evt_navidad_a3",
     "tipo": "programado",
-    "dia_objetivo": 1019,
+    "dia_objetivo": 1020,
     "hora_etiqueta": "10:00",
     "peso_sorteo": 1.0,
     "titulo": "Navidad y aguinaldo",
@@ -10830,7 +10830,7 @@
   {
     "id": "evt_dia_trabajador_a4",
     "tipo": "programado",
-    "dia_objetivo": 1147,
+    "dia_objetivo": 1148,
     "hora_etiqueta": "10:00",
     "peso_sorteo": 1.0,
     "titulo": "1 de mayo con la CUT",
@@ -10952,7 +10952,7 @@
   {
     "id": "evt_navidad_a4",
     "tipo": "programado",
-    "dia_objetivo": 1384,
+    "dia_objetivo": 1385,
     "hora_etiqueta": "10:00",
     "peso_sorteo": 1.0,
     "titulo": "Navidad y aguinaldo",
