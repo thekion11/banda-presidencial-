@@ -67,6 +67,7 @@ func _init() -> void:
 			costos.append(c0)
 			ganancias.append(float(me.estado_de("polla")["cap"]) - cap0)
 			_check(is_equal_approx(f1 - m.estado.ind("fiscal"), c0), "la expansión cobra su costo creciente")
+		Bots.jugar_turno(m, "codicioso", rng)  # el gobierno sigue jugando: si solo pasa semanas, la aprobación cae y la partida puede terminar en crisis según el mazo
 		m.terminar_turno()
 	_check(n == 5, "las expansiones no tienen tope duro (%d de 5)" % n)
 	for k in range(1, costos.size()):

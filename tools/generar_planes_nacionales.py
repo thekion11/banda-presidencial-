@@ -9,9 +9,10 @@ from pathlib import Path
 
 RUTA = Path(__file__).resolve().parent.parent / "data" / "cartas_curadas.json"
 LS = "ley_simple"
+CC = "mop_costanera_central"
 PNIM, FFCC, PMMS, E2050, ECLP, PNDU = ("mop_pnim_2020_2050", "figueroa_politica_ffcc_2026", "mtt_pmms_2030_diagnostico",
                                        "minenergia_energia_2050", "mma_eclp_2021", "minvu_pndu_2014")
-VERIFICADO = {PNIM: True, FFCC: False, PMMS: True, E2050: True, ECLP: True, PNDU: True}
+VERIFICADO = {CC: True, PNIM: True, FFCC: False, PMMS: True, E2050: True, ECLP: True, PNDU: True}
 
 
 def ef(ind, d, region=None):
@@ -49,7 +50,7 @@ CARTAS = [
           diferido=(52, "La orbital abre y el tráfico de paso deja las avenidas.", [("aprobacion", 3), ("fiscal", 1)])),
     carta("aeropuerto_macrozona_central", "obras", 3, "Nuevo aeropuerto de la Macrozona Central", PNIM, "metropolitana",
           [("aprobacion", 1.1), ("fiscal", -4), ("riesgo_ejecucion", 2), ("capital", 1)],
-          "El PNIM calcula que el Arturo Merino Benítez llega a su límite entre 2030 y 2040.", (1, 2),
+          "El PNIM calcula que el Arturo Merino Benítez, en Pudahuel, llega a su límite entre 2030 y 2040.", (1, 2),
           riesgo=(0.45, [("aprobacion", -2), ("fiscal", -2)]),
           diferido=(78, "El segundo aeropuerto recibe sus primeros vuelos.", [("aprobacion", 2.5), ("fiscal", 3)])),
     carta("ffcc_carga_san_antonio", "transportes", 3, "Corredor ferroviario de carga San Antonio–Santiago", PNIM, "valparaiso",
@@ -99,6 +100,11 @@ CARTAS = [
           [("aprobacion", 4.4), ("fiscal", -2), ("riesgo_ejecucion", 1)],
           "Servicio de cercanías del Maule en la cartera ferroviaria del PNIM.", (1, 3),
           diferido=(30, "Curicó, Talca y Linares comparten horario de tren.", [("aprobacion", 2)])),
+    carta("costanera_central", "obras", 3, "Autopista Costanera Central", CC, "metropolitana",
+          [("aprobacion", 2.2), ("fiscal", -3.5), ("riesgo_ejecucion", 1.5), ("capital", 1)],
+          "Unos 20 km por Isabel Riquelme, el Zanjón de la Aguada y avenida La Florida, con vía exclusiva para buses; postergada.", (1, 3),
+          riesgo=(0.4, [("aprobacion", -2), ("cohesion", -1)]),
+          diferido=(52, "La autopista abre y los buses del sur oriente ganan su corredor.", [("aprobacion", 3), ("fiscal", 1)])),
     # Política Nacional Ferroviaria de Chile (presentación de Fabián Figueroa, mayo de 2026; sin institución: sin verificar)
     carta("ley_ferrocarriles", "transportes", 2, "Nueva Ley General de Ferrocarriles", FFCC, None,
           [("capital", -1.5), ("riesgo_ejecucion", -1), ("cohesion", 1), ("aprobacion", 1)],

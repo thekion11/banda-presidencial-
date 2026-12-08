@@ -8482,7 +8482,7 @@
     "fuente": "fuentes.json#mop_pnim_2020_2050",
     "curada": true,
     "cifras_ilustrativas": true,
-    "sabor": "El PNIM calcula que el Arturo Merino Benítez llega a su límite entre 2030 y 2040.",
+    "sabor": "El PNIM calcula que el Arturo Merino Benítez, en Pudahuel, llega a su límite entre 2030 y 2040.",
     "disponibilidad": {
       "anio_desde": 1,
       "anio_hasta": 2,
@@ -9198,6 +9198,81 @@
         {
           "ind": "aprobacion",
           "delta": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_costanera_central",
+    "categoria": "obras",
+    "costo_pa": 3,
+    "titulo": "Autopista Costanera Central",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -3.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1.5
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_costanera_central",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Unos 20 km por Isabel Riquelme, el Zanjón de la Aguada y avenida La Florida, con vía exclusiva para buses; postergada.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "metropolitana"
+    },
+    "riesgo": {
+      "prob": 0.4,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -2
+        },
+        {
+          "ind": "cohesion",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 52,
+      "texto": "La autopista abre y los buses del sur oriente ganan su corredor.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 3
+        },
+        {
+          "ind": "fiscal",
+          "delta": 1
         }
       ]
     }
