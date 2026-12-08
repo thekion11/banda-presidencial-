@@ -112,6 +112,7 @@ func procesar_semana() -> Array[Dictionary]:
 	var lp := _m.mod.ley_presupuestos.evento()  # aviso del ingreso de la Ley de Presupuestos (sistemas v3, G)
 	if not lp.is_empty():
 		ocurridos.append(lp)
+	ocurridos.append_array(_m.mod.vecinas.eventos_semana())  # elecciones de los vecinos en sus fechas reales (§EE)
 	ocurridos.append_array(_m.mod.personaje.eventos_semana())  # pasado, relaciones y prensa del personaje (V3-17..19)
 	return ocurridos
 
@@ -233,6 +234,7 @@ func relacion_exterior(iso: String, base: float) -> float:
 			rel += float(evt.get("relacion_delta", 0.0))
 	for g in gestiones_exteriores().get(iso, []):
 		rel += float(g["relacion"])
+	rel += m.mod.vecinas.delta_relacion(iso)  # elecciones vecinas ya ocurridas (§EE)
 	return clampf(rel, 0.0, 100.0)
 
 
@@ -246,7 +248,7 @@ func gestiones_exteriores() -> Dictionary:
 		var c: Dictionary = m._cartas_por_id.get(String(a["detalle"]["id"]), {})
 		if not c.has("exterior"):
 			continue
-		var iso := String(c["exterior"]["pais"])
+		var iso := String(a["detalle"].get("pais", c["exterior"]["pais"]))  # §EE: arrastrada sobre otro país del mapa
 		var lista: Array = res.get(iso, [])
 		lista.append({"carta": String(c["id"]), "titulo": String(c["titulo"]), "relacion": float(c["exterior"]["relacion"]), "turno": int(a["turno"])})
 		res[iso] = lista

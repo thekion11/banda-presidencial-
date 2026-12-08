@@ -10,6 +10,8 @@ var seleccion: String = ""
 var relaciones: Dictionary = {}  # iso -> relación actual (base + eventos de la partida)
 var pines: Dictionary = {}  # iso -> texto de la gestión exterior (PR-06: cartas de política exterior jugadas)
 var _tri: Dictionary = {}  # iso -> Array[PackedVector2Array] ya limpios
+var margen_sup: float = 0.0  # alto de la franja de fichas exteriores (§EE), si hay
+var al_soltar_carta: Callable  # §EE: func(idx, iso) al soltar una carta de relaciones exteriores sobre un país
 
 
 func cargar(geo: Dictionary, vecinos: Dictionary) -> void:
@@ -30,9 +32,19 @@ func cargar(geo: Dictionary, vecinos: Dictionary) -> void:
 func _area() -> Rect2:
 	## Mapa a la izquierda y columna de potencias a la derecha; conserva la proporción.
 	var ancho := size.x * 0.72
-	var alto := minf(size.y - 12.0, ancho / float(_geo["ancho_rel"]))
+	var alto := minf(size.y - 12.0 - margen_sup, ancho / float(_geo["ancho_rel"]))
 	var ancho_real := alto * float(_geo["ancho_rel"])
-	return Rect2(Vector2(6.0, (size.y - alto) * 0.5), Vector2(ancho_real, alto))
+	return Rect2(Vector2(6.0, margen_sup + (size.y - margen_sup - alto) * 0.5), Vector2(ancho_real, alto))
+
+
+func poner_fichas(f: Control) -> void:
+	## Franja de cartas exteriores arriba del mapa (§EE «3 a»); el mapa se corre hacia abajo para no quedar tapado.
+	add_child(f)
+	f.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	f.offset_left = 6.0
+	f.offset_right = -6.0
+	margen_sup = 50.0 if f.visible else 0.0
+	queue_redraw()
 
 
 func _a_pantalla(p: Vector2, r: Rect2) -> Vector2:
@@ -68,20 +80,44 @@ func _draw() -> void:
 		y += 56.0
 
 
-func _gui_input(ev: InputEvent) -> void:
-	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or _geo.is_empty():
-		return
+func iso_en(pos: Vector2) -> String:
+	## País bajo ese punto (coordenadas locales) o "".
+	if _geo.is_empty():
+		return ""
 	var r := _area()
 	for iso in _tri.keys():
 		for pieza in _tri[iso]:
 			var pts := PackedVector2Array()
 			for p in pieza:
 				pts.append(_a_pantalla(p, r))
-			if Geometry2D.is_point_in_polygon(ev.position, pts):
-				seleccion = String(iso)
-				pais_tocado.emit(seleccion)
-				queue_redraw()
-				return
+			if Geometry2D.is_point_in_polygon(pos, pts):
+				return String(iso)
+	return ""
+
+
+func _gui_input(ev: InputEvent) -> void:
+	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT):
+		return
+	var iso := iso_en(ev.position)
+	if iso != "":
+		seleccion = iso
+		pais_tocado.emit(seleccion)
+		queue_redraw()
+
+
+func _can_drop_data(pos: Vector2, data: Variant) -> bool:
+	## Solo cartas de relaciones exteriores (FichasExteriores) y sobre un país que no sea Chile; resalta el país bajo el dedo.
+	if not (data is Dictionary and bool(data.get("carta_exterior", false)) and al_soltar_carta.is_valid()):
+		return false
+	var iso := iso_en(pos)
+	if iso != seleccion and iso != "":
+		seleccion = iso
+		queue_redraw()
+	return iso != "" and iso != "CHL"
+
+
+func _drop_data(pos: Vector2, data: Variant) -> void:
+	al_soltar_carta.call(int(data["idx"]), iso_en(pos))
 
 
 func _centro(iso: String, r: Rect2) -> Vector2:

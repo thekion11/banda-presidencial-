@@ -100,7 +100,11 @@
    "10001"
   ],
   "validar_guardado.gd": [
-   "13"
+   "13",
+   "14"
+  ],
+  "elecciones_vecinas.gd": [
+   "86400"
   ],
   "etapa_previa.gd": [
    "86400"

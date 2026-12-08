@@ -381,11 +381,11 @@
   },
   "afiliacion": {
     "defecto": "propio",
-    "nota": "PR-01: cómo entra el jugador a la política. aprobacion y cohesion se suman a los indicadores iniciales; escanos: propio e independiente = escanos_fijos (0, decisión del dueño del 4-dic-2026); existente = escaños del partido * multiplicador (mínimo). peso_postura: cuánto desplaza al partido existente lo que respondes en las preguntas de confirmación.",
+    "nota": "PR-01: cómo entra el jugador a la política. aprobacion y cohesion se suman a los indicadores iniciales; escanos: propio e independiente = escanos_fijos (0, decisión del dueño del 4-dic-2026); existente = escaños del partido * multiplicador (mínimo). peso_postura: cuánto desplaza al partido existente lo que respondes en las preguntas de confirmación. §EE (dueño, 8-dic-2026, «2 b»): calibrado con bots Monte Carlo para que las tres queden parejas y la independiente un poco más difícil (independiente 1,0 → -0,5; existente 1,0 → 0,0); guardia en tests/test_balance_afiliacion.gd.",
     "opciones": {
       "propio": {"nombre": "Fundar mi partido", "descripcion": "Tu ideología y tu identidad. Sin escaños propios al partir, máxima libertad.", "aprobacion": 0.0, "cohesion": 0.0, "escanos_fijos": 0},
-      "independiente": {"nombre": "Candidatura independiente", "descripcion": "Sin partido ni deudas: más aprobación personal, sin escaños propios al partir.", "aprobacion": 1.0, "cohesion": 0.0, "escanos_fijos": 0},
-      "existente": {"nombre": "Entrar a un partido", "descripcion": "Hereda su ideología y su bancada; basta confirmar 3 posturas.", "aprobacion": 1.0, "cohesion": 5.0, "escanos_mult": 2.0, "escanos_min": 6, "peso_postura": 0.5, "preguntas": 3}
+      "independiente": {"nombre": "Candidatura independiente", "descripcion": "Sin partido ni deudas, pero sin aparato: sin escaños propios y una campaña algo más cuesta arriba.", "aprobacion": -0.5, "cohesion": 0.0, "escanos_fijos": 0},
+      "existente": {"nombre": "Entrar a un partido", "descripcion": "Hereda su ideología y su bancada; basta confirmar 3 posturas.", "aprobacion": 0.0, "cohesion": 5.0, "escanos_mult": 2.0, "escanos_min": 6, "peso_postura": 0.5, "preguntas": 3}
     }
   },
   "impacto_carta": {
@@ -562,6 +562,23 @@
           }
         ]
       }
+    ]
+  },
+  "elecciones_vecinas": {
+    "nota": "§EE (dueño, 8-dic-2026, «4 a»): elecciones de Argentina, Perú y Bolivia en sus fechas reales (fuentes en data/fuentes.json; las de Argentina 2027 y 2029 son la fecha de la regla legal, aún sin convocatoria). Los RESULTADOS son FICTICIOS y van rotulados: gana un gobierno «afín» o «distante» con prob_afin = afin_base + afin_por_relacion × (relación inicial − 50), entre afin_min y afin_max, sorteado con la semilla de la partida y el id de la elección (sin estado nuevo en el guardado). Desde la semana de la elección la relación con ese país suma relacion_afin o relacion_distante (cifras ilustrativas) y la noticia entra al noticiero. Solo en gobierno.",
+    "afin_base": 0.5,
+    "afin_por_relacion": 0.01,
+    "afin_min": 0.2,
+    "afin_max": 0.8,
+    "relacion_afin": 6.0,
+    "relacion_distante": -5.0,
+    "rotulo": "Resultado ficticio del juego.",
+    "hora": "21:00",
+    "lista": [
+      {"id": "bol_sub_2026", "iso": "BOL", "fecha": "2026-03-22", "cargo": "las elecciones subnacionales", "fuente": "fuentes.json#oep_subnacionales_2026"},
+      {"id": "per_eg_2026", "iso": "PER", "fecha": "2026-06-07", "cargo": "la segunda vuelta presidencial", "fuente": "fuentes.json#jne_eg_2026"},
+      {"id": "arg_pres_2027", "iso": "ARG", "fecha": "2027-10-24", "cargo": "la elección presidencial", "fuente": "fuentes.json#arg_codigo_electoral_art53"},
+      {"id": "arg_leg_2029", "iso": "ARG", "fecha": "2029-10-28", "cargo": "las elecciones legislativas", "fuente": "fuentes.json#arg_codigo_electoral_art53"}
     ]
   },
   "mundo": {

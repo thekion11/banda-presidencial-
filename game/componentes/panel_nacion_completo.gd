@@ -100,6 +100,12 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	var info := Tema.etiqueta("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores.", 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.visible = false
+	var fichas := FichasExteriores.crear(motor)  # §EE «3 a»: cartas exteriores de la mano, para soltarlas sobre un país
+	var con_fichas := fichas.visible
+	cont.poner_fichas(fichas)  # dentro del mapa: el selector conserva sus 7 hijos
+	if con_fichas:
+		info.text += " Arrastra una carta exterior sobre un país para jugarla ahí."
+	cont.al_soltar_carta = _soltar_exterior.bind(motor, cont, fichas, info, vec, al_cambiar)  # sin lambda: no retiene el mapa
 	cont.pais_tocado.connect(func(iso: String) -> void:
 		var d: Dictionary = vec["paises"].get(iso, {})
 		info.text = "%s · relación %d/100 · %s%s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", "")),
@@ -151,3 +157,20 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 
 static func _geo_nombre(cont: MapaContinente, iso: String) -> String:
 	return String(cont._geo["paises"][iso]["nombre"])
+
+
+static func _soltar_exterior(idx: int, iso: String, motor: MotorTurno, cont: MapaContinente, fichas: FichasExteriores, info: Label, vec: Dictionary, al_cambiar: Callable) -> void:
+	## §EE «3 a»: carta exterior soltada sobre un país del mapa: se juega ahí y se repinta el mapa.
+	var r := motor.mod.mundo.jugar_exterior(idx, iso)
+	if bool(r.get("ok", false)):
+		cont.relaciones[iso] = motor.eventos.relacion_exterior(iso, float(vec["paises"].get(iso, {}).get("relacion", 50.0)))
+		var g: Array = motor.eventos.gestiones_exteriores().get(iso, [])
+		if not g.is_empty():
+			cont.pines[iso] = "%s (semana %d)" % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
+		cont.queue_redraw()
+		fichas.pintar(motor)
+		cont.margen_sup = 50.0 if fichas.visible else 0.0
+		info.text = "Jugaste la carta sobre %s: relación %d/100." % [_geo_nombre(cont, iso), roundi(float(cont.relaciones[iso]))]
+		al_cambiar.call(info.text)
+	else:
+		info.text = Razones.texto(r)

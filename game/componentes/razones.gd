@@ -80,6 +80,7 @@ const TEXTOS := {
 	"dip_sin_resolucion": "No hay ninguna resolución en votación ahora: vuelve más adelante.",
 	"mundo_fuera_de_etapa": "Las visitas de Estado solo se hacen desde el gobierno: vuelve cuando estés en La Moneda.",
 	"mundo_opcion_invalida": "Ese país o ese objetivo no existe: elige uno de la lista.",
+	"mundo_carta_no_exterior": "Solo las cartas de relaciones exteriores se sueltan sobre un país del mapa.",
 	"mundo_muy_pronto": "Acabas de volver de una visita de Estado: espera unas semanas antes de la próxima.",
 	"ajuste_invalido": "Esa acción no se puede hacer ahora: elige una carta de la mano.",
 	"tec_desconocida": "Ese programa de investigación no existe: elige uno de la lista de Ciencia.",
