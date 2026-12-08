@@ -51,6 +51,12 @@
 - `static ruido_distrito(numero: int, ciclo: int, puntos: float) -> float` — Desvío ILUSTRATIVO del voto del distrito respecto del regional: determinista (solo depende del distrito y del ciclo; no usa el azar de la partida).
 - `static por_distritos(cfg: Dictionary, ciclo: int, region: String, voto_region: float, cupos: int, aportes: Array = []) -> Array` — Reparto de los diputados de la región distrito por distrito. Voto del distrito = voto regional + ruido centrado (el promedio ponderado
 
+## `EleccionesVecinas` (`sim/elecciones_vecinas.gd`)
+
+- `afin(el: Dictionary) -> bool` — Resultado ficticio y determinista: ¿gana un gobierno afín a Chile?
+- `delta_relacion(iso: String) -> float` — Lo que las elecciones ya ocurridas de ese país suman a la relación con Chile (0 fuera de gobierno o sin elecciones).
+- `eventos_semana() -> Array[Dictionary]` — Noticias de las elecciones vecinas que caen en la semana que se procesa (para la lista de MotorEventos y el noticiero).
+
 ## `EmpresasPropiedad` (`sim/empresas_propiedad.gd`)
 
 - `cfg() -> Dictionary` — Cifras de propiedad ({} si leyes.json no las trae).
@@ -600,6 +606,7 @@
 - `verificar_visita(iso: String, objetivo: String) -> Dictionary` — ¿Se puede hacer esta visita ahora? {ok, costo, costo_capital, prob} o {ok:false, razon}.
 - `visitar(iso: String, objetivo: String) -> Dictionary` — Visita de Estado: gasta movimientos y capital; según la relación cumple o no su objetivo, aplica sus efectos y mueve la relación.
 - `sumar_relacion(iso: String, delta: float) -> void` — Mueve la relación con un país (lo usan las gestiones de diplomacia); ignora países que no existen.
+- `jugar_exterior(idx: int, iso: String) -> Dictionary` — §EE (dueño, 8-dic-2026: «3 a»): carta de relaciones exteriores arrastrada sobre un país del mapa: se juega como siempre y su
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo mundo.
 
 ## `MotorObras` (`sim/motor_obras.gd`)
