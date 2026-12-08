@@ -3,6 +3,7 @@ extends RefCounted
 ## Políticas automáticas para balancear con Monte Carlo. Usan solo la API pública del motor.
 
 static var usar_presupuesto: bool = false  # solo la medición (tests/informe_balas.gd): asigna el mayor extra posible a cada ministerio con proyectos
+static var austero: bool = false  # solo la medición del superávit (tests/informe_superavit.gd): en gobierno no juega cartas que restan caja
 static var usar_balas: bool = false  # solo la medición de balance (tests/informe_balas.gd): el bot usa las balas de plata «siempre que puede»
 const PESOS := {"aprobacion": 1.0, "capital": 0.5, "cohesion": 0.4, "fiscal": 0.6, "riesgo_ejecucion": -0.5, "viviendas_anio": 0.0002}
 
@@ -258,6 +259,8 @@ static func jugar_turno(motor: MotorTurno, politica: String, rng: RandomNumberGe
 			var caja := motor.legal.presupuesto(c["efectos"], est) if est.etapa == "gobierno" else {}
 			if not caja.is_empty() and not motor.cartas._version_viable(c, caja):
 				continue  # sin caja fiscal la carta se rechaza (fiscal_insuficiente): el jugador la ve marcada y elige otra
+			if austero and est.etapa == "gobierno" and c["efectos"].any(func(ef: Dictionary) -> bool: return ef["ind"] == "fiscal" and float(ef["delta"]) < 0.0):
+				continue
 			if c.has("obra") and est.etapa == "gobierno" and politica != "azar" and est.obras_en_curso.size() >= int(motor.catalogo_leyes["dinamica"]["max_obras_concurrentes"]):
 				continue  # el jugador competente no satura la capacidad de ejecución con obras simultáneas
 			var v := rng.randf() if politica == "azar" else _valor(c, est)

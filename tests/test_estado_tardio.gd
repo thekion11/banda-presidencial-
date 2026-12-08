@@ -103,6 +103,11 @@ func _correr() -> void:
 			_check(ms < MS_MAX, "%s abrir %s %s tarda %.0f ms" % [tag, p[0], p[1], ms])
 			_auditar(main, "%s %s %s" % [p[0], p[1], tag], alto)
 		PanelGestion.pestana = "gabinete"
+		for hj in HojasGestion.disponibles(dia.motor):  # menús propios de Gestión: Hacienda, Mundo y Partido
+			var vh := HojasGestion.abrir(dia, String(hj[0]), dia.motor, func(_t: String) -> void: pass, func() -> void: pass)
+			await _cuadros(3)
+			_auditar(main, "hoja %s %s" % [hj[0], tag], alto)
+			vh.free()
 		dia._abrir_panel("mapa")
 		dia._abrir_urbano()
 		await _cuadros(3)
