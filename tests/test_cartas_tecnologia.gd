@@ -30,7 +30,6 @@ static func _gobierno(datos: Dictionary, rng: RandomNumberGenerator) -> MotorTur
 		rng.seed = sd
 		m = Partida.crear(datos, sd, GeneradorPartido.construir_partido("Tec", "TEC", "metropolitana", resp, datos["ideologia"]))
 		for _s in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
-			Bots.jugar_turno(m, "codicioso", rng)
 			m.terminar_turno()
 		if Bots.elegir(m, datos, "codicioso", rng) and m.estado.etapa == "gobierno":
 			break
@@ -53,6 +52,7 @@ func _correr() -> void:
 	mt.iniciar("clave_unica")
 	var guarda := 0
 	while mt.estado_de("clave_unica") != "completa" and guarda < 40 and m.estado.etapa == "gobierno":
+		Bots.jugar_turno(m, "codicioso", rng)  # §EN: el gobierno sigue jugando; solo pasar semanas puede terminar en crisis
 		m.terminar_turno()
 		guarda += 1
 	_check(mt.cartas_permanentes() == ["clave_unica"], "al completar queda su carta permanente")
@@ -70,6 +70,7 @@ func _correr() -> void:
 	_check(String(mt.jugar_carta("clave_unica")["razon"]) == "tec_carta_recargando", "en recarga no se juega")
 	for _s in range(int(cfg["recarga_semanas"])):
 		if m.estado.etapa == "gobierno":
+			Bots.jugar_turno(m, "codicioso", rng)
 			m.terminar_turno()
 	_check(mt.recarga_restante("clave_unica") == 0, "tras la recarga vuelve")
 	_check(mt.titular_nueva("clave_unica") == "Nueva tecnología: Nueva Clave Única", "titular breve")

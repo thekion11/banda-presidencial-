@@ -3084,7 +3084,7 @@
   "crisis_rapidas": {
     "nota": "§DT-3 (8-dic-2026, dueño: «sip y nuevos pudiendo solucionarlos con ingenio y rapidez»). Crisis con cuenta regresiva (eventos con `plazo`): si respondes con una opción que la resuelve dentro de semanas_rapidas desde que ocurre (0 = la misma semana), se suman los efectos de bono_rapidez; si además es la respuesta ingeniosa (opción con `ingenio`), se suma bono_ingenio. Cifras ilustrativas de balance.",
     "semanas_rapidas": 0,
-    "bono_rapidez": [{"ind": "aprobacion", "delta": 0.5}, {"ind": "capital", "delta": 1.0}],
+    "bono_rapidez": [{"ind": "aprobacion", "delta": 1.0}, {"ind": "capital", "delta": 1.5}],
     "bono_ingenio": [{"ind": "aprobacion", "delta": 0.5}]
   },
   "recompensa_video": {
@@ -3614,7 +3614,7 @@
     "bono_bastion": 8.0,
     "tope_region": 35.0,
     "tope_nacional": 20.0,
-    "crisis_margen_sobre_piso": 1.5,
+    "crisis_margen_sobre_piso": 9.0,
     "motivo_minimo": 0.05,
     "texto_motivo": "Piso ideológico: tu base impide caer más"
   },

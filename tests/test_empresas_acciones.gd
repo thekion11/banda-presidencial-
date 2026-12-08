@@ -52,6 +52,7 @@ func _init() -> void:
 	_check(bool(me.actuar("nombrar", "tvn", "operador")["ok"]), "nombrar operador en TVN")
 	_check(String(me.actuar("nombrar", "bancoestado", "costo_fiscal").get("razon", "")) == "empresa_parametro", "gerente inexistente")
 	for _i in range(16):
+		Bots.jugar_turno(m, "codicioso", rng)  # §EN: con el umbral de crisis más alto, pasar 16 semanas sin gobernar puede hacer caer al gobierno
 		m.terminar_turno()
 	_check(int(me.estado_de("enap")["mod_lista"]) == -1 and float(me.estado_de("enap")["cap"]) > 0.0, "la modernización queda lista en su plazo")
 	_check(String(me.actuar("modernizar", "enap").get("razon", "")) != "empresa_obra_en_curso", "tras terminar se puede modernizar de nuevo")

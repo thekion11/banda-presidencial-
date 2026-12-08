@@ -1212,3 +1212,24 @@ Cita del dueño: «solo pulir y optimizar». Correcciones de texto sin cambiar n
 - `data/eventos.json`: «Ministerio: Mineria» -> «Ministerio: Minería»; «Dejar que la mediación técnica trabaje».
 - `data/leyes.json`: «(4/7 de los en ejercicio)» -> «(4/7 de los miembros en ejercicio)».
 - Huella de oro regenerada (`ORO` de `tests/test_prueba_oro_completa.gd`): los textos corregidos entran en la huella de la partida integral; `test_determinismo` no cambia.
+
+## EN. Vuelven las crisis: balance con bots (8-dic-2026)
+Petición del dueño (§DT-3, 8-dic-2026), cita literal: «sip y nuevos pudiendo solucionarlos con ingenio y rapidez». Contexto: desde §DQ y §EK la caída por crisis estaba en 0 % en todas las políticas de bot. Por el congelamiento (§EJ) solo se tocan cifras de `data/leyes.json`; ninguna mecánica nueva ni costo por tick.
+
+- **Causa.** Con el piso ideológico (~18,5) y `crisis_margen_sobre_piso` = 1,5 el umbral efectivo de crisis quedaba en ~20, y la aprobación de los bots ya no baja de ~30: nadie caía.
+- **Cambios (cifras ilustrativas):**
+  - `piso_ideologico › crisis_margen_sobre_piso` 1,5 → **9,0**: el gobierno entra en crisis si su aprobación queda menos de 9 puntos sobre su núcleo duro (umbral efectivo ≈ 27). Siguen haciendo falta `semanas_crisis_para_caida` = 3 semanas seguidas, así que hay tiempo de reaccionar.
+  - `crisis_rapidas › bono_rapidez` aprobación +0,5 → **+1,0** y capital +1,0 → **+1,5**: responder la crisis con cuenta regresiva la misma semana rinde más (con la respuesta ingeniosa suma +1,5 de aprobación en total), de modo que las crisis se superan con rapidez e ingenio.
+- **Medición** (`tests/montecarlo.gd`, normal, semillas 1000+; «cae en crisis» sobre todas las partidas):
+
+| política | antes (n = 60) | después (n = 100) |
+|---|---|---|
+| azar | 0 % (elección 57 %) | 24 % (elección 48 %; la mitad de los electos cae) |
+| codicioso | 0 % (elección 95 %) | 18 % (elección 95 %; 19 % de los electos) |
+| codicioso → completo | 0 % | 1 % |
+| codicioso → pasivo | 95 % | 95 % |
+
+  Lectura: jugar bien (asesores, coalición, delegación, internos y responder rápido) sigue evitando la crisis; jugar con codicia o al azar vuelve a tener riesgo real. Las elecciones no cambian. La partida de oro integral ahora termina en crisis en la semana 106 (la prueba acepta fin de mandato o crisis): huellas regeneradas (`tests/oro/huellas.json`) y `ORO` de `tests/test_prueba_oro_completa.gd` actualizado.
+- **Caja fiscal:** no se tocó aquí; `regen_fiscal_semanal` ya se probó sin efecto (§DQ) y la recaudación ligada a la economía es de §DT-5.
+- **Pruebas:** `test_empresas_acciones` y `test_cartas_tecnologia` pasaban 16-40 semanas sin jugar y ahora el gobierno caía en crisis a mitad de la prueba; en esas esperas el bot codicioso sigue gobernando (como ya hacía el bucle de expansiones de §DU). Ninguna comprobación ni tope se relajó.
+- **Para revertir:** volver a 1,5 / 0,5 / 1,0 y regenerar huellas.
