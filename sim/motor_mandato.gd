@@ -149,12 +149,35 @@ func continuar_carrera() -> Dictionary:
 	if not (e.etapa in ["fin_mandato", "crisis", "derrota_electoral"]):
 		return {"ok": false, "razon": "periodo_en_curso"}
 	var previa := e.etapa
+	e.extra.erase("mandatos_seguidos")  # la racha de mandatos seguidos (§EF punto 1) se corta al pasar por campaña u oposición
 	e.registrar_entrada("continuar", {})
 	e.carrera.append({"ciclo": e.ciclo, "resultado": previa, "puntaje": int(e.resultado_final.get("puntaje", 0)),
 			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
 	var turnos_jugados := e.turno_actual if previa == "crisis" else e.turno_actual - 1  # al caer por crisis el turno no avanzó: esa semana también se jugó
 	var dias := 0 if previa == "derrota_electoral" else turnos_jugados * e.dias_por_turno
 	_abrir_periodo("campana" if previa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") else "oposicion", dias)
+	return {"ok": true, "etapa": e.etapa}
+
+
+func puede_segundo_mandato() -> bool:
+	## §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.
+	var e := m.estado
+	var c: Dictionary = m.catalogo_leyes["segundo_mandato"]
+	return e.etapa == "fin_mandato" and e.cartas_ejecutadas.has("reforma_reeleccion") and e.ind("aprobacion") >= float(c["aprobacion_min"]) \
+			and int(e.extra.get("mandatos_seguidos", 1)) < int(c["mandatos_max"])
+
+
+func continuar_segundo_mandato() -> Dictionary:
+	## Segundo mandato en la misma partida (§EF punto 1): 208 semanas más de gobierno, sin campaña, con el mismo gabinete, partido e
+	## indicadores. Se registra como entrada «continuar» con «segundo»; el llamador inicia el turno (iniciar_turno).
+	var e := m.estado
+	if not puede_segundo_mandato():
+		return {"ok": false, "razon": "sin_segundo_mandato"}
+	e.registrar_entrada("continuar", {"segundo": true})
+	e.carrera.append({"ciclo": e.ciclo, "resultado": "fin_mandato", "puntaje": int(e.resultado_final.get("puntaje", 0)),
+			"aprobacion": snappedf(e.ind("aprobacion"), 0.01), "turnos": e.turno_actual})
+	e.extra["mandatos_seguidos"] = int(e.extra.get("mandatos_seguidos", 1)) + 1
+	_abrir_periodo("gobierno", (e.turno_actual - 1) * e.dias_por_turno)
 	return {"ok": true, "etapa": e.etapa}
 
 

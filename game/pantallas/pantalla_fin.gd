@@ -16,6 +16,7 @@ static func nota_mandato(con_reforma: bool) -> String:
 
 var motor: MotorTurno
 var datos: Dictionary = {}
+var segundo: bool = false  # §EF punto 1: el jugador eligió seguir un segundo mandato (Main lo lee al recibir «continuar»)
 
 const MESES := ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
@@ -120,6 +121,16 @@ func _ready() -> void:
 	var reelige := est.etapa == "fin_mandato" and est.cartas_ejecutadas.has("reforma_reeleccion")
 	var bo := Tema.boton("Postularte a la reelección" if reelige else "Seguir tu carrera: pasar a la oposición", Tema.ROJO, Tema.TEXTO, 14, 48)
 	bo.pressed.connect(func() -> void: continuar.emit())
+	if motor.mandato.puede_segundo_mandato():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
+		var bs := Tema.boton("Seguir gobernando: segundo mandato, mismo gabinete", Tema.ORO, Tema.TINTA, 14, 48)
+		bs.name = "SegundoMandato"
+		bs.pressed.connect(func() -> void:
+			segundo = true
+			continuar.emit())
+		if horizontal:
+			col.add_child(bs)
+		else:
+			lista.add_child(bs)
 	var resumen: Control = null
 	if horizontal:
 		col.add_child(bo)
