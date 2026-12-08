@@ -40,6 +40,8 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 		hoja.offset_right = 440.0
 		hoja.offset_top = -alto * 0.5
 		hoja.offset_bottom = alto * 0.5
+		hoja.grow_horizontal = Control.GROW_DIRECTION_BOTH  # si el contenido pide más alto (título o aviso largos), crece hacia ambos lados y sigue centrado
+		hoja.grow_vertical = Control.GROW_DIRECTION_BOTH
 	else:
 		hoja.anchor_left = 0.0
 		hoja.anchor_right = 1.0

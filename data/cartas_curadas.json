@@ -8712,5 +8712,1825 @@
         }
       ]
     }
+  },
+  {
+    "id": "pnac_orbital_oriente",
+    "categoria": "obras",
+    "costo_pa": 3,
+    "titulo": "Orbital Oriente de Santiago",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -3.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1.5
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Tramo g2 del PNIM: 69 km por la precordillera para que el tráfico de paso no cruce la ciudad.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "metropolitana"
+    },
+    "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -2
+        },
+        {
+          "ind": "cohesion",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 52,
+      "texto": "La orbital abre y el tráfico de paso deja las avenidas.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 3
+        },
+        {
+          "ind": "fiscal",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_aeropuerto_macrozona_central",
+    "categoria": "obras",
+    "costo_pa": 3,
+    "titulo": "Nuevo aeropuerto de la Macrozona Central",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1.1,
+        "alcance": "regional",
+        "campana": 0.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -4
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "El PNIM calcula que el Arturo Merino Benítez, en Pudahuel, llega a su límite entre 2030 y 2040.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 2,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "metropolitana"
+    },
+    "riesgo": {
+      "prob": 0.45,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -2
+        },
+        {
+          "ind": "fiscal",
+          "delta": -2
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 78,
+      "texto": "El segundo aeropuerto recibe sus primeros vuelos.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2.5
+        },
+        {
+          "ind": "fiscal",
+          "delta": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_ffcc_carga_san_antonio",
+    "categoria": "transportes",
+    "costo_pa": 3,
+    "titulo": "Corredor ferroviario de carga San Antonio–Santiago",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -3.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Prioridad de carga del PNIM, con un centro de intercambio modal cerca de Santiago.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "valparaiso"
+    },
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -2
+        },
+        {
+          "ind": "cohesion",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 52,
+      "texto": "Los contenedores suben al tren y bajan los camiones en la Ruta 78.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": 2.5
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_paso_cristo_redentor",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Mejoramiento del Paso Cristo Redentor",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 0.5
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Los Andes–Cristo Redentor: menos filas de camiones cuando nieva en la cordillera.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 4,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "valparaiso"
+    },
+    "diferido": {
+      "semanas": 26,
+      "texto": "El paso cierra menos días en invierno.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": 1
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_tunel_agua_negra",
+    "categoria": "obras",
+    "costo_pa": 3,
+    "titulo": "Túnel binacional de Agua Negra",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -4
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Iniciativa estratégica del PNIM con Argentina: depende de dos tesorerías y una cordillera.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 2,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "coquimbo"
+    },
+    "riesgo": {
+      "prob": 0.45,
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -2
+        },
+        {
+          "ind": "capital",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 78,
+      "texto": "El túnel conecta Coquimbo con San Juan todo el año.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2.5
+        },
+        {
+          "ind": "fiscal",
+          "delta": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_tunel_las_lenas",
+    "categoria": "obras",
+    "costo_pa": 3,
+    "titulo": "Túnel binacional Las Leñas",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -4
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Segundo túnel estratégico del PNIM, al final de la ruta Alhué–Las Leñas.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 2,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "ohiggins"
+    },
+    "riesgo": {
+      "prob": 0.5,
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -2
+        },
+        {
+          "ind": "capital",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 78,
+      "texto": "O'Higgins gana su propio paso a Mendoza.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2.5
+        },
+        {
+          "ind": "fiscal",
+          "delta": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_bypass_capitales",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Estudios de bypass en las capitales regionales",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": -0.5
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "El PNIM pide que cada capital regional estudie su bypass antes de que la ciudad ocupe el trazado.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true
+    },
+    "diferido": {
+      "semanas": 26,
+      "texto": "Los trazados quedan protegidos en los planes reguladores.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_circunvalacion_la_serena",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Circunvalación La Serena–Coquimbo",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "La Ruta 5 cruza la conurbación sin peaje: el PNIM propone sacarla del centro.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "coquimbo"
+    },
+    "diferido": {
+      "semanas": 30,
+      "texto": "La avenida del Mar respira en verano.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_orbital_valparaiso",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Orbital de Valparaíso por La Pólvora",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2.5
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Mejorar Las Palmas para que los camiones entren al puerto sin bajar al plan.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "valparaiso"
+    },
+    "diferido": {
+      "semanas": 30,
+      "texto": "Menos camiones en la avenida España.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2
+        },
+        {
+          "ind": "fiscal",
+          "delta": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_orbital_concepcion",
+    "categoria": "obras",
+    "costo_pa": 2,
+    "titulo": "Orbital del Gran Concepción",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Una de las tres orbitales metropolitanas del PNIM, junto a Santiago y Valparaíso.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "biobio"
+    },
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -1.5
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 36,
+      "texto": "Talcahuano y San Pedro se conectan sin pasar por el centro.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_circunvalacion_rancagua",
+    "categoria": "obras",
+    "costo_pa": 1,
+    "titulo": "Circunvalación norte de Rancagua",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 0.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Obra corta del PNIM que da continuidad a la ruta hacia Las Leñas.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 4,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "ohiggins"
+    }
+  },
+  {
+    "id": "pnac_tren_rancagua_chimbarongo",
+    "categoria": "transportes",
+    "costo_pa": 2,
+    "titulo": "Cercanías Rancagua–Chimbarongo",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Propuesta de EFE recogida en el PNIM: el tren de cercanías sigue al sur de Rancagua.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "ohiggins"
+    },
+    "diferido": {
+      "semanas": 30,
+      "texto": "San Fernando y Chimbarongo quedan a un tren de Rancagua.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_tren_teno_linares",
+    "categoria": "transportes",
+    "costo_pa": 2,
+    "titulo": "Cercanías Teno–Linares",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_pnim_2020_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Servicio de cercanías del Maule en la cartera ferroviaria del PNIM.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "maule"
+    },
+    "diferido": {
+      "semanas": 30,
+      "texto": "Curicó, Talca y Linares comparten horario de tren.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_costanera_central",
+    "categoria": "obras",
+    "costo_pa": 3,
+    "titulo": "Autopista Costanera Central",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -3.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1.5
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mop_costanera_central",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Unos 20 km por Isabel Riquelme, el Zanjón de la Aguada y avenida La Florida, con vía exclusiva para buses; postergada.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "metropolitana"
+    },
+    "riesgo": {
+      "prob": 0.4,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -2
+        },
+        {
+          "ind": "cohesion",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 52,
+      "texto": "La autopista abre y los buses del sur oriente ganan su corredor.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 3
+        },
+        {
+          "ind": "fiscal",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_ley_ferrocarriles",
+    "categoria": "transportes",
+    "costo_pa": 2,
+    "titulo": "Nueva Ley General de Ferrocarriles",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": -1.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#figueroa_politica_ffcc_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "La ley vigente es de 1931; la propuesta pide cambiar el marco en un máximo de 3 años.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": false
+    },
+    "camara_origen": "camara",
+    "diferido": {
+      "semanas": 26,
+      "texto": "Los proyectos ferroviarios dejan de tramitarse caso a caso.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": 1
+        },
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_autoridad_ferroviaria",
+    "categoria": "transportes",
+    "costo_pa": 2,
+    "titulo": "Autoridad Nacional Ferroviaria",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": -1
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": -1.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.5
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#figueroa_politica_ffcc_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Un regulador para los trenes públicos y privados, con contratos de servicio y horarios publicados.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": false
+    },
+    "camara_origen": "senado"
+  },
+  {
+    "id": "pnac_ministerio_movilidad",
+    "categoria": "politica",
+    "costo_pa": 3,
+    "titulo": "Ministerio de Movilidad, Infraestructura y Territorio",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": -3
+      },
+      {
+        "ind": "cohesion",
+        "delta": -2
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": -1.5
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#figueroa_politica_ffcc_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Juntar la planificación de obras y transportes en una sola cartera: nadie suelta su repartición sin pelea.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 2,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": false
+    },
+    "camara_origen": "camara",
+    "riesgo": {
+      "prob": 0.4,
+      "efectos": [
+        {
+          "ind": "cohesion",
+          "delta": -2
+        },
+        {
+          "ind": "capital",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 52,
+      "texto": "Un solo plan para caminos, trenes y puertos.",
+      "efectos": [
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": -2
+        },
+        {
+          "ind": "fiscal",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_tren_santiago_concepcion",
+    "categoria": "transportes",
+    "costo_pa": 3,
+    "titulo": "Tren de pasajeros Santiago–Concepción",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -4
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 2
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#figueroa_politica_ffcc_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Suspendido desde 2007; la prefactibilidad de 2016 dio una rentabilidad social de 16,5 %.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 2,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": false,
+      "region_id": "biobio"
+    },
+    "riesgo": {
+      "prob": 0.4,
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -2
+        },
+        {
+          "ind": "aprobacion",
+          "delta": -2
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 78,
+      "texto": "El tren vuelve a llegar a Concepción.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 3
+        },
+        {
+          "ind": "fiscal",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_estudio_alta_velocidad",
+    "categoria": "transportes",
+    "costo_pa": 1,
+    "titulo": "Estudio de tren rápido Valparaíso–Concepción",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": -0.5
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#figueroa_politica_ffcc_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "600 km donde vive el 75 % de la población: primero el estudio, después la promesa.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 4,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": false
+    }
+  },
+  {
+    "id": "pnac_tren_antofagasta_calama",
+    "categoria": "transportes",
+    "costo_pa": 3,
+    "titulo": "Tren de pasajeros Antofagasta–Calama",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -3.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1.5
+      },
+      {
+        "ind": "capital",
+        "delta": 0.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#figueroa_politica_ffcc_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Idea con posible cofinanciamiento privado en el norte; la vía ya existe para la carga.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 2,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": false,
+      "region_id": "antofagasta"
+    },
+    "riesgo": {
+      "prob": 0.4,
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -2
+        },
+        {
+          "ind": "aprobacion",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 52,
+      "texto": "Los turnos mineros viajan en tren.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_ascensores_valparaiso",
+    "categoria": "transportes",
+    "costo_pa": 1,
+    "titulo": "Ascensores de Valparaíso como transporte público",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 4.4,
+        "alcance": "regional",
+        "campana": 2.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#figueroa_politica_ffcc_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Funiculares tratados como atracción turística cuando son parte del transporte de los cerros.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 4,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": false,
+      "region_id": "valparaiso"
+    }
+  },
+  {
+    "id": "pnac_plan_movilidad_santiago",
+    "categoria": "transportes",
+    "costo_pa": 1,
+    "titulo": "Plan Metropolitano de Movilidad Santiago 2030",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": 1
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1.1,
+        "alcance": "regional",
+        "campana": 0.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mtt_pmms_2030_diagnostico",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Mesa de MTT, Minvu, MOP, Dipres, EFE, Metro y el gobierno regional para una sola cartera.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 2,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "metropolitana"
+    }
+  },
+  {
+    "id": "pnac_zonas_calmas",
+    "categoria": "transportes",
+    "costo_pa": 1,
+    "titulo": "Zonas calmas y áreas peatonales prioritarias",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.5
+      },
+      {
+        "ind": "capital",
+        "delta": -0.5
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mtt_pmms_2030_diagnostico",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Medida de gestión del plan: calles a 30 km/h y prioridad al peatón cerca de estaciones.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 4,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true,
+      "region_id": "metropolitana"
+    }
+  },
+  {
+    "id": "pnac_meta_renovable",
+    "categoria": "energia",
+    "costo_pa": 2,
+    "titulo": "Meta de 60 % de electricidad renovable al 2035",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": -1
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 0.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#minenergia_energia_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Energía 2050 fija 60 % al 2035 y al menos 70 % al 2050.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true
+    },
+    "diferido": {
+      "semanas": 52,
+      "texto": "Las licitaciones bajan el precio de la energía.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": 1.5
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_interconexion_vecinos",
+    "categoria": "energia",
+    "costo_pa": 2,
+    "titulo": "Interconexión eléctrica con países vecinos",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": -2
+      },
+      {
+        "ind": "capital",
+        "delta": 1
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#minenergia_energia_2050",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Energía 2050 aspira a interconectar el sistema con los países de la región al 2035.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true
+    },
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "capital",
+          "delta": -1
+        },
+        {
+          "ind": "aprobacion",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 52,
+      "texto": "Chile exporta excedente solar en las horas de sol.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": 2
+        },
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_presupuestos_carbono",
+    "categoria": "medioambiente",
+    "costo_pa": 2,
+    "titulo": "Presupuestos de carbono por sector",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": -1.5
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 0.5,
+        "alcance": "nacional",
+        "campana": 0.5
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mma_eclp_2021",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "La estrategia reparte un presupuesto de 1.100 millones de toneladas para 2020-2030.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true
+    },
+    "diferido": {
+      "semanas": 26,
+      "texto": "Cada ministerio rinde cuentas de sus emisiones.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1
+        },
+        {
+          "ind": "riesgo_ejecucion",
+          "delta": -0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_planes_adaptacion",
+    "categoria": "medioambiente",
+    "costo_pa": 1,
+    "titulo": "Planes regionales de adaptación al clima",
+    "efectos": [
+      {
+        "ind": "cohesion",
+        "delta": 1
+      },
+      {
+        "ind": "fiscal",
+        "delta": -0.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": -0.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#mma_eclp_2021",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Sequía, marejadas e incendios: cada región prepara su propio plan.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 4,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true
+    }
+  },
+  {
+    "id": "pnac_zonas_interes_social",
+    "categoria": "vivienda",
+    "costo_pa": 2,
+    "titulo": "Zonas de interés social en los planes reguladores",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "nacional",
+        "campana": 2.2
+      },
+      {
+        "ind": "viviendas_anio",
+        "delta": 3000
+      },
+      {
+        "ind": "capital",
+        "delta": -1
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#minvu_pndu_2014",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Objetivo 1.5 de la PNDU: suelo reservado para vivienda social dentro de la ciudad.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true
+    },
+    "camara_origen": "camara",
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "capital",
+          "delta": -1
+        },
+        {
+          "ind": "aprobacion",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_captura_plusvalias",
+    "categoria": "vivienda",
+    "costo_pa": 2,
+    "titulo": "Captura de plusvalías de la inversión pública",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": 1.5
+      },
+      {
+        "ind": "capital",
+        "delta": -1.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": -1.1,
+        "alcance": "nacional",
+        "campana": -1.1
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#minvu_pndu_2014",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Si el metro sube el valor del terreno, una parte vuelve a la ciudad.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true
+    },
+    "camara_origen": "senado",
+    "diferido": {
+      "semanas": 26,
+      "texto": "Lo recaudado financia vivienda y espacio público.",
+      "efectos": [
+        {
+          "ind": "viviendas_anio",
+          "delta": 2000
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "pnac_planificacion_integrada",
+    "categoria": "descentralizacion",
+    "costo_pa": 2,
+    "titulo": "Sistema integrado de planificación urbana y territorial",
+    "efectos": [
+      {
+        "ind": "capital",
+        "delta": -1.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1,
+        "alcance": "nacional",
+        "campana": 1
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#minvu_pndu_2014",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Eje 5 de la PNDU: planes de ciudad, transporte e inversión que se conversan entre sí.",
+    "disponibilidad": {
+      "anio_desde": 1,
+      "anio_hasta": 3,
+      "evento": null,
+      "fiscal_min": null,
+      "meta": null
+    },
+    "meta": {
+      "tipo": "plan_nacional",
+      "verificado": true
+    },
+    "camara_origen": "camara"
   }
 ]
