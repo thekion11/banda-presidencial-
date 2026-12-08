@@ -108,7 +108,7 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 	elif not segunda_ok:
 		texto = "Aprobado %s, pero rechazado %s: el proyecto muere y pierdes capital político." % [con_articulo("en", nombres[orden[0]]), con_articulo("en", nombres[orden[1]])]
 	elif bool(tc["recurso"]) and not bool(tc.get("requerimiento", true)):  # issue #105: solo el control preventivo obligatorio (Art. 93 N° 1)
-		texto = "Aprobado en ambas cámaras. Por ser orgánica constitucional o interpretativa pasa por el control preventivo obligatorio del Tribunal Constitucional: %s" % ["la declara inconstitucional, cae y pierdes capital político." if bool(tc["cae"]) else "la encuentra conforme y se promulga."]
+		texto = "Aprobado en ambas cámaras. Por ser orgánica constitucional o interpretativa pasa por el control preventivo obligatorio del Tribunal Constitucional: %s" % ["la declara inconstitucional, cae y pierdes capital político." if bool(tc["cae"]) else ("objeta algunas disposiciones (rechazo parcial): se promulga sin ellas y rinde menos." if bool(tc.get("parcial", false)) else "la encuentra conforme y se promulga.")]
 	elif bool(tc["recurso"]) and bool(tc["cae"]):
 		texto = "Aprobado en ambas cámaras, pero el Tribunal Constitucional acoge el recurso de la oposición: la norma cae y pierdes capital político."
 	elif bool(tc["recurso"]):
@@ -128,9 +128,11 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 		cv.add_child(FirmaLey.crear())  # issue #101: la firma presidencial se traza al promulgar
 	tarjeta.add_child(cv)
 	if primera_ok and segunda_ok and bool(tc.get("cae", false)):  # mejora #46: la ley que cae en el TC sacude la tarjeta (se apaga con «Reducir movimiento»)
+		var ref: WeakRef = weakref(tarjeta)  # el temporizador del árbol sobrevive a la tarjeta: capturarla directo da «Lambda capture was freed» si se cierra antes de 0,3 s
 		tarjeta.ready.connect(func() -> void: tarjeta.get_tree().create_timer(0.3).timeout.connect(func() -> void:
-			if is_instance_valid(tarjeta):  # si la tarjeta se cerró antes de los 0,3 s, el temporizador no debe tocar un objeto liberado
-				GolpePrensa.temblar(tarjeta, 6.0)), CONNECT_ONE_SHOT)
+			var viva: Control = ref.get_ref()
+			if viva != null:
+				GolpePrensa.temblar(viva, 6.0)), CONNECT_ONE_SHOT)
 	col.add_child(tarjeta)
 	var sabias := sabias_que(ev)
 	if sabias != null and primera_ok and segunda_ok and not bool(tc.get("cae", false)):

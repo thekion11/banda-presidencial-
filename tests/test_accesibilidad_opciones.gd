@@ -27,10 +27,10 @@ func _escribir(r: String, t: String) -> void:
 
 
 func _correr() -> void:
-	# (a) tres tamaños de letra
-	for i in 3:
+	# (a) cuatro tamaños de letra (el último, ×1,5)
+	for i in 4:
 		Ajustes.tamano_letra = i
-		_check(is_equal_approx(Ajustes.escala_texto(), [1.0, 1.15, 1.3][i]), "tamaño %d: escala %s" % [i, Ajustes.escala_texto()])
+		_check(is_equal_approx(Ajustes.escala_texto(), [1.0, 1.15, 1.3, 1.5][i]), "tamaño %d: escala %s" % [i, Ajustes.escala_texto()])
 	var l := Tema.etiqueta("Hola", 10)
 	_check(l.get_theme_font_size("font_size") >= 10, "muy grande nunca baja del mínimo de 10 pt")
 	l.free()
@@ -56,7 +56,7 @@ func _correr() -> void:
 	_check(Ajustes.tamano_letra == 2 and Ajustes.dislexia and Ajustes.ahorro and Ajustes.ranura == 3, "los ajustes nuevos se guardan y se cargan")
 	_escribir(Ajustes.RUTA, JSON.stringify({"tamano_letra": 9, "ranura": 7}))
 	Ajustes.cargar()
-	_check(Ajustes.tamano_letra == 2 and Ajustes.ranura == 3, "valores fuera de rango se acotan")
+	_check(Ajustes.tamano_letra == Ajustes.ESCALAS.size() - 1 and Ajustes.ranura == 3, "valores fuera de rango se acotan")
 	# (b) letra para dislexia: cambia en el acto en las fuentes ya entregadas
 	Ajustes.poner("dislexia", false)
 	var f := Tema.fuente_texto(600) as FontVariation

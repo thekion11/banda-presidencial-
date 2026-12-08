@@ -49,6 +49,7 @@ func configurar(p_carta: Dictionary, p_costo: int) -> void:
 	carta = p_carta
 	costo = p_costo
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	accessibility_name = nombre_accesible(carta, costo)  # lector de pantalla: la carta es un dibujo sin texto propio
 	if Disposicion.escritorio:  # Windows: cursor de mano y una pista al pasar el ratón; el clic derecho abre la ficha completa (ManoUI)
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		tooltip_text = "%s · cuesta %d\nClic derecho (mantenido): ver la ficha completa" % [String(carta.get("titulo", "")), costo]
@@ -282,3 +283,9 @@ static func _lineas(f: Font, texto: String, ancho: float, tam: int) -> int:
 static func _nombre_ind(ind: String) -> String:
 	return {"aprobacion": "Aprob.", "capital": "Capital", "cohesion": "Cohes.", "fiscal": "Fiscal",
 			"riesgo_ejecucion": "Riesgo", "viviendas_anio": "viv./año", "rival": "Rival"}.get(ind, ind)
+
+
+static func nombre_accesible(c: Dictionary, n: int) -> String:
+	## Texto que lee un lector de pantalla para la carta: título, costo en movimientos y categoría (no solo el color).
+	var cat := String(NOMBRES_CAT.get(String(c.get("categoria", "")), String(c.get("categoria", "")))).capitalize()
+	return "Carta %s. Cuesta %s.%s" % [String(c.get("titulo", "")), Tema.cuantos(n, "movimiento", "movimientos"), (" Categoría: %s." % cat) if cat != "" else ""]

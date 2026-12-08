@@ -7,6 +7,8 @@ extends RefCounted
 
 const COLUMNA_H := 520  # ancho de la columna derecha en el formato horizontal
 const ALTO_COMPACTO := 700.0  # en horizontal, por debajo de este alto lógico la columna usa la disposición compacta (sin la fila «Tu mano», mano y Corrector más bajos)
+const ALTO_MANO_BAJA := 168.0  # alto de la mano en pantalla baja (antes 198): el mapa gana ~30 px (§EF punto 6)
+const ESCALA_MANO_BAJA := 0.82  # escala de las cartas en pantalla baja
 
 
 static func construir(d: PantallaDia) -> Control:
@@ -87,8 +89,9 @@ static func construir(d: PantallaDia) -> Control:
 	mm.visible = not corto  # teléfono bajo: sin la fila «Tu mano» (los movimientos siguen en la pastilla) y el mapa supera el tercio (§5)
 	col.add_child(mm)
 	d._mano = ManoUI.new()
-	d._mano.custom_minimum_size = Vector2(0, 198 if corto else 214)
-	d._mano.arriba = 30.0 if corto else 46.0  # en pantalla baja, menos aire sobre las cartas
+	d._mano.custom_minimum_size = Vector2(0, ALTO_MANO_BAJA if corto else 214)
+	d._mano.escala = ESCALA_MANO_BAJA if corto else 1.0  # 360×640: cartas al 82 % para que el mapa ocupe más de un tercio (§EF punto 6)
+	d._mano.arriba = ALTO_MANO_BAJA - ManoUI.ALTO - 4.0 if corto else 46.0  # en pantalla baja, la base de las cartas queda al pie de la mano
 	d._mano.clip_contents = false
 	d._mano.tocada.connect(d._on_carta)
 	d._mano.arrastrada.connect(d._gesto_mano)  # deslizar hacia el mapa juega; soltar sobre el ícono izquierdo delega (PR-02)
