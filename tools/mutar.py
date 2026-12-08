@@ -20,7 +20,7 @@ PRUEBAS = ["test_prueba_oro_4_semanas", "test_prueba_oro_30_dias", "test_prueba_
            # pruebas propias de cada subsistema: sin ellas, un mutante de balas, presupuesto, agenda, grafo, intermedias, carrera o director sobrevivía solo porque nadie lo miraba
            "test_balas_plata", "test_balas_bordes", "test_presupuesto_ministerial", "test_agenda_legislativa", "test_agenda_limites", "test_grafo", "test_metro_lineas",
            "test_intermedias", "test_gobernadores_obras", "test_carrera", "test_director_invariantes", "test_decisiones", "test_piso_ideologico", "test_luna_de_miel",
-           "test_cerrar_motor", "test_determinismo"]
+           "test_cerrar_motor", "test_determinismo", "test_bordes_pulido"]
 OPS = [(" >= ", " > "), (" > ", " >= "), (" <= ", " < "), (" < ", " <= "), (" == ", " != "), (" and ", " or "), (" + ", " - "), (" - ", " + ")]
 
 

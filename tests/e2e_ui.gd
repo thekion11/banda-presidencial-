@@ -43,6 +43,22 @@ func _init() -> void:
 	_correr.call_deferred()
 
 
+const CONTROL := 26  # semanas entre controles de fuga por rearmado (solo en mandatos largos; 7 8 no llega)
+
+
+func _fuera_de_pantalla(main: Node) -> int:
+	## Nodos del árbol que no cuelgan de la pantalla actual: lo que se acumula ahí sobrevive a los cambios de pantalla (fuga global).
+	var total := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	var p: Node = main._pantalla
+	return total - (p.find_children("*", "", true, false).size() + 1 if p != null and is_instance_valid(p) else 0)
+
+
+func _asentar() -> void:
+	## Deja terminar transiciones y fundidos (la pantalla anterior sigue viva mientras se desvanece) antes de contar nodos.
+	await create_timer(1.5).timeout
+	await _cuadros(3)
+
+
 func _cuadros(n: int) -> void:
 	for i in range(n):
 		await process_frame
@@ -153,6 +169,12 @@ func _correr() -> void:
 	var nodos0 := 0
 	var base_pest := {}  # pestaña -> nodos la primera vez que se vio (desde la semana 3): la fuga se mide contra la misma pestaña
 	var pest_fin := ""
+	var pest_dia_ult := ""
+	var nodos_dia_ult := 0  # nodos tras la última semana que terminó aún en la pantalla del día (al cerrar el mandato la pantalla final no es fuga)
+	# En un mandato largo el Comité y otras pestañas crecen con el contenido (más obras y leyes), no por fuga: cada CONTROL semanas se rearma la pantalla
+	# del día en la misma pestaña y se compara con la que venía abierta: la fuga es lo que sobra en la pantalla abierta (al final, el desglose muestra lo de fuera).
+	var fuera0 := 0  # nodos fuera de la pantalla actual en la semana 3 (Main, música, capas)
+	var control := {}  # {antes, fresco, mapa_fresco, semana} del último control
 	var t_max := 0.0
 	var t_suma := 0.0
 	var semanas := 0
@@ -182,17 +204,40 @@ func _correr() -> void:
 		semanas += 1
 		if semanas == 3:
 			nodos0 = nodos  # base tras estabilizarse
+			fuera0 = _fuera_de_pantalla(main)
 		t_max = maxf(t_max, ms)
 		t_suma += ms
 		var pest: String = main._pantalla._panel_actual if main._pantalla is PantallaDia else "-"
 		if semanas >= 3 and not base_pest.has(pest):
 			base_pest[pest] = nodos
 		pest_fin = pest
+		if main._pantalla is PantallaDia:
+			nodos_dia_ult = nodos
+			pest_dia_ult = pest
 		filas.append("CSV,%d,%s,%d,%s,%d,%.1f,%.0f" % [semanas, est.etapa, est.turno_actual, pest, nodos, mem, ms])
+		if semanas % CONTROL == 0 and main._pantalla is PantallaDia:
+			await _asentar()
+			var antes := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+			main.mostrar_dia()
+			await _asentar()
+			if pest != "mapa":
+				main._pantalla._abrir_panel(pest)
+				await _asentar()
+			var fresco := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+			main._pantalla._abrir_panel("mapa")
+			await _asentar()
+			control = {"antes": antes, "fresco": fresco, "mapa_fresco": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), "semana": semanas}
+			print("CONTROL,%d,%s,%d,%d,%d" % [semanas, pest, antes, fresco, control["mapa_fresco"]])
+			if pest != "mapa":
+				main._pantalla._abrir_panel(pest)
+				await _asentar()
 	print("CSV,semana,etapa,turno,pestaña,nodos,memoria_estatica_MB,ms_semana")
 	for f in filas:
 		print(f)
 	var nodos_fin := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+	if not (main._pantalla is PantallaDia) and nodos_dia_ult > 0:  # mandato cerrado (pantalla final): se compara la última semana en la pantalla del día
+		nodos_fin = nodos_dia_ult
+		pest_fin = pest_dia_ult
 	if base_pest.has(pest_fin):
 		nodos0 = int(base_pest[pest_fin])  # misma pestaña abierta: un panel abierto no es fuga
 	print("Semanas jugadas por la interfaz: %d · etapa final: %s · transición del gabinete: %s" % [semanas, main.motor.estado.etapa, "sí" if transicion else "no"])
@@ -209,4 +254,12 @@ func _correr() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(main.RUTA_GUARDADO))
 	var fuga := nodos0 > 0 and nodos_fin > nodos0 * 1.25  # nodos que crecen más de 25 %: fuga
+	if not control.is_empty():  # mandato largo: manda el último control (el contenido creció; ver arriba)
+		var base_mapa := int(base_pest.get("mapa", nodos0))
+		print("Control de la semana %d: abierta %d · rearmada %d · mapa rearmado %d (semana 3: %d)" % [control["semana"], control["antes"], control["fresco"], control["mapa_fresco"], base_mapa])
+		var fuera := _fuera_de_pantalla(main)
+		print("Nodos fuera de la pantalla: semana 3 = %d · final = %d" % [fuera0, fuera])
+		fuga = int(control["antes"]) > int(control["fresco"]) * 1.25 or fuera > maxi(fuera0 * 2, fuera0 + 30)  # el mapa rearmado es informativo: con el informe trimestral abierto (semanas múltiplo de 13) cuenta su capa
+		if fuga:
+			print("FUGA: la pantalla que venía abierta tiene más de 25 % de nodos de más que la misma pestaña rearmada")
 	quit(1 if (not _fallos.is_empty() or fuga) else 0)  # sale con error si alguna pantalla desborda, un botón es chico o hay fuga de nodos (ahora lo corre el CI)
