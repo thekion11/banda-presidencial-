@@ -129,8 +129,7 @@ func _ready() -> void:
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
 		Movimiento.presion(n)
-		if Disposicion.escritorio:  # Windows: el cursor se vuelve mano sobre todo lo que se puede pulsar
-			(n as BaseButton).mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		PistasEscritorio.enganchar(n as BaseButton)  # Windows: cursor de mano y pista al pasar el ratón por todo lo que se puede pulsar (§EF punto 8)
 
 
 func _cambiar(p: Control) -> void:

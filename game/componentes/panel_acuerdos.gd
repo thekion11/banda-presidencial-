@@ -21,7 +21,8 @@ static func crear(col: VBoxContainer, motor: MotorTurno, avisar: Callable) -> vo
 	if not pr.is_empty():
 		var a := ac.acuerdo(String(pr["id"]))
 		var cuerpo := FilasUI.col(6)
-		cuerpo.add_child(Tema.etiqueta("Propuesta de %s" % String(motor.mod.mundo.pais(String(pr["iso"])).get("nombre", "")), 14, Tema.ORO, true))
+		var pp := motor.mod.mundo.pais(String(pr["iso"]))
+		cuerpo.add_child(Tema.etiqueta("Propuesta de %s" % String(pp.get("nombre_oficial", pp.get("nombre", ""))), 14, Tema.ORO, true))  # nombre oficial (§EF punto 9)
 		cuerpo.add_child(Tema.etiqueta("%s (acuerdo inventado) · %d %% de éxito si aceptas" % [String(a["nombre"]), roundi(100.0 * ac.prob_exito(String(pr["id"]), float(cfg["propuestas"]["bono_exito"])))], 12, Tema.TEXTO, false, 600))
 		var fila := HBoxContainer.new()
 		fila.add_theme_constant_override("separation", 6)

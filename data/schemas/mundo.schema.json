@@ -29,6 +29,7 @@
         "required": [
           "iso",
           "nombre",
+          "nombre_oficial",
           "continente",
           "subregion",
           "grupo_onu"
@@ -53,6 +54,10 @@
             ]
           },
           "subregion": {
+            "type": "string",
+            "minLength": 3
+          },
+          "nombre_oficial": {
             "type": "string",
             "minLength": 3
           },

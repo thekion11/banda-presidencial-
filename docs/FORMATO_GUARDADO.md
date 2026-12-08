@@ -27,6 +27,7 @@ Hay tres ranuras (`game/componentes/ranuras.gd`, elegidas en Opciones). La **ran
 | Cambio | Efecto en los guardados viejos | Qué hacer |
 |---|---|---|
 | Cualquier archivo de `data/` que entra en `Datos.cargar_todo` (cartas, eventos, leyes, ministros, regiones…) | Cambia `huella_datos`: los guardados se descartan con aviso | Es lo esperado entre versiones; no hay migración. Para una prueba cerrada, congelar los datos. |
+| 8-dic-2026, `docs/DECISIONES.md` §EF: `data/mundo.json` suma `nombre_oficial` (punto 9) | Cambia `huella_datos`: los guardados anteriores se descartan con aviso | Aceptado por el dueño junto con el punto 5 («ojo: cambia huella»). |
 | Orden o semántica del azar (cuántas veces se llama al RNG, en qué orden) | El replay diverge: otra partida con las mismas entradas | Regenerar los oros (`tests/test_prueba_oro_*`, `tests/oro/huellas.json`) y asumir que los guardados viejos no valen |
 | Una clave nueva obligatoria en una entrada, o un tipo nuevo | `ValidarGuardado` rechaza los guardados viejos (o los nuevos, si falta en la tabla) | Subir `ValidarGuardado.VERSION`, actualizar `ENTRADAS`, regenerar `tests/oro/formato_guardado.json` |
 | Un campo nuevo o con otro tipo en `EstadoSimulacion` | La instantánea vieja se ignora (el esquema no coincide); el guardado sigue valiendo | Nada; se vuelve a reproducir una vez |

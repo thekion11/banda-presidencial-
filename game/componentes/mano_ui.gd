@@ -9,6 +9,7 @@ signal arrastrada(pos: Vector2)  # gesto de jugar la carta elegida: deslizarla h
 const ANCHO := 104.0
 const ALTO := 170.0
 var arriba: float = 46.0  # altura de reposo de las cartas en la mano (menos en pantallas bajas)
+var escala: float = 1.0  # tamaño de las cartas: en pantallas bajas (360×640) se achican para que el mapa pase el tercio (dueño, 8-dic-2026, §EF punto 6)
 const PULSACION_LARGA_MS := 450  # mantener el dedo sobre una carta abre su ficha ampliada (P10)
 
 var _pos_prev: Dictionary = {}  # id de carta -> última posición de reposo
@@ -202,10 +203,10 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		c.pivot_offset = Vector2(ANCHO * 0.5, ALTO)
 		var reposo := Vector2(x0 + paso * float(lugar[i]), arriba)
 		var rot := float(lugar[i] - (n - 1) * 0.5) * 5.0
-		var esc := Vector2.ONE
+		var esc := Vector2.ONE * escala
 		var destino := reposo
 		if i == sel:
-			esc = Vector2(1.15, 1.15)
+			esc = Vector2(1.15, 1.15) * escala
 			destino.y = arriba - 2.0  # sube y crece sin tapar la cabecera "Tu mano"
 			rot = 0.0
 		_pos_prev[id] = destino

@@ -58,5 +58,5 @@ static func margen_lateral(pantalla: Control, ancho_ventana: float) -> float:
 static func base(ventana: Vector2i) -> Vector2i:
 	var ajuste := minf(float(ventana.x) / float(BASE.x), float(ventana.y) / float(BASE.y))  # escala a la que el lienzo 1280×720 llena la ventana
 	var tope := minf(float(ventana.x) / float(ANCHO_MINIMO), float(ventana.y) / float(ALTO_MINIMO))  # escala máxima que deja el lienzo lógico por encima de los mínimos
-	var escala := minf(maxf(ajuste, ESCALA_COMODA), tope)  # al menos cómoda cuando cabe; nunca tan grande que la interfaz no quepa
+	var escala := minf(maxf(ajuste, ESCALA_COMODA) * AjustesEscritorio.factor_tamano_ui(), tope)  # al menos cómoda cuando cabe (× el tamaño elegido en Ajustes, §EF); nunca tan grande que la interfaz no quepa
 	return Vector2i(roundi(float(ventana.x) / escala), roundi(float(ventana.y) / escala))

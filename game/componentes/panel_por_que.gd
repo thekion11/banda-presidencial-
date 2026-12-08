@@ -27,7 +27,7 @@ static func conectar(refs: Dictionary, capa_de: Callable, motor_de: Callable) ->
 		var ind := String(k)
 		var c := (refs["chips"][k] as Control).get_parent().get_parent() as Control
 		c.mouse_filter = Control.MOUSE_FILTER_STOP
-		c.tooltip_text = Barras.EXPLICA_FISCAL if ind == "fiscal" else "Toca para ver por qué cambió esta semana."
+		c.tooltip_text = String(Barras.EXPLICA_INDICADOR.get(ind, "")) + " Toca para ver por qué cambió esta semana."  # Windows: pista con qué mide cada indicador (§EF punto 8)
 		c.gui_input.connect(func(ev: InputEvent) -> void:
 			var toque: bool = ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
 			var capa: Control = capa_de.call()
