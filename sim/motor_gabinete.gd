@@ -218,9 +218,11 @@ func bloqueo(carta: Dictionary) -> Dictionary:
 	return {}
 
 
-var _ctx: Dictionary = {}  # contexto de disponibilidad fijo mientras dura un recorrido largo del catálogo (ver abrir_contexto)
-
-
+var _cx_cats: Dictionary = {}  # contexto de disponibilidad fijo mientras dura un recorrido largo del catálogo (ver abrir_contexto), sin armar diccionarios
+var _cx_alias: Dictionary = {}
+var _cx_anio: int = 0
+var _cx_fiscal: float = 0.0
+var _cx_opo: bool = false
 var _ctx_nivel: int = 0
 
 
@@ -229,14 +231,18 @@ func abrir_contexto() -> void:
 	## Entre abrir y cerrar no debe cambiar el estado. Mismo resultado que `bloqueo`, sin crear diccionarios por carta.
 	_ctx_nivel += 1
 	if _ctx_nivel == 1:
-		_ctx = {"cats": categorias_activas(), "alias": _cfg()["categorias_alias"], "anio": anio_gobierno(), "fiscal": m.estado.ind("fiscal"), "opo": m.estado.etapa == "oposicion"}
+		_cx_cats = categorias_activas()
+		_cx_alias = _cfg()["categorias_alias"]
+		_cx_anio = anio_gobierno()
+		_cx_fiscal = m.estado.ind("fiscal")
+		_cx_opo = m.estado.etapa == "oposicion"
 
 
 func cerrar_contexto() -> void:
 	## Libera el contexto de consulta abierto con abrir_contexto().
 	_ctx_nivel = maxi(0, _ctx_nivel - 1)
 	if _ctx_nivel == 0:
-		_ctx = {}
+		_cx_cats = {}
 
 
 func categoria_circula(cat: String) -> bool:
@@ -248,44 +254,32 @@ func categoria_circula(cat: String) -> bool:
 
 
 func disponible(carta: Dictionary) -> bool:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Misma regla que `bloqueo` (que además explica el motivo), sin crear diccionarios. Dentro de abrir/cerrar_contexto usa valores ya calculados.
 	var cat: String = carta["categoria"]
-	var opo: bool
-	var cats: Dictionary
-	var alias: Dictionary
-	if _ctx.is_empty():
-		opo = _m.estado.etapa == "oposicion"
-		if opo != (cat == "oposicion"):
-			return false
-		if opo:
-			return true
-		cats = categorias_activas()
-		alias = _cfg()["categorias_alias"]
-	else:
-		opo = _ctx["opo"]
-		if opo != (cat == "oposicion"):
-			return false
-		if opo:
-			return true
-		cats = _ctx["cats"]
-		alias = _ctx["alias"]
+	var en_ctx := _ctx_nivel > 0  # dentro de un contexto no se resuelve la referencia débil `m` (~0,5 us por acceso) salvo que haga falta
+	var opo: bool = _cx_opo if en_ctx else m.estado.etapa == "oposicion"
+	if opo != (cat == "oposicion"):
+		return false
+	if opo:
+		return true
+	var cats: Dictionary = _cx_cats if en_ctx else categorias_activas()
+	var alias: Dictionary = _cx_alias if en_ctx else _cfg()["categorias_alias"]
 	if not cats.has(String(alias.get(cat, cat))):
 		return false
 	var d: Variant = carta.get("disponibilidad", null)
 	if d == null:
 		return true
 	if d.get("anio_desde", null) != null or d.get("anio_hasta", null) != null:
-		var anio: int = _ctx["anio"] if not _ctx.is_empty() else anio_gobierno()
+		var anio: int = _cx_anio if en_ctx else anio_gobierno()
 		if d.get("anio_desde", null) != null and anio < int(d["anio_desde"]):
 			return false
 		if d.get("anio_hasta", null) != null and anio > int(d["anio_hasta"]):
 			return false
-	if d.get("evento", null) != null and not _m.estado.eventos_ocurridos.has(String(d["evento"])):
+	if d.get("evento", null) != null and not m.estado.eventos_ocurridos.has(String(d["evento"])):
 		return false
-	if d.get("fiscal_min", null) != null and (_ctx["fiscal"] if not _ctx.is_empty() else _m.estado.ind("fiscal")) < float(d["fiscal_min"]):
+	if d.get("fiscal_min", null) != null and (_cx_fiscal if en_ctx else m.estado.ind("fiscal")) < float(d["fiscal_min"]):
 		return false
-	if d.get("meta", null) != null and not _m.estado.metas_cumplidas.has(String(d["meta"])):
+	if d.get("meta", null) != null and not m.estado.metas_cumplidas.has(String(d["meta"])):
 		return false
 	return true
 

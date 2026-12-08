@@ -178,9 +178,11 @@ func toca_informe() -> bool:
 func proyeccion(id: String, semanas: int = 0) -> Dictionary:
 	## Rango proyectado para un indicador a `semanas` (por defecto, un año): el valor esperado por la vuelta a la media, más y menos su banda,
 	## que se abre con la raíz del horizonte. {min, max}.
-	var ind := _def(id)
-	var x := valor(id)
-	var base := float(_cfg()["semanas_proyeccion"])
+	return _proyectar(_def(id), valor(id), float(_cfg()["semanas_proyeccion"]), semanas)
+
+
+static func _proyectar(ind: Dictionary, x: float, base: float, semanas: int) -> Dictionary:
+	## Cálculo de `proyeccion` con la definición, el valor y el horizonte base ya leídos (el informe lo repite ~40 veces por publicación).
 	var h := base if semanas <= 0 else float(semanas)
 	var esperado := float(ind["media"]) + (x - float(ind["media"])) * pow(1.0 - float(ind["reversion"]), h)
 	var banda := float(ind["banda"]) * sqrt(h / base)
@@ -196,9 +198,10 @@ func informe() -> Dictionary:
 	var previo: Dictionary = serie[serie.size() - 2]["valores"] if toca_informe() else serie.back()["valores"]
 	var paso := float(cfg["paso_tasa"])
 	var filas: Array[Dictionary] = []
+	var base_h := float(cfg["semanas_proyeccion"])
 	for ind in cfg["indicadores"]:
 		var id := String(ind["id"])
-		var p := proyeccion(id)
+		var p := _proyectar(_def(id), float(v.get(id, 0.0)), base_h, 0)  # = proyeccion(id), sin volver a leer el estado por cada indicador
 		var grano := paso if id == "tasa" else 0.0  # la tasa se informa en múltiplos de su paso, como la fija un banco central
 		var ahora := _visible(snappedf(float(v[id]), grano), int(ind["decimales"]))  # lo que se informa es lo que se ve: el cambio y la meta se miden con las cifras mostradas
 		var antes := _visible(snappedf(float(previo[id]), grano), int(ind["decimales"]))
@@ -212,7 +215,7 @@ func informe() -> Dictionary:
 	var clave := "en_meta" if inf >= float(meta_inf["min"]) and inf <= float(meta_inf["max"]) else ("sobre_meta" if inf > float(meta_inf["max"]) else "bajo_meta")
 	var te: Dictionary = cfg["textos_estado"]
 	var inf_base := {"semana": int(m.estado.economia["semana"]), "filas": filas, "grupos": cfg["grupos"], "inflacion": {"estado": clave, "texto": String(te[clave])}, "texto_tasa": String(te[decision]), "tasa": {"valor": snappedf(float(v["tasa"]), paso), "anterior": snappedf(float(previo["tasa"]), paso), "cambio": d_tasa, "decision": decision},
-			"comunicado": "%s %s" % [String(cfg["comunicados"]["tasa"][decision]), String(cfg["comunicados"]["inflacion"][clave])], "serie": serie.duplicate(true)}
+			"comunicado": "%s %s" % [String(cfg["comunicados"]["tasa"][decision]), String(cfg["comunicados"]["inflacion"][clave])], "serie": serie.duplicate()}  # copia superficial: los puntos de la serie no se modifican tras agregarse (cada uno es un diccionario nuevo)
 	inf_base.merge(InformeEconomia.ampliar(self, cfg, inf_base))  # resumen, tabla a tres años, corredor de la tasa, escenarios y riesgos
 	return inf_base
 

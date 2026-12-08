@@ -29,9 +29,10 @@ func afinidad(id: String) -> float:
 	return clampf(1.0 - absf(inclinacion(id) - float(m.estado.partido.get("eje_eco", 0.0))) / 2.0, 0.0, 1.0)
 
 
-func _fuerza_coalicion() -> float:
+func _fuerza_coalicion(est: EstadoSimulacion = null) -> float:
 	## Satisfacción media de la coalición (0..1) por la cohesión del gobierno (0..1); sin coalición vale 0.
-	var est := m.estado
+	if est == null:
+		est = m.estado
 	if est.coalicion.is_empty():
 		return 0.0
 	var s := 0.0
@@ -42,14 +43,21 @@ func _fuerza_coalicion() -> float:
 
 func pisos() -> Dictionary:
 	## Piso de aprobación y de voto por región (id -> puntos 0..100); sin partido o sin regiones, todos 0. El diccionario es de solo lectura (se reutiliza mientras no cambien sus entradas).
-	var rg := m.regiones
-	var est := m.estado
+	var _m := m  # una sola resolución de la referencia débil (se llama en cada cambio de aprobación)
+	var est := _m.estado
 	var p0 := est.partido
-	var clave := [_fuerza_coalicion(), p0.get("eje_eco", 0.0), p0.get("eje_inst", 0.0), p0.get("escanos_propios", 0), p0.get("region_bastion", ""), rg.pesos.size(), est.semilla]
-	if clave == _clave:
-		return _cache
+	var fz := _fuerza_coalicion(est)
+	var eco: Variant = p0.get("eje_eco", 0.0)
+	var inst: Variant = p0.get("eje_inst", 0.0)
+	var esc: Variant = p0.get("escanos_propios", 0)
+	var bas: Variant = p0.get("region_bastion", "")
+	var npesos := _m.regiones.pesos.size()
+	if not _clave.is_empty() and typeof(eco) == typeof(_clave[1]) and typeof(inst) == typeof(_clave[2]) and typeof(esc) == typeof(_clave[3]) \
+			and typeof(bas) == typeof(_clave[4]) and fz == _clave[0] and eco == _clave[1] and inst == _clave[2] and esc == _clave[3] and bas == _clave[4] \
+			and npesos == _clave[5] and est.semilla == _clave[6]:
+		return _cache  # mismas entradas que el último cálculo (comparadas sin armar un arreglo nuevo en cada llamada)
 	var res := _calcular()
-	_clave = clave
+	_clave = [fz, eco, inst, esc, bas, npesos, est.semilla]
 	_cache = res
 	return res
 
@@ -85,12 +93,20 @@ func _calcular() -> Dictionary:
 
 func nacional() -> float:
 	## Piso nacional: promedio de los pisos regionales ponderado por población.
-	var rg := m.regiones
 	var pi := pisos()
+	if is_same(pi, _nac_de):
+		return _nac_val  # mismos pisos que la última vez (la caché de pisos() no cambió): mismo promedio
+	var rg := m.regiones
 	var s := 0.0
 	for id in pi.keys():
 		s += float(pi[id]) * float(rg.pesos[id])
+	_nac_de = pi
+	_nac_val = s
 	return s
+
+
+var _nac_de: Dictionary = {}  # diccionario de pisos con que se calculó _nac_val (solo una caché)
+var _nac_val: float = 0.0
 
 
 func umbral_crisis(base: float) -> float:

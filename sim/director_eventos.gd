@@ -85,8 +85,19 @@ func mes_actual() -> int:
 	var e := m.estado
 	var base := String(cal["fecha_inicio_mandato"] if (e.etapa == "gobierno" or e.ciclo > 1) else cal["fecha_inicio_campana"])
 	var dias := (e.dia_actual - 1) if e.etapa == "gobierno" else (e.turno_actual - 1) * e.dias_por_turno
-	var t := Time.get_unix_time_from_datetime_string(base + "T00:00:00") + (dias + (e.dias_carrera if e.ciclo > 1 else 0)) * 86400
-	return int(Time.get_datetime_dict_from_unix_time(t)["month"])
+	var total := dias + (e.dias_carrera if e.ciclo > 1 else 0)
+	if total == _mes_dias and base == _mes_base:
+		return _mes_val  # misma fecha que la última consulta: no se vuelve a convertir
+	var t := Time.get_unix_time_from_datetime_string(base + "T00:00:00") + total * 86400
+	_mes_base = base
+	_mes_dias = total
+	_mes_val = int(Time.get_datetime_dict_from_unix_time(t)["month"])
+	return _mes_val
+
+
+var _mes_base: String = ""  # última fecha consultada en mes_actual (base y días) y su mes: solo una caché
+var _mes_dias: int = -1
+var _mes_val: int = 0
 
 
 func _peso_efectivo(evt: Dictionary, cfg: Dictionary, mes: int) -> float:
@@ -188,15 +199,21 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 	var pesos: PackedFloat64Array = []
 	var total := 0.0
 	var mes := 0  # se calcula solo si algún candidato depende de la estación
+	var dec: Dictionary = _m.estado.decisiones
 	for i in range(ids.size()):
-		var id := ids[i]
-		if oc.has(id) and ahora - int(oc[id]) < cd_evento:
+		var t: Variant = oc.get(ids[i])
+		if t != null and ahora - int(t) < cd_evento:
 			continue
-		if _ult_fam.has(fams[i]) and ahora - int(_ult_fam[fams[i]]) < cd_familia:
+		t = _ult_fam.get(fams[i])
+		if t != null and ahora - int(t) < cd_familia:
 			continue
 		var f := flags[i]
-		if f & 1 and not ev._cumple_requisitos(pool[i]):
-			continue
+		if f & 1:  # requisitos (misma regla que MotorEventos._cumple_requisitos, con las decisiones ya leídas)
+			var rq: Dictionary = pool[i]["requiere"]
+			if rq.has("decision") and int(dec.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]):
+				continue
+			if rq.has("relacion") and not ev._cumple_requisitos(pool[i]):
+				continue
 		if sin_menores and es_menor(pool[i]):
 			continue
 		var w := base[i]

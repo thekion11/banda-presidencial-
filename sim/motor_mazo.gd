@@ -88,28 +88,33 @@ func reponer() -> bool:
 	for c in e.mano:
 		presentes[String(c["id"])] = true
 	var restos: Array[String] = []
-	_m.gabinete.abrir_contexto()
+	var gab := _m.gabinete
+	var por_id: Dictionary = _m._cartas_por_id
+	var mazo := e.mazo
+	gab.abrir_contexto()
 	for id in e.descarte:
-		if _m.gabinete.disponible(_m._cartas_por_id[id]):
-			e.mazo.append(id)
+		if gab.disponible(por_id[id]):
+			mazo.append(id)
 		else:
 			restos.append(id)
 	e.descarte.assign(restos)
-	for id in e.mazo:
+	for id in mazo:
 		presentes[id] = true
 	for id in e.descarte:
 		presentes[id] = true
+	var ejec: Dictionary = e.cartas_ejecutadas
 	for c in _m.cartas.no_reales():  # cartas nuevas que nunca entraron al mazo (filtradas antes, p. ej. por gabinete)
 		var id := String(c["id"])
-		if not presentes.has(id) and not e.cartas_ejecutadas.has(id) and _m.gabinete.disponible(c):
-			e.mazo.append(id)
-	_m.gabinete.cerrar_contexto()
+		if not presentes.has(id) and not ejec.has(id) and gab.disponible(c):
+			mazo.append(id)
+	gab.cerrar_contexto()
 	e.mazo.append_array(_m.cartas.reales_para_mazo())
-	for i in range(e.mazo.size() - 1, 0, -1):  # Fisher-Yates con la semilla de la partida
-		var j := _m.rng.randi_range(0, i)
-		var tmp: String = e.mazo[i]
-		e.mazo[i] = e.mazo[j]
-		e.mazo[j] = tmp
+	var rng := _m.rng
+	for i in range(mazo.size() - 1, 0, -1):  # Fisher-Yates con la semilla de la partida
+		var j := rng.randi_range(0, i)
+		var tmp: String = mazo[i]
+		mazo[i] = mazo[j]
+		mazo[j] = tmp
 	return not e.mazo.is_empty()
 
 

@@ -39,11 +39,24 @@ func _iso(f: Dictionary, clave: String) -> String:
 	return Time.get_date_string_from_unix_time(Time.get_unix_time_from_datetime_string(String(f[clave]) + "T00:00:00") + e.dias_carrera * 86400)
 
 
+var _turnos: Dictionary = {}  # fecha ISO -> semana de gobierno, válido para `_turnos_dpt` días por turno (se consulta cada semana; el calendario no cambia)
+var _turnos_dpt: int = -1
+
+
 func turno_de(iso: String) -> int:
 	## Semana de gobierno (1 = primera) que contiene esa fecha ISO.
-	var base := Time.get_unix_time_from_datetime_string(String(m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]) + "T00:00:00")
+	var _m := m
+	var dpt := _m.estado.dias_por_turno
+	if dpt != _turnos_dpt:
+		_turnos.clear()
+		_turnos_dpt = dpt
+	if _turnos.has(iso):
+		return _turnos[iso]
+	var base := Time.get_unix_time_from_datetime_string(String(_m.catalogo_leyes["calendario"]["fecha_inicio_mandato"]) + "T00:00:00")
 	var dias := int((Time.get_unix_time_from_datetime_string(iso + "T00:00:00") - base) / 86400)
-	return floori(float(dias) / float(m.estado.dias_por_turno)) + 1
+	var t := floori(float(dias) / float(dpt)) + 1
+	_turnos[iso] = t
+	return t
 
 
 func proxima() -> Dictionary:
