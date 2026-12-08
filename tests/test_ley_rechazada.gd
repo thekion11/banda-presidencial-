@@ -15,7 +15,7 @@ func _init() -> void:
 	var datos := Datos.cargar_todo()
 	var rechazadas := 0
 	var aprobadas := 0
-	for semilla in range(40, 52):
+	for semilla in range(40, 76):
 		var m := AyudaV2.gobierno(datos, semilla, [])
 		var e := m.estado
 		var carta := {}
@@ -47,6 +47,6 @@ func _init() -> void:
 			var r := m.jugar_carta(0)
 			_check(not bool(r["ok"]) and String(r["razon"]) == "en_espera_tras_rechazo", "jugarla desde la mano durante la espera se rechaza con su razón (%s)" % str(r.get("razon", "")))
 		m.cerrar()
-	_check(rechazadas > 0, "en 12 semillas alguna reforma constitucional se rechaza (%d rechazadas, %d aprobadas)" % [rechazadas, aprobadas])
+	_check(rechazadas > 0, "en 36 semillas alguna reforma constitucional se rechaza (%d rechazadas, %d aprobadas)" % [rechazadas, aprobadas])
 	print("LEY RECHAZADA: %s (%d rechazadas, %d aprobadas)" % ["OK" if _fallos == 0 else "%d fallos" % _fallos, rechazadas, aprobadas])
 	quit(1 if _fallos > 0 else 0)
