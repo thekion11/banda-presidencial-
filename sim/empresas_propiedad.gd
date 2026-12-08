@@ -98,9 +98,18 @@ func n_creadas() -> int:
 	return (_st()["creadas"] as Dictionary).size()
 
 
+func limite_creadas() -> int:
+	## Empresas que se pueden crear en la carrera (§DQ): creadas_por_gobierno por cada gobierno, el actual y los cerrados (acumulable).
+	var gob := 1
+	for entrada in m.estado.carrera:
+		gob += 1 if String(entrada.get("resultado", "")) in ["fin_mandato", "crisis"] else 0
+	return int(cfg()["creadas_por_gobierno"]) * gob
+
+
 func costo_crear(modelo: String) -> float:
-	## Caja fiscal que cuesta crear una empresa con ese modelo (el socio privado de la mixta pone parte).
-	return float(cfg()["capital_fiscal"]) * float(cfg()["modelos"][modelo]["aporte_fiscal"])
+	## Caja fiscal que cuesta crear una empresa con ese modelo (el socio privado de la mixta pone parte); sube con cada empresa ya creada.
+	var c := cfg()
+	return float(c["capital_fiscal"]) * float(c["modelos"][modelo]["aporte_fiscal"]) * (1.0 + float(c["costo_creciente"]) * float(n_creadas()))
 
 
 func venta(e: Dictionary, b: String) -> float:
@@ -129,7 +138,7 @@ func verificar(accion: String, a: String, b: String) -> Dictionary:
 			return {"ok": false, "razon": "empresa_parametro"}
 		if _st()["creadas"].has(PREFIJO + a):
 			return {"ok": false, "razon": "empresa_ya_creada"}
-		if n_creadas() >= int(c["max_creadas"]):
+		if n_creadas() >= limite_creadas():
 			return {"ok": false, "razon": "empresa_tope"}
 		if m.estado.ind("fiscal") < costo_crear(b):
 			return {"ok": false, "razon": "empresa_sin_caja"}

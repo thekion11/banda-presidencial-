@@ -3,8 +3,9 @@ extends RefCounted
 ## Empresas del Estado (V3-04, sistemas v3 D): las 36 empresas reales de data/empresas_estado.json y su resultado. El resultado anual
 ## base de cada una ya está dentro de la caja fiscal de partida, así que aquí solo se suma su desvío: las ligadas a un precio
 ## (Codelco y ENAMI al cobre, ENAP al petróleo con margen invertido) ganan o pierden según el precio frente a su media y su elasticidad.
-## Cada `cada_semanas` semanas de gobierno el desvío acumulado entra a `fiscal` (acotado). La economía ya no mueve la caja con el cobre,
-## para no contarlo dos veces. Cifras en data/leyes.json › empresas_estado.
+## Cada `cada_semanas` semanas de gobierno el desvío acumulado entra a `fiscal`: el desvío por precio acotado a ± tope_precio_periodo y el
+## aporte de gestión con rendimientos decrecientes sin tope duro (curva log, Estado empresario v2, §DQ). La economía ya no mueve la caja
+## con el cobre, para no contarlo dos veces. Cifras en data/leyes.json › empresas_estado.
 ## Acciones por empresa de control total (V3-06..V3-08): retiro de utilidades, potenciar (aporte de capital), modernizar (obra con
 ## plazo), expandir, tarifa del servicio, dotación (recortar puede traer huelga) y gerente (técnico u operador político, que puede
 ## dar escándalo). Estado solo tras la primera acción: estado.extra["empresas"] = {id: {cap, retiro, tarifa, dot, gerente, exp,
@@ -55,9 +56,16 @@ func resultado_anual(e: Dictionary) -> float:
 
 func desvio_semanal() -> float:
 	## Suma de (resultado de hoy − base) / semanas del año de las reales, más el resultado completo de las creadas, menos el flujo
-	## perdido de las vendidas o cerradas: lo que este motor agrega a la caja por semana.
-	## Mismo cálculo que resultado_anual por empresa, con las tablas leídas una vez (recorre las 36 empresas cada periodo).
+	## perdido de las vendidas o cerradas: el desvío bruto por semana, antes de la curva (ver aporte_anual).
+	var p := _partes()
+	return float(p["precio"]) + float(p["gestion"])
+
+
+func _partes() -> Dictionary:
+	## {precio, gestion} por semana: desvío por precio del cobre o el petróleo (base × (factor − 1)) y el resto (gestión, modelos, creadas,
+	## vendidas o cerradas). Mismo cálculo que resultado_anual por empresa, con las tablas leídas una vez (recorre las 36 empresas cada periodo).
 	var _m := m
+	var precio := 0.0
 	var s := -prop.flujo_perdido_anual(catalogo.get("empresas", []))
 	var cfg := _cfg()
 	var el: Dictionary = cfg.get("elasticidad", {})
@@ -75,8 +83,41 @@ func desvio_semanal() -> float:
 				f = 1.0 + float(el[String(liga)]) * (eco.valor(String(liga)) / media - 1.0)
 		var mult := multiplicador(id) if acciones.has(id) else 1.0
 		var rm := prop.resultado_modelo(id) if String(modelos.get(id, "")) != "" else 0.0
-		s += base * f + absf(base) * (mult - 1.0 + rm) - (0.0 if bool(e.get("creada", false)) else base)
-	return s / float(cfg["semanas_por_anio"])
+		precio += base * (f - 1.0)
+		s += base + absf(base) * (mult - 1.0 + rm) - (0.0 if bool(e.get("creada", false)) else base)
+	var sem := float(cfg["semanas_por_anio"])
+	return {"precio": precio / sem, "gestion": s / sem}
+
+
+func rendimiento() -> float:
+	## Bono sobre la parte positiva del aporte de gestión: tecnologías (bono.recurrente.rendimiento_empresas) más habilidades, con tope_rendimiento.
+	var c: Dictionary = _cfg().get("curva", {})
+	var r := m.mod.tecnologias.recurrente("rendimiento_empresas") + m.mod.habilidad.mod("rendimiento_empresas")
+	return clampf(r, 0.0, float(c.get("tope_rendimiento", 0.0)))
+
+
+func curva(x: float) -> float:
+	## Rendimientos decrecientes sin techo (§DQ), al año: lineal hasta `lineal_hasta` y luego lineal_hasta + escala × ln(1 + exceso / escala);
+	## las pérdidas entran enteras.
+	var c: Dictionary = _cfg().get("curva", {})
+	var esc := float(c.get("escala_anual", 0.0))
+	var lin := float(c.get("lineal_hasta", 0.0))
+	if x <= lin or esc <= 0.0:
+		return x
+	return lin + esc * log(1.0 + (x - lin) / esc)
+
+
+func aporte_anual() -> Dictionary:
+	## Lo que las empresas agregan a la caja al año a este ritmo: {precio (acotado), gestion_bruta, gestion (con rendimiento y curva), total}.
+	var c := _cfg()
+	var p := _partes()
+	var sem := float(c["semanas_por_anio"])
+	var per := sem / float(c["cada_semanas"])
+	var tp := float(c["tope_precio_periodo"]) * per
+	var g := float(p["gestion"]) * sem
+	var ge := curva(g * (1.0 + rendimiento()) if g > 0.0 else g)
+	var pr := clampf(float(p["precio"]) * sem, -tp, tp)
+	return {"precio": pr, "gestion_bruta": g, "gestion": ge, "total": pr + ge}
 
 
 func resumen() -> Dictionary:
@@ -97,7 +138,7 @@ func resumen() -> Dictionary:
 
 
 func amanecer() -> void:
-	## En gobierno, cada `cada_semanas` semanas suma a la caja el desvío de esas semanas (acotado a ± tope_periodo).
+	## En gobierno, cada `cada_semanas` semanas suma a la caja el aporte de esas semanas (precio acotado, gestión con la curva).
 	var c := _cfg()
 	if c.is_empty() or empresas().is_empty() or m.estado.etapa != "gobierno":
 		return
@@ -105,7 +146,7 @@ func amanecer() -> void:
 	if m.estado.turno_actual % int(c["cada_semanas"]) != 0:
 		return
 	prop.periodo()
-	var d := clampf(desvio_semanal() * float(c["cada_semanas"]), -float(c["tope_periodo"]), float(c["tope_periodo"]))
+	var d := float(aporte_anual()["total"]) * float(c["cada_semanas"]) / float(c["semanas_por_anio"])
 	d += _periodo_acciones()
 	if not is_zero_approx(d):
 		m.fx.sumar_ind("fiscal", d, String(c["texto_motivo"]))
@@ -162,8 +203,8 @@ func verificar(accion: String, id: String, b: String) -> Dictionary:
 	var s := estado_de(id)
 	if int(s["ult"]) == m.estado.turno_actual:
 		return {"ok": false, "razon": "empresa_ya_semana"}
-	var costo := float(a[accion].get("costo_fiscal", 0.0))
-	if costo > 0.0 and m.estado.ind("fiscal") < costo:
+	var cf := costo(accion, id)
+	if cf > 0.0 and m.estado.ind("fiscal") < cf:
 		return {"ok": false, "razon": "empresa_sin_caja"}
 	match accion:
 		"retiro":
@@ -172,9 +213,6 @@ func verificar(accion: String, id: String, b: String) -> Dictionary:
 		"modernizar":
 			if int(s["mod_lista"]) >= 0:
 				return {"ok": false, "razon": "empresa_obra_en_curso"}
-		"expandir":
-			if int(s["exp"]) >= int(a["expandir"]["max"]):
-				return {"ok": false, "razon": "empresa_tope"}
 		"tarifa":
 			var t := int(s["tarifa"]) + (1 if b == "subir" else -1)
 			if not (b in ["subir", "bajar"]) or t < int(a["tarifa"]["min"]) or t > int(a["tarifa"]["max"]):
@@ -237,22 +275,23 @@ func _aplicar(accion: String, id: String, b: String) -> String:
 	var motivo := String(a["texto_motivo"])
 	var s := estado_de(id)
 	var texto := ""
-	if float(cfg.get("costo_fiscal", 0.0)) > 0.0:
-		m.fx.sumar_ind("fiscal", -float(cfg["costo_fiscal"]), motivo)
+	var cf := costo(accion, id)
+	if cf > 0.0:
+		m.fx.sumar_ind("fiscal", -cf, motivo)
 	match accion:
 		"retiro":
 			s["retiro"] = float(int(b)) / 100.0
 			texto = "Retiro de utilidades fijado en %s %%." % b
 		"potenciar":
-			s["cap"] = _cap(float(s["cap"]) + float(cfg["capacidad"]))
+			s["cap"] = _crecer(float(s["cap"]), float(cfg["capacidad"]))
 			texto = "Aporte de capital hecho: la empresa rinde más."
 		"modernizar":
 			s["mod_lista"] = m.estado.turno_actual + int(cfg["semanas"])
 			s["mod_cap"] = float(cfg["capacidad"])
 			texto = "Modernización en marcha: lista en %d semanas." % int(cfg["semanas"])
 		"expandir":
+			s["cap"] = _crecer(float(s["cap"]), float(cfg["capacidad"]))
 			s["exp"] = int(s["exp"]) + 1
-			s["cap"] = _cap(float(s["cap"]) + float(cfg["capacidad"]))
 			m.fx.delta_aprobacion(float(cfg["aprobacion"]), "")
 			texto = "Expansión inaugurada: más cobertura y algo de aprobación."
 		"tarifa":
@@ -283,7 +322,21 @@ func _aplicar(accion: String, id: String, b: String) -> String:
 
 
 func _cap(v: float) -> float:
-	return clampf(v, float(_acc()["capacidad_min"]), float(_acc()["capacidad_max"]))
+	return maxf(v, float(_acc()["capacidad_min"]))
+
+
+func _crecer(cap: float, g: float) -> float:
+	## Suma capacidad sin techo (§DQ): la ganancia se divide por (1 + capacidad actual / escala_capacidad), cada vez más lenta.
+	return _cap(cap + g / (1.0 + maxf(cap, 0.0) / float(_acc()["escala_capacidad"])))
+
+
+func costo(accion: String, id: String) -> float:
+	## Caja que cuesta la acción hoy (la expansión sube con cada expansión hecha).
+	var a: Dictionary = _acc()[accion]
+	var c := float(a.get("costo_fiscal", 0.0))
+	if a.has("costo_creciente"):
+		c *= 1.0 + float(a["costo_creciente"]) * float(int(estado_de(id)["exp"]))
+	return c
 
 
 func _guardar(id: String, s: Dictionary) -> void:
@@ -310,7 +363,7 @@ func _periodo_acciones() -> float:
 		extra += dif * maxf(resultado_anual(e), 0.0) * float(c["cada_semanas"]) / float(c["semanas_por_anio"])
 		s["cap"] = _cap(float(s["cap"]) - dif * float(a["efecto_retiro_capacidad"]))
 		if int(s["mod_lista"]) >= 0 and m.estado.turno_actual >= int(s["mod_lista"]):
-			s["cap"] = _cap(float(s["cap"]) + float(s["mod_cap"]))
+			s["cap"] = _crecer(float(s["cap"]), float(s["mod_cap"]))
 			s["mod_lista"] = -1
 			s["mod_cap"] = 0.0
 		if String(s["gerente"]) != "":

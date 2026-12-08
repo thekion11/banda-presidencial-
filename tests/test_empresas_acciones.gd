@@ -1,6 +1,6 @@
 extends SceneTree
 ## V3-06..V3-08: acciones por empresa. Fuera del gobierno se rechazan; en gobierno: retiro, potenciar, modernizar (lista en su plazo),
-## expandir (con tope), tarifa, dotación y gerente cambian el estado y el resultado; una por empresa por semana; las parciales no
+## expandir (sin tope duro: costo creciente y crecimiento cada vez más lento), tarifa, dotación y gerente cambian el estado y el resultado; una por empresa por semana; las parciales no
 ## se gestionan; las razones tienen texto; sin acciones no se crea estado; el replay con acciones es idéntico.
 
 var _fallos := 0
@@ -56,11 +56,21 @@ func _init() -> void:
 	_check(int(me.estado_de("enap")["mod_lista"]) == -1 and float(me.estado_de("enap")["cap"]) > 0.0, "la modernización queda lista en su plazo")
 	_check(String(me.actuar("modernizar", "enap").get("razon", "")) != "empresa_obra_en_curso", "tras terminar se puede modernizar de nuevo")
 	var n := 0
-	for _i in range(5):
+	var costos: Array = []
+	var ganancias: Array = []
+	for _i in range(5):  # §DQ: sin tope duro de expansiones; cada una cuesta más y suma menos capacidad
+		var c0 := me.costo("expandir", "polla")
+		var cap0 := float(me.estado_de("polla")["cap"])
+		var f1 := m.estado.ind("fiscal")
 		if bool(me.actuar("expandir", "polla")["ok"]):
 			n += 1
+			costos.append(c0)
+			ganancias.append(float(me.estado_de("polla")["cap"]) - cap0)
+			_check(is_equal_approx(f1 - m.estado.ind("fiscal"), c0), "la expansión cobra su costo creciente")
 		m.terminar_turno()
-	_check(n == int(datos["leyes"]["empresas_estado"]["acciones"]["expandir"]["max"]), "las expansiones tienen tope (%d)" % n)
+	_check(n == 5, "las expansiones no tienen tope duro (%d de 5)" % n)
+	for k in range(1, costos.size()):
+		_check(float(costos[k]) > float(costos[k - 1]) and float(ganancias[k]) < float(ganancias[k - 1]) and float(ganancias[k]) > 0.0, "cada expansión cuesta más y crece menos (%d)" % k)
 	for r in ["empresa_invalida", "empresa_sin_gobierno", "empresa_parcial", "empresa_ya_semana", "empresa_sin_caja", "empresa_parametro", "empresa_obra_en_curso", "empresa_tope"]:
 		_check(Razones.TEXTOS.has(r), "la razón %s tiene texto" % r)
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))

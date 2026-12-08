@@ -220,8 +220,8 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 	var s := me.estado_de(id)
 	var a: Dictionary = motor.catalogo_leyes["empresas_estado"]["acciones"]
 	cuerpo.add_child(Tema.etiqueta("GESTIÓN", 10, Tema.ORO, false, 700))
-	var est := "Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d/%d" % [roundi(float(s["retiro"]) * 100.0), int(s["tarifa"]),
-			roundi(float(s["dot"]) * 100.0), {"": "de partida", "tecnico": "técnico", "operador": "operador político"}.get(String(s["gerente"]), ""), int(s["exp"]), int(a["expandir"]["max"])]
+	var est := "Retiro %d %% · tarifa %+d · dotación %d %% · gerente %s · expansiones %d" % [roundi(float(s["retiro"]) * 100.0), int(s["tarifa"]),
+			roundi(float(s["dot"]) * 100.0), {"": "de partida", "tecnico": "técnico", "operador": "operador político"}.get(String(s["gerente"]), ""), int(s["exp"])]
 	if int(s["mod_lista"]) >= 0:
 		est += " · modernización lista en la semana %d" % int(s["mod_lista"])
 	cuerpo.add_child(Tema.etiqueta(est, 11, Tema.TEXTO_SUAVE))
@@ -260,7 +260,7 @@ static func _gestion(motor: MotorTurno, e: Dictionary, cuerpo: VBoxContainer, ve
 			fila.add_child(b)
 		cuerpo.add_child(fila)
 	cuerpo.add_child(Tema.etiqueta("Potenciar cuesta %s; Expandir %s y da aprobación; Modernizar %s y rinde en %d semanas. Retirar más da caja hoy y quita inversión; recortar personal puede traer huelga; un operador da capital pero rinde menos y arriesga escándalos." % [
-			usd(motor, -float(a["potenciar"]["costo_fiscal"])), usd(motor, -float(a["expandir"]["costo_fiscal"])), usd(motor, -float(a["modernizar"]["costo_fiscal"])), int(a["modernizar"]["semanas"])], 10, Tema.TEXTO_SUAVE))
+			usd(motor, -float(a["potenciar"]["costo_fiscal"])), usd(motor, -me.costo("expandir", id)), usd(motor, -float(a["modernizar"]["costo_fiscal"])), int(a["modernizar"]["semanas"])], 10, Tema.TEXTO_SUAVE))
 	if not pr.is_empty():
 		cuerpo.add_child(Tema.etiqueta("Cada ley de empresas cuesta %s de capital político. Privatizar hoy daría %s una vez y se pierde su flujo para siempre; cerrar cuesta %s en indemnizaciones." % [
 				Tema.dec(float(pr["costo_capital_ley"]), 1), usd(motor, me.prop.venta(e, "total")), usd(motor, -me.prop.indemnizacion(e))], 10, Tema.TEXTO_SUAVE))
@@ -311,7 +311,7 @@ static func panel_crear(motor: MotorTurno, aviso: String = "") -> Control:
 	if pr.is_empty():
 		return velo
 	cuerpo.add_child(Tema.etiqueta("Crear una empresa es una ley: cuesta %s de capital político y el capital inicial sale de la caja. Elige el modelo al aprobarla (%d de %d creadas)." % [
-			Tema.dec(float(pr["costo_capital_ley"]), 1), me.prop.n_creadas(), int(pr["max_creadas"])], 12, Tema.TEXTO))
+			Tema.dec(float(pr["costo_capital_ley"]), 1), me.prop.n_creadas(), me.prop.limite_creadas()], 12, Tema.TEXTO))
 	if aviso != "":
 		var av := Tema.etiqueta(aviso, 12, Tema.TEXTO, false, 600)
 		av.name = "AvisoCrear"
