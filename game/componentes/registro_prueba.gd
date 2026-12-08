@@ -2,6 +2,8 @@ class_name RegistroPrueba
 extends RefCounted
 ## Registro LOCAL para las pruebas con personas: una línea JSON por acción en user://registro_prueba.jsonl.
 ## No sale del teléfono: el jugador lo copia a mano desde «Informe de prueba». No guarda datos personales.
+## Va unido a Opciones › «Métricas de prueba» (dueño, 8-dic-2026, §DY: «si juntalo con las metricas nuevas»): APAGADO por
+## defecto y sin la semilla (cada partida se identifica con un código anónimo).
 
 const RUTA := "user://registro_prueba.jsonl"
 const MAX_LINEAS := 1500
@@ -10,10 +12,10 @@ static var _n: int = -1  # líneas del archivo (se cuentan una vez)
 
 
 static func anotar(tipo: String, motor: MotorTurno, huella: String, extra: Dictionary = {}) -> void:
-	if motor == null:
+	if motor == null or not Ajustes.leer("metricas"):
 		return
 	var e := motor.estado
-	var linea := {"t": int(Time.get_unix_time_from_system()), "ev": tipo, "sem": e.semilla, "d": huella.substr(0, 8), "etapa": e.etapa,
+	var linea := {"t": int(Time.get_unix_time_from_system()), "ev": tipo, "sem": "%08x" % (hash(e.semilla) & 0xffffffff), "d": huella.substr(0, 8), "etapa": e.etapa,
 			"turno": e.turno_actual, "ap": snappedf(e.ind("aprobacion"), 0.1), "mov": e.pa_actual, "ent": e.entradas.size(),
 			"fps": int(Engine.get_frames_per_second()), "mem": int(OS.get_static_memory_usage() / 1048576.0)}
 	linea.merge(extra)
@@ -62,15 +64,21 @@ static func informe() -> String:
 				fps_min = mini(fps_min, int(d["fps"]))
 			mem_max = maxi(mem_max, int(d["mem"]))
 			if d["ev"] == "fin":
-				finales.append("semilla %s: %s, puntaje %s" % [s, d.get("motivo", "?"), d.get("puntaje", "?")])
+				finales.append("partida %s: %s, puntaje %s" % [s, d.get("motivo", "?"), d.get("puntaje", "?")])
 	cab.append("partidas registradas: %d · fps mínimo observado: %s · memoria estática máx: %d MB" % [por_semilla.size(), str(fps_min) if fps_min < 999 else "?", mem_max])
 	for s in por_semilla.keys():
 		var p: Dictionary = por_semilla[s]
-		cab.append("- semilla %s: %d acciones, turno máx %d, etapa %s, aprobación %s, duración %d min" % [s, p["acciones"], p["turno_max"], p["etapa"], p["ap"], int((int(p["t1"]) - int(p["t0"])) / 60)])
+		cab.append("- partida %s: %d acciones, turno máx %d, etapa %s, aprobación %s, duración %d min" % [s, p["acciones"], p["turno_max"], p["etapa"], p["ap"], int((int(p["t1"]) - int(p["t0"])) / 60)])
 	if por_semilla.is_empty():
-		cab.append("Todavía no hay partidas registradas: juega una partida y vuelve aquí; el informe se llena solo con tus acciones (turno, aprobación, fps y memoria).")
+		cab.append("Todavía no hay partidas registradas. Activa Opciones › «Métricas de prueba», juega una partida y vuelve aquí: el informe se llena solo con tus acciones (turno, aprobación, fps y memoria).")
 	for f in finales:
 		cab.append("  fin · " + f)
 	cab.append("")
 	cab.append("Cuéntame también: ¿qué te confundió?, ¿ganaste la elección?, ¿se trabó o se vio mal algo?, ¿qué cambiarías?")
 	return "\n".join(cab)
+
+
+static func borrar() -> void:
+	if FileAccess.file_exists(RUTA):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA))
+	_n = 0
