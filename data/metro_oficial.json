@@ -193,29 +193,70 @@
   {
    "linea": "L7",
    "estado": "en construcción",
-   "apertura": "est. 2028",
+   "apertura": "dic-2028 (meta oficial; posible atraso)",
+   "dia": "por confirmar",
    "estaciones": 19,
-   "trazado": "Renca (Brasil) - Vitacura/Estoril"
+   "trazado": "Renca (Brasil) - Vitacura (Estoril)",
+   "fuente": "fuentes.json#prensa_metro_fechas_2026",
+   "verificado": "prensa con cita de Metro"
   },
   {
    "linea": "L8",
-   "estado": "en licitación",
-   "apertura": "c. 2032-2033",
-   "estaciones": 14
+   "estado": "en ingeniería/licitación",
+   "apertura": "2032 tramo 1 (Mall Plaza Tobalaba - Chile España, 11 est.); 2033 tramo 2 (Chile España - Los Leones, 3 est.)",
+   "dia": "por confirmar",
+   "estaciones": 14,
+   "fuente": "fuentes.json#metro_l8_ficha_2024",
+   "verificado": "metro.cl (ficha oficial mayo 2024); nombres de estaciones provisionales"
   },
   {
    "linea": "L9",
    "estado": "en construcción por tramos",
-   "apertura": "2030 (Bío Bío - La Pintana), 2032, 2033",
-   "estaciones": 19
+   "apertura": "2030 tramo 1 (Bío Bío - Plaza de La Pintana); 2032 tramo 2 (Puente Cal y Canto - Bío Bío); 2033 tramo 3 (Plaza de La Pintana - Plaza de Puente Alto, por Bajos de Mena)",
+   "dia": "por confirmar",
+   "estaciones": 19,
+   "fuente": "fuentes.json#prensa_metro_fechas_2026",
+   "verificado": "prensa con cita de Metro"
   },
   {
    "linea": "Extensión L6",
    "estado": "en construcción",
-   "apertura": "desde 2028 (Lo Errázuriz, Isidora Goyenechea)"
+   "apertura": "por confirmar (desde 2028 según prensa)",
+   "estaciones": 2,
+   "trazado": "Cerrillos - Lo Errázuriz y Los Leones - Isidora Goyenechea",
+   "fuente": "fuentes.json#metro_l8_ficha_2024",
+   "verificado": "metro.cl: 4 km y 2 estaciones en construcción; nombres de terminales y fecha sin verificar"
+  },
+  {
+   "linea": "Línea A",
+   "estado": "en ingeniería",
+   "apertura": "2032",
+   "dia": "por confirmar",
+   "estaciones": 2,
+   "trazado": "Huelén (L7, Cerro Navia) - Aeropuerto Arturo Merino Benítez, 6,5 km",
+   "fuente": "fuentes.json#prensa_metro_fechas_2026",
+   "verificado": "sin verificar en fuente oficial (prensa con cita de Metro y del Presidente; metro.cl bloquea consultas automáticas)"
   }
  ],
  "discrepancias": [
   "Los Leones L1-L8: 2033 (L1 y L8) frente a 2030 (L6), sin resolver"
- ]
+ ],
+ "mapa_dueno": {
+  "fuente": "fuentes.json#mapa_dueno_metro_2026",
+  "nota": "mapa aportado por el dueño (8-dic-2026), sin verificar. Mapa esquemático no oficial; diferencias con los datos del juego, sin aplicar salvo donde una fuente oficial coincide.",
+  "diferencias": [
+   "L4: el mapa la extiende de Plaza de Puente Alto a Ejército Libertador, Valle Central y Bajos de Mena. Es el plan de 2018; desde 2023 Metro sirve Bajos de Mena con el tramo 3 de la L9 (prensa con cita de Metro). No se aplica.",
+   "L9: el mapa termina en La Pintana y nombra Mussa, Linares, Lo Martínez y Antu Mapu; el juego (OSM) tiene Salvador Allende, Berlioz, Fernández Albano, Antumapu, Plaza de La Pintana y sigue a Bajos de Mena y Plaza de Puente Alto. Nombres sin verificar en fuente oficial.",
+   "L8: el mapa nombra Diagonal Oriente, Dublé Almeyda, Los Alerces, Poeta Vicente Huidobro, Dr. Amador Neghme, La Florida, Camilo Henríquez, Portales y Plaza Tobalaba; el juego (OSM) tiene Campus Oriente, Juan Gómez Millas, Zañartu, Punta de Rieles, Juan Pinto Durán, La Florida Alto, Trinidad Oriente, Diego Portales y El Peral. La ficha de Metro (2024) usa nombres provisionales (Los Alerces, Macul con Rodrigo Araya, Alessandri con Grecia): por confirmar.",
+   "L7: el mapa la extiende al oriente a San Damián y Lo Barnechea y al poniente al Aeropuerto; ninguna extensión aparece en fuente oficial (el aeropuerto es la Línea A desde Huelén). Nombra Neptuno y Walker Martínez donde el juego tiene Cerro Navia y General Velásquez/Parque de los Reyes.",
+   "L6: el mapa la extiende al poniente a Américo Vespucio, Esquina Blanca, Plaza de Maipú, Hospital El Carmen y Las Naciones; la extensión oficial es solo Lo Errázuriz e Isidora Goyenechea (2 estaciones).",
+   "L4A: el mapa la extiende al poniente (Lo Espejo, Camino a Lonquén, Américo Vespucio, Segunda Transversal, Del Sol); sin fuente oficial.",
+   "L5: el mapa agrega Pajaritos Sur al sur de Plaza de Maipú; sin fuente oficial.",
+   "L1: el mapa agrega un ramal de San Pablo a Neptuno (L7); sin fuente oficial.",
+   "L2 (Hospital El Pino) y L3 (Plaza Quilicura - Fernando Castillo Velasco): coinciden con el juego (ya abiertas).",
+   "Tren Nos: el mapa agrega Cementerio Metropolitano entre Lo Espejo y Lo Blanco; EFE lista 10 estaciones sin ella. No se aplica.",
+   "Tren Melipilla: el mapa muestra Lo Errázuriz, Américo Vespucio, Tres Poniente y Ciudad Satélite; EFE confirma 61 km y 11 estaciones con servicio Talagante - Lo Errázuriz en 2028 y hasta Melipilla desde el 2.º semestre de 2029, sin lista de nombres en su página. Nombres por confirmar.",
+   "Tren Batuco: el mapa muestra Quinta Normal y Las Industrias; EFE confirma 8 estaciones (Renca, Quilicura, Lampa) sin lista de nombres en su página. Nombres y fecha por confirmar."
+  ]
+ }
 }
