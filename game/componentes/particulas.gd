@@ -2,11 +2,15 @@ class_name Particulas
 extends Control
 ## Partículas de ambiente (dirección visual v4): «motas» doradas y crema que suben lento en el fondo del menú,
 ## y «confeti» oro, rojo y crema al ganar la elección. Solo presentación: su azar no toca la semilla de la partida.
+## §DS-7 (8-dic-2026, dueño: «ambos pero difrentes estilos»): el confeti tiene estilos. «eleccion» (papelitos que caen), «metas»
+## (chispas doradas que saltan desde abajo, al cumplir una meta de «Buscar metas») y «legado» (serpentinas largas que bajan lento,
+## al cumplir una meta de legado de la campaña).
 ## Con Ajustes › Animaciones apagado o en modo headless no se dibuja ni procesa nada.
 
 var modo: String = "motas"  # "motas" | "confeti"
 var cantidad: int = 22
 var duracion: float = 3.2  # confeti: segundos emitiendo; luego se apaga solo
+var estilo: String = "eleccion"  # confeti: "eleccion" | "metas" | "legado"
 
 var _p: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
@@ -28,6 +32,12 @@ func _ready() -> void:
 func _nueva(inicial: bool) -> Dictionary:
 	var w := maxf(size.x, Tema.ANCHO)
 	var h := maxf(size.y, Tema.ALTO)
+	if modo == "confeti" and estilo == "metas":  # chispas: saltan desde el borde inferior y caen por gravedad
+		return {"pos": Vector2(w * 0.5 + _rng.randf_range(-w * 0.25, w * 0.25), h + 8.0), "vel": Vector2(_rng.randf_range(-120.0, 120.0), -_rng.randf_range(420.0, 620.0)),
+			"giro": 0.0, "ang": 0.0, "tam": Vector2.ONE * _rng.randf_range(2.5, 4.5), "color": Tema.ORO if _rng.randf() < 0.7 else Tema.CREMA, "grav": 520.0}
+	if modo == "confeti" and estilo == "legado":  # serpentinas: tiras largas que bajan lento y se mecen
+		return {"pos": Vector2(_rng.randf_range(0.0, w), _rng.randf_range(-h * 0.4, -20.0) if inicial else -40.0), "vel": Vector2(_rng.randf_range(-12.0, 12.0), _rng.randf_range(70.0, 120.0)),
+			"giro": _rng.randf_range(-1.5, 1.5), "ang": _rng.randf_range(-0.4, 0.4), "tam": Vector2(3.0, _rng.randf_range(22.0, 34.0)), "color": [Tema.ORO, Tema.CREMA][_rng.randi_range(0, 1)]}
 	if modo == "confeti":
 		var col: Color = [Tema.ORO, Tema.ROJO, Tema.CREMA][_rng.randi_range(0, 2)]
 		return {"pos": Vector2(_rng.randf_range(0.0, w), _rng.randf_range(-h * 0.3, -10.0) if inicial else -14.0),
@@ -48,6 +58,7 @@ func _process(delta: float) -> void:
 		if modo == "confeti":
 			p["ang"] = float(p["ang"]) + float(p["giro"]) * delta
 			p["vel"].x += sin(_t * 3.0 + float(p["ang"])) * 20.0 * delta
+			p["vel"].y += float(p.get("grav", 0.0)) * delta
 			if p["pos"].y < h + 20.0:
 				vivas.append(p)
 			elif _t < duracion:
@@ -69,7 +80,11 @@ func _draw() -> void:
 		if modo == "confeti":
 			draw_set_transform(p["pos"], float(p["ang"]), Vector2.ONE)
 			var t: Vector2 = p["tam"]
-			draw_rect(Rect2(-t * 0.5, t), p["color"])
+			if estilo == "metas":
+				draw_circle(Vector2.ZERO, t.x * 2.0, Color(p["color"], 0.25))
+				draw_circle(Vector2.ZERO, t.x, p["color"])
+			else:
+				draw_rect(Rect2(-t * 0.5, t), p["color"])
 		else:
 			var y: float = p["pos"].y
 			var vida := clampf((y - h * 0.2) / (h * 0.25), 0.0, 1.0) * clampf((h - y) / 60.0, 0.0, 1.0)
@@ -78,3 +93,29 @@ func _draw() -> void:
 			draw_circle(p["pos"], float(p["tam"]) * 2.2, Color(col, a * 0.18))
 			draw_circle(p["pos"], float(p["tam"]), Color(col, a))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+static func lanzar(arbol: SceneTree, p_estilo: String, p_cantidad: int, p_duracion: float) -> void:
+	## Confeti de un estilo sobre toda la pantalla (se apaga solo y respeta «Reducir movimiento»).
+	if arbol == null:
+		return
+	var conf := Particulas.new()
+	conf.modo = "confeti"
+	conf.estilo = p_estilo
+	conf.cantidad = p_cantidad
+	conf.duracion = p_duracion
+	arbol.root.add_child(conf)
+
+
+static func revisar_legado(arbol: SceneTree, estado: EstadoSimulacion) -> bool:
+	## Tras cada acción del día: si subieron las metas de legado cumplidas, serpentinas («legado»). Lleva la cuenta en un metadato del
+	## estado (no entra en la huella). La primera vez solo anota. Devuelve true si celebró.
+	var n := 0
+	for pr in estado.promesas_campana:
+		n += 1 if bool(pr["cumplida"]) else 0
+	var antes := int(estado.get_meta("_legado_cumplidas", -1))
+	estado.set_meta("_legado_cumplidas", n)
+	if antes < 0 or n <= antes or estado.etapa != "gobierno":
+		return false
+	lanzar(arbol, "legado", 26, 1.8)
+	return true
