@@ -27,7 +27,7 @@ func _ready() -> void:
 		col.offset_right = 64.0 + 520.0
 	col.offset_top = 60.0 if Tema.pantalla_baja() else 84.0  # teléfono bajo con letra grande: el pie legal no cabía
 	col.offset_bottom = -40
-	col.add_theme_constant_override("separation", 12)
+	col.add_theme_constant_override("separation", 6)  # 6 px: con letra ×1,5 el aviso legal completo cabe sobre el borde (test_textos)
 	add_child(col)
 	var marca := HBoxContainer.new()
 	marca.add_theme_constant_override("separation", 10)
@@ -84,7 +84,7 @@ func _ready() -> void:
 		b.pressed.connect(a[2])
 		grilla.add_child(b)
 	col.add_child(grilla)
-	col.add_child(Tema.etiqueta("Ficción satírica: políticos reales solo con alias y retratos recreados; cifras ilustrativas.", 10, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Obra de ficción satírica: los políticos reales aparecen solo con alias y retratos recreados; los demás personajes son ficticios y las cifras, ilustrativas.", 10, Tema.TEXTO_SUAVE))
 	Movimiento.escalonar(col, 0.05, 0.045)
 	Movimiento.halo(n)
 
