@@ -132,7 +132,10 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 	izq.add_child(detalle)
 	confirmar.pressed.connect(func() -> void:
 		var r := motor.delegar_carta(idx, String(elegido[0]), region)
+		var capa := raiz.get_parent() as Control
 		cerrar.call()
+		if capa != null and bool(r.get("ok", false)):  # mejora #61: un sello marca la carta delegada
+			Feedback.sello(capa, "FALLÓ" if bool(r.get("fallo", false)) or bool(r.get("escandalo", false)) else "DELEGADA", Tema.ROJO if bool(r.get("escandalo", false)) else Tema.ORO)
 		al_terminar.call(r))
 	var cancelar := Tema.boton("Cancelar", Tema.PANEL, Tema.TEXTO, 14, 44)
 	cancelar.pressed.connect(cerrar)

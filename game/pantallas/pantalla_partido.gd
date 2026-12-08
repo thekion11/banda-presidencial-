@@ -330,7 +330,7 @@ func _mostrar_fundacion() -> void:
 	form.add_child(_dificultad)
 	var desc := Tema.etiqueta("", 11, Tema.TEXTO_SUAVE)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var _mostrar := func(_i: int = 0) -> void: desc.text = String(niveles[String(_dificultad.get_item_metadata(_dificultad.selected))]["descripcion"])
+	var _mostrar := func(_i: int = 0) -> void: desc.text = texto_dificultad(niveles[String(_dificultad.get_item_metadata(_dificultad.selected))], float(datos["leyes"]["hemiciclo"]["umbral_victoria_presidencial"]))
 	_dificultad.item_selected.connect(_mostrar)
 	_mostrar.call()
 	form.add_child(desc)
@@ -338,6 +338,12 @@ func _mostrar_fundacion() -> void:
 	ir.pressed.connect(_fundar)
 	_contenido.add_child(ir)
 	Movimiento.escalonar(_contenido, 0.0, 0.06)
+
+
+static func texto_dificultad(nivel: Dictionary, umbral_base: float) -> String:
+	## Mejora #82: la descripción del nivel con cifras concretas (desde data/leyes.json): votos para ganar y aprobación de partida.
+	var ap := float(nivel["aprobacion_inicial"])
+	return "%s Para ganar: %s de los votos; aprobación de partida %s." % [String(nivel["descripcion"]), Tema.pct(umbral_base + float(nivel["umbral_delta"])), "sin cambio" if is_zero_approx(ap) else Tema.dec_signo(ap) + " puntos"]
 
 
 func _fundar() -> void:

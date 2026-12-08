@@ -154,7 +154,7 @@ static func crear(obra: Dictionary, fases: Array, al_cerrar: Callable, al_ver_ma
 	var barra := ProgressBar.new()
 	barra.show_percentage = false
 	barra.custom_minimum_size = Vector2(0, 7)
-	barra.value = 100.0 * float(obra["dias_avanzados"]) / float(obra["dias_totales"])
+	Movimiento.barra(barra, 100.0 * float(obra["dias_avanzados"]) / float(obra["dias_totales"]), 0.0)  # mejora #57: la barra se llena al abrir la ficha
 	barra.add_theme_stylebox_override("background", Tema.caja(Color("#E0DACB"), 4))
 	barra.add_theme_stylebox_override("fill", Tema.caja(Tema.ROJO, 4))
 	medio.add_child(barra)

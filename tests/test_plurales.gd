@@ -21,6 +21,10 @@ func _archivos(dir: String, salida: Array) -> void:
 
 func _init() -> void:
 	_check(Tema.cuantos(1, "carta", "cartas") == "1 carta" and Tema.cuantos(0, "carta", "cartas") == "0 cartas" and Tema.cuantos(3, "asesor", "asesores") == "3 asesores", "Tema.cuantos concuerda 0, 1 y varios")
+	# Mejora #259 (03-dic): los avisos con semanas concuerdan con 1.
+	_check(Barras.sufijo_carta({"futuro": 1}) == " Habrá consecuencias en una semana.", "consecuencias en una semana: " + Barras.sufijo_carta({"futuro": 1}))
+	_check(Barras.sufijo_carta({"futuro": 3}) == " Habrá consecuencias en unas 3 semanas.", "consecuencias en unas 3 semanas")
+	_check(FichaAmpliada._lineas_extra({"diferido": {"semanas": 1, "efectos": []}})[0].begins_with("En 1 semana:"), "diferido de 1 semana")
 	var rx := RegEx.new()
 	rx.compile("\"[^\"\\n]*[a-záéíóúñ]\\((s|es|as|os)\\)[^\"\\n]*\"")
 	var archivos: Array = []

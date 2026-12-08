@@ -38,7 +38,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var b := Tema.boton("Despedir" if contratado else "Contratar · +%d por semana" % int(cfg["movimientos_extra"]), Tema.PANEL.lightened(0.12) if contratado else Tema.ROJO, Tema.TEXTO, 13, 44)
 		b.pressed.connect(func() -> void:
 			var r := motor.despedir_asesor(id) if contratado else motor.contratar_asesor(id)
-			avisar.call(("Asesor despedido." if contratado else "Asesor contratado: +1 movimiento desde el próximo turno.") if bool(r["ok"]) else Razones.texto(r))
+			avisar.call(("Asesor despedido." if contratado else "Asesor contratado: +1 movimiento desde la próxima semana.") if bool(r["ok"]) else Razones.texto(r))
 			cambio.call())
 		v.add_child(b)
 		col.add_child(FilasUI.tarjeta(v, Tema.PANEL, Tema.ORO if contratado else Color(0, 0, 0, 0)))
