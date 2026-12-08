@@ -780,6 +780,22 @@
 - `static cargar(datos: Dictionary, guardado: Dictionary, instantanea: Dictionary = {}, huella_datos: String = "", sha_guardado: String = "") -> MotorTurno` — Continúa un guardado: con una instantánea válida (ver Instantanea) restaura el estado directamente; si no, reproduce el historial.
 - `static reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno` — Reconstruye la partida exacta desde semilla + partido + entradas del jugador.
 
+## `PartidoEstructura` (`sim/partido_estructura.gd`)
+
+- `cfg() -> Dictionary` — Fila data/leyes.json › partido_estructura ({} si no existe).
+- `iniciar() -> void` — Al empezar la etapa previa: crea la estructura del partido con la militancia inicial.
+- `activa() -> bool` — true si este periodo tiene partido estructurado (partida nueva con etapa previa).
+- `directiva() -> String` — Estilo de directiva elegido («tecnica», «territorial», «mediatica») o vacío.
+- `figura(region: String) -> String` — Tipo de cabeza de lista de la región o vacío.
+- `militantes() -> int` — Afiliados al partido (ilustrativo).
+- `verificar(accion: String, region: String, valor: String) -> Dictionary` — {ok} o {ok: false, razon}: directiva una vez; figura solo en regiones con lista inscrita y con tope de rostros nacionales.
+- `actuar(accion: String, region: String, valor: String) -> Dictionary` — Elige la directiva o un cabeza de lista. Sin costo en movimientos; se registra la entrada «partido_org».
+- `calidad_extra() -> float` — Preparación extra por carta jugada en la etapa previa (directiva técnica).
+- `bono(region: String) -> float` — Puntos de voto que la estructura suma a la lista de la región: directiva, cabeza de lista y militancia (con tope).
+- `semana() -> void` — Cierre de semana de la etapa previa o de la campaña: la militancia crece con la aprobación (y la directiva mediática).
+- `cobrar_fondos(resultado: Dictionary) -> float` — Tras la elección parlamentaria: aporte estatal por voto de tus listas (votos ilustrativos por región), en capital y con tope.
+- `vista() -> Dictionary` — Resumen para la interfaz.
+
 ## `PisoIdeologico` (`sim/piso_ideologico.gd`)
 
 - `inclinacion(id: String) -> float` — Inclinación ilustrativa de la región en el eje económico (-1 izquierda … 1 derecha), determinista por semilla. No representa datos reales.

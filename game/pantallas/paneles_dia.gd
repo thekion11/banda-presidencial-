@@ -66,6 +66,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	if est.etapa == "previa":  # etapa previa (§DW): inscripción de candidaturas parlamentarias por región
 		col.add_child(PanelInscripcion.crear(motor, al_presentar))
 		col.add_child(PanelPactos.crear(motor, al_presentar))
+		col.add_child(PanelPartido.crear(motor, al_presentar))
 	if est.etapa == "oposicion":  # oposición activa (§CS): postura, comisiones, mesa con el gobierno, crítica y bancada
 		col.add_child(PanelOposicion.crear(motor, al_presentar))
 	if est.etapa == "gobierno" and motor.catalogo_leyes.has("veto"):  # veto presidencial: proyecto del Congreso por firmar
