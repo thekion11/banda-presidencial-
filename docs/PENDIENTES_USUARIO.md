@@ -11,7 +11,7 @@ Este archivo lo mantiene Claude. Lo que depende del usuario queda en «Necesito 
 |---|---|---|---|
 | U1 | Probar el APK en el teléfono: fps, RAM, toques (zoom, arrastre y pulsación larga del mapa), teclado en los campos de nombre | Es lo único que no se puede medir aquí (hitos de las fases 1 y 2) | Pendiente |
 | U2 | Tamaño del gabinete | DECIDIDO el 25-nov-2026: el de la vida real (25 ministerios) con relleno automático | Hecho |
-| U3 | Decidir si quien no promete nada en campaña recibe legado completo y si una ley de 7 días debe resolverse en 1 cierre o en 2 | Reglas de diseño (hoy: legado completo y 2 cierres) | Pendiente |
+| U3 | Decidir si quien no promete nada en campaña recibe legado completo y si una ley de 7 días debe resolverse en 1 cierre o en 2 | Reglas de diseño | Resuelto el 8-dic-2026: legado reducido y 1 cierre (§ED) |
 | U4 | Revisión legal por un abogado chileno: alias satíricos de políticos reales, nombres de partidos, imágenes y textos, aviso de ficción | Mayor riesgo de bloqueo para publicar (informe de mercado) | Pendiente |
 | U5 | Confirmar con Metro S.A. (metro.cl bloquea consultas automáticas): colores oficiales de L7, L8 y L9, nombres definitivos de sus estaciones, día exacto de cada apertura y la Línea A en fuente oficial | 8-dic-2026 (§EH): fechas por tramo registradas; L9 (2030/2032/2033), extensión L6 y Línea A (trazado) verificadas en la Memoria 2025 de Metro; L8 (2032/2033) en ficha oficial de Metro; L7 (dic-2028) y la fecha de la Línea A (2032) solo en prensa; familias de color confirmadas, faltan los hex; diferencias del mapa del dueño en `metro_oficial.json › mapa_dueno`, sin aplicar. Colores y nombres siguen de OSM/Wikidata | Pendiente (parcial) |
 | U6 | Licencias de uso comercial del arte: Gemini, Canva, Figma, Copernicus/OSM (atribuciones) | No se publica arte sin licencia confirmada | Pendiente |
@@ -40,7 +40,7 @@ En curso, en este orden: PR-09 estadísticas de cartas → PR-08 ministros con p
 
 ## PR-01 Afiliación (implementada con valores por defecto, ajustable en `data/leyes.json` bloque `afiliacion`)
 - Tres caminos: fundar partido propio (flujo anterior), candidatura independiente (+4 aprobación, bancada ×0,6, mínimo 4) o entrar a un partido ficticio (hereda ideología desplazada por 3 posturas, bancada = escaños del Senado ×2, cohesión +5; ese partido deja de ser aliado). `test_afiliacion.gd`.
-- Falta decidir (usuario): si el partido existente debe «pedir poder y castigar» (mecánica nueva, no implementada), el beneficio definitivo del independiente, y balance 3×3 con bots por afiliación (hoy solo la dificultad está calibrada). «Continuar como la última vez»: hecho (botón «Nueva partida como la última vez» en el menú; guarda el último partido fundado en user://ultima_config.json).
+- Decidido el 8-dic-2026 (§ED): el partido que «pide poder y castiga» (exigencia de cargos) y el beneficio del independiente («menos dependencia»). Falta: balance 3×3 con bots por afiliación (hoy solo la dificultad está calibrada). «Continuar como la última vez»: hecho (botón «Nueva partida como la última vez» en el menú; guarda el último partido fundado en user://ultima_config.json).
 - Interfaz: ya no muestra conteos ni números de página internos (cartera, gabinete, SECTRA) ni el número de boletín.
 
 ## PR-05 Rellenar el gabinete (hecho el 24-nov-2026 tras tu «hazlo»)

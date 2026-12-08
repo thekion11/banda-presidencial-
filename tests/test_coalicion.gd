@@ -90,5 +90,19 @@ func _init() -> void:
 		mp.terminar_turno()
 	var gp: Dictionary = JSON.parse_string(JSON.stringify(mp.estado.exportar_guardado(h)))
 	_check(Partida.reproducir(datos, gp).estado.calcular_huella() == mp.estado.calcular_huella(), "replay idéntico con coalición")
+	# §ED «4 si»: el partido que exige cargos castiga pasada la gracia; «3 menos dependencia»: al independiente le cuesta la mitad
+	var mx := AyudaV2.gobierno(datos, 53)
+	mx.estado.partido = {"eje_eco": 0.5, "eje_inst": -0.2}
+	mx.unirse_coalicion("frente_tradicion")
+	_check(mx.coalicion.exige_cargos("frente_tradicion") and not mx.coalicion.exige_cargos("laborismo_austral"), "solo el partido marcado exige cargos")
+	var ex: Dictionary = cfg["exigencia"]
+	for _i in range(int(ex["semanas_gracia"])):
+		mx.coalicion._exigir_cargos(mx.estado, cfg)
+	var cap0 := mx.estado.ind("capital")
+	mx.coalicion._exigir_cargos(mx.estado, cfg)
+	_check(mx.estado.ind("capital") < cap0, "sin sus ministerios, pasada la gracia, castiga con capital")
+	_check(is_equal_approx(mx.coalicion.dependencia(), 1.0), "dependencia normal fuera del independiente")
+	mx.estado.partido["afiliacion"] = "independiente"
+	_check(mx.coalicion.dependencia() < 1.0, "el independiente depende menos de los partidos")
 	print("COALICIÓN OK" if _fallos == 0 else "COALICIÓN FALLÓ")
 	quit(1 if _fallos > 0 else 0)
