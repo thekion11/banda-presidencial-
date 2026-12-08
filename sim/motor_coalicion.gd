@@ -197,8 +197,9 @@ func _recalcular_apoyo() -> void:
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var sen := 0.0
 	var cam := 0.0
+	var pacto: Array = _m.estado.extra["previa"].get("pacto", []) if _m.estado.extra.has("previa") and _m.mod.previa.hay_previa() else []
 	for id in _m.estado.coalicion.keys():
-		if bool(_m.estado.coalicion[id].get("propio", false)) or _m.mod.previa.pacto().has(id):
+		if bool(_m.estado.coalicion[id].get("propio", false)) or (not pacto.is_empty() and pacto.has(id)):
 			continue  # sus escaños ya son «propios» (partido de origen, o elegidos en tu lista común del pacto, §EA)
 		var f := float(_m.estado.coalicion[id]["satisfaccion"]) / 100.0
 		sen += float(partidos[id]["escanos_senado"]) * f
