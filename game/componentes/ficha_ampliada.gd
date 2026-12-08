@@ -56,7 +56,8 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 8)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hoja.add_child(v)
-	_arte = Tema.imagen(String(carta.get("arte", carta.get("categoria", "politica"))), ALTO_ARTE, 12.0)
+	var propia := ArtePropio.carta(carta)  # §DX
+	_arte = Tema.imagen(propia if propia != "" else String(carta.get("arte", carta.get("categoria", "politica"))), ALTO_ARTE, 12.0)
 	v.add_child(_arte)
 	var cab := HBoxContainer.new()
 	cab.add_theme_constant_override("separation", 8)

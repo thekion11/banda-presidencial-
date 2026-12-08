@@ -68,7 +68,7 @@ func _dato(titulo: String, valor: String) -> Control:
 func _ready() -> void:
 	var est := motor.estado
 	var r := est.resultado_final
-	add_child(Tema.fondo_hero("politica" if est.etapa == "fin_mandato" else "seguridad", 0.34, 0.0 if est.etapa == "fin_mandato" else 0.35))
+	add_child(Tema.fondo_hero("politica" if est.etapa == "fin_mandato" else "seguridad", 0.34, 0.0 if est.etapa == "fin_mandato" else 0.35, ArtePropio.pantalla("fin_mandato" if est.etapa == "fin_mandato" else "derrota")))  # §DX
 	var col := VBoxContainer.new()
 	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	col.offset_left = 20

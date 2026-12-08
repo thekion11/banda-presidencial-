@@ -174,7 +174,7 @@ static func textura_arte(ruta: String) -> Texture2D:
 
 static func imagen(categoria: String, alto: float, radio: float = 14.0, oscurecer: float = 0.0) -> Control:
 	## Ilustración de res://game/arte/cartas con esquinas redondeadas y viñeta. Devuelve un Control vacío si falta la imagen.
-	var ruta := "res://game/arte/cartas/%s.jpg" % categoria
+	var ruta := categoria if categoria.begins_with("res://") else "res://game/arte/cartas/%s.jpg" % categoria  # ruta completa: arte propio (§DX)
 	var tr := TextureRect.new()
 	tr.custom_minimum_size = Vector2(0, alto)
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE

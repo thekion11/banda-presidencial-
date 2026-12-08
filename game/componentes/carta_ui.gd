@@ -82,7 +82,9 @@ func _ajustar_arte() -> void:
 
 
 func _preparar_arte() -> void:
-	var tex := _textura(String(carta.get("arte", carta["categoria"])))
+	var tex := ArtePropio.textura(ArtePropio.carta(carta))  # §DX: ilustración propia de esta carta, si existe
+	if tex == null:
+		tex = _textura(String(carta.get("arte", carta["categoria"])))
 	if tex == null:
 		tex = _textura(String(carta["categoria"]))
 	if tex == null or _arte != null:
