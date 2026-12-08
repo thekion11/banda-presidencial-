@@ -1,9 +1,9 @@
 extends Control
 ## Enrutador de pantallas + guardado por eventos (semilla + historial de entradas).
 
-const RUTA_GUARDADO := "user://guardado.json"
-const RUTA_RESPALDO := "user://guardado.bak"  # copia del último guardado bueno: si el actual se daña, se recupera de aquí
-const RUTA_CACHE := "user://guardado.cache"  # instantánea de carga (ver sim/instantanea.gd): solo acelera continuar, el guardado sigue siendo el historial
+var RUTA_GUARDADO := Ranuras.guardado(1)  # ranura activa (Ranuras): se fija al mostrar el menú
+var RUTA_RESPALDO := Ranuras.respaldo(1)  # copia del último guardado bueno: si el actual se daña, se recupera de aquí
+var RUTA_CACHE := Ranuras.cache(1)  # instantánea de carga (ver sim/instantanea.gd): solo acelera continuar, el guardado sigue siendo el historial
 const RUTA_ULTIMA := "user://ultima_config.json"  # último partido fundado: «Nueva partida como la última vez»
 
 var datos: Dictionary = {}
@@ -11,7 +11,6 @@ var geo: Dictionary = {}
 var motor: MotorTurno
 var _pantalla: Control
 var _baja_previa := false  # modo compacto con que se armó la pantalla actual (Tema.pantalla_baja)
-
 
 var _huella_datos: String = ""
 
@@ -176,6 +175,7 @@ func mostrar_menu(aviso: String = "") -> void:
 	Musica.etapa("gobierno")  # el menú suena solemne
 	var m := PantallaMenu.new()
 	m.aviso = aviso
+	RUTA_GUARDADO = Ranuras.guardado(Ajustes.ranura); RUTA_RESPALDO = Ranuras.respaldo(Ajustes.ranura); RUTA_CACHE = Ranuras.cache(Ajustes.ranura)
 	GuardadoPartida.recuperar_tmp(RUTA_GUARDADO)  # issue #109: corte entre el borrado y el renombrado en Windows
 	m.hay_guardado = FileAccess.file_exists(RUTA_GUARDADO)
 	m.datos = datos
