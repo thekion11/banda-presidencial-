@@ -61,8 +61,8 @@ func _bases(estado: EstadoSimulacion) -> Dictionary:
 	var propios_dip := roundi(float(propios_sen) * float(n_dip) / float(n_sen))
 	var electo: Dictionary = estado.extra.get("congreso", {})  # #190: si hubo elección parlamentaria, la bancada propia es la que salió de ella
 	if not electo.is_empty():
-		propios_sen = int(electo["senadores"])
-		propios_dip = int(electo["diputados"])
+		propios_sen = int(electo["senadores"]) + int(electo.get("pacto_senadores", 0))  # los aliados del pacto (§DX) votan con su lista
+		propios_dip = int(electo["diputados"]) + int(electo.get("pacto_diputados", 0))
 	propios_dip += int(estado.apoyo_coalicion["camara"])
 	propios_sen += int(estado.apoyo_coalicion["senado"])  # partidos aliados satisfechos (MotorCoalicion)
 	return {"n_sen": n_sen, "n_dip": n_dip, "ruido": int(c["ruido_votos"]), "sen": _votos_camara(propios_sen, n_sen, apoyo), "dip": _votos_camara(propios_dip, n_dip, apoyo)}
@@ -131,7 +131,7 @@ func composicion(estado: EstadoSimulacion, camara: bool) -> Dictionary:
 	var propios := int(estado.partido.get("escanos_propios", leyes["congreso"]["escanos_propios_defecto"]))
 	var electo: Dictionary = estado.extra.get("congreso", {})  # #190: bancada elegida en la 1ª vuelta
 	if not electo.is_empty():
-		propios = int(electo["diputados" if camara else "senadores"])
+		propios = int(electo["diputados" if camara else "senadores"]) + int(electo.get("pacto_diputados" if camara else "pacto_senadores", 0))  # con el pacto (§DX)
 	elif camara:
 		propios = roundi(float(propios) * float(total) / float(h["total_senadores"]))
 	var apoyo := apoyo_base(estado)

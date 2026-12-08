@@ -318,7 +318,8 @@ func prob_bloqueo() -> float:
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Probabilidad de que tu postura prospere en el Congreso (oposición): bancada propia y aliados del Senado más la cohesión del partido.
 	var c: Dictionary = _m.catalogo_leyes["oposicion"]["congreso"]
-	var propios := float(_m.estado.extra.get("congreso", {}).get("senadores", _m.estado.partido.get("escanos_propios", _m.catalogo_leyes["congreso"]["escanos_propios_defecto"]))) + float(_m.estado.apoyo_coalicion["senado"])  # #190: bancada elegida si la hubo
+	var ce: Dictionary = _m.estado.extra.get("congreso", {})
+	var propios := float(ce.get("senadores", _m.estado.partido.get("escanos_propios", _m.catalogo_leyes["congreso"]["escanos_propios_defecto"]))) + float(ce.get("pacto_senadores", 0)) + float(_m.estado.apoyo_coalicion["senado"])  # #190: bancada elegida si la hubo
 	var p := float(c["base"]) + float(c["peso_escanos"]) * propios / float(_m.catalogo_leyes["hemiciclo"]["total_senadores"]) + float(c["peso_cohesion"]) * (_m.estado.ind("cohesion") - 50.0)
 	return clampf(p + _m.oposicion.bono_bloqueo(), float(c["min"]), float(c["max"]))
 

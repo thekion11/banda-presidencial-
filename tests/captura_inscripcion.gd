@@ -43,6 +43,9 @@ func _correr() -> void:
 	var m := Partida.crear(d, 20260415, partido)
 	m.mod.previa.inscribir("metropolitana", 27, 27)
 	m.mod.previa.inscribir("valparaiso", 3, 15)
+	for id in m.coalicion.partidos:  # un aliado afín en el pacto (§DX)
+		if m.mod.previa.pacto().is_empty() and bool(m.mod.previa.pactar(String(id), true).get("ok", false)):
+			break
 	m.ultimos_eventos = []
 	main.motor = m
 	main.mostrar_dia()
@@ -55,5 +58,11 @@ func _correr() -> void:
 	await _guardar("inscripcion_dia_%dx%d" % [root.size.x, root.size.y])
 	dia._abrir_panel("congreso")
 	await _guardar("inscripcion_panel_%dx%d" % [root.size.x, root.size.y])
+	var pp := root.find_child("PanelPactos", true, false) as Control
+	if pp != null:
+		for sc in root.find_children("*", "ScrollContainer", true, false):
+			if (sc as ScrollContainer).is_ancestor_of(pp):
+				(sc as ScrollContainer).ensure_control_visible(pp)
+		await _guardar("pactos_panel_%dx%d" % [root.size.x, root.size.y])
 	print("captura_inscripcion: listo en ", _dir)
 	quit()

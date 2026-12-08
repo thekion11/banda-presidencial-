@@ -198,8 +198,8 @@ func _recalcular_apoyo() -> void:
 	var sen := 0.0
 	var cam := 0.0
 	for id in _m.estado.coalicion.keys():
-		if bool(_m.estado.coalicion[id].get("propio", false)):
-			continue  # sus escaños ya son «propios» (partido de origen)
+		if bool(_m.estado.coalicion[id].get("propio", false)) or _m.mod.previa.pacto().has(id):
+			continue  # sus escaños ya son «propios» (partido de origen, o elegidos en tu lista común del pacto, §DX)
 		var f := float(_m.estado.coalicion[id]["satisfaccion"]) / 100.0
 		sen += float(partidos[id]["escanos_senado"]) * f
 		cam += float(partidos[id]["escanos_camara"]) * f
