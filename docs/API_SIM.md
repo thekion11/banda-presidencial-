@@ -346,6 +346,7 @@
 - `anotar(nombre: String, causa: String, delta: float) -> void` — Anota en los motivos de la semana un cambio ya explicado (solo salida para la UI; no toca indicadores).
 - `motivos_semana() -> Array[Dictionary]` — Hasta 3 cambios de la semana con causa conocida, de mayor a menor |delta|: {ind, delta, causa}. Solo salida: no entra al guardado ni a la huella.
 - `marcar_cumplida(carta_id: String) -> void` — Marca como cumplida la primera promesa de campaña pendiente de esa carta.
+- `motivos_de(nombre: String) -> Dictionary` — Panel «¿Por qué pasó esto?»: todas las causas anotadas esta semana para un indicador, de mayor a menor |delta|.
 
 ## `MotorEmpresas` (`sim/motor_empresas.gd`)
 
