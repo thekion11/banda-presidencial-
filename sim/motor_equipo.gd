@@ -20,8 +20,13 @@ func cargar(lista: Array) -> void:
 		asesores[String(a["id"])] = a
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes["asesores"]
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes["asesores"]
+	return _cfg_c
 
 
 func contratar(id: String) -> Dictionary:
