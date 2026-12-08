@@ -9,6 +9,7 @@ extends Node
 const RUTA := "user://metricas_prueba.json"
 const MAX_SESIONES := 60
 const TIPOS_CARTA := ["jugar", "presentar", "canje_promesa"]  # entradas del guardado que son una carta jugada
+const MAX_DIAS := 60  # días distintos de juego que se recuerdan para la retención
 
 static var ruta := RUTA  # las pruebas usan otra
 var _main: Node = null
@@ -72,6 +73,7 @@ func anotar() -> void:
 		ses = ses.slice(ses.size() - MAX_SESIONES)
 		set_meta("indice", ses.size() - 1)
 	d["sesiones"] = ses
+	d["retencion"] = retencion(d.get("retencion", {}), String(_s["fecha"]))
 	var f := FileAccess.open(ruta, FileAccess.WRITE)
 	if f != null:
 		f.store_string(JSON.stringify(d, "\t"))
@@ -80,6 +82,32 @@ func anotar() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_EXIT_TREE:
 		anotar()  # al salir o pasar a segundo plano queda anotada la última pantalla (dónde se dejó el juego)
+
+
+static func retencion(r: Variant, hoy: String) -> Dictionary:
+	## Retención D1/D7 solo local (§EE, dueño 8-dic-2026: «5 a»): primer día con métricas y días distintos jugados; d1 / d7 dicen si
+	## se volvió a jugar 1 y 7 días después del primero (null mientras no llega ese día). Nada sale del teléfono.
+	var dias: Array = (r as Dictionary).get("dias", []) if r is Dictionary else []
+	if hoy != "" and not dias.has(hoy):
+		dias.append(hoy)
+	dias.sort()
+	if dias.size() > MAX_DIAS:
+		dias = dias.slice(dias.size() - MAX_DIAS)
+	var primero := String((r as Dictionary).get("primer_dia", "")) if r is Dictionary else ""
+	if primero == "" and not dias.is_empty():
+		primero = String(dias[0])
+	var res := {"primer_dia": primero, "dias": dias, "d1": null, "d7": null}
+	if primero == "":
+		return res
+	var base := Time.get_unix_time_from_datetime_string(primero + "T00:00:00")
+	var ultimo := Time.get_unix_time_from_datetime_string(String(dias[-1]) + "T00:00:00")
+	for n in [1, 7]:
+		var dia := Time.get_date_string_from_unix_time(base + n * 86400)
+		if dias.has(dia):
+			res["d%d" % n] = true
+		elif ultimo > base + n * 86400 or (hoy != "" and hoy > dia):
+			res["d%d" % n] = false
+	return res
 
 
 static func leer() -> Dictionary:
@@ -105,7 +133,7 @@ static func filas(avisar: Callable) -> VBoxContainer:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(Tema.etiqueta("Métricas de prueba: si las activas, el juego anota en este teléfono cuánto dura cada sesión, hasta qué semana llegas, qué pantallas abres, cuántas cartas juegas y dónde dejas o pierdes la partida. No se envía nada por internet ni guarda tu nombre: tú decides si copias el archivo y lo mandas.", 11, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.etiqueta("Métricas de prueba: si las activas, el juego anota en este teléfono cuánto dura cada sesión, hasta qué semana llegas, qué pantallas abres, cuántas cartas juegas, dónde dejas o pierdes la partida y si vuelves a jugar al día siguiente y a la semana (retención D1 y D7). No se envía nada por internet ni guarda tu nombre: tú decides si copias el archivo y lo mandas.", 11, Tema.TEXTO_SUAVE))
 	var arch := Tema.etiqueta("Archivo: " + ProjectSettings.globalize_path(ruta), 11, Tema.TEXTO_SUAVE)
 	arch.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY  # ruta sin espacios: se corta en cualquier letra para no ensanchar Opciones
 	arch.custom_minimum_size.x = 0.0

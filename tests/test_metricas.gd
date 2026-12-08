@@ -59,6 +59,19 @@ func _correr() -> void:
 	await process_frame
 	_check(Metricas.leer()["sesiones"].size() == 1, "la misma sesión se actualiza, no se duplica")
 	_check(Metricas.texto().contains("PantallaMenu"), "texto para copiar")
+	# §EE «5 a»: retención D1/D7 local, en el mismo archivo (informe) y bajo el mismo interruptor
+	var ret: Dictionary = Metricas.leer().get("retencion", {})
+	var hoy := Time.get_date_string_from_system()
+	_check(ret.get("primer_dia") == hoy and ret.get("d1") == null and ret.get("d7") == null, "retención: primer día hoy, D1 y D7 pendientes: %s" % str(ret))
+	_check(Metricas.texto().contains("\"retencion\""), "la retención va en el informe que se copia")
+	var r1 := Metricas.retencion({}, "2026-12-01")
+	r1 = Metricas.retencion(r1, "2026-12-02")
+	_check(r1["d1"] == true and r1["d7"] == null, "volver al día siguiente marca D1: %s" % str(r1))
+	r1 = Metricas.retencion(r1, "2026-12-10")
+	_check(r1["d1"] == true and r1["d7"] == false, "no volver el día 7 marca D7 en falso: %s" % str(r1))
+	var r2 := Metricas.retencion(Metricas.retencion({}, "2026-12-01"), "2026-12-08")
+	_check(r2["d1"] == false and r2["d7"] == true, "volver justo a la semana marca D7: %s" % str(r2))
+	_check(not JSON.stringify(r2).contains("semilla"), "la retención solo guarda fechas")
 	var ops := PantallaAjustes.new()
 	root.add_child(ops)
 	await process_frame
@@ -71,7 +84,7 @@ func _correr() -> void:
 	for b in ops.find_children("*", "Button", true, false):
 		if (b as Button).text == "Borrar métricas":
 			(b as Button).pressed.emit()
-	_check(not FileAccess.file_exists(RUTA_PRUEBA) and not FileAccess.file_exists(RegistroPrueba.RUTA), "«Borrar métricas» borra los dos archivos")
+	_check(not FileAccess.file_exists(RUTA_PRUEBA) and not FileAccess.file_exists(RegistroPrueba.RUTA), "«Borrar métricas» borra los dos archivos (y la retención con ellos)")
 	ops.queue_free()
 	Ajustes.poner("metricas", false)
 	main.queue_free()
