@@ -28,6 +28,7 @@ var evolucion: EvolucionPersonaje  # evolución del personaje en la carrera (V3-
 var actores: MotorActores  # consecuencias del marco de actores (PR-24)
 var previa: EtapaPrevia  # etapa previa a la campaña e inscripción de candidaturas (§DZ)
 var adp: MotorAdp  # nombramientos de la Alta Dirección Pública (§DS)
+var partido: PartidoEstructura  # directiva, militancia, cabezas de lista y aporte por voto (§EB)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -56,6 +57,7 @@ func _init(p_motor: MotorTurno) -> void:
 	actores = MotorActores.new(p_motor)
 	previa = EtapaPrevia.new(p_motor)
 	adp = MotorAdp.new(p_motor)
+	partido = PartidoEstructura.new(p_motor)
 
 
 func amanecer_gobierno() -> void:
