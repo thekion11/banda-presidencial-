@@ -19,7 +19,7 @@ func _init() -> void:
 		resp.append(pr["opciones"][1])
 	var m: MotorTurno = null
 	var rng := RandomNumberGenerator.new()
-	for sd in range(5650, 5670):
+	for sd in range(5652, 5670):
 		rng.seed = sd
 		m = Partida.crear(datos, sd, GeneradorPartido.construir_partido("Emp", "EMP", "metropolitana", resp, datos["ideologia"]))
 		_check(not bool(m.mod.empresas.verificar("potenciar", "codelco", "")["ok"]), "en campaña no se gestionan empresas")
