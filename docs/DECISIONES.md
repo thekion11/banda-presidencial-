@@ -924,3 +924,9 @@ Respuesta del dueño (7-dic-2026), cita literal: «3 si pero primero hagamos un 
 - Escritorio horizontal (§CF): las dos cámaras lado a lado en un ancho de lectura de 900 px (`Disposicion.lado`).
 - Solo lectura: `sim/` no cambia. Los escaños de las listas rivales se rearman en la interfaz con `EleccionParlamentaria.dhondt` y la misma `congreso_electo › reparto_rivales`; en la primera elección, la mitad del Senado que no se votó se reparte entre tu partido (los `heredado`) y las rivales según su peso. Nombres de listas rivales y su reparto: ilustrativos (rotulado).
 - Sin cambio de resultados ni de huellas. Prueba nueva `tests/test_congreso_pantalla.gd`; la pantalla entra al recorrido de interfaz (`tests/recorrido_ui.gd`, con `tests/prueba_congreso.gd`) para táctil, zonas seguras y fichas largas.
+
+## EM2. Barras de consecuencia al jugar una carta (mejora 2 del estudio de mercado, 8-dic-2026)
+**Cita del dueño (8-dic-2026):** «si lanza las mejoras de estudio de mercado» (mejora 2 de `docs/ESTUDIO_MERCADO.md` §5: «Barras de consecuencia inmediatas al jugar una carta (estilo Reigns): qué sube y qué baja, en grande»).
+- `game/componentes/barras_consecuencia.gd`: al jugar una carta aparece, sobre la parte baja del mapa, una tarjeta con una fila por indicador que se movió al menos medio punto (mismo umbral que el aviso corto): nombre, barra 0–100 con el tramo que cambió en verde o coral y la cifra grande con signo. Dura 1,8 s, no bloquea toques y una jugada rápida reemplaza la anterior; con animaciones la barra se llena y el panel se desvanece, sin animaciones aparece fijo y se va igual.
+- `game/pantallas/pantalla_dia.gd`: una línea (la que ya calculaba el resumen) llama a `BarrasConsecuencia.mostrar`. Solo presentación: sin cambios en `sim/` ni en `data/`.
+- Prueba: `tests/test_barras_consecuencia.gd`.
