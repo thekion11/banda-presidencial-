@@ -12,6 +12,12 @@ for f in glob.glob(str(RAIZ / "sim" / "*.gd")):
     tipos |= set(re.findall(r'registrar_entrada\("(\w+)"', Path(f).read_text(encoding="utf-8")))
 tabla = set(re.findall(r'"(\w+)": \{', (RAIZ / "sim" / "validar_guardado.gd").read_text(encoding="utf-8")))
 falta, sobra = sorted(tipos - tabla), sorted(tabla - tipos)
+# Partida.reproducir debe saber reproducir cada tipo (p. ej. «inscribir» de la etapa previa, versión 12): si no, el replay lo ignora.
+reproducidos = set(re.findall(r'^\t\t\t"(\w+)":$', (RAIZ / "sim" / "partida.gd").read_text(encoding="utf-8"), re.M))
+sin_replay = sorted(tipos - reproducidos)
+if sin_replay:
+    print("ERROR: tipos de entrada que Partida.reproducir no reproduce:", sin_replay)
+    sys.exit(1)
 if falta or sobra:
     print("ERROR: tipos de entrada sin validar:", falta, "· en la tabla pero ya no se registran:", sobra)
     sys.exit(1)

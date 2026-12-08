@@ -51,7 +51,7 @@ static func resumen(motor: MotorTurno) -> Dictionary:
 	for id in por_region:
 		var r: Dictionary = por_region[id]
 		var votos := _votos(float(r["voto_lista"]), rivales)
-		var d := EleccionParlamentaria.dhondt(votos, int(dip_cfg.get(id, 0)))
+		var d: Array = Array(EleccionParlamentaria.dhondt(votos, int(dip_cfg.get(id, 0))))
 		var s: Array = []
 		var ns := int(sen_cfg.get(id, 0))
 		if bool(r["renovado"]):
@@ -61,6 +61,10 @@ static func resumen(motor: MotorTurno) -> Dictionary:
 			s.append_array(EleccionParlamentaria.dhondt(rivales, ns - int(r["senadores"])))
 		else:
 			no_votados += ns
+		if int(d[0]) > int(r["diputados"]):  # lista con menos candidatos que escaños (etapa previa, §DS): el resto va a los rivales
+			d = _con_tope(int(r["diputados"]), rivales, int(dip_cfg.get(id, 0)))
+		if bool(r["renovado"]) and int(s[0]) > int(r["senadores"]):
+			s = _con_tope(int(r["senadores"]), rivales, ns)
 		for i in n:
 			camara[i] += d[i]
 			if not s.is_empty():
@@ -246,3 +250,10 @@ static func tras_vuelta(capa: Control, motor: MotorTurno, ronda: int, seguir: Ca
 		capa.add_child(crear(motor, seguir))
 	else:
 		seguir.call()
+
+
+static func _con_tope(propios: int, rivales: Array, total: int) -> Array:
+	## Reparto de una región cuando tu lista gana menos escaños de los que su voto daría: los tuyos y el resto por D'Hondt entre los rivales.
+	var r: Array = [propios]
+	r.append_array(EleccionParlamentaria.dhondt(rivales, total - propios))
+	return r

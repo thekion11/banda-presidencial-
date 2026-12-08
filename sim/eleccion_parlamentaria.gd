@@ -36,8 +36,10 @@ static func diputados_del_ciclo(cfg: Dictionary, ciclo: int) -> Dictionary:
 	return cfg["diputados_por_region"]
 
 
-static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}) -> Dictionary:
+static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}, listas: Dictionary = {}) -> Dictionary:
 	## `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
+	## `listas`: candidaturas inscritas en la etapa previa ({id: {cupos, bono}}; vacío = automáticas, una lista completa por región):
+	## sin candidaturas no hay escaños propios en la región; la lista gana a lo más tantos escaños como candidatos y suma su bono de voto.
 	## Devuelve {diputados, senadores, por_region: {id: {voto_lista, diputados, senadores, renovado}}, grupo}.
 	var dip_cfg: Dictionary = diputados_del_ciclo(cfg, ciclo)
 	var sen_cfg: Dictionary = cfg["senadores_por_region"]
@@ -58,18 +60,23 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		var id := String(f["id"])
 		if not dip_cfg.has(id):
 			continue
-		var propia := clampf(float(f["voto"]) * arrastre, 0.0, 100.0)
+		var li: Dictionary = listas.get(id, {})
+		var sin_tope := int(dip_cfg[id]) + int(sen_cfg.get(id, 0))  # candidaturas automáticas: nunca limitan
+		var cupos := int(li.get("cupos", sin_tope)) if not listas.is_empty() else sin_tope
+		var propia := clampf(float(f["voto"]) * arrastre + float(li.get("bono", 0.0)), 0.0, 100.0) if cupos > 0 else 0.0
 		var votos: Array = [propia]
 		for w in rivales:
 			votos.append((100.0 - propia) * float(w))
-		var d := dhondt(votos, int(dip_cfg[id]))[0]
+		var d := mini(dhondt(votos, int(dip_cfg[id]))[0], cupos)
 		var renovado := renovadas.has(id)
 		var s := 0
 		if renovado:
-			s = dhondt(votos, int(sen_cfg[id]))[0]
+			s = mini(dhondt(votos, int(sen_cfg[id]))[0], cupos)
 		elif prev_reg.has(id):
 			s = int(prev_reg[id]["senadores"])
 		por_region[id] = {"voto_lista": propia, "diputados": d, "senadores": s, "renovado": renovado}
+		if not listas.is_empty():
+			por_region[id]["candidatos"] = maxi(0, cupos)
 		dip += d
 		sen += s
 	if prev_reg.is_empty():

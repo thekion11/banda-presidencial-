@@ -16,6 +16,12 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 			out.append({"pestana": "comite", "texto": "%d %s del Comité por aprobar" % [est.propuestas_abiertas.size(), "propuesta" if est.propuestas_abiertas.size() == 1 else "propuestas"]})
 		if investigacion_libre(motor):
 			out.append({"pestana": "gabinete", "texto": "un cupo de investigación libre en Ciencia"})
+	if est.etapa == "previa" and motor.mod.previa.inscripcion_abierta():  # etapa previa (§DS): regiones sin candidaturas y cuota de género
+		var sin: int = motor.mod.previa.regiones_sin_inscribir().size()
+		if sin > 0:
+			out.append({"pestana": "congreso", "texto": "%d %s sin candidaturas inscritas (cierra el 18 de agosto)" % [sin, "región" if sin == 1 else "regiones"]})
+		if not bool(motor.mod.previa.cuota()["ok"]):
+			out.append({"pestana": "congreso", "texto": "la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)"})
 	if motor.redes.restantes() > 0:
 		out.append({"pestana": "nacion", "texto": "la interacción de la semana en redes sociales"})
 	return out

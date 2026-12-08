@@ -66,7 +66,7 @@ func _ready() -> void:
 		_cola_eventos = motor.ultimos_eventos.duplicate()
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
-	if Tutorial.debe_mostrar() and motor.estado.etapa == "campana" and motor.estado.turno_actual == 1:
+	if Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1:
 		var tut := Tutorial.new()
 		tut.leyes = motor.catalogo_leyes
 		tut.objetivos = [_mano, _r["pa"], _btn_deleg, Barras.boton_nav(_nav, "gabinete"), Barras.boton_nav(_nav, "mapa"), _btn_jugar]  # cada paso, su botón (#77)
@@ -86,8 +86,8 @@ func _ready() -> void:
 func _refrescar() -> void:
 	var est := motor.estado
 	var sem_camp := int(datos["leyes"]["hemiciclo"]["semanas_campana"])
-	if est.etapa == "campana":
-		_r["dia"].text = "Campaña · Sem. %d/%d" % [mini(est.turno_actual, sem_camp), sem_camp]
+	if est.etapa in ["campana", "previa"]:
+		_r["dia"].text = ("Campaña · Sem. %d/%d" if est.etapa == "campana" else "Etapa previa · Sem. %d/%d") % [mini(est.turno_actual, sem_camp), sem_camp]
 	elif est.etapa == "oposicion":
 		_r["dia"].text = "Oposición · Sem. %d/%d" % [est.turno_actual, motor.oposicion.semanas()]
 	else:

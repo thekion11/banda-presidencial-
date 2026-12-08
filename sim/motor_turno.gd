@@ -5,7 +5,7 @@ extends RefCounted
 var estado: EstadoSimulacion
 var rng: RandomNumberGenerator
 var catalogo_cartas: Array[Dictionary] = []
-const ETAPAS_JUEGO := ["campana", "gobierno", "oposicion"]  # etapas con turnos (el resto son fines de periodo)
+const ETAPAS_JUEGO := ["previa", "campana", "gobierno", "oposicion"]  # etapas con turnos (el resto son fines de periodo)
 var catalogo_eventos: Array[Dictionary] = []
 var catalogo_leyes: Dictionary = {}
 var catalogo_ministros: Dictionary = {}
@@ -69,8 +69,7 @@ func inicializar(p_estado: EstadoSimulacion, p_cartas: Array, p_eventos: Array, 
 	coalicion.cargar(p_extra.get("coalicion", []))
 	if estado.gabinete.is_empty():
 		estado.gabinete = gabinete.por_defecto()
-	if estado.indicadores.is_empty():
-		estado.indicadores = EstadoSimulacion.IND_DEFECTO.duplicate()
+	if estado.indicadores.is_empty(): estado.indicadores = EstadoSimulacion.IND_DEFECTO.duplicate()
 
 
 func _h(clave: String) -> Variant:
@@ -94,6 +93,7 @@ func aplicar_partido_inicial(datos_partido: Dictionary) -> void:  # Aplica el pa
 	var camp: Dictionary = catalogo_leyes.get("campana", {})
 	regiones.inicializar(estado, estado.ind("aprobacion"), String(datos_partido.get("region_bastion", "")),
 			float(camp.get("bono_bastion", 0.0)), float(camp.get("variacion_regional_inicial", 0.0)))
+	mod.previa.iniciar()  # partida nueva con etapa previa (§DS): empieza 8 semanas antes de la campaña
 
 
 # ---------------------------------------------------------------- Flujo de alto nivel (UI, bots, replay)
@@ -179,8 +179,8 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 		return
 	estado.turno_actual += 1
 	estado.dia_actual += estado.dias_por_turno
-	if estado.etapa == "oposicion" and estado.turno_actual > oposicion.semanas():
-		mandato.cerrar_oposicion()
+	mod.previa.tras_cerrar()  # etapa previa: cierre de inscripción y paso a la campaña (§DS)
+	if estado.etapa == "oposicion" and estado.turno_actual > oposicion.semanas(): mandato.cerrar_oposicion()
 	if estado.etapa == "gobierno" and estado.turno_actual > turnos_mandato():
 		mandato.finalizar("fin_mandato")
 	if estado.eleccion_pendiente(int(_h("semanas_campana"))):
