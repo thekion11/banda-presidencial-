@@ -20,7 +20,18 @@ func _correr() -> void:
 	ArtePropio.olvidar()
 	_check(ArtePropio.carta({"id": "viv_acelerar"}) == "", "sin imagen propia, la carta usa su arte por categoría")
 	_check(ArtePropio.evento({"id": "x", "familia": "politica"}) == "", "sin imagen propia, el evento queda igual")
-	_check(ArtePropio.pantalla("menu", "res://game/arte/marca/portada.jpg") == "res://game/arte/marca/portada.jpg", "pantalla sin imagen: usa la de siempre (portada anterior al 7-dic, pedido del dueño)")
+	_check(ArtePropio.pantalla("derrota", "res://game/arte/marca/portada.jpg") == "res://game/arte/marca/portada.jpg", "pantalla sin imagen: usa la de siempre")
+	_check(ArtePropio.pantalla("menu") == "res://game/arte/pantallas/menu.jpg", "portada del menú del 8-dic (elección del dueño, §EQ)")
+	_check(ResourceLoader.exists("res://game/arte/marca/emblema.png"), "emblema decorativo (§EQ)")
+	# §EQ: los eventos sociales rotan entre eventos/social y las ilustraciones sociales de siempre, fijo por id
+	var vistas := {}
+	var datos_ev: Dictionary = Datos.cargar_todo()
+	for ev in datos_ev["eventos"]:
+		if String(ev.get("familia", "")) == "social":
+			var a := ArtePropio.evento(ev)
+			_check(a != "" and a == ArtePropio.evento(ev), "evento social con fondo estable: %s" % ev["id"])
+			vistas[a] = true
+	_check(vistas.has("res://game/arte/eventos/social.jpg") and vistas.size() >= 3, "los eventos sociales varían de ilustración (%d distintas)" % vistas.size())
 	_check(TableroGabinete.Retrato.new("min_prueba", "tecnico", "La Prueba").propio == null, "retrato sin imagen: dibujado por código")
 	# Muestras
 	ArtePropio.base = "res://tests/arte_prueba/"

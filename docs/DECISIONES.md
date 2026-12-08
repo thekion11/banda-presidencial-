@@ -1255,3 +1255,14 @@ Pedido del dueño (8-dic-2026), cita literal, que reautoriza esta pantalla pese 
 - **Puestos que no se inventaron.** Los datos solo tienen directiva central y cabezas de lista; presidencia, secretaría, tesorería o vocerías del partido no tienen datos ni fuente y no se agregaron.
 - **Tutorial** (`game/componentes/tutorial.gd`): 8 pasos numerados en el orden del juego (tu partido, tus promesas, movimientos, campaña, planes nacionales, crisis rápidas con su bono por rapidez leído de `crisis_rapidas`, cerrar la semana, lo que se abre al ganar: gabinete, delegación e internos). La ayuda del primer día de gobierno suma promesas, internos y crisis. Antes no explicaba promesas, etapa previa, partido, planes nacionales, crisis rápidas ni internos.
 - **Pruebas.** `tests/test_desarrollo_partido.gd` (pantalla, acciones, replay, internos por etapa, tutorial); `test_ui_humo`, `fuzz_flujo_ui` y `primera_ejecucion` pasan por la pantalla nueva.
+
+## EQ. Arte: elección del dueño entre el 6-dic y el 8-dic (8-dic-2026)
+
+Cita del dueño (tras ver comparaciones antes/después del arte revertido en §EO): «la primera la 1, en la segunda la 1. y en la tecera la b, pero deja la a para otro lado que se sienta vacio, 4 la ilustracion dejala pero que vaya variando junto a las anteriores».
+
+- **Menú:** vuelve la portada del 8-dic (`game/arte/pantallas/menu.jpg`, La Moneda de noche, de f37c891).
+- **Pantalla de carga:** vuelve `game/arte/marca/splash.png` del 8-dic.
+- **Ícono de la app:** se mantiene el del 6-dic (`icono_192/512/fg_432/bg_432`, `icono.ico`). El ícono del 8-dic (banda presidencial) queda como imagen decorativa `game/arte/marca/emblema.png` en la cabecera de «Arma tu partido» (`PantallaDesarrolloPartido`), cuyo lado derecho estaba vacío.
+- **Eventos sociales:** vuelve `game/arte/eventos/social.jpg`, pero `ArtePropio.evento` la alterna con las ilustraciones sociales de siempre (`cartas/social`, `social_familia`, `social_pensiones`) según el hash del id del evento (`ArtePropio.VARIANTES`): siempre la misma para un mismo evento, sin RNG de la simulación ni costo por semana; huellas sin cambios.
+- **Capturas:** se regenera solo `tests/golden/*/menu.png` por esta elección del dueño. `tests/test_arte_propio.gd` comprueba portada, emblema y rotación (estable por evento y ≥ 3 ilustraciones distintas).
+- **Para revertir:** borrar `menu.jpg`, `eventos/social.jpg` y `emblema.png`, `splash.png` de 39c6703, quitar `VARIANTES` y la cabecera del emblema.

@@ -7,6 +7,7 @@ extends RefCounted
 
 const EXTENSIONES := ["png", "jpg", "webp"]
 static var base := "res://game/arte/"  # las pruebas la apuntan a una carpeta con imágenes de muestra
+const VARIANTES := {"social": ["social", "social_familia", "social_pensiones"]}  # eventos/<familia> alterna con cartas/<n>
 static var _rutas := {}  # "carpeta/nombre" -> ruta encontrada o "" (no existe)
 
 
@@ -38,7 +39,20 @@ static func carta(c: Dictionary) -> String:
 static func evento(ev: Dictionary) -> String:
 	## Fondo de un evento: eventos/<id del evento> y, si no hay, eventos/<familia> (data/eventos.json › familia).
 	var r := ruta("eventos", String(ev.get("id", "")))
-	return r if r != "" else ruta("eventos", String(ev.get("familia", "")))
+	if r != "":
+		return r
+	var fam := String(ev.get("familia", ""))
+	r = ruta("eventos", fam)
+	if r == "" or not VARIANTES.has(fam):
+		return r
+	# §EQ (dueño, 8-dic-2026): la ilustración de la familia rota con las de siempre de su categoría; elección fija por id
+	# (hash del texto: sin RNG de la simulación, sin costo por semana).
+	var opciones: Array[String] = [r]
+	for n in VARIANTES[fam]:
+		var v := ruta("cartas", String(n))
+		if v != "":
+			opciones.append(v)
+	return opciones[posmod(String(ev.get("id", "")).hash(), opciones.size())]
 
 
 static func retrato(id: String) -> String:

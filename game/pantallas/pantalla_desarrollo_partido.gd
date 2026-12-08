@@ -9,6 +9,8 @@ extends Control
 
 signal listo
 
+const EMBLEMA := "res://game/arte/marca/emblema.png"  # ícono del 8-dic guardado como emblema decorativo (§EQ)
+
 var motor: MotorTurno
 var _aviso: Label
 var _cuerpo: VBoxContainer
@@ -29,8 +31,23 @@ func _ready() -> void:
 	add_child(m)
 	var v := FilasUI.col(8)
 	m.add_child(v)
-	v.add_child(Tema.etiqueta("ANTES DE LA CAMPAÑA", 10, Tema.ORO, true))
-	v.add_child(Tema.etiqueta("Arma tu partido", 24, Tema.TEXTO, true))
+	var cab := HBoxContainer.new()  # cabecera con el emblema de la banda a la derecha (dueño, 8-dic-2026, §EQ)
+	var tit := FilasUI.col(2)
+	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tit.add_child(Tema.etiqueta("ANTES DE LA CAMPAÑA", 10, Tema.ORO, true))
+	tit.add_child(Tema.etiqueta("Arma tu partido", 24, Tema.TEXTO, true))
+	cab.add_child(tit)
+	if ResourceLoader.exists(EMBLEMA):
+		var em := TextureRect.new()
+		em.name = "Emblema"
+		em.texture = Tema.textura_arte(EMBLEMA)
+		em.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		em.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		em.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		em.custom_minimum_size = Vector2(56, 56)
+		em.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cab.add_child(em)
+	v.add_child(cab)
 	v.add_child(Tema.etiqueta("Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción.", 12, Tema.TEXTO_SUAVE))
 	_aviso = Tema.etiqueta("", 12, Tema.ORO, true)
 	_aviso.name = "Aviso"
