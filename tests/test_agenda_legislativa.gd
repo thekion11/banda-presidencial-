@@ -132,6 +132,7 @@ func _init() -> void:
 	_check(float(m.legal.prob_aprobacion(est, "decreto_supremo")["senado"]) == 1.0, "un decreto no necesita votación")
 	est.indicadores["capital"] = 0.0
 	est.indicadores["cohesion"] = 0.0
+	est.extra.erase("congreso")  # sin la bancada elegida en la 1ª vuelta (#190): vuelve a los escaños de la afiliación
 	var reforma := m.catalogo_cartas.filter(func(c: Dictionary) -> bool: return c["requisitos"]["ley"] == "reforma_constitucional" and m.carta_disponible(c) and not est.cartas_ejecutadas.has(String(c["id"])))
 	if not reforma.is_empty():
 		est.pa_actual = 10

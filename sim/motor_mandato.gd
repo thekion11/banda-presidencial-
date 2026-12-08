@@ -252,6 +252,11 @@ func resolver_eleccion() -> Dictionary:
 	detalle["umbral"] = umbral
 	detalle["ronda"] = ronda
 	_m.estado.ultima_eleccion = detalle  # solo salida para la pantalla de la elección
+	var ce: Dictionary = _m.catalogo_leyes.get("congreso_electo", {})
+	if ronda == 1 and bool(ce.get("activo", false)) and detalle.has("regiones"):  # elección parlamentaria conjunta (#190): el Congreso sale de la 1ª vuelta
+		var afil := int(_m.estado.partido.get("escanos_propios", _m.catalogo_leyes["congreso"]["escanos_propios_defecto"]))
+		_m.estado.extra["congreso"] = EleccionParlamentaria.calcular(detalle["regiones"], ce, _m.estado.ciclo, afil, int(h["total_senadores"]), _m.estado.extra.get("congreso", {}))
+		detalle["congreso"] = _m.estado.extra["congreso"]
 	var balotaje := ronda == 1 and not electo and voto_final >= float(h["umbral_pasa_balotaje"])
 	_m.estado.registrar_accion("eleccion_presidencial", {"voto_final": voto_final, "umbral": umbral, "electo": electo,
 			"ronda": ronda, "balotaje": balotaje, "promesas_registradas": _m.estado.promesas_campana.size()})

@@ -147,6 +147,7 @@ func _init() -> void:
 	# Sin despacho: un Congreso hostil rechaza, rige igual la ley del Ejecutivo y cuesta capital.
 	var h := Partida.reproducir(datos, g0)
 	h.estado.partido["escanos_propios"] = 0
+	h.estado.extra.erase("congreso")  # #190: sin bancada elegida
 	h.estado.apoyo_coalicion = {"senado": 0, "camara": 0}
 	h.estado.indicadores["cohesion"] = 0.0
 	h.estado.indicadores["capital"] = 20.0
