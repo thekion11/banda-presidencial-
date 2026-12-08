@@ -1,6 +1,7 @@
 class_name PantallaAjustes
 extends Control
-## Ajustes: sonido, vibración y animaciones. Se abre como capa sobre el menú y guarda al cambiar.
+## Ajustes (Opciones): sonido, vibración, animaciones y accesibilidad (tamaño de letra, letra para dislexia, ahorro de
+## batería y ranura de guardado: decisión 11 del 7-dic-2026). Se abre como capa sobre el menú y guarda al cambiar.
 ## También «Repetir tutorial» (pendiente rápida #18): borra las ayudas vistas para que vuelvan a mostrarse.
 
 signal cerrada
@@ -9,6 +10,7 @@ const TXT_REPETIR := "Repetir tutorial"
 const AVISO_REPETIR := "El tutorial se mostrará de nuevo en tu próxima semana"
 
 var _aviso: Toast
+var _ranura_cambiada := false  # al cerrar, el menú se vuelve a armar para ofrecer «Continuar» de la ranura nueva
 
 
 func _ready() -> void:
@@ -50,7 +52,7 @@ func _ready() -> void:
 		dos.add_child(der)
 	else:
 		sc.add_child(filas)
-	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Reducir movimiento", "reducir"], ["Avisos más largos", "avisos_largos"], ["Texto grande", "texto_grande"], ["Colores para daltonismo", "daltonico"]]:
+	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Reducir movimiento", "reducir"], ["Avisos más largos", "avisos_largos"], ["Ahorro de batería", "ahorro"], ["Letra para dislexia", "dislexia"], ["Colores para daltonismo", "daltonico"]]:
 		var cb := CheckButton.new()
 		cb.text = fila[0]
 		cb.custom_minimum_size = Vector2(0, 52)
@@ -61,18 +63,23 @@ func _ready() -> void:
 			Ajustes.guardar()
 			Feedback.sonar("toque"))
 		filas.add_child(cb)
-	filas.add_child(Tema.etiqueta("El texto grande se aplica al abrir cada pantalla. Daltonismo: la escala de aprobación y lo que sube o baja pasan a azul y naranja.", 11, Tema.TEXTO_SUAVE))
+	filas.add_child(FilasOpciones.tamano_letra())
+	filas.add_child(Tema.etiqueta("El tamaño de letra se aplica al abrir cada pantalla. Ahorro de batería: menos cuadros por segundo y sin animaciones decorativas. Letra para dislexia: Atkinson Hyperlegible. Daltonismo: la escala de aprobación y lo que sube o baja pasan a azul y naranja.", 11, Tema.TEXTO_SUAVE))
 	var rep := Tema.boton(TXT_REPETIR, Tema.PANEL, Tema.TEXTO, 14, 52)
 	rep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rep.pressed.connect(_repetir_tutorial)
 	filas.add_child(rep)
+	filas.add_child(FilasOpciones.ranuras(func() -> void: _ranura_cambiada = true))
 	if Disposicion.escritorio:  # solo Windows: ventana, volúmenes, carpeta de guardados y borrar partida
 		FilasEscritorio.agregar(der, _al_borrar_partida)
 	Movimiento.escalonar(filas, 0.0, 0.05)
 	var b := Tema.boton("Cerrar", Tema.ROJO, Tema.TEXTO, 15, 52)
 	b.pressed.connect(func() -> void:
+		var principal := get_tree().current_scene
 		cerrada.emit()
-		queue_free())
+		queue_free()
+		if _ranura_cambiada and principal != null and principal.get("motor") == null and principal.has_method("mostrar_menu"):
+			principal.mostrar_menu.call_deferred())
 	col.add_child(b)
 	_aviso = Toast.new()  # encima de todo: se agrega al final
 	add_child(_aviso)
