@@ -76,8 +76,8 @@ func _h(clave: String) -> Variant:
 	return catalogo_leyes["hemiciclo"][clave]
 
 
-func turnos_mandato() -> int:  # Turnos del mandato (duración en días entre días por turno).
-	return int(_h("duracion_mandato_dias")) / estado.dias_por_turno
+func turnos_mandato() -> int:  # Turnos del mandato: completo (duración en días entre días por turno) o partida corta (MotorMandato.turnos_mandato).
+	return mandato.turnos_mandato()
 
 
 func aplicar_partido_inicial(datos_partido: Dictionary) -> void:  # Aplica el partido elegido: indicadores, regiones y coalición propia; deja la partida en campaña.

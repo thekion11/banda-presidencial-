@@ -374,6 +374,7 @@
 - `anotar(nombre: String, causa: String, delta: float) -> void` — Anota en los motivos de la semana un cambio ya explicado (solo salida para la UI; no toca indicadores).
 - `motivos_semana() -> Array[Dictionary]` — Hasta 3 cambios de la semana con causa conocida, de mayor a menor |delta|: {ind, delta, causa}. Solo salida: no entra al guardado ni a la huella.
 - `marcar_cumplida(carta_id: String) -> void` — Marca como cumplida la primera promesa de campaña pendiente de esa carta.
+- `motivos_de(nombre: String) -> Dictionary` — Panel «¿Por qué pasó esto?»: todas las causas anotadas esta semana para un indicador, de mayor a menor |delta|.
 
 ## `MotorEmpresas` (`sim/motor_empresas.gd`)
 
@@ -526,6 +527,8 @@
 ## `MotorMandato` (`sim/motor_mandato.gd`)
 
 - `evaluar_legado() -> void` — En los turnos de evaluación del legado, penaliza capital y aprobación por cada promesa de campaña pendiente.
+- `es_corta() -> bool` — true si la partida es corta (partido.duracion = «corta»; data/leyes.json › partida_corta).
+- `turnos_mandato() -> int` — Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
 - `evaluar_crisis() -> void` — Cuenta las semanas con aprobación bajo el umbral y termina el gobierno por crisis al completar la racha.
 - `calcular_puntaje() -> int` — Puntaje del mandato: aprobación, legado, obras, fiscal y capital con los pesos de leyes.json.
 - `finalizar(motivo: String) -> void` — Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
@@ -717,7 +720,7 @@
 ## `MotorTurno` (`sim/motor_turno.gd`)
 
 - `inicializar(p_estado: EstadoSimulacion, p_cartas: Array, p_eventos: Array, p_leyes: Dictionary, p_ministros: Array, p_extra: Dictionary = {}) -> void` — Conecta estado y catálogos y crea los módulos del motor.
-- `turnos_mandato() -> int` — Turnos del mandato (duración en días entre días por turno).
+- `turnos_mandato() -> int` — Turnos del mandato: completo (duración en días entre días por turno) o partida corta (MotorMandato.turnos_mandato).
 - `aplicar_partido_inicial(datos_partido: Dictionary) -> void` — Aplica el partido elegido: indicadores, regiones y coalición propia; deja la partida en campaña.
 - `iniciar_turno() -> Array[Dictionary]` — Pasos 1 y 2 del turno: amanecer y eventos; devuelve los eventos de la semana.
 - `terminar_turno() -> Array[Dictionary]` — Cierra el turno y, si la partida sigue y no toca elección, inicia el siguiente.

@@ -205,7 +205,9 @@ func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:
 	else:
 		_m.estado.promesas_campana.append({"carta_id": carta["id"], "titulo": carta["titulo"],
 				"turno": _m.estado.turno_actual, "region": region_id, "cumplida": false})
+	var a0 := _m.estado.ind("aprobacion")
 	_m.fx.delta_aprobacion(delta, region_id, true)
+	_m.fx.anotar("aprobacion", "promesa «%s»" % String(carta["titulo"]), _m.estado.ind("aprobacion") - a0)  # panel «¿Por qué pasó esto?»: solo salida
 	return {"promesa": true, "delta_aprobacion": delta, "repetida": ya}
 
 
@@ -301,11 +303,13 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 	var fx := _m.fx
 	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
 	var opo := _m.oposicion if _m.estado.etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto
+	fx.causa_en_curso = "carta «%s»" % String(carta.get("titulo", carta["id"]))  # panel «¿Por qué pasó esto?»: solo salida
 	for ef in carta["efectos"]:
 		if obra != null and ef["ind"] == "aprobacion":
 			continue  # la aprobación de una obra llega con la inauguración
 		var mult := mult_pos if ef["ind"] == "aprobacion" and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
 		fx.aplicar_efecto(ef, escala * mult * (opo.multiplicador(carta, ef) if opo != null else 1.0), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
+	fx.causa_en_curso = ""
 	if obra != null:
 		var final: Array = []
 		for ef in carta["efectos"]:
