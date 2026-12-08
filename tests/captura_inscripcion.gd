@@ -1,5 +1,5 @@
 extends SceneTree
-## Captura del panel de inscripción de candidaturas de la etapa previa (§DW) en vertical (390×844) y horizontal (1280×720).
+## Captura del panel de inscripción de candidaturas de la etapa previa (§DZ) en vertical (390×844) y horizontal (1280×720).
 ## No es una prueba: genera PNG. Espera ~3 s para que terminen las animaciones.
 ## Uso: xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/captura_inscripcion.gd -- /tmp/capturas [1280x720]
 
@@ -43,10 +43,10 @@ func _correr() -> void:
 	var m := Partida.crear(d, 20260415, partido)
 	m.mod.previa.inscribir("metropolitana", 27, 27)
 	m.mod.previa.inscribir("valparaiso", 3, 15)
-	for id in m.coalicion.partidos:  # un aliado afín en el pacto (§DX)
+	for id in m.coalicion.partidos:  # un aliado afín en el pacto (§EA)
 		if m.mod.previa.pacto().is_empty() and bool(m.mod.previa.pactar(String(id), true).get("ok", false)):
 			break
-	m.mod.partido.actuar("figura", "metropolitana", "nacional")  # partido estructurado (§DY)
+	m.mod.partido.actuar("figura", "metropolitana", "nacional")  # partido estructurado (§EB)
 	m.mod.partido.actuar("figura", "valparaiso", "local")
 	m.ultimos_eventos = []
 	main.motor = m

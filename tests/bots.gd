@@ -324,7 +324,7 @@ static func partida_completa(datos: Dictionary, semilla: int, politica: String, 
 
 
 static func jugar_previa(motor: MotorTurno) -> void:
-	## Etapa previa (§DW), si la partida la tiene: inscribe listas completas con la cuota cumplida y pasa las semanas hasta la campaña.
+	## Etapa previa (§DZ), si la partida la tiene: inscribe listas completas con la cuota cumplida y pasa las semanas hasta la campaña.
 	if motor.estado.etapa != "previa":
 		return
 	motor.mod.previa.inscribir_todas()

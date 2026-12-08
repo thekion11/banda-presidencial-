@@ -1,5 +1,5 @@
 extends SceneTree
-## Pactos electorales (etapa 4 de docs/DISENO_CONGRESO_ELECCION.md, §DX): tope de aliados, distancia ideológica, cierre de
+## Pactos electorales (etapa 4 de docs/DISENO_CONGRESO_ELECCION.md, §EA): tope de aliados, distancia ideológica, cierre de
 ## inscripción, suma de escaños del pacto (D'Hondt entre listas y dentro de la lista), entrada «pacto» y replay idéntico.
 
 var _fallos := 0

@@ -1,6 +1,6 @@
 class_name PanelPartido
 extends RefCounted
-## Partido estructurado de la etapa previa (docs/DECISIONES.md §DY; sim/partido_estructura.gd): estilo de la directiva central, militancia
+## Partido estructurado de la etapa previa (docs/DECISIONES.md §EB; sim/partido_estructura.gd): estilo de la directiva central, militancia
 ## y cabeza de lista por región. Solo presentación: todo pasa por motor.mod.partido.
 
 

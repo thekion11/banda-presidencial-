@@ -985,7 +985,7 @@ Cita del dueño (8-dic-2026): «si sube el tope de las empresas, mas empresas, m
   La partida sin empresas (escenario «base») no cambia: −1,4 / −3,0 / −2,4 al año antes y después.
 - Las pruebas de oro, `test_balance` y el resto de `tools/run_all_tests.sh` siguen en verde sin regenerar huellas (la partida de oro no crea empresas). Prueba nueva: `tests/test_estado_empresario_v2.gd`.
 
-## DW. Etapa previa: inscripción de candidaturas parlamentarias (etapa 3 de #190, 8-dic-2026)
+## DZ. Etapa previa: inscripción de candidaturas parlamentarias (etapa 3 de #190, 8-dic-2026)
 Pedido del dueño (8-dic-2026): «avanza con la siguiente etapa del congreso». Autorización original (7-dic-2026, §DJ): «3 si pero primero hagamos un intento igual de ser asi entonces el juego deberia emprezar antes de las semanas de elecio es y se deberia de estructurar mucho mas lo de los partidos».
 
 - **Qué se hizo.** La partida nueva empieza en la etapa `previa`: 8 semanas desde el 27-jul-2025 con la misma UI de mapa y mano (`sim/etapa_previa.gd`, `motor.mod.previa`). En la pestaña «Congreso» está el panel de inscripción por región (`game/componentes/panel_inscripcion.gd`): +M, +H, lista completa o retirar, y un botón para inscribir listas completas en todas las regiones que falten. La inscripción cierra al terminar la semana que contiene el 18-ago-2025 (semana 4); tras la semana 8 empieza la campaña del 21-sep-2025 como siempre. Las cartas jugadas en la etapa previa preparan la lista de la región elegida (puntos de voto con tope, sin promesa de campaña). Los pendientes avisan de regiones sin candidaturas y de la cuota incumplida.
@@ -994,7 +994,7 @@ Pedido del dueño (8-dic-2026): «avanza con la siguiente etapa del congreso». 
 - **Guardado.** Versión 13 (la 12 la tomó la ADP, §DS): entrada `inscribir` (region, mujeres, hombres) y marca `previa` del partido; migración de las versiones ≤ 12 a campaña con candidaturas automáticas (`docs/FORMATO_GUARDADO.md`). `ValidarGuardado.VERSION_ETAPA_PREVIA` deja el número fácil de reajustar si otra rama vuelve a subir la versión.
 - **Fuera de esta etapa.** Pactos (etapa 4), directiva, militancia y financiamiento (etapa 5). Solo el primer periodo de la carrera tiene etapa previa (`solo_primer_ciclo`).
 
-## DX. Pactos electorales con los partidos ficticios (etapa 4 de #190, 8-dic-2026)
+## EA. Pactos electorales con los partidos ficticios (etapa 4 de #190, 8-dic-2026)
 Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso todavia faltan 3 etapas». Autorización original (7-dic-2026, §DJ): «3 si pero primero hagamos un intento igual de ser asi entonces el juego deberia emprezar antes de las semanas de elecio es y se deberia de estructurar mucho mas lo de los partidos».
 
 - **Qué se hizo.** En la etapa previa, hasta el cierre de inscripción (18-ago-2025), el jugador firma una lista común con hasta `max_aliados` (2) partidos ficticios de `data/coalicion.json` cuya distancia ideológica (suma de diferencias en los ejes) no pase de `distancia_max` (`sim/etapa_previa.gd`: `pactar`, `verificar_pacto`, `pacto`; sección «Pacto electoral» de la pestaña Congreso, `game/componentes/panel_pactos.gd`). Firmar y dejar no cuestan movimientos.
@@ -1003,7 +1003,7 @@ Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso to
 - **Guardado.** Versión 14: entrada `pacto` (accion «firmar» o «salir», id). Las versiones ≤ 13 no tienen pactos y se reproducen igual; no hace falta migración. Sin etapa previa no hay pacto y las huellas de oro no cambian.
 - **Fuera de esta etapa.** Partido estructurado (etapa 5) y reparto por distritos (etapa 6).
 
-## DY. Partido estructurado: directiva, militancia, cabezas de lista y aporte por voto (etapa 5 de #190, 8-dic-2026)
+## EB. Partido estructurado: directiva, militancia, cabezas de lista y aporte por voto (etapa 5 de #190, 8-dic-2026)
 Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso todavia faltan 3 etapas». Autorización original (7-dic-2026, §DJ): «… se deberia de estructurar mucho mas lo de los partidos».
 
 - **Qué se hizo.** Con etapa previa el partido tiene estructura (`sim/partido_estructura.gd`, `motor.mod.partido`; sección «Tu partido» de la pestaña Congreso, `game/componentes/panel_partido.gd`): (1) **directiva central**, una vez por elección: técnica (más cohesión y más preparación por carta), territorial (voto en todas las listas) o mediática (más militancia nueva, menos cohesión); (2) **cabeza de lista por región** inscrita: figura local, rostro nacional (más voto, cuesta capital, hasta 3) o dirigente del partido (algo de cohesión); (3) **militancia** que crece cada semana con la aprobación hasta la elección y suma un poco de voto a todas las listas (con tope); (4) **aporte estatal por voto** cobrado una vez, en capital y con tope, tras la elección parlamentaria (votos ilustrativos: voto de la lista × habitantes × electores por mil).

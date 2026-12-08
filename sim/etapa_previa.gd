@@ -1,6 +1,6 @@
 class_name EtapaPrevia
 extends RefCounted
-## Etapa previa a la campaña (etapa 3 de docs/DISENO_CONGRESO_ELECCION.md, docs/DECISIONES.md §DW): 8 semanas desde el 27-jul-2025 con
+## Etapa previa a la campaña (etapa 3 de docs/DISENO_CONGRESO_ELECCION.md, docs/DECISIONES.md §DZ): 8 semanas desde el 27-jul-2025 con
 ## inscripción de candidaturas parlamentarias por región hasta el 18-ago-2025. Reglas reales de la Ley 18.700 (art. 3 bis y 4): tope de
 ## escaños + 1 por distrito (por región: diputados + distritos) y ningún sexo sobre el 60 % del total nacional del partido (si se incumple,
 ## se rechazan todas). Las cartas jugadas en la etapa preparan la lista de una región (puntos de voto ilustrativos, con tope).
@@ -33,7 +33,7 @@ func iniciar() -> void:
 		return
 	e.etapa = "previa"
 	e.extra["previa"] = {"ciclo": e.ciclo, "listas": {}, "calidad": {}, "cerrada": false, "rechazada": false, "pacto": []}
-	m.mod.partido.iniciar()  # partido estructurado (§DY)
+	m.mod.partido.iniciar()  # partido estructurado (§EB)
 
 
 func _st() -> Dictionary:
@@ -169,7 +169,7 @@ func tras_cerrar() -> void:
 	## Después de avanzar el turno: cierra la inscripción al pasar la fecha del Servel (verifica la cuota) y, al completar las semanas, abre la campaña.
 	var e := m.estado
 	if e.etapa == "previa" or e.etapa == "campana":
-		m.mod.partido.semana()  # la militancia crece hasta la elección (§DY)
+		m.mod.partido.semana()  # la militancia crece hasta la elección (§EB)
 	if e.etapa != "previa":
 		return
 	var st := _st()
@@ -207,7 +207,7 @@ func listas_para_eleccion() -> Dictionary:
 	return out
 
 
-# ---------------------------------------------------------------- Pactos electorales (etapa 4, §DX)
+# ---------------------------------------------------------------- Pactos electorales (etapa 4, §EA)
 func _cfg_pacto() -> Dictionary:
 	return m.catalogo_leyes.get("pactos_electorales", {})
 

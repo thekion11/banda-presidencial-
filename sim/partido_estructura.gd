@@ -1,6 +1,6 @@
 class_name PartidoEstructura
 extends RefCounted
-## Partido estructurado (etapa 5 de docs/DISENO_CONGRESO_ELECCION.md, docs/DECISIONES.md §DY): en la etapa previa el jugador elige el
+## Partido estructurado (etapa 5 de docs/DISENO_CONGRESO_ELECCION.md, docs/DECISIONES.md §EB): en la etapa previa el jugador elige el
 ## estilo de la directiva central (una vez), pone un cabeza de lista por región (figura local, rostro nacional o dirigente) y ve crecer
 ## la militancia; tras la elección parlamentaria cobra un aporte estatal por voto (en capital). Real: directiva y afiliados (Ley 18.603),
 ## aporte por voto (Ley 19.884); cifras ilustrativas en data/leyes.json › partido_estructura.

@@ -66,7 +66,7 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		var sin_tope := int(dip_cfg[id]) + int(sen_cfg.get(id, 0))  # candidaturas automáticas: nunca limitan
 		var cupos := int(li.get("cupos", sin_tope)) if not listas.is_empty() else sin_tope
 		var propia := clampf(float(f["voto"]) * arrastre + float(li.get("bono", 0.0)), 0.0, 100.0) if cupos > 0 else 0.0
-		var aportes: Array = li.get("pacto", [])  # pacto electoral (etapa 4, §DX): votos de los aliados de la lista común
+		var aportes: Array = li.get("pacto", [])  # pacto electoral (etapa 4, §EA): votos de los aliados de la lista común
 		var lista := propia
 		for a in aportes:
 			lista += float(a)

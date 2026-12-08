@@ -14,7 +14,7 @@ Ninguna tarea cierra sin pruebas en verde y captura comparada (`tests/captura.gd
 
 ### Enmienda de Cierre de Diseño (Modo Único)
 - Antes del Turno 1 de gobierno existe una etapa única de configuración: Test Ideológico (8 preguntas) + Creación de Partido Propio.
-- La partida comienza con 8 turnos semanales de Campaña Electoral (56 días internos) con la misma UI de mapa, mano y PA. **Desde el 8-dic-2026 (§DW, etapa 3 de #190) la partida nueva comienza antes, con 8 semanas de etapa previa (desde el 27-jul-2025: inscripción de candidaturas parlamentarias hasta el 18-ago-2025) y luego las 8 de campaña.**
+- La partida comienza con 8 turnos semanales de Campaña Electoral (56 días internos) con la misma UI de mapa, mano y PA. **Desde el 8-dic-2026 (§DZ, etapa 3 de #190) la partida nueva comienza antes, con 8 semanas de etapa previa (desde el 27-jul-2025: inscripción de candidaturas parlamentarias hasta el 18-ago-2025) y luego las 8 de campaña.**
 - En campaña, jugar cartas genera aprobación regional y registra la carta como Meta de Legado obligatoria para el gobierno.
 - En el Turno 8 de campaña se vota la elección presidencial. Si el jugador no supera el umbral de `data/leyes.json`, pierde.
   Si gana, inicia el Turno 1 de Gobierno (208 semanas).
@@ -154,8 +154,8 @@ godot --headless --path . -s tests/test_atras.gd
 godot --headless --path . -s tests/test_reglas_ui.gd
 godot --headless --path . -s tests/test_estado_tardio.gd
 godot --headless --path . -s tests/test_tutorial_progresivo.gd   # entrada gradual de pestañas (§DV): semanas, aviso «Nuevo», «Mostrar todo», huella igual
-godot --headless --path . -s tests/test_pactos.gd                # pactos electorales de la etapa previa (§DX): tope, afinidad, D'Hondt dentro de la lista, replay
-godot --headless --path . -s tests/test_partido_estructura.gd    # partido estructurado (§DY): directiva, cabezas de lista, militancia, aporte por voto, replay
+godot --headless --path . -s tests/test_pactos.gd                # pactos electorales de la etapa previa (§EA): tope, afinidad, D'Hondt dentro de la lista, replay
+godot --headless --path . -s tests/test_partido_estructura.gd    # partido estructurado (§EB): directiva, cabezas de lista, militancia, aporte por voto, replay
 godot --headless --path . -s tests/test_zonas_seguras.gd        # muesca y barra de gestos de 0, 24 y 48 px: nada queda tapado
 godot --headless --path . -s tests/test_fichas_largas.gd        # ficha de cada carta y pantalla de cada evento con letra ×1,15 y ×1,5
 godot --headless --path . -s tests/test_veracidad.gd           # la pantalla dice lo mismo que el motor (movimientos, semana, chips, riesgo, puntaje) y sin punto decimal

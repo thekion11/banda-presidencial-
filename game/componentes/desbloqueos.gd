@@ -50,7 +50,7 @@ static func visible(motor: MotorTurno, clave: String) -> bool:
 	var etapa := motor.estado.etapa
 	var turno := motor.estado.turno_actual
 	if etapa == "previa" and (camp.has(clave) or gob.has(clave)):
-		return false  # etapa previa (§DW): antes de la campaña, nada avanzado aún
+		return false  # etapa previa (§DZ): antes de la campaña, nada avanzado aún
 	if camp.has(clave):
 		return etapa != "campana" or turno >= int(camp[clave])
 	if gob.has(clave):

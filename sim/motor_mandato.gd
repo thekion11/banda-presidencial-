@@ -262,7 +262,7 @@ func resolver_eleccion() -> Dictionary:
 		var afil := int(_m.estado.partido.get("escanos_propios", _m.catalogo_leyes["congreso"]["escanos_propios_defecto"]))
 		_m.estado.extra["congreso"] = EleccionParlamentaria.calcular(detalle["regiones"], ce, _m.estado.ciclo, afil, int(h["total_senadores"]), _m.estado.extra.get("congreso", {}), _m.mod.previa.listas_para_eleccion())
 		detalle["congreso"] = _m.estado.extra["congreso"]
-		detalle["fondos_partido"] = _m.mod.partido.cobrar_fondos(detalle["congreso"])  # aporte estatal por voto (§DY)
+		detalle["fondos_partido"] = _m.mod.partido.cobrar_fondos(detalle["congreso"])  # aporte estatal por voto (§EB)
 	var balotaje := ronda == 1 and not electo and voto_final >= float(h["umbral_pasa_balotaje"])
 	_m.estado.registrar_accion("eleccion_presidencial", {"voto_final": voto_final, "umbral": umbral, "electo": electo,
 			"ronda": ronda, "balotaje": balotaje, "promesas_registradas": _m.estado.promesas_campana.size()})

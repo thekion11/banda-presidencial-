@@ -63,7 +63,7 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 	var nombres: Dictionary = motor.catalogo_leyes["congreso"]["nombres"]
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
-	if est.etapa == "previa":  # etapa previa (§DW): inscripción de candidaturas parlamentarias por región
+	if est.etapa == "previa":  # etapa previa (§DZ): inscripción de candidaturas parlamentarias por región
 		col.add_child(PanelInscripcion.crear(motor, al_presentar))
 		col.add_child(PanelPactos.crear(motor, al_presentar))
 		col.add_child(PanelPartido.crear(motor, al_presentar))

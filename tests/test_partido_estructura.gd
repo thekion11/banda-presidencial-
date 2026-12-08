@@ -1,5 +1,5 @@
 extends SceneTree
-## Partido estructurado (etapa 5 de docs/DISENO_CONGRESO_ELECCION.md, §DY): directiva una vez, cabezas de lista con tope de rostros,
+## Partido estructurado (etapa 5 de docs/DISENO_CONGRESO_ELECCION.md, §EB): directiva una vez, cabezas de lista con tope de rostros,
 ## militancia que crece, bono de voto en las listas, aporte por voto tras la elección, entrada «partido_org» y replay idéntico.
 
 var _fallos := 0

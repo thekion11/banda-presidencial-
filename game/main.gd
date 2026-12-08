@@ -228,7 +228,7 @@ func _iniciar_campana(partido: Dictionary, _directo: bool = false) -> void:
 		f.store_string(JSON.stringify(partido))
 		f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
-	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false))  # partida nueva: etapa previa (§DW); el guardado lo recuerda
+	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false))  # partida nueva: etapa previa (§DZ); el guardado lo recuerda
 	var semilla := int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
