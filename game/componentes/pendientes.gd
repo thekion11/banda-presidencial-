@@ -16,6 +16,9 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 			out.append({"pestana": "comite", "texto": "%d %s del Comité por aprobar" % [est.propuestas_abiertas.size(), "propuesta" if est.propuestas_abiertas.size() == 1 else "propuestas"]})
 		if investigacion_libre(motor):
 			out.append({"pestana": "gabinete", "texto": "un cupo de investigación libre en Ciencia"})
+		var adp = motor.mod.adp if motor.mod != null else null  # §DS: nombramientos directos dentro del plazo de la ley
+		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0:
+			out.append({"pestana": "gabinete", "texto": "%d nombramientos directos de la ADP (quedan %d semanas)" % [adp.cupos_restantes(), adp.semanas_restantes()]})
 	if motor.redes.restantes() > 0:
 		out.append({"pestana": "nacion", "texto": "la interacción de la semana en redes sociales"})
 	return out
