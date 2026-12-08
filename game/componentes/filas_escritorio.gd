@@ -22,6 +22,11 @@ static func agregar(filas: VBoxContainer, al_borrar: Callable = Callable()) -> v
 		Feedback.sonar("toque"))
 	fila_modo.add_child(sel)
 	filas.add_child(fila_modo)
+	filas.add_child(_selector("Tamaño de la interfaz", AjustesEscritorio.NOMBRES_TAMANO_UI, AjustesEscritorio.tamano_ui, func(i: int) -> void:
+		AjustesEscritorio.tamano_ui = i
+		AjustesEscritorio.guardar()
+		reescalar(filas.get_tree())
+		Feedback.sonar("toque")))
 	filas.add_child(_deslizador("Volumen de la música", AjustesEscritorio.musica, func(v: float) -> void:
 		AjustesEscritorio.musica = v
 		AjustesEscritorio.aplicar_volumenes()
@@ -54,6 +59,30 @@ static func agregar(filas: VBoxContainer, al_borrar: Callable = Callable()) -> v
 		if al_borrar.is_valid():
 			al_borrar.call())
 	filas.add_child(borrar)
+
+
+## Vuelve a calcular el lienzo lógico con el tamaño de interfaz elegido (en headless las pruebas fijan el lienzo a mano).
+static func reescalar(arbol: SceneTree) -> void:
+	if arbol == null or DisplayServer.get_name() == "headless":
+		return
+	var r := arbol.root
+	if Disposicion.horizontal(r.size):
+		r.content_scale_size = Disposicion.base(r.size)
+
+
+static func _selector(titulo: String, nombres: Array, actual: int, al_elegir: Callable) -> Control:
+	var fila := HBoxContainer.new()
+	var rot := Tema.etiqueta(titulo, 14, Tema.TEXTO)
+	rot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fila.add_child(rot)
+	var sel := OptionButton.new()
+	for n in nombres:
+		sel.add_item(String(n))
+	sel.select(actual)
+	sel.custom_minimum_size = Vector2(220, 48)
+	sel.item_selected.connect(al_elegir)
+	fila.add_child(sel)
+	return fila
 
 
 static func _deslizador(titulo: String, valor: float, al_cambiar: Callable) -> Control:

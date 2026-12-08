@@ -35,7 +35,7 @@ static func sonar(nombre: String) -> void:
 
 
 static func vibrar(ms: int = 30) -> void:
-	if Ajustes.vibracion:
+	if Ajustes.vibracion and OS.has_feature("android"):  # Input.vibrate_handheld solo vibra en el teléfono (§EF punto 3)
 		Input.vibrate_handheld(ms)
 
 

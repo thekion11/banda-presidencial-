@@ -95,7 +95,7 @@ func _correr() -> void:
 	var a2 := PantallaAjustes.new()
 	root.add_child(a2)
 	await _cuadros(3)
-	_check(_buscar(a2, "HSlider").size() == 2 and _buscar(a2, "OptionButton").size() == 1, "en Windows Ajustes muestra dos deslizadores y el selector de ventana")
+	_check(_buscar(a2, "HSlider").size() == 2 and _buscar(a2, "OptionButton").size() == 2, "en Windows Ajustes muestra dos deslizadores y los selectores de ventana y de tamaño de interfaz (§EF punto 7)")
 	var borrar: Array = _buscar(a2, "Button").filter(func(b: Button) -> bool: return b.text == "Borrar la partida guardada")
 	var abrir: Array = _buscar(a2, "Button").filter(func(b: Button) -> bool: return b.text.begins_with("Abrir la carpeta"))
 	_check(not borrar.is_empty() and not abrir.is_empty(), "están los botones de abrir la carpeta y de borrar la partida")

@@ -101,9 +101,10 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		grilla.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_child(grilla)
 		destino = grilla
+	var ancho_nombre := (Disposicion.lienzo().x - 40.0) / (2.0 if Disposicion.activa() else 1.0) - 72.0  # fila menos márgenes y la cifra de la derecha
 	for p in lista:
 		var rel := float(p["relacion"])
-		var b := FilasUI.fila_boton([[String(p["nombre"]), 13, Tema.TEXTO, true], ["%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], Color("#0F3150"), 52.0)
+		var b := FilasUI.fila_boton([[nombre_visible(p, ancho_nombre, 13), 13, Tema.TEXTO, true], ["%s · %s" % [String(p["subregion"]), motor.mod.mundo.tramo(rel)], 11, Tema.TEXTO_SUAVE]], Color("#0F3150"), 52.0)
 		b.set_meta("pais", String(p["iso"]))
 		var cifra := Tema.etiqueta_corta("%d" % roundi(rel), 15, color_relacion(rel), true)
 		cifra.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
@@ -133,7 +134,7 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		rearmar.call())
 	col.add_child(volver)
 	var cuerpo := FilasUI.col(6)
-	cuerpo.add_child(Tema.etiqueta(String(p["nombre"]), 18, Tema.TEXTO, true))
+	cuerpo.add_child(Tema.etiqueta(String(p.get("nombre_oficial", p["nombre"])), 18, Tema.TEXTO, true))  # nombre oficial largo (§EF punto 9); el título ajusta en varias líneas
 	cuerpo.add_child(Tema.etiqueta("%s · %s · grupo de la ONU: %s" % [String(p["continente"]), String(p["subregion"]), String(p["grupo_onu"]).replace("GRULAC", "América Latina y el Caribe")], 11, Tema.TEXTO_SUAVE))
 	var barra := FilasUI.chip_barra(rel, color_relacion(rel))
 	cuerpo.add_child(barra)
@@ -160,3 +161,10 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 	var primero := mundo.verificar_visita(iso, String(motor.catalogo_leyes["mundo"]["visita"]["objetivos"][0]["id"]))
 	if not bool(primero["ok"]):
 		col.add_child(Tema.etiqueta(Razones.texto(primero), 11, Tema.TEXTO_SUAVE))
+
+
+## Nombre oficial largo del país (dueño, 8-dic-2026, §EF punto 9: «9 b»); si a ese tamaño no cabe en `ancho` px en una línea, el nombre corto (solo respaldo visual).
+static func nombre_visible(p: Dictionary, ancho: float, tam: int) -> String:
+	var oficial := String(p.get("nombre_oficial", p["nombre"]))
+	var f := Tema.fuente_titulo()
+	return oficial if f.get_string_size(oficial, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(float(tam) * Ajustes.escala_texto())).x <= ancho else String(p["nombre"])

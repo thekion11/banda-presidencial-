@@ -14,6 +14,14 @@ const NOMBRES_MODO := ["En ventana", "Pantalla completa", "Sin bordes"]
 static var modo: int = MODO_VENTANA
 static var musica: float = 1.0  # volumen de la música, 0 a 1
 static var efectos: float = 1.0  # volumen de los efectos de sonido, 0 a 1
+const NOMBRES_TAMANO_UI := ["Chica", "Normal", "Grande"]
+const FACTORES_TAMANO_UI: Array[float] = [0.85, 1.0, 1.2]  # escala de la interfaz del formato horizontal (dueño, 8-dic-2026, §EF punto 7)
+static var tamano_ui: int = 1  # 0 chica, 1 normal, 2 grande
+
+
+## Factor de escala de la interfaz elegido en Ajustes (solo el formato horizontal de escritorio).
+static func factor_tamano_ui() -> float:
+	return FACTORES_TAMANO_UI[clampi(tamano_ui, 0, FACTORES_TAMANO_UI.size() - 1)]
 
 
 ## Volumen lineal (0 a 1) a decibelios; 0 es silencio.
@@ -30,12 +38,13 @@ static func cargar() -> void:
 		modo = clampi(int(d.get("modo", MODO_VENTANA)), MODO_VENTANA, MODO_SIN_BORDES)
 		musica = clampf(float(d.get("musica", 1.0)), 0.0, 1.0)
 		efectos = clampf(float(d.get("efectos", 1.0)), 0.0, 1.0)
+		tamano_ui = clampi(int(d.get("tamano_ui", 1)), 0, FACTORES_TAMANO_UI.size() - 1)
 
 
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"modo": modo, "musica": musica, "efectos": efectos}))
+		f.store_string(JSON.stringify({"modo": modo, "musica": musica, "efectos": efectos, "tamano_ui": tamano_ui}))
 
 
 ## Crea el bus de los efectos si no existe (la música ya tiene el suyo, Musica.BUS). Solo en escritorio.
