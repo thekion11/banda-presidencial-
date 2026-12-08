@@ -1,6 +1,6 @@
 class_name PanelPresupuesto
 extends RefCounted
-## Presupuesto extra a ministerios, pestaña «Fondos» del panel Gabinete (pedido literal del usuario del 27-nov-2026:
+## Presupuesto extra a ministerios, hoja «Hacienda» de Gestión (antes pestaña «Fondos») (pedido literal del usuario del 27-nov-2026:
 ## «darle presupuesto extra a los ministros para qué hagan sus proyectos con prioridad en nuestras propuestas pero tienen
 ## autonomía»; PR-18). Por ministerio: nivel (costo fiscal y capital), hasta N prioridades y cuánto del extra responde a
 ## ellas (autonomía) con su riesgo de incidente. Solo lee y llama a motor.presupuesto (panel(), asignar()).

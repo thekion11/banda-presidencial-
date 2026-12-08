@@ -1,7 +1,7 @@
 class_name AccionesRapidas
 extends RefCounted
 ## Atajos pedidos por el usuario el 4-dic-2026 (docs/DECISIONES.md §DF): cambiar la carta elegida, ir desde una promesa a su carta
-## y el control de impuestos de la pestaña «Fondos». Solo llaman al motor (sim/motor_ajustes.gd); todo queda en el guardado.
+## y el control de impuestos de la hoja «Hacienda» de Gestión. Solo llaman al motor (sim/motor_ajustes.gd); todo queda en el guardado.
 
 
 static func cambiar_carta(d: Node) -> void:

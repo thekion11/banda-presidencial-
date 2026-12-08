@@ -1,6 +1,6 @@
 class_name SeccionDebatePresupuestos
 extends RefCounted
-## Debate de la Ley de Presupuestos dentro de la tarjeta de Gabinete › Fondos (docs/DISENO_SISTEMAS_V3.md §G, V3-26 y V3-27; dueño, 4-dic-2026:
+## Debate de la Ley de Presupuestos dentro de la tarjeta de Gestión › Hacienda (docs/DISENO_SISTEMAS_V3.md §G, V3-26 y V3-27; dueño, 4-dic-2026:
 ## «por temas y ministerios … recomendaciones o simplemente relleno automático o manual … todo un debate que haga vivo el juego»).
 ## Reparto por partidas con «+» y «−», la demanda de la semana (ministro, oposición o comisión mixta) con Ceder o Mantener, el titular de prensa,
 ## la probabilidad de despacho y «Pedir la votación». Solo lee y llama a motor.mod.debate_lp.

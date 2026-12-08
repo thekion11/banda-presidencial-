@@ -23,6 +23,18 @@ static func linea(motor: MotorTurno, region_id: String) -> String:
 	return comunas
 
 
+
+static func gobernador(motor: MotorTurno, region_id: String) -> String:
+	## Mejora #137: «Gobernación regional: oficialismo» (u «oposición», o «en segunda vuelta») tras las regionales de la
+	## partida; vacío antes. Lee el resultado guardado en estado.intermedias, sin sistema nuevo.
+	var res: Dictionary = motor.intermedias.resultado()
+	for f in res.get("regiones", []):
+		if String(f.get("id", "")) == region_id and f.has("gobernador"):
+			var g := String(f["gobernador"])
+			var txt := {"oficialismo": "la gana el oficialismo", "oposicion": "la gana la oposición", "segunda_vuelta": "se define en segunda vuelta"}
+			return "Gobernación regional: " + String(txt.get(g, g))
+	return ""
+
 ## Lista de bots #8: alcaldes visibles sin pantalla nueva. Dos comunas reales por región (la capital regional y otra grande)
 ## con alcaldes de NOMBRE FICTICIO (personajes de pantalla, CLAUDE.md §2); se rotula «ilustrativo» y no afecta la simulación.
 const ALCALDES := {

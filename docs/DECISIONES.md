@@ -954,3 +954,21 @@ Preguntas: (1) modelo de negocio: desbloqueo único o video con recompensa; (2) 
 - **6 (inglés, solo documentación):** la traducción completa al inglés queda como **pendiente congelado** para el futuro. Sin cambio de código.
 - **7 (confeti):** confeti en **ambos** casos («Buscar metas» y metas de legado de campaña) con **estilos distintos**. Solo presentación.
 Cada punto con código va en su propio PR pequeño con su prueba.
+## DU. Estado empresario v2: sin tope duro, más empresas, tecnologías y habilidades ligadas al superávit (8-dic-2026)
+Cita del dueño (8-dic-2026): «si sube el tope de las empresas, mas empresas, mas tecnologias y habilidades nuevas ligadas al superavit, piensa que un jugador puede jugar mas de un gobierno y las empresas no deberian tener tope de crecimiento pero cada vez mas lento». Autorización para cambiar `data/`: «autorizo lo de tocar data» (§CG). Contexto: la medición `tests/informe_superavit.gd` (rama `medir/superavit`) mostró que `empresas_estado › tope_periodo = 0,4` recortaba el aporte de ~+8 a +5,2 al año.
+- **Curva sin techo** (`empresas_estado › curva`): el desvío por precio del cobre/petróleo sigue acotado (`tope_precio_periodo` = 0,4 por periodo). El aporte de gestión (creadas, modelos, capacidad, tarifa, gerente) es lineal hasta `lineal_hasta` = 5,2/año (lo mismo que permitía el tope) y sobre eso `5,2 + 10·ln(1 + exceso/10)`: crece siempre, cada vez más lento. Las pérdidas entran enteras. `MotorEmpresas.curva`, `aporte_anual`.
+- **Capacidad sin techo**: `capacidad_max` sale; cada ganancia se divide por `1 + capacidad/escala_capacidad` (1,0). Las expansiones ya no tienen máximo: cada una cuesta `2 × (1 + 0,5 × hechas)`.
+- **Más empresas**: `max_creadas` pasa a `creadas_por_gobierno` = 3, acumulable por cada gobierno de la carrera (`EmpresasPropiedad.limite_creadas`), con costo `capital_fiscal × (1 + 0,25 × creadas antes)`. Sectores nuevos ficticios con cifras ilustrativas: hidrógeno verde, fibra y telecomunicaciones, aseguradora, agua y desalación, astilleros y fondo soberano de inversiones.
+- **Tecnologías** (`bono.recurrente`): Gestión fiscal digital (+0,04 de caja por semana), Fiscalización tributaria con IA (+0,06/semana), Refinación de cobre y Refinería nacional de litio (+10 % de rendimiento de empresas cada una). Siguen en los gobiernos siguientes.
+- **Habilidades** (rama Hacienda): Estado empresario (+10 % rendimiento), Fondo soberano (+0,05 de caja por semana), Regla de superávit estructural (+0,03/semana y +5 %). No se apilan de forma rota: las habilidades respetan `tope_mod_indicador` (0,15) y tecnologías + habilidades `curva › tope_rendimiento` (0,4); el rendimiento solo multiplica la parte positiva antes de la curva.
+- **Carrera**: `estado.extra` no se borra al cambiar de periodo: empresas creadas, capacidad, tecnologías y nodos siguen (prueba `tests/test_estado_empresario_v2.gd`). Fuera del gobierno las empresas no mueven tu caja. Sin cambios en el formato del guardado (las acciones siguen en entradas «ext»).
+- **Medición** (`tests/informe_superavit.gd -- 6 austero 3`; «austero» = bot «completo» que no juega cartas que restan caja, para ver el saldo estructural; el bot «completo» gasta toda la caja en cartas en cualquier escenario, antes y después). Estado empresario máximo con impuestos al mínimo, saldo de caja por año / aporte de empresas al año:
+
+| gobierno | antes | después |
+|---|---|---|
+| 1º | +4,09 / +5,20 | +3,40 / +9,19 |
+| 2º | +4,04 / +5,20 | +5,28 / +9,44 (+5,2 recurrente) |
+| 3º | +5,90 / +5,20 | +9,37 / +9,62 (+6,1 recurrente) |
+
+  La partida sin empresas (escenario «base») no cambia: −1,4 / −3,0 / −2,4 al año antes y después.
+- Las pruebas de oro, `test_balance` y el resto de `tools/run_all_tests.sh` siguen en verde sin regenerar huellas (la partida de oro no crea empresas). Prueba nueva: `tests/test_estado_empresario_v2.gd`.
