@@ -3,6 +3,15 @@ extends RefCounted
 ## Motivos de rechazo del motor (campo `razon`) en lenguaje claro para la interfaz.
 
 const TEXTOS := {
+	"adp_fuera_de_etapa": "Los jefes de servicio solo se nombran desde el gobierno: vuelve cuando estés en La Moneda.",
+	"adp_servicio_invalido": "Ese servicio no está en la lista: elige uno de la hoja «Nombramientos».",
+	"adp_en_concurso": "Ese cargo ya está en concurso: espera a que termine y asuma el elegido.",
+	"adp_perfil_invalido": "Elige un perfil técnico o político para el cargo.",
+	"adp_fuera_de_plazo": "Ya pasaron los tres meses del nombramiento directo: usa el concurso de Alta Dirección Pública.",
+	"adp_sin_cupos": "Ya usaste los 12 nombramientos directos: para los demás cargos usa el concurso de Alta Dirección Pública.",
+	"adp_ya_nombrado": "Ya nombraste directo a ese jefe en este gobierno (la ley lo permite una sola vez por cargo): elige otro servicio.",
+	"adp_sin_capital": "Un concurso necesita capital político: júntalo primero y vuelve a intentarlo.",
+	"adp_accion_invalida": "Elige nombrar directo o llamar a concurso.",
 	"nivel_desconocido": "Ese nivel de presupuesto no existe: elige pequeño, medio o grande.",
 	"ministerio_vacio": "Ese ministerio no tiene ministro: nombra uno en el gabinete primero.",
 	"ya_activo": "Ese ministerio ya tiene presupuesto extra en curso: espera a que termine la temporada.",

@@ -1,9 +1,9 @@
 class_name PanelGestion
 extends VBoxContainer
-## Panel "Gabinete" de la barra inferior: pestañas Gabinete, Equipo (asesores), Coalición e Internos (movimientos internos), Fondos y Ciencia (investigación de tecnologías, V3-25).
+## Panel "Gabinete" de la barra inferior: pestañas Gabinete, Equipo (asesores), Coalición e Internos (movimientos internos), Fondos, Ciencia (investigación de tecnologías, V3-25) y Nombramientos (Alta Dirección Pública, §DQ).
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
-const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["fondos", "Fondos"], ["ciencia", "Ciencia"]]
+const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["fondos", "Fondos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"]]
 static var pestana: String = "gabinete"
 
 var motor: MotorTurno
@@ -23,7 +23,7 @@ static func crear(p_motor: MotorTurno, p_avisar: Callable, p_cambio: Callable) -
 
 
 func construir() -> void:
-	var fila := GridContainer.new()  # seis pestañas no caben en una fila de 358 px: dos filas de tres
+	var fila := GridContainer.new()  # siete pestañas no caben en una fila de 358 px: filas de tres
 	fila.add_theme_constant_override("h_separation", 4)
 	fila.add_theme_constant_override("v_separation", 4)
 	var tabs: Array = TABS
@@ -31,12 +31,16 @@ func construir() -> void:
 		tabs = [["coalicion", "Coalición"]]
 		pestana = "coalicion"
 	elif motor.estado.etapa != "gobierno":  # el presupuesto extra a ministerios solo existe gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "fondos" and t[0] != "ciencia")
-		if pestana == "fondos" or pestana == "ciencia":
+		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "fondos" and t[0] != "ciencia" and t[0] != "nombramientos")
+		if pestana == "fondos" or pestana == "ciencia" or pestana == "nombramientos":
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("tecnologias"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
 		if pestana == "ciencia":
+			pestana = "gabinete"
+	if not motor.catalogo_leyes.has("adp"):
+		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "nombramientos")
+		if pestana == "nombramientos":
 			pestana = "gabinete"
 	fila.columns = mini(tabs.size(), 3)
 	for t in tabs:
@@ -80,6 +84,8 @@ func _pintar() -> void:
 			var pp := PanelPresupuesto.crear(motor, avisar, _accion)
 			pp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 			c.add_child(pp)
+		"nombramientos":
+			c = PanelNombramientos.crear(motor, avisar, _accion)
 		"ciencia":
 			c = FilasUI.scroll(SeccionCiencia.crear(motor, avisar, _accion))
 		_:

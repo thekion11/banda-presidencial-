@@ -194,6 +194,21 @@
 - `amanecer() -> void` — Cierra la negociación que vence (resultado y ratificación) y aplica el empuje semanal a la economía.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo acuerdos.
 
+## `MotorAdp` (`sim/motor_adp.gd`)
+
+- `activa() -> bool` — true si hay datos de ADP y se está gobernando.
+- `servicio(sid: String) -> Dictionary` — Ficha del servicio ({} si no existe).
+- `semana_gobierno() -> int` — Semana del período presidencial (1 = primera); 0 fuera del gobierno.
+- `en_plazo() -> bool` — ¿Sigue abierta la ventana de nombramiento directo (los tres meses del art. trigésimo sexto bis)?
+- `cupos_restantes() -> int` — Nombramientos directos que quedan en este período (0 fuera de plazo).
+- `semanas_restantes() -> int` — Semanas que le quedan a la ventana (0 si ya cerró).
+- `verificar(accion: String, sid: String, perfil: String) -> Dictionary` — ¿Se puede? accion «directo» (con perfil «tecnico» o «politico») o «concurso». {ok, ...} o {ok:false, razon}.
+- `nombrar(sid: String, perfil: String) -> Dictionary` — Nombramiento directo (sin concurso) dentro del plazo.
+- `concursar(sid: String) -> Dictionary` — Llama a concurso de ADP para el cargo: el jefe nuevo (perfil técnico) asume al terminar.
+- `amanecer() -> void` — Cada semana de gobierno: terminan los concursos vencidos y los jefes políticos pueden caer en un escándalo (una vez cada uno).
+- `panel() -> Dictionary` — Solo lectura para la interfaz: {cupos, semanas, en_plazo, filas: [{id, nombre, sigla, perfil, escandalo, concurso_semanas, puede_directo, puede_concurso}]}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «adp».
+
 ## `MotorAgenda` (`sim/motor_agenda.gd`)
 
 - `urgencia(id: String) -> Dictionary` — Definición de una urgencia (simple, suma, inmediata); {} si no existe.

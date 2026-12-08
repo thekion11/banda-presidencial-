@@ -1,0 +1,190 @@
+class_name MotorAdp
+extends RefCounted
+## Nombramientos de la Alta Dirección Pública (dueño, 8-dic-2026: «las balas de plata en la vida real son puestos de grandes instituciones
+## que el presidente puede cambiar […]» y «si a todo»; docs/DECISIONES.md §DQ). Regla real: Ley 19.882, art. trigésimo sexto bis (agregado
+## por la Ley 20.955 de 2016): dentro de los tres meses siguientes al inicio del período presidencial, el Presidente puede eximir del concurso
+## hasta doce cargos de jefe superior de servicio afectos al Sistema de ADP (primer nivel jerárquico), una sola vez por cargo. Después, un
+## cargo de primer nivel se provee por concurso. Cifras de efecto ILUSTRATIVAS en data/leyes.json › adp.
+## Estado: estado.extra["adp"] = {per, directos, usados: [sid], jefes: {sid: {perfil, sem, esc}}, conc: {sid: sem_fin}}. `per` identifica
+## el período (estado.dias_carrera al empezar el gobierno): al cambiar, vuelven los 12 cupos y el plazo. Cada acción es una entrada «adp»;
+## el escándalo usa azar propio sembrado (semilla, semana, servicio): no toca el RNG de la partida y el replay da lo mismo.
+
+var _ref: WeakRef
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
+var _azar := RandomNumberGenerator.new()
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func _cfg() -> Dictionary:
+	return m.catalogo_leyes.get("adp", {})
+
+
+func activa() -> bool:
+	## true si hay datos de ADP y se está gobernando.
+	return not _cfg().is_empty() and m.estado.etapa == "gobierno"
+
+
+func _st() -> Dictionary:
+	var st: Dictionary = m.estado.extra.get("adp", {})
+	if st.is_empty() or int(st["per"]) != m.estado.dias_carrera:  # período nuevo: cupos y plazo nuevos; los jefes siguen en sus cargos
+		st = {"per": m.estado.dias_carrera, "directos": 0, "usados": [], "jefes": st.get("jefes", {}), "conc": {}}
+	return st
+
+
+func servicio(sid: String) -> Dictionary:
+	## Ficha del servicio ({} si no existe).
+	for s in _cfg().get("servicios", []):
+		if String(s["id"]) == sid:
+			return s
+	return {}
+
+
+func semana_gobierno() -> int:
+	## Semana del período presidencial (1 = primera); 0 fuera del gobierno.
+	return LunaDeMiel.semana(m.estado)
+
+
+func en_plazo() -> bool:
+	## ¿Sigue abierta la ventana de nombramiento directo (los tres meses del art. trigésimo sexto bis)?
+	var s := semana_gobierno()
+	return s >= 1 and s <= int(_cfg()["semanas_plazo"])
+
+
+func cupos_restantes() -> int:
+	## Nombramientos directos que quedan en este período (0 fuera de plazo).
+	if not activa() or not en_plazo():
+		return 0
+	return int(_cfg()["cupos_directos"]) - int(_st()["directos"])
+
+
+func semanas_restantes() -> int:
+	## Semanas que le quedan a la ventana (0 si ya cerró).
+	return maxi(0, int(_cfg()["semanas_plazo"]) - semana_gobierno() + 1) if activa() and en_plazo() else 0
+
+
+func verificar(accion: String, sid: String, perfil: String) -> Dictionary:
+	## ¿Se puede? accion «directo» (con perfil «tecnico» o «politico») o «concurso». {ok, ...} o {ok:false, razon}.
+	if not activa():
+		return {"ok": false, "razon": "adp_fuera_de_etapa"}
+	if servicio(sid).is_empty():
+		return {"ok": false, "razon": "adp_servicio_invalido"}
+	var st := _st()
+	if (st["conc"] as Dictionary).has(sid):
+		return {"ok": false, "razon": "adp_en_concurso"}
+	if accion == "directo":
+		if not (_cfg()["perfiles"] as Dictionary).has(perfil):
+			return {"ok": false, "razon": "adp_perfil_invalido"}
+		if not en_plazo():
+			return {"ok": false, "razon": "adp_fuera_de_plazo"}
+		if cupos_restantes() <= 0:
+			return {"ok": false, "razon": "adp_sin_cupos"}
+		if (st["usados"] as Array).has(sid):
+			return {"ok": false, "razon": "adp_ya_nombrado"}
+		return {"ok": true, "costo": 0}
+	if accion == "concurso":
+		var c: Dictionary = _cfg()["concurso"]
+		if m.estado.pa_actual < int(c["costo_movimientos"]):
+			return {"ok": false, "razon": "pa_insuficiente", "costo": int(c["costo_movimientos"])}
+		if m.estado.ind("capital") < float(c["costo_capital"]):
+			return {"ok": false, "razon": "adp_sin_capital"}
+		return {"ok": true, "costo": int(c["costo_movimientos"]), "semanas": int(c["semanas"])}
+	return {"ok": false, "razon": "adp_accion_invalida"}
+
+
+func nombrar(sid: String, perfil: String) -> Dictionary:
+	## Nombramiento directo (sin concurso) dentro del plazo.
+	return _actuar("directo", sid, perfil)
+
+
+func concursar(sid: String) -> Dictionary:
+	## Llama a concurso de ADP para el cargo: el jefe nuevo (perfil técnico) asume al terminar.
+	return _actuar("concurso", sid, "")
+
+
+func _actuar(accion: String, sid: String, perfil: String) -> Dictionary:
+	var v := verificar(accion, sid, perfil)
+	if not bool(v["ok"]):
+		return v
+	m.estado.registrar_entrada("adp", {"accion": accion, "id": sid, "perfil": perfil})
+	return _ejecutar(accion, sid, perfil)
+
+
+func _ejecutar(accion: String, sid: String, perfil: String) -> Dictionary:
+	var st := _st()
+	var sem := m.eventos.semana_abs()
+	if accion == "directo":
+		st["directos"] = int(st["directos"]) + 1
+		(st["usados"] as Array).append(sid)
+		_asumir(st, sid, perfil, sem)
+		m.estado.extra["adp"] = st
+		m.estado.registrar_accion("adp", {"servicio": sid, "perfil": perfil})
+		return {"ok": true, "perfil": perfil}
+	var c: Dictionary = _cfg()["concurso"]
+	m.estado.pa_actual -= int(c["costo_movimientos"])
+	m.fx.sumar_ind("capital", -float(c["costo_capital"]), String(_cfg()["texto_motivo"]))
+	(st["conc"] as Dictionary)[sid] = sem + int(c["semanas"])
+	m.estado.extra["adp"] = st
+	m.estado.registrar_accion("adp_concurso", {"servicio": sid})
+	return {"ok": true, "semanas": int(c["semanas"])}
+
+
+func _asumir(st: Dictionary, sid: String, perfil: String, sem: int) -> void:
+	(st["jefes"] as Dictionary)[sid] = {"perfil": perfil, "sem": sem, "esc": false}
+	var ef: Dictionary = _cfg()["perfiles"][perfil]["efectos"]
+	for k in ef:
+		m.fx.sumar_ind(String(k), float(ef[k]), String(_cfg()["texto_motivo"]))
+
+
+func amanecer() -> void:
+	## Cada semana de gobierno: terminan los concursos vencidos y los jefes políticos pueden caer en un escándalo (una vez cada uno).
+	if not activa() or not m.estado.extra.has("adp"):
+		return
+	var st := _st()
+	var sem := m.eventos.semana_abs()
+	var conc: Dictionary = st["conc"]
+	for sid in conc.keys():
+		if int(conc[sid]) <= sem:
+			conc.erase(sid)
+			_asumir(st, String(sid), String(_cfg()["concurso"]["perfil"]), sem)
+	var jefes: Dictionary = st["jefes"]
+	for sid in jefes.keys():
+		var j: Dictionary = jefes[sid]
+		var p: Dictionary = _cfg()["perfiles"][String(j["perfil"])]
+		if bool(j["esc"]) or float(p["riesgo_escandalo"]) <= 0.0 or sem - int(j["sem"]) > int(p["semanas_riesgo"]):
+			continue
+		_azar.seed = Huella.fnv32("%d:%d:adp:%s" % [m.estado.semilla, sem, String(sid)])
+		if _azar.randf() < float(p["riesgo_escandalo"]):
+			j["esc"] = true
+			for k in p["escandalo"]:
+				m.fx.sumar_ind(String(k), float(p["escandalo"][k]), String(_cfg()["texto_escandalo"]))
+			m.estado.registrar_accion("adp_escandalo", {"servicio": sid})
+	m.estado.extra["adp"] = st
+
+
+func panel() -> Dictionary:
+	## Solo lectura para la interfaz: {cupos, semanas, en_plazo, filas: [{id, nombre, sigla, perfil, escandalo, concurso_semanas, puede_directo, puede_concurso}]}.
+	var st := _st()
+	var sem := m.eventos.semana_abs()
+	var filas: Array = []
+	for s in _cfg().get("servicios", []):
+		var sid := String(s["id"])
+		var j: Dictionary = (st["jefes"] as Dictionary).get(sid, {})
+		var c := int((st["conc"] as Dictionary).get(sid, -1))
+		filas.append({"id": sid, "nombre": s["nombre"], "sigla": s["sigla"], "perfil": String(j.get("perfil", "")), "escandalo": bool(j.get("esc", false)),
+				"concurso_semanas": c - sem if c >= 0 else -1, "puede_directo": bool(verificar("directo", sid, "tecnico")["ok"]),
+				"puede_concurso": bool(verificar("concurso", sid, "")["ok"])})
+	return {"cupos": cupos_restantes(), "semanas": semanas_restantes(), "en_plazo": activa() and en_plazo(), "filas": filas}
+
+
+func reproducir(ent: Dictionary) -> void:
+	## Replay de una entrada «adp».
+	var accion := String(ent["accion"])
+	var sid := String(ent["id"])
+	var perfil := String(ent["perfil"])
+	if bool(verificar(accion, sid, perfil)["ok"]):
+		_ejecutar(accion, sid, perfil)
