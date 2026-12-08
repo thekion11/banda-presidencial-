@@ -13,9 +13,9 @@ const TEXTOS := {
 	"coalicion": ["Coalición", "En Gabinete › Coalición negocias con los partidos aliados: sus cuotas y su apoyo en el Congreso."],
 	"continente": ["Continente", "En Mapa › Continente ves tu relación con los países vecinos y tus gestiones exteriores."],
 	"mundo": ["Mundo", "En Mapa › Mundo haces visitas de Estado y postulas a organismos internacionales."],
-	"fondos": ["Hacienda", "En Gabinete › Fondos subes o bajas impuestos y repartes presupuesto extra a los ministerios."],
+	"fondos": ["Hacienda", "En Gabinete › Hacienda subes o bajas impuestos y repartes presupuesto extra a los ministerios."],
 	"nombramientos": ["Nombramientos", "En Gabinete › Nombramientos eliges a los altos directivos públicos: cada uno mejora un área."],
-	"empresas": ["Empresas del Estado", "En Gabinete, el botón Empresas del Estado muestra cómo rinden Codelco, ENAP y las demás."],
+	"empresas": ["Empresas del Estado", "En Gabinete › Hacienda, el botón Empresas del Estado muestra cómo rinden Codelco, ENAP y las demás."],
 	"ciencia": ["Ciencia", "En Gabinete › Ciencia investigas tecnologías que dan cartas permanentes."],
 }
 

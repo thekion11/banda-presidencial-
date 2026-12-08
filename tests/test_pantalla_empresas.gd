@@ -72,8 +72,13 @@ func _correr() -> void:
 		dia._abrir_panel("gabinete")
 		await _cuadros(3)
 		var h0 := motor.estado.calcular_huella()
+		var bh := dia.find_child("Hoja_hacienda", true, false) as Button
+		_check(bh != null, "Gestión tiene el acceso «Hacienda»")
+		if bh != null:
+			bh.pressed.emit()
+			await _cuadros(3)
 		var b := dia.find_child("BotonEmpresasEstado", true, false) as Button
-		_check(b != null, "la pestaña Gabinete tiene «Empresas del Estado»")
+		_check(b != null, "Hacienda tiene «Empresas del Estado»")
 		if b == null:
 			main.queue_free()
 			await _cuadros(2)
@@ -118,7 +123,11 @@ func _correr() -> void:
 			main.atras()
 			await _cuadros(2)
 			_check(not is_instance_valid(pe) or pe.is_queued_for_deletion(), "Atrás cierra la pantalla")
-			_check(dia.find_child("BotonEmpresasEstado", true, false) != null and dia._zona_panel.is_visible_in_tree(), "vuelve a la pestaña Gabinete")
+			var hh := dia.find_child("HojaHacienda", true, false) as Control
+			_check(dia.find_child("BotonEmpresasEstado", true, false) != null and hh != null and hh.is_visible_in_tree(), "vuelve a Hacienda")
+			main.atras()
+			await _cuadros(2)
+			_check(dia._zona_panel.is_visible_in_tree(), "Atrás en Hacienda vuelve a la pestaña Gestión")
 		_check(motor.estado.calcular_huella() == h0, "abrir la pantalla no cambia el estado")
 		main.queue_free()
 		await _cuadros(2)
