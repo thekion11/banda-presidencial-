@@ -124,11 +124,24 @@ func _cancelar(id: String) -> void:
 	m.estado.registrar_accion("tec", {"id": id, "accion": "cancelar"})
 
 
+func recurrente(clave: String) -> float:
+	## Suma de bono.recurrente[clave] de las tecnologías completadas (§DU: fiscal_semanal, rendimiento_empresas). Siguen en otros gobiernos.
+	var suma := 0.0
+	for id in completas():
+		suma += float(definicion(String(id)).get("bono", {}).get("recurrente", {}).get(clave, 0.0))
+	return suma
+
+
 func amanecer() -> void:
-	## Paso semanal en gobierno: cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
-	if _cfg().is_empty() or m.estado.etapa != "gobierno" or activos().is_empty():
+	## Paso semanal en gobierno: suma el aporte recurrente a la caja, cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
+	if _cfg().is_empty() or m.estado.etapa != "gobierno":
 		return
 	var c := _cfg()
+	var rec := recurrente("fiscal_semanal")
+	if rec != 0.0:
+		m.fx.sumar_ind("fiscal", rec, String(c["texto_motivo"]))
+	if activos().is_empty():
+		return
 	var ids: Array = activos().keys()
 	ids.sort()
 	for id in ids:
