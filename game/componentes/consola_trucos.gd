@@ -11,6 +11,8 @@ var _aviso: Label
 
 static func vigilar(cabecera: Label) -> void:
 	## Deja la cabecera escuchando el gesto secreto. No cambia su aspecto.
+	if not OS.is_debug_build():
+		return  # la consola es solo de pruebas: en el APK y el .exe de lanzamiento no existe (P07-01, «oculta en release»)
 	cabecera.mouse_filter = Control.MOUSE_FILTER_STOP
 	cabecera.set_meta("trucos_toques", [])
 	cabecera.gui_input.connect(func(ev: InputEvent) -> void: _toque(cabecera, ev))
