@@ -58,6 +58,15 @@ static func _escribir(d: Dictionary) -> void:
 		f.store_string(JSON.stringify(d))
 
 
+static func prefs() -> Dictionary:
+	## Preferencias locales de ayudas (también las usa Desbloqueos).
+	return _prefs()
+
+
+static func escribir(d: Dictionary) -> void:
+	_escribir(d)
+
+
 static func debe_mostrar(p_clave: String = "tutorial_visto") -> bool:
 	return not bool(_prefs().get(p_clave, false))
 

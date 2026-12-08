@@ -105,7 +105,7 @@ func _refrescar() -> void:
 	var fiscal_bajo := est.etapa == "gobierno" and est.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])
 	if fiscal_bajo and not _fiscal_bajo:
 		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere. Toca para ver el presupuesto.", _abrir_panel.bind("gabinete"))
-	_fiscal_bajo = fiscal_bajo
+	_fiscal_bajo = fiscal_bajo; Desbloqueos.anunciar(motor, _avisar)  # §DV: «Nuevo: …»
 	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
 	if est.etapa == "gobierno":
 		_r["baul_n"].text = str(motor.balas.usos_restantes())
