@@ -488,6 +488,7 @@
 - `e_dias_oposicion() -> int` — Días jugados en el periodo actual (turnos jugados por días por turno).
 - `caducar_tramites() -> void` — El trámite legislativo muere con el periodo: los proyectos sin votar dejan de contar como ejecutados (una reforma en trámite no es una
 - `nivel() -> Dictionary` — Preset de dificultad de la partida (PR-01): fácil, normal o difícil, según estado.partido["dificultad"]; sin dato usa el defecto.
+- `mult_gobierno(clave: String) -> float` — §DS-4: multiplicador de la dificultad en la etapa de gobierno (regen_capital, regen_fiscal, desgaste_cohesion); 1 si el preset no lo trae.
 - `resolver_eleccion() -> Dictionary` — 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
 
 ## `MotorMazo` (`sim/motor_mazo.gd`)
@@ -586,6 +587,9 @@
 ## `MotorRecompensa` (`sim/motor_recompensa.gd`)
 
 - `activa() -> bool` — ¿Está encendida la recompensa en los datos? Con `activo` en false la interfaz no la ofrece y `cobrar` la rechaza.
+- `activa_en(plataforma: String) -> bool` — ¿Se ofrece en esta plataforma? Encendida en los datos y la plataforma no está en `sin_plataformas` (Windows no tiene anuncios).
+- `historico() -> int` — Videos vistos en toda la carrera (no se reinicia por periodo).
+- `cosmeticos() -> Array[Dictionary]` — Cosméticos de la recompensa con su estado: [{id, nombre, videos, desbloqueado}]. Solo apariencia: la simulación no los lee.
 - `usadas_periodo() -> int` — Recompensas cobradas en el periodo actual (campaña o gobierno de este ciclo).
 - `usadas_semana() -> int` — Recompensas cobradas en la semana en curso.
 - `tope_periodo() -> int` — Tope de recompensas del periodo actual (0 si la etapa no las admite).
