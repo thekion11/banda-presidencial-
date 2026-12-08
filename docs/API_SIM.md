@@ -44,7 +44,7 @@
 - `static dhondt(votos: Array, escanos: int) -> Array[int]` — Escaños por lista con el método D'Hondt (cocientes votos / 1, 2, 3...). Empates: gana la lista de índice menor.
 - `static grupo_senado(ciclo: int) -> String` — Mitad del Senado que se renueva en la elección de este ciclo de la carrera.
 - `static diputados_del_ciclo(cfg: Dictionary, ciclo: int) -> Dictionary` — Escaños por región que rigen en la elección de este ciclo: los de la Ley 20.840 (2017 a 2025) y, desde el ciclo
-- `static calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}) -> Dictionary` — `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
+- `static calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliacion: int, total_senadores: int, previo: Dictionary = {}, listas: Dictionary = {}) -> Dictionary` — `filas`: detalle por región de VotoRegional.calcular ({id, voto}). `previo`: resultado anterior (sus senadores no renovados se conservan).
 
 ## `EmpresasPropiedad` (`sim/empresas_propiedad.gd`)
 
@@ -83,6 +83,29 @@
 - `calcular_huella() -> String` — Huella SHA del estado completo: dos partidas iguales dan la misma huella (pruebas de oro y replay).
 - `exportar_guardado(huella_datos: String = "") -> Dictionary` — Guardado por eventos: semilla, partido, historial de entradas y huella de los datos con que se jugó.
 - `exportar_json(huella_datos: String = "") -> String` — Igual que JSON.stringify(exportar_guardado()), pero cada entrada se serializa una sola vez (el juego guarda en cada acción: reescribir ~2.000 entradas costaba ~6 ms).
+
+## `EtapaPrevia` (`sim/etapa_previa.gd`)
+
+- `cfg() -> Dictionary` — Fila data/leyes.json › etapa_previa ({} si no existe).
+- `iniciar() -> void` — Al aplicar el partido: si el partido pide la etapa previa (partida nueva desde la interfaz) y está activa, la partida empieza en ella.
+- `hay_previa() -> bool` — true si este periodo de la carrera tuvo (o tiene) etapa previa: sus candidaturas son las inscritas y no las automáticas.
+- `semanas() -> int` — Semanas de la etapa previa (leyes.json › etapa_previa › semanas).
+- `ultima_semana_inscripcion() -> int` — Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4).
+- `inscripcion_abierta() -> bool` — true mientras se puede inscribir: etapa previa en curso hasta la semana que contiene el cierre del Servel.
+- `cupo_max(region: String) -> int` — Tope legal de candidaturas en la región: escaños a elegir + 1 por cada distrito (art. 4 de la Ley 18.700). 0 si la región no existe.
+- `regiones() -> Array` — Ids de las regiones con diputados en la elección de este ciclo.
+- `lista(region: String) -> Dictionary` — Candidaturas inscritas en la región: {m, h} (mujeres y hombres); vacío si no hay.
+- `verificar(region: String, mujeres: int, hombres: int) -> Dictionary` — {ok} o {ok: false, razon} sin cambiar nada: etapa, cierre, región y tope legal.
+- `inscribir(region: String, mujeres: int, hombres: int) -> Dictionary` — Inscribe (o reemplaza) la lista de la región; 0 y 0 la retira. Gratis en movimientos; solo hasta el cierre del Servel.
+- `lista_completa(region: String) -> Dictionary` — Propuesta de lista completa para la región con alternancia de sexos: {m, h} (mitad y mitad; el impar va a mujeres).
+- `inscribir_todas() -> int` — Atajo de la interfaz: inscribe una lista completa en cada región que aún no tiene. Devuelve cuántas inscribió.
+- `cuota() -> Dictionary` — Cuota de género nacional del partido: {total, mujeres, hombres, ok}. Con 0 candidaturas no hay incumplimiento (tampoco escaños).
+- `regiones_sin_inscribir() -> Array[String]` — Regiones que aún no tienen candidaturas inscritas.
+- `jugar_carta(carta: Dictionary, region_id: String) -> Dictionary` — Carta jugada en la etapa previa: se presenta como preparación de la lista en la región elegida (o el bastión). Sin promesa.
+- `tras_cerrar() -> void` — Después de avanzar el turno: cierra la inscripción al pasar la fecha del Servel (verifica la cuota) y, al completar las semanas, abre la campaña.
+- `bono(region: String) -> float` — Puntos de voto que suma la lista de la región: lista completa (proporcional a los cupos llenados) + preparación con cartas.
+- `listas_para_eleccion() -> Dictionary` — {region: {cupos, bono}} para EleccionParlamentaria.calcular; {} = candidaturas automáticas (sin etapa previa en este periodo).
+- `vista() -> Dictionary` — Resumen para la interfaz: semana, cierre, cuota y regiones sin inscribir.
 
 ## `EvolucionPersonaje` (`sim/evolucion_personaje.gd`)
 

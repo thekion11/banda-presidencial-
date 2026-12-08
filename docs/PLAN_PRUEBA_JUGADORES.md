@@ -1,6 +1,6 @@
 # Plan de prueba con jugadores (8-dic-2026)
 
-Pedido del dueño (8-dic-2026): «si lanza el tutorial y planea como hacer lo de los jugadores» (`docs/DECISIONES.md` §DV). Complementa `docs/PRUEBA_CERRADA.md` (qué observar), `docs/GUIA_PROBADOR.md` (texto para el probador) y `docs/GOOGLE_PLAY.md` (subida a Play).
+Pedido del dueño (8-dic-2026): «si lanza el tutorial y planea como hacer lo de los jugadores» (`docs/DECISIONES.md` §DW). Complementa `docs/PRUEBA_CERRADA.md` (qué observar), `docs/GUIA_PROBADOR.md` (texto para el probador) y `docs/GOOGLE_PLAY.md` (subida a Play).
 
 ## 1. Cuántas personas y quiénes
 - **Entre 5 y 10 personas**, en dos tandas: 5 primero; se corrige lo grave; luego 3 a 5 con la versión corregida. Cinco sesiones bastan para encontrar la mayoría de los problemas de uso graves; más personas en la misma versión repiten hallazgos.

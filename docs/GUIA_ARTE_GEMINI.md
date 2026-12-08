@@ -1,6 +1,6 @@
 # Guía de arte para Gemini (8-dic-2026)
 
-Pedido del dueño (8-dic-2026): «las ilustraciones y arte la puedo hacer con gemini» (`docs/DECISIONES.md` §DV). Amplía `docs/ARTE_PROMPTS.md` (bloque de estilo de las ilustraciones de cartas, 24-nov-2026), que sigue valiendo.
+Pedido del dueño (8-dic-2026): «las ilustraciones y arte la puedo hacer con gemini» (`docs/DECISIONES.md` §DW). Amplía `docs/ARTE_PROMPTS.md` (bloque de estilo de las ilustraciones de cartas, 24-nov-2026), que sigue valiendo.
 
 ## 0. Reglas que no se negocian
 - **Todo es ficticio.** Nada de políticos reales reconocibles, ni rostros parecidos a personas reales, ni logotipos, escudos, banderas de partidos o marcas reales (Codelco, ENAP, Metro, canales de TV…). La bandera de Chile solo como forma simple, sin detalle oficial, y mejor evitarla. Si sale algo así: «regenera sin rostros reconocibles, sin logos y sin texto».

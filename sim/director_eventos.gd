@@ -84,6 +84,8 @@ func mes_actual() -> int:
 	var cal: Dictionary = m.catalogo_leyes["calendario"]
 	var e := m.estado
 	var base := String(cal["fecha_inicio_mandato"] if (e.etapa == "gobierno" or e.ciclo > 1) else cal["fecha_inicio_campana"])
+	if e.etapa == "previa":
+		base = String(m.catalogo_leyes["etapa_previa"]["fecha_inicio"])
 	var dias := (e.dia_actual - 1) if e.etapa == "gobierno" else (e.turno_actual - 1) * e.dias_por_turno
 	var total := dias + (e.dias_carrera if e.ciclo > 1 else 0)
 	if total == _mes_dias and base == _mes_base:

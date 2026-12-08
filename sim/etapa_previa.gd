@@ -1,0 +1,208 @@
+class_name EtapaPrevia
+extends RefCounted
+## Etapa previa a la campaña (etapa 3 de docs/DISENO_CONGRESO_ELECCION.md, docs/DECISIONES.md §DZ): 8 semanas desde el 27-jul-2025 con
+## inscripción de candidaturas parlamentarias por región hasta el 18-ago-2025. Reglas reales de la Ley 18.700 (art. 3 bis y 4): tope de
+## escaños + 1 por distrito (por región: diputados + distritos) y ningún sexo sobre el 60 % del total nacional del partido (si se incumple,
+## se rechazan todas). Las cartas jugadas en la etapa preparan la lista de una región (puntos de voto ilustrativos, con tope).
+## Estado: estado.extra["previa"] = {ciclo, listas: {region: {m, h}}, calidad: {region: float}, cerrada, rechazada}.
+## Sin estado de la etapa para el ciclo en curso (partidas sin etapa previa y guardados de versión ≤ 12) las candidaturas son automáticas:
+## una lista completa por región con la cuota cumplida, que es exactamente la elección de la etapa 1.
+
+var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
+var m: MotorTurno:
+	get:
+		return _ref.get_ref() as MotorTurno
+
+
+func _init(p_motor: MotorTurno) -> void:
+	_ref = weakref(p_motor)
+
+
+func cfg() -> Dictionary:
+	## Fila data/leyes.json › etapa_previa ({} si no existe).
+	return m.catalogo_leyes.get("etapa_previa", {})
+
+
+func iniciar() -> void:
+	## Al aplicar el partido: si el partido pide la etapa previa (partida nueva desde la interfaz) y está activa, la partida empieza en ella.
+	var c := cfg()
+	var e := m.estado
+	if not bool(c.get("activo", false)) or not bool(e.partido.get("previa", false)):
+		return
+	if bool(c.get("solo_primer_ciclo", true)) and e.ciclo != 1:
+		return
+	e.etapa = "previa"
+	e.extra["previa"] = {"ciclo": e.ciclo, "listas": {}, "calidad": {}, "cerrada": false, "rechazada": false}
+
+
+func _st() -> Dictionary:
+	var st: Dictionary = m.estado.extra.get("previa", {})
+	return st if int(st.get("ciclo", -1)) == m.estado.ciclo else {}
+
+
+func hay_previa() -> bool:
+	## true si este periodo de la carrera tuvo (o tiene) etapa previa: sus candidaturas son las inscritas y no las automáticas.
+	return not _st().is_empty()
+
+
+func semanas() -> int:
+	## Semanas de la etapa previa (leyes.json › etapa_previa › semanas).
+	return int(cfg().get("semanas", 8))
+
+
+static func _dias_entre(desde_iso: String, hasta_iso: String) -> int:
+	return int((Time.get_unix_time_from_datetime_string(hasta_iso + "T00:00:00") - Time.get_unix_time_from_datetime_string(desde_iso + "T00:00:00")) / 86400)
+
+
+func ultima_semana_inscripcion() -> int:
+	## Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4).
+	var d := _dias_entre(String(cfg()["fecha_inicio"]), String(cfg()["fecha_limite_inscripcion"]))
+	return clampi(d / m.estado.dias_por_turno + 1, 1, semanas())
+
+
+func inscripcion_abierta() -> bool:
+	## true mientras se puede inscribir: etapa previa en curso hasta la semana que contiene el cierre del Servel.
+	var st := _st()
+	return m.estado.etapa == "previa" and not st.is_empty() and not bool(st["cerrada"]) and m.estado.turno_actual <= ultima_semana_inscripcion()
+
+
+func cupo_max(region: String) -> int:
+	## Tope legal de candidaturas en la región: escaños a elegir + 1 por cada distrito (art. 4 de la Ley 18.700). 0 si la región no existe.
+	var ce: Dictionary = m.catalogo_leyes.get("congreso_electo", {})
+	var dip: Dictionary = EleccionParlamentaria.diputados_del_ciclo(ce, m.estado.ciclo) if not ce.is_empty() else {}
+	if not dip.has(region):
+		return 0
+	return int(dip[region]) + int(cfg()["distritos_por_region"].get(region, 1))
+
+
+func regiones() -> Array:
+	## Ids de las regiones con diputados en la elección de este ciclo.
+	var ce: Dictionary = m.catalogo_leyes.get("congreso_electo", {})
+	return EleccionParlamentaria.diputados_del_ciclo(ce, m.estado.ciclo).keys() if not ce.is_empty() else []
+
+
+func lista(region: String) -> Dictionary:
+	## Candidaturas inscritas en la región: {m, h} (mujeres y hombres); vacío si no hay.
+	return _st().get("listas", {}).get(region, {})
+
+
+func verificar(region: String, mujeres: int, hombres: int) -> Dictionary:
+	## {ok} o {ok: false, razon} sin cambiar nada: etapa, cierre, región y tope legal.
+	if m.estado.etapa != "previa" or _st().is_empty():
+		return {"ok": false, "razon": "fuera_de_previa"}
+	if not inscripcion_abierta():
+		return {"ok": false, "razon": "inscripcion_cerrada"}
+	if cupo_max(region) == 0:
+		return {"ok": false, "razon": "region_invalida"}
+	if mujeres < 0 or hombres < 0 or mujeres + hombres > cupo_max(region):
+		return {"ok": false, "razon": "cupos_excedidos", "maximo": cupo_max(region)}
+	return {"ok": true}
+
+
+func inscribir(region: String, mujeres: int, hombres: int) -> Dictionary:
+	## Inscribe (o reemplaza) la lista de la región; 0 y 0 la retira. Gratis en movimientos; solo hasta el cierre del Servel.
+	var v := verificar(region, mujeres, hombres)
+	if not bool(v["ok"]):
+		return v
+	m.estado.registrar_entrada("inscribir", {"region": region, "mujeres": mujeres, "hombres": hombres})
+	var listas: Dictionary = _st()["listas"]
+	if mujeres + hombres == 0:
+		listas.erase(region)
+	else:
+		listas[region] = {"m": mujeres, "h": hombres}
+	m.estado.registrar_accion("inscribir", {"region": region, "mujeres": mujeres, "hombres": hombres})
+	return {"ok": true, "cuota": cuota()}
+
+
+func lista_completa(region: String) -> Dictionary:
+	## Propuesta de lista completa para la región con alternancia de sexos: {m, h} (mitad y mitad; el impar va a mujeres).
+	var n := cupo_max(region)
+	return {"m": n - n / 2, "h": n / 2}
+
+
+func inscribir_todas() -> int:
+	## Atajo de la interfaz: inscribe una lista completa en cada región que aún no tiene. Devuelve cuántas inscribió.
+	var n := 0
+	for r in regiones():
+		if lista(String(r)).is_empty():
+			var l := lista_completa(String(r))
+			if bool(inscribir(String(r), int(l["m"]), int(l["h"]))["ok"]):
+				n += 1
+	return n
+
+
+func cuota() -> Dictionary:
+	## Cuota de género nacional del partido: {total, mujeres, hombres, ok}. Con 0 candidaturas no hay incumplimiento (tampoco escaños).
+	var mu := 0
+	var ho := 0
+	for r in _st().get("listas", {}).values():
+		mu += int(r["m"])
+		ho += int(r["h"])
+	var total := mu + ho
+	var tope := float(cfg()["cuota_max_sexo"])  # 6 / 10 da exactamente el mismo número que 0,6: la división no deja margen de redondeo
+	return {"total": total, "mujeres": mu, "hombres": ho, "ok": total == 0 or float(maxi(mu, ho)) / float(total) <= tope}
+
+
+func regiones_sin_inscribir() -> Array[String]:
+	## Regiones que aún no tienen candidaturas inscritas.
+	var out: Array[String] = []
+	for r in regiones():
+		if lista(String(r)).is_empty():
+			out.append(String(r))
+	return out
+
+
+func jugar_carta(carta: Dictionary, region_id: String) -> Dictionary:
+	## Carta jugada en la etapa previa: se presenta como preparación de la lista en la región elegida (o el bastión). Sin promesa.
+	var st := _st()
+	var reg := region_id if region_id != "" else String(m.estado.partido.get("region_bastion", ""))
+	if reg == "" or cupo_max(reg) == 0:
+		reg = String(regiones()[0]) if not regiones().is_empty() else ""
+	var cal: Dictionary = st["calidad"]
+	var antes := float(cal.get(reg, 0.0))
+	cal[reg] = minf(float(cfg()["tope_calidad"]), antes + float(cfg()["calidad_por_carta"]) * float(carta.get("costo_pa", 1)))
+	return {"previa": true, "region": reg, "calidad": float(cal[reg]), "sube": float(cal[reg]) - antes}
+
+
+func tras_cerrar() -> void:
+	## Después de avanzar el turno: cierra la inscripción al pasar la fecha del Servel (verifica la cuota) y, al completar las semanas, abre la campaña.
+	var e := m.estado
+	if e.etapa != "previa":
+		return
+	var st := _st()
+	if not bool(st["cerrada"]) and e.turno_actual > ultima_semana_inscripcion():
+		st["cerrada"] = true
+		st["rechazada"] = not bool(cuota()["ok"])  # art. 3 bis: se rechazan todas las candidaturas del partido
+		e.registrar_accion("cierre_inscripcion", {"rechazada": st["rechazada"], "cuota": cuota()})
+	if e.turno_actual > semanas():
+		e.etapa = "campana"
+		e.turno_actual = 1
+		e.dia_actual = 1
+
+
+func bono(region: String) -> float:
+	## Puntos de voto que suma la lista de la región: lista completa (proporcional a los cupos llenados) + preparación con cartas.
+	var l := lista(region)
+	if l.is_empty():
+		return 0.0
+	var lleno := float(int(l["m"]) + int(l["h"])) / float(maxi(1, cupo_max(region)))
+	return float(cfg()["bono_lista_completa"]) * lleno + float(_st()["calidad"].get(region, 0.0))
+
+
+func listas_para_eleccion() -> Dictionary:
+	## {region: {cupos, bono}} para EleccionParlamentaria.calcular; {} = candidaturas automáticas (sin etapa previa en este periodo).
+	var st := _st()
+	if st.is_empty():
+		return {}
+	var out := {}
+	for r in regiones():
+		var l := lista(String(r))
+		var n := 0 if (l.is_empty() or bool(st["rechazada"])) else int(l["m"]) + int(l["h"])
+		out[String(r)] = {"cupos": n, "bono": bono(String(r)) if n > 0 else 0.0}
+	return out
+
+
+func vista() -> Dictionary:
+	## Resumen para la interfaz: semana, cierre, cuota y regiones sin inscribir.
+	return {"semana": m.estado.turno_actual, "semanas": semanas(), "ultima_inscripcion": ultima_semana_inscripcion(), "abierta": inscripcion_abierta(),
+		"cuota": cuota(), "sin_inscribir": regiones_sin_inscribir(), "rechazada": bool(_st().get("rechazada", false)), "cerrada": bool(_st().get("cerrada", false))}

@@ -26,6 +26,7 @@ var habilidad: MotorHabilidades  # puntos de habilidad (sistemas v3, C)
 var personaje: MotorPersonaje  # personaje del jugador (sistemas v3, A)
 var evolucion: EvolucionPersonaje  # evolución del personaje en la carrera (V3-23)
 var actores: MotorActores  # consecuencias del marco de actores (PR-24)
+var previa: EtapaPrevia  # etapa previa a la campaña e inscripción de candidaturas (§DZ)
 var adp: MotorAdp  # nombramientos de la Alta Dirección Pública (§DS)
 
 
@@ -53,6 +54,7 @@ func _init(p_motor: MotorTurno) -> void:
 	personaje = MotorPersonaje.new(p_motor)
 	evolucion = EvolucionPersonaje.new(p_motor)
 	actores = MotorActores.new(p_motor)
+	previa = EtapaPrevia.new(p_motor)
 	adp = MotorAdp.new(p_motor)
 
 

@@ -46,7 +46,7 @@ static func huella(d: Dictionary) -> String:
 	return Huella.sha(partes)
 
 
-const SOLO_PRESENTACION := "tutorial_progresivo"  # §DV: clave de leyes.json que solo usa la interfaz; no entra en la huella (los guardados siguen valiendo)
+const SOLO_PRESENTACION := "tutorial_progresivo"  # §DW: clave de leyes.json que solo usa la interfaz; no entra en la huella (los guardados siguen valiendo)
 
 
 const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json"]

@@ -66,7 +66,7 @@ func _ready() -> void:
 		_cola_eventos = motor.ultimos_eventos.duplicate()
 	_fiscal_bajo = motor.estado.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])  # el aviso fiscal solo sale al cruzar el umbral, no al armar la pantalla
 	_refrescar()
-	if Tutorial.debe_mostrar() and motor.estado.etapa == "campana" and motor.estado.turno_actual == 1:
+	if Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1:
 		var tut := Tutorial.new()
 		tut.leyes = motor.catalogo_leyes
 		tut.objetivos = [_mano, _r["pa"], _btn_deleg, Barras.boton_nav(_nav, "gabinete"), Barras.boton_nav(_nav, "mapa"), _btn_jugar]  # cada paso, su botón (#77)
@@ -86,8 +86,8 @@ func _ready() -> void:
 func _refrescar() -> void:
 	var est := motor.estado
 	var sem_camp := int(datos["leyes"]["hemiciclo"]["semanas_campana"])
-	if est.etapa == "campana":
-		_r["dia"].text = "Campaña · Sem. %d/%d" % [mini(est.turno_actual, sem_camp), sem_camp]
+	if est.etapa in ["campana", "previa"]:
+		_r["dia"].text = ("Campaña · Sem. %d/%d" if est.etapa == "campana" else "Etapa previa · Sem. %d/%d") % [mini(est.turno_actual, sem_camp), sem_camp]
 	elif est.etapa == "oposicion":
 		_r["dia"].text = "Oposición · Sem. %d/%d" % [est.turno_actual, motor.oposicion.semanas()]
 	else:
@@ -105,7 +105,7 @@ func _refrescar() -> void:
 	var fiscal_bajo := est.etapa == "gobierno" and est.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])
 	if fiscal_bajo and not _fiscal_bajo:
 		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere. Toca para ver el presupuesto.", _abrir_panel.bind("gabinete"))
-	_fiscal_bajo = fiscal_bajo; Desbloqueos.anunciar(motor, _avisar)  # §DV: «Nuevo: …»
+	_fiscal_bajo = fiscal_bajo; Desbloqueos.anunciar(motor, _avisar)  # §DW: «Nuevo: …»
 	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
 	if est.etapa == "gobierno":
 		_r["baul_n"].text = str(motor.balas.usos_restantes())
@@ -209,7 +209,7 @@ func _jugar() -> void:
 		_avisar(Razones.texto(r))
 		return
 	_leer_reposicion(n_reg)
-	var msg := "Carta jugada."
+	var msg := "Carta jugada." if not r.get("previa", false) else "Lista de candidaturas preparada: +%s de voto en la región (etapa previa)." % Tema.dec(float(r["sube"]))
 	if r.get("promesa", false):
 		var donde := "nacional"  # sin región elegida la promesa reparte por igual entre todas
 		for rg in datos["regiones"]:
@@ -223,7 +223,7 @@ func _jugar() -> void:
 		_abrir_panel("comite")
 	elif r.get("proyecto") != null:
 		msg = "Proyecto ingresado al Congreso."
-	elif r["corrector"].get("aplica", false):
+	elif r.get("corrector", {}).get("aplica", false):
 		msg = "Versión viable aplicada (%s)." % Tema.pct_frac(float(r["corrector"]["ratio"]))
 	var cambios := BarrasConsecuencia.mostrar(_capa, antes, motor.estado.indicadores)  # consecuencia visible de la carta: barras grandes un momento (estilo Reigns) y resumen corto
 	_avisar((msg if cambios == "" else msg + " " + cambios) + Barras.sufijo_carta(r))

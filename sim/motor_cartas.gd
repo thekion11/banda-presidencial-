@@ -172,6 +172,8 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	var res: Dictionary
 	if _m.estado.etapa == "campana":
 		res = _jugar_en_campana(carta, region_id)
+	elif _m.estado.etapa == "previa":
+		res = _m.mod.previa.jugar_carta(carta, region_id)  # etapa previa (§DZ): la carta prepara la lista de una región, sin promesa
 	else:
 		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada, "", escala_caja)
 		if escala_caja < 1.0:

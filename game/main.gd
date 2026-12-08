@@ -221,14 +221,14 @@ func _repetir_ultima() -> void:
 
 func _iniciar_campana(partido: Dictionary, _directo: bool = false) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
-	for r in [RUTA_RESPALDO, RUTA_GUARDADO]:  # partida nueva: ni el respaldo ni el guardado de la anterior deben quedar como respaldo de esta
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(r))
+	for r in [RUTA_RESPALDO, RUTA_GUARDADO]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
 	var tmp := RUTA_ULTIMA + ".tmp"  # como el guardado: se escribe aparte y se renombra, un corte no deja el archivo a medias
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f != null:
 		f.store_string(JSON.stringify(partido))
 		f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
+	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false))  # partida nueva: etapa previa (§DZ); el guardado lo recuerda
 	var semilla := int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
