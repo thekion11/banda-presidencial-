@@ -10,6 +10,7 @@
   #define Origen "..\..\build\windows"
 #endif
 #define AppNombre "Presidente de Chile"
+#define AppEditor "The Kion"
 #define AppExe "presidente-de-chile.exe"
 
 [Setup]
@@ -17,7 +18,7 @@ AppId={{6F1B5A3E-9C47-4E0B-8B1D-2C7A5D0E4F11}
 AppName={#AppNombre}
 AppVersion={#AppVersion}
 AppVerName={#AppNombre} {#AppVersion}
-AppPublisher={#AppNombre}
+AppPublisher={#AppEditor}
 DefaultDirName={autopf}\{#AppNombre}
 DefaultGroupName={#AppNombre}
 DisableProgramGroupPage=yes

@@ -94,6 +94,8 @@
     "sesgo_regional_persistente": 0.6
   },
   "congreso": {
+    "plazo_un_cierre_dias": 7,
+    "nota_plazo_un_cierre": "§ED (8-dic-2026, dueño: «2 en un cierre»): un proyecto de la mano cuyo plazo de tramitación es de a lo más estos días (el decreto supremo, 7) se resuelve en el cierre de la misma semana en que se presenta, no en dos cierres.",
     "apoyo_base": 0.25,
     "peso_capital": 0.004,
     "peso_cohesion": 0.003,
@@ -117,7 +119,9 @@
       208
     ],
     "penal_capital": 2.0,
-    "penal_aprobacion": 1.5
+    "penal_aprobacion": 1.5,
+    "fraccion_sin_promesas": 0.5,
+    "nota_sin_promesas": "§ED (8-dic-2026, dueño: «1 reducido»): quien gobierna sin promesas de campaña recibe un legado reducido (esta fracción del legado completo, en el puntaje y los epílogos), no completo ni cero. Cifra ilustrativa."
   },
   "puntaje": {
     "peso_aprobacion": 4.0,
@@ -384,7 +388,7 @@
     "nota": "PR-01: cómo entra el jugador a la política. aprobacion y cohesion se suman a los indicadores iniciales; escanos: propio e independiente = escanos_fijos (0, decisión del dueño del 4-dic-2026); existente = escaños del partido * multiplicador (mínimo). peso_postura: cuánto desplaza al partido existente lo que respondes en las preguntas de confirmación.",
     "opciones": {
       "propio": {"nombre": "Fundar mi partido", "descripcion": "Tu ideología y tu identidad. Sin escaños propios al partir, máxima libertad.", "aprobacion": 0.0, "cohesion": 0.0, "escanos_fijos": 0},
-      "independiente": {"nombre": "Candidatura independiente", "descripcion": "Sin partido ni deudas: más aprobación personal, sin escaños propios al partir.", "aprobacion": 1.0, "cohesion": 0.0, "escanos_fijos": 0},
+      "independiente": {"nombre": "Candidatura independiente", "descripcion": "Sin partido ni deudas: dependes menos de los partidos (los aliados enojados te cuestan la mitad), sin escaños propios al partir.", "aprobacion": 0.0, "cohesion": 0.0, "escanos_fijos": 0, "factor_dependencia": 0.5},
       "existente": {"nombre": "Entrar a un partido", "descripcion": "Hereda su ideología y su bancada; basta confirmar 3 posturas.", "aprobacion": 1.0, "cohesion": 5.0, "escanos_mult": 2.0, "escanos_min": 6, "peso_postura": 0.5, "preguntas": 3}
     }
   },
@@ -2628,7 +2632,8 @@
     "penal_carta_rechazada": 2.0,
     "bono_efecto_afin": 0.12,
     "penal_efecto_rechazada": 0.10,
-    "tope_bono_efecto": 0.3
+    "tope_bono_efecto": 0.3,
+    "exigencia": {"semanas_gracia": 4, "castigo_capital": 0.5, "castigo_cohesion": 0.5, "nota": "§ED (8-dic-2026, dueño: «4 si»): un partido que exige cargos (exige_cargos en data/coalicion.json, y tu partido si entraste a uno existente) cuenta las semanas de gobierno en que no tiene todos los ministerios que pide; pasadas semanas_gracia, cada semana te castiga con capital y cohesión hasta que se los des (o hasta que rompa). Cifras ilustrativas."}
   },
   "economia": {
     "nota": "§CL (1-dic-2026, pedidos del usuario: «falta indicadores economcios», «lo de la economi no debe aparcer siempre, y el detalle debe ser como lo hace el banco central»). Indicadores económicos ILUSTRATIVOS (grupo: sección del informe, en el orden de `grupos`; los indicadores agregados después de los seis primeros solo reciben enlaces, no mueven a los demás ni a la aprobación): no son cifras oficiales ni un pronóstico, y el informe del juego no es un documento del Banco Central de Chile. Cada semana, sobre los valores de la semana anterior: x += reversion × (media − x) + ruido propio (uniforme en ±ruido, derivado de la semilla y la semana) + Σ enlaces (peso × (valor del indicador «de» − su media)), acotado a [min, max]. eventos: choque único al ocurrir el evento. cartas: empuje al ejecutar una carta de esa categoría en gobierno (con costo: el gasto en obras, vivienda y transportes presiona la inflación y el ajuste de hacienda frena el crecimiento). La tasa no recibe choques de eventos: la decide la regla (enlace inflación -> tasa) y el informe la comunica. efectos (solo en gobierno): cada semana la aprobación y la caja fiscal se mueven Σ peso × (valor − media), acotado a ±tope_aprobacion y ±tope_fiscal por semana; el efecto se acumula y se aplica cada `cada_semanas` semanas (como el dato mensual de un indicador). Cada semanas_informe semanas se guarda un punto de la serie (hasta puntos_serie) y se publica el informe: valor, cambio desde el informe anterior, meta (la inflación usa meta 3 % con tolerancia de 2 a 4, como la meta que el Banco Central de Chile declara públicamente) y proyección a semanas_proyeccion semanas = vuelta a la media ± banda. decimales: cifras tras la coma al mostrarlo. paso_tasa: la decisión de tasa se comunica en múltiplos de ese paso.",
@@ -2831,7 +2836,12 @@
       "evt_ext_paro": {"crecimiento": -0.2, "inflacion": 0.2},
       "evt_terremoto": {"crecimiento": -0.5},
       "evt_ext_terremoto": {"crecimiento": -0.5},
-      "evt_sequia_norte": {"crecimiento": -0.2, "inflacion": 0.2}
+      "evt_sequia_norte": {"crecimiento": -0.2, "inflacion": 0.2},
+      "evt_inf26_ajuste_fiscal": {"crecimiento": -0.1},
+      "evt_inf26_cotizacion_empleador": {"desempleo": 0.1},
+      "evt_inf26_desempleo": {"desempleo": 0.6, "crecimiento": -0.2},
+      "evt_inf26_codelco_produccion": {"crecimiento": -0.3},
+      "evt_inf26_hidrogeno_retiro": {"inversion": -2.0, "crecimiento": -0.1}
     },
     "cartas": {
       "economia": {"crecimiento": 0.04, "desempleo": -0.02},
