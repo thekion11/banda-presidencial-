@@ -249,7 +249,20 @@
   "actores": {
     "nota": "PR-24: relación con cada actor (ministerios, comisiones, instituciones, medios) = base + paso * suma de «relacion» de las opciones elegidas (+1 apoyar, 0 negociar, −1 ignorar). Se calcula del registro de decisiones: sin estado nuevo.",
     "base": 50.0,
-    "paso": 10.0
+    "paso": 10.0,
+    "consecuencias": {
+      "nota": "PR-24, consecuencias (7-dic-2026, autorización §CG): con relación >= umbral_aliado una institución te ayuda cada semana de gobierno y con relación <= umbral_hostil te estorba; delta por semana en el indicador indicado. Los ministerios (min_*) ya tienen las suyas (renuncia y «rinde más», gabinete › identidad). Clave terminada en «_» = todos los actores cuyo id empieza así. Cifras ilustrativas de balance.",
+      "umbral_aliado": 70.0,
+      "umbral_hostil": 30.0,
+      "por_actor": {
+        "medios": {"ind": "aprobacion", "aliado": 0.1, "hostil": -0.15, "texto_aliado": "los medios cubren bien tu gestión", "texto_hostil": "los medios te dan la espalda"},
+        "contraloria": {"ind": "riesgo_ejecucion", "aliado": -0.2, "hostil": 0.25, "texto_aliado": "la Contraloría toma razón sin demoras", "texto_hostil": "la Contraloría objeta tus decretos"},
+        "bcentral": {"ind": "fiscal", "aliado": 0.1, "hostil": -0.15, "texto_aliado": "el Banco Central coordina contigo", "texto_hostil": "el Banco Central marca distancia"},
+        "fiscalia": {"ind": "cohesion", "aliado": 0.1, "hostil": -0.15, "texto_aliado": "la Fiscalía colabora con el gobierno", "texto_hostil": "la Fiscalía investiga a los tuyos"},
+        "tc": {"ind": "capital", "aliado": 0.1, "hostil": -0.15, "texto_aliado": "el Tribunal Constitucional despeja tus leyes", "texto_hostil": "el Tribunal Constitucional te frena"},
+        "comision_": {"ind": "capital", "aliado": 0.05, "hostil": -0.1, "texto_aliado": "una comisión del Congreso te acompaña", "texto_hostil": "una comisión del Congreso te bloquea"}
+      }
+    }
   },
   "oposicion": {
     "nota": "Carrera política: periodo de oposición jugable (semanas) tras una derrota, una caída o un mandato sin reelección. Solo circulan las cartas de categoría «oposicion»; los eventos con etapa «oposicion» traen entrevistas, debates y decisiones. Al terminar empieza una nueva campaña.",

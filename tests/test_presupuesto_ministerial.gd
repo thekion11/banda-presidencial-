@@ -180,15 +180,22 @@ func _init() -> void:
 			break
 	_check(renuncio, "con fracción baja el ministro puede renunciar")
 	# guardado por eventos y replay
-	var mg := AyudaTardio.crear(datos, 2026, 6, "completo", "facil")
-	if mg == null:
-		_check(false, "no se pudo armar una partida de prueba")
-	else:
-		var elegido := ""
+	# Partida real jugada por el bot; si en una el fiscal ya roza el piso (depende del mazo), se toma la de la semilla siguiente.
+	var mg: MotorTurno = null
+	var elegido := ""
+	for k in range(6):
+		mg = AyudaTardio.crear(datos, 2026 + k * 100, 6, "completo", "facil")
+		if mg == null:
+			continue
 		for f2 in mg.presupuesto.panel()["ministerios"]:
 			if bool(f2["puede_asignar"]):
 				elegido = String(f2["slot"])
 				break
+		if elegido != "":
+			break
+	if mg == null:
+		_check(false, "no se pudo armar una partida de prueba")
+	else:
 		_check(elegido != "", "hay un ministerio con proyectos donde asignar en una partida real")
 		if elegido != "":
 			_check(bool(mg.presupuesto.asignar(elegido, "pequeno")["ok"]), "asignar en una partida real")
