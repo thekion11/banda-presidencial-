@@ -133,9 +133,12 @@ func _correr() -> void:
 	var t0 := est.turno_actual
 	if est.pa_actual > 0:
 		var ah: Dictionary = dia.motor.movimientos.ahorro_movimientos()
+		var pend := Pendientes.resumen(dia.motor) != ""  # lo que queda sin hacer (redes, internos…) también pide confirmar (dueño, 8-dic-2026)
 		await _tocar(dia._btn_jugar.get_global_rect().get_center())
-		if int(ah["se_pierden"]) > 0:
-			_check(est.turno_actual == t0 and dia._confirmar_fin, "si el tope haría perder movimientos, un toque pide confirmar")
+		if int(ah["se_pierden"]) > 0 or pend:
+			_check(est.turno_actual == t0 and dia._confirmar_fin, "si el tope haría perder movimientos o queda algo pendiente, un toque pide confirmar")
+			await _tocar(dia._btn_jugar.get_global_rect().get_center())
+			_check(est.turno_actual == t0 + 1 and not dia._confirmar_fin, "el segundo toque confirma y termina la semana")
 		else:
 			_check(est.turno_actual == t0 + 1 and not dia._confirmar_fin, "con movimientos que se guardan, un toque en «Terminar semana» avanza sin confirmar (turno %d)" % est.turno_actual)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Tutorial.ruta))
