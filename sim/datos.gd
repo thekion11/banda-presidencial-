@@ -14,6 +14,14 @@ static func leer_json(ruta: String) -> Variant:
 	return JSON.parse_string(texto)
 
 
+static func por_id(lista: Array, id: String) -> Dictionary:
+	## Primer elemento de la lista cuyo «id» es igual a id; {} si no hay ninguno.
+	for x in lista:
+		if String(x["id"]) == id:
+			return x
+	return {}
+
+
 static func cargar_todo(base: String = "res://data/") -> Dictionary:
 	## Carga todos los catálogos de data/ (cartas, eventos, leyes, ministros, regiones…) y arma los índices compartidos de solo lectura.
 	var d := {}
