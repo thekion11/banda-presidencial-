@@ -8374,6 +8374,346 @@
     }
   },
   {
+    "id": "inf26_megarreforma_reconstruccion",
+    "categoria": "hacienda",
+    "costo_pa": 3,
+    "titulo": "Megarreforma de reconstrucción",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": -2
+      },
+      {
+        "ind": "aprobacion",
+        "delta": -1.5,
+        "alcance": "nacional",
+        "campana": -1.5
+      },
+      {
+        "ind": "capital",
+        "delta": -2
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Menos impuesto a las empresas, pagado con recortes de gasto.",
+    "camara_origen": "camara",
+    "riesgo": {
+      "prob": 0.4,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -1.5
+        },
+        {
+          "ind": "rival",
+          "delta": 1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 52,
+      "texto": "La inversión privada repunta, pero la recaudación tarda en volver.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": 2.5
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "inf26_ley_desalinizacion",
+    "categoria": "medioambiente",
+    "costo_pa": 2,
+    "titulo": "Ley marco de desalinización",
+    "efectos": [
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": -1
+      },
+      {
+        "ind": "aprobacion",
+        "delta": 1.0,
+        "alcance": "nacional",
+        "campana": 1.0
+      },
+      {
+        "ind": "capital",
+        "delta": -1
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Reglas para usar agua de mar: concesiones, prioridad para el consumo humano y control ambiental.",
+    "camara_origen": "senado",
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 26,
+      "texto": "Llegan las primeras solicitudes de plantas con reglas claras.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.5
+        },
+        {
+          "ind": "fiscal",
+          "delta": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "inf26_limite_gratuidad_cae",
+    "categoria": "educacion",
+    "costo_pa": 2,
+    "titulo": "Límite a la gratuidad y convenios de pago del CAE",
+    "efectos": [
+      {
+        "ind": "fiscal",
+        "delta": 2.5
+      },
+      {
+        "ind": "aprobacion",
+        "delta": -2.5,
+        "alcance": "nacional",
+        "campana": -2.5
+      },
+      {
+        "ind": "cohesion",
+        "delta": -1
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Se deja el fondo único prometido y se ordena la deuda estudiantil. Cifras ilustrativas.",
+    "camara_origen": "camara",
+    "riesgo": {
+      "prob": 0.45,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -1.5
+        },
+        {
+          "ind": "capital",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 20,
+      "texto": "Miles de deudores firman convenios y la cartera morosa baja.",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": 1
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "inf26_ingreso_clandestino",
+    "categoria": "seguridad",
+    "costo_pa": 2,
+    "titulo": "Ingreso clandestino como delito",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.0,
+        "alcance": "nacional",
+        "campana": 2.0
+      },
+      {
+        "ind": "capital",
+        "delta": -1.5
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": "ley_simple",
+      "quorum": "ley_simple"
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Entrar al país eludiendo el control fronterizo pasa a ser delito. Los tribunales y las cárceles miran la cuenta.",
+    "camara_origen": "camara",
+    "riesgo": {
+      "prob": 0.4,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -1
+        },
+        {
+          "ind": "cohesion",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  {
+    "id": "inf26_alerta_oncologica",
+    "categoria": "salud",
+    "costo_pa": 2,
+    "titulo": "Alerta oncológica: plan de choque",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.5,
+        "alcance": "nacional",
+        "campana": 2.5
+      },
+      {
+        "ind": "fiscal",
+        "delta": -2
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "Las listas de espera de cáncer no pueden esperar al presupuesto del próximo año.",
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 12,
+      "texto": "Bajan los tiempos de espera para el primer tratamiento.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "inf26_carretera_austral",
+    "categoria": "obras",
+    "costo_pa": 3,
+    "titulo": "Pavimentar la Carretera Austral",
+    "efectos": [
+      {
+        "ind": "aprobacion",
+        "delta": 2.2,
+        "alcance": "regional",
+        "campana": 1.0
+      },
+      {
+        "ind": "fiscal",
+        "delta": -3
+      },
+      {
+        "ind": "riesgo_ejecucion",
+        "delta": 1.5
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      }
+    ],
+    "requisitos": {
+      "ley": null,
+      "quorum": null
+    },
+    "corrector": null,
+    "abre_propuesta_comite": null,
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "curada": true,
+    "cifras_ilustrativas": true,
+    "sabor": "El sur pide asfalto desde hace décadas. Monto ilustrativo y obra en etapas.",
+    "riesgo": {
+      "prob": 0.35,
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": -1.5
+        },
+        {
+          "ind": "aprobacion",
+          "delta": -1
+        }
+      ]
+    },
+    "diferido": {
+      "semanas": 78,
+      "texto": "Se abren los tramos pavimentados y bajan los tiempos de viaje.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2
+        },
+        {
+          "ind": "cohesion",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  {
     "id": "pnac_orbital_oriente",
     "categoria": "obras",
     "costo_pa": 3,

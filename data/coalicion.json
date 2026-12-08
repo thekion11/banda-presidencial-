@@ -351,6 +351,7 @@
   },
   {
     "id": "frente_tradicion",
+    "exige_cargos": true,
     "nombre": "Frente por la Tradición y el Orden",
     "sigla": "FTO",
     "alias_bloque": "Frente del Roble",

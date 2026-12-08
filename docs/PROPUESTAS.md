@@ -4,7 +4,7 @@
 | PR-01 dificultad y afiliación | Hecha | — |
 | PR-02 (y 02b) jugar deslizando, botón del medio, delegar | Hecha | sonido y vibración (sesión visual) |
 | PR-04 / PR-05 gabinete de 25 y «Rellenar» | Hecha | que «máxima eficacia» cueste capital (necesita entrada nueva del guardado; DECISIONES §DI) |
-| PR-05b ministros reales con sobrenombre | Criterio vigente | recreación de candidatos reales: no implementada |
+| PR-05b ministros reales con sobrenombre | **DESCARTADO** (8-dic-2026, §EF punto 2) | los candidatos a ministro son siempre ficticios |
 | PR-06 / PR-06b / PR-06c mapa, vecinos, continente | Hecha en 3 etapas (cartas exteriores y pines, §DK) | 2,5D |
 | PR-07 eventos con opciones y sorpresa | Hecha: cadenas de varios pasos, crisis con cuenta regresiva y ventanas de oportunidad (DECISIONES §DI) | mostrar las cuentas regresivas abiertas fuera de la pantalla del evento |
 | PR-08 ministros con peticiones | Hecha | retratos (arte, U7), eventos propios más variados |
@@ -151,7 +151,7 @@ El usuario aclaró que esos dos mensajes («Lo Jugadas accidentales.» y «Propo
 
 **Decisiones pendientes:** (1) ¿relleno por defecto «equilibrado» y modo «máxima eficacia» con costo? (2) ¿alias + perfil real (recomendado) o apellido real con revisión legal? (3) ¿candidatos de varios gobiernos, solo vivos, o también ficticios para completar? (4) ¿cuántos candidatos por ministerio?
 
-### PR-05b — Sin apellido: solo sobrenombre si lo tienen (24-nov-2026) · estado: CRITERIO ACEPTADO por el usuario (vigente; la recreación de candidatos reales sigue sin implementar)
+### PR-05b — Sin apellido: solo sobrenombre si lo tienen (24-nov-2026) · estado: **DESCARTADO** por el dueño el 8-dic-2026 («2 b», `docs/DECISIONES.md` §EF): nunca candidatos inspirados en personas reales, solo ficticios. Lo de abajo queda como antecedente
 
 **Propuesta del usuario:** ni nombre ni apellido; solo el **sobrenombre**, para quienes tengan uno conocido.
 
