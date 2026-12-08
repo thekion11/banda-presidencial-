@@ -86,8 +86,11 @@ func _ready() -> void:
 	col.add_child(Tema.etiqueta("FIN DE PARTIDA", 10, Tema.ORO, true))
 	var epi := motor.mandato.epilogo()
 	col.add_child(Tema.etiqueta(String(titulos.get(est.etapa, "Fin")), 30, Tema.TEXTO, true))
+	var nuevos := Coleccion.registrar_partida(motor)  # finales y logros coleccionables entre partidas (mejora 3 del estudio de mercado)
 	if String(epi["id"]) != "":
 		col.add_child(Tema.etiqueta(String(epi["titulo"]), 16, Tema.ORO, true))
+	if Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))) != "":
+		col.add_child(Tema.etiqueta(Coleccion.texto_nuevos(nuevos, String(epi.get("titulo", ""))), 12, Tema.CREMA, false, 600))
 	var umbral := float(motor.catalogo_leyes["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"])
 	var detalle := ""
 	match est.etapa:
