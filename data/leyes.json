@@ -2831,7 +2831,12 @@
       "evt_ext_paro": {"crecimiento": -0.2, "inflacion": 0.2},
       "evt_terremoto": {"crecimiento": -0.5},
       "evt_ext_terremoto": {"crecimiento": -0.5},
-      "evt_sequia_norte": {"crecimiento": -0.2, "inflacion": 0.2}
+      "evt_sequia_norte": {"crecimiento": -0.2, "inflacion": 0.2},
+      "evt_inf26_ajuste_fiscal": {"crecimiento": -0.1},
+      "evt_inf26_cotizacion_empleador": {"desempleo": 0.1},
+      "evt_inf26_desempleo": {"desempleo": 0.6, "crecimiento": -0.2},
+      "evt_inf26_codelco_produccion": {"crecimiento": -0.3},
+      "evt_inf26_hidrogeno_retiro": {"inversion": -2.0, "crecimiento": -0.1}
     },
     "cartas": {
       "economia": {"crecimiento": 0.04, "desempleo": -0.02},
