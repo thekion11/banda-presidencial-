@@ -38,8 +38,8 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 19. [S] Ordenar el riel por aprobación o por nombre con un toque en su cabecera (`riel_regiones.gd`). **DECISIÓN DEL DUEÑO: cambia la lectura norte-sur del riel, que imita la geografía.**
 20. [S] Recordar el último panel abierto entre sesiones (en `user://preferencias.json`). **PENDIENTE: reabrir el panel vive en `pantalla_dia.gd`/`main.gd`, fuera del alcance de esta rama.**
 21. [S] Íconos con texto debajo en la barra de navegación inferior (no solo el ícono). **DECISIÓN DEL DUEÑO: texto bajo los íconos cambia la maqueta de la barra inferior (hoy llevan `tooltip_text`, 66badf5).**
-22. [S] Distintivo numérico en «Congreso» cuando hay proyectos esperando una decisión. **PENDIENTE: el distintivo debe refrescarse cada semana desde `pantalla_dia.gd`.**
-23. [S] Distintivo en «Comité» cuando hay una propuesta nueva (el texto ya existe en `paneles_dia.gd` línea ~155). **PENDIENTE: igual que #22.**
+22. [S] Distintivo numérico en «Congreso» cuando hay proyectos esperando una decisión. **YA RESUELTO (`DistintivosNav`: número sobre «Congreso»).**
+23. [S] Distintivo en «Comité» cuando hay una propuesta nueva (el texto ya existe en `paneles_dia.gd` línea ~155). **YA RESUELTO (`DistintivosNav`: número sobre «Comité»).**
 24. [S] Pulsación larga sobre una carta = ficha ampliada (`ficha_ampliada.gd`) en todos los contextos, no solo en la mano. **PENDIENTE: hay que revisar cada contexto que muestra cartas (baúl, ficha, agenda); no es pequeño.**
 25. [S] Confirmar con un toque doble antes de «Terminar semana» si quedan movimientos sin usar. **YA RESUELTO (cbcbf3b y PR-02: «Terminar semana» pide confirmar si sobran movimientos).**
 26. [S] Mostrar en el botón de avanzar cuántos movimientos quedan («Avanzar · 2 sin usar»). **YA RESUELTO (cbcbf3b: «Avanzar · N sin usar»).**
@@ -47,45 +47,45 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 28. [S] En horizontal (Windows), atajos 1–6 para las pestañas (ya existe `atajos_escritorio.gd`: revisar cuáles faltan). **DECISIÓN DEL DUEÑO: las teclas 1–5 ya eligen carta (`atajos_dia.gd`); para pestañas hay que elegir otras teclas.**
 29. [S] Tooltip con el atajo de teclado al pasar el mouse por cada botón en Windows. **PENDIENTE: depende de #28.**
 30. [S] Cerrar overlays con un toque fuera de la tarjeta (con confirmación si se pierde una decisión). **DECISIÓN DEL DUEÑO: cerrar al tocar fuera puede perder decisiones; hoy se cierra con botón o con Atrás (66badf5).**
-31. [S] Filtro «solo mi región» en la cartera de obras (`pantalla_cartera.gd`, ya tiene chips de región: dejar la región seleccionada marcada por defecto). **PENDIENTE: sin verificar en `pantalla_cartera.gd`.**
+31. [S] Filtro «solo mi región» en la cartera de obras (`pantalla_cartera.gd`, ya tiene chips de región: dejar la región seleccionada marcada por defecto). **HECHO (65d7e70: la cartera abre filtrada por la región elegida en el mapa; «Todas» la quita).**
 32. [S] Buscador de cartas por texto en el baúl o la mano. **DECISIÓN DEL DUEÑO: buscador = componente nuevo.**
 33. [S] Botón «Ir a la región» en cada evento regional. **PENDIENTE: la pantalla de evento y el salto al mapa tocan la cola de eventos de `pantalla_dia.gd`.**
-34. [S] Que el toast (`toast.gd`) se pueda tocar para abrir el panel relacionado. **PENDIENTE: `toast.gd` no sabe qué panel originó el aviso; cada llamador debe pasar un destino.**
+34. [S] Que el toast (`toast.gd`) se pueda tocar para abrir el panel relacionado. **HECHO (681e99d: `Toast.mostrar(txt, destino)`; el aviso fiscal crítico abre Gabinete al tocarlo; zona de 44 px).**
 35. [S] Historial de toasts de la semana (los últimos 10) en la pausa. **DECISIÓN DEL DUEÑO: lista nueva en la pausa.**
-36. [S] Fecha real en la cabecera («lun 16-mar-2026») junto a «Sem. X». **PENDIENTE: falta espacio en la cabecera a 390 px con letra ×1,5; cabecera en `pantalla_dia.gd`.**
+36. [S] Fecha real en la cabecera («lun 16-mar-2026») junto a «Sem. X». **YA RESUELTO (la cabecera ya muestra la fecha real bajo la semana: `Barras.fecha_texto`).**
 37. [S] Contador «faltan N semanas para…» del próximo hito (intermedias, cuenta pública del 1 de junio, presupuesto). **PENDIENTE: necesita cálculo de próximos hitos en `sim/` y espacio en la cabecera.**
 38. [S] Cerrar la ficha de obra con deslizamiento hacia abajo. **PENDIENTE: gesto nuevo que choca con el desplazamiento de la ficha.**
 39. [S] Pantalla de pausa con «Reanudar» como primera opción y la más grande (`main.gd` línea ~393, `PanelPausa`). **YA RESUELTO (66badf5: `panel_pausa.gd` pone «Continuar» primero; botones de 50 px).**
 40. [S] Unificar los tamaños mínimos de botón en 48 px (hay botones de 44 en `panel_nacion_completo.gd`). **YA RESUELTO (41db9e1: fila del panel Nación a 48 px; `test_tactil` exige ≥ 44 px en todo).**
 41. [V] Los botones de la fila Chile/Continente/Redes/Campaña/Mundo tienen 44 px de alto: subir a 48 para Android. **YA RESUELTO (41db9e1).**
 42. [S] Mensaje de vacío amable en los paneles sin contenido («Aún no hay proyectos en trámite: juega una carta de ley»). **YA RESUELTO (66badf5: la agenda dice «Aún no presentas proyectos propios…»).**
-43. [S] Volver al menú desde la pantalla de fin sin pasar por la pausa. **PENDIENTE: sin verificar; el flujo de fin pasa por `main.gd`.**
+43. [S] Volver al menú desde la pantalla de fin sin pasar por la pausa. **YA RESUELTO (`pantalla_fin.gd` ya tiene «Volver al inicio» sin pasar por la pausa).**
 44. [S] Opción «Ver resumen del mandato» desde la pantalla de fin (`pantalla_fin.gd`) con el gráfico de `grafico_mandato.gd`. **YA RESUELTO (66badf5: `pantalla_fin.gd` muestra `GraficoMandato`).**
 
 ## 2. Feedback y «juice»
 
 45. [V] Animación de firma de ley (ver crítica 5) reutilizando `sello_voto.gd`. **YA RESUELTO (3df8838: `game/componentes/firma_ley.gd`).**
-46. [S] Pequeño temblor de cámara (`movimiento.gd`) al caer una ley en el TC. **PENDIENTE: la pantalla de evento no tiene cámara; requiere diseño.**
-47. [S] Contador animado de aprobación al cerrar la semana (si `telon_semana.gd` no lo hace ya, verificar). **PENDIENTE: sin verificar en `telon_semana.gd`.**
-48. [S] Partículas doradas (`particulas.gd`) al cumplir una meta de legado. **PENDIENTE: el cumplimiento de metas se anuncia desde `pantalla_dia.gd`.**
+46. [S] Pequeño temblor de cámara (`movimiento.gd`) al caer una ley en el TC. **HECHO (c49d0a9: la tarjeta de consecuencias tiembla cuando la ley cae en el TC; se apaga con «Reducir movimiento»).**
+47. [S] Contador animado de aprobación al cerrar la semana (si `telon_semana.gd` no lo hace ya, verificar). **YA RESUELTO (`telon_semana.gd` ya cuenta cada indicador con `Movimiento.contar`).**
+48. [S] Partículas doradas (`particulas.gd`) al cumplir una meta de legado. **HECHO (3897c1c: confeti dorado al cumplir una meta en «Buscar metas»).**
 49. [S] Vibración háptica corta en Android al jugar una carta (`Input.vibrate_handheld(30)`), apagable en Ajustes. **YA RESUELTO (66badf5: `Feedback.vibrar` con `Input.vibrate_handheld`, apagable en Ajustes).**
 50. [S] Sonido distinto para «ley aprobada» y para «ley rechazada» (hoy solo están `exito.wav` y `error.wav`). **DECISIÓN DEL DUEÑO: sonidos nuevos = assets de audio.**
-51. [S] Que la carta jugada «vuele» hasta la región elegida en el mapa (`mano_vuelo.gd` ya existe: confirmar que tenga como destino la región). **PENDIENTE: sin verificar el destino de `mano_vuelo.gd`.**
-52. [S] Número flotante «+1,2 %» sobre la región al aplicar un efecto regional. **PENDIENTE: existe `Feedback.flotante`; falta ubicar la región en pantalla desde `pantalla_dia.gd`.**
-53. [S] Pulso rojo en el indicador fiscal al cruzar `fiscal_critico` (el aviso de texto ya existe en `pantalla_dia.gd`). **PENDIENTE: el indicador fiscal vive en la cabecera de `pantalla_dia.gd`.**
+51. [S] Que la carta jugada «vuele» hasta la región elegida en el mapa (`mano_vuelo.gd` ya existe: confirmar que tenga como destino la región). **YA RESUELTO (`ManoVuelo.lanzar` vuela a la región elegida y el mapa reacciona).**
+52. [S] Número flotante «+1,2 %» sobre la región al aplicar un efecto regional. **YA RESUELTO (`Feedback.tras_jugar` hace flotar el cambio sobre la región al llegar la carta).**
+53. [S] Pulso rojo en el indicador fiscal al cruzar `fiscal_critico` (el aviso de texto ya existe en `pantalla_dia.gd`). **HECHO (9ca3daa: el chip Fiscal late y destella en rojo al cruzar `fiscal_critico`).**
 54. [S] Animación de banda presidencial en `cambio_mando.gd` con un sonido de fanfarria corto. **DECISIÓN DEL DUEÑO: animación y fanfarria nuevas (arte y audio).**
 55. [S] Confeti tricolor al ganar la elección (`pantalla_eleccion.gd`). **DECISIÓN DEL DUEÑO: efecto nuevo; visto bueno con la paleta congelada.**
 56. [S] Silueta de La Moneda en el telón semanal (`telon_semana.gd`). **DECISIÓN DEL DUEÑO: arte nuevo.**
-57. [S] Barra de progreso de obra que «se llena» al abrir la ficha (`pantalla_hito.gd`). **PENDIENTE: sin verificar en `pantalla_hito.gd`.**
-58. [S] Fuegos de obra terminada (`fuegos_mapa.gd`) también al terminar líneas de Metro. **PENDIENTE: sin verificar el disparo de `fuegos_mapa.gd` con Metro.**
+57. [S] Barra de progreso de obra que «se llena» al abrir la ficha (`pantalla_hito.gd`). **HECHO (3076589: `Movimiento.barra` llena la barra desde 0 al abrir la ficha).**
+58. [S] Fuegos de obra terminada (`fuegos_mapa.gd`) también al terminar líneas de Metro. **YA RESUELTO (las líneas de Metro son obras en curso de su región: al terminar disparan los fuegos).**
 59. [S] Pulso en la región al llegar un evento regional. **PENDIENTE: enlazar el evento regional con el mapa desde `pantalla_dia.gd`.**
-60. [S] Rebote leve de la mano al reponer cartas. **PENDIENTE: la mano se pinta en `pantalla_dia.gd`.**
-61. [S] Efecto de «sello» al delegar a un ministro (`panel_delegar.gd`). **PENDIENTE: sin verificar en `panel_delegar.gd`.**
+60. [S] Rebote leve de la mano al reponer cartas. **YA RESUELTO (`mano_ui.gd`: las cartas repuestas entran con rebote y giro dorado).**
+61. [S] Efecto de «sello» al delegar a un ministro (`panel_delegar.gd`). **HECHO (00f062f: `Feedback.sello` estampa «Delegada» o «Falló» al delegar).**
 62. [S] Indicador de «racha» de semanas con aprobación al alza. **DECISIÓN DEL DUEÑO: indicador nuevo en la cabecera.**
 63. [S] Titular tipo diario (`golpe_prensa.gd`) con la tipografía del periódico ficticio al aprobar una ley grande. **DECISIÓN DEL DUEÑO: tipografía de periódico = asset nuevo.**
 64. [S] Banda sonora que sube 2 dB en la semana de la elección. **DECISIÓN DEL DUEÑO: ajuste de mezcla de audio.**
 65. [S] Mostrar en el hemiciclo (`hemiciclo.gd`) los asientos del oficialismo destacados al votar. **PENDIENTE: `hemiciclo.gd` no recibe quién es oficialismo; hay que pasar el dato desde el motor.**
-66. [S] Pequeña animación de «tic» verde en cada etapa del camino de la ley (`overlays_dia.gd::_camino`). **PENDIENTE: cambio visual en `_camino` que hay que revisar con «reducir movimiento».**
+66. [S] Pequeña animación de «tic» verde en cada etapa del camino de la ley (`overlays_dia.gd::_camino`). **HECHO (28d9874: cada etapa cumplida aparece con un rebote escalonado; se apaga con «Reducir movimiento»).**
 67. [S] Transición suave entre «Campaña» y «Gobierno» (fundido con cambio de paleta). **DECISIÓN DEL DUEÑO: transición y cambio de paleta.**
 68. [S] Retrato del ministro que «asiente» o «niega» al delegar. **DECISIÓN DEL DUEÑO: retratos animados = arte nuevo.**
 69. [S] Sonido de multitud lejana en las giras o visitas regionales (crítica 10). **DECISIÓN DEL DUEÑO: sonido nuevo.**
@@ -97,19 +97,19 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 72. [V] Lo mismo en el primer día de gobierno (`PASOS_GOBIERNO`, clave `ayuda_gobierno`). **YA RESUELTO (dd85d28).**
 73. [S] Botón «Saltar tutorial» visible desde el primer paso. **YA RESUELTO (91b89f9: «Saltar tutorial» desde el primer paso).**
 74. [S] Opción «Repetir tutorial» en Ajustes (borrar las claves `tutorial_visto` y `ayuda_gobierno` de `user://preferencias.json`). **YA RESUELTO (ccb4415: «Repetir tutorial» en Ajustes).**
-75. [S] Paso del tutorial dedicado al mapa de transporte. **PENDIENTE: paso nuevo en la lista de `pantalla_dia.gd`.**
+75. [S] Paso del tutorial dedicado al mapa de transporte. **HECHO (7e1c2ee: paso «Transporte» en la ayuda del primer día de gobierno).**
 76. [S] Paso del tutorial dedicado al Congreso: «cámara de origen, revisora, TC». **YA RESUELTO (66badf5: el paso «Agenda legislativa» explica urgencias y trámite; el camino de la ley se ve en cada votación).**
 77. [V] Los objetivos del tutorial repiten `_nav` varias veces (`tut.objetivos = [_mano, _r["pa"], _btn_deleg, _nav, _nav, _btn_jugar]`): resaltar el botón exacto de cada pestaña, no toda la barra. **YA RESUELTO (dd85d28: `Barras.boton_nav` resalta el botón exacto).**
 78. [S] Indicar «Paso 3 de 6» en la tarjeta del tutorial. **YA RESUELTO (66badf5: `tutorial.gd` muestra «PASO X DE Y»).**
 79. [S] Primera semana guiada: sugerir qué carta jugar (resaltada). **PENDIENTE: no existe una heurística de «mejor carta».**
 80. [S] Glosario corto (PA, capital político, cohesión, TC, quórum) accesible desde la pausa. **DECISIÓN DEL DUEÑO: pantalla nueva en la pausa.**
 81. [S] Tooltips de primera vez en cada panel (una sola vez por panel). **PENDIENTE: una clave por panel y un componente común; no es pequeño.**
-82. [S] Explicar la dificultad en la pantalla de afiliación con un ejemplo concreto de escaños de partida. **PENDIENTE: pide rediseñar la tarjeta de afiliación con cifras de `data/leyes.json`.**
+82. [S] Explicar la dificultad en la pantalla de afiliación con un ejemplo concreto de escaños de partida. **HECHO (b4736ff: la descripción de cada nivel suma el umbral para ganar y la aprobación de partida desde `data/leyes.json`; los escaños de partida no cambian con la dificultad).**
 83. [S] Explicar en la afiliación que fundar un partido = 0 parlamentarios (después del cambio de la crítica 7). **HECHO (3724455 y 47783ea: la franja de la fundación dice «Parte con 0 escaños propios» para propio e independiente, en vez de la proyección ideológica que el motor no usa).**
 84. [S] Mensaje de bienvenida en la primera apertura con el objetivo en una frase. **PENDIENTE: la primera apertura pasa por `main.gd`.**
-85. [S] Pista contextual si el jugador no juega cartas en 2 semanas seguidas. **PENDIENTE: pista en `pantalla_dia.gd`.**
-86. [S] Pista si la aprobación cae 3 semanas seguidas («prueba con cartas regionales»). **PENDIENTE: igual que #85.**
-87. [S] Mostrar el umbral para ganar la elección en la campaña de forma visible (barra con línea de meta). **PENDIENTE: sin verificar en la cabecera de campaña.**
+85. [S] Pista contextual si el jugador no juega cartas en 2 semanas seguidas. **HECHO (e145923: `PistasDia`, una vez por racha).**
+86. [S] Pista si la aprobación cae 3 semanas seguidas («prueba con cartas regionales»). **HECHO (e145923: `PistasDia`, solo en gobierno, una vez por racha).**
+87. [S] Mostrar el umbral para ganar la elección en la campaña de forma visible (barra con línea de meta). **HECHO (c71a785: marca dorada del umbral en la barra del chip de aprobación durante la campaña).**
 88. [V] El marco dorado del tutorial late con `sin()` en cada fotograma: está bien, pero comprobar que respete «Reducir movimiento» (sí lo hace con `Movimiento.activo()`). **YA RESUELTO (verificado: `tutorial.gd` usa `Movimiento.activo()`).**
 
 ## 4. Congreso y leyes
@@ -306,14 +306,14 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 251. [S] Pasar `tools/validar_textos.py` también por las cadenas de `game/`. **YA RESUELTO (66badf5: `tests/test_textos.gd` recorre los textos que muestra la UI de `game/` y revisa tildes, tamaño y glifos).**
 252. [S] Unificar «Región Metropolitana» y «RM» en las etiquetas. **PENDIENTE: revisión de textos en muchas pantallas; hay que decidir la forma por pantalla.**
 253. [S] Revisar los nombres regionales con tilde: Ñuble, Biobío, Aysén, Tarapacá, Los Ríos, Valparaíso. **YA RESUELTO (no hay formas sin tilde en `game/`; `tools/validar_textos.py` y `tests/test_textos.gd` las vigilan).**
-254. [S] Unificar las formas de tratamiento (tú en toda la UI). **PENDIENTE: revisión manual de todas las cadenas (`tools/textos_ui.py` las exporta).**
-255. [S] Evitar mezclar «turno» y «semana» en la misma pantalla. **PENDIENTE: revisión manual por pantalla.**
+254. [S] Unificar las formas de tratamiento (tú en toda la UI). **YA RESUELTO (verificado: no queda «usted» ni imperativos de usted en `game/`).**
+255. [S] Evitar mezclar «turno» y «semana» en la misma pantalla. **HECHO (11b63d1: «semana» en vez de «turno» en avisos de equipo, razones y tutorial).**
 256. [S] Glosario de siglas (PA, TC, LOC, FEES, SECTRA) con texto educativo. **PENDIENTE: contenido educativo nuevo con fuente; tarea de contenido.**
 257. [S] Revisar los textos largos de eventos que se cortan en pantallas de 390 px. **YA RESUELTO (66badf5: `tests/test_fichas_largas.gd` prueba cada carta y evento con letra ×1,15 y ×1,5).**
 258. [V] `CLAUDE.md` tiene un error tipográfico («indepdata», por «independientes») — documento interno. **YA RESUELTO (la palabra ya no aparece en `CLAUDE.md`).**
-259. [S] Plurales correctos en todos los contadores (ya existe el patrón `"obra" if n == 1` [V]; extenderlo). **PENDIENTE: revisión manual de contadores.**
+259. [S] Plurales correctos en todos los contadores (ya existe el patrón `"obra" if n == 1` [V]; extenderlo). **HECHO (cd01c35: semanas y movimientos concuerdan en avisos de consecuencias, ficha ampliada, presupuestos, luna de miel y acciones rápidas).**
 260. [S] Signos de apertura ¿¡ en todas las preguntas y exclamaciones. **YA RESUELTO (66badf5: no hay preguntas sin «¿» en las cadenas de `game/`).**
-261. [S] Revisar comillas: usar «» en toda la UI de forma consistente. **PENDIENTE: revisión manual de comillas en `data/` y `game/`.**
+261. [S] Revisar comillas: usar «» en toda la UI de forma consistente. **YA RESUELTO en `game/` (sin comillas rectas ni inglesas); en `data/` solo quedan citas literales de títulos oficiales, que no se tocan.**
 
 ## 14. Bugs encontrados en el código
 

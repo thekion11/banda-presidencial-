@@ -40,7 +40,15 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var n_des: int = Array(meta["desbloquea"]).size()
 		v.add_child(Tema.etiqueta("Costo %d mov. interno%s%s" % [int(meta["costo_mov"]), "" if int(meta["costo_mov"]) == 1 else "s", " · desbloquea %s" % Tema.cuantos(n_des, "carta", "cartas") if n_des > 0 else ""], 11, Tema.ORO))
 		var id := String(meta["id"])
-		v.add_child(_boton("Buscar meta", Tema.ROJO, func() -> void: ejecutar.call(motor.buscar_meta(id), "Meta cumplida: %s." % meta["nombre"])))
+		v.add_child(_boton("Buscar meta", Tema.ROJO, func() -> void:
+			var r := motor.buscar_meta(id)
+			if bool(r.get("ok", false)) and col.is_inside_tree():  # mejora #48: partículas doradas al cumplir una meta (se apagan con «Reducir movimiento»)
+				var conf := Particulas.new()
+				conf.modo = "confeti"
+				conf.cantidad = 28
+				conf.duracion = 1.4
+				col.get_tree().root.add_child(conf)
+			ejecutar.call(r, "Meta cumplida: %s." % meta["nombre"])))
 		col.add_child(FilasUI.tarjeta(v))
 	# Sectores
 	col.add_child(FilasUI.titulo("Índices sectoriales"))

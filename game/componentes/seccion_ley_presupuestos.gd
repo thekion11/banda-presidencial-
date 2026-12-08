@@ -30,7 +30,7 @@ static func crear(motor: MotorTurno, avisar: Callable, al_cambio: Callable) -> C
 	if not motor.mod.debate_lp.actual().is_empty():
 		SeccionDebatePresupuestos.llenar(col, motor, avisar, al_cambio, int(v["semanas_restantes"]))
 		return FilasUI.tarjeta(col, Tema.PANEL, Tema.ORO)
-	col.add_child(Tema.etiqueta("Elige la orientación del gasto del próximo año y cómo repartirlo por partidas. Quedan %d semanas de plazo; si el Congreso la rechaza rige igual, pero cuesta capital." % int(v["semanas_restantes"]), 11, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Elige la orientación del gasto del próximo año y cómo repartirlo por partidas. %s de plazo; si el Congreso la rechaza rige igual, pero cuesta capital." % ("Queda 1 semana" if int(v["semanas_restantes"]) == 1 else "Quedan %d semanas" % int(v["semanas_restantes"])), 11, Tema.TEXTO_SUAVE))
 	for o: Dictionary in lp.opciones():
 		var fis := 0.0
 		for ef in o["efectos"]:

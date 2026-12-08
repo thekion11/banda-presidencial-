@@ -125,7 +125,7 @@ static func _lineas_extra(c: Dictionary) -> Array[String]:
 	var lista := func(efs: Array) -> String: return " · ".join(efs.map(func(ef: Dictionary) -> String: return "%s %s" % [String(NOMBRES.get(ef["ind"], ef["ind"])), _cifra(float(ef["delta"]))]))
 	if c.has("diferido"):
 		var desde := " desde que se apruebe" if c.get("requisitos", {}).get("ley", null) != null else ""  # una ley lo programa al aprobarse
-		res.append("En %d semanas%s: %s" % [int(c["diferido"]["semanas"]), desde, lista.call(c["diferido"]["efectos"])])
+		res.append("En %s%s: %s" % [Tema.cuantos(int(c["diferido"]["semanas"]), "semana", "semanas"), desde, lista.call(c["diferido"]["efectos"])])
 	if c.has("riesgo"):
 		res.append("Puede salir mal (%d %%): %s" % [roundi(float(c["riesgo"]["prob"]) * 100.0), lista.call(c["riesgo"]["efectos"])])
 	return res

@@ -58,10 +58,10 @@ static func panel_impuestos(motor: MotorTurno, avisar: Callable, al_cambiar: Cal
 	caja.add_child(Tema.etiqueta("Impuestos", 15, Tema.TEXTO, true))
 	var espera := aj.semanas_para_tributaria()
 	var nivel := "de partida" if n == 0 else ("%+d" % n)
-	var lineas: Array[String] = ["Nivel %s (de −%d a +%d). Cada cambio: %d movimiento y %s de capital." % [nivel, int(cfg["nivel_max"]), int(cfg["nivel_max"]),
-			int(cfg["costo_movimientos"]), Tema.dec(float(cfg["costo_capital"]))]]
+	var lineas: Array[String] = ["Nivel %s (de −%d a +%d). Cada cambio: %s y %s de capital." % [nivel, int(cfg["nivel_max"]), int(cfg["nivel_max"]),
+			Tema.cuantos(int(cfg["costo_movimientos"]), "movimiento", "movimientos"), Tema.dec(float(cfg["costo_capital"]))]]
 	if espera > 0:
-		lineas.append("Próximo cambio en %d semanas." % espera)
+		lineas.append("Próximo cambio en %s." % Tema.cuantos(espera, "semana", "semanas"))
 	for par in [["Bajar", "bajar"], ["Subir", "subir"]]:
 		var txt: Array[String] = []
 		for ef in cfg[par[1]]:

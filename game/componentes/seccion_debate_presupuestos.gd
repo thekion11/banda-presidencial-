@@ -16,7 +16,7 @@ static func llenar(col: VBoxContainer, motor: MotorTurno, avisar: Callable, al_c
 		avisar.call(Razones.texto(res) if not bool(res.get("ok", false)) else ok_txt)
 		al_cambio.call()
 	var nombre_o := String(leyes["ley_presupuestos"]["orientaciones"][String(r["orientacion"])]["nombre"])
-	col.add_child(Tema.etiqueta("En debate en el Congreso · orientación %s. Quedan %d semanas: en la última se vota sola." % [nombre_o.to_lower(), semanas], 12, Tema.ORO))
+	col.add_child(Tema.etiqueta("En debate en el Congreso · orientación %s. %s: en la última se vota sola." % [nombre_o.to_lower(), ("Queda 1 semana" if semanas == 1 else "Quedan %d semanas" % semanas)], 12, Tema.ORO))
 	for id in c["orden"]:
 		var fila := HBoxContainer.new()
 		fila.name = "Partida_" + String(id)

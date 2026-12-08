@@ -43,6 +43,11 @@ func _correr() -> void:
 	c.f_texto = "metro"
 	c.aplicar_filtros()
 	_check(c.filtrados.size() <= obras and c.filtrados.size() <= metro, "la búsqueda se combina con el filtro de tipo")
+	var cr := PantallaCartera.crear(datos, null, "biobio")  # mejora #31: abre filtrada por la región del mapa
+	root.add_child(cr)
+	await process_frame
+	_check(cr.f_region == "biobio" and cr.filtrados.size() > 0 and cr.filtrados.size() < total, "la cartera abre con la región elegida (%d)" % cr.filtrados.size())
+	_check(PantallaCartera.crear(datos, null, "no_existe").f_region == "", "una región desconocida no filtra")
 	if _fallos == 0:
 		print("CARTERA OK (búsqueda por título con filtros)")
 	quit(0 if _fallos == 0 else 1)

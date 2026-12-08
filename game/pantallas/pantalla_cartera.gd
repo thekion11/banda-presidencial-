@@ -25,9 +25,12 @@ var _chips: Dictionary = {}  # "tipo"/"region"/"sector" -> {valor: Button}
 var _scrolls: Dictionary = {}  # clave -> ScrollContainer de la fila de chips
 
 
-static func crear(p_datos: Dictionary, p_motor: MotorTurno = null) -> PantallaCartera:
+static func crear(p_datos: Dictionary, p_motor: MotorTurno = null, p_region: String = "") -> PantallaCartera:
 	var c := PantallaCartera.new()
 	c.datos = p_datos
+	for r in p_datos["regiones"]:  # mejora #31: abre filtrada por la región elegida en el mapa (el chip «Todas» la quita)
+		if String(r["id"]) == p_region:
+			c.f_region = p_region
 	c.motor = p_motor
 	Tapa.cubrir(c)
 	return c
