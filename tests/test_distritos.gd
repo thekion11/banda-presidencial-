@@ -85,5 +85,16 @@ func _init() -> void:
 		_check(int(x["candidatos"]) <= int(x["escanos"]) + 1, "tope real por distrito (escaños + 1)")
 		_check(int(x["listas"][0]) <= int(x["candidatos"]), "D%d: no más escaños que candidatos" % int(x["numero"]))
 	_check(cands == 3, "los 3 candidatos de la RM quedan repartidos (%d)" % cands)
+	# pacto (§EA): la lista común suma los aportes por distrito y reparte dentro del pacto; tuyos + aliados + rivales = escaños del distrito
+	var pac := {"metropolitana": {"cupos": 54, "bono": 0.0, "pacto": [10.0]}}
+	var cp := EleccionParlamentaria.calcular(_filas(30.0, datos["regiones"]), cfg, 1, 20, 50, {}, pac)
+	var rp: Dictionary = cp["por_region"]["metropolitana"]
+	var sp := 0
+	for x in rp["distritos"]:
+		_check(int(x["listas"][0]) + int(x["listas"][1]) + int(x["listas"][2]) + int(x["listas"][3]) + int(x["pacto"]) == int(x["escanos"]), "pacto: D%d suma sus escaños" % int(x["numero"]))
+		sp += int(x["pacto"])
+	_check(sp > 0 and sp == int(rp["pacto_diputados"]) and int(cp["pacto_diputados"]) == sp, "pacto: los aliados ganan escaños en los distritos (%d)" % sp)
+	var sin := EleccionParlamentaria.calcular(_filas(30.0, datos["regiones"]), cfg, 1, 20, 50, {}, {"metropolitana": {"cupos": 54, "bono": 0.0}})
+	_check(int(rp["diputados"]) + sp >= int(sin["por_region"]["metropolitana"]["diputados"]), "pacto: la lista común no saca menos que tu lista sola")
 	print("test_distritos: ", "OK" if _fallos == 0 else "%d FALLOS" % _fallos)
 	quit(1 if _fallos > 0 else 0)

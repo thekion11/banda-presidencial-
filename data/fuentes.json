@@ -1460,12 +1460,12 @@
   {
     "id": "ley_21033_nuble_distritos",
     "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
-    "titulo": "Ley 21.033 (2017), crea la Región de Ñuble: el distrito 19 queda en Ñuble y las comunas de Cabrero y Yumbel (Biobío) pasan al distrito 21 (data/leyes.json › distritos_electorales). El 8-dic-2026 no se pudo leer el texto oficial de forma automática; queda por contrastar",
+    "titulo": "Ley 21.033 (2017), crea la Región de Ñuble: el distrito 19 queda en Ñuble y las comunas de Cabrero y Yumbel (Biobío) pasan al distrito 21 (data/leyes.json › distritos_electorales). El 8-dic-2026 no se pudo leer el texto oficial de forma automática; lo verificó el dueño el 8-dic-2026: «verifique, la segunda pregunta, si si estan en el 21»",
     "url": "https://www.bcn.cl/leychile/navegar?idLey=21033",
     "fecha_corte": "2026-12-08",
     "vigencia_dias": 1460,
     "es_ilustrativa": false,
-    "verificado_contra_texto": false
+    "verificado_contra_texto": true
   },
   {
     "id": "servel_res_o129_2026",

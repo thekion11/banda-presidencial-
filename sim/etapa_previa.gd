@@ -32,7 +32,8 @@ func iniciar() -> void:
 	if bool(c.get("solo_primer_ciclo", true)) and e.ciclo != 1:
 		return
 	e.etapa = "previa"
-	e.extra["previa"] = {"ciclo": e.ciclo, "listas": {}, "calidad": {}, "cerrada": false, "rechazada": false}
+	e.extra["previa"] = {"ciclo": e.ciclo, "listas": {}, "calidad": {}, "cerrada": false, "rechazada": false, "pacto": []}
+	m.mod.partido.iniciar()  # partido estructurado (§EB)
 
 
 func _st() -> Dictionary:
@@ -160,13 +161,15 @@ func jugar_carta(carta: Dictionary, region_id: String) -> Dictionary:
 		reg = String(regiones()[0]) if not regiones().is_empty() else ""
 	var cal: Dictionary = st["calidad"]
 	var antes := float(cal.get(reg, 0.0))
-	cal[reg] = minf(float(cfg()["tope_calidad"]), antes + float(cfg()["calidad_por_carta"]) * float(carta.get("costo_pa", 1)))
+	cal[reg] = minf(float(cfg()["tope_calidad"]), antes + (float(cfg()["calidad_por_carta"]) + m.mod.partido.calidad_extra()) * float(carta.get("costo_pa", 1)))
 	return {"previa": true, "region": reg, "calidad": float(cal[reg]), "sube": float(cal[reg]) - antes}
 
 
 func tras_cerrar() -> void:
 	## Después de avanzar el turno: cierra la inscripción al pasar la fecha del Servel (verifica la cuota) y, al completar las semanas, abre la campaña.
 	var e := m.estado
+	if e.etapa == "previa" or e.etapa == "campana":
+		m.mod.partido.semana()  # la militancia crece hasta la elección (§EB)
 	if e.etapa != "previa":
 		return
 	var st := _st()
@@ -186,7 +189,7 @@ func bono(region: String) -> float:
 	if l.is_empty():
 		return 0.0
 	var lleno := float(int(l["m"]) + int(l["h"])) / float(maxi(1, cupo_max(region)))
-	return float(cfg()["bono_lista_completa"]) * lleno + float(_st()["calidad"].get(region, 0.0))
+	return float(cfg()["bono_lista_completa"]) * lleno + float(_st()["calidad"].get(region, 0.0)) + m.mod.partido.bono(region)
 
 
 func listas_para_eleccion() -> Dictionary:
@@ -199,7 +202,67 @@ func listas_para_eleccion() -> Dictionary:
 		var l := lista(String(r))
 		var n := 0 if (l.is_empty() or bool(st["rechazada"])) else int(l["m"]) + int(l["h"])
 		out[String(r)] = {"cupos": n, "bono": bono(String(r)) if n > 0 else 0.0}
+		if not pacto().is_empty():
+			out[String(r)]["pacto"] = pacto().map(func(id: String) -> float: return aporte(id))
 	return out
+
+
+# ---------------------------------------------------------------- Pactos electorales (etapa 4, §EA)
+func _cfg_pacto() -> Dictionary:
+	return m.catalogo_leyes.get("pactos_electorales", {})
+
+
+func pacto() -> Array[String]:
+	## Ids de los partidos ficticios (data/coalicion.json) con que vas en lista común; vacío si no hay pacto.
+	var out: Array[String] = []
+	out.assign(_st().get("pacto", []))
+	return out
+
+
+func distancia(id: String) -> float:
+	## Distancia ideológica entre tu partido y el aliado (suma de diferencias en los dos ejes, 0 a 4).
+	var ide: Dictionary = m.coalicion.partidos[id]["ideologia"]
+	var p := m.estado.partido
+	return absf(float(p.get("eje_eco", 0.0)) - float(ide["eco"])) + absf(float(p.get("eje_inst", 0.0)) - float(ide["inst"]))
+
+
+func aporte(id: String) -> float:
+	## Puntos de voto que el aliado suma a la lista común en cada región (ilustrativo: proporcional a sus diputados).
+	return float(_cfg_pacto()["aporte_por_diputado"]) * float(m.coalicion.partidos[id]["escanos_camara"])
+
+
+func verificar_pacto(id: String, firmar: bool) -> Dictionary:
+	## {ok} o {ok: false, razon}: solo en la etapa previa hasta el cierre de inscripción, con partidos afines y un tope de aliados.
+	if not bool(_cfg_pacto().get("activo", false)) or m.estado.etapa != "previa" or _st().is_empty():
+		return {"ok": false, "razon": "fuera_de_previa"}
+	if not inscripcion_abierta():
+		return {"ok": false, "razon": "inscripcion_cerrada"}
+	if not m.coalicion.partidos.has(id) or id == String(m.estado.partido.get("partido_base", "")):
+		return {"ok": false, "razon": "partido_invalido"}
+	if not firmar:
+		return {"ok": true} if pacto().has(id) else {"ok": false, "razon": "partido_invalido"}
+	if pacto().has(id):
+		return {"ok": false, "razon": "ya_en_pacto"}
+	if pacto().size() >= int(_cfg_pacto()["max_aliados"]):
+		return {"ok": false, "razon": "pacto_lleno", "maximo": int(_cfg_pacto()["max_aliados"])}
+	if distancia(id) > float(_cfg_pacto()["distancia_max"]):
+		return {"ok": false, "razon": "pacto_lejano"}
+	return {"ok": true}
+
+
+func pactar(id: String, firmar: bool) -> Dictionary:
+	## Firma (o deja) una lista común con un partido ficticio. Sin costo en movimientos; se registra la entrada «pacto».
+	var v := verificar_pacto(id, firmar)
+	if not bool(v["ok"]):
+		return v
+	m.estado.registrar_entrada("pacto", {"accion": "firmar" if firmar else "salir", "id": id})
+	var lista: Array = _st()["pacto"]
+	if firmar:
+		lista.append(id)
+	else:
+		lista.erase(id)
+	m.estado.registrar_accion("pacto", {"id": id, "firmar": firmar})
+	return {"ok": true, "pacto": pacto()}
 
 
 func vista() -> Dictionary:
