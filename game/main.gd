@@ -124,6 +124,7 @@ func _ready() -> void:
 		_avisar_atras.call_deferred("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas.")
 	get_tree().node_added.connect(_al_agregar)  # todo botón del juego se hunde y rebota al tocarlo (Movimiento.presion)
 	mostrar_menu()
+	SesionApp.al_arrancar.call_deferred(self)  # el SO mató la app en segundo plano: se vuelve a la pantalla en que estaba
 
 
 func _al_agregar(n: Node) -> void:
@@ -438,9 +439,8 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		atras.call_deferred()  # fuera de la propagación de la notificación: durante ella Main no admite hijos nuevos (el aviso)
 		return
-	if (what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST) and motor != null:
-		guardar()  # al pasar a segundo plano (o salir) se deja también la instantánea al día
-		guardar_instantanea()
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		SesionApp.al_salir(self)  # partida, instantánea y pantalla en curso (SesionApp): al volver nada se pierde
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_RESUMED:  # en segundo plano no corre nada:
 		var fondo := what == NOTIFICATION_APPLICATION_PAUSED  # ni animaciones, ni _process, ni música (batería)
 		get_tree().paused = fondo
