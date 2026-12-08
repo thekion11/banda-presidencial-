@@ -56,6 +56,16 @@ func construir() -> void:
 		fila.add_child(b)
 	add_child(HojasGestion.fila(motor, avisar, cambio))  # Hacienda, Mundo y Partido: menús propios
 	add_child(fila)
+	if Desbloqueos.quedan_ocultas(motor):  # §DW: el dueño quiere sacar el tutorial progresivo con un botón
+		var todo := Tema.boton("Mostrar todo", Tema.PANEL, Tema.TEXTO, 12, 44)
+		todo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		todo.tooltip_text = "Apaga la entrada gradual: todas las pestañas a la vista. Se puede volver a activar en Opciones."
+		todo.pressed.connect(func() -> void:
+			Desbloqueos.apagar()
+			avisar.call("Listo: ya ves todas las pestañas. En Opciones puedes volver a la entrada gradual.")
+			cambio.call()
+			reconstruir())
+		add_child(todo)
 	_zona = Control.new()
 	_zona.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(_zona)
