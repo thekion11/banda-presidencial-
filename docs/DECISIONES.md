@@ -1037,6 +1037,9 @@ Cita literal del dueño: «1 a, 2 b 3 a, 4 a, 5 a». (§ED es el otro lote; aqu�
 - **5a. Retención D1/D7 local.** Va en el PR #213 (§EE.5).
 - **Entrada completa pese al congelamiento de §EJ (8-dic-2026).** El dueño autorizó que este lote (PR #222) entre completo, con las mecánicas 3a y 4a incluidas aunque §EJ congeló las mecánicas nuevas. Cita: «si fusiona». Se fusiona tras §EG, por eso el guardado pasa a la versión 17.
 
+## EE.5 Retención D1/D7 solo local (8-dic-2026)
+Dueño, cita literal del lote: «1 a, 2 b 3 a, 4 a, 5 a» (el resto va en §EE). **5a:** dentro del interruptor existente «Métricas de prueba» (§DY, apagado por defecto) el archivo local `user://metricas_prueba.json` suma `retencion`: primer día con métricas, días distintos jugados (hasta 60) y `d1` / `d7` (si se volvió a jugar 1 y 7 días después del primero; `null` mientras no llega ese día). Solo fechas, sin semilla ni datos personales; nada sale del teléfono. Va en el informe que copia «Copiar métricas» y se borra con «Borrar métricas» (`game/componentes/metricas.gd`, `tests/test_metricas.gd`).
+
 
 ## ED. Decisiones del dueño sobre U3, PR-01 y el independiente, y su arte propio (8-dic-2026)
 - **Cita del dueño (8-dic-2026):** «1 reducido, 2 en un cierre. 3 menos dependecia, 4 si, 5 predeterminada».
