@@ -17,8 +17,13 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes["campana_activa"]
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes["campana_activa"]
+	return _cfg_c
 
 
 func _st() -> Dictionary:
@@ -29,19 +34,12 @@ func _st() -> Dictionary:
 	return {"ciclo": m.estado.ciclo, "fondo": float(_cfg()["fondo_inicial"]), "spots": 0, "usos": {}}
 
 
-func _item(lista: Array, id: String) -> Dictionary:
-	for x in lista:
-		if String(x["id"]) == id:
-			return x
-	return {}
-
-
 func coherencia(apertura: String, mensaje: String, cierre: String) -> float:
 	## Multiplicador del mensaje según cuántas de las tres partes comparten tono (3, 2 o ninguna). 0 si alguna parte no existe.
 	var s: Dictionary = _cfg()["spot"]
 	var tonos: Array[String] = []
 	for par in [[s["aperturas"], apertura], [s["mensajes"], mensaje], [s["cierres"], cierre]]:
-		var it := _item(par[0], String(par[1]))
+		var it := Datos.por_id(par[0], String(par[1]))
 		if it.is_empty():
 			return 0.0
 		tonos.append(String(it["tono"]))
@@ -71,7 +69,7 @@ func verificar_terreno(accion: String, region: String) -> Dictionary:
 	## ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
 	if m.estado.etapa != "campana" or m.estado.eleccion_pendiente(int(m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
 		return {"ok": false, "razon": "camp_fuera_de_etapa"}
-	var a := _item(_cfg()["terreno"], accion)
+	var a := Datos.por_id(_cfg()["terreno"], accion)
 	if a.is_empty() or (bool(a["regional"]) and not m.estado.aprobacion_regional.has(region)):
 		return {"ok": false, "razon": "camp_opcion_invalida"}
 	var st := _st()
@@ -107,10 +105,10 @@ func grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionar
 	st["spots"] = int(st["spots"]) + 1
 	st["usos"]["spot"] = e.turno_actual
 	e.extra["campana"] = st
-	var ci := _item(s["cierres"], cierre)
+	var ci := Datos.por_id(s["cierres"], cierre)
 	_azar.seed = Huella.fnv32("%d:%d:camp:spot:%s%s%s" % [e.semilla, m.eventos.semana_abs(), apertura, mensaje, cierre])
 	var mal := _azar.randf() < float(ci.get("riesgo", 0.0))
-	var efectos := _aplicar(s["mal"] if mal else _item(s["mensajes"], mensaje)["efectos"], 1.0 if mal else float(v["coherencia"]), "")
+	var efectos := _aplicar(s["mal"] if mal else Datos.por_id(s["mensajes"], mensaje)["efectos"], 1.0 if mal else float(v["coherencia"]), "")
 	e.registrar_accion("spot_campana", {"apertura": apertura, "mensaje": mensaje, "cierre": cierre, "mal": mal})
 	return {"ok": true, "coherencia": float(v["coherencia"]), "salio_mal": mal, "efectos": efectos}
 
@@ -121,7 +119,7 @@ func terreno(accion: String, region: String) -> Dictionary:
 	if not bool(v["ok"]):
 		return v
 	var e := m.estado
-	var a := _item(_cfg()["terreno"], accion)
+	var a := Datos.por_id(_cfg()["terreno"], accion)
 	var st := _st()
 	e.registrar_entrada("camp", {"accion": accion, "a": region, "b": "", "c": ""})
 	st["fondo"] = float(st["fondo"]) - float(v["costo"])

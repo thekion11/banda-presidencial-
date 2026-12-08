@@ -30,7 +30,7 @@ Origen: **U** = idea u orden del usuario · **C** = propuesta o duda de Claude a
 | PR-02 | U | Jugar las cartas deslizándolas; botón del medio = avanzar; esquina inferior derecha vacía; delegar soltando sobre el ícono izquierdo; confirmar al terminar con movimientos sin usar; tocar dos veces como respaldo. | Hecho. Falta: sonido, vibración, animación sobre el mapa, soltar sobre una región | `01e8355`, `486ef83`; CLAUDE.md §4 y §5 |
 | PR-04 | U (25-nov) | El gabinete es el de la vida real: los 25 ministerios, con relleno automático. | Hecho | `486ef83`; `leyes.json` → `gabinete.tamano` |
 | PR-05 | U + C | Botón «Rellenar» (equilibrado o máxima eficacia) que nunca pisa lo escogido, explica el porqué y se puede deshacer. | Hecho. Falta: que «máxima eficacia» cueste capital | `72d2342` |
-| PR-05b | U + C | Ministros reales solo con sobrenombre documentado y neutral; si no, alias inventado; perfil real y público; revisión legal antes de publicar. | Criterio vigente; recreación de candidatos NO implementada (necesita investigación y revisión legal, U4) | PROPUESTAS.md |
+| PR-05b | U + C | Ministros reales solo con sobrenombre documentado y neutral; si no, alias inventado; perfil real y público; revisión legal antes de publicar. | **DESCARTADO** el 8-dic-2026 (§EF punto 2): candidatos siempre ficticios | PROPUESTAS.md |
 | PR-06c | U + C | Mapa del continente 2D (Sudamérica + potencias como íconos) y vecinos «vivos» con crisis y efecto sobre Chile. | Hecho en 2 etapas. Falta: cartas de política exterior, pines de proyectos internacionales, 2,5D | `a1ae463`, `039d88a` |
 | PR-07 | U + C | Eventos con opciones sin gastar movimientos, externos y sorpresa. | Hecho (4 eventos externos). Falta: cadenas, cuenta regresiva, ventanas de oportunidad | `f60e13d` |
 | PR-08 | U + C | Ministros con peticiones y decisiones. | Hecho (25 ministerios). Falta: retratos (U7) y eventos propios más variados | `f60e13d`, `11d6b8b` |
@@ -1028,6 +1028,15 @@ Pedido del dueño (8-dic-2026): «avanza con la siguiente etapa del congreso». 
 - **Guardado.** Versión 13 (la 12 la tomó la ADP, §DS): entrada `inscribir` (region, mujeres, hombres) y marca `previa` del partido; migración de las versiones ≤ 12 a campaña con candidaturas automáticas (`docs/FORMATO_GUARDADO.md`). `ValidarGuardado.VERSION_ETAPA_PREVIA` deja el número fácil de reajustar si otra rama vuelve a subir la versión.
 - **Fuera de esta etapa.** Pactos (etapa 4), directiva, militancia y financiamiento (etapa 5). Solo el primer periodo de la carrera tiene etapa previa (`solo_primer_ciclo`).
 
+## ED. Decisiones del dueño sobre U3, PR-01 y el independiente, y su arte propio (8-dic-2026)
+- **Cita del dueño (8-dic-2026):** «1 reducido, 2 en un cierre. 3 menos dependecia, 4 si, 5 predeterminada».
+- **1 «reducido» (U3, legado sin promesas):** quien gobierna sin promesas de campaña ya no tiene legado cero: recibe la fracción `data/leyes.json › legado › fraccion_sin_promesas` (0,5) del legado completo, en el puntaje y en los epílogos (`MotorMandato.fraccion_legado`). Sigue la pérdida de votos de «intrascendente» en la elección y su epílogo.
+- **2 «en un cierre» (U3, ley de 7 días):** un proyecto de la mano cuyo plazo es de a lo más `congreso › plazo_un_cierre_dias` (7; hoy solo el decreto supremo) se vota en el cierre de la misma semana en que se presenta (antes, en el segundo cierre). La agenda legislativa (§BM) no cambia: la discusión inmediata (6 días) ya se resolvía en un cierre.
+- **3 «menos dependencia» (beneficio definitivo del independiente):** el bono plano de aprobación del independiente (`afiliacion › opciones › independiente › aprobacion`) pasa de 1,0 a 0,0 y lo reemplaza `factor_dependencia` = 0,5: los aliados enojados le cuestan la mitad (cohesión negativa por el ánimo de la coalición, castigo por ruptura y castigo por cargos exigidos; `MotorCoalicion.dependencia`). Así el independiente gobierna con coaliciones más flojas sin pagar tanto, que es lo que lo distingue.
+- **4 «si» (PR-01, el partido que pide poder y castiga):** un partido que exige cargos cuenta las semanas de gobierno sin todos los ministerios que pide; pasadas `coalicion › exigencia › semanas_gracia` (4), cada semana resta `castigo_capital` (0,5) y `castigo_cohesion` (0,5) hasta que se los des o rompa. Lo hace tu propio partido si entraste a uno existente y, en la coalición, el Frente por la Tradición y el Orden (`exige_cargos: true` en `data/coalicion.json`, campo nuevo en su esquema). Cifras ilustrativas.
+- **5 «predeterminada»:** no requirió cambios en este lote.
+- **Arte propio (ganchos de §DX):** portada del menú `game/arte/pantallas/menu.jpg` (La Moneda de noche con cartas y banda); fondo de la familia de eventos «social» (protestas y paros) `game/arte/eventos/social.jpg`; pantalla de carga `game/arte/marca/splash.png` (mapa de Chile, 1080×1920, 256 colores); icono de la app en Android (`icono_192`, `icono_512`; adaptativo: banda sola como primer plano `icono_fg_432` sobre fondo océano `icono_bg_432`) y Windows (`icono.ico`, 16 a 256 px). Peso total añadido: menos de 0,5 MB; el APK sigue muy bajo 150 MB.
+- **Pruebas:** `test_afiliacion` deja de exigir que el independiente parta con más aprobación (ahora exige `factor_dependencia` < 1); casos nuevos en `test_coalicion` (exigencia y dependencia) y `test_finales` (legado reducido).
 ## EA. Pactos electorales con los partidos ficticios (etapa 4 de #190, 8-dic-2026)
 Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso todavia faltan 3 etapas». Autorización original (7-dic-2026, §DJ): «3 si pero primero hagamos un intento igual de ser asi entonces el juego deberia emprezar antes de las semanas de elecio es y se deberia de estructurar mucho mas lo de los partidos».
 
@@ -1038,6 +1047,20 @@ Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso to
 - **Fuera de esta etapa.** Partido estructurado (etapa 5) y reparto por distritos (etapa 6).
 
 
+## EF. Respuestas del dueño a las 12 preguntas del lote 3 (8-dic-2026)
+**Cita literal:** «1 a, 2 b, 3 a, 4 si, 5 b, 6 a, 7 a, 8 a, 9 b, 10 The Kion, 11 a, 12 a».
+- **1 (a) Segundo mandato en la misma partida:** si la reforma de reelección se aprobó y la aprobación final es alta, el juego ofrece seguir 208 semanas más con el mismo gabinete, partido y estado. Detalle abajo (PR de segundo mandato).
+- **2 (b) Candidatos:** **nunca** candidatos inspirados en personas reales; solo ficticios. PR-05b queda **descartado** (`docs/PROPUESTAS.md`, tabla de arriba). Sin cambio de código: `data/ministros.json` ya es ficticio.
+- **3 (a) Carta sobre el mapa:** sonido, vibración y animación al soltarla. Detalle abajo (PR de interfaz).
+- **4 (sí) Instituciones:** más fichas y nombramiento de sus jefes según la regla real. Detalle abajo (PR de datos).
+- **5 (b) `cartas_reales.json`:** se regenera con el generador actual. Detalle abajo (PR de datos).
+- **6 (a) 360×640:** la mano se achica para que el mapa ocupe más de un tercio. Detalle abajo (PR de interfaz).
+- **7 (a) Tamaño de interfaz:** opción manual en Ajustes (chica, normal, grande). Detalle abajo (PR de interfaz).
+- **8 (a) Tooltips en Windows:** también en indicadores y botones. Detalle abajo (PR de interfaz).
+- **9 (b) Nombres de países:** los oficiales largos de `data/mundo.json`, con respaldo visual si no caben a 390 px. Detalle abajo (PR de interfaz).
+- **10 (The Kion) Editor:** `export_presets.cfg` (`company_name` = «The Kion», `copyright` = «© 2026 The Kion. Obra de ficción satírica.») y `tools/windows/presidente.iss` (`AppPublisher` = «The Kion»). El nombre del juego no cambia.
+- **11 (a) Firma de código:** se compra después, si el juego gana el fondo. Solo documentación (`docs/WINDOWS.md`, `docs/PENDIENTES_USUARIO.md` E8).
+- **12 (a) Proteger `main`:** sí; no se puede desde el entorno de desarrollo, lo hace el dueño en Settings → Branches (`docs/PENDIENTES_USUARIO.md` U8).
 ## EH. Metro: mapa del dueño, fechas proyectadas y Línea A (8-dic-2026)
 Cita del dueño (8-dic-2026): «Mapa Metro de Santiago: Líneas 7, 8 y 9. Extensión de Líneas 2, 3, 4, 4A, 5, 6 y 7. Metrotren Alameda-Nos, Melipilla, Santiago-Batuco. falta buscar la futura linea a y buscare las fechas». Luego aportó una tabla de fechas proyectadas (L7 dic-2028; L9 tramo 1 2030, tramo 2 2032, tramo 3 2033; L8 tramo 1 2032 y tramo 2 2033; Línea A 2032) y el PDF «Mapa 7, zoom base 2050, PNIM 2050» (MOP, 2020). Autorización para cambiar `data/`: §CG («autorizo lo de tocar data»).
 
@@ -1072,3 +1095,53 @@ Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso to
 - **Candidaturas (etapa 3).** Los k candidatos de la región se reparten entre sus distritos por D'Hondt sobre el tope real de cada distrito (escaños + 1); en cada distrito la lista no gana más escaños que candidatos y el resto va a los rivales.
 - **Huellas regeneradas** (`tests/oro/huellas.json` y `ORO` de `tests/test_prueba_oro_completa.gd`): D'Hondt en distritos de 3 a 8 escaños da otra bancada que D'Hondt sobre la región entera, y esa bancada entra en las votaciones del Congreso de toda la carrera. Las pruebas de oro de 4 semanas y 30 días no cambian (no llegan a la elección).
 - **Con pactos (etapa 4, §EA) y partido estructurado (etapa 5, §EB).** Al fusionar main, la lista común del pacto se reparte también por distrito: en cada distrito suma los aportes de los aliados, gana escaños por D'Hondt y los reparte dentro del pacto (`_dentro_pacto`) con el tope de tus candidatos en el distrito. Este cambio solo toca el reparto dentro de `sim/eleccion_parlamentaria.gd`, una línea de `sim/motor_mandato.gd` y la pantalla del Congreso electo.
+
+## EK — Pulido de balance (8-dic-2026)
+
+Cita del dueño: «después de eso no nuevas mecánicas, solo pulir y optimizar». Solo se tocan cifras de cartas (`data/cartas.json`, `data/cartas_curadas.json`); ninguna mecánica, pantalla ni sistema nuevo, y `data/leyes.json` no cambia.
+
+**Medición antes** (`tests/montecarlo.gd -- 200`, `tests/informe_dificultad.gd -- 60`, `tests/informe_afiliacion.gd -- 40`, `tests/analisis_cartas_muertas.gd -- 20 normal humano`):
+- Elección: codicioso 94 %, azar 46 %, pasivo 0 %. Dificultad (humano): fácil 100 %, normal 88 %, difícil 32 %; azar difícil 3 %. Escalera sana, sin ajuste.
+- Afiliación (humano, difícil): propio 35 %, independiente 45 %, existente 50 % (n = 40, dentro del ruido; normal 88-93 % en las tres). Sin ajuste.
+- Crisis 0 % en todas las políticas activas (ya anotado en §DQ como decisión pendiente del dueño; no se corrige con cifras de cartas).
+- Cartas muertas: 28 cartas diseñadas o curadas vistas ≥ 12 veces y nunca jugadas; la categoría «estado» se juega el 9 % de las veces que aparece. La causa común es un costo inmediato de caja o capital muy alto frente a un beneficio solo diferido.
+
+**Cambios** (solo el efecto inmediato; riesgo y diferido intactos, la identidad de cada carta se conserva):
+
+| Carta | Cambio |
+|---|---|
+| `plan_desaladoras` | fiscal −5 → −4, riesgo_ejecucion 2 → 1 |
+| `plan_carretera_hidrica` | fiscal −5 → −4 |
+| `plan_megapuertos` | fiscal −4 → −3 |
+| `plan_empresa_ia` | fiscal −3 → −2 |
+| `plan_refinacion_cobre`, `plan_hidrogeno_enap`, `plan_construccion_prefab` | fiscal −4 → −3 |
+| `estado_empresa_litio` | fiscal −6 → −5, capital −3 → −2 |
+| `estado_empresa_conectividad` | fiscal −5 → −4 |
+| `estado_expro_activos` | fiscal −7 → −6 |
+| `cur_energia_baterias_almacenamiento` | fiscal −2,0 → −1,5 |
+| `cur_economia_hidrogeno_verde` | fiscal −2,5 → −2,0 |
+| `ext_mesa_bolivia` | capital −2 → −1,5 |
+| `pol_ley_interpretativa` | capital −3 → −2 |
+
+**Medición después:** cartas muertas 28 → 25 (vuelven a jugarse, entre otras, `cur_economia_hidrogeno_verde`, `cur_energia_baterias_almacenamiento` y `plan_refinacion_cobre`); curadas jugadas 69 % → 71 %. Las cartas «estado» siguen poco jugadas (9 %): el bot no valora el efecto diferido, así que bajar más su costo las volvería dominantes para un humano; se deja así. `test_balance` sin cambio de veredicto. Huellas de `tests/test_determinismo.gd` regeneradas (`--regenerar`) porque cambian los datos de cartas.
+## EJ. Congelamiento definitivo de mecánicas y último informe del dueño (8-dic-2026)
+Cita del dueño (8-dic-2026): «te envio el ultimo informe y despues de eso no nuevas mecanicas, solo pulir y optimizar».
+
+- **Decisión.** Desde el 8-dic-2026 no entran mecánicas, pantallas ni sistemas nuevos. Solo se pule, optimiza y balancea, y se suman datos que usan sistemas que ya existen. Registrado en `CLAUDE.md` §2.
+- **Informe «Políticas de Estado de Chile 2026» (dic-2026), solo como datos.** Todo con la fuente nueva `fuentes.json#informe_dueno_politicas_2026` («informe aportado por el dueño, 8-dic-2026, sin verificar»; `verificado_contra_texto: false`) y cifras ilustrativas rotuladas. Sin nombres de personas: ni presidentes ni ministros aparecen; las empresas se describen («la cuprífera estatal», «una petrolera»).
+  - **6 cartas curadas** (`data/cartas_curadas.json`, `inf26_*`): megarreforma de reconstrucción: rebaja corporativa con recortes de gasto (hacienda, ley simple; caja −2 al inicio y +2,5 a 52 semanas), ley marco de desalinización (ley simple, Senado), límite a la gratuidad y convenios del CAE (ley simple), ingreso clandestino como delito (ley simple), alerta oncológica (plan sin ley) y pavimentación de la Carretera Austral (obra, aprobación regional). Efectos en la escala de sus pares (`cur_hacienda_reforma_primera_categoria`, `cur_medioambiente_plantas_desaladoras`, `cur_obras_ruta_costera_austral`, `sal_listas_espera`, `seg_frontera`).
+  - **5 eventos de gobierno** (`data/eventos.json`, `evt_inf26_*`, familia economía): ajuste fiscal por partida (programado, día 35 ≈ abril 2026), inicio del aporte del empleador a las pensiones (día 143 ≈ 1-ago-2026), desempleo en su nivel más alto en años (día 262 ≈ fines de nov-2026), caída de la producción de la cuprífera estatal y retiro de un megaproyecto de hidrógeno verde (aleatorios, peso 0,03 como sus pares).
+  - **Choques económicos** (`leyes.json › economia › eventos`): desempleo +0,6 y crecimiento −0,2 con el dato de desempleo; crecimiento −0,3 con la caída del cobre estatal; inversión −2 y crecimiento −0,1 con el hidrógeno; crecimiento −0,1 con el ajuste; desempleo +0,1 con la cotización.
+- **Duplicados que no se agregaron.** Ley de IA (ya está `real_ley_16821_19`, boletín 16821-19), permisología y plataforma única (`cur_economia_ventanilla_unica`, `cur_economia_permisos_sectoriales` y el evento real de la Ley 21.770), plan penitenciario (`seg_carceles`, `cur_seguridad_modernizar_carceles`), cotización del empleador como carta (`cur_social_pensiones_aporte`), Ley 21.850 y Ley 21.855 (ya son eventos reales programados), litio, regla fiscal y descarbonización (ya tienen cartas).
+- **Calibración (tarea 1): valores iniciales sin cambio.** La partida empieza en 2025 y los iniciales (desempleo 8,4, IPC 3,8, tasa 4,75, crecimiento 2,2) son verosímiles para ese año. Subirlos a las cifras de dic-2026 (desempleo 10,0; PIB ≈ 0) haría que el gobierno empezara con un castigo semanal de aprobación que no corresponde a 2025 y movería todo el balance. El contexto 2026 entra por los choques de los eventos de arriba, que llevan el desempleo hacia ≈ 9–10 y el crecimiento hacia abajo en el primer año. La deuda bruta (44,7 % del PIB) no tiene indicador propio en el juego y no se agregó (sería una mecánica nueva). La inflación de 4,8 % tampoco se forzó: no hay evento del informe que la explique.
+- **Verificación.** No se verificó ninguna cifra nueva contra fuente oficial: bcn.cl y gob.cl rechazaron la conexión desde el entorno y las páginas de INE y Banco Central cargan las cifras con código. La publicación de las Leyes 21.735, 21.770, 21.850 y 21.855 ya estaba verificada en `data/eventos_reales.json` (Senado, corte 23-nov-2026); el resto (Ley 21.813, 21.719 postergada, votaciones 26–24 y 24–20, cifras macro, Codelco, H2V, PIVU, listas de espera) queda como «informe aportado por el dueño, sin verificar».
+
+
+## EM. Pulido de textos (8-dic-2026)
+Cita del dueño: «solo pulir y optimizar». Correcciones de texto sin cambiar números, ids ni mecánicas (§CG; `validate_data.py` y `test_determinismo` en verde, huella sin cambios):
+- `data/sectra_planes.json`: palabras repetidas («de de», «nueva nueva», «para para el»), tildes («eliminación», «extensión», «kilómetros»), espacios antes de signos y doble espacio; unidad del perfil tipo «17,5 km» corregida a «17,5 m» (2 fichas).
+- `data/cartas_reales.json`: «propuesta convencion 2022» -> «propuesta Convención 2022».
+- `data/cartas_curadas.json` y `data/curadas/grupo_C.json`: «vertirse» -> «verterse».
+- `data/eventos.json`: «Ministerio: Mineria» -> «Ministerio: Minería»; «Dejar que la mediación técnica trabaje».
+- `data/leyes.json`: «(4/7 de los en ejercicio)» -> «(4/7 de los miembros en ejercicio)».
+- Huella de oro regenerada (`ORO` de `tests/test_prueba_oro_completa.gd`): los textos corregidos entran en la huella de la partida integral; `test_determinismo` no cambia.
