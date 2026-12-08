@@ -27,8 +27,13 @@ func _init(p_motor: MotorTurno) -> void:
 	prop = EmpresasPropiedad.new(p_motor)
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes.get("empresas_estado", {})
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes.get("empresas_estado", {})
+	return _cfg_c
 
 
 func empresas() -> Array:

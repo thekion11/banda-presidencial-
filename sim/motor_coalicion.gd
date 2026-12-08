@@ -21,8 +21,13 @@ func cargar(lista: Array) -> void:
 		partidos[String(p["id"])] = p
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes["coalicion"]
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes["coalicion"]
+	return _cfg_c
 
 
 func afinidad(id: String) -> float:

@@ -1813,11 +1813,11 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -6
+        "delta": -5
       },
       {
         "ind": "capital",
-        "delta": -3
+        "delta": -2
       },
       {
         "ind": "riesgo_ejecucion",
@@ -1895,7 +1895,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -5
+        "delta": -4
       },
       {
         "ind": "capital",
@@ -2157,7 +2157,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -7
+        "delta": -6
       },
       {
         "ind": "aprobacion",
@@ -2204,7 +2204,7 @@
       },
       {
         "ind": "capital",
-        "delta": -3
+        "delta": -2
       },
       {
         "ind": "riesgo_ejecucion",
@@ -3583,7 +3583,7 @@
     "efectos": [
       {
         "ind": "capital",
-        "delta": -2
+        "delta": -1.5
       },
       {
         "ind": "cohesion",

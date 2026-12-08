@@ -1449,7 +1449,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -2.5
+        "delta": -2.0
       },
       {
         "ind": "aprobacion",
@@ -5638,7 +5638,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -2.0
+        "delta": -1.5
       },
       {
         "ind": "riesgo_ejecucion",
@@ -7683,7 +7683,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -4
+        "delta": -3
       },
       {
         "ind": "riesgo_ejecucion",
@@ -7803,7 +7803,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -4
+        "delta": -3
       },
       {
         "ind": "riesgo_ejecucion",
@@ -7863,7 +7863,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -3
+        "delta": -2
       },
       {
         "ind": "cohesion",
@@ -7921,7 +7921,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -4
+        "delta": -3
       },
       {
         "ind": "viviendas_anio",
@@ -8039,11 +8039,11 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -5
+        "delta": -4
       },
       {
         "ind": "riesgo_ejecucion",
-        "delta": 2
+        "delta": 1
       }
     ],
     "requisitos": {
@@ -8093,7 +8093,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -5
+        "delta": -4
       },
       {
         "ind": "riesgo_ejecucion",
@@ -8267,7 +8267,7 @@
     "efectos": [
       {
         "ind": "fiscal",
-        "delta": -4
+        "delta": -3
       },
       {
         "ind": "riesgo_ejecucion",
