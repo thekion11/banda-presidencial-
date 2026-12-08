@@ -2,7 +2,7 @@ class_name Particulas
 extends Control
 ## Partículas de ambiente (dirección visual v4): «motas» doradas y crema que suben lento en el fondo del menú,
 ## y «confeti» oro, rojo y crema al ganar la elección. Solo presentación: su azar no toca la semilla de la partida.
-## §DS-7 (8-dic-2026, dueño: «ambos pero difrentes estilos»): el confeti tiene estilos. «eleccion» (papelitos que caen), «metas»
+## §DT-7 (8-dic-2026, dueño: «ambos pero difrentes estilos»): el confeti tiene estilos. «eleccion» (papelitos que caen), «metas»
 ## (chispas doradas que saltan desde abajo, al cumplir una meta de «Buscar metas») y «legado» (serpentinas largas que bajan lento,
 ## al cumplir una meta de legado de la campaña).
 ## Con Ajustes › Animaciones apagado o en modo headless no se dibuja ni procesa nada.

@@ -305,7 +305,7 @@ func mostrar_dia(repetir_eventos: bool = true) -> void:
 	d.datos = datos
 	d.geo = geo
 	d.reabrir = not repetir_eventos  # rearmado por cambio de formato: no vuelve a pasar los eventos de la semana ya vistos
-	d.accion_hecha.connect(func() -> void: guardar(); Particulas.revisar_legado(get_tree(), motor.estado))  # §DS-7: serpentinas al cumplir una meta de legado
+	d.accion_hecha.connect(func() -> void: guardar(); Particulas.revisar_legado(get_tree(), motor.estado))  # §DT-7: serpentinas al cumplir una meta de legado
 	d.terminado.connect(mostrar_fin)
 	d.transicion.connect(func() -> void:
 		guardar()

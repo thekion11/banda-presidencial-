@@ -43,7 +43,7 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		v.add_child(_boton("Buscar meta", Tema.ROJO, func() -> void:
 			var r := motor.buscar_meta(id)
 			if bool(r.get("ok", false)) and col.is_inside_tree():  # mejora #48: chispas doradas al cumplir una meta (se apagan con «Reducir movimiento»)
-				Particulas.lanzar(col.get_tree(), "metas", 28, 1.4)  # §DS-7: chispas, distinto de las serpentinas del legado
+				Particulas.lanzar(col.get_tree(), "metas", 28, 1.4)  # §DT-7: chispas, distinto de las serpentinas del legado
 			ejecutar.call(r, "Meta cumplida: %s." % meta["nombre"])))
 		col.add_child(FilasUI.tarjeta(v))
 	# Sectores

@@ -1,5 +1,5 @@
 extends SceneTree
-## §DS-7 (8-dic-2026, dueño: «ambos pero difrentes estilos»): confeti al cumplir una meta de «Buscar metas» (chispas) y al cumplir una
+## §DT-7 (8-dic-2026, dueño: «ambos pero difrentes estilos»): confeti al cumplir una meta de «Buscar metas» (chispas) y al cumplir una
 ## meta de legado de la campaña (serpentinas), con estilos distintos del confeti de la elección. Solo presentación: no toca la huella.
 
 var _fallos := 0
