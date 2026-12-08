@@ -59,7 +59,7 @@ func afinidad(id: String) -> float:
 	return clampf(1.0 - dist / float(_cfg()["distancia_max"]), 0.0, 1.0)
 
 
-func _factor(id: String, ef: Dictionary, positivo: bool) -> float:
+func _factor(id: String, _ef: Dictionary, positivo: bool) -> float:
 	## El efecto negativo se atenúa con la afinidad ideológica.
 	return 1.0 if positivo else 1.0 - float(_cfg()["mitigacion_afin"]) * afinidad(id)
 

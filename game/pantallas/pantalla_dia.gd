@@ -439,7 +439,10 @@ func _abrir_hito(obra: Dictionary) -> void:
 
 
 func _abrir_urbano() -> void:
-	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), func() -> void: _refrescar(); if _panel_actual != "mapa": _abrir_panel(_panel_actual), _abrir_hito))  # al volver: cabecera, mano y la pestaña de antes (#14)
+	_capa.add_child(PantallaUrbano.crear(motor, UrbanoBase.datos(), func() -> void:  # al volver: cabecera, mano y la pestaña de antes (#14)
+		_refrescar()
+		if _panel_actual != "mapa": _abrir_panel(_panel_actual)
+	, _abrir_hito))
 
 
 func _abrir_baul() -> void:
