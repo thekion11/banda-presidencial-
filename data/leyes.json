@@ -200,7 +200,7 @@
     },
     {
       "id": "ley_interpretativa",
-      "nombre": "Ley interpretativa de la Constitución (4/7 de los en ejercicio)",
+      "nombre": "Ley interpretativa de la Constitución (4/7 de los miembros en ejercicio)",
       "articulo_constitucional": "Art. 66 CPR (4/7 de los en ejercicio, según la cita de normas.json)",
       "requiere_votacion": true,
       "dias_tramitacion_base": 63,

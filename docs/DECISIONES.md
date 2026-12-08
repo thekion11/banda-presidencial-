@@ -1136,3 +1136,12 @@ Cita del dueño (8-dic-2026): «te envio el ultimo informe y despues de eso no n
 - **Calibración (tarea 1): valores iniciales sin cambio.** La partida empieza en 2025 y los iniciales (desempleo 8,4, IPC 3,8, tasa 4,75, crecimiento 2,2) son verosímiles para ese año. Subirlos a las cifras de dic-2026 (desempleo 10,0; PIB ≈ 0) haría que el gobierno empezara con un castigo semanal de aprobación que no corresponde a 2025 y movería todo el balance. El contexto 2026 entra por los choques de los eventos de arriba, que llevan el desempleo hacia ≈ 9–10 y el crecimiento hacia abajo en el primer año. La deuda bruta (44,7 % del PIB) no tiene indicador propio en el juego y no se agregó (sería una mecánica nueva). La inflación de 4,8 % tampoco se forzó: no hay evento del informe que la explique.
 - **Verificación.** No se verificó ninguna cifra nueva contra fuente oficial: bcn.cl y gob.cl rechazaron la conexión desde el entorno y las páginas de INE y Banco Central cargan las cifras con código. La publicación de las Leyes 21.735, 21.770, 21.850 y 21.855 ya estaba verificada en `data/eventos_reales.json` (Senado, corte 23-nov-2026); el resto (Ley 21.813, 21.719 postergada, votaciones 26–24 y 24–20, cifras macro, Codelco, H2V, PIVU, listas de espera) queda como «informe aportado por el dueño, sin verificar».
 
+
+## EM. Pulido de textos (8-dic-2026)
+Cita del dueño: «solo pulir y optimizar». Correcciones de texto sin cambiar números, ids ni mecánicas (§CG; `validate_data.py` y `test_determinismo` en verde, huella sin cambios):
+- `data/sectra_planes.json`: palabras repetidas («de de», «nueva nueva», «para para el»), tildes («eliminación», «extensión», «kilómetros»), espacios antes de signos y doble espacio; unidad del perfil tipo «17,5 km» corregida a «17,5 m» (2 fichas).
+- `data/cartas_reales.json`: «propuesta convencion 2022» -> «propuesta Convención 2022».
+- `data/cartas_curadas.json` y `data/curadas/grupo_C.json`: «vertirse» -> «verterse».
+- `data/eventos.json`: «Ministerio: Mineria» -> «Ministerio: Minería»; «Dejar que la mediación técnica trabaje».
+- `data/leyes.json`: «(4/7 de los en ejercicio)» -> «(4/7 de los miembros en ejercicio)».
+- Huella de oro regenerada (`ORO` de `tests/test_prueba_oro_completa.gd`): los textos corregidos entran en la huella de la partida integral; `test_determinismo` no cambia.
