@@ -44,6 +44,9 @@ func pendientes() -> Array[Dictionary]:
 		if faltan >= int(cfg["dias_restantes_aviso"]) and String(p["urgencia"]) == String(cfg["urgencia_base"]):
 			res.append({"tipo": "ley", "carta_id": String(p["carta_id"]), "peso": float(faltan) / float(e.dias_por_turno), "texto": "%s sigue en %s por %d días más. Si lo necesitas antes, súbele la urgencia en la pestaña «Congreso»." % [_titulo(String(p["carta_id"])), String(p["etapa"]).replace("_", " "), faltan]})
 	res.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x["peso"]) > float(y["peso"]))
+	var cupos := m.mod.adp.cupos_restantes()  # después de las obras y leyes atrasadas
+	if cupos > 0:
+		res.append({"tipo": "adp", "peso": float(cupos), "texto": "Te quedan %d nombramientos directos de jefes de servicio y %d semanas para usarlos. Hazlo en «Gabinete» › «Nombramientos»." % [cupos, m.mod.adp.semanas_restantes()]})
 	return res
 
 

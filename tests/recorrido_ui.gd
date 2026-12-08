@@ -137,6 +137,15 @@ static func recorrer(arbol: SceneTree, visitar: Callable, alto: int = 844) -> vo
 	dia._capa.add_child(el)
 	await paso.call("elección")
 	el.queue_free()
+	var habia_congreso: bool = main.motor.estado.extra.has("congreso")  # §DR: pantalla de la elección parlamentaria
+	if not habia_congreso:
+		main.motor.estado.extra["congreso"] = PruebaCongreso.simulado(main.motor)
+	var ce: Control = PantallaCongresoElecto.crear(main.motor, func() -> void: pass)
+	dia._capa.add_child(ce)
+	await paso.call("elección parlamentaria")
+	ce.queue_free()
+	if not habia_congreso:
+		main.motor.estado.extra.erase("congreso")
 	var ni: Control = PantallaIntermedias.crear(main.motor, d["regiones"], IntermediasUI.simular(main.motor, 1), func() -> void: pass, dia.geo)
 	dia._capa.add_child(ni)
 	await paso.call("elecciones de mitad de mandato")

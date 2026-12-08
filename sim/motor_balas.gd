@@ -145,26 +145,26 @@ func _verificar(def: Dictionary, objetivo: int, reducida: bool) -> Dictionary:
 	var e := m.estado
 	var c := _cfg()
 	if e.etapa != "gobierno":
-		return {"ok": false, "razon": "solo_en_gobierno", "mensaje": "Las balas de plata son recursos del gobierno.", "alternativa": "Gana la elección para tener acceso a la reserva."}
+		return {"ok": false, "razon": "solo_en_gobierno", "mensaje": "Las facultades presidenciales son del gobierno.", "alternativa": "Gana la elección para tener acceso a la reserva."}
 	if _usadas_del_ciclo().has(String(def["id"])):
-		return {"ok": false, "razon": "ya_usada", "mensaje": "Esa bala ya se usó en este mandato.", "alternativa": "Elige otra de la reserva."}
+		return {"ok": false, "razon": "ya_usada", "mensaje": "Esa facultad ya se usó en este mandato.", "alternativa": "Elige otra de la reserva."}
 	if usos_restantes() <= 0:
-		var extra: String = "En el año %d se habilita el resto de la reserva." % int(c["anio_uso_extra"]) if usos_habilitados() < int(c["usos_max"]) else "Se usaron todas las balas del mandato."
-		return {"ok": false, "razon": "sin_usos", "mensaje": "No te quedan balas de plata disponibles por ahora.", "alternativa": extra}
+		var extra: String = "En el año %d se habilita el resto de la reserva." % int(c["anio_uso_extra"]) if usos_habilitados() < int(c["usos_max"]) else "Se usaron todas las facultades del mandato."
+		return {"ok": false, "razon": "sin_usos", "mensaje": "No te quedan facultades disponibles por ahora.", "alternativa": extra}
 	var espera := semanas_de_espera()
 	if espera > 0:
-		return {"ok": false, "razon": "enfriamiento", "mensaje": "Usaste una bala hace poco: el país necesita respirar.", "alternativa": "Podrás usar otra en %d semana(s)." % espera, "semanas": espera}
+		return {"ok": false, "razon": "enfriamiento", "mensaje": "Usaste una facultad hace poco: el país necesita respirar.", "alternativa": "Podrás usar otra en %d semana(s)." % espera, "semanas": espera}
 	for cond in def["requiere"]:
 		if not _cumple(cond, def):
 			if String(cond["tipo"]) == "proyecto_en_tramite" and _proyectos().any(func(o: Dictionary) -> bool: return not (def.get("tipos_vedados", []) as Array).has(String(o["p"]["tipo_ley"]))):  # hay proyectos de materia permitida, pero ninguno admite esta bala (ya van con inmediata o se votan esta semana)
-				return {"ok": false, "razon": "condicion", "condicion": "proyecto_en_tramite", "mensaje": "Tus proyectos en trámite ya van con discusión inmediata, se votan esta semana o no admiten esta bala.", "alternativa": "Presenta otro proyecto por la agenda legislativa o espera a que se resuelvan estos."}
+				return {"ok": false, "razon": "condicion", "condicion": "proyecto_en_tramite", "mensaje": "Tus proyectos en trámite ya van con discusión inmediata, se votan esta semana o no admiten esta facultad.", "alternativa": "Presenta otro proyecto por la agenda legislativa o espera a que se resuelvan estos."}
 			var msg := String(cond["falla"])
 			if String(cond["tipo"]) == "ministros_firman":
 				msg += " (%s)" % ", ".join(_ministros_sin_firma(float(cond["relacion_min"])))
 			return {"ok": false, "razon": "condicion", "condicion": String(cond["tipo"]), "mensaje": msg, "alternativa": String(cond["alternativa"])}
 	var objs := objetivos(def)
 	if objetivo >= 0 and not objs.any(func(o: Dictionary) -> bool: return int(o["idx"]) == objetivo):
-		return {"ok": false, "razon": "objetivo_invalido", "mensaje": "Ese proyecto no sirve para esta bala.", "alternativa": "Elige uno de los proyectos válidos o deja que se escoja solo."}
+		return {"ok": false, "razon": "objetivo_invalido", "mensaje": "Ese proyecto no sirve para esta facultad.", "alternativa": "Elige uno de los proyectos válidos o deja que se escoja solo."}
 	var costo := float(def["costo_capital"])
 	var capital := e.ind("capital")
 	if capital < costo:
@@ -201,7 +201,7 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 	var e := m.estado
 	var def := definicion(id)
 	if def.is_empty():
-		return {"ok": false, "razon": "bala_desconocida", "mensaje": "Esa bala no existe.", "alternativa": "Elige una de la reserva."}
+		return {"ok": false, "razon": "bala_desconocida", "mensaje": "Esa facultad no existe.", "alternativa": "Elige una de la reserva."}
 	var v := _verificar(def, objetivo, reducida)
 	if not bool(v["ok"]):
 		return v
@@ -219,7 +219,7 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 			elegido = int(mejor["idx"])
 	var prob := riesgo_estimado(def)
 	var mal := m.rng.randf() < prob
-	m.fx.sumar_ind("capital", -float(v["costo"]), "bala de plata: " + String(def["titulo"]))
+	m.fx.sumar_ind("capital", -float(v["costo"]), "facultad: " + String(def["titulo"]))
 	var resultado := {"ok": true, "id": id, "titulo": String(def["titulo"]), "salio_mal": mal, "riesgo": prob, "escala": escala, "costo_capital": float(v["costo"]), "objetivo": elegido}
 	var anula: bool = mal and bool(def["riesgo"]["anula_efectos"])
 	match String(def["accion"]):

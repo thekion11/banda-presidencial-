@@ -291,8 +291,8 @@ static func _region_objetivo(motor: MotorTurno) -> String:
 	return mejor
 
 
-static func partida_completa(datos: Dictionary, semilla: int, politica: String, dificultad: String = "") -> MotorTurno:
-	## politica = "campaña" o "campaña>gobierno" (p. ej. "codicioso>pasivo").
+static func partida_completa(datos: Dictionary, semilla: int, politica: String, dificultad: String = "", afiliacion: String = "") -> MotorTurno:
+	## politica = "campaña" o "campaña>gobierno" (p. ej. "codicioso>pasivo"). afiliacion vacía = partido de siempre (sin PR-01).
 	var partes := politica.split(">")
 	var pol_camp := partes[0]
 	var pol_gob := partes[partes.size() - 1]
@@ -302,6 +302,9 @@ static func partida_completa(datos: Dictionary, semilla: int, politica: String, 
 	for p in datos["ideologia"]["preguntas"]:
 		respuestas.append(p["opciones"][rng.randi_range(0, 2)])
 	var partido := GeneradorPartido.construir_partido("Partido Prueba", "PRU", "metropolitana", respuestas, datos["ideologia"])
+	if afiliacion != "":
+		var base: Dictionary = datos["coalicion"][semilla % (datos["coalicion"] as Array).size()] if afiliacion == "existente" else {}
+		partido = GeneradorPartido.construir_partido_afiliado(afiliacion, base, "Partido Prueba", "PRU", "metropolitana", respuestas, datos["ideologia"], datos["leyes"]["afiliacion"])
 	if dificultad != "":
 		partido["dificultad"] = dificultad
 	var motor := Partida.crear(datos, semilla, partido)

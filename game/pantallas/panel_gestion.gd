@@ -4,7 +4,7 @@ extends VBoxContainer
 ## Arriba, la fila de HojasGestion abre Hacienda (antes la pestaña «Fondos»), Mundo y Partido en menús propios.
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
-const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"]]
+const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"]]
 static var pestana: String = "gabinete"
 
 var motor: MotorTurno
@@ -24,21 +24,23 @@ static func crear(p_motor: MotorTurno, p_avisar: Callable, p_cambio: Callable) -
 
 
 func construir() -> void:
-	var fila := GridContainer.new()  # seis pestañas no caben en una fila de 358 px: dos filas de tres
+	var fila := GridContainer.new()  # siete pestañas no caben en una fila de 358 px: filas de tres
 	fila.add_theme_constant_override("h_separation", 4)
 	fila.add_theme_constant_override("v_separation", 4)
 	var tabs: Array = TABS
 	if motor.estado.etapa == "oposicion":  # sin gabinete ni movimientos internos: solo alianzas
 		tabs = [["coalicion", "Coalición"]]
 		pestana = "coalicion"
-	elif motor.estado.etapa != "gobierno":  # la investigación solo existe gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "ciencia")
-		if pestana == "ciencia":
+	elif motor.estado.etapa != "gobierno":  # la investigación y los nombramientos solo existen gobernando
+		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "ciencia" and t[0] != "nombramientos")
+		if pestana == "ciencia" or pestana == "nombramientos":
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("tecnologias"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
 		if pestana == "ciencia":
 			pestana = "gabinete"
+	if not motor.catalogo_leyes.has("adp"):
+		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "nombramientos")
 	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
 		pestana = String(tabs[0][0])
 	fila.columns = mini(tabs.size(), 3)
@@ -78,6 +80,8 @@ func _pintar() -> void:
 			c = PanelCoalicion.crear(motor, avisar, _accion)
 		"internos":
 			c = PanelInternos.crear(motor, avisar, _accion)
+		"nombramientos":
+			c = PanelNombramientos.crear(motor, avisar, _accion)
 		"ciencia":
 			c = FilasUI.scroll(SeccionCiencia.crear(motor, avisar, _accion))
 		_:
