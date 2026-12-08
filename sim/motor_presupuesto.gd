@@ -170,7 +170,7 @@ func _nivel_barato() -> String:
 	return mejor
 
 
-func _nivel_viable(slot: String) -> String:
+func _nivel_viable(_slot: String) -> String:
 	## El nivel más alto que sí cabría hoy (fiscal, tope anual y capital); '' si ninguno.
 	var c := _cfg()
 	var mejor := ""

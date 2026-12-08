@@ -1,0 +1,52 @@
+class_name Pendientes
+extends RefCounted
+## Lo que el jugador aún puede hacer esta semana y que se perdería o quedaría esperando al terminarla (dueño, 8-dic-2026:
+## «deberian existir notificaciones en las zonas de hacer cosas para que el jugador no deje cosas sin hacer y si falta algo
+## le pidan confirmacion para terminar el turno»). Solo lee el motor. Los movimientos normales no cuentan: se ahorran (BL).
+
+
+static func lista(motor: MotorTurno) -> Array[Dictionary]:
+	## [{pestana, texto}] en orden de importancia; vacía si no queda nada que valga la pena revisar.
+	var est := motor.estado
+	var out: Array[Dictionary] = []
+	if est.etapa == "gobierno":
+		if est.internos_actual > 0:
+			out.append({"pestana": "gabinete", "texto": "%d %s de la coalición sin usar (se pierden)" % [est.internos_actual, "movimiento interno" if est.internos_actual == 1 else "movimientos internos"]})
+		if not est.propuestas_abiertas.is_empty():
+			out.append({"pestana": "comite", "texto": "%d %s del Comité por aprobar" % [est.propuestas_abiertas.size(), "propuesta" if est.propuestas_abiertas.size() == 1 else "propuestas"]})
+		if investigacion_libre(motor):
+			out.append({"pestana": "gabinete", "texto": "un cupo de investigación libre en Ciencia"})
+	if motor.redes.restantes() > 0:
+		out.append({"pestana": "nacion", "texto": "la interacción de la semana en redes sociales"})
+	return out
+
+
+static func investigacion_libre(motor: MotorTurno) -> bool:
+	## ¿Hay un cupo de investigación sin usar y alguna tecnología que se pueda empezar?
+	var mt = motor.mod.tecnologias if motor.mod != null else null
+	if mt == null or not bool(motor.catalogo_leyes.get("tecnologias", {}).get("activo", true)) or mt.activos().size() >= mt.cupos():
+		return false
+	for t: Dictionary in motor.catalogo_leyes.get("tecnologias", {}).get("catalogo", []):
+		if mt.estado_de(String(t["id"])) == "disponible":
+			return true
+	return false
+
+
+static func por_pestana(motor: MotorTurno, pestana: String) -> int:
+	## Cuántos pendientes caen en esa pestaña de la barra (para el número sobre el botón).
+	var n := 0
+	for p in lista(motor):
+		if String(p["pestana"]) == pestana:
+			n += 1
+	return n
+
+
+static func resumen(motor: MotorTurno) -> String:
+	## Frase de confirmación al terminar la semana; '' si no queda nada.
+	var l := lista(motor)
+	if l.is_empty():
+		return ""
+	var partes: Array[String] = []
+	for p in l.slice(0, 3):
+		partes.append(String(p["texto"]))
+	return "Te queda: %s%s. Pulsa de nuevo para terminar la semana igual." % [", ".join(partes), " y más" if l.size() > 3 else ""]

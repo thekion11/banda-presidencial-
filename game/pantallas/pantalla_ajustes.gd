@@ -52,7 +52,7 @@ func _ready() -> void:
 		dos.add_child(der)
 	else:
 		sc.add_child(filas)
-	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Reducir movimiento", "reducir"], ["Avisos más largos", "avisos_largos"], ["Ahorro de batería", "ahorro"], ["Letra para dislexia", "dislexia"], ["Colores para daltonismo", "daltonico"]]:
+	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Animaciones rápidas", "rapidas"], ["Reducir movimiento", "reducir"], ["Avisos más largos", "avisos_largos"], ["Ahorro de batería", "ahorro"], ["Letra para dislexia", "dislexia"], ["Colores para daltonismo", "daltonico"]]:
 		var cb := CheckButton.new()
 		cb.text = fila[0]
 		cb.custom_minimum_size = Vector2(0, 52)

@@ -1,12 +1,13 @@
 class_name DistintivosNav
 extends RefCounted
-## Números sobre los botones «Comité» y «Congreso» de la barra de navegación (pendiente rápida 23).
+## Números sobre los botones «Comité», «Congreso» y «Gestión» de la barra de navegación (pendiente rápida 23; Gestión: lo que queda
+## sin hacer esta semana, Pendientes, dueño 8-dic-2026).
 
 
 static func pintar(nav: Control, motor: MotorTurno) -> void:
 	## Pendiente rápida 23: un número sobre «Comité» (propuestas abiertas) y «Congreso» (proyectos propios en trámite); solo en gobierno.
 	var gob := motor.estado.etapa == "gobierno"
-	for par in [["comite", motor.estado.propuestas_abiertas.size() if gob else 0], ["congreso", motor.agenda.en_tramite().size() if gob else 0]]:
+	for par in [["comite", motor.estado.propuestas_abiertas.size() if gob else 0], ["congreso", motor.agenda.en_tramite().size() if gob else 0], ["gabinete", Pendientes.por_pestana(motor, "gabinete")]]:
 		var b := nav.find_child("Nav_" + String(par[0]), true, false) as Control
 		if b == null:
 			continue

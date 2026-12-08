@@ -94,6 +94,7 @@ Si un paso falla, entra el Corrector antes.
 ```
 python3 tools/validate_data.py
 python3 tools/check_limits.py
+gdlint sim game                        # análisis de GDScript con solo reglas de fallos (gdlintrc; pip install gdtoolkit==4.5.0)
 python3 tools/check_constantes.py      # ningún número de balance nuevo en sim/
 python3 tools/validate_tipos.py        # estructura y tipos de data/leyes.json
 python3 tools/test_validate.py         # pruebas negativas de los validadores

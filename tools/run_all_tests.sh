@@ -16,6 +16,7 @@ aislado() { local d="$AISLADO/$1"; mkdir -p "$d"; shift; XDG_DATA_HOME="$d" "$@"
 paso() { echo "== $1"; shift; "$@" || fallos+=("$1 $2 $3"); }
 paso "validate_data" python3 tools/validate_data.py
 paso "check_limits" python3 tools/check_limits.py
+if command -v gdlint >/dev/null; then paso "gdlint" gdlint sim game; else echo "gdlint no instalado (pip install gdtoolkit==4.5.0): se omite"; fi
 paso "check_constantes" python3 tools/check_constantes.py
 paso "validate_tipos" python3 tools/validate_tipos.py
 paso "check_presupuesto" python3 tools/check_presupuesto.py

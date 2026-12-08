@@ -138,7 +138,7 @@ func _ready() -> void:
 		col.add_child(Tema.etiqueta("La cohesión se desgasta cada semana y pesa en los votos del Congreso: la sostienen un gabinete afín a tu partido y aliados conformes.", 11, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta("Toca para continuar", 11, Tema.TEXTO_SUAVE))
 	_panel.position.y = -Tema.ALTO
-	var tw := create_tween()
+	var tw := create_tween().set_speed_scale(Ajustes.ritmo())
 	tw.tween_property(_panel, "position:y", 0.0, 0.34).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(func() -> void:  # el título cambia a la semana nueva con un latido
 		tit.text = titulo_despues
@@ -175,7 +175,7 @@ func _salir() -> void:
 	if _saliendo:
 		return
 	_saliendo = true
-	var tw := create_tween()
+	var tw := create_tween().set_speed_scale(Ajustes.ritmo())
 	tw.tween_property(_panel, "position:y", -Tema.ALTO, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	tw.tween_callback(func() -> void:
 		var fin := al_terminar

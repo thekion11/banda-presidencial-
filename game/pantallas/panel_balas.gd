@@ -64,7 +64,7 @@ static func crear(motor: MotorTurno, al_usar: Callable, al_cerrar: Callable = Ca
 	var cab := HBoxContainer.new()
 	var tv := FilasUI.col(2)
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tv.add_child(Tema.etiqueta_corta("BALAS DE PLATA · %d de %d disponibles" % [int(b["usos_restantes"]), int(b["usos_habilitados"])], 10, Tema.ORO, true))
+	tv.add_child(Tema.etiqueta_corta("FACULTADES PRESIDENCIALES · %d de %d disponibles" % [int(b["usos_restantes"]), int(b["usos_habilitados"])], 10, Tema.ORO, true))
 	tv.add_child(Tema.etiqueta("Recursos extraordinarios: no cuestan movimientos sino capital político, y cada una sirve una vez por mandato.", 11, Tema.TEXTO_SUAVE))
 	tv.add_child(FilasUI.nota("Cifras ilustrativas"))
 	if int(b["semanas_espera"]) > 0:

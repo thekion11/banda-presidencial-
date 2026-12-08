@@ -19,6 +19,7 @@ static var ranura: int = 1  # ranura de guardado activa (1 a Ranuras.CANTIDAD)
 static var daltonico: bool = false  # escala de aprobación azul-naranja (Okabe-Ito) en lugar de verde-rojo
 static var musica: bool = musica_por_defecto(OS.get_name())  # música ambiente por etapa (Musica); en Android parte apagada
 static var avisos_largos: bool = false  # los avisos breves (Toast) duran el doble (#219)
+static var rapidas: bool = false  # animaciones rápidas: el telón y el noticiero entre semanas corren al doble de velocidad (dueño, 8-dic-2026: «solo las de animaciones rapidas»)
 static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de cámara, destellos ni partículas
 static var escala_prueba: float = 0.0  # solo pruebas: fuerza la escala de la letra (1,3 o 1,5, como la letra grande de Android)
 
@@ -52,6 +53,7 @@ static func cargar() -> void:
 		musica = bool(d.get("musica", musica_por_defecto(OS.get_name())))
 		reducir = bool(d.get("reducir", false))
 		avisos_largos = bool(d.get("avisos_largos", false))
+		rapidas = bool(d.get("rapidas", false))
 	aplicar_ahorro()
 	if dislexia:
 		Tema.reiniciar_fuentes()  # el tema raíz usa la letra para dislexia desde el primer cuadro
@@ -68,7 +70,7 @@ static func aplicar_ahorro() -> void:
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos,
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas,
 			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura}))
 
 
@@ -81,6 +83,7 @@ static func leer(clave: String) -> bool:
 		"musica": return musica
 		"reducir": return reducir
 		"avisos_largos": return avisos_largos
+		"rapidas": return rapidas
 		"dislexia": return dislexia
 		"ahorro": return ahorro
 		_: return animaciones
@@ -97,6 +100,7 @@ static func poner(clave: String, valor: bool) -> void:
 			Musica.al_cambiar_ajuste()
 		"reducir": reducir = valor
 		"avisos_largos": avisos_largos = valor
+		"rapidas": rapidas = valor
 		"dislexia":
 			dislexia = valor
 			Tema.reiniciar_fuentes()
@@ -104,3 +108,8 @@ static func poner(clave: String, valor: bool) -> void:
 			ahorro = valor
 			aplicar_ahorro()
 		_: animaciones = valor
+
+
+static func ritmo() -> float:
+	## Velocidad del telón y del noticiero entre semanas: 2 con «Animaciones rápidas», 1 si no.
+	return 2.0 if rapidas else 1.0

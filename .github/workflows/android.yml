@@ -1,8 +1,8 @@
-name: Android (debug)
+name: Android (debug y release)
 on:
   workflow_dispatch:
   push:
-    branches: [ccr-ec102a3c-giitie, main]  # cada push deja un APK de depuración como artefacto
+    branches: [ccr-ec102a3c-giitie, main]  # cada push deja un APK de depuración y uno de lanzamiento como artefactos
 
 concurrency:
   group: android-${{ github.ref }}
@@ -65,3 +65,38 @@ jobs:
           retention-days: 30
           if-no-files-found: error
           path: build/presidente-debug.apk
+      - name: Keystore de lanzamiento
+        env:
+          KS_B64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
+        run: |
+          # Con los secretos del repositorio se firma con la clave definitiva (la de Google Play).
+          # Sin ellos se firma con una clave temporal: el APK se instala, pero no actualiza a uno firmado con otra clave.
+          KS="$RUNNER_TEMP/release.keystore"
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ] && [ -n "$KS_ALIAS" ]; then
+            echo "$KS_B64" | base64 -d > "$KS"
+            echo "Firma: clave definitiva (secretos del repositorio)"
+          else
+            KS_PASS="$(openssl rand -hex 16)"; KS_ALIAS="presidente"
+            keytool -genkeypair -keystore "$KS" -alias "$KS_ALIAS" -storepass "$KS_PASS" -keypass "$KS_PASS" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Presidente de Chile,C=CL"
+            echo "::warning::APK de lanzamiento firmado con una clave temporal; agrega los secretos ANDROID_RELEASE_* para la clave definitiva"
+          fi
+          echo "::add-mask::$KS_PASS"
+          {
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$KS"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=$KS_ALIAS"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=$KS_PASS"
+          } >> "$GITHUB_ENV"
+      - name: Exportar APK de lanzamiento
+        run: |
+          godot --headless --path . --export-release "Android" build/presidente.apk
+          test -s build/presidente.apk
+          ls -l build/presidente.apk
+          test "$(stat -c %s build/presidente.apk)" -lt 157286400
+      - uses: actions/upload-artifact@v4
+        with:
+          name: presidente-apk
+          retention-days: 30
+          if-no-files-found: error
+          path: build/presidente.apk
