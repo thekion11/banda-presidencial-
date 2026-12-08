@@ -1150,6 +1150,209 @@
     "costo_movimientos": 2,
     "costo_capital": 3.0,
     "semanas_entre_reformas": 8,
+    "jefaturas": {
+      "nota": "§EF punto 4 (8-dic-2026, «4 si»): nombramiento de jefes de instituciones autónomas con su regla real (quién propone y quórum del Senado, citados en data/instituciones.json). Ilustrativo: las semanas del mandato en que se abre cada vacante (semanas), el plazo, los perfiles y sus efectos. Las reglas marcadas verificado=false no se cotejaron con el texto oficial.",
+      "costo_movimientos": 1,
+      "plazo_semanas": 8,
+      "efectos_rechazo": [
+        {
+          "ind": "capital",
+          "delta": -2.0
+        }
+      ],
+      "perfiles": [
+        {
+          "id": "consenso",
+          "nombre": "De consenso con la oposición",
+          "bono_votos": 4,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.3
+            },
+            {
+              "ind": "capital",
+              "delta": -1.0
+            }
+          ]
+        },
+        {
+          "id": "carrera",
+          "nombre": "De carrera, con perfil técnico",
+          "bono_votos": 1,
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": 0.3
+            }
+          ]
+        },
+        {
+          "id": "afin",
+          "nombre": "Cercano a tu gobierno",
+          "bono_votos": -4,
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 1.5
+            },
+            {
+              "ind": "cohesion",
+              "delta": 1.0
+            }
+          ]
+        }
+      ],
+      "cargos": [
+        {
+          "id": "contralor",
+          "institucion": "contraloria",
+          "cargo": "Contralor General de la República",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 3,
+              "den": 5
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "art. 98",
+          "semanas": [
+            60
+          ],
+          "verificado": true
+        },
+        {
+          "id": "fiscal_nacional",
+          "institucion": "ministeriopublico",
+          "cargo": "Fiscal Nacional",
+          "propone": "quina_corte_suprema",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 2,
+              "den": 3
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "art. 85",
+          "semanas": [
+            100
+          ],
+          "verificado": true
+        },
+        {
+          "id": "ministro_suprema",
+          "institucion": "cortesuprema",
+          "cargo": "Ministro de la Corte Suprema",
+          "propone": "quina_corte_suprema",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 2,
+              "den": 3
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "art. 78",
+          "semanas": [
+            30,
+            140
+          ],
+          "verificado": true
+        },
+        {
+          "id": "consejero_bc",
+          "institucion": "bancocentral",
+          "cargo": "Consejero del Banco Central",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "mayoria",
+            "base_quorum": "presentes"
+          },
+          "cita": "ley N.º 18.840, art. 7.º",
+          "semanas": [
+            52,
+            156
+          ],
+          "verificado": true
+        },
+        {
+          "id": "consejero_servel",
+          "institucion": "servel",
+          "cargo": "Consejero del Servicio Electoral",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 2,
+              "den": 3
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "art. 94 bis",
+          "semanas": [
+            80,
+            184
+          ],
+          "verificado": true
+        },
+        {
+          "id": "consejero_cplt",
+          "institucion": "consejotransparencia",
+          "cargo": "Consejero del Consejo para la Transparencia",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 2,
+              "den": 3
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "ley N.º 20.285, art. 36",
+          "semanas": [
+            120
+          ],
+          "verificado": true
+        },
+        {
+          "id": "consejero_adp",
+          "institucion": "consejoadp",
+          "cargo": "Consejero de Alta Dirección Pública",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 4,
+              "den": 7
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "ley N.º 19.882",
+          "semanas": [
+            40
+          ],
+          "verificado": false
+        },
+        {
+          "id": "comisionado_cmf",
+          "institucion": "cmf",
+          "cargo": "Comisionado de la CMF",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "mayoria",
+            "base_quorum": "presentes"
+          },
+          "cita": "ley N.º 21.000",
+          "semanas": [
+            170
+          ],
+          "verificado": false
+        }
+      ]
+    },
     "efectos_rechazo": [
       {
         "ind": "capital",
@@ -2385,6 +2588,11 @@
       {"min_total": 2000, "nombre": "Ex Presidente"},
       {"min_total": 0, "nombre": "Ex gobernante"}
     ]
+  },
+  "segundo_mandato": {
+    "nota": "§EF punto 1 (8-dic-2026, «1 a»): si al terminar el mandato la reforma de reelección (carta reforma_reeleccion) está aprobada y la aprobación final llega a aprobacion_min (la misma vara de sucesion › umbral_gana), el juego ofrece seguir un segundo mandato de 208 semanas en la misma partida, con el mismo gabinete, partido y estado, sin campaña. mandatos_max: mandatos seguidos como máximo. Ilustrativo: la reelección inmediata no existe en la Constitución vigente (art. 25).",
+    "aprobacion_min": 55.0,
+    "mandatos_max": 2
   },
   "sucesion": {
     "nota": "PR-11: resultado de la sucesión al terminar el mandato (solo texto). Se evalúa con la aprobación final: gana tu sector si aprobacion >= umbral_gana; reñida entre ambos umbrales; si no, gana la oposición. legado_bono: puntos de bono ilustrativos para una próxima partida (no implementado: solo se muestra).",

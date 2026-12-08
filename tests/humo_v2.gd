@@ -41,6 +41,10 @@ static func recorrer(t: Variant, main: Node, dia: Node) -> void:  # Variant: lla
 	await t.process_frame
 	t._check(est.mano.size() == 5, "la mano debe tener 5 cartas")
 	var antes: int = est.pa_actual
+	for i in range(est.mano.size()):  # una carta que no abra el Comité: si lo abre, la pantalla del día se oculta y el gesto de abajo no llega a la mano
+		if est.mano[i].get("abre_propuesta_comite") == null:
+			dia._sel = i
+			break
 	dia._jugar()
 	t._check(est.pa_actual < antes or est.mano.size() == 5, "jugar debe gastar movimientos")
 	t._check(est.mano.size() == 5, "tras jugar entra otra carta (mano continua)")

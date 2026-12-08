@@ -88,6 +88,21 @@ func _p_quorum(base: int, ruido: int, minimo: int, total: int) -> float:
 	return float(ok) / float(2 * ruido + 1)
 
 
+func prob_acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> float:
+	## Probabilidad (0 a 1) de que el Senado dé su acuerdo a un nombramiento con el quórum `quorum` ({regla, fraccion?, base_quorum}) y `bono` votos más; sin azar.
+	var b := _bases(estado)
+	return _p_quorum(int(b["sen"]) + bono, int(b["ruido"]), umbral(quorum, int(b["n_sen"])), int(b["n_sen"]))
+
+
+func acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> Dictionary:
+	## Vota en el Senado el acuerdo para un nombramiento (§EF punto 4; usa el azar): {aprobada, senado, min_senado, total_senado}.
+	var b := _bases(estado)
+	var n := int(b["n_sen"])
+	var minimo := umbral(quorum, n)
+	var sen := clampi(int(b["sen"]) + bono + rng.randi_range(-int(b["ruido"]), int(b["ruido"])), 0, n)
+	return {"aprobada": sen >= minimo, "senado": sen, "min_senado": minimo, "total_senado": n}
+
+
 func votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0) -> Dictionary:
 	## Simula la votación de un tipo de ley en el Senado y la Cámara; devuelve votos, quórums y si fue aprobada (usa el azar).
 	## `recargo` (0 a 1): fracción de cada cámara que se pierde por tramitar con urgencia (agenda legislativa).

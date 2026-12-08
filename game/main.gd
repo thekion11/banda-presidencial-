@@ -323,7 +323,7 @@ func mostrar_fin() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
 		mostrar_menu())
 	f.continuar.connect(func() -> void:  # carrera política: oposición o reelección, y vuelta a jugar
-		if bool(motor.continuar_carrera()["ok"]):
+		if bool((motor.mandato.continuar_segundo_mandato() if f.segundo else motor.continuar_carrera())["ok"]):  # §EF punto 1: segundo mandato o carrera
 			motor.iniciar_turno()
 			UrbanoBase.reiniciar()
 			guardar()
