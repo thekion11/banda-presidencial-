@@ -18,8 +18,13 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes["oposicion_activa"]
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes["oposicion_activa"]
+	return _cfg_c
 
 
 func _st() -> Dictionary:
@@ -28,13 +33,6 @@ func _st() -> Dictionary:
 	if int(e.opo.get("ciclo", -1)) == e.ciclo:
 		return e.opo
 	return {"ciclo": e.ciclo, "postura": "", "semanas": "", "comisiones": [], "usos": {}, "mesas": 0}
-
-
-func _item(lista: Array, id: String) -> Dictionary:
-	for x in lista:
-		if String(x["id"]) == id:
-			return x
-	return {}
 
 
 func semanas() -> int:
@@ -48,7 +46,7 @@ func multiplicador(carta: Dictionary, ef: Dictionary) -> float:
 	## Cuánto rinde un efecto de una carta de oposición según tu postura (1 si no elegiste, no es carta de oposición o no estás en oposición).
 	if m.estado.etapa != "oposicion" or String(carta.get("categoria", "")) != "oposicion":
 		return 1.0
-	var p := _item(_cfg()["posturas"], String(_st()["postura"]))
+	var p := Datos.por_id(_cfg()["posturas"], String(_st()["postura"]))
 	return float(p["mult"].get(String(ef["ind"]), 1.0)) if not p.is_empty() else 1.0
 
 
@@ -64,7 +62,7 @@ func bono_bloqueo() -> float:
 		return 0.0
 	var total := 0.0
 	for id in m.estado.opo["comisiones"]:
-		total += float(_item(_cfg()["comisiones"], String(id)).get("prob_bloqueo", 0.0))
+		total += float(Datos.por_id(_cfg()["comisiones"], String(id)).get("prob_bloqueo", 0.0))
 	return total
 
 
@@ -81,7 +79,7 @@ func verificar(accion: String, id: String) -> Dictionary:
 	var st := _st()
 	match accion:
 		"postura":
-			if _item(cfg["posturas"], id).is_empty() or id == String(st["postura"]):
+			if Datos.por_id(cfg["posturas"], id).is_empty() or id == String(st["postura"]):
 				return {"ok": false, "razon": "opo_opcion_invalida"}
 			var costo := 0.0 if String(st["postura"]) == "" else float(cfg["costo_cambio_postura"])
 			return {"ok": true, "costo": costo} if e.ind("capital") >= costo else {"ok": false, "razon": "opo_sin_capital"}
@@ -90,7 +88,7 @@ func verificar(accion: String, id: String) -> Dictionary:
 				return {"ok": false, "razon": "opo_opcion_invalida"}
 			return {"ok": true, "costo": 0.0} if e.turno_actual <= int(cfg["semanas_para_elegir_duracion"]) else {"ok": false, "razon": "opo_duracion_tarde"}
 		"comision":
-			if _item(cfg["comisiones"], id).is_empty() or (st["comisiones"] as Array).has(id):
+			if Datos.por_id(cfg["comisiones"], id).is_empty() or (st["comisiones"] as Array).has(id):
 				return {"ok": false, "razon": "opo_opcion_invalida"}
 			if (st["comisiones"] as Array).size() >= int(cfg["max_comisiones"]):
 				return {"ok": false, "razon": "opo_tope_comisiones"}
@@ -99,7 +97,7 @@ func verificar(accion: String, id: String) -> Dictionary:
 			return {"ok": true, "costo": float(cfg["costo_comision"])} if e.ind("capital") >= float(cfg["costo_comision"]) else {"ok": false, "razon": "opo_sin_capital"}
 		"mesa":
 			var mesa: Dictionary = cfg["mesa"]
-			if _item(mesa["opciones"], id).is_empty():
+			if Datos.por_id(mesa["opciones"], id).is_empty():
 				return {"ok": false, "razon": "opo_opcion_invalida"}
 			if int(st["mesas"]) >= int(mesa["max_por_periodo"]):
 				return {"ok": false, "razon": "opo_tope_mesas"}
@@ -107,15 +105,15 @@ func verificar(accion: String, id: String) -> Dictionary:
 				return {"ok": false, "razon": "opo_ya_esta_semana"}
 			return {"ok": true, "costo": 0.0}
 		"criticar":
-			if _item(cfg["criticar"]["temas"], id).is_empty():
+			if Datos.por_id(cfg["criticar"]["temas"], id).is_empty():
 				return {"ok": false, "razon": "opo_opcion_invalida"}
 			return {"ok": true, "costo": 0.0} if not _usada("criticar") else {"ok": false, "razon": "opo_ya_esta_semana"}
 		"bancada":
-			if _item(cfg["bancada"], id).is_empty():
+			if Datos.por_id(cfg["bancada"], id).is_empty():
 				return {"ok": false, "razon": "opo_opcion_invalida"}
 			if _usada("bancada"):
 				return {"ok": false, "razon": "opo_ya_esta_semana"}
-			var cb := float(_item(cfg["bancada"], id)["costo_capital"])
+			var cb := float(Datos.por_id(cfg["bancada"], id)["costo_capital"])
 			return {"ok": true, "costo": cb} if e.ind("capital") >= cb else {"ok": false, "razon": "opo_sin_capital"}
 	return {"ok": false, "razon": "opo_opcion_invalida"}
 
@@ -159,16 +157,16 @@ func actuar(accion: String, id: String) -> Dictionary:
 			st["usos"]["mesa"] = e.turno_actual
 			st["mesas"] = int(st["mesas"]) + 1
 			exito = _suerte("mesa:" + id, prob_negociar())
-			efectos = _item(cfg["mesa"]["opciones"], id)["efectos"] if exito else cfg["mesa"]["mal"]
+			efectos = Datos.por_id(cfg["mesa"]["opciones"], id)["efectos"] if exito else cfg["mesa"]["mal"]
 		"criticar":
 			st["usos"]["criticar"] = e.turno_actual
-			var t := _item(cfg["criticar"]["temas"], id)
+			var t := Datos.por_id(cfg["criticar"]["temas"], id)
 			var fuerte := e.ind("rival") >= float(cfg["criticar"]["rival_fuerte"])  # criticar a un gobierno popular es más arriesgado
 			exito = not _suerte("criticar:" + id, float(t["riesgo"]) * (float(cfg["criticar"]["mult_riesgo_rival_fuerte"]) if fuerte else 1.0))
 			efectos = t["efectos"] if exito else t["mal"]
 		"bancada":
 			st["usos"]["bancada"] = e.turno_actual
-			efectos = _item(cfg["bancada"], id)["efectos"]
+			efectos = Datos.por_id(cfg["bancada"], id)["efectos"]
 	_aplicar(efectos)
 	e.registrar_accion("oposicion", {"accion": accion, "id": id, "exito": exito})
 	return {"ok": true, "exito": exito, "efectos": efectos}
@@ -179,7 +177,7 @@ func amanecer() -> void:
 	if int(m.estado.opo.get("ciclo", -1)) != m.estado.ciclo:
 		return
 	for id in m.estado.opo["comisiones"]:
-		_aplicar(_item(_cfg()["comisiones"], String(id)).get("semanal", []))
+		_aplicar(Datos.por_id(_cfg()["comisiones"], String(id)).get("semanal", []))
 
 
 func vista() -> Dictionary:

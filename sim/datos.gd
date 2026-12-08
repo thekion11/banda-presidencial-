@@ -14,6 +14,14 @@ static func leer_json(ruta: String) -> Variant:
 	return JSON.parse_string(texto)
 
 
+static func por_id(lista: Array, id: String) -> Dictionary:
+	## Primer elemento de la lista cuyo «id» es igual a id; {} si no hay ninguno.
+	for x in lista:
+		if String(x["id"]) == id:
+			return x
+	return {}
+
+
 static func cargar_todo(base: String = "res://data/") -> Dictionary:
 	## Carga todos los catálogos de data/ (cartas, eventos, leyes, ministros, regiones…) y arma los índices compartidos de solo lectura.
 	var d := {}
@@ -68,7 +76,7 @@ static func huella_rapida(d: Dictionary, cache: String = "user://huella_datos.js
 	var clave := clave_archivos(base)
 	if FileAccess.file_exists(cache):
 		var c: Variant = JSON.parse_string(FileAccess.get_file_as_string(cache))
-		if c is Dictionary and String(c.get("clave", "")) == clave and String(c.get("huella", "")).length() == 64:
+		if c is Dictionary and str(c.get("clave", "")) == clave and c.get("huella") is String and String(c["huella"]).length() == 64:
 			return String(c["huella"])
 	var h := huella(d)
 	var f := FileAccess.open(cache, FileAccess.WRITE)

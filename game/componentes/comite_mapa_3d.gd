@@ -26,6 +26,8 @@ var _distancia: float = 60.0
 var _lod: float = 1.0
 var _arrastrando: bool = false
 var _auto: bool = true
+var _acum: float = 0.0  # tiempo desde el último cuadro 3D dibujado durante el giro automático
+var _crece: Tween
 
 
 func _init() -> void:
@@ -105,9 +107,7 @@ func _multi(trans: Array[Transform3D], material: Material, colores: Array[Color]
 		pl.size = Vector2.ONE
 		mm.mesh = pl
 	else:
-		var caja := BoxMesh.new()
-		caja.size = Vector3.ONE
-		mm.mesh = caja
+		mm.mesh = _caja_sin_piso()
 	mm.instance_count = trans.size()
 	for k in range(trans.size()):
 		mm.set_instance_transform(k, trans[k])
@@ -117,6 +117,30 @@ func _multi(trans: Array[Transform3D], material: Material, colores: Array[Color]
 	mi.multimesh = mm
 	mi.material_override = material
 	return mi
+
+
+static var _caja: ArrayMesh
+
+
+static func _caja_sin_piso() -> ArrayMesh:
+	## Caja unitaria sin la cara de abajo, que nunca se ve (la cámara está siempre sobre el terreno): 10 triángulos en
+	## vez de 12 por edificio. Se comparte entre todas las vistas.
+	if _caja != null:
+		return _caja
+	var caja := BoxMesh.new()
+	caja.size = Vector3.ONE
+	var arr := caja.get_mesh_arrays()
+	var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var ind: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	var quedan := PackedInt32Array()
+	for t in range(0, ind.size(), 3):
+		if v[ind[t]].y < 0.0 and v[ind[t + 1]].y < 0.0 and v[ind[t + 2]].y < 0.0:
+			continue  # triángulo de la cara de abajo
+		quedan.append_array([ind[t], ind[t + 1], ind[t + 2]])
+	arr[Mesh.ARRAY_INDEX] = quedan
+	_caja = ArrayMesh.new()
+	_caja.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return _caja
 
 
 func _tramo(a: Vector3, b: Vector3, ancho: float, alto: float) -> Transform3D:
@@ -254,9 +278,11 @@ func poner_trazado(trazado: Array, elevada: bool) -> void:
 	_trazado_nodo.position = Vector3.ZERO
 	if Movimiento.activo():  # el trazado crece desde el suelo; sin animaciones aparece entero
 		_trazado_nodo.scale = Vector3(1, 0.01, 1)
-		create_tween().tween_property(_trazado_nodo, "scale", Vector3.ONE, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_crece = create_tween()
+		_crece.tween_property(_trazado_nodo, "scale", Vector3.ONE, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	else:
 		_trazado_nodo.scale = Vector3.ONE
+	_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE if not _auto else SubViewport.UPDATE_ONCE
 
 
 func _actualizar_camara() -> void:
@@ -266,10 +292,24 @@ func _actualizar_camara() -> void:
 	_cam.look_at_from_position(_cam.position, Vector3(0, 0, 0), Vector3.UP)
 
 
+const HZ_GIRO := 30.0  # el giro automático es lento (0,15 rad/s): basta dibujar el 3D a 30 Hz y la GPU queda libre
+
+
 func _process(delta: float) -> void:
-	if _auto and not _arrastrando and is_visible_in_tree() and _escena != null:
+	if not (_auto and not _arrastrando and is_visible_in_tree() and _escena != null):
+		return
+	if _crece != null and _crece.is_running():  # el trazado está creciendo: cuadro a cuadro
+		_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 		_angulo += delta * 0.15
 		_actualizar_camara()
+		return
+	_acum += delta
+	if _acum + 0.002 < 1.0 / HZ_GIRO:
+		return
+	_angulo += _acum * 0.15
+	_acum = 0.0
+	_actualizar_camara()
+	_vp.render_target_update_mode = SubViewport.UPDATE_ONCE  # un cuadro y vuelve a quedar quieto
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -277,6 +317,7 @@ func _gui_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			_arrastrando = event.pressed
 			_auto = false
+			_vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE  # el dedo manda: todos los cuadros
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
 			_distancia = maxf(8.0, _distancia * 0.9)
 			_actualizar_camara()

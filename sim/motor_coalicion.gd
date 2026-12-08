@@ -21,8 +21,13 @@ func cargar(lista: Array) -> void:
 		partidos[String(p["id"])] = p
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes["coalicion"]
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes["coalicion"]
+	return _cfg_c
 
 
 func afinidad(id: String) -> float:
@@ -79,8 +84,9 @@ func salir(id: String, ruptura: bool = false) -> Dictionary:
 	est.coalicion.erase(id)
 	_recalcular_apoyo()
 	if est.etapa == "gobierno":  # romper un pacto cuesta cohesión y capital político
-		_m.fx.sumar_ind("cohesion", -float(_cfg()["penal_ruptura_cohesion"]), "un aliado rompió la coalición")
-		_m.fx.sumar_ind("capital", -float(_cfg()["penal_ruptura_capital"]))
+		var dep := dependencia()
+		_m.fx.sumar_ind("cohesion", -float(_cfg()["penal_ruptura_cohesion"]) * dep, "un aliado rompió la coalición")
+		_m.fx.sumar_ind("capital", -float(_cfg()["penal_ruptura_capital"]) * dep)
 	est.registrar_accion("coalicion_ruptura" if ruptura else "coalicion_salida", {"id": id})
 	return {"ok": true}
 
@@ -180,8 +186,11 @@ func amanecer() -> void:
 		c["satisfaccion"] = float(c["satisfaccion"]) + (objetivo(id) - float(c["satisfaccion"])) * float(cfg["convergencia"])
 		cohesion += (float(c["satisfaccion"]) - 50.0) / 50.0 * float(cfg["cohesion_por_aliado"])
 		todos_satisfechos = todos_satisfechos and float(c["satisfaccion"]) >= float(cfg["umbral_satisfechos"])
+	if cohesion < 0.0:
+		cohesion *= dependencia()  # §ED: el independiente depende menos de los partidos
 	if cohesion != 0.0:
 		m.fx.sumar_ind("cohesion", cohesion, "ánimo de los partidos de tu coalición")
+	_exigir_cargos(est, cfg)
 	for id in est.coalicion.keys():  # un aliado muy insatisfecho rompe el pacto
 		if float(est.coalicion[id]["satisfaccion"]) < float(cfg["umbral_ruptura"]):
 			salir(id, true)
@@ -191,6 +200,40 @@ func amanecer() -> void:
 	elif todos_satisfechos:
 		est.internos_actual += int(cfg["bono_internos_satisfechos"])
 	_recalcular_apoyo()
+
+
+func dependencia() -> float:
+	## §ED («3 menos dependencia»): multiplicador de lo que te cuestan los aliados enojados (1 = normal; menor si tu afiliación lo fija).
+	var op: Dictionary = m.catalogo_leyes["afiliacion"]["opciones"].get(String(m.estado.partido.get("afiliacion", "")), {})
+	return float(op.get("factor_dependencia", 1.0))
+
+
+func exige_cargos(id: String) -> bool:
+	## Partido que pide poder y castiga (§ED, «4 si»): el marcado en data/coalicion.json y tu partido si entraste a uno existente.
+	return bool(partidos.get(id, {}).get("exige_cargos", false)) or bool(m.estado.coalicion.get(id, {}).get("propio", false))
+
+
+func _cargos_faltan(id: String) -> bool:
+	var pedidos := int(partidos[id]["peticion"]["ministerios"])
+	var _m := m
+	var vig: int = m.estado.coalicion[id]["ministros"].filter(func(x: String) -> bool: return _m.gabinete.tiene_ministerio(x)).size()
+	return vig < pedidos
+
+
+func _exigir_cargos(est: EstadoSimulacion, cfg: Dictionary) -> void:
+	## Cuenta las semanas sin los ministerios pedidos; pasada la gracia, castiga cada semana con capital y cohesión.
+	if est.etapa != "gobierno" or not cfg.has("exigencia"):
+		return
+	var ex: Dictionary = cfg["exigencia"]
+	for id in est.coalicion.keys():
+		if not exige_cargos(id):
+			continue
+		var c: Dictionary = est.coalicion[id]
+		c["semanas_sin_cargos"] = int(c.get("semanas_sin_cargos", 0)) + 1 if _cargos_faltan(id) else 0
+		if int(c["semanas_sin_cargos"]) > int(ex["semanas_gracia"]):
+			var dep := dependencia()
+			m.fx.sumar_ind("capital", -float(ex["castigo_capital"]) * dep, "%s exige sus cargos" % String(partidos[id]["sigla"]))
+			m.fx.sumar_ind("cohesion", -float(ex["castigo_cohesion"]) * dep, "%s exige sus cargos" % String(partidos[id]["sigla"]))
 
 
 func _recalcular_apoyo() -> void:
