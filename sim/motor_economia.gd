@@ -87,8 +87,16 @@ func choque_evento(evento_id: String) -> void:
 		_empujar(c[evento_id])
 
 
-func carta_jugada(categoria: String, escala: float = 1.0) -> void:
+func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void:
 	## Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
+	## §DT-5: si es una ley que sube la caja, una parte de ese impulso queda como recaudación permanente (ver `recaudacion_semanal`).
+	if carta.get("requisitos", {}).get("ley", null) != null:
+		var suma := 0.0
+		for ef in carta.get("efectos", []):
+			suma += maxf(0.0, float(ef["delta"])) * escala if String(ef["ind"]) == "fiscal" else 0.0
+		if suma > 0.0:
+			_asegurar()
+			m.estado.economia["leyes_fiscales"] = float(m.estado.economia.get("leyes_fiscales", 0.0)) + suma
 	var c: Dictionary = _cfg()["cartas"]
 	if c.has(categoria):
 		_empujar(c[categoria], escala)
@@ -154,7 +162,7 @@ func amanecer() -> void:
 	var ef: Dictionary = cfg["efectos"]
 	var ac: Array = e.economia["acum"]  # se acumula cada semana (acotado) y se aplica cada `cada_semanas`: mover la aprobación recorre las 16 regiones
 	ac[0] = float(ac[0]) + clampf(apr, -float(ef["tope_aprobacion"]), float(ef["tope_aprobacion"]))
-	ac[1] = float(ac[1]) + clampf(fis, -float(ef["tope_fiscal"]), float(ef["tope_fiscal"]))
+	ac[1] = float(ac[1]) + clampf(fis, -float(ef["tope_fiscal"]), float(ef["tope_fiscal"])) + recaudacion_semanal()
 	if semana % int(ef["cada_semanas"]) != 0:
 		return
 	apr = float(ac[0])
@@ -166,6 +174,18 @@ func amanecer() -> void:
 		m.fx.anotar("aprobacion", String(cfg["texto_motivo"]), e.ind("aprobacion") - a0)
 	if not is_zero_approx(fis):
 		m.fx.sumar_ind("fiscal", fis, String(cfg["texto_motivo_fiscal"]))
+
+
+func recaudacion_semanal() -> float:
+	## §DT-5 (8-dic-2026): recaudación permanente de las leyes que subieron la caja, menor que su impulso inicial («boom») y movida
+	## por la actividad: crecimiento y consumo sobre su media la suben, bajo su media la bajan (economia › recaudacion).
+	var r: Dictionary = _cfg()["recaudacion"]
+	var base := float(m.estado.economia.get("leyes_fiscales", 0.0)) * float(r["fraccion_semanal"])
+	if base <= 0.0:
+		return 0.0
+	var v := _asegurar()
+	var act := 1.0 + float(r["peso_crecimiento"]) * (float(v["crecimiento"]) - media("crecimiento")) + float(r["peso_consumo"]) * (float(v["consumo"]) - media("consumo"))
+	return minf(base * clampf(act, float(r["actividad_min"]), float(r["actividad_max"])), float(r["tope_semanal"]))
 
 
 func toca_informe() -> bool:
