@@ -1,5 +1,5 @@
 extends SceneTree
-## §EQ (dueño, 8-dic-2026): cargos del partido (presidencia, secretaría general, tesorería y vocerías) y la semana del partido,
+## §ER (dueño, 8-dic-2026): cargos del partido (presidencia, secretaría general, tesorería y vocerías) y la semana del partido,
 ## una semana jugable antes de las semanas electorales de la etapa previa. Comprueba efectos, reglas, calendario, guardado y migración.
 
 var _fallos := 0

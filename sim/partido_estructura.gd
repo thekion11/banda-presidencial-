@@ -4,7 +4,7 @@ extends RefCounted
 ## estilo de la directiva central (una vez), pone un cabeza de lista por región (figura local, rostro nacional o dirigente) y ve crecer
 ## la militancia; tras la elección parlamentaria cobra un aporte estatal por voto (en capital). Real: directiva y afiliados (Ley 18.603),
 ## aporte por voto (Ley 19.884); cifras ilustrativas en data/leyes.json › partido_estructura.
-## Cargos de la directiva (§EQ): en la semana del partido se asignan presidencia, secretaría general, tesorería y vocerías a figuras
+## Cargos de la directiva (§ER): en la semana del partido se asignan presidencia, secretaría general, tesorería y vocerías a figuras
 ## ficticias del partido (› cargos); cada cargo da un efecto pequeño una vez (o, la secretaría, preparación extra por carta).
 ## Estado: estado.extra["partido_org"] = {ciclo, directiva, figuras: {region: tipo}, militantes, fondos, cargos?: {puesto: [figura]}}.
 ## Solo existe con etapa previa; «cargos» se crea al asignar el primero (las partidas sin cargos no cambian de huella).
@@ -110,7 +110,7 @@ func actuar(accion: String, region: String, valor: String) -> Dictionary:
 
 
 func calidad_extra() -> float:
-	## Preparación extra por carta jugada en la etapa previa (directiva técnica y secretaría general, §EQ).
+	## Preparación extra por carta jugada en la etapa previa (directiva técnica y secretaría general, §ER).
 	if not activa():
 		return 0.0
 	var extra := 0.0
@@ -119,7 +119,7 @@ func calidad_extra() -> float:
 	return float(cfg()["directivas"].get(directiva(), {}).get("calidad_extra", 0.0)) + extra
 
 
-# ---------------------------------------------------------------- Cargos de la directiva (§EQ)
+# ---------------------------------------------------------------- Cargos de la directiva (§ER)
 func _cfg_cargos() -> Dictionary:
 	return cfg().get("cargos", {})
 

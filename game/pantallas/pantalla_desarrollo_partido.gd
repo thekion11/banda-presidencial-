@@ -5,10 +5,12 @@ extends Control
 ## asigna los cabezas de lista por región, y conoce a las figuras de su entorno. Solo presentación: reutiliza los sistemas que ya
 ## existían (motor.mod.partido de §EB y motor.mod.previa de §DZ) con sus mismas acciones y entradas del guardado; no agrega cifras.
 ## Los puestos que hoy existen en los datos son la directiva central (leyes.json › partido_estructura › directivas) y los cabezas de
-## lista por región (› figuras). Desde §EQ la pantalla ocurre en la semana del partido (semana 1 de la etapa previa, una semana antes de
+## lista por región (› figuras). Desde §ER la pantalla ocurre en la semana del partido (semana 1 de la etapa previa, una semana antes de
 ## las electorales) y suma los cargos de la directiva: presidencia, secretaría general, tesorería y vocerías (› cargos, PanelCargos).
 
 signal listo
+
+const EMBLEMA := "res://game/arte/marca/emblema.png"  # ícono del 8-dic guardado como emblema decorativo (§EQ)
 
 var motor: MotorTurno
 var _aviso: Label
@@ -30,8 +32,23 @@ func _ready() -> void:
 	add_child(m)
 	var v := FilasUI.col(8)
 	m.add_child(v)
-	v.add_child(Tema.etiqueta("SEMANA DEL PARTIDO" if motor.mod.previa.es_semana_partido() else "ANTES DE LA CAMPAÑA", 10, Tema.ORO, true))
-	v.add_child(Tema.etiqueta("Arma tu partido", 24, Tema.TEXTO, true))
+	var cab := HBoxContainer.new()  # cabecera con el emblema de la banda a la derecha (dueño, 8-dic-2026, §EQ)
+	var tit := FilasUI.col(2)
+	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tit.add_child(Tema.etiqueta("SEMANA DEL PARTIDO" if motor.mod.previa.es_semana_partido() else "ANTES DE LA CAMPAÑA", 10, Tema.ORO, true))
+	tit.add_child(Tema.etiqueta("Arma tu partido", 24, Tema.TEXTO, true))
+	cab.add_child(tit)
+	if ResourceLoader.exists(EMBLEMA):
+		var em := TextureRect.new()
+		em.name = "Emblema"
+		em.texture = Tema.textura_arte(EMBLEMA)
+		em.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		em.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		em.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		em.custom_minimum_size = Vector2(56, 56)
+		em.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cab.add_child(em)
+	v.add_child(cab)
 	var intro := "Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción."
 	if motor.mod.previa.es_semana_partido():
 		intro = "Esta semana, antes de las semanas electorales, es solo para tu partido: reparte los cargos (presidencia, secretaría, tesorería y vocerías), que se fijan al cerrar la semana. " + intro
@@ -60,7 +77,7 @@ func _pintar() -> void:
 	for h in _cuerpo.get_children():
 		h.queue_free()
 	_cuerpo.add_child(identidad(motor))
-	_cuerpo.add_child(PanelCargos.crear(motor, _cambio))  # cargos de la directiva en la semana del partido (§EQ)
+	_cuerpo.add_child(PanelCargos.crear(motor, _cambio))  # cargos de la directiva en la semana del partido (§ER)
 	_cuerpo.add_child(PanelPartido.crear(motor, _cambio))  # directiva central y cabezas de lista (§EB)
 	_cuerpo.add_child(PanelInscripcion.crear(motor, _cambio))  # listas parlamentarias (§DZ)
 	var f := figuras(motor)

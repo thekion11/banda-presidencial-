@@ -1,6 +1,6 @@
 class_name PanelCargos
 extends RefCounted
-## Cargos de la directiva del partido (docs/DECISIONES.md §EQ; sim/partido_estructura.gd): en la semana del partido el jugador pone
+## Cargos de la directiva del partido (docs/DECISIONES.md §ER; sim/partido_estructura.gd): en la semana del partido el jugador pone
 ## una figura ficticia en la presidencia, la secretaría general, la tesorería y las vocerías. Solo presentación: todo pasa por
 ## motor.mod.partido.actuar("cargo", puesto, figura).
 

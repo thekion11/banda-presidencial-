@@ -54,7 +54,7 @@ func _init() -> void:
 		await process_frame
 	_check(main.motor.mod.partido.figura("maule") == "local", "asignar un cabeza de lista")
 	_check(main.motor.estado.exportar_json().contains("partido_org"), "las decisiones quedan como entradas del guardado")
-	# 2b) §EQ: la pantalla ocurre en la semana del partido y asigna los cargos de la directiva
+	# 2b) §ER: la pantalla ocurre en la semana del partido y asigna los cargos de la directiva
 	_check(main.motor.mod.previa.es_semana_partido(), "la pantalla ocurre en la semana del partido")
 	var bp := _boton(p, "Cargo_presidencia_valdes")
 	_check(bp != null, "hay un botón para poner una figura en la presidencia")

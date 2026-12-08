@@ -1256,7 +1256,18 @@ Pedido del dueño (8-dic-2026), cita literal, que reautoriza esta pantalla pese 
 - **Tutorial** (`game/componentes/tutorial.gd`): 8 pasos numerados en el orden del juego (tu partido, tus promesas, movimientos, campaña, planes nacionales, crisis rápidas con su bono por rapidez leído de `crisis_rapidas`, cerrar la semana, lo que se abre al ganar: gabinete, delegación e internos). La ayuda del primer día de gobierno suma promesas, internos y crisis. Antes no explicaba promesas, etapa previa, partido, planes nacionales, crisis rápidas ni internos.
 - **Pruebas.** `tests/test_desarrollo_partido.gd` (pantalla, acciones, replay, internos por etapa, tutorial); `test_ui_humo`, `fuzz_flujo_ui` y `primera_ejecucion` pasan por la pantalla nueva.
 
-## EQ. Cargos del partido y semana del partido antes de las semanas electorales (8-dic-2026)
+## EQ. Arte: elección del dueño entre el 6-dic y el 8-dic (8-dic-2026)
+
+Cita del dueño (tras ver comparaciones antes/después del arte revertido en §EO): «la primera la 1, en la segunda la 1. y en la tecera la b, pero deja la a para otro lado que se sienta vacio, 4 la ilustracion dejala pero que vaya variando junto a las anteriores».
+
+- **Menú:** vuelve la portada del 8-dic (`game/arte/pantallas/menu.jpg`, La Moneda de noche, de f37c891).
+- **Pantalla de carga:** vuelve `game/arte/marca/splash.png` del 8-dic.
+- **Ícono de la app:** se mantiene el del 6-dic (`icono_192/512/fg_432/bg_432`, `icono.ico`). El ícono del 8-dic (banda presidencial) queda como imagen decorativa `game/arte/marca/emblema.png` en la cabecera de «Arma tu partido» (`PantallaDesarrolloPartido`), cuyo lado derecho estaba vacío.
+- **Eventos sociales:** vuelve `game/arte/eventos/social.jpg`, pero `ArtePropio.evento` la alterna con las ilustraciones sociales de siempre (`cartas/social`, `social_familia`, `social_pensiones`) según el hash del id del evento (`ArtePropio.VARIANTES`): siempre la misma para un mismo evento, sin RNG de la simulación ni costo por semana; huellas sin cambios.
+- **Capturas:** se regenera solo `tests/golden/*/menu.png` por esta elección del dueño. `tests/test_arte_propio.gd` comprueba portada, emblema y rotación (estable por evento y ≥ 3 ilustraciones distintas).
+- **Para revertir:** borrar `menu.jpg`, `eventos/social.jpg` y `emblema.png`, `splash.png` de 39c6703, quitar `VARIANTES` y la cabecera del emblema.
+
+## ER. Cargos del partido y semana del partido antes de las semanas electorales (8-dic-2026)
 Mecánica nueva autorizada por el dueño pese al congelamiento de §EJ. Cita literal sobre el calendario: «se debe agregar una semana antes de las semanas de elecciones». Además pidió agregar los cargos del partido que §EP no agregó por falta de datos: presidencia, secretaría general, tesorería y vocerías.
 
 - **Cargos** (`data/leyes.json › partido_estructura › cargos`, `sim/partido_estructura.gd`, `game/componentes/panel_cargos.gd`): en «Arma tu partido» (y en Congreso › Tu partido) el jugador pone en cada cargo a una de 7 figuras FICTICIAS del partido (`figuras_partido`, nombres inventados; ningún político real). Una figura ocupa un solo cargo; presidencia, secretaría y tesorería tienen 1 cupo y la vocería 2. Solo se asignan en la semana del partido. Efectos ILUSTRATIVOS, pequeños y sobre sistemas que ya existen, aplicados una vez al asignar: presidencia → +1,5 de cohesión (disciplina interna); secretaría general → +0,1 de preparación de listas por carta jugada en la etapa previa (organización territorial, se suma a la de la directiva técnica de §EB); tesorería → +1 de capital (financiamiento de campaña); cada vocería → +0,3 de aprobación (medios). Si el oficio de la figura coincide con el cargo el efecto rinde x1,5 (máximo +2,25 de cohesión). Real (Ley 18.603): los partidos tienen directiva central y esos cargos son habituales en sus estatutos; las vocerías son práctica, sin norma. Entrada del guardado: `partido_org` con `accion = "cargo"`, `region` = puesto y `valor` = figura.

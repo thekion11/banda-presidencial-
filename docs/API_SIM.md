@@ -100,7 +100,7 @@
 - `cfg() -> Dictionary` — Fila data/leyes.json › etapa_previa ({} si no existe).
 - `iniciar() -> void` — Al aplicar el partido: si el partido pide la etapa previa (partida nueva desde la interfaz) y está activa, la partida empieza en ella.
 - `hay_previa() -> bool` — true si este periodo de la carrera tuvo (o tiene) etapa previa: sus candidaturas son las inscritas y no las automáticas.
-- `semana_partido() -> bool` — true si la partida tiene la semana del partido (§EQ): una semana jugable al principio de la etapa, antes de las semanas electorales.
+- `semana_partido() -> bool` — true si la partida tiene la semana del partido (§ER): una semana jugable al principio de la etapa, antes de las semanas electorales.
 - `es_semana_partido() -> bool` — true durante la semana del partido (semana 1 de la etapa previa de una partida con la marca).
 - `semanas() -> int` — Semanas de la etapa previa (leyes.json › etapa_previa › semanas), más la semana del partido si la hay.
 - `fecha_inicio() -> String` — Primer día de la etapa: fecha_inicio, o dias antes con la semana del partido (20-jul-2025). Mismo fin y mismo cierre de inscripción.
@@ -838,7 +838,7 @@
 - `militantes() -> int` — Afiliados al partido (ilustrativo).
 - `verificar(accion: String, region: String, valor: String) -> Dictionary` — {ok} o {ok: false, razon}: directiva una vez; figura solo en regiones con lista inscrita y con tope de rostros nacionales.
 - `actuar(accion: String, region: String, valor: String) -> Dictionary` — Elige la directiva o un cabeza de lista. Sin costo en movimientos; se registra la entrada «partido_org».
-- `calidad_extra() -> float` — Preparación extra por carta jugada en la etapa previa (directiva técnica y secretaría general, §EQ).
+- `calidad_extra() -> float` — Preparación extra por carta jugada en la etapa previa (directiva técnica y secretaría general, §ER).
 - `figuras_partido() -> Dictionary` — Figuras ficticias del partido que pueden ocupar cargos: {id: {nombre, papel, oficio}}.
 - `cargo(puesto: String) -> Array` — Ids de las figuras que ocupan el puesto (vacío si nadie).
 - `cargo_de(figura_id: String) -> String` — Puesto que ocupa la figura o vacío.

@@ -47,7 +47,7 @@ func hay_previa() -> bool:
 
 
 func semana_partido() -> bool:
-	## true si la partida tiene la semana del partido (§EQ): una semana jugable al principio de la etapa, antes de las semanas electorales.
+	## true si la partida tiene la semana del partido (§ER): una semana jugable al principio de la etapa, antes de las semanas electorales.
 	return bool(cfg().get("semana_partido", {}).get("activo", false)) and bool(m.estado.partido.get("semana_partido", false))
 
 

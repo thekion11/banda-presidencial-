@@ -11,7 +11,7 @@ static func _fecha(leyes: Dictionary, etapa: String, turno: int, dia: int, ciclo
 	var cal: Dictionary = leyes["calendario"]
 	var base := String(cal["fecha_inicio_mandato"] if (etapa == "gobierno" or ciclo > 1) else cal["fecha_inicio_campana"])
 	if etapa == "previa":
-		base = EtapaPrevia.inicio(leyes["etapa_previa"], semana_partido)  # etapa previa (§DZ): desde el 27-jul-2025 (20-jul con la semana del partido, §EQ)
+		base = EtapaPrevia.inicio(leyes["etapa_previa"], semana_partido)  # etapa previa (§DZ): desde el 27-jul-2025 (20-jul con la semana del partido, §ER)
 	var t := Time.get_unix_time_from_datetime_string(base + "T00:00:00")
 	var dias := (dia - 1) if etapa == "gobierno" else (turno - 1) * 7
 	return Time.get_datetime_dict_from_unix_time(t + (dias + (dias_carrera if ciclo > 1 else 0)) * 86400)

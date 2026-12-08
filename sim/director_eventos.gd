@@ -85,7 +85,7 @@ func mes_actual() -> int:
 	var e := m.estado
 	var base := String(cal["fecha_inicio_mandato"] if (e.etapa == "gobierno" or e.ciclo > 1) else cal["fecha_inicio_campana"])
 	if e.etapa == "previa":
-		base = m.mod.previa.fecha_inicio()  # con la semana del partido parte 7 días antes (§EQ)
+		base = m.mod.previa.fecha_inicio()  # con la semana del partido parte 7 días antes (§ER)
 	var dias := (e.dia_actual - 1) if e.etapa == "gobierno" else (e.turno_actual - 1) * e.dias_por_turno
 	var total := dias + (e.dias_carrera if e.ciclo > 1 else 0)
 	if total == _mes_dias and base == _mes_base:

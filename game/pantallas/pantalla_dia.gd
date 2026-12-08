@@ -85,7 +85,7 @@ func _ready() -> void:
 # ------------------------------------------------------------------ estado -> UI
 func _refrescar() -> void:
 	var est := motor.estado
-	var sem_camp := int(datos["leyes"]["hemiciclo"]["semanas_campana"]); var pv := motor.mod.previa  # la semana del partido (§EQ) va antes de las electorales
+	var sem_camp := int(datos["leyes"]["hemiciclo"]["semanas_campana"]); var pv := motor.mod.previa  # la semana del partido (§ER) va antes de las electorales
 	if est.etapa in ["campana", "previa"]:
 		_r["dia"].text = ("Semana del partido" if pv.es_semana_partido() else "Etapa previa · Sem. %d/%d" % [est.turno_actual, pv.semanas()]) if est.etapa == "previa" else "Campaña · Sem. %d/%d" % [mini(est.turno_actual, sem_camp), sem_camp]
 	elif est.etapa == "oposicion":
