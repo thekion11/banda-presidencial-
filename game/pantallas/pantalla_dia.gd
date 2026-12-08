@@ -167,10 +167,10 @@ func _avanzar() -> void:
 	var urnas := est.eleccion_pendiente(int(datos["leyes"]["hemiciclo"]["semanas_campana"]))
 	var minimo := int(datos["leyes"]["campana"]["min_promesas"])
 	var ah := motor.movimientos.ahorro_movimientos()
-	if not _confirmar_fin and ((urnas and est.promesas_campana.size() < minimo) or (not urnas and int(ah["se_pierden"]) > 0)):
+	var pend := "" if urnas or int(ah["se_pierden"]) > 0 else Pendientes.resumen(motor)  # lo que quedó sin hacer (dueño, 8-dic-2026)
+	if not _confirmar_fin and ((urnas and est.promesas_campana.size() < minimo) or (not urnas and int(ah["se_pierden"]) > 0) or pend != ""):
 		_confirmar_fin = true
-		_avisar("Con menos de %d promesas serás intrascendente y perderás votos. Pulsa de nuevo para votar igual." % minimo if urnas else
-			"Llegaste al tope de %d: se guardan %d y se pierden %d. Pulsa de nuevo para terminar la semana." % [int(ah["tope_efectivo"]), int(ah["se_guardan"]), int(ah["se_pierden"])])
+		_avisar("Con menos de %d promesas serás intrascendente y perderás votos. Pulsa de nuevo para votar igual." % minimo if urnas else pend if pend != "" else "Llegaste al tope de %d: se guardan %d y se pierden %d. Pulsa de nuevo para terminar la semana." % [int(ah["tope_efectivo"]), int(ah["se_guardan"]), int(ah["se_pierden"])])
 		return
 	_confirmar_fin = false
 	_terminar_turno()

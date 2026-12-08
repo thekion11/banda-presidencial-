@@ -30,12 +30,13 @@ static func controles_dia(dia: Control) -> Array[String]:
 	if est.pa_actual > 0:  # lo no gastado se guarda: solo pide confirmar si el tope haría perder alguno
 		var turno0: int = est.turno_actual
 		var ah: Dictionary = dia.motor.movimientos.ahorro_movimientos()
+		var pend := Pendientes.resumen(dia.motor) != ""  # lo que queda sin hacer también pide confirmar (dueño, 8-dic-2026)
 		dia._confirmar_fin = false
 		dia._avanzar()
-		if int(ah["se_pierden"]) > 0 and (est.turno_actual != turno0 or not dia._confirmar_fin):
-			fallos.append("si se pierden movimientos por el tope, avanzar pide confirmación")
-		if int(ah["se_pierden"]) == 0 and (est.turno_actual == turno0 or dia._confirmar_fin):
-			fallos.append("si todo se guarda, avanzar termina la semana sin pedir confirmación")
+		if (int(ah["se_pierden"]) > 0 or pend) and (est.turno_actual != turno0 or not dia._confirmar_fin):
+			fallos.append("si se pierden movimientos por el tope o queda algo pendiente, avanzar pide confirmación")
+		if int(ah["se_pierden"]) == 0 and not pend and (est.turno_actual == turno0 or dia._confirmar_fin):
+			fallos.append("si todo se guarda y no queda nada pendiente, avanzar termina la semana sin pedir confirmación")
 		dia._confirmar_fin = false
 	return fallos
 
