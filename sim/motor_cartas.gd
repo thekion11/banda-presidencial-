@@ -231,7 +231,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 			return res
 	elif _con_titular(carta, ministro_id) != "":
 		var auto := ministro_id == ""  # titular automático: el riesgo de escándalo cuenta solo en parte
-		var tid := _con_titular(carta, ministro_id)
+		var tid := ministro_id if not auto else _m.gabinete.titular(String(carta["categoria"]))  # igual que _con_titular (aquí ya se sabe que es gobierno)
 		var mi: Dictionary = _m.catalogo_ministros[tid]
 		var ident: Dictionary = _m.catalogo_leyes["gabinete"]["identidad"]
 		if mi["categoria_afin"] == carta["categoria"] or auto:
@@ -296,11 +296,14 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 		_programar_diferido(carta)  # la ley ya rige: su efecto a futuro empieza a contar ahora
 	if _m.estado.etapa == "gobierno":
 		_m.economia.carta_jugada(String(carta["categoria"]), escala)  # lo ejecutado empuja la economía según su categoría (§CL)
+	var fx := _m.fx
+	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
+	var opo := _m.oposicion if _m.estado.etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto
 	for ef in carta["efectos"]:
 		if obra != null and ef["ind"] == "aprobacion":
 			continue  # la aprobación de una obra llega con la inauguración
-		var mult := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0)) if ef["ind"] == "aprobacion" and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
-		_m.fx.aplicar_efecto(ef, escala * mult * _m.oposicion.multiplicador(carta, ef), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
+		var mult := mult_pos if ef["ind"] == "aprobacion" and float(ef["delta"]) > 0.0 else 1.0  # §DF: las cartas positivas suben más la aprobación
+		fx.aplicar_efecto(ef, escala * mult * (opo.multiplicador(carta, ef) if opo != null else 1.0), region_id)  # en oposición, tu postura cambia cuánto rinde cada efecto (§CS)
 	if obra != null:
 		var final: Array = []
 		for ef in carta["efectos"]:

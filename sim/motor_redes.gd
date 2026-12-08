@@ -32,8 +32,9 @@ func foto(eventos: Array) -> void:
 	if not activa():
 		return
 	var f := {"titular": ""}
+	var est := m.estado
 	for k in _cfg()["indicadores_foto"]:
-		f[k] = m.estado.ind(String(k))
+		f[k] = est.ind(String(k))
 	for ev in eventos:
 		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and not ev.has("informe") and not ev.has("ley_presupuestos"):
 			f["titular"] = String(ev["titulo"])

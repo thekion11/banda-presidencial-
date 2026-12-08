@@ -154,13 +154,17 @@ func carta_jugada(carta: Dictionary) -> void:
 func mult_carta(carta: Dictionary) -> float:
 	## Multiplicador del efecto de una carta de gobierno: un aliado satisfecho potencia las cartas de las categorías que pide;
 	## uno descontento (bajo el umbral de malestar) frena las que rechaza. Sin aliados vale 1.
+	var coal: Dictionary = m.estado.coalicion  # una sola resolución de la referencia débil (cada acceso a `m` cuesta ~0,5 us)
+	if coal.is_empty():
+		return 1.0
 	var cfg := _cfg()
 	var bono := 0.0
-	for id in m.estado.coalicion.keys():
-		var sat := float(m.estado.coalicion[id]["satisfaccion"])
-		if sat >= float(cfg["umbral_satisfechos"]) and partidos[id]["categorias_pedidas"].has(carta["categoria"]):
+	var cat: Variant = carta["categoria"]
+	for id in coal:
+		var sat := float(coal[id]["satisfaccion"])
+		if sat >= float(cfg["umbral_satisfechos"]) and partidos[id]["categorias_pedidas"].has(cat):
 			bono += float(cfg["bono_efecto_afin"])
-		elif sat < float(cfg["umbral_malestar"]) and partidos[id]["categorias_rechazadas"].has(carta["categoria"]):
+		elif sat < float(cfg["umbral_malestar"]) and partidos[id]["categorias_rechazadas"].has(cat):
 			bono -= float(cfg["penal_efecto_rechazada"])
 	return 1.0 + clampf(bono, -float(cfg["tope_bono_efecto"]), float(cfg["tope_bono_efecto"]))
 

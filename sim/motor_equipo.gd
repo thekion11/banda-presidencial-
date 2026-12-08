@@ -73,11 +73,14 @@ func mult_categoria(categoria: String) -> float:
 	## Multiplicador de efecto para una categoría de cartas según los asesores (bueno o malo).
 	var mult := 1.0
 	for id in m.estado.asesores:
-		for clave in ["efecto_positivo", "efecto_negativo"]:
+		for clave in _CLAVES_EFECTO:
 			var ef: Dictionary = asesores[id][clave]
 			if ef["tipo"] == "categoria" and ef["categoria"] == categoria:
 				mult += float(ef["mult"]) * _factor(id, ef, clave == "efecto_positivo")
 	return maxf(0.0, mult)
+
+
+const _CLAVES_EFECTO: Array[String] = ["efecto_positivo", "efecto_negativo"]
 
 
 func efectos_amanecer() -> void:

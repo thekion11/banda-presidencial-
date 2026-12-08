@@ -18,6 +18,7 @@ var _por_etapa: Dictionary = {}  # etapa -> {"prog": [...], "alea": [...]}, en e
 var _decisiones_alea: Array[String] = []  # ids de eventos aleatorios con opciones
 var _con_actor: Array[Dictionary] = []  # eventos que mueven la relación con un actor
 var _con_ventana: Array[Dictionary] = []  # eventos que abren una ventana de oportunidad (PR-07)
+var _ventana_cat: Dictionary = {}  # categoría -> eventos de _con_ventana de esa categoría, en el mismo orden (mult_ventana se consulta por cada carta)
 var _n_catalogo: int = -1
 
 
@@ -31,10 +32,15 @@ func _indice() -> void:
 	_decisiones_alea.clear()
 	_con_actor.clear()
 	_con_ventana.clear()
+	_ventana_cat.clear()
 	for evt in _m.catalogo_eventos:
 		_por_id[String(evt["id"])] = evt
 		if evt.has("ventana"):
 			_con_ventana.append(evt)
+			var vc := String(evt["ventana"]["categoria"])
+			if not _ventana_cat.has(vc):
+				_ventana_cat[vc] = []
+			_ventana_cat[vc].append(evt)
 		if evt.has("actor"):
 			_con_actor.append(evt)
 		var et := String(evt.get("etapa", "gobierno"))
@@ -348,13 +354,14 @@ func mult_ventana(categoria: String) -> float:
 	var _m := m
 	_indice()
 	var mult := 1.0
-	if _con_ventana.is_empty():
+	var lista: Array = _ventana_cat.get(categoria, [])
+	if lista.is_empty():
 		return mult
 	var ahora := semana_abs()
-	for evt in _con_ventana:
+	for evt in lista:
 		var v: Dictionary = evt["ventana"]
 		var id := String(evt["id"])
-		if String(v["categoria"]) != categoria or not _m.estado.eventos_ocurridos.has(id):
+		if not _m.estado.eventos_ocurridos.has(id):
 			continue
 		if ahora - int(_m.estado.eventos_ocurridos[id]) >= int(v["semanas"]):
 			continue
