@@ -39,7 +39,11 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 	## Reconstruye la partida exacta desde semilla + partido + entradas del jugador.
 	if not ValidarGuardado.guardado_valido(guardado):
 		return null  # guardado con otra forma: se descarta antes de tocar el motor
-	var motor := crear(datos, int(guardado["semilla"]), guardado["partido"])
+	var partido: Dictionary = guardado["partido"]
+	if int(guardado["version"]) < ValidarGuardado.VERSION_ETAPA_PREVIA and partido.has("previa"):
+		partido = partido.duplicate(true)
+		partido.erase("previa")  # migración: un guardado de versión ≤ 12 empieza en la campaña con candidaturas automáticas
+	var motor := crear(datos, int(guardado["semilla"]), partido)
 	for e in guardado["entradas"]:
 		match String(e["tipo"]):
 			"jugar":
@@ -103,6 +107,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				motor.mod.ley_presupuestos.presentar(String(e["orientacion"]), e["retiros"], e["ajustes"])
 			"canje_promesa":
 				motor.mod.canje.canjear(int(e["idx"]), String(e["carta"]), String(e["pago"]))
+			"inscribir":
+				motor.mod.previa.inscribir(String(e["region"]), int(e["mujeres"]), int(e["hombres"]))
 			"cerrar":
 				motor.terminar_turno()
 			"eleccion":

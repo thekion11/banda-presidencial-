@@ -36,7 +36,7 @@ func _ready() -> void:
 	gui_input.connect(func(ev: InputEvent) -> void:
 		if ev is InputEventMouseButton and ev.pressed:
 			_salir())
-	add_child(Tema.fondo_hero("politica", 0.7, 0.35, "res://game/arte/marca/portada.jpg"))
+	add_child(Tema.fondo_hero("politica", 0.7, 0.35, ArtePropio.pantalla("cambio_mando", "res://game/arte/marca/portada.jpg")))
 	var banda := Control.new()
 	banda.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	banda.mouse_filter = Control.MOUSE_FILTER_IGNORE

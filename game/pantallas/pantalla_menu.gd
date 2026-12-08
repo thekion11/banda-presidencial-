@@ -15,7 +15,7 @@ var _creditos: PanelContainer
 func _ready() -> void:
 	## Dirección visual v4 (lienzo de Claude Design, artboard «Menú principal»): insignia, cinta tricolor,
 	## motas de ambiente, botón principal con halo y secundarios en grilla. Mismos textos y acciones que antes.
-	add_child(Tema.fondo_hero("politica", 0.78, 0.22, "res://game/arte/marca/portada.jpg"))  # portada nueva (vector plano); si falta, usa la de la categoría
+	add_child(Tema.fondo_hero("politica", 0.78, 0.22, ArtePropio.pantalla("menu", "res://game/arte/marca/portada.jpg")))  # portada nueva (vector plano); si falta, usa la de la categoría
 	add_child(Particulas.new())
 	var col := VBoxContainer.new()
 	col.set_anchors_preset(Control.PRESET_FULL_RECT)

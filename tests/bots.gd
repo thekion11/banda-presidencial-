@@ -312,6 +312,7 @@ static func partida_completa(datos: Dictionary, semilla: int, politica: String, 
 		partido["dificultad"] = dificultad
 	var motor := Partida.crear(datos, semilla, partido)
 	var est := motor.estado
+	jugar_previa(motor)
 	for _s in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
 		jugar_turno(motor, pol_camp, rng)
 		motor.terminar_turno()
@@ -320,6 +321,15 @@ static func partida_completa(datos: Dictionary, semilla: int, politica: String, 
 			jugar_turno(motor, pol_gob, rng)
 			motor.terminar_turno()
 	return motor
+
+
+static func jugar_previa(motor: MotorTurno) -> void:
+	## Etapa previa (§DZ), si la partida la tiene: inscribe listas completas con la cuota cumplida y pasa las semanas hasta la campaña.
+	if motor.estado.etapa != "previa":
+		return
+	motor.mod.previa.inscribir_todas()
+	while motor.estado.etapa == "previa":
+		motor.terminar_turno()
 
 
 static func elegir(motor: MotorTurno, datos: Dictionary, politica: String, rng: RandomNumberGenerator) -> bool:

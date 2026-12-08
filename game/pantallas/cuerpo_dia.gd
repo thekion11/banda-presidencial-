@@ -177,7 +177,7 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_tr.pressed.connect(d._abrir_urbano)
 	var b_mu := Barras.boton_redondo("globe")
 	b_mu.name = "AccesoMundo"
-	b_mu.visible = Desbloqueos.visible(d.motor, "mundo")  # §DV
+	b_mu.visible = Desbloqueos.visible(d.motor, "mundo")  # §DW
 	b_mu.tooltip_text = "Mundo: países, visitas y organismos"
 	b_mu.pressed.connect(func() -> void:
 		d.set_meta("vista_nacion", 4)

@@ -16,6 +16,12 @@ static func lista(motor: MotorTurno) -> Array[Dictionary]:
 			out.append({"pestana": "comite", "texto": "%d %s del Comité por aprobar" % [est.propuestas_abiertas.size(), "propuesta" if est.propuestas_abiertas.size() == 1 else "propuestas"]})
 		if investigacion_libre(motor):
 			out.append({"pestana": "gabinete", "texto": "un cupo de investigación libre en Ciencia"})
+	if est.etapa == "previa" and motor.mod.previa.inscripcion_abierta():  # etapa previa (§DZ): regiones sin candidaturas y cuota de género
+		var sin: int = motor.mod.previa.regiones_sin_inscribir().size()
+		if sin > 0:
+			out.append({"pestana": "congreso", "texto": "%d %s sin candidaturas inscritas (cierra el 18 de agosto)" % [sin, "región" if sin == 1 else "regiones"]})
+		if not bool(motor.mod.previa.cuota()["ok"]):
+			out.append({"pestana": "congreso", "texto": "la cuota de género de tus candidaturas (ningún sexo sobre el 60 %)"})
 		var adp = motor.mod.adp if motor.mod != null else null  # §DS: nombramientos directos dentro del plazo de la ley
 		if adp != null and adp.activa() and adp.en_plazo() and adp.cupos_restantes() > 0:
 			out.append({"pestana": "gabinete", "texto": "%d nombramientos directos de la ADP (quedan %d semanas)" % [adp.cupos_restantes(), adp.semanas_restantes()]})

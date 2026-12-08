@@ -220,6 +220,9 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
 	capa.set_meta("atras", "Responde el evento para seguir.")  # Atrás no salta un evento ni una votación
 	capa.add_child(_fondo_radial())
+	var arte_ev := ArtePropio.evento(ev)  # §DX: fondo propio del evento (por id o por familia), si existe
+	if arte_ev != "":
+		capa.add_child(Tema.fondo_hero("", 0.5, 0.3, arte_ev))
 	if ev.get("votacion", null) != null:  # votación del Congreso: música de tensión mientras está en pantalla
 		Musica.tension(true)
 		capa.tree_exiting.connect(func() -> void: Musica.tension(false))

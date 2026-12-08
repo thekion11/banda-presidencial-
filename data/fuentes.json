@@ -1528,6 +1528,16 @@
     "vigencia_dias": 365,
     "es_ilustrativa": true
   },
+  {
+    "id": "loc_18700_art3bis_candidaturas",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Ley 18.700, art. 3 bis y art. 4 (texto de la Ley 20.840): en cada distrito o circunscripción los partidos o pactos declaran como máximo el número inmediatamente superior al de escaños a elegir; de la totalidad de candidaturas a diputado o senador declaradas por los partidos (haya o no pacto) ni hombres ni mujeres pueden superar el 60 %, y el incumplimiento rechaza todas las candidaturas del partido. El 8-dic-2026 Ley Chile no cargó de forma automática; las reglas se contrastaron con textos de la ley en búsqueda web (Ley Chile idLey=18700 en el índice, Justia Chile y PDBA Georgetown). Fecha de cierre de inscripción (18-ago-2025): servel_elecciones_2025",
+    "url": "https://www.bcn.cl/leychile/navegar?idLey=18700",
+    "fecha_corte": "2026-12-08",
+    "vigencia_dias": 1825,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": false
+  },
   {"id": "ley_19882_art36bis", "institucion": "Diario Oficial de la República de Chile / BCN Ley Chile", "titulo": "Ley 19.882, art. trigésimo sexto bis (agregado por la Ley 20.955, 2016): hasta doce jefes superiores de servicio afectos a ADP eximidos del concurso, decretos dentro de los tres meses siguientes al inicio del período presidencial, una sola vez por cargo. Texto leído en el D. 556 de Hacienda (Diario Oficial 7-may-2022, CVE 2125158), que lo transcribe.", "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2022/05/07/43247/01/2125158.pdf", "fecha_corte": "2026-12-08", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": true},
   {"id": "adp_servicios_primer_nivel", "institucion": "Servicio Civil (Dirección Nacional del Servicio Civil)", "titulo": "Servicios con jefe superior de primer nivel jerárquico adscrito al Sistema de Alta Dirección Pública (lista de 18 servicios del juego; contrastar con el catálogo vigente)", "url": "https://www.serviciocivil.cl/sistema-de-alta-direccion-publica-2/", "fecha_corte": "2026-12-08", "vigencia_dias": 365, "es_ilustrativa": false, "verificado_contra_texto": false}
 ]
