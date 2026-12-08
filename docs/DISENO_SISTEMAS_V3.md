@@ -63,7 +63,7 @@
 **Objetivo.** Una línea de progreso de mediano plazo: el gobierno financia programas (I+D, CORFO, ANID, universidades) que tras varias semanas **desbloquean cartas** y dan bonos permanentes pequeños.
 
 **Mecánica.**
-- Árbol corto de **~18 tecnologías** en 4 ramas: Energía (hidrógeno verde, litio con valor agregado, almacenamiento), Minería (fundición limpia, relaves), Estado digital (Clave Única 2.0, interoperabilidad, ciberseguridad), Agro y agua (desalación, riego tecnificado, semillas resistentes).
+- Árbol corto de **~18 tecnologías** en 4 ramas: Energía (hidrógeno verde, litio con valor agregado, almacenamiento), Minería (fundición limpia, relaves), Estado digital (Nueva Clave Única, interoperabilidad, ciberseguridad), Agro y agua (desalación, riego tecnificado, semillas resistentes).
 - Un **cupo de investigación**: 1 programa activo (2 con el punto de habilidad «Ciencia», ver C). Cada tecnología tiene `costo_fiscal_semanal`, `semanas`, `requisitos` y `desbloquea` (ids de cartas en `cartas_curadas.json` o nuevas `tec_*`).
 - Progreso semanal en `amanecer()`; puede acelerarse con presupuesto ministerial del sector (reutiliza `motor_presupuesto.fraccion_alineada`).
 - Al completar: cartas al mazo (`motor_mazo`), un bono permanente (p. ej. +0,02 al crecimiento de `motor_economia` vía «empujar» la media, o −riesgo_ejecucion en obras del sector) y un titular en el noticiero.
