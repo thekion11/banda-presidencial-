@@ -52,7 +52,7 @@ func _ready() -> void:
 	(_r["ev_cab"] as Control).gui_input.connect(func(ev: InputEvent) -> void:  # el evento del día, completo
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and String(_r["ev_cab"].text) != "":
 			_avisar("%s · %s. %s" % [String(_r["ev_hora"].text).replace("• ", ""), _r["ev_titulo"].text, _r["ev_sub"].text]))
-	Barras.conectar_ayudas(_r, _avisar)  # tocar el rayo explica los movimientos; tocar «Fiscal», la credibilidad fiscal (ítem 172)
+	Barras.conectar_ayudas(_r, _avisar); PanelPorQue.conectar(_r, func() -> Control: return _capa, func() -> MotorTurno: return motor)  # rayo: movimientos; chips: «¿Por qué pasó esto?»
 	_raiz = raiz
 	_nav = Barras.nav(_abrir_panel, false, "", Callable(), "Coalición" if motor.estado.etapa == "oposicion" else "Gabinete")
 	raiz.add_child(_nav)
