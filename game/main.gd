@@ -251,7 +251,7 @@ func mostrar_gabinete() -> void:
 
 
 func _guardado_ok(g: Variant) -> bool:
-	return g is Dictionary and g.has("semilla") and g.has("entradas") and String(g.get("huella_datos", "")) == _huella_datos and ValidarGuardado.guardado_valido(g)
+	return g is Dictionary and g.has("semilla") and g.has("entradas") and str(g.get("huella_datos", "")) == _huella_datos and ValidarGuardado.guardado_valido(g)
 
 
 func continuar_guardado() -> void:
@@ -264,7 +264,7 @@ func continuar_guardado() -> void:
 			DirAccess.copy_absolute(ProjectSettings.globalize_path(RUTA_RESPALDO), ProjectSettings.globalize_path(RUTA_GUARDADO))
 			g = b
 			recuperado = true
-	if not (g is Dictionary) or not g.has("semilla") or not g.has("entradas") or String(g.get("huella_datos", "")) != _huella_datos:
+	if not (g is Dictionary) or not g.has("semilla") or not g.has("entradas") or str(g.get("huella_datos", "")) != _huella_datos:
 		push_warning("Guardado dañado o incompatible con esta versión de los datos.")
 		# se conserva una copia (por si sirve para diagnosticar) y se quita el original: así el botón no reaparece fallando otra vez
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO), ProjectSettings.globalize_path("user://guardado_descartado.json"))
