@@ -64,7 +64,7 @@ func _init() -> void:
 	var mapa := MapaContinente.new()
 	mapa.size = Vector2(390, 400)
 	mapa.cargar(PanelNacionCompleto.datos_sudamerica(), PanelNacionCompleto.datos_vecinos())
-	mapa.al_soltar_carta = func(_i: int, _iso: String) -> void: pass
+	mapa.acepta_cartas = true
 	var punto := Vector2(-1, -1)
 	for y in range(0, 400, 4):
 		for x in range(0, 280, 4):

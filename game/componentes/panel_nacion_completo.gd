@@ -105,7 +105,8 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 	cont.poner_fichas(fichas)  # dentro del mapa: el selector conserva sus 7 hijos
 	if con_fichas:
 		info.text += " Arrastra una carta exterior sobre un país para jugarla ahí."
-	cont.al_soltar_carta = _soltar_exterior.bind(motor, cont, fichas, info, vec, al_cambiar)  # sin lambda: no retiene el mapa
+	cont.acepta_cartas = true
+	cont.carta_soltada.connect(_soltar_exterior.bind(motor, cont, fichas, info, vec, al_cambiar))  # señal: se desconecta sola al liberar el mapa
 	cont.pais_tocado.connect(func(iso: String) -> void:
 		var d: Dictionary = vec["paises"].get(iso, {})
 		info.text = "%s · relación %d/100 · %s%s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", "")),

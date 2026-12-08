@@ -3,6 +3,7 @@ extends Control
 ## Sudamérica en 2D (Natural Earth, mapa ilustrativo): cada país coloreado por su relación con Chile; las potencias van como íconos fuera del mapa.
 
 signal pais_tocado(iso: String)
+signal carta_soltada(idx: int, iso: String)  # §EE: carta de relaciones exteriores soltada sobre un país
 
 var _geo: Dictionary = {}
 var _vec: Dictionary = {}
@@ -11,7 +12,7 @@ var relaciones: Dictionary = {}  # iso -> relación actual (base + eventos de la
 var pines: Dictionary = {}  # iso -> texto de la gestión exterior (PR-06: cartas de política exterior jugadas)
 var _tri: Dictionary = {}  # iso -> Array[PackedVector2Array] ya limpios
 var margen_sup: float = 0.0  # alto de la franja de fichas exteriores (§EE), si hay
-var al_soltar_carta: Callable  # §EE: func(idx, iso) al soltar una carta de relaciones exteriores sobre un país
+var acepta_cartas: bool = false  # §EE: el panel escucha carta_soltada
 
 
 func cargar(geo: Dictionary, vecinos: Dictionary) -> void:
@@ -107,7 +108,7 @@ func _gui_input(ev: InputEvent) -> void:
 
 func _can_drop_data(pos: Vector2, data: Variant) -> bool:
 	## Solo cartas de relaciones exteriores (FichasExteriores) y sobre un país que no sea Chile; resalta el país bajo el dedo.
-	if not (data is Dictionary and bool(data.get("carta_exterior", false)) and al_soltar_carta.is_valid()):
+	if not (data is Dictionary and bool(data.get("carta_exterior", false)) and acepta_cartas):
 		return false
 	var iso := iso_en(pos)
 	if iso != seleccion and iso != "":
@@ -117,7 +118,7 @@ func _can_drop_data(pos: Vector2, data: Variant) -> bool:
 
 
 func _drop_data(pos: Vector2, data: Variant) -> void:
-	al_soltar_carta.call(int(data["idx"]), iso_en(pos))
+	carta_soltada.emit(int(data["idx"]), iso_en(pos))
 
 
 func _centro(iso: String, r: Rect2) -> Vector2:
