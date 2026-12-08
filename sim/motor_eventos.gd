@@ -266,6 +266,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	if idx < 0 or idx >= ops.size():
 		return {"ok": false, "razon": "opcion_invalida"}
 	var op: Dictionary = ops[idx]
+	_m.fx.causa_en_curso = "tu decisión en «%s»" % String(evt.get("titulo", evento_id))  # panel «¿Por qué pasó esto?»: solo salida
 	for ef in op["efectos"]:
 		_m.fx.aplicar_efecto(ef, 1.0, "")
 	var salio_mal := false
@@ -283,6 +284,7 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 		salio_mal = true
 		for ef in op["riesgo"]["efectos"]:
 			_m.fx.aplicar_efecto(ef, 1.0, "")
+	_m.fx.causa_en_curso = ""
 	var ahora := semana_abs()
 	var futuro := 0
 	if op.has("diferido"):

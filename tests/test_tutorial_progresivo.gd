@@ -65,6 +65,20 @@ func _correr() -> void:
 	Ajustes.poner("mostrar_todo", true)
 	_check(not Desbloqueos.activo(m) and Desbloqueos.visible(m, "ciencia"), "«Mostrar todo» apaga la entrada gradual")
 	Ajustes.poner("mostrar_todo", false)
+	# §DW: botón «Mostrar todo» en la barra de Gabinete mientras algo sigue oculto; lo apaga al instante
+	_check(Desbloqueos.quedan_ocultas(m) and _tabs(m).has("Mostrar todo"), "con pestañas ocultas, Gabinete muestra «Mostrar todo»")
+	_check(Desbloqueos.texto_aviso(["redes"] as Array[String]).contains("Mostrar todo"), "el aviso «Nuevo» nombra el botón")
+	var huella_antes := m.estado.calcular_huella()
+	var g := PanelGestion.crear(m, func(_t: String) -> void: pass, func() -> void: pass)
+	for b in g.find_children("*", "Button", true, false):
+		if (b as Button).text == "Mostrar todo":
+			(b as Button).pressed.emit()
+	g.free()
+	_check(Ajustes.leer("mostrar_todo") and not Desbloqueos.activo(m), "tocar «Mostrar todo» apaga la entrada gradual")
+	_check(not _tabs(m).has("Mostrar todo"), "sin nada oculto, el botón desaparece")
+	_check(huella_antes == (m.estado.calcular_huella()), "el botón no toca la partida")
+	Ajustes.poner("mostrar_todo", false)
+	Ajustes.guardar()
 	for k in Desbloqueos.TEXTOS.keys():
 		var txt := String(Desbloqueos.TEXTOS[k][1])
 		_check(txt.length() <= 120 and txt.ends_with("."), "texto breve de %s" % k)

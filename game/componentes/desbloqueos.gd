@@ -7,6 +7,7 @@ extends RefCounted
 ## empezaron con esta función (su semilla no es la registrada) y en partidas creadas sin pasar por el menú (pruebas).
 
 const PREF := "progresivo"  # en user://preferencias.json (Tutorial.ruta): {"semilla": int, "vistos": [claves anunciadas]}
+const PISTA := "¿Prefieres verlo todo ya? Toca «Mostrar todo» en Gabinete."  # dueño, 8-dic-2026 (§DW): «poder sacarlo con un boton»
 const TEXTOS := {
 	"equipo": ["Equipo", "En Gabinete › Equipo contratas asesores que suman movimientos cada semana."],
 	"redes": ["Redes", "En Mapa › Redes ves el muro de la semana: lo que se comenta de tu gobierno y de tus rivales."],
@@ -84,7 +85,7 @@ static func texto_aviso(claves: Array[String]) -> String:
 	var nombres: Array[String] = []
 	for k in claves:
 		nombres.append(String(TEXTOS[k][0]))
-	return "Nuevo: %s. %s" % [", ".join(nombres), String(TEXTOS[claves[0]][1])]
+	return "Nuevo: %s. %s %s" % [", ".join(nombres), String(TEXTOS[claves[0]][1]), PISTA]
 
 
 static func anunciar(motor: MotorTurno, avisar: Callable) -> void:
@@ -98,3 +99,19 @@ static func anunciar(motor: MotorTurno, avisar: Callable) -> void:
 	d[PREF]["vistos"] = vistos
 	Tutorial.escribir(d)
 	avisar.call(texto_aviso(nuevas))
+
+
+static func quedan_ocultas(motor: MotorTurno) -> bool:
+	## ¿Hay pestañas o vistas que la entrada gradual aún esconde? Si sí, Gabinete muestra el botón «Mostrar todo».
+	if not activo(motor):
+		return false
+	for k in TEXTOS.keys():
+		if not visible(motor, String(k)):
+			return true
+	return false
+
+
+static func apagar() -> void:
+	## Botón «Mostrar todo» (§DW): apaga la entrada gradual al instante, igual que Opciones › «Mostrar todo desde el inicio».
+	Ajustes.poner("mostrar_todo", true)
+	Ajustes.guardar()
