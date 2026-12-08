@@ -21,9 +21,9 @@ Ilustración editorial plana en vector, estilo infografía de prensa moderna, fo
 | 1 | Gráfico destacado de Play (portada de la ficha) | 1 | 1024 × 500 | PNG o JPG 24 bits, **sin transparencia** | `docs/tienda/feature_1024x500.png` | No |
 | 2 | Ícono de tienda (rediseño opcional; ya existe uno) | 1 | 512 × 512 | PNG 32 bits | `game/arte/marca/icono_512.png` (+ `icono_fg_432.png` frente transparente y `icono_bg_432.png` fondo, ícono adaptable) | No |
 | 3 | Fondo para las capturas de tienda | 1 | 1080 × 1920 | PNG sin transparencia | `docs/tienda/fondo_capturas.png` | No |
-| 4 | Retratos ficticios de ministros y personajes | 12 iniciales | 512 × 512 (se muestra en círculo) | PNG con fondo `#16405F` liso | `game/arte/retratos/<id>.png` | **Sí** (hoy los retratos se dibujan por código) |
+| 4 | Retratos ficticios de ministros y personajes | 12 iniciales | 512 × 512 (se muestra en círculo) | PNG con fondo `#16405F` liso | `game/arte/retratos/<id>.png` | No (§DX: si la imagen existe se usa; si no, el dibujo por código) |
 | 5 | Arte de cartas: reemplazo o mejora por categoría | 38 existentes | 1280 × 1024 (el juego usa 640 × 512) | JPG calidad 85 | `game/arte/cartas/<categoria>.jpg` | No (mismo nombre reemplaza) |
-| 6 | Fondos de eventos por tipo | 8 | 1080 × 1440 (3:4) | JPG calidad 85 | `game/arte/eventos/<tipo>.jpg` | **Sí** (hoy el evento usa el arte de su carta) |
+| 6 | Fondos de eventos por tipo | 8 | 1080 × 1440 (3:4) | JPG calidad 85 | `game/arte/eventos/<familia>.jpg` | No (§DX: si la imagen existe se usa; si no, el fondo de siempre) |
 | 7 | Pantalla de carga (splash; ya existe) | 1 | 1080 × 1920 | PNG | `game/arte/marca/splash.png` | No |
 
 **Capturas de tienda:** Google Play exige capturas reales del juego (2 a 8, teléfono 9:16, mínimo 1080 × 1920). Se sacan del juego con `tests/captura_comparar.gd` o desde el teléfono; Gemini solo hace el **fondo** (pieza 3) y Claude compone encima la captura y un titular corto (textos de `docs/FICHA_TIENDA.md`). No inventar pantallas que el juego no tiene.
@@ -60,10 +60,24 @@ Horizontal 5:4. [Escena de la categoría]. Sujeto central grande; el tercio infe
 Tecnología (cartas permanentes con borde celeste, §DI): mismo estilo pero el acento es celeste `#5BC0EB` en vez de dorado; archivo `tecnologia.jpg`.
 
 ### 2.6 Fondos de eventos (1080 × 1440, 3:4)
-Tipos: `crisis`, `protesta`, `desastre_natural`, `escandalo`, `economia`, `internacional`, `congreso`, `celebracion`.
+Familias (las de `data/eventos.json › familia`, que es como el juego busca el archivo): `politica`, `ministerio`, `social`, `externo`, `cadena`, `economia`, `institucion`, `naturaleza`, `vecino`, `medios`, `comision`, `oposicion`, `memoria`, `partido`. Prioridad por cantidad de eventos: `politica`, `ministerio`, `social`, `externo`, `cadena`, `economia`, `institucion`, `naturaleza`.
 ```
 Vertical 3:4. [Escena: p. ej. «multitud de siluetas anónimas con pancartas sin texto frente a un edificio público, humo leve»]. Composición con el sujeto en la mitad superior; la mitad inferior casi lisa en océano #0B2236 porque ahí va el texto del evento. Atmósfera [tensa/esperanzadora], sin rostros.
 ```
+
+## 2.7 Dónde dejar las imágenes (el juego las toma solas, §DX)
+El juego busca estas rutas; si el archivo existe lo muestra, y si no, sigue con el diseño actual. No hay que tocar código: basta copiar el archivo con el nombre exacto y abrir el proyecto en Godot (lo importa solo). Formatos: `.png`, `.jpg` o `.webp` (se prueba en ese orden). Las imágenes se cargan solo cuando se dibujan por primera vez (`game/componentes/arte_propio.gd`).
+
+| Qué | Ruta | Nombre del archivo | Si falta |
+|---|---|---|---|
+| Arte de una carta concreta | `game/arte/cartas_id/` | `<id de la carta>` de `data/cartas.json` (p. ej. `viv_acelerar.jpg`) | arte de su categoría (`game/arte/cartas/<categoria>.jpg`) |
+| Arte de una categoría de cartas | `game/arte/cartas/` | `<categoria>.jpg` (reemplaza el actual) | — |
+| Fondo de un evento concreto | `game/arte/eventos/` | `<id del evento>` de `data/eventos.json` | el de su familia |
+| Fondo de una familia de eventos | `game/arte/eventos/` | `<familia>` (lista en §2.6) | fondo radial de siempre |
+| Retrato de un ministro o candidato | `game/arte/retratos/` | `<id>` de `data/ministros.json` (los presentadores de TV: `tv_<id>`) | busto dibujado por código |
+| Fondo de pantalla | `game/arte/pantallas/` | `menu`, `cambio_mando`, `fin_mandato`, `derrota` | portada o arte de categoría actual |
+
+La lista de §2.4 (`ministra_interior`, …) sirve para encargar los personajes; al integrarlos se guardan con el `id` del ministro de `data/ministros.json`. El peso cuenta para el APK (< 150 MB): cartas < 120 KB, eventos y pantallas < 250 KB, retratos < 60 KB.
 
 ## 3. Revisión antes de integrar (la hace Claude)
 1. Recorte al tamaño exacto y peso (cartas < 120 KB, eventos < 250 KB): el APK debe seguir bajo 150 MB.

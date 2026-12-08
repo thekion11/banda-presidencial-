@@ -120,6 +120,7 @@ class Retrato extends Control:
 	var estilo := ""
 	var femenino := false
 	var canas := false
+	var propio: Texture2D = null  # §DX: retrato propio en game/arte/retratos/<id>, si existe
 
 	func _init(id: String, p_estilo: String, alias: String, rasgos: Dictionary = {}) -> void:
 		## `rasgos` (ministros.json › retrato, opcional): recreación ilustrada que evoca a la figura del alias; nunca una foto.
@@ -127,6 +128,7 @@ class Retrato extends Control:
 		estilo = p_estilo
 		femenino = alias.begins_with("La ")
 		canas = bool(rasgos.get("canas", false))
+		propio = ArtePropio.textura(ArtePropio.retrato(id))
 		custom_minimum_size = Vector2(60, 64)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -134,6 +136,10 @@ class Retrato extends Control:
 		var w := size.x
 		var h := size.y
 		draw_style_box(Tema.caja(Color("#0E2A42"), 8, Color("#2A6290"), 1), Rect2(Vector2.ZERO, size))
+		if propio != null:  # cuadrado centrado dentro del marco
+			var lado := minf(w, h) - 4.0
+			draw_texture_rect(propio, Rect2((w - lado) * 0.5, (h - lado) * 0.5, lado, lado), false)
+			return
 		var piel: Color = PIELES[semilla % PIELES.size()]
 		var pelo: Color = Color("#C9C9C9") if canas else PELOS[(semilla / 7) % PELOS.size()]
 		var traje: Color = TRAJES.get(estilo, Tema.PANEL)
