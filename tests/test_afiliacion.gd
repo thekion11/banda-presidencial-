@@ -32,7 +32,7 @@ func _init() -> void:
 	var base: Dictionary = datos["coalicion"][0]
 	var ind := GeneradorPartido.construir_partido_afiliado("independiente", {}, "Candidatura Independiente", "IND", "metropolitana", resp, datos["ideologia"], cfg)
 	var exi := GeneradorPartido.construir_partido_afiliado("existente", base, String(base["nombre"]), String(base["sigla"]), "metropolitana", _tipado(resp.slice(0, 3)), datos["ideologia"], cfg)
-	_check(float(ind["indicadores_iniciales"]["aprobacion"]) < float(propio["indicadores_iniciales"]["aprobacion"]), "el independiente parte un poco más abajo (§EE «2 b»: un poco más difícil)")
+	_check(float(cfg["opciones"]["independiente"]["factor_dependencia"]) < 1.0, "el independiente depende menos de los partidos (§ED, en vez de un bono plano)")
 	_check(int(propio["escanos_propios"]) == 0, "el partido recién fundado parte con 0 escaños propios (bug 3, decisión del 4-dic-2026)")
 	_check(int(ind["escanos_propios"]) == 0, "el independiente parte con 0 escaños propios (punto 102, decisión del 4-dic-2026)")
 	_check(float(exi["indicadores_iniciales"]["cohesion"]) > float(propio["indicadores_iniciales"]["cohesion"]) - 25.0, "el partido existente aporta cohesión")
