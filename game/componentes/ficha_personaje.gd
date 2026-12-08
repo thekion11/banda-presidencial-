@@ -1,7 +1,7 @@
 class_name FichaPersonaje
 extends RefCounted
 ## V3-20: ficha del personaje del jugador (biografía, habilidad, rasgos, estilo vigente). Se abre desde la pausa (escritorio) y desde la
-## pestaña Gabinete (teléfono). Gobernando ofrece cambiar de estilo una vez por gobierno pagando capital (MotorPersonaje.cambiar_estilo,
+## hoja «Partido» de Gestión (teléfono). Gobernando ofrece cambiar de estilo una vez por gobierno pagando capital (MotorPersonaje.cambiar_estilo,
 ## entrada «ext»). V3-17/18/19: reputación y pasado, relaciones con figuras ficticias (gestos «Acercarte» y «Enfrentar», uno por semana)
 ## y cómo reaccionan ministros, Congreso, oposición y prensa a tu estilo. Atrás (meta «atras») o «Cerrar» la quitan.
 

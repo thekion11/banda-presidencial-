@@ -1,6 +1,6 @@
 class_name SeccionSubsidios
 extends RefCounted
-## «Gasto permanente» en la pestaña «Fondos» del panel Gabinete (docs/DISENO_SISTEMAS_V3.md §E, paso V3-12; dueño, 4-dic-2026: «solo lo que
+## «Gasto permanente» en la hoja «Hacienda» de Gestión (antes pestaña «Fondos») (docs/DISENO_SISTEMAS_V3.md §E, paso V3-12; dueño, 4-dic-2026: «solo lo que
 ## la ley permite, según la ley hay algunos gastos no modificables»). Costo semanal total y cada subsidio con su base legal; solo los
 ## flexibles tienen botones para bajar, subir o derogar. Solo lee y llama a motor.mod.subsidios (panel(), ajustar(), derogar()).
 

@@ -98,10 +98,13 @@ static func recorrer(arbol: SceneTree, visitar: Callable, alto: int = 844) -> vo
 	for h in dia._capa.get_children():
 		if h is Control and h != dia._toast:
 			h.queue_free()
-	PanelGestion.pestana = "fondos"  # presupuesto extra a ministerios
-	dia._abrir_panel("gabinete")
-	await paso.call("gabinete › fondos")
-	PanelGestion.pestana = "gabinete"
+	dia._abrir_panel("gabinete")  # menús propios de Gestión: Hacienda (presupuesto, impuestos, empresas), Mundo y Partido
+	for h in HojasGestion.disponibles(dia.motor):
+		HojasGestion.abrir(dia._zona_panel, String(h[0]), dia.motor, func(_t: String) -> void: pass, func() -> void: pass)
+		await paso.call("gestión › " + String(h[0]))
+		for c in dia._capa.get_children():
+			if c is Control and c != dia._toast:
+				c.queue_free()
 	var ayuda := Tutorial.new()
 	ayuda.pasos = Tutorial.PASOS_GOBIERNO
 	ayuda.clave = "ayuda_gobierno"

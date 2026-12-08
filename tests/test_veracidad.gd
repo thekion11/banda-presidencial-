@@ -33,6 +33,15 @@ func _sin_punto_decimal(raiz: Node, donde: String) -> void:
 			_check(_decimal.search(t) == null, "%s: «%s» usa punto decimal" % [donde, t.left(60)])
 
 
+func _abrir_hacienda(dia: PantallaDia) -> Control:
+	## Gestión › «Hacienda» (antes la pestaña «Fondos»): toca el acceso de la fila de hojas y devuelve la hoja abierta.
+	dia._abrir_panel("gabinete")
+	await _cuadros(2)
+	(dia._zona_panel.find_child("Hoja_hacienda", true, false) as Button).pressed.emit()
+	await _cuadros(2)
+	return dia._capa.find_child("HojaHacienda", false, false) as Control
+
+
 func _hay(raiz: Node, texto: String) -> bool:
 	return raiz.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text.contains(texto) and not l.is_queued_for_deletion())
 
@@ -173,26 +182,24 @@ func _correr() -> void:
 			if h is Control and h != dia._toast:
 				h.queue_free()
 		await _cuadros(1)
-	# presupuesto extra a ministerios (Gabinete › Fondos): la cabecera dice lo del motor y asignar desde la pantalla lo activa
-	PanelGestion.pestana = "fondos"
-	dia._abrir_panel("gabinete")
-	await _cuadros(2)
+	# presupuesto extra a ministerios (Gestión › Hacienda): la cabecera dice lo del motor y asignar desde la pantalla lo activa
+	var hoja := await _abrir_hacienda(dia)
 	var pp := motor.presupuesto.panel()
-	_check(_hay(dia._zona_panel, "Este año: %s de %s de fiscal usados · %d de %d ministerios con extra" % [Tema.dec(float(pp["gastado_anio"]), 0), Tema.dec(float(pp["tope_anual"]), 0), int(pp["simultaneos"]), int(pp["max_simultaneos"])]), "fondos: la cabecera coincide con el motor")
+	_check(_hay(hoja, "Este año: %s de %s de fiscal usados · %d de %d ministerios con extra" % [Tema.dec(float(pp["gastado_anio"]), 0), Tema.dec(float(pp["tope_anual"]), 0), int(pp["simultaneos"]), int(pp["max_simultaneos"])]), "fondos: la cabecera coincide con el motor")
 	var libre: Array = (pp["ministerios"] as Array).filter(func(x: Dictionary) -> bool: return bool(x["puede_asignar"]) and (x["niveles_posibles"] as Array).has("pequeno"))
 	if not libre.is_empty():
 		PanelPresupuesto._abierto = String(libre[0]["slot"])
-		dia._abrir_panel("gabinete")
-		await _cuadros(2)
-		var nb: Array = dia._zona_panel.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with(String(pp["niveles"]["pequeno"]["nombre"]).replace("Refuerzo ", "").capitalize()))
+		hoja.queue_free()
+		hoja = await _abrir_hacienda(dia)
+		var nb: Array = hoja.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text.begins_with(String(pp["niveles"]["pequeno"]["nombre"]).replace("Refuerzo ", "").capitalize()))
 		_check(nb.size() == 1, "fondos: la fila desplegada ofrece el refuerzo pequeño")
 		if nb.size() == 1:
 			(nb[0] as Button).pressed.emit()
 			await _cuadros(2)
 			var tras: Array = (motor.presupuesto.panel()["ministerios"] as Array).filter(func(x: Dictionary) -> bool: return String(x["slot"]) == String(libre[0]["slot"]))
 			_check(not tras.is_empty() and bool(tras[0]["activo"]) and String(tras[0]["nivel"]) == "pequeno", "fondos: asignar desde la pantalla deja el extra activo en el motor")
-		_sin_punto_decimal(dia, "fondos")
-	PanelGestion.pestana = "gabinete"
+		_sin_punto_decimal(hoja, "fondos")
+	hoja.queue_free()
 	PanelPresupuesto._abierto = ""
 	# agenda legislativa (pestaña Congreso): el contador y la lista dicen lo del motor, y presentar desde la pantalla la agrega
 	dia._abrir_panel("congreso")

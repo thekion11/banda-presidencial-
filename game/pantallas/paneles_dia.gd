@@ -69,6 +69,8 @@ static func congreso(motor: MotorTurno, al_abrir_obra: Callable = Callable(), al
 		var sv := SeccionVeto.crear(motor, al_presentar)
 		if sv != null:
 			col.add_child(sv)
+	if est.etapa == "gobierno":  # facultades presidenciales (balas de plata): el baúl junto a la fecha, también desde el Congreso
+		col.add_child(_boton_facultades(motor))
 	var der := col  # lo que va después de las cámaras: en el teléfono sigue en la misma columna
 	var raiz: BoxContainer = col
 	if Disposicion.activa():  # escritorio ancho: las cámaras a la izquierda y la tramitación, las obras y el legado a la derecha
@@ -183,3 +185,15 @@ static func _propuestas_texto(motor: MotorTurno, region: String) -> String:
 	if n == 0:
 		return ""
 	return " · %d %s" % [n, "propuesta nueva" if n == 1 else "propuestas nuevas"]
+
+
+static func _boton_facultades(motor: MotorTurno) -> Control:
+	var b := Tema.boton_secundario("Facultades presidenciales (%d de %d)  ›" % [motor.balas.usos_restantes(), int(motor.balas.baul()["usos_habilitados"])], Tema.ORO, 44)
+	b.name = "BotonFacultadesCongreso"
+	b.pressed.connect(func() -> void:
+		var p: Node = b
+		while p != null and not (p is PantallaDia):
+			p = p.get_parent()
+		if p != null:
+			(p as PantallaDia)._abrir_baul())
+	return b

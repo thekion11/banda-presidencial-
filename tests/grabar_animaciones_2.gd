@@ -128,21 +128,22 @@ func _correr() -> void:
 	_limpiar()
 	# 3) Fondos a un ministerio
 	await _rotulo("Presupuesto extra\na un ministerio")
-	PanelGestion.pestana = "fondos"
 	dia._abrir_panel("gabinete")
+	var hoja := HojasGestion.abrir(dia._zona_panel, "hacienda", dia.motor, func(_t: String) -> void: pass, func() -> void: pass)
 	await _esperar(1.0)
-	var dar := _boton(dia._zona_panel, "")
-	for b in dia._zona_panel.find_children("*", "Button", true, false):
+	var dar := _boton(hoja, "")
+	for b in hoja.find_children("*", "Button", true, false):
 		if not (b as Button).find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text == "Dar extra").is_empty():
 			dar = b
 			break
 	if dar != null:
 		dar.pressed.emit()
 		await _esperar(1.4)
-		var nivel := _boton(dia._zona_panel, "Pequeño")
+		var nivel := _boton(hoja, "Pequeño")
 		if nivel != null:
 			nivel.pressed.emit()
 	await _esperar(2.2)
+	hoja.queue_free()
 	# 4) Coalición
 	await _rotulo("Tu coalición")
 	PanelGestion.pestana = "coalicion"

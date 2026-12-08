@@ -1,9 +1,10 @@
 class_name PanelGestion
 extends VBoxContainer
-## Panel "Gabinete" de la barra inferior: pestañas Gabinete, Equipo (asesores), Coalición e Internos (movimientos internos), Fondos y Ciencia (investigación de tecnologías, V3-25).
+## Panel "Gestión" de la barra inferior: pestañas Gabinete, Equipo (asesores), Coalición e Internos (movimientos internos) y Ciencia (investigación de tecnologías, V3-25).
+## Arriba, la fila de HojasGestion abre Hacienda (antes la pestaña «Fondos»), Mundo y Partido en menús propios.
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
-const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["fondos", "Fondos"], ["ciencia", "Ciencia"]]
+const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["ciencia", "Ciencia"]]
 static var pestana: String = "gabinete"
 
 var motor: MotorTurno
@@ -30,14 +31,16 @@ func construir() -> void:
 	if motor.estado.etapa == "oposicion":  # sin gabinete ni movimientos internos: solo alianzas
 		tabs = [["coalicion", "Coalición"]]
 		pestana = "coalicion"
-	elif motor.estado.etapa != "gobierno":  # el presupuesto extra a ministerios solo existe gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "fondos" and t[0] != "ciencia")
-		if pestana == "fondos" or pestana == "ciencia":
+	elif motor.estado.etapa != "gobierno":  # la investigación solo existe gobernando
+		tabs = TABS.filter(func(t: Array) -> bool: return t[0] != "ciencia")
+		if pestana == "ciencia":
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("tecnologias"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "ciencia")
 		if pestana == "ciencia":
 			pestana = "gabinete"
+	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
+		pestana = String(tabs[0][0])
 	fila.columns = mini(tabs.size(), 3)
 	for t in tabs:
 		var b := Tema.boton(t[1], Tema.ORO if pestana == t[0] else Tema.PANEL, Tema.TINTA if pestana == t[0] else Tema.TEXTO, 12, 44)
@@ -47,6 +50,7 @@ func construir() -> void:
 			pestana = t[0]
 			reconstruir())
 		fila.add_child(b)
+	add_child(HojasGestion.fila(motor, avisar, cambio))  # Hacienda, Mundo y Partido: menús propios
 	add_child(fila)
 	_zona = Control.new()
 	_zona.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -74,12 +78,6 @@ func _pintar() -> void:
 			c = PanelCoalicion.crear(motor, avisar, _accion)
 		"internos":
 			c = PanelInternos.crear(motor, avisar, _accion)
-		"fondos":
-			c = VBoxContainer.new()  # impuestos arriba (§DF) y el presupuesto extra debajo
-			c.add_child(AccionesRapidas.panel_impuestos(motor, avisar, _accion))
-			var pp := PanelPresupuesto.crear(motor, avisar, _accion)
-			pp.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			c.add_child(pp)
 		"ciencia":
 			c = FilasUI.scroll(SeccionCiencia.crear(motor, avisar, _accion))
 		_:
@@ -91,10 +89,6 @@ func _pintar() -> void:
 func _gabinete() -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
-	var emp := Tema.boton_secundario("Empresas del Estado  ›", Tema.CREMA, 44)  # V3-05: pantalla propia de solo lectura
-	emp.name = "BotonEmpresasEstado"
-	emp.pressed.connect(func() -> void: PantallaEmpresas.abrir(self, motor))
-	col.add_child(emp)
 	var sel := PanelGabinete.crear(motor, "Confirmar gabinete", func() -> void:
 		avisar.call("Gabinete actualizado: tu mano se ajustó a las nuevas áreas.")
 		_accion(), avisar, true)
@@ -105,19 +99,6 @@ func _gabinete() -> Control:
 		var l := Tema.etiqueta(rel, 11, Tema.TEXTO_SUAVE)
 		l.name = "RelacionesActores"
 		col.add_child(l)
-	if motor.catalogo_leyes.has("personaje"):  # V3-20: ficha del personaje (en el teléfono no hay menú de pausa)
-		var bp := Tema.boton("Tu personaje", Tema.PANEL, Tema.TEXTO, 13, 44)
-		bp.name = "AbrirFichaPersonaje"
-		bp.pressed.connect(func() -> void:
-			var dia := find_parent("*") as Node
-			while dia != null and not dia is PantallaDia:
-				dia = dia.get_parent()
-			var f := FichaPersonaje.crear(motor, avisar, cambio)
-			if dia != null:
-				(dia as PantallaDia)._capa.add_child(f)
-			else:
-				add_child(f))
-		col.add_child(bp)
 	return col
 
 

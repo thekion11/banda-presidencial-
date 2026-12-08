@@ -2,7 +2,7 @@ extends SceneTree
 ## Sistemas v3, pasos V3-26 y V3-27 (docs/DISENO_SISTEMAS_V3.md §G «Meta posterior»; dueño, 4-dic-2026). Reparto de la Ley de Presupuestos por
 ## partidas con 3 modos (recomendaciones, automático, manual) y debate en el Congreso: demandas semanales con ceder o mantener, apoyo que suma
 ## votos, votación pedida o automática al final del plazo, efectos del reparto, rechazos sin cambios, guardado válido y replay idéntico, y la
-## sección de Gabinete › Fondos. Partidas reales (campaña, elección y gobierno con bots).
+## sección de Gestión › Hacienda. Partidas reales (campaña, elección y gobierno con bots).
 
 var _fallos := 0
 
