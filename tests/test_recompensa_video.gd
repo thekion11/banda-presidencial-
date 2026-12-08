@@ -102,6 +102,26 @@ func _init() -> void:
 	_check(b != null and b.estado.calcular_huella() == a.estado.calcular_huella(), "reproducir el guardado da la misma huella")
 	if b != null:
 		b.cerrar()
+	# 3) §DT (8-dic-2026): solo aprobación y cosméticos. Los cosméticos se desbloquean por videos de toda la carrera y no tocan
+	# ningún otro indicador; en Windows no se ofrece aunque esté encendida.
+	_check(not a.recompensa.activa_en("Windows") and a.recompensa.activa_en("Android"), "encendida: se ofrece en Android y no en Windows")
+	var mc := AyudaV2.gobierno(d2, 47, [])
+	var primero: Dictionary = (cfg["cosmeticos"] as Array)[0]
+	var nuevos: Array = []
+	var vistos := 0
+	while vistos < int(primero["videos"]) and mc.estado.etapa == "gobierno":
+		var ind0: Dictionary = mc.estado.indicadores.duplicate()
+		var rc: Dictionary = mc.recompensa.cobrar()
+		if bool(rc["ok"]):
+			vistos += 1
+			nuevos.append_array(rc["cosmeticos_nuevos"])
+			for ind in ["capital", "cohesion", "fiscal"]:
+				_check(mc.estado.ind(ind) == float(ind0[ind]), "el video no toca %s" % ind)
+		else:
+			mc.terminar_turno()
+	_check(mc.recompensa.historico() == vistos and nuevos == [String(primero["id"])], "al llegar a %d videos se desbloquea «%s» (%s)" % [int(primero["videos"]), String(primero["id"]), str(nuevos)])
+	_check(bool(mc.recompensa.cosmeticos()[0]["desbloqueado"]) and not bool(mc.recompensa.cosmeticos().back()["desbloqueado"]), "solo el primer cosmético queda desbloqueado")
+	mc.cerrar()
 	a.cerrar()
 	print("RECOMPENSA: %s" % ("OK" if _fallos == 0 else "%d fallos" % _fallos))
 	quit(1 if _fallos > 0 else 0)

@@ -917,6 +917,13 @@ Autorización para cambiar `data/`: «autorizo lo de tocar data» (usuario, 1-di
 - **PR-17:** el baúl ya existía (`game/pantallas/panel_balas.gd`); se agrega el resultado de cada bala usada («salió bien / salió mal»), leído del registro de acciones (`MotorBalas.baul() › salio_mal`).
 - Huellas de oro (tres pruebas y `tests/oro/huellas.json`) regeneradas a propósito: cambia la huella de datos y el mazo. Prueba nueva: `tests/test_actores_exterior.gd`.
 
+## DQ. V3-28: balance con bots de los sistemas v3 (7-dic-2026)
+Autorización para cambiar `data/`: «autorizo lo de tocar data» (usuario, 1-dic-2026; §CG). Respuesta del dueño (7-dic-2026), cita literal: «1 Cámara de Diputadas y Diputados. 2 si, 3 si pero primero hagamos un intento igual de ser asi entonces el juego deberia emprezar antes de las semanas de elecio es y se deberia de estructurar mucho mas lo de los partidos, 4 si, 5 si, seis dejala en un tal vez a futuro, 7 noup , ocho sip debe costar, nueve sip , 10 sip, 11 todas las fuera del codigo aun no».
+- **Medición:** `tests/informe_v3.gd` (nuevo) corre humano, codicioso y completo × fácil/normal/difícil × propio/independiente/existente (40 partidas por celda) y cuenta el uso de cada tipo de acción; `Bots.partida_completa` acepta ahora una afiliación (solo código de prueba). Tablas y hallazgos en `docs/INFORME_BALANCE.md` › V3-28.
+- **Único cambio de cifras:** `leyes.json › afiliacion › independiente › aprobacion` 1,5 → 1,0. Con 1,5 el independiente ganaba la elección difícil 5-15 pp más que el partido propio sin costo alguno en el gobierno; con 1,0 queda a 0-10 pp. No cambia las huellas de oro (usan el partido por omisión).
+- **Probado y revertido** (no corrigen lo que miden): `regen_fiscal_semanal` 0,2 → 0,25 (el fiscal sigue terminando en el piso) y `existente › escanos_mult` 2,0 → 1,5 o `cohesion` 5 → 2 (la ventaja de 5-7 puntos de aprobación del partido existente no se mueve).
+- **Queda para decisión del dueño:** 0 % de crisis en todas las celdas (antes 6-19 %), fiscal pegado al piso, y sistemas v3 activos que ningún bot usa (investigación, subsidios, acuerdos, propiedad de empresas, puntos de habilidad).
+
 ## DR. Congreso electo en pantalla: etapa 2 de la elección parlamentaria (7-dic-2026)
 Respuesta del dueño (7-dic-2026), cita literal: «3 si pero primero hagamos un intento igual de ser asi …» (decisión 3, #190; etapa 2 de `docs/DISENO_CONGRESO_ELECCION.md`).
 - Pantalla nueva `game/pantallas/pantalla_congreso_electo.gd` (`PantallaCongresoElecto`): tras la pantalla de la 1ª vuelta se abre «Elección parlamentaria» con los hemiciclos de la Cámara (155) y del Senado (50, renovación parcial) por lista (tu lista en oro y tres listas rivales), si tu bancada tiene mayoría absoluta (78 y 26) y las 16 regiones como filas tocables (≥ 44 px) que abren su detalle (voto de tu lista, diputados por lista, senadores o «no se votó»). En la 2ª vuelta no se repite.
@@ -925,7 +932,12 @@ Respuesta del dueño (7-dic-2026), cita literal: «3 si pero primero hagamos un 
 - Solo lectura: `sim/` no cambia. Los escaños de las listas rivales se rearman en la interfaz con `EleccionParlamentaria.dhondt` y la misma `congreso_electo › reparto_rivales`; en la primera elección, la mitad del Senado que no se votó se reparte entre tu partido (los `heredado`) y las rivales según su peso. Nombres de listas rivales y su reparto: ilustrativos (rotulado).
 - Sin cambio de resultados ni de huellas. Prueba nueva `tests/test_congreso_pantalla.gd`; la pantalla entra al recorrido de interfaz (`tests/recorrido_ui.gd`, con `tests/prueba_congreso.gd`) para táctil, zonas seguras y fichas largas.
 
-## DS. Respuestas del dueño a las 7 preguntas del 8-dic-2026
+## EM5. Ficha de tienda en español e inglés (mejora 5 del estudio de mercado, 8-dic-2026)
+**Cita del dueño (8-dic-2026):** «si lanza las mejoras de estudio de mercado» (mejora 5 de `docs/ESTUDIO_MERCADO.md` §5: «Ficha de Play en español e inglés con los diferenciadores de §3»).
+- `docs/FICHA_TIENDA.md`: título, descripción corta y larga para Google Play y descripción breve y etiquetas para Steam, en español y en inglés. Solo textos de tienda; el juego no se traduce. Sin cifras de ventas ni valoraciones; los números (regiones, ministerios, escaños, cartas, eventos, países) salen de `data/` y se anota cómo contarlos. La ficha inglesa avisa que el juego está solo en español.
+- Sin cambios en código ni en `data/`.
+
+## DT. Respuestas del dueño a las 7 preguntas del 8-dic-2026
 **Cita literal:** «1 el video solo estetica y aprobacion y lo demas que quieres agregar esta bien, 2 en steam 4 dolares y en ithio limitado anuncios, 3 sip y nuevos pudiendo solucionarlos con ingenio y rapidez, 4 si, 5 sube un poco y la actividad economica y cosumo crecimientp debe impacatr en la recaudacion junto a las leyes, los efectos de las cartas algunos son permanentes aunque disminuidos despues del boom, seis en un futuro como pendiente congelado , 7 ambos pero difrentes estilos».
 Preguntas: (1) modelo de negocio: desbloqueo único o video con recompensa; (2) precio en Steam; (3) volver a traer las crisis; (4) que la dificultad afecte la etapa de gobierno; (5) la caja fiscal termina cerca de cero; (6) traducción completa al inglés; (7) confeti en «Buscar metas» o en las metas de legado de campaña.
 - **1 (video con recompensa):** el video solo da **aprobación** (la de §CK, sin cambio) y **cosméticos** (desbloqueos estéticos sin efecto en la simulación). Sigue apagado (`recompensa_video.activo = false`) y apagado en Windows. Cifras en `data/leyes.json › recompensa_video`.
