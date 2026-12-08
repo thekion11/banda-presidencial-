@@ -3,7 +3,7 @@ extends RefCounted
 ## Validación estructural previa a reproducir un guardado por eventos (GDScript no captura errores en ejecución): semilla, partido y entradas con las claves y tipos
 ## que usa Partida.reproducir. La tabla ENTRADAS documenta además el formato del guardado. Un guardado que no pasa se descarta antes de tocar el motor.
 
-const VERSION := 15  # última subida: entrada «ext» del módulo «remocion» (§EG). versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
+const VERSION := 16  # última subida: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
 const VERSION_ETAPA_PREVIA := 13  # primera versión con etapa previa (§DZ); si otra rama sube VERSION antes, se reajusta solo este número
 const INDICADORES := ["aprobacion", "capital", "cohesion", "fiscal", "riesgo_ejecucion", "viviendas_anio"]
 const S := TYPE_STRING
@@ -16,7 +16,7 @@ const ENTRADAS := {
 	"jugar": {"idx": I, "ministro": S, "region": S}, "gabinete": {"ids": A}, "asesor": {"accion": S, "id": S}, "coalicion": {"accion": S, "id": S},
 	"cuota": {"id": S, "clase": S, "valor": S, "quitar": B}, "meta": {"meta": S}, "sector": {"sector": S, "dir": I}, "errores": {}, "recompensa": {}, "red": {"idx": I, "accion": S}, "opo": {"accion": S, "id": S}, "camp": {"accion": S, "a": S, "b": S, "c": S}, "ext": {"modulo": S, "accion": S, "a": S, "b": S}, "acelerar": {"idx": I}, "adp": {"accion": S, "id": S, "perfil": S},
 	"aprobar_propuesta": {"prop": S, "variante": S, "region": S}, "sectra": {"pid": S}, "continuar": {}, "decision": {"evento": S, "idx": I}, "presentar": {"carta": S, "urgencia": S, "ministro": S, "region": S, "delegar": B}, "cerrar": {}, "eleccion": {}, "bala": {"id": S, "objetivo": I, "reducida": B}, "presupuesto": {"accion": S, "slot": S, "nivel": S, "prio": A},
-	"canje_promesa": {"idx": I, "carta": S, "pago": S}, "inscribir": {"region": S, "mujeres": I, "hombres": I}, "pacto": {"accion": S, "id": S}, "ley_presupuestos": {"anio": I, "orientacion": S, "retiros": D, "ajustes": D},
+	"canje_promesa": {"idx": I, "carta": S, "pago": S}, "inscribir": {"region": S, "mujeres": I, "hombres": I}, "pacto": {"accion": S, "id": S}, "partido_org": {"accion": S, "region": S, "valor": S}, "ley_presupuestos": {"anio": I, "orientacion": S, "retiros": D, "ajustes": D},
 }
 
 

@@ -3,7 +3,7 @@ extends SceneTree
 
 ## Huella de referencia: es idéntica en Godot 4.3 y 4.7.2 (Huella escribe los números igual en todas las versiones). Si un cambio de reglas o de datos
 ## es intencional, actualízala con el valor que imprime el fallo.
-const ORO := "c67e0570c4a546fccf3bd74029f45e6fb4dc0b38dd83eccdbbd38d4d1f660f9c"  # §EG: rechazo parcial del TC en el control preventivo
+const ORO := "4f31f9660773f10d5abed38daf26912d384a612465a67031a7b9573faa4bd5ab"  # §EG (rechazo parcial del TC) fusionado con main (§EB, §EC, §EH)
 
 var _fallos: int = 0
 

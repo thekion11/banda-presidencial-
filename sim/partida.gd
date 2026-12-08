@@ -107,6 +107,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				motor.mod.ley_presupuestos.presentar(String(e["orientacion"]), e["retiros"], e["ajustes"])
 			"canje_promesa":
 				motor.mod.canje.canjear(int(e["idx"]), String(e["carta"]), String(e["pago"]))
+			"partido_org":
+				motor.mod.partido.actuar(String(e["accion"]), String(e["region"]), String(e["valor"]))
 			"pacto":
 				motor.mod.previa.pactar(String(e["id"]), String(e["accion"]) == "firmar")
 			"inscribir":
