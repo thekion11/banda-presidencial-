@@ -1046,3 +1046,21 @@ Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso to
 - **Guardado.** Versión 15: entrada `partido_org` (accion «directiva» o «figura», region, valor). Las versiones ≤ 14 no tienen estructura y se reproducen igual. Sin etapa previa no hay estructura y las huellas de oro no cambian.
 - **Fuera de esta etapa.** Reparto por los 28 distritos (etapa 6, otra rama).
 
+
+
+## EI. Planes nacionales aportados por el dueño como cartas jugables (8-dic-2026)
+Autorización para cambiar `data/`: «autorizo lo de tocar data» (usuario, 1-dic-2026; §CG). Contexto: a la pregunta «¿Las agrego como cartas?» el dueño respondió subiendo siete documentos (8-dic-2026).
+
+- **Documentos registrados** (`data/fuentes.json`, con `aportado_por_duenio`, `anio` y, si ya había cartas del mismo proyecto, `cartas_relacionadas`):
+  - `mop_pnim_2020_2050`: Plan Nacional de Infraestructura para la Movilidad 2020-2050 (MOP, Dirección de Planeamiento, nov-2020). Oficial.
+  - `livert_mejores_obras_2050`: «Plan Mejores Obras para Chile 2050», autor Felipe Livert, sin institución: **sin verificar**. Es una versión diagramada del mismo PNIM; no genera cartas propias.
+  - `mtt_pmms_2030_diagnostico`: Plan Metropolitano de Movilidad Santiago 2030, taller de diagnóstico (MTT, dic-2020). Oficial.
+  - `figueroa_politica_ffcc_2026`: «Política Nacional Ferroviaria de Chile» (presentación de Fabián Figueroa, mayo de 2026), sin institución: **sin verificar** (propuesta, no política publicada).
+  - `minenergia_energia_2050`: Energía 2050, Política Energética de Chile (Ministerio de Energía, 2015). Oficial.
+  - `mma_eclp_2021`: el archivo `doc_27_…` es la **Estrategia Climática de Largo Plazo de Chile** (Ministerio del Medio Ambiente, 2021). Oficial.
+  - `minvu_pndu_2014`: Política Nacional de Desarrollo Urbano (2014). Oficial.
+- **Cartas.** 29 cartas `pnac_*` en `data/cartas_curadas.json`, generadas por `tools/generar_planes_nacionales.py` (idempotente). Cada una lleva categoría del ministerio que la ejecuta (obras = MOP, transportes = MTT/EFE, energía, medio ambiente, vivienda, descentralización o política), `meta.region_id` cuando el proyecto es de una región, `meta.verificado` según su documento, ventana de años (`disponibilidad`), quórum de ley simple cuando es ley y cifras ilustrativas (`cifras_ilustrativas`). Los efectos siguen la escala de las curadas parecidas (`cur_obras_*`, `cur_transportes_*`, `plan_*`): las obras de 3 movimientos cuestan −3,5 a −4 de fiscal con riesgo y beneficio diferido; ninguna supera los rangos de `tools/validar_curadas.py`.
+- **Duplicados.** Lo que ya existía como carta real no se duplica: se enlaza en `cartas_relacionadas` de la fuente (Orbital Sur y Norponiente, Vespucio Oriente, Norte y Sur, Puerto Exterior de San Antonio, tren Valparaíso–Santiago, Alameda–Melipilla, Santiago–Batuco, trenes a Rancagua, Limache–La Calera, Biotren a Penco-Lirquén y a Lota, ramal Talca–Constitución, y curadas genéricas de puerto ferroviario, integración urbana, banco de suelo, cierre del carbón y eficiencia). `cartas_reales.json` no se toca (D18).
+- **No incluidos.** Costanera Central, Radial Nor-Oriente y Acceso Sur a Santiago no aparecen en ninguno de los documentos: no se crearon sin fuente. La ubicación del nuevo aeropuerto (Paine) tampoco está en el PNIM, que solo dice «Macrozona Central».
+- **Huella.** Cambia (cartas nuevas): los guardados de los testers de la versión anterior se descartan. Todo en un solo PR.
+- **Pruebas.** `validate_data`, `validate_tipos`, `test_validate`, `check_limits`, `gdlint`, `test_cobertura` (mínimo por área y año 39), `test_sin_atascos`, `test_balance` (BALANCE OK) y `test_rendimiento` (turno medio 1,17 ms, tope 1,2 ms sin cambios) en verde. Las tres huellas de oro (`test_prueba_oro_4_semanas`, `_30_dias`, `_completa`) se actualizaron solo porque el mazo tiene 29 cartas más: las mismas jugadas sacan otras cartas; no cambió código de `sim/`.
