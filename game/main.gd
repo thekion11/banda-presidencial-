@@ -117,8 +117,8 @@ func _ready() -> void:
 	fondo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
-	Feedback.iniciar(self)
-	Musica.iniciar(self)
+	Feedback.iniciar(self); Musica.iniciar(self)
+	Metricas.iniciar(self)  # §DY: métricas de prueba, apagadas salvo que el jugador las active en Opciones
 	AjustesEscritorio.iniciar()  # Windows: modo de ventana y volúmenes guardados (después de crear los buses)
 	if AjustesEscritorio.otra_instancia():  # dos ventanas sobre el mismo guardado se pisarían la partida
 		_avisar_atras.call_deferred("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas.")
