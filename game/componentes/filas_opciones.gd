@@ -34,7 +34,7 @@ static func _marcar(botones: Array[Button], elegido: int) -> void:
 		b.add_theme_stylebox_override("normal", Tema.caja(Color(Tema.PANEL, 0.78), 14, filo, 2 if i == elegido else 1))
 
 
-## Tamaño de letra: Normal, Grande (×1,15) y Muy grande (×1,3). Se aplica al abrir cada pantalla.
+## Tamaño de letra: Normal, Grande (×1,15), Muy grande (×1,3) y Máxima (×1,5). Se aplica al abrir cada pantalla.
 static func tamano_letra() -> VBoxContainer:
 	return selector("Tamaño de letra", Ajustes.NOMBRES_TAMANO, Ajustes.tamano_letra, func(i: int) -> void:
 		Ajustes.tamano_letra = i
