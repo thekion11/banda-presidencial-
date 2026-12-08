@@ -89,14 +89,19 @@ static func _selector(pn: PanelNacion, motor: MotorTurno, al_cambiar: Callable, 
 		cont.set_meta("listo", true)
 		for iso in vec["paises"].keys():
 			cont.relaciones[iso] = motor.eventos.relacion_exterior(String(iso), float(vec["paises"][iso]["relacion"]))
+		var gestiones: Dictionary = motor.eventos.gestiones_exteriores()  # PR-06: pines de la política exterior
+		for iso in gestiones.keys():
+			var g: Array = gestiones[iso]
+			cont.pines[iso] = "%s (semana %d)" % [String(g[-1]["titulo"]), int(g[-1]["turno"])]
 		cont.cargar(datos_sudamerica(), vec)
 	Diferido.luego(cont, preparar_cont)
-	var info := Tema.etiqueta("Toca un país para ver su relación con Chile.", 11, Tema.TEXTO_SUAVE)
+	var info := Tema.etiqueta("Toca un país para ver su relación con Chile. Los alfileres marcan tus gestiones exteriores.", 11, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.visible = false
 	cont.pais_tocado.connect(func(iso: String) -> void:
 		var d: Dictionary = vec["paises"].get(iso, {})
-		info.text = "%s · relación %d/100 · %s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", ""))])
+		info.text = "%s · relación %d/100 · %s%s" % [_geo_nombre(cont, iso), roundi(float(cont.relaciones.get(iso, d.get("relacion", 0)))), String(d.get("tema", "")),
+				(" · Tu gestión: " + String(cont.pines[iso])) if cont.pines.has(iso) else ""])
 	# Redes, Campaña y Mundo se arman al mostrarlos por primera vez (antes se armaban los tres, ocultos, en cada apertura):
 	# hasta entonces su lugar lo guarda un Control vacío, así el selector conserva sus 7 hijos.
 	var vistas: Array = [null, null, Control.new(), Control.new(), Control.new()]

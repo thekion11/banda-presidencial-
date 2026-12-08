@@ -173,7 +173,9 @@ func _prob_decision(cfg: Dictionary, ahora: int) -> float:
 
 func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_menores: bool = false) -> Dictionary:
 	## Sortea un evento del grupo `par` entre los candidatos fuera de cooldown y con requisitos cumplidos, ponderados por su peso efectivo.
-	var oc: Dictionary = m.estado.eventos_ocurridos
+	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var ev := _m.eventos
+	var oc: Dictionary = _m.estado.eventos_ocurridos
 	var cd_evento := int(cfg["cooldown_evento"])
 	var cd_familia := int(cfg["cooldown_familia"])
 	var pool: Array = grupo[par[0]]
@@ -193,7 +195,7 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 		if _ult_fam.has(fams[i]) and ahora - int(_ult_fam[fams[i]]) < cd_familia:
 			continue
 		var f := flags[i]
-		if f & 1 and not m.eventos._cumple_requisitos(pool[i]):
+		if f & 1 and not ev._cumple_requisitos(pool[i]):
 			continue
 		if sin_menores and es_menor(pool[i]):
 			continue
@@ -207,7 +209,7 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 		total += w
 	if cand.is_empty() or total <= 0.0:
 		return {}
-	var r := m.rng.randf() * total
+	var r := _m.rng.randf() * total
 	for j in range(cand.size()):
 		r -= pesos[j]
 		if r <= 0.0:

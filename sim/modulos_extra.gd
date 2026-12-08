@@ -25,6 +25,7 @@ var tecnologias: MotorTecnologias  # investigación de tecnologías (sistemas v3
 var habilidad: MotorHabilidades  # puntos de habilidad (sistemas v3, C)
 var personaje: MotorPersonaje  # personaje del jugador (sistemas v3, A)
 var evolucion: EvolucionPersonaje  # evolución del personaje en la carrera (V3-23)
+var actores: MotorActores  # consecuencias del marco de actores (PR-24)
 
 
 func _init(p_motor: MotorTurno) -> void:
@@ -50,6 +51,7 @@ func _init(p_motor: MotorTurno) -> void:
 	habilidad = MotorHabilidades.new(p_motor)
 	personaje = MotorPersonaje.new(p_motor)
 	evolucion = EvolucionPersonaje.new(p_motor)
+	actores = MotorActores.new(p_motor)
 
 
 func amanecer_gobierno() -> void:
@@ -66,6 +68,7 @@ func amanecer_gobierno() -> void:
 	habilidad.amanecer()
 	personaje.amanecer()
 	evolucion.amanecer()
+	actores.amanecer()
 	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 

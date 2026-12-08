@@ -15,6 +15,7 @@ var _min := PackedFloat64Array()
 var _max := PackedFloat64Array()
 var _p_apr := PackedFloat64Array()
 var _p_fis := PackedFloat64Array()
+var _defs := {}  # id -> definición del indicador en data/leyes.json (ver _def)
 var _enlaces: Array[Array] = []  # [de, a, peso] con índices
 var _azar := RandomNumberGenerator.new()  # ruido propio de la economía
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
@@ -42,10 +43,12 @@ func _asegurar() -> Dictionary:
 
 
 func _def(id: String) -> Dictionary:
-	for ind in _cfg()["indicadores"]:
-		if String(ind["id"]) == id:
-			return ind
-	return {}
+	## Definición del indicador por id ({} si no existe), desde un índice armado una vez (el catálogo no cambia en la partida).
+	if _defs.is_empty():
+		for ind in _cfg()["indicadores"]:
+			if not _defs.has(String(ind["id"])):
+				_defs[String(ind["id"])] = ind
+	return _defs.get(id, {})
 
 
 func _visible(x: float, decimales: int) -> float:
@@ -59,10 +62,8 @@ func valor(id: String) -> float:
 
 func media(id: String) -> float:
 	## Media de largo plazo de un indicador económico (0 si no existe).
-	for ind in m.catalogo_leyes["economia"]["indicadores"]:
-		if String(ind["id"]) == id:
-			return float(ind["media"])
-	return 0.0
+	var ind := _def(id)
+	return float(ind["media"]) if not ind.is_empty() else 0.0
 
 
 func _empujar(deltas: Dictionary, escala: float = 1.0) -> void:

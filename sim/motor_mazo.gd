@@ -19,9 +19,11 @@ func robar(n: int) -> void:
 	var intentos := e.mazo.size() + e.descarte.size() + _m.catalogo_cartas.size()  # tope: si nada está disponible, no se cuelga
 	var por_id: Dictionary = _m._cartas_por_id
 	var gab := _m.gabinete
+	gab.abrir_contexto()  # robar no cambia la disponibilidad: categorías, año y fiscal se calculan una vez
 	while e.mano.size() < n and intentos > 0:
 		intentos -= 1
 		if e.mazo.is_empty() and not reponer():
+			gab.cerrar_contexto()
 			return
 		var id: String = e.mazo.pop_back()
 		if e.cartas_ejecutadas.has(id):
@@ -31,6 +33,7 @@ func robar(n: int) -> void:
 			e.descarte.append(id)  # no disponible ahora: vuelve al descarte y se reevalúa en la próxima reposición
 			continue
 		e.mano.append(carta)
+	gab.cerrar_contexto()
 	_asegurar_disenadas()
 
 
@@ -115,6 +118,7 @@ func refiltrar_mano() -> void:
 	## Tras cambiar el gabinete: las cartas que dejaron de estar disponibles vuelven al descarte y entran otras.
 	var e := _m.estado
 	var quedan: Array[Dictionary] = []
+	_m.gabinete.abrir_contexto()  # la disponibilidad no cambia mientras se revisa la mano y se roba: se calcula una vez
 	for c in e.mano:
 		if _m.gabinete.disponible(c):
 			quedan.append(c)
@@ -122,6 +126,7 @@ func refiltrar_mano() -> void:
 			e.descarte.append(String(c["id"]))
 	e.mano = quedan
 	robar(int(_m.catalogo_leyes["mano"]["tamano"]))
+	_m.gabinete.cerrar_contexto()
 
 
 func incorporar(ids: Array) -> Array[String]:
