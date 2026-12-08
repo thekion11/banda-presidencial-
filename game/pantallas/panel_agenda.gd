@@ -40,7 +40,8 @@ static func tramite(motor: MotorTurno) -> VBoxContainer:
 		var nuevo := String(p["carta_id"]) == _recien
 		v.add_child(Tema.etiqueta(("Recién presentado · " if nuevo else "") + String(p["titulo"]), 12, Tema.ORO if nuevo else Tema.TEXTO, false, 600))
 		v.add_child(_etapas(String(p["carta_id"]), String(p["etapa"])))
-		var donde := String(p["etapa_nombre"]) + ((" · " + String(motor.catalogo_leyes["congreso"]["nombres"].get(p["camara"], p["camara"]))) if String(p["camara"]) != "" else "")
+		var area := _area(String(p.get("categoria", "")))  # mejora #97: el ministerio que patrocina el proyecto
+		var donde := (area + " · " if area != "" else "") + String(p["etapa_nombre"]) + ((" · " + String(motor.catalogo_leyes["congreso"]["nombres"].get(p["camara"], p["camara"]))) if String(p["camara"]) != "" else "")
 		v.add_child(Tema.etiqueta("%s · faltan %d %s%s" % [donde, int(p["semanas_restantes"]), "semana" if int(p["semanas_restantes"]) == 1 else "semanas", " · delegado" if bool(p["delegada"]) else ""], 11, Tema.TEXTO_SUAVE))
 		if String(p["etapa"]) == "comision_mixta":  # #101: qué es la comisión mixta y por qué ocurre
 			v.add_child(Tema.etiqueta("Comisión mixta: diputados y senadores buscan un texto común porque las cámaras no se pusieron de acuerdo.", 11, Tema.TEXTO_SUAVE))

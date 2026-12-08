@@ -192,7 +192,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	if evt.has("plazo"):  # crisis con cuenta regresiva (PR-07): si no la resuelves a tiempo, escala
 		var pz: Dictionary = evt["plazo"]
 		_m.estado.pendientes.append({"tipo": "plazo", "semana": semana_abs() + int(pz["semanas"]), "origen": String(evt["id"]), "evento": String(pz["evento"]), "resuelven": (pz["resuelven"] as Array).map(func(i: Variant) -> int: return int(i))})  # enteros: el JSON los trae como float
-		res["descripcion"] = "%s Cuenta regresiva: %d semanas para resolverla antes de que escale." % [String(res["descripcion"]), int(pz["semanas"])]
+		res["descripcion"] = "%s Cuenta regresiva: %d semanas para resolverla antes de que escale. Si la resuelves esta semana, rinde más." % [String(res["descripcion"]), int(pz["semanas"])]
 		res["plazo"] = int(pz["semanas"])
 	if evt.has("ventana"):  # ventana de oportunidad (PR-07): por unas semanas, las cartas de un área rinden más
 		res["descripcion"] = "%s Ventana de oportunidad: %d semanas." % [String(res["descripcion"]), int(evt["ventana"]["semanas"])]
@@ -293,11 +293,27 @@ func decidir(evento_id: String, idx: int) -> Dictionary:
 	if op.has("cadena"):
 		futuro = maxi(futuro, int(op["cadena"]["semanas"]))
 		_m.estado.pendientes.append({"tipo": "evento", "semana": ahora + int(op["cadena"]["semanas"]), "origen": evento_id, "evento": String(op["cadena"]["evento"])})
+	var rapida := _bono_rapidez(evt, evento_id, idx, ahora)  # §DT-3: crisis resuelta a tiempo (y con ingenio) rinde más
 	_m.estado.decisiones[evento_id] = idx
 	_m.estado.registrar_entrada("decision", {"evento": evento_id, "idx": idx})
 	_m.estado.registrar_accion("decision", {"evento": evento_id, "idx": idx, "mal": salio_mal})
 	var renuncia := _m.gabinete.revisar_renuncia(String(evt["actor"]["id"])) if evt.has("actor") else {}
-	return {"ok": true, "renuncia": renuncia, "efectos": op["efectos"] + exito, "salio_mal": salio_mal, "efectos_riesgo": op.get("riesgo", {}).get("efectos", op.get("congreso", {}).get("derrota", [])) if salio_mal else [], "futuro": futuro, "congreso": op.has("congreso")}
+	return {"ok": true, "renuncia": renuncia, "efectos": op["efectos"] + exito, "salio_mal": salio_mal, "efectos_riesgo": op.get("riesgo", {}).get("efectos", op.get("congreso", {}).get("derrota", [])) if salio_mal else [], "futuro": futuro, "congreso": op.has("congreso"), "rapida": rapida}
+
+
+func _bono_rapidez(evt: Dictionary, evento_id: String, idx: int, ahora: int) -> Array:
+	## §DT-3: si la opción resuelve una crisis con cuenta regresiva aún abierta y se elige dentro de crisis_rapidas.semanas_rapidas
+	## desde que ocurrió, aplica bono_rapidez (y bono_ingenio si la opción es la ingeniosa). Devuelve los efectos aplicados ([] si no).
+	if not evt.has("plazo") or not (evt["plazo"]["resuelven"] as Array).any(func(i: Variant) -> bool: return int(i) == idx):
+		return []
+	var cfg: Dictionary = m.catalogo_leyes["crisis_rapidas"]
+	for p in m.estado.pendientes:
+		if String(p["tipo"]) == "plazo" and String(p["origen"]) == evento_id and ahora - (int(p["semana"]) - int(evt["plazo"]["semanas"])) <= int(cfg["semanas_rapidas"]):
+			var efs: Array = (cfg["bono_rapidez"] as Array) + ((cfg["bono_ingenio"] as Array) if bool(evt["opciones"][idx].get("ingenio", false)) else [])
+			for ef in efs:
+				m.fx.aplicar_efecto(ef, 1.0, "")
+			return efs
+	return []
 
 
 func prob_bloqueo() -> float:

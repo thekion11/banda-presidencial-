@@ -84,6 +84,7 @@ func _init() -> void:
 	_check(String(ag.presentar(ids[0])["razon"]) == "ya_en_tramite", "no se presenta dos veces")
 	var tr := ag.en_tramite()
 	_check(tr.size() == 1 and tr[0].has("semanas_restantes") and tr[0].has("prob_aprobacion") and tr[0]["etapa_nombre"] == "Primer trámite", "en_tramite entrega etapa, semanas y probabilidad")
+	_check(String(tr[0]["categoria"]) != "", "en_tramite entrega el área que patrocina el proyecto (#97)")
 	# --- capital insuficiente con corrector (nunca un «no» seco)
 	est.indicadores["capital"] = 1.0
 	var rc := ag.presentar(ids[1], "inmediata")

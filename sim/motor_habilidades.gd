@@ -197,6 +197,9 @@ func amanecer() -> void:
 	var cap := mod("capital_regen")
 	if cap != 0.0:
 		m.fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * cap, motivo)
+	var fs := mod("fiscal_semanal")  # Fondo soberano y Regla de superávit (§DU): caja fija por semana
+	if fs != 0.0:
+		m.fx.sumar_ind("fiscal", fs, motivo)
 	var fis := mod("fiscal_regen")
 	if fis != 0.0:
 		m.fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * fis, motivo)
