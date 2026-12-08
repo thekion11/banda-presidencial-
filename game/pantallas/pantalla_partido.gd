@@ -26,6 +26,7 @@ var _color: String = ""
 var _simbolo: String = ""
 var _lema: LineEdit
 var _base_social: OptionButton
+var textos_previos: Array = []  # autoguardado de sesión (SesionApp): nombre y sigla escritos antes de que el SO matara la app
 
 
 func _ready() -> void:
@@ -80,7 +81,19 @@ func _ready() -> void:
 	franja.set_anchors_preset(Control.PRESET_FULL_RECT)
 	pie.add_child(franja)
 	raiz.add_child(pie)
-	_mostrar_pregunta()
+	if _paso >= _preguntas().size(): _mostrar_fundacion()  # sesión retomada con el test ya respondido
+	else: _mostrar_pregunta()
+
+
+func borrador() -> Dictionary:  # lo que va a medias (SesionApp): afiliación, personaje, respuestas, paso y textos
+	var t: Array = [_nombre.text, _sigla.text] if is_instance_valid(_nombre) and is_instance_valid(_sigla) else []
+	return {"afiliacion": afiliacion, "base": base, "personaje": personaje, "respuestas": _respuestas, "paso": _paso, "rapido": _rapido, "textos": t}
+
+
+func retomar(b: Dictionary) -> void:
+	afiliacion = String(b.get("afiliacion", "propio")); base = b.get("base", {}); personaje = b.get("personaje", {})
+	_respuestas.assign(b.get("respuestas", [])); _paso = clampi(int(b.get("paso", 0)), 0, _respuestas.size()); _rapido = bool(b.get("rapido", true))
+	textos_previos = b.get("textos", [])
 
 
 func _preguntas() -> Array:
@@ -260,6 +273,7 @@ func _mostrar_fundacion() -> void:
 	_sigla.max_length = 5
 	_sigla.custom_minimum_size = Vector2(0, 48)
 	form.add_child(_sigla)
+	if textos_previos.size() == 2: _nombre.text = String(textos_previos[0]); _sigla.text = String(textos_previos[1])
 	for le in [_nombre, _sigla]:
 		Tema.subir_al_enfocar(le)  # que el teclado no los tape
 	if afiliacion == "independiente":
