@@ -311,8 +311,9 @@
 - `media(id: String) -> float` — Media de largo plazo de un indicador económico (0 si no existe).
 - `ajustar(deltas: Dictionary) -> void` — Empuje directo de una decisión de gobierno (p. ej. la Ley de Presupuestos): {id: delta}, dentro de los límites de cada indicador.
 - `choque_evento(evento_id: String) -> void` — Un evento con efecto económico (leyes.json › economia › eventos) mueve los indicadores una vez, al ocurrir.
-- `carta_jugada(categoria: String, escala: float = 1.0) -> void` — Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
+- `carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void` — Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 - `amanecer() -> void` — Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
+- `recaudacion_semanal() -> float` — §DT-5 (8-dic-2026): recaudación permanente de las leyes que subieron la caja, menor que su impulso inicial («boom») y movida
 - `toca_informe() -> bool` — ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
 - `proyeccion(id: String, semanas: int = 0) -> Dictionary` — Rango proyectado para un indicador a `semanas` (por defecto, un año): el valor esperado por la vuelta a la media, más y menos su banda,
 - `informe() -> Dictionary` — Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,

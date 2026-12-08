@@ -2800,11 +2800,13 @@
     ],
     "efectos": {
       "aprobacion": {"crecimiento": 0.03, "inflacion": -0.03, "desempleo": -0.03},
-      "fiscal": {"crecimiento": 0.05, "cobre": 0.0, "riesgo": -0.002},
+      "fiscal": {"crecimiento": 0.05, "consumo": 0.04, "cobre": 0.0, "riesgo": -0.002},
       "cada_semanas": 4,
       "tope_aprobacion": 0.15,
-      "tope_fiscal": 0.3
+      "tope_fiscal": 0.3,
+      "nota_recaudacion": "§DT-5 (8-dic-2026, dueño: «la actividad economica y cosumo crecimientp debe impacatr en la recaudacion junto a las leyes, los efectos de las cartas algunos son permanentes aunque disminuidos despues del boom»). El consumo también mueve la caja (efectos.fiscal.consumo). Las leyes que suben la caja dejan, tras su impulso inicial, una recaudación permanente: cada semana suma fraccion_semanal × (lo que subieron) × actividad, con actividad = 1 + peso_crecimiento × (crecimiento − media) + peso_consumo × (consumo − media) acotada a [actividad_min, actividad_max], y tope_semanal por semana. Cifras ilustrativas."
     },
+    "recaudacion": {"fraccion_semanal": 0.01, "peso_crecimiento": 0.15, "peso_consumo": 0.15, "actividad_min": 0.5, "actividad_max": 1.5, "tope_semanal": 0.25},
     "comunicados": {
       "tasa": {
         "sube": "El Consejo sube la tasa de política monetaria.",
