@@ -14,7 +14,7 @@ Ninguna tarea cierra sin pruebas en verde y captura comparada (`tests/captura.gd
 
 ### Enmienda de Cierre de Diseño (Modo Único)
 - Antes del Turno 1 de gobierno existe una etapa única de configuración: Test Ideológico (8 preguntas) + Creación de Partido Propio.
-- La partida comienza con 8 turnos semanales de Campaña Electoral (56 días internos) con la misma UI de mapa, mano y PA. **Desde el 8-dic-2026 (§DW, etapa 3 de #190) la partida nueva comienza antes, con 8 semanas de etapa previa (desde el 27-jul-2025: inscripción de candidaturas parlamentarias hasta el 18-ago-2025) y luego las 8 de campaña.**
+- La partida comienza con 8 turnos semanales de Campaña Electoral (56 días internos) con la misma UI de mapa, mano y PA. **Desde el 8-dic-2026 (§DZ, etapa 3 de #190) la partida nueva comienza antes, con 8 semanas de etapa previa (desde el 27-jul-2025: inscripción de candidaturas parlamentarias hasta el 18-ago-2025) y luego las 8 de campaña.**
 - En campaña, jugar cartas genera aprobación regional y registra la carta como Meta de Legado obligatoria para el gobierno.
 - En el Turno 8 de campaña se vota la elección presidencial. Si el jugador no supera el umbral de `data/leyes.json`, pierde.
   Si gana, inicia el Turno 1 de Gobierno (208 semanas).

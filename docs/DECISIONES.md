@@ -985,7 +985,7 @@ Cita del dueño (8-dic-2026): «si sube el tope de las empresas, mas empresas, m
   La partida sin empresas (escenario «base») no cambia: −1,4 / −3,0 / −2,4 al año antes y después.
 - Las pruebas de oro, `test_balance` y el resto de `tools/run_all_tests.sh` siguen en verde sin regenerar huellas (la partida de oro no crea empresas). Prueba nueva: `tests/test_estado_empresario_v2.gd`.
 
-## DW. Etapa previa: inscripción de candidaturas parlamentarias (etapa 3 de #190, 8-dic-2026)
+## DZ. Etapa previa: inscripción de candidaturas parlamentarias (etapa 3 de #190, 8-dic-2026)
 Pedido del dueño (8-dic-2026): «avanza con la siguiente etapa del congreso». Autorización original (7-dic-2026, §DJ): «3 si pero primero hagamos un intento igual de ser asi entonces el juego deberia emprezar antes de las semanas de elecio es y se deberia de estructurar mucho mas lo de los partidos».
 
 - **Qué se hizo.** La partida nueva empieza en la etapa `previa`: 8 semanas desde el 27-jul-2025 con la misma UI de mapa y mano (`sim/etapa_previa.gd`, `motor.mod.previa`). En la pestaña «Congreso» está el panel de inscripción por región (`game/componentes/panel_inscripcion.gd`): +M, +H, lista completa o retirar, y un botón para inscribir listas completas en todas las regiones que falten. La inscripción cierra al terminar la semana que contiene el 18-ago-2025 (semana 4); tras la semana 8 empieza la campaña del 21-sep-2025 como siempre. Las cartas jugadas en la etapa previa preparan la lista de la región elegida (puntos de voto con tope, sin promesa de campaña). Los pendientes avisan de regiones sin candidaturas y de la cuota incumplida.
