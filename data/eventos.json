@@ -3721,7 +3721,7 @@
         "relacion": 1
       },
       {
-        "texto": "Dejar que mediación técnica trabaje",
+        "texto": "Dejar que la mediación técnica trabaje",
         "efectos": [
           {
             "ind": "capital",
@@ -3934,7 +3934,7 @@
     ],
     "actor": {
       "id": "min_mineria",
-      "nombre": "Ministerio: Mineria"
+      "nombre": "Ministerio: Minería"
     },
     "familia": "ministerio"
   },
@@ -11454,5 +11454,311 @@
    }
   ],
   "familia": "cadena"
+ },
+ {
+  "id": "evt_inf26_ajuste_fiscal",
+  "tipo": "programado",
+  "dia_objetivo": 35,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 1.0,
+  "titulo": "Hacienda pide recortar cada partida",
+  "descripcion": "La caja no cuadra: Hacienda propone un ajuste parejo a todos los ministerios. Cifras ilustrativas.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#informe_dueno_politicas_2026",
+  "familia": "economia",
+  "opciones": [
+   {
+    "texto": "Recorte parejo en todas las partidas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 2
+     },
+     {
+      "ind": "cohesion",
+      "delta": -2
+     }
+    ]
+   },
+   {
+    "texto": "Recortar solo gasto no prioritario",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "capital",
+      "delta": -0.5
+     }
+    ]
+   },
+   {
+    "texto": "Postergar el ajuste",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "capital",
+      "delta": 0.5
+     }
+    ],
+    "riesgo": {
+     "prob": 0.35,
+     "efectos": [
+      {
+       "ind": "fiscal",
+       "delta": -1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_inf26_cotizacion_empleador",
+  "tipo": "programado",
+  "dia_objetivo": 143,
+  "hora_etiqueta": "08:00",
+  "peso_sorteo": 1.0,
+  "titulo": "Empieza el aporte del empleador a las pensiones",
+  "descripcion": "Por la reforma de pensiones vigente, los empleadores comienzan a cotizar un porcentaje extra. Las pymes reclaman.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#informe_dueno_politicas_2026",
+  "familia": "economia",
+  "opciones": [
+   {
+    "texto": "Apoyo transitorio a las pymes",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "texto": "Mantener el calendario sin cambios",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -0.5
+     },
+     {
+      "ind": "cohesion",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "texto": "Pedir al Congreso postergarlo",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     }
+    ],
+    "riesgo": {
+     "prob": 0.4,
+     "efectos": [
+      {
+       "ind": "cohesion",
+       "delta": -1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_inf26_desempleo",
+  "tipo": "programado",
+  "dia_objetivo": 262,
+  "hora_etiqueta": "09:00",
+  "peso_sorteo": 1.0,
+  "titulo": "El desempleo llega a su nivel más alto en años",
+  "descripcion": "La encuesta de empleo trae malas noticias y la informalidad no cede.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#informe_dueno_politicas_2026",
+  "familia": "economia",
+  "opciones": [
+   {
+    "texto": "Subsidio a la contratación",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Plan de empleo en obras públicas",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": 1
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 1.5
+     }
+    ]
+   },
+   {
+    "texto": "Confiar en la recuperación",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1.5
+     },
+     {
+      "ind": "capital",
+      "delta": 0.5
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evt_inf26_codelco_produccion",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "10:00",
+  "peso_sorteo": 0.03,
+  "titulo": "Cae la producción de la cuprífera estatal",
+  "descripcion": "La mayor mina subterránea del país produce mucho menos tras un accidente y la empresa anota pérdidas.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#informe_dueno_politicas_2026",
+  "familia": "economia",
+  "opciones": [
+   {
+    "texto": "Capitalizar la empresa",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -2
+     },
+     {
+      "ind": "cohesion",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "texto": "Exigir un plan de gestión al directorio",
+    "efectos": [
+     {
+      "ind": "capital",
+      "delta": -0.5
+     },
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Abrir la puerta a socios privados",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": 1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -2
+     }
+    ],
+    "riesgo": {
+     "prob": 0.35,
+     "efectos": [
+      {
+       "ind": "aprobacion",
+       "delta": -1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "evt_inf26_hidrogeno_retiro",
+  "tipo": "aleatorio_semilla",
+  "dia_objetivo": null,
+  "hora_etiqueta": "10:00",
+  "peso_sorteo": 0.03,
+  "titulo": "Una petrolera retira su megaproyecto de hidrógeno verde",
+  "descripcion": "El proyecto en Magallanes no llega a decisión de inversión y la región pierde su gran apuesta.",
+  "votacion": null,
+  "efectos_base": [],
+  "etapa": "gobierno",
+  "fuente": "fuentes.json#informe_dueno_politicas_2026",
+  "familia": "economia",
+  "opciones": [
+   {
+    "texto": "Ofrecer incentivos para retener a otros",
+    "efectos": [
+     {
+      "ind": "fiscal",
+      "delta": -1.5
+     },
+     {
+      "ind": "aprobacion",
+      "delta": 0.5
+     }
+    ]
+   },
+   {
+    "texto": "Agilizar permisos de los proyectos que siguen",
+    "efectos": [
+     {
+      "ind": "riesgo_ejecucion",
+      "delta": -1
+     },
+     {
+      "ind": "cohesion",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "texto": "Aceptarlo y mirar otras industrias",
+    "efectos": [
+     {
+      "ind": "aprobacion",
+      "delta": -1
+     },
+     {
+      "ind": "capital",
+      "delta": 0.5
+     }
+    ]
+   }
+  ]
  }
 ]

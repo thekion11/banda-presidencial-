@@ -132,6 +132,11 @@ func _init() -> void:
 	var rec := Partida.cargar(datos, g3, inc2, huella, "abc")
 	_check(rec.estado.calcular_huella() == m3.estado.calcular_huella(), "una instantánea incompleta cae al historial y da el mismo estado")
 	_check(Instantanea.leer(PackedByteArray([1, 2, 3])).is_empty() and Instantanea.leer(bytes.slice(0, 20)).is_empty(), "una instantánea dañada se descarta")
+	for n_falso in [0, 0xFFFFFFFF, Instantanea.MAX_CRUDO + 1]:  # cabecera dañada: un tamaño declarado absurdo no reserva gigas ni se acepta
+		var falsa := bytes.duplicate()
+		falsa.encode_u32(0, n_falso)
+		_check(Instantanea.leer(falsa).is_empty(), "una cabecera con tamaño %d se descarta" % n_falso)
+	_check(Instantanea.MAX_CRUDO > bytes.decode_u32(0) * 8, "el tope de la cabecera deja margen de sobra a una instantánea real (%d bytes)" % bytes.decode_u32(0))
 	print("test_instantanea: ", "OK" if _fallos == 0 else "FALLO")
 	quit(1 if _fallos > 0 else 0)
 

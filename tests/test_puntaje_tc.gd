@@ -22,7 +22,8 @@ func _init() -> void:
 	m.estado.indicadores["fiscal"] = 40.0
 	m.estado.indicadores["capital"] = 30.0
 	m.estado.promesas_campana.clear()
-	var base := roundi(50.0 * float(pt["peso_aprobacion"]) + 40.0 * float(pt["peso_fiscal"]) + 30.0 * float(pt["peso_capital"]))
+	var base := roundi(50.0 * float(pt["peso_aprobacion"]) + 40.0 * float(pt["peso_fiscal"]) + 30.0 * float(pt["peso_capital"])
+			+ float(datos["leyes"]["legado"]["fraccion_sin_promesas"]) * float(pt["peso_legado"]))  # §ED: sin promesas, legado reducido
 	_check(m.mandato.calcular_puntaje() == base, "sin promesas ni obras: %d (esperado %d)" % [m.mandato.calcular_puntaje(), base])
 	m.estado.obras_terminadas = [{"id": "a"}, {"id": "b"}]
 	_check(m.mandato.calcular_puntaje() == base + roundi(2.0 * float(pt["peso_obras"])), "cada obra terminada suma peso_obras")
@@ -32,7 +33,7 @@ func _init() -> void:
 	m.estado.indicadores["fiscal"] = 0.0
 	m.estado.indicadores["capital"] = 0.0
 	m.estado.obras_terminadas = []
-	_check(m.mandato.calcular_puntaje() == 0, "todo en cero da puntaje 0")
+	_check(m.mandato.calcular_puntaje() == roundi(float(datos["leyes"]["legado"]["fraccion_sin_promesas"]) * float(pt["peso_legado"])), "todo en cero deja solo el legado reducido")
 	# tribunal constitucional
 	var lg := m.legal
 	_check(not lg.resolver_tc("tipo_que_no_existe")["recurso"], "tipo desconocido: sin recurso")

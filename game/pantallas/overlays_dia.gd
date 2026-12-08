@@ -128,9 +128,11 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 		cv.add_child(FirmaLey.crear())  # issue #101: la firma presidencial se traza al promulgar
 	tarjeta.add_child(cv)
 	if primera_ok and segunda_ok and bool(tc.get("cae", false)):  # mejora #46: la ley que cae en el TC sacude la tarjeta (se apaga con «Reducir movimiento»)
+		var ref: WeakRef = weakref(tarjeta)  # el temporizador del árbol sobrevive a la tarjeta: capturarla directo da «Lambda capture was freed» si se cierra antes de 0,3 s
 		tarjeta.ready.connect(func() -> void: tarjeta.get_tree().create_timer(0.3).timeout.connect(func() -> void:
-			if is_instance_valid(tarjeta):  # si la tarjeta se cerró antes de los 0,3 s, el temporizador no debe tocar un objeto liberado
-				GolpePrensa.temblar(tarjeta, 6.0)), CONNECT_ONE_SHOT)
+			var viva: Control = ref.get_ref()
+			if viva != null:
+				GolpePrensa.temblar(viva, 6.0)), CONNECT_ONE_SHOT)
 	col.add_child(tarjeta)
 	var sabias := sabias_que(ev)
 	if sabias != null and primera_ok and segunda_ok and not bool(tc.get("cae", false)):

@@ -631,7 +631,7 @@
   },
   "diferido": {
    "semanas": 28,
-   "texto": "La energía limpia deja de vertirse y baja el precio spot.",
+   "texto": "La energía limpia deja de verterse y baja el precio spot.",
    "efectos": [
     {
      "ind": "aprobacion",

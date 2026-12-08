@@ -10,6 +10,7 @@
 ## `Datos` (`sim/datos.gd`)
 
 - `static leer_json(ruta: String) -> Variant` — Lee un archivo JSON y devuelve su contenido (Variant); null si no existe o no se puede leer.
+- `static por_id(lista: Array, id: String) -> Dictionary` — Primer elemento de la lista cuyo «id» es igual a id; {} si no hay ninguno.
 - `static cargar_todo(base: String = "res://data/") -> Dictionary` — Carga todos los catálogos de data/ (cartas, eventos, leyes, ministros, regiones…) y arma los índices compartidos de solo lectura.
 - `static huella(d: Dictionary) -> String` — SHA-256 de los datos que afectan al resultado de la simulación. Un guardado solo es reproducible con la misma huella.
 - `static clave_archivos(base: String = "res://data/") -> String` — SHA-256 nativo (milisegundos) de los archivos de los que sale `cargar_todo`: identifica una versión exacta de los datos.
@@ -326,6 +327,8 @@
 - `carta_jugada(carta: Dictionary) -> void` — Jugar cartas de las categorías que pide un aliado mejora su satisfacción.
 - `mult_carta(carta: Dictionary) -> float` — Multiplicador del efecto de una carta de gobierno: un aliado satisfecho potencia las cartas de las categorías que pide;
 - `amanecer() -> void` — Cada turno de gobierno: la satisfacción converge a su objetivo y se aplican cohesión, votos y movimientos internos.
+- `dependencia() -> float` — §ED («3 menos dependencia»): multiplicador de lo que te cuestan los aliados enojados (1 = normal; menor si tu afiliación lo fija).
+- `exige_cargos(id: String) -> bool` — Partido que pide poder y castiga (§ED, «4 si»): el marcado en data/coalicion.json y tu partido si entraste a uno existente.
 
 ## `MotorConsultas` (`sim/motor_consultas.gd`)
 
@@ -535,6 +538,7 @@
 - `turnos_mandato() -> int` — Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
 - `evaluar_crisis() -> void` — Cuenta las semanas con aprobación bajo el umbral y termina el gobierno por crisis al completar la racha.
 - `calcular_puntaje() -> int` — Puntaje del mandato: aprobación, legado, obras, fiscal y capital con los pesos de leyes.json.
+- `fraccion_legado() -> float` — Proporción de promesas cumplidas (0 a 1). Sin promesas, legado reducido: legado.fraccion_sin_promesas (§ED, «1 reducido»).
 - `finalizar(motivo: String) -> void` — Cierra el periodo con un motivo (fin de mandato o crisis), fija el resultado y el puntaje.
 - `hitos(maximo: int = 8) -> Array[Dictionary]` — Resumen de sesión: hitos del registro de acciones (solo lectura): [{turno, texto}] en orden cronológico, los más recientes si hay muchos.
 - `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».

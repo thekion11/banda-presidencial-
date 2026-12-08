@@ -5,6 +5,7 @@ extends RefCounted
 ## más en un teléfono). Se valida contra el guardado (SHA-256 de su archivo) y contra la versión de los datos; ante cualquier diferencia se ignora y se
 ## reproduce el historial. `test_instantanea` comprueba que restaurar y reproducir dan el mismo estado y siguen igual de ahí en adelante.
 
+const MAX_CRUDO := 64 << 20  # tope del tamaño declarado en la cabecera (una instantánea real pesa ~1 MB sin comprimir): una cabecera dañada no pide gigas de memoria
 const VERSION := 2  # subir si cambia el SIGNIFICADO de algún campo del estado (si solo se añaden o quitan campos, el esquema lo detecta solo)
 
 
@@ -45,6 +46,8 @@ static func leer(bytes: PackedByteArray) -> Dictionary:
 	if bytes.size() < 8:
 		return {}
 	var n := int(bytes.decode_u32(0))
+	if n <= 0 or n > MAX_CRUDO:
+		return {}
 	var crudo := bytes.slice(4).decompress(n, FileAccess.COMPRESSION_ZSTD)
 	if crudo.size() != n:
 		return {}

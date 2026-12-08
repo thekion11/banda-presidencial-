@@ -17,8 +17,13 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes.get("aprobacion_sintonia", {})
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes.get("aprobacion_sintonia", {})
+	return _cfg_c
 
 
 func animo_partido() -> float:
