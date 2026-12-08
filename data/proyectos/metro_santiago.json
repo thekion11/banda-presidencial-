@@ -21,7 +21,7 @@
    "inversion_uf": null,
    "inversion_clp": null,
    "fecha_inicio": "2022-02",
-   "fecha_fin": "2028",
+   "fecha_fin": "2028-12",
    "mandante": "Metro S.A.",
    "descripcion": "26 km y 19 estaciones; obras iniciadas en febrero de 2022; ~40% de avance (prensa jun-2026).",
    "fuente_url": "https://www.metro.cl/nuevos-proyectos/linea-7",
@@ -86,7 +86,7 @@
    "region_ids": [
     "metropolitana"
    ],
-   "comuna": "Cerro Navia, Pudahuel, Lo Prado",
+   "comuna": "Cerro Navia, Pudahuel",
    "estado": "diseno",
    "estado_2026_03_11": null,
    "inversion_musd": 365,
@@ -95,12 +95,12 @@
    "fecha_inicio": null,
    "fecha_fin": "2032",
    "mandante": "Metro S.A.",
-   "descripcion": "6,5 km subterráneos, trenes ligeros autónomos, 21 coches; en etapa de ingeniería (jun-2026).",
+   "descripcion": "6,5 km y 2 estaciones, desde la futura estación Huelén (L7, Cerro Navia) al Aeropuerto AMB; apertura proyectada 2032 (día por confirmar); en ingeniería.",
    "fuente_url": "https://www.metro.cl/nuevos-proyectos/linea-a",
    "fuente": "fuentes.json#metro_santiago",
    "fecha_consulta": "2026-11-23",
    "verificado": false,
-   "notas": "inversión de prensa (Meganoticias 26-06-2026); fuentes de prensa: https://www.meganoticias.cl/nacional/525617-metro-prepara-mayores-expansiones-cuatro-nuevas-lineas-y-una-extension-en-camino-26-062026.html | https://www.eldinamo.cl/economia/dinero/2025/05/22/metro-anuncia-plan-de-expansion-de-usd-9-300-millones-para-concretar-las-lineas-7-8-y-9/ | https://www.meganoticias.cl/nacional/525530-linea-a-metro-aeropuerto-santiago-detalles-inversion-fecha-2032-26-06-2026.html"
+   "notas": "inversión de prensa (Meganoticias 26-06-2026); fuentes de prensa: https://www.meganoticias.cl/nacional/525617-metro-prepara-mayores-expansiones-cuatro-nuevas-lineas-y-una-extension-en-camino-26-062026.html | https://www.eldinamo.cl/economia/dinero/2025/05/22/metro-anuncia-plan-de-expansion-de-usd-9-300-millones-para-concretar-las-lineas-7-8-y-9/ | https://www.meganoticias.cl/nacional/525530-linea-a-metro-aeropuerto-santiago-detalles-inversion-fecha-2032-26-06-2026.html | fechas aportadas por el dueño (8-dic-2026), sin verificar en fuente oficial (fuentes.json#mapa_dueno_metro_2026, #prensa_metro_fechas_2026)"
   }
  ]
 }

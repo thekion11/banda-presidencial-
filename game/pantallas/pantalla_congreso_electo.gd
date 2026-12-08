@@ -61,7 +61,9 @@ static func resumen(motor: MotorTurno) -> Dictionary:
 			s.append_array(EleccionParlamentaria.dhondt(rivales, ns - int(r["senadores"])))
 		else:
 			no_votados += ns
-		if int(d[0]) > int(r["diputados"]):  # lista con menos candidatos que escaños (etapa previa, §DZ): el resto va a los rivales
+		if r.has("distritos"):  # etapa 6 (§EC): la suma de los 28 distritos reales, ya repartidos en sim/
+			d = _suma_distritos(r["distritos"], n)
+		elif int(d[0]) > int(r["diputados"]):  # lista con menos candidatos que escaños (etapa previa, §DZ): el resto va a los rivales
 			d = _con_tope(int(r["diputados"]), rivales, int(dip_cfg.get(id, 0)))
 		if bool(r["renovado"]) and int(s[0]) > int(r["senadores"]):
 			s = _con_tope(int(r["senadores"]), rivales, ns)
@@ -70,7 +72,8 @@ static func resumen(motor: MotorTurno) -> Dictionary:
 			if not s.is_empty():
 				senado[i] += int(s[i])
 		filas.append({"id": id, "nombre": PantallaEleccion._nombre(motor.regiones.catalogo, String(id)), "camara": Array(d), "senado": s,
-			"renovado": bool(r["renovado"]), "voto_lista": float(r["voto_lista"]), "total_dip": int(dip_cfg.get(id, 0)), "total_sen": ns})
+			"renovado": bool(r["renovado"]), "voto_lista": float(r["voto_lista"]), "total_dip": int(dip_cfg.get(id, 0)), "total_sen": ns,
+			"distritos": r.get("distritos", [])})
 	if no_votados > 0:  # primera elección: la mitad que no se votó conserva sus escaños (los tuyos, según la afiliación)
 		var hered := mini(int(cong.get("heredado", 0)), no_votados)
 		senado[0] += hered
@@ -159,7 +162,19 @@ static func detalle_region(f: Dictionary) -> String:
 		t += " Senado: no se votó; conservas %d de %d senadores." % [int(s[0]), int(f["total_sen"])]
 	else:
 		t += " Senado: no se votó esta vez; sus %d senadores siguen de la elección anterior." % int(f["total_sen"])
+	for x in f.get("distritos", []):
+		t += "\nDistrito %d (%d): tú %d · %s · %d candidatos" % [int(x["numero"]), int(x["escanos"]), int(x["listas"][0]), Tema.pct(float(x["voto_lista"])), int(x["candidatos"])]
 	return t
+
+
+static func _suma_distritos(ds: Array, n: int) -> Array:
+	var d: Array = []
+	d.resize(n)
+	d.fill(0)
+	for x in ds:
+		for i in n:
+			d[i] += int(x["listas"][i])
+	return d
 
 
 static func _fila_region(f: Dictionary) -> VBoxContainer:
@@ -201,7 +216,7 @@ static func vista(motor: MotorTurno, compacto: bool = false) -> VBoxContainer:
 	for c in [c1, c2]:
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		camaras.add_child(FilasUI.tarjeta(c) if not compacto else c)
-	var nota := "En la 1ª vuelta se votaron los %d diputados y la mitad del Senado que tocaba; reparto D'Hondt por región." % int(r["total_camara"])
+	var nota := "En la 1ª vuelta se votaron los %d diputados y la mitad del Senado que tocaba; reparto D'Hondt por distrito (Cámara) y por región (Senado)." % int(r["total_camara"])
 	if int(r["heredado"]) > 0:
 		nota += " En las regiones que no votaron senadores conservas %d escaños de tu partido." % int(r["heredado"])
 	col.add_child(Tema.etiqueta(nota, 11, Tema.TEXTO_SUAVE))
