@@ -2408,11 +2408,11 @@
   },
   "dificultad": {
     "defecto": "normal",
-    "nota": "PR-01: presets de dificultad. umbral_delta se suma al umbral de victoria de hemiciclo; aprobacion_inicial se suma a la aprobación con la que parte el partido; desgaste multiplica el desgaste semanal de aprobación.",
+    "nota": "PR-01: presets de dificultad. umbral_delta se suma al umbral de victoria de hemiciclo; aprobacion_inicial se suma a la aprobación con la que parte el partido; desgaste multiplica el desgaste semanal de aprobación. §DS-4 (8-dic-2026, dueño: «4 si»): gobierno multiplica en la etapa de gobierno la recuperación semanal de capital (regen_capital) y de caja fiscal (regen_fiscal) y el desgaste semanal de cohesión (desgaste_cohesion); normal = 1.",
     "niveles": {
-      "facil": {"nombre": "Fácil", "descripcion": "Más aprobación de partida y menos desgaste. Para aprender el juego.", "umbral_delta": -5.0, "aprobacion_inicial": 6.0, "desgaste": 0.85},
-      "normal": {"nombre": "Normal", "descripcion": "La experiencia pensada para el juego.", "umbral_delta": 0.0, "aprobacion_inicial": 0.0, "desgaste": 1.0},
-      "dificil": {"nombre": "Difícil", "descripcion": "Parte con menos apoyo, el cargo desgasta más y ganar exige más votos.", "umbral_delta": 2.2, "aprobacion_inicial": -3.5, "desgaste": 1.1}
+      "facil": {"nombre": "Fácil", "descripcion": "Más aprobación de partida, menos desgaste y un gobierno con más margen. Para aprender el juego.", "umbral_delta": -5.0, "aprobacion_inicial": 6.0, "desgaste": 0.85, "gobierno": {"regen_capital": 1.2, "regen_fiscal": 1.2, "desgaste_cohesion": 0.85}},
+      "normal": {"nombre": "Normal", "descripcion": "La experiencia pensada para el juego.", "umbral_delta": 0.0, "aprobacion_inicial": 0.0, "desgaste": 1.0, "gobierno": {"regen_capital": 1.0, "regen_fiscal": 1.0, "desgaste_cohesion": 1.0}},
+      "dificil": {"nombre": "Difícil", "descripcion": "Parte con menos apoyo, el cargo desgasta más, ganar exige más votos y gobernar rinde menos.", "umbral_delta": 2.2, "aprobacion_inicial": -3.5, "desgaste": 1.1, "gobierno": {"regen_capital": 0.85, "regen_fiscal": 0.85, "desgaste_cohesion": 1.15}}
     }
   },
   "calendario": {
