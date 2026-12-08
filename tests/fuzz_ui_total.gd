@@ -181,8 +181,10 @@ func _saltar(main: Node, rng: RandomNumberGenerator) -> void:
 		"baul":
 			main._pantalla._abrir_baul()
 		"fondos":
-			PanelGestion.pestana = "fondos"
-			main._pantalla._abrir_panel("gabinete")
+			main._pantalla._abrir_panel("gabinete")  # Hacienda (antes la pestaña «Fondos»)
+			var bh := main._pantalla.find_child("Hoja_hacienda", true, false) as Button
+			if bh != null:
+				bh.pressed.emit()
 		"congreso":
 			main._pantalla._abrir_panel("congreso")
 		"nacion":

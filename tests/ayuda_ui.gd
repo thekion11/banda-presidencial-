@@ -81,7 +81,7 @@ static func carrera(arbol: SceneTree) -> Array[String]:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://ultima_config.json"))  # instalación nueva: la partida rápida usa el partido por defecto
 	main._repetir_ultima()
 	await arbol.process_frame
-	if not (main._pantalla is PantallaDia) or main.motor.estado.etapa != "previa":  # partida nueva: etapa previa (§DS)
+	if not (main._pantalla is PantallaDia) or main.motor.estado.etapa != "previa":  # partida nueva: etapa previa (§DV)
 		fallos.append("la partida rápida sin configuración previa va directo al mapa")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://ultima_config.json"))
 	# Ajustes: se guardan y se cargan; el menú ofrece el botón

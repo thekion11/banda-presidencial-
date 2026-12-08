@@ -173,7 +173,7 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 	if _m.estado.etapa == "campana":
 		res = _jugar_en_campana(carta, region_id)
 	elif _m.estado.etapa == "previa":
-		res = _m.mod.previa.jugar_carta(carta, region_id)  # etapa previa (§DS): la carta prepara la lista de una región, sin promesa
+		res = _m.mod.previa.jugar_carta(carta, region_id)  # etapa previa (§DV): la carta prepara la lista de una región, sin promesa
 	else:
 		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada, "", escala_caja)
 		if escala_caja < 1.0:
@@ -297,7 +297,7 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 	if carta["requisitos"]["ley"] != null and carta.has("diferido"):
 		_programar_diferido(carta)  # la ley ya rige: su efecto a futuro empieza a contar ahora
 	if _m.estado.etapa == "gobierno":
-		_m.economia.carta_jugada(String(carta["categoria"]), escala)  # lo ejecutado empuja la economía según su categoría (§CL)
+		_m.economia.carta_jugada(String(carta["categoria"]), escala, carta)  # lo ejecutado empuja la economía según su categoría (§CL)
 	var fx := _m.fx
 	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
 	var opo := _m.oposicion if _m.estado.etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto

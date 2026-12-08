@@ -1,6 +1,6 @@
 extends SceneTree
-## Etapa previa (etapa 3 de docs/DISENO_CONGRESO_ELECCION.md, §DS): fechas, cupos por región, cuota de género 40/60, efecto de las
-## candidaturas en el D'Hondt de la 1ª vuelta, migración de guardados de versión ≤ 11 y replay idéntico.
+## Etapa previa (etapa 3 de docs/DISENO_CONGRESO_ELECCION.md, §DV): fechas, cupos por región, cuota de género 40/60, efecto de las
+## candidaturas en el D'Hondt de la 1ª vuelta, migración de guardados de versión ≤ 12 y replay idéntico.
 
 var _fallos := 0
 
@@ -75,7 +75,7 @@ func _init() -> void:
 		m.terminar_turno()
 	_check(m.estado.etapa == "campana" and m.estado.turno_actual == 1 and m.estado.dia_actual == 1, "tras 8 semanas empieza la campaña")
 	_check(Barras.fecha_iso(datos["leyes"], m.estado.etapa, 1, 1) == "2025-09-21", "la campaña sigue en el 21-sep-2025")
-	# replay idéntico: el guardado (versión 12) reproduce la etapa previa
+	# replay idéntico: el guardado (versión 13) reproduce la etapa previa
 	_hasta_eleccion(m, sem)
 	var r := m.resolver_eleccion_presidencial()
 	var g := m.estado.exportar_guardado()
@@ -108,9 +108,9 @@ func _init() -> void:
 		m2.terminar_turno()
 	_check(bool(m2.mod.previa.vista()["rechazada"]) and int(m2.mod.previa.listas_para_eleccion()["metropolitana"]["cupos"]) == 0, "sin cuota se rechazan todas las candidaturas")
 	m2.cerrar()
-	# migración: un guardado de versión 11 (sin etapa previa) empieza en la campaña con candidaturas automáticas
-	var viejo := {"version": 11, "huella_datos": "", "semilla": 5, "partido": _partido(datos, true), "entradas": [{"tipo": "cerrar"}]}
-	_check(ValidarGuardado.guardado_valido(viejo), "un guardado de versión 11 sigue siendo válido")
+	# migración: un guardado de versión 12 (sin etapa previa) empieza en la campaña con candidaturas automáticas
+	var viejo := {"version": 12, "huella_datos": "", "semilla": 5, "partido": _partido(datos, true), "entradas": [{"tipo": "cerrar"}]}
+	_check(ValidarGuardado.guardado_valido(viejo), "un guardado de versión 12 sigue siendo válido")
 	var mv := Partida.reproducir(datos, viejo)
 	_check(mv != null and mv.estado.etapa == "campana" and mv.estado.turno_actual == 2 and mv.mod.previa.listas_para_eleccion().is_empty(), "migración: campaña con candidaturas automáticas")
 	if mv != null:

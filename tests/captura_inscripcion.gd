@@ -1,5 +1,5 @@
 extends SceneTree
-## Captura del panel de inscripción de candidaturas de la etapa previa (§DS) en vertical (390×844) y horizontal (1280×720).
+## Captura del panel de inscripción de candidaturas de la etapa previa (§DV) en vertical (390×844) y horizontal (1280×720).
 ## No es una prueba: genera PNG. Espera ~3 s para que terminen las animaciones.
 ## Uso: xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --rendering-method gl_compatibility --resolution 390x844 -s tests/captura_inscripcion.gd -- /tmp/capturas [1280x720]
 

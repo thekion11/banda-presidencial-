@@ -93,7 +93,7 @@ func aplicar_partido_inicial(datos_partido: Dictionary) -> void:  # Aplica el pa
 	var camp: Dictionary = catalogo_leyes.get("campana", {})
 	regiones.inicializar(estado, estado.ind("aprobacion"), String(datos_partido.get("region_bastion", "")),
 			float(camp.get("bono_bastion", 0.0)), float(camp.get("variacion_regional_inicial", 0.0)))
-	mod.previa.iniciar()  # partida nueva con etapa previa (§DS): empieza 8 semanas antes de la campaña
+	mod.previa.iniciar()  # partida nueva con etapa previa (§DV): empieza 8 semanas antes de la campaña
 
 
 # ---------------------------------------------------------------- Flujo de alto nivel (UI, bots, replay)
@@ -143,13 +143,13 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	else:
 		regiones.revertir(estado, ancla, float(d["reversion_semanal"]), float(d.get("sesgo_regional_persistente", 0.0)))
 	fx.delta_aprobacion(-desg * float(lm["desgaste"]), "")
-	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]), "recuperación fiscal de la semana")
+	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * mandato.mult_gobierno("regen_fiscal"), "recuperación fiscal de la semana")
 	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]))
 	fx.sumar_ind("riesgo_ejecucion", float(extra) * float(d["riesgo_por_obra_extra"]) - float(d["riesgo_regen_semanal"]), "obras en curso y equipos que corrigen errores")
 	if estado.ind("riesgo_ejecucion") > float(d["riesgo_umbral"]):
 		fx.delta_aprobacion(-float(d["penal_aprobacion_riesgo"]), "")
-	fx.sumar_ind("capital", float(d["regen_capital_semanal"]), "capital político que se recupera")
-	fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]), "desgaste semanal del gobierno")
+	fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * mandato.mult_gobierno("regen_capital"), "capital político que se recupera")
+	fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]) * mandato.mult_gobierno("desgaste_cohesion"), "desgaste semanal del gobierno")
 	gabinete.amanecer()  # estilos y afinidad de los ministros (Fase C)
 	presupuesto.amanecer()  # presupuesto extra a ministerios: aceleran sus proyectos y a veces se desvían
 	mod.amanecer_gobierno()  # sintonía con partido y sector (P07-07) y logros (P07-02), después del piso y de la luna de miel
@@ -179,7 +179,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 		return
 	estado.turno_actual += 1
 	estado.dia_actual += estado.dias_por_turno
-	mod.previa.tras_cerrar()  # etapa previa: cierre de inscripción y paso a la campaña (§DS)
+	mod.previa.tras_cerrar()  # etapa previa: cierre de inscripción y paso a la campaña (§DV)
 	if estado.etapa == "oposicion" and estado.turno_actual > oposicion.semanas(): mandato.cerrar_oposicion()
 	if estado.etapa == "gobierno" and estado.turno_actual > turnos_mandato():
 		mandato.finalizar("fin_mandato")

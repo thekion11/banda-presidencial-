@@ -42,7 +42,7 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 	var partido: Dictionary = guardado["partido"]
 	if int(guardado["version"]) < ValidarGuardado.VERSION_ETAPA_PREVIA and partido.has("previa"):
 		partido = partido.duplicate(true)
-		partido.erase("previa")  # migración: un guardado de versión ≤ 11 empieza en la campaña con candidaturas automáticas
+		partido.erase("previa")  # migración: un guardado de versión ≤ 12 empieza en la campaña con candidaturas automáticas
 	var motor := crear(datos, int(guardado["semilla"]), partido)
 	for e in guardado["entradas"]:
 		match String(e["tipo"]):
@@ -92,6 +92,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				motor.mod.campana.reproducir(e)
 			"opo":
 				motor.oposicion.actuar(String(e["accion"]), String(e["id"]))
+			"adp":
+				motor.mod.adp.reproducir(e)
 			"red":
 				motor.redes.interactuar(int(e["idx"]), String(e["accion"]))
 			"bala":

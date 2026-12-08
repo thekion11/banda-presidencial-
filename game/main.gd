@@ -229,7 +229,7 @@ func _iniciar_campana(partido: Dictionary, _directo: bool = false) -> void:
 		f.store_string(JSON.stringify(partido))
 		f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
-	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false))  # partida nueva: etapa previa (§DS); el guardado lo recuerda
+	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false))  # partida nueva: etapa previa (§DV); el guardado lo recuerda
 	var semilla := int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
@@ -305,7 +305,7 @@ func mostrar_dia(repetir_eventos: bool = true) -> void:
 	d.datos = datos
 	d.geo = geo
 	d.reabrir = not repetir_eventos  # rearmado por cambio de formato: no vuelve a pasar los eventos de la semana ya vistos
-	d.accion_hecha.connect(guardar)
+	d.accion_hecha.connect(func() -> void: guardar(); Particulas.revisar_legado(get_tree(), motor.estado))  # §DT-7: serpentinas al cumplir una meta de legado
 	d.terminado.connect(mostrar_fin)
 	d.transicion.connect(func() -> void:
 		guardar()

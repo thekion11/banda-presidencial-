@@ -1,6 +1,6 @@
 class_name PanelInscripcion
 extends RefCounted
-## Inscripción de candidaturas parlamentarias de la etapa previa (docs/DECISIONES.md §DS; sim/etapa_previa.gd). Va al comienzo de la
+## Inscripción de candidaturas parlamentarias de la etapa previa (docs/DECISIONES.md §DV; sim/etapa_previa.gd). Va al comienzo de la
 ## pestaña «Congreso» mientras dura la etapa previa: una fila por región con sus candidaturas (mujeres y hombres) y el tope legal,
 ## la cuota de género nacional (ningún sexo sobre el 60 %) y el cierre del Servel. Solo presentación: todo pasa por motor.mod.previa.
 
