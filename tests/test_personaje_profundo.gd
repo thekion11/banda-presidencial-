@@ -73,6 +73,7 @@ func _init() -> void:
 	var gat := 0
 	for _i in range(12):
 		m.estado.indicadores["capital"] = 60.0
+		m.estado.indicadores["aprobacion"] = maxf(m.estado.ind("aprobacion"), 50.0)  # §EN: 12 semanas sin gobernar ya pueden terminar en crisis; aquí se prueba el vínculo
 		mp.gesto(f0, "acercar")
 		for e in m.terminar_turno():
 			if String(e.get("id", "")).begins_with("pj_rel_%s_aliado" % f0):

@@ -51,6 +51,7 @@ func _init() -> void:
 	_check(not mv.pendiente().is_empty(), "llega la moción siguiente")
 	var n_acc := m.estado.registro_acciones.size()
 	for _i in range(int(cfg["plazo_semanas"])):
+		Bots.jugar_turno(m, "codicioso", rng)  # §EN: el gobierno sigue jugando (sin decidir la moción); solo pasar semanas puede terminar en crisis
 		m.terminar_turno()
 	var tacita := false
 	for a in m.estado.registro_acciones.slice(n_acc):
