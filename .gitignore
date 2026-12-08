@@ -23,3 +23,7 @@ key.properties
 local.properties
 google-services.json
 *service-account*.json
+
+# Ajustes de importación versionados: el arte de cartas y la portada se guardan como WebP con pérdida (calidad 0,8), no sin pérdida (pesaban 4-6 veces más en la APK)
+!game/arte/cartas/*.jpg.import
+!game/arte/marca/*.jpg.import
