@@ -133,13 +133,15 @@
       "articulo_constitucional": "Art. 32 N° 6 CPR",
       "requiere_votacion": false,
       "dias_tramitacion_base": 7,
-      "puede_ir_tc": true,
+      "puede_ir_tc": false,
       "prob_recurso_tc": 0.1,
       "prob_exito_tc": 0.8,
+      "control_previo": "contraloria",
+      "nota_control": "#185 (7-dic-2026): el decreto supremo no va primero al Tribunal Constitucional sino a la toma de razón de la Contraloría General de la República (Art. 98 y 99 CPR); solo si la Contraloría lo representa por inconstitucional puede llegar al TC (Art. 93 N° 9).",
       "fuente": "fuentes.json#cpr_chile_2026",
       "base_quorum": "en_ejercicio",
       "regla": "ninguna",
-      "cita_regla": "Sin votación del Congreso (potestad reglamentaria, Art. 32 N° 6 CPR)."
+      "cita_regla": "Sin votación del Congreso (potestad reglamentaria, Art. 32 N° 6 CPR); pasa a toma de razón de la Contraloría (Art. 98 y 99 CPR)."
     },
     {
       "id": "ley_simple",
@@ -3001,7 +3003,7 @@
               "delta": -2
             }
           ],
-          "texto": "La Contraloría o el Tribunal Constitucional frenan el decreto: no se ejecuta."
+          "texto": "La Contraloría no toma razón del decreto (Art. 98 y 99 CPR): no se ejecuta."
         },
         "fuente": "fuentes.json#ficticio_2026"
       },

@@ -172,13 +172,13 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 138. [S] Carta genérica «Gira presidencial» (crítica 10). **YA RESUELTO (006f8b8: carta `pol_gira_presidencial`).**
 139. [S] Cartas de alcaldes (crítica 8): «Alcalde pide fondos», «Alcalde se suma a tu coalición». **YA RESUELTO (006f8b8: cartas `des_alcalde_fondos` y `des_alcalde_coalicion`).**
 140. [S] Evento anual de Fiestas Patrias (18 y 19 de septiembre) con una opción de gasto. **YA RESUELTO (66badf5: eventos `evt_fiestas_patrias_a1` a `_a4`, con opciones de gasto).**
-141. [S] Evento de Navidad: aguinaldo para el sector público. **PENDIENTE: evento nuevo en `data/eventos.json` (cambia la huella); el aguinaldo ya llega como hecho real en `eventos_reales.json` (Leyes 21.724 y 21.806).**
+141. [S] Evento de Navidad: aguinaldo para el sector público. **HECHO (7-dic-2026, rama feat/eventos-mejoras: evt_navidad_a1..a4 (24 de diciembre de cada año) con tres opciones de aguinaldo; fuente Leyes 21.724 y 21.806, monto ilustrativo; tests/test_eventos_mejoras.gd).**
 142. [S] Evento del Te Deum (ecuménico, 18 de septiembre). **YA RESUELTO (66badf5: el Te Deum va dentro del evento de Fiestas Patrias, opción «Celebración sobria»).**
 143. [S] Evento de la Parada Militar (19 de septiembre). **YA RESUELTO (66badf5: la Parada Militar va dentro del evento de Fiestas Patrias).**
-144. [S] Evento del Día del Trabajador (1 de mayo) con la CUT. **PENDIENTE: evento nuevo en `data/eventos.json`; agrupar con los demás eventos nuevos en un solo PR de datos (§CG).**
-145. [S] Evento del Día de los Pueblos Indígenas (en torno al 20 de junio, solsticio de invierno). **PENDIENTE: evento nuevo en `data/eventos.json`; agrupar en el PR de datos (§CG).**
+144. [S] Evento del Día del Trabajador (1 de mayo) con la CUT. **HECHO (7-dic-2026, rama feat/eventos-mejoras: evt_dia_trabajador_a1..a4 (1 de mayo) con la CUT; fuente Ley 19.973; tests/test_eventos_mejoras.gd).**
+145. [S] Evento del Día de los Pueblos Indígenas (en torno al 20 de junio, solsticio de invierno). **HECHO (7-dic-2026, rama feat/eventos-mejoras: evt_pueblos_indigenas_a1..a4 (21 de junio, solsticio); fuente Ley 21.357; tests/test_eventos_mejoras.gd).**
 146. [S] Evento de sequía en la zona central. **YA RESUELTO (66badf5: `evt_min_agricultura` y `evt_nat_sequia_larga`, más `evt_sequia_norte`).**
-147. [S] Evento de llegada de buses eléctricos para Red Movilidad. **PENDIENTE: evento nuevo en `data/eventos.json`; agrupar en el PR de datos (§CG).**
+147. [S] Evento de llegada de buses eléctricos para Red Movilidad. **HECHO (7-dic-2026, rama feat/eventos-mejoras: evt_buses_electricos (aleatorio, flota ilustrativa; fuente DTPM rotulada ilustrativa); tests/test_eventos_mejoras.gd).**
 148. [S] Revisar que cada carta tenga una línea educativa «Dato real» con su fuente (`data/fuentes.json`). **PENDIENTE: auditoría de 1.685 cartas reales y las curadas; exige cambios masivos en `data/` (tarea de datos aparte).**
 149. [S] Filtrar las cartas «muertas» detectadas por `tests/analisis_cartas_muertas.gd`. **PENDIENTE: depurar cartas muertas cambia `data/cartas*.json` y el balance; correr `tests/analisis_cartas_muertas.gd` en el PR de datos.**
 150. [S] Equilibrar el costo de las cartas de 3 PA con baja utilidad (usar `tools/informe_cartas.py`). **DECISIÓN DEL DUEÑO: reequilibrar costos de 3 movimientos es balance (`tools/informe_cartas.py` da la lista).** **HECHO (§DJ-4 de docs/DECISIONES.md: `informe_cartas.py --costo3`; 8 cartas bajan a costo 2 y 2 moderan su efecto).**
@@ -193,7 +193,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 159. [S] Descartar con deslizamiento hacia abajo (si el gesto no existe). **DECISIÓN DEL DUEÑO: un gesto nuevo de descarte cambia las reglas de la mano (§4 de CLAUDE.md).** **TAL VEZ A FUTURO (dueño, 7-dic-2026: «seis dejala en un tal vez a futuro»).**
 160. [S] Deshacer la última jugada (solo antes de cerrar la semana, si el motor lo permite: [S]). **DECISIÓN DEL DUEÑO: deshacer una jugada choca con el guardado por eventos y el azar con semilla; mecánica nueva.** **DESCARTADO POR EL DUEÑO (7-dic-2026: «7 noup»).**
 161. [S] Evento de terremoto con una opción de reconstrucción (realista para Chile). **YA RESUELTO (66badf5: `evt_terremoto`, `evt_ext_terremoto` y la cadena `evt_cad_reconstruccion`).**
-162. [S] Evento del Censo (2024: resultados), carta de datos demográficos. **PENDIENTE: evento nuevo en `data/eventos.json` con cifras del Censo 2024 y su fuente; PR de datos.**
+162. [S] Evento del Censo (2024: resultados), carta de datos demográficos. **HECHO (7-dic-2026, rama feat/eventos-mejoras: evt_censo_2024 (día 56 del año 1; 18.480.432 personas censadas, fuente INE); tests/test_eventos_mejoras.gd).**
 163. [S] Evento de la COP o cumbre APEC. **PENDIENTE: evento nuevo; queda junto a la política exterior (otro agente).**
 164. [S] Evento «Llega el litio a precio récord». **PENDIENTE: evento nuevo ligado al precio del litio (empresas del Estado: otro agente).**
 
@@ -210,7 +210,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 173. [S] Advertir antes de asignar presupuesto extra si eso baja lo fiscal por debajo del umbral crítico. **PENDIENTE: advertencia en `panel_presupuesto.gd` (agente de presupuesto).**
 174. [V] `motor_presupuesto.gd` devuelve mensajes con alternativa: mostrar siempre la alternativa en la UI (verificar que `panel_presupuesto.gd` la pinte). **YA RESUELTO (dd85d28: `panel_presupuesto.gd` pinta siempre la alternativa, #174).**
 175. [S] Reajuste del sector público como evento anual (noviembre–diciembre). **YA RESUELTO (66badf5: `evt_opo_reajuste`; además el reajuste real llega por `eventos_reales.json`).**
-176. [S] Salario mínimo como evento anual con votación. **PENDIENTE: evento con votación nuevo en `data/eventos.json` (PR de datos).**
+176. [S] Salario mínimo como evento anual con votación. **HECHO (7-dic-2026, rama feat/eventos-mejoras: evt_salario_minimo_a1..a4 (22 de abril, votación de ley simple en la Cámara; fuente Ley 21.578, reajuste ilustrativo); tests/test_eventos_mejoras.gd).**
 177. [S] Fondo de Estabilización (FEES) como «colchón» visible. **PENDIENTE: subsidios y fiscal (V3, otro agente).**
 178. [S] Mostrar las exportaciones por sector (cobre, fruta, celulosa, salmón). **PENDIENTE: exportaciones por sector exigen datos nuevos con fuente (acuerdos y TLC, otro agente).**
 179. [S] Unificar el formato de miles con punto y decimales con coma en todo el juego (`Tema.dec`, `Tema.pct`: auditar los usos directos de `%d`). — **HECHO (10e943d): `Tema.pct_frac`, `Tema.dec_signo`; porcentajes, decimales y miles a mano pasan por `Tema`**
@@ -222,7 +222,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 182. [V] Reforma constitucional en 4/7 en ejercicio: coincide con el texto vigente tras la Ley 21.481. **YA RESUELTO (verificado: Art. 127 en `data/bcn/normas.json`, Ley 21.481).**
 183. [V] LOC con mayoría absoluta en ejercicio: coincide con la reforma de 2022. **YA RESUELTO (3df8838, issue #105: Art. 66 vigente, mayoría absoluta de los en ejercicio).**
 184. [S] Control preventivo obligatorio del TC para las LOC: hoy se modela como un recurso probabilístico (`prob_recurso_tc`): para las LOC debería ser siempre. **YA RESUELTO (3df8838, issue #105: `motor_legal.gd` aplica el control preventivo obligatorio, Art. 93 N° 1).**
-185. [S] Decretos supremos: aclarar que van a toma de razón de la Contraloría, no al TC en primer lugar. **PENDIENTE: pasar el decreto del TC a la Contraloría (Art. 98 y 99) toca `data/leyes.json › tipos_ley` y la huella; PR de datos.**
+185. [S] Decretos supremos: aclarar que van a toma de razón de la Contraloría, no al TC en primer lugar. **HECHO (7-dic-2026, rama feat/eventos-mejoras: tipos_ley › decreto_supremo: puede_ir_tc=false, control_previo=contraloria y cita Art. 98 y 99; el riesgo del DFL habla de la toma de razón; tests/test_eventos_mejoras.gd).**
 186. [S] Feriados legales en el calendario: 1 de enero, Viernes y Sábado Santo, 1 de mayo, 21 de mayo, 20 de junio (Pueblos Indígenas), 29 de junio, 16 de julio, 15 de agosto, 18 y 19 de septiembre, 12 de octubre, 31 de octubre, 1 de noviembre, 8 y 25 de diciembre. Verificar los traslados del año en una fuente oficial. **PENDIENTE: `feriados.gd` solo marca las fiestas de fecha fija del mapa; el calendario completo con traslados exige fuente oficial por año.**
 187. [S] Cuenta Pública el 1 de junio (Art. 24). **YA RESUELTO (66badf5: `evt_cuenta_publica_a1` a `_a4`, día 82 = 1 de junio).**
 188. [S] Ley de Presupuestos: ingreso a más tardar 3 meses antes del 1 de diciembre de cada año (en la práctica, 30 de septiembre); si no se despacha en 60 días, rige el proyecto del Ejecutivo (Art. 67). **PENDIENTE: Ley de Presupuestos (V3, otro agente).**

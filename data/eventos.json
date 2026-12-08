@@ -10151,5 +10151,979 @@
    "opcion": 0
   },
   "familia": "externo"
- }
+ },
+  {
+    "id": "evt_salario_minimo_a1",
+    "tipo": "programado",
+    "dia_objetivo": 42,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Reajuste del ingreso mínimo",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "votacion": {
+      "tipo_ley": "ley_simple",
+      "origen": "camara"
+    },
+    "efectos_base": [
+      {
+        "ind": "aprobacion",
+        "delta": 2
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1
+      }
+    ],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "familia": "economia"
+  },
+  {
+    "id": "evt_dia_trabajador_a1",
+    "tipo": "programado",
+    "dia_objetivo": 51,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "1 de mayo con la CUT",
+    "descripcion": "Feriado irrenunciable (Ley 19.973). La CUT marcha por la Alameda y pide al gobierno una señal sobre salarios y empleo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_19973_feriados",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Recibir a la CUT en La Moneda",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Proponer mesa tripartita con CUT y empresas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Saludo breve, sin reuniones",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_pueblos_indigenas_a1",
+    "tipo": "programado",
+    "dia_objetivo": 102,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Día de los Pueblos Indígenas",
+    "descripcion": "Feriado del solsticio de invierno, en torno al 20 de junio (Ley 21.357): We Tripantu, Inti Raymi y otras celebraciones. Las comunidades esperan un gesto del gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21357_pueblos_indigenas",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Ceremonia con comunidades en regiones",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Anunciar mesa de tierras y aguas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Saludo oficial sin anuncios",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_navidad_a1",
+    "tipo": "programado",
+    "dia_objetivo": 288,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Navidad y aguinaldo",
+    "descripcion": "La ley de reajuste del sector público concede un aguinaldo de Navidad (Leyes 21.724 y 21.806). Los gremios piden más; el monto en el juego es ilustrativo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21724_reajuste_aguinaldo",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Pagar el aguinaldo que fija la ley",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Aguinaldo mayor para sueldos bajos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Austeridad: nada adicional",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_salario_minimo_a2",
+    "tipo": "programado",
+    "dia_objetivo": 407,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Reajuste del ingreso mínimo",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "votacion": {
+      "tipo_ley": "ley_simple",
+      "origen": "camara"
+    },
+    "efectos_base": [
+      {
+        "ind": "aprobacion",
+        "delta": 2
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1
+      }
+    ],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "familia": "economia"
+  },
+  {
+    "id": "evt_dia_trabajador_a2",
+    "tipo": "programado",
+    "dia_objetivo": 416,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "1 de mayo con la CUT",
+    "descripcion": "Feriado irrenunciable (Ley 19.973). La CUT marcha por la Alameda y pide al gobierno una señal sobre salarios y empleo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_19973_feriados",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Recibir a la CUT en La Moneda",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Proponer mesa tripartita con CUT y empresas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Saludo breve, sin reuniones",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_pueblos_indigenas_a2",
+    "tipo": "programado",
+    "dia_objetivo": 467,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Día de los Pueblos Indígenas",
+    "descripcion": "Feriado del solsticio de invierno, en torno al 20 de junio (Ley 21.357): We Tripantu, Inti Raymi y otras celebraciones. Las comunidades esperan un gesto del gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21357_pueblos_indigenas",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Ceremonia con comunidades en regiones",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Anunciar mesa de tierras y aguas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Saludo oficial sin anuncios",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_navidad_a2",
+    "tipo": "programado",
+    "dia_objetivo": 653,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Navidad y aguinaldo",
+    "descripcion": "La ley de reajuste del sector público concede un aguinaldo de Navidad (Leyes 21.724 y 21.806). Los gremios piden más; el monto en el juego es ilustrativo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21724_reajuste_aguinaldo",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Pagar el aguinaldo que fija la ley",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Aguinaldo mayor para sueldos bajos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Austeridad: nada adicional",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_salario_minimo_a3",
+    "tipo": "programado",
+    "dia_objetivo": 773,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Reajuste del ingreso mínimo",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "votacion": {
+      "tipo_ley": "ley_simple",
+      "origen": "camara"
+    },
+    "efectos_base": [
+      {
+        "ind": "aprobacion",
+        "delta": 2
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1
+      }
+    ],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "familia": "economia"
+  },
+  {
+    "id": "evt_dia_trabajador_a3",
+    "tipo": "programado",
+    "dia_objetivo": 782,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "1 de mayo con la CUT",
+    "descripcion": "Feriado irrenunciable (Ley 19.973). La CUT marcha por la Alameda y pide al gobierno una señal sobre salarios y empleo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_19973_feriados",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Recibir a la CUT en La Moneda",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Proponer mesa tripartita con CUT y empresas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Saludo breve, sin reuniones",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_pueblos_indigenas_a3",
+    "tipo": "programado",
+    "dia_objetivo": 833,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Día de los Pueblos Indígenas",
+    "descripcion": "Feriado del solsticio de invierno, en torno al 20 de junio (Ley 21.357): We Tripantu, Inti Raymi y otras celebraciones. Las comunidades esperan un gesto del gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21357_pueblos_indigenas",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Ceremonia con comunidades en regiones",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Anunciar mesa de tierras y aguas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Saludo oficial sin anuncios",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_navidad_a3",
+    "tipo": "programado",
+    "dia_objetivo": 1019,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Navidad y aguinaldo",
+    "descripcion": "La ley de reajuste del sector público concede un aguinaldo de Navidad (Leyes 21.724 y 21.806). Los gremios piden más; el monto en el juego es ilustrativo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21724_reajuste_aguinaldo",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Pagar el aguinaldo que fija la ley",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Aguinaldo mayor para sueldos bajos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Austeridad: nada adicional",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_salario_minimo_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1138,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Reajuste del ingreso mínimo",
+    "descripcion": "Cada año el Congreso fija por ley el ingreso mínimo mensual (la Ley 21.578 lo llevó a $500.000 en julio de 2024). El monto del reajuste en el juego es ilustrativo.",
+    "votacion": {
+      "tipo_ley": "ley_simple",
+      "origen": "camara"
+    },
+    "efectos_base": [
+      {
+        "ind": "aprobacion",
+        "delta": 2
+      },
+      {
+        "ind": "cohesion",
+        "delta": 1
+      },
+      {
+        "ind": "fiscal",
+        "delta": -1
+      }
+    ],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21578_ingreso_minimo",
+    "familia": "economia"
+  },
+  {
+    "id": "evt_dia_trabajador_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1147,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "1 de mayo con la CUT",
+    "descripcion": "Feriado irrenunciable (Ley 19.973). La CUT marcha por la Alameda y pide al gobierno una señal sobre salarios y empleo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_19973_feriados",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Recibir a la CUT en La Moneda",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Proponer mesa tripartita con CUT y empresas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Saludo breve, sin reuniones",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_pueblos_indigenas_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1198,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Día de los Pueblos Indígenas",
+    "descripcion": "Feriado del solsticio de invierno, en torno al 20 de junio (Ley 21.357): We Tripantu, Inti Raymi y otras celebraciones. Las comunidades esperan un gesto del gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21357_pueblos_indigenas",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Ceremonia con comunidades en regiones",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Anunciar mesa de tierras y aguas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Saludo oficial sin anuncios",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_navidad_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1384,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Navidad y aguinaldo",
+    "descripcion": "La ley de reajuste del sector público concede un aguinaldo de Navidad (Leyes 21.724 y 21.806). Los gremios piden más; el monto en el juego es ilustrativo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ley_21724_reajuste_aguinaldo",
+    "familia": "social",
+    "opciones": [
+      {
+        "texto": "Pagar el aguinaldo que fija la ley",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Aguinaldo mayor para sueldos bajos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Austeridad: nada adicional",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_censo_2024",
+    "tipo": "programado",
+    "dia_objetivo": 56,
+    "hora_etiqueta": "12:00",
+    "peso_sorteo": 1.0,
+    "titulo": "El INE entrega los datos del Censo 2024",
+    "descripcion": "El Censo 2024 contó 18.480.432 personas y muestra un país que envejece. ¿Qué hace el gobierno con los datos demográficos?",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ine_censo_2024",
+    "familia": "institucion",
+    "opciones": [
+      {
+        "texto": "Plan de cuidados para personas mayores",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Repartir fondos regionales según el Censo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Encargar más estudios al INE",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_buses_electricos",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "08:00",
+    "peso_sorteo": 0.1,
+    "titulo": "Llegan buses eléctricos para Red Movilidad",
+    "descripcion": "Una nueva flota de buses eléctricos llega a Santiago para el sistema Red (cantidad ilustrativa). ¿Cómo la pone en marcha el gobierno?",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#dtpm_buses_electricos",
+    "familia": "ministerio",
+    "opciones": [
+      {
+        "texto": "Inaugurarla con un recorrido presidencial",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Destinar parte de la flota a regiones",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Licitar más buses eléctricos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      }
+    ]
+  }
 ]
