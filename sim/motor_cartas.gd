@@ -14,9 +14,12 @@ func _init(p_motor: MotorTurno) -> void:
 
 func _con_titular(carta: Dictionary, ministro_id: String) -> String:
 	## Sin delegar, en gobierno, la carta la lleva el ministro titular de su área (Fase C): su ahorro de costo y su bono cuentan.
-	if ministro_id != "" or m.estado.etapa != "gobierno":
+	if ministro_id != "":
 		return ministro_id
-	return m.gabinete.titular(String(carta["categoria"]))
+	var _m := m  # una sola resolución de la referencia débil
+	if _m.estado.etapa != "gobierno":
+		return ministro_id
+	return _m.gabinete.titular(String(carta["categoria"]))
 
 
 func costo_carta(carta: Dictionary, ministro_id: String = "") -> int:
@@ -40,10 +43,15 @@ func descartar_mano() -> void:
 		_m.estado.descarte.append(String(_m.estado.mano.pop_front()["id"]))
 
 
+var _esr: Dictionary = {}  # caché de indices.es_real
+
+
 func es_real(carta: Dictionary) -> bool:
 	## true si la carta es de un proyecto real (usa el índice; cae a su tipo si no está en el catálogo).
 	var id: String = carta["id"]
-	var x: Dictionary = m.indices.es_real
+	if _esr.is_empty():
+		_esr = m.indices.es_real  # el índice es de solo lectura y no cambia en la partida: se resuelve una vez
+	var x := _esr
 	if not x.has(id):
 		return IndicesCartas.tipo_real(carta)  # carta suelta que no está en el catálogo (pruebas)
 	return x[id]
