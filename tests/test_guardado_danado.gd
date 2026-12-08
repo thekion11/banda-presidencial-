@@ -25,6 +25,8 @@ func _init() -> void:
 
 func _correr() -> void:
 	await _guardado_danado()
+	await _huella_de_otro_tipo()
+	_cache_huella_danada()
 	if _fallos == 0:
 		print("GUARDADO DAÑADO OK (descarte con aviso y guardado atómico)")
 	quit(0 if _fallos == 0 else 1)
@@ -61,3 +63,50 @@ func _guardado_danado() -> void:
 	if FileAccess.file_exists("user://guardado_respaldo_prueba.json"):
 		DirAccess.rename_absolute(respaldo, ruta)
 	main.queue_free()
+
+
+func _huella_de_otro_tipo() -> void:
+	## Un guardado (o su respaldo) con «huella_datos» que no es texto (número, nulo, lista) se descarta con aviso; antes String() fallaba con error de script,
+	## «Continuar» no hacía nada y el archivo quedaba ahí fallando en cada intento.
+	var datos := Datos.cargar_todo()
+	var base: Dictionary = Datos.leer_json("res://tests/fixtures/guardado_v4.json")
+	base["huella_datos"] = Datos.huella_rapida(datos)
+	for malo in [5, null, [base["huella_datos"]], {"h": 1}, true]:
+		for en_respaldo in [false, true]:
+			for a in ["guardado.json", "guardado.bak", "guardado.cache", "guardado_descartado.json"]:
+				DirAccess.remove_absolute(ProjectSettings.globalize_path("user://" + a))
+			var g: Dictionary = base.duplicate(true)
+			g["huella_datos"] = malo
+			var f := FileAccess.open("user://guardado.json", FileAccess.WRITE)
+			f.store_string(JSON.stringify(g) if not en_respaldo else "{roto")
+			f.close()
+			if en_respaldo:
+				var fb := FileAccess.open("user://guardado.bak", FileAccess.WRITE)
+				fb.store_string(JSON.stringify(g))
+				fb.close()
+			var main: Node = load("res://game/main.tscn").instantiate()
+			root.add_child(main)
+			await process_frame
+			main.continuar_guardado()
+			await process_frame
+			var ctx := "huella %s%s" % [str(malo), " (en el respaldo)" if en_respaldo else ""]
+			_check(main.motor == null and main._pantalla is PantallaMenu, ctx + ": debe volver al menú sin cargar")
+			_check(not FileAccess.file_exists("user://guardado.json"), ctx + ": el guardado debe retirarse para que «Continuar» no falle otra vez")
+			_check(_textos(main._pantalla).contains("No se pudo continuar"), ctx + ": debe avisar")
+			main.queue_free()
+			await process_frame
+	for a in ["guardado.json", "guardado.bak", "guardado_descartado.json"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://" + a))
+
+
+func _cache_huella_danada() -> void:
+	## La caché de la huella de datos (user://huella_datos.json) dañada o con tipos raros se ignora y se recalcula (antes «clave» numérica daba error de script al arrancar).
+	var datos := Datos.cargar_todo()
+	var ruta := "user://huella_prueba_danada.json"
+	var buena := Datos.huella(datos)
+	for txt in ['{"clave": 5, "huella": 7}', '{"clave": null, "huella": null}', '{"clave": [], "huella": {}}', '[1]', 'nulo', '{"clave": "x", "huella": "%s"}' % "a".repeat(64)]:
+		var f := FileAccess.open(ruta, FileAccess.WRITE)
+		f.store_string(txt)
+		f.close()
+		_check(Datos.huella_rapida(datos, ruta) == buena, "caché de huella dañada (%s): se recalcula la huella correcta" % txt)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
