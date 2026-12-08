@@ -197,7 +197,7 @@ const TEXTOS := {
 	"directiva_elegida": "La directiva del partido ya está elegida para esta elección: no se cambia hasta la próxima.",
 	"fuera_semana_partido": "Los cargos del partido se asignan solo en la semana del partido, la primera de la etapa previa.",
 	"figura_con_cargo": "Esa figura ya tiene un cargo en el partido: elige a otra.",
-	"cargo_ocupado": "Ese cargo ya está ocupado.",
+	"cargo_ocupado": "Ese cargo ya está ocupado: elige otro cargo para esa figura.",
 	"capital_rostro": "No te alcanza el capital político para un rostro nacional: elige una figura local o un dirigente.",
 	"sin_lista": "Esa región no tiene lista inscrita: inscribe candidaturas antes de elegir el cabeza de lista.",
 	"rostros_agotados": "Ya usaste todos los rostros nacionales del partido: elige una figura local o un dirigente.",
