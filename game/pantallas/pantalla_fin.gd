@@ -122,7 +122,8 @@ func _ready() -> void:
 	var bo := Tema.boton("Postularte a la reelección" if reelige else "Seguir tu carrera: pasar a la oposición", Tema.ROJO, Tema.TEXTO, 14, 48)
 	bo.pressed.connect(func() -> void: continuar.emit())
 	if motor.mandato.puede_segundo_mandato():  # §EF punto 1: reforma aprobada y aprobación alta: seguir gobernando sin campaña
-		var bs := Tema.boton("Seguir gobernando: segundo mandato, mismo gabinete", Tema.ORO, Tema.TINTA, 14, 48)
+		var bs := Tema.boton("Seguir gobernando: segundo mandato", Tema.ORO, Tema.TINTA, 14, 48)
+		bs.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		bs.name = "SegundoMandato"
 		bs.pressed.connect(func() -> void:
 			segundo = true

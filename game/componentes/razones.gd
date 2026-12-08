@@ -68,7 +68,7 @@ const TEXTOS := {
 	"lpd_sin_demanda": "Ya respondiste la demanda de esta semana: espera la próxima o pide la votación.",
 	"lpd_accion_invalida": "Esa acción no existe en el debate: elige ceder, mantener, mover fondos o pedir la votación.",
 	"inst_muy_pronto": "El Congreso acaba de votar una reforma institucional: espera unas semanas antes de la próxima.",
-	"jefe_sin_vacante": "Ese cargo no está vacante ahora: se abre en su semana del mandato.",
+	"jefe_sin_vacante": "Ese cargo no está vacante ahora: espera la semana del mandato en que se abre.",
 	"jefe_ya_nombrado": "Ya nombraste a alguien en esa vacante: se vuelve a abrir en el próximo período del cargo.",
 	"jefe_rechazado_semana": "El Senado acaba de rechazar tu candidato: propón a otro la próxima semana.",
 	"inst_sin_capital": "No te alcanza el capital político para proponer la reforma: usa cartas que lo suban y vuelve a intentarlo.",
