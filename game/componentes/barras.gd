@@ -399,16 +399,15 @@ const EXPLICA_FISCAL := "Credibilidad fiscal: cuánto confían los mercados en q
 
 
 static func conectar_ayudas(refs: Dictionary, avisar: Callable) -> void:
-	## Toques que explican la cabecera: la pastilla de movimientos y el chip «Fiscal» (en teléfono no hay tooltip).
-	var pares := [[(refs["pa"] as Control).get_parent().get_parent(), ManoUI.AYUDA_MOVIMIENTOS], [(refs["chips"]["fiscal"] as Control).get_parent().get_parent(), EXPLICA_FISCAL]]
+	## Toque que explica la pastilla de movimientos (en teléfono no hay tooltip); el chip «Fiscal» guarda su tooltip y su toque abre PanelPorQue.
+	var pares := [[(refs["pa"] as Control).get_parent().get_parent(), ManoUI.AYUDA_MOVIMIENTOS]]  # los chips abren «¿Por qué pasó esto?» (PanelPorQue), que incluye EXPLICA_FISCAL
 	for par in pares:
 		var c: Control = par[0]
 		c.mouse_filter = Control.MOUSE_FILTER_STOP
 		c.tooltip_text = String(par[1])
 		c.gui_input.connect(func(ev: InputEvent) -> void:
 			var toque: bool = ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
-			var rival: bool = par[1] == EXPLICA_FISCAL and String(refs["captions"]["fiscal"].text) == "Rival"  # en oposición el chip muestra al rival
-			if toque and not rival:
+			if toque:
 				avisar.call(String(par[1])))
 
 

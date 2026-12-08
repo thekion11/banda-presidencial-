@@ -18,6 +18,7 @@ func evaluar_legado() -> void:
 	var toca := false
 	for t in lg["turnos_evaluacion"]:
 		toca = toca or int(t) == _m.estado.turno_actual
+	toca = toca or (es_corta() and _m.estado.turno_actual == turnos_mandato())  # partida corta: el legado se mide en su última semana
 	if not toca or _m.estado.legado_evaluado.has(_m.estado.turno_actual):
 		return
 	_m.estado.legado_evaluado.append(_m.estado.turno_actual)
@@ -26,6 +27,18 @@ func evaluar_legado() -> void:
 		_m.fx.sumar_ind("capital", -float(lg["penal_capital"]) * pend, "metas de legado sin cumplir")
 		_m.fx.delta_aprobacion(-float(lg["penal_aprobacion"]) * pend, "")
 	_m.estado.registrar_accion("legado_evaluado", {"pendientes": pend})
+
+
+func es_corta() -> bool:
+	## true si la partida es corta (partido.duracion = «corta»; data/leyes.json › partida_corta).
+	return String(m.estado.partido.get("duracion", "")) == "corta" and m.catalogo_leyes.has("partida_corta")
+
+
+func turnos_mandato() -> int:
+	## Semanas de gobierno del mandato: las de la partida corta o duracion_mandato_dias / dias_por_turno.
+	if es_corta():
+		return int(m.catalogo_leyes["partida_corta"]["semanas_gobierno"])
+	return int(m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / m.estado.dias_por_turno
 
 
 func evaluar_crisis() -> void:

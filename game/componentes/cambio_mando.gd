@@ -9,13 +9,14 @@ const DURACION := 3.6
 
 var fecha: String = ""
 var partido: String = ""
+var corta: bool = false  # partida corta: un año de gobierno (SelectorDuracion)
 var al_terminar: Callable
 var _avance: float = 0.0
 var _piocha: float = 0.0
 var _saliendo: bool = false
 
 
-static func mostrar(capa: Control, p_fecha: String, p_partido: String, fin: Callable) -> void:
+static func mostrar(capa: Control, p_fecha: String, p_partido: String, fin: Callable, p_corta: bool = false) -> void:
 	if not Movimiento.activo():
 		Musica.etapa("gobierno")
 		fin.call()
@@ -24,6 +25,7 @@ static func mostrar(capa: Control, p_fecha: String, p_partido: String, fin: Call
 	var c := CambioMando.new()
 	c.fecha = p_fecha
 	c.partido = p_partido
+	c.corta = p_corta
 	c.al_terminar = fin
 	capa.add_child(c)
 
@@ -54,7 +56,7 @@ func _ready() -> void:
 	col.add_child(Tema.etiqueta(("%s · CONGRESO PLENO" % fecha).to_upper(), 11, Tema.ORO, true))
 	col.add_child(Tema.etiqueta("Asumes la Presidencia de la República", 28, Tema.TEXTO, true))
 	if partido != "":
-		col.add_child(Tema.etiqueta("Comienza el gobierno de %s. Tienes cuatro años." % partido, 14, Tema.TEXTO_SUAVE))
+		col.add_child(Tema.etiqueta("Comienza el gobierno de %s. Tienes %s." % [partido, "un año (partida corta)" if corta else "cuatro años"], 14, Tema.TEXTO_SUAVE))
 	col.add_child(Tema.etiqueta("Toca para comenzar", 11, Tema.TEXTO_SUAVE))
 	Movimiento.escalonar(col, 1.1, 0.12)
 	modulate.a = 0.0
