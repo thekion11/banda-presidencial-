@@ -46,15 +46,21 @@ func pisos() -> Dictionary:
 	var _m := m  # una sola resolución de la referencia débil (se llama en cada cambio de aprobación)
 	var est := _m.estado
 	var p0 := est.partido
-	var fz := _fuerza_coalicion(est)
+	var co := est.coalicion
+	var fz := 0.0  # = _fuerza_coalicion(est), en línea y sin copiar los valores (mismo orden de suma: mismo resultado)
+	if not co.is_empty():
+		var s := 0.0
+		for k in co:
+			s += float(co[k]["satisfaccion"]) / 100.0
+		fz = s / float(co.size()) * clampf(est.ind("cohesion") / 100.0, 0.0, 1.0)
 	var eco: Variant = p0.get("eje_eco", 0.0)
 	var inst: Variant = p0.get("eje_inst", 0.0)
 	var esc: Variant = p0.get("escanos_propios", 0)
 	var bas: Variant = p0.get("region_bastion", "")
 	var npesos := _m.regiones.pesos.size()
-	if not _clave.is_empty() and typeof(eco) == typeof(_clave[1]) and typeof(inst) == typeof(_clave[2]) and typeof(esc) == typeof(_clave[3]) \
-			and typeof(bas) == typeof(_clave[4]) and fz == _clave[0] and eco == _clave[1] and inst == _clave[2] and esc == _clave[3] and bas == _clave[4] \
-			and npesos == _clave[5] and est.semilla == _clave[6]:
+	if not _clave.is_empty() and fz == _clave[0] and npesos == _clave[5] and est.semilla == _clave[6] \
+			and typeof(eco) == typeof(_clave[1]) and typeof(inst) == typeof(_clave[2]) and typeof(esc) == typeof(_clave[3]) and typeof(bas) == typeof(_clave[4]) \
+			and eco == _clave[1] and inst == _clave[2] and esc == _clave[3] and bas == _clave[4]:
 		return _cache  # mismas entradas que el último cálculo (comparadas sin armar un arreglo nuevo en cada llamada)
 	var res := _calcular()
 	_clave = [fz, eco, inst, esc, bas, npesos, est.semilla]

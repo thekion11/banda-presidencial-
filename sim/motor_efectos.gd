@@ -34,16 +34,10 @@ func configurar(p_estado: EstadoSimulacion, p_leyes: Dictionary, p_regiones: Reg
 func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 	## Aplica un efecto de carta o evento ({ind, delta[, alcance]}) escalado a un indicador o a la aprobación. `alcance` (solo en aprobación): «nacional» ignora la región elegida; «regional» va a la elegida (o a la de mayor potencial); sin alcance decide la región elegida.
 	var delta := float(ef["delta"]) * escala
-	if causa_en_curso != "":  # con causa: se aplica igual y se anota el cambio real del indicador nacional
-		var nombre := String(ef["ind"])
-		var causa := causa_en_curso
-		var antes := estado.ind(nombre)
-		causa_en_curso = ""
-		aplicar_efecto(ef, escala, region)
-		causa_en_curso = causa
-		anotar(nombre, causa, estado.ind(nombre) - antes)
-		return
-	if ef["ind"] == "aprobacion":
+	var nombre: String = ef["ind"]
+	var ind: Dictionary = estado.indicadores
+	var antes := float(ind.get(nombre, 0.0))  # con causa en curso se anota el cambio real del indicador nacional
+	if nombre == "aprobacion":
 		match String(ef.get("alcance", "")):
 			"nacional":
 				region = ""  # el mismo delta a todas las regiones, sin importar la región elegida
@@ -52,7 +46,10 @@ func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 					region = regiones.mayor_potencial(estado, _max)  # sin región elegida cae en la región donde más rinde (mucha población y poca aprobación)
 		delta_aprobacion(delta, region, true)
 	else:
-		sumar_ind(String(ef["ind"]), delta)
+		sumar_ind(nombre, delta)
+	if causa_en_curso != "":
+		var k := nombre + "|" + causa_en_curso
+		_motivos[k] = float(_motivos.get(k, 0.0)) + float(ind.get(nombre, 0.0)) - antes
 
 
 func delta_aprobacion(delta: float, region: String, decreciente: bool = false) -> void:

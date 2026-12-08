@@ -30,6 +30,8 @@ Sin firma, Windows SmartScreen muestra «Windows protegió su PC / editor descon
 2. **Microsoft Store**: se publica un paquete firmado por Microsoft y no hay aviso de SmartScreen; requiere cuenta de desarrollador (pago único, de unos 19 USD para personas; verificar) y empaquetar como MSIX (no incluido aún).
 3. **Servicios de firma administrados** (p. ej. Azure Trusted Signing): su disponibilidad depende del país y del tipo de cuenta; verificar para Chile.
 
+**Decisión del dueño (8-dic-2026, §EF punto 11, «11 a»):** la firma de código se compra **después, si el juego gana el fondo**. Hasta entonces el instalador sale sin firmar (con el aviso de SmartScreen) y el editor declarado es «The Kion» (§EF punto 10).
+
 Con un certificado `.pfx`, solo hay que crear dos secretos en GitHub (Settings → Secrets and variables → Actions): `WINDOWS_CERT_PFX_BASE64` (el .pfx en base64) y `WINDOWS_CERT_PASSWORD`. El flujo firma el `.exe` y el instalador y lo verifica. No se ha probado con un certificado real: la primera vez revisa el registro del paso «Firma de código».
 
 ## Antes de publicarlo

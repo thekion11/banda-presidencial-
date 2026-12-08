@@ -258,7 +258,7 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 		var t := _m.legal.tipo(String(ley))
 		var proy := {"carta_id": carta["id"], "tipo_ley": ley, "escala": escala, "region": region_id,
 				"origen": String(carta.get("camara_origen", "camara")), "dia_ingreso": _m.estado.dia_actual,
-				"dia_votacion": _m.estado.dia_actual + int(t["dias_tramitacion_base"])}
+				"dia_votacion": _m.estado.dia_actual + (0 if int(t["dias_tramitacion_base"]) <= int(_m.catalogo_leyes["congreso"]["plazo_un_cierre_dias"]) else int(t["dias_tramitacion_base"]))}  # §ED: «2 en un cierre»
 		_m.estado.proyectos_ley.append(proy)
 		res["proyecto"] = proy
 	elif prop != null:
