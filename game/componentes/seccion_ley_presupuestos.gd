@@ -1,6 +1,6 @@
 class_name SeccionLeyPresupuestos
 extends RefCounted
-## Ley de Presupuestos anual en la pestaña «Fondos» del panel Gabinete (docs/DISENO_SISTEMAS_V3.md §G, paso V3-02; autorizado por el usuario el
+## Ley de Presupuestos anual en la hoja «Hacienda» de Gestión (antes pestaña «Fondos») (docs/DISENO_SISTEMAS_V3.md §G, paso V3-02; autorizado por el usuario el
 ## 4-dic-2026). Muestra el plazo del Art. 67 CPR y, mientras está abierto, las 3 orientaciones con su efecto en la unidad fiscal ilustrativa.
 ## Con V3-26 y V3-27 el proyecto se ingresa con un modo de reparto (recomendaciones, automático o manual) y se debate semana a semana
 ## (motor.mod.debate_lp): partidas con «+» y «−», la demanda de la semana con Ceder o Mantener y «Pedir la votación».

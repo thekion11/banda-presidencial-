@@ -124,7 +124,7 @@ func _init() -> void:
 	_check(float(res["expansivo"]["fiscal"]) < -2.0 and float(res["austero"]["fiscal"]) > 2.0 and is_zero_approx(float(res["neutro"]["fiscal"])), "fiscal: expansivo baja, austero sube, neutro igual %s" % str(res))
 	_check(float(res["expansivo"]["aprobacion"]) > 0.0 and float(res["austero"]["aprobacion"]) < 0.0, "aprobación con el signo esperado")
 	_check(float(res["expansivo"]["crec"]) > 0.0 and float(res["austero"]["crec"]) < 0.0 and is_zero_approx(float(res["neutro"]["crec"])), "crecimiento con el signo esperado")
-	# Interfaz (pestaña Fondos): la sección muestra las 3 orientaciones con la unidad fiscal y el toque presenta la ley.
+	# Interfaz (Gestión › Hacienda): la sección muestra las 3 orientaciones con la unidad fiscal y el toque presenta la ley.
 	var u := Partida.reproducir(datos, g0)
 	var avisado: Array[String] = []
 	var sec := SeccionLeyPresupuestos.crear(u, func(t: String) -> void: avisado.append(t), func() -> void: pass)

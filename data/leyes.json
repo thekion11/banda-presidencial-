@@ -3583,7 +3583,7 @@
     "tipo_ley": "ley_simple",
     "costo_capital_sin_despacho": 5.0,
     "titulo_evento": "Ley de Presupuestos",
-    "texto_evento": "Hacienda debe ingresar el proyecto de Ley de Presupuestos al Congreso (Art. 67 CPR). Elige la orientación en Gabinete, pestaña Fondos, antes de que venza el plazo de 60 días.",
+    "texto_evento": "Hacienda debe ingresar el proyecto de Ley de Presupuestos al Congreso (Art. 67 CPR). Elige la orientación en Gabinete › Hacienda, antes de que venza el plazo de 60 días.",
     "hora_evento": "09:00",
     "orden": ["expansivo", "neutro", "austero"],
     "orientaciones": {
