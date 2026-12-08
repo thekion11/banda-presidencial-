@@ -306,6 +306,7 @@ static func evento(ev: Dictionary, al_continuar: Callable, nombres: Dictionary, 
 			return
 		var b := Barras.boton_jugar()
 		b.custom_minimum_size = Vector2(0, 52)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # «Pasa a la Cámara de Diputadas y Diputados» no cabe en una línea: baja a dos
 		var ultima := v == null or int(estado["i"]) == 1 or not _pasa(v, paginas, int(estado["i"]))
 		b.text = "Continuar" if ultima else "Pasa %s" % con_articulo("a", nombres[paginas[1]])
 		b.pressed.connect(func() -> void:

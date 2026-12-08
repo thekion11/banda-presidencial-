@@ -189,9 +189,9 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 155. [S] Mostrar en el evento cuántas semanas dura su efecto. **PENDIENTE: la duración no es un campo común de los eventos; requiere revisar el esquema de `pendientes`.**
 156. [S] Eventos con imagen de televisión (`escena_tv.gd`) para los más importantes. **YA RESUELTO (66badf5: `EscenaTV` en debates, entrevistas y franja; `overlays_dia.gd::evento`).**
 157. [S] Agregar a la ficha de la carta la etiqueta «Proyecto real» para las cartas de `cartas_reales.json`. **HECHO (01e437c: la ficha ampliada rotula «proyecto real» las cartas `real_*`).**
-158. [S] Agrupar en la mano las cartas por color de ministerio. **DECISIÓN DEL DUEÑO: cambia el orden de la mano de la maqueta.**
-159. [S] Descartar con deslizamiento hacia abajo (si el gesto no existe). **DECISIÓN DEL DUEÑO: un gesto nuevo de descarte cambia las reglas de la mano (§4 de CLAUDE.md).**
-160. [S] Deshacer la última jugada (solo antes de cerrar la semana, si el motor lo permite: [S]). **DECISIÓN DEL DUEÑO: deshacer una jugada choca con el guardado por eventos y el azar con semilla; mecánica nueva.**
+158. [S] Agrupar en la mano las cartas por color de ministerio. **DECISIÓN DEL DUEÑO: cambia el orden de la mano de la maqueta.** **HECHO (7-dic-2026, dueño «5 si»: el abanico de la mano agrupa las cartas por color de ministerio; solo el dibujo, la mano y el azar no cambian; `ManoUI.lugares_agrupados`).**
+159. [S] Descartar con deslizamiento hacia abajo (si el gesto no existe). **DECISIÓN DEL DUEÑO: un gesto nuevo de descarte cambia las reglas de la mano (§4 de CLAUDE.md).** **TAL VEZ A FUTURO (dueño, 7-dic-2026: «seis dejala en un tal vez a futuro»).**
+160. [S] Deshacer la última jugada (solo antes de cerrar la semana, si el motor lo permite: [S]). **DECISIÓN DEL DUEÑO: deshacer una jugada choca con el guardado por eventos y el azar con semilla; mecánica nueva.** **DESCARTADO POR EL DUEÑO (7-dic-2026: «7 noup»).**
 161. [S] Evento de terremoto con una opción de reconstrucción (realista para Chile). **YA RESUELTO (66badf5: `evt_terremoto`, `evt_ext_terremoto` y la cadena `evt_cad_reconstruccion`).**
 162. [S] Evento del Censo (2024: resultados), carta de datos demográficos. **PENDIENTE: evento nuevo en `data/eventos.json` con cifras del Censo 2024 y su fuente; PR de datos.**
 163. [S] Evento de la COP o cumbre APEC. **PENDIENTE: evento nuevo; queda junto a la política exterior (otro agente).**
@@ -235,7 +235,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 195. [S] Ministerios: 25 en `gabinete.tamano` [V]: revisar que la lista corresponda a la estructura vigente de 2026. **YA RESUELTO (66badf5: 25 ministerios en `gabinete.tamano`, con Seguridad Pública).**
 196. [S] Rotular todas las cifras ilustrativas con «(ilustrativo)» de forma consistente, como pide `CLAUDE.md`. **PENDIENTE: auditoría transversal de textos y datos.**
 197. [S] Ficha «¿Sabías que…?» al final de cada ley aprobada, con el artículo constitucional (`articulo_constitucional` ya está en los datos [V]). — **HECHO (f50c45b): `OverlaysDia.sabias_que`, bajo las consecuencias cuando la ley se promulga**
-198. [S] Revisar el uso de «Cámara de Diputadas y Diputados» (nombre oficial desde 2022) en `congreso.nombres.camara` [V: hoy dice «Cámara de Diputados»]. **DECISIÓN DEL DUEÑO: el texto vigente de la CPR (Art. 52, `data/bcn/normas.json`) todavía dice «Cámara de Diputados»; «Diputadas y Diputados» es el nombre que usa la corporación. Cambiarlo toca `data/leyes.json`.**
+198. [S] Revisar el uso de «Cámara de Diputadas y Diputados» (nombre oficial desde 2022) en `congreso.nombres.camara` [V: hoy dice «Cámara de Diputados»]. **DECISIÓN DEL DUEÑO: el texto vigente de la CPR (Art. 52, `data/bcn/normas.json`) todavía dice «Cámara de Diputados»; «Diputadas y Diputados» es el nombre que usa la corporación. Cambiarlo toca `data/leyes.json`.** **HECHO (7-dic-2026, dueño «1 Cámara de Diputadas y Diputados»: `congreso.nombres.camara` y la ficha de la Cámara en `data/instituciones.json`; las citas literales de la CPR y los registros históricos no cambian).**
 199. [S] Cargo de «Ministra o Ministro del Interior» (desde 2025 existe el Ministerio de Seguridad Pública separado: verificar la lista). **YA RESUELTO (66badf5: `data/ministros.json` trae el Ministerio de Seguridad Pública).**
 200. [S] Votación obligatoria desde 2022: mencionarla en la elección y en la participación. **HECHO (1a0b61f: la pantalla de elección dice que el voto es obligatorio, Art. 15 CPR).**
 
@@ -251,7 +251,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 208. [S] Cueca corta (sintetizada) para Fiestas Patrias. **PENDIENTE: la cueca pide composición; música definitiva en el Hito 1.**
 209. [S] Variar el tono de `toque.wav` ±5 % para que no canse. **HECHO (eaec5c7: `toque` con tono aleatorio de 0,95 a 1,05, solo presentación).**
 210. [S] Fundido cruzado de 1 s entre pistas al cambiar de etapa. **YA RESUELTO (66badf5: `Musica.FUNDIDO` = 1,5 s con dos reproductores).**
-211. [S] Respetar el modo silencio del teléfono en el primer arranque (música apagada por defecto en Android). **DECISIÓN DEL DUEÑO: apagar la música por defecto cambia la primera impresión del juego.**
+211. [S] Respetar el modo silencio del teléfono en el primer arranque (música apagada por defecto en Android). **DECISIÓN DEL DUEÑO: apagar la música por defecto cambia la primera impresión del juego.** **HECHO (7-dic-2026, dueño «2 si»: en Android la música parte apagada en el primer arranque; Windows sin cambio; `Ajustes.musica_por_defecto`).**
 
 ## 10. Accesibilidad
 

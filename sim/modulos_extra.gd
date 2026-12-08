@@ -69,6 +69,7 @@ func amanecer_gobierno() -> void:
 	personaje.amanecer()
 	evolucion.amanecer()
 	actores.amanecer()
+	RellenoGabinete.amanecer(veto.m)  # cuotas de capital devueltas al deshacer la «máxima eficacia»
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -87,6 +88,8 @@ func reproducir(ent: Dictionary) -> void:
 		voceria.reproducir(ent)
 	elif String(ent["modulo"]) == "personaje":
 		personaje.reproducir(ent)
+	elif String(ent["modulo"]) == "relleno":
+		RellenoGabinete.reproducir(veto.m, ent)  # costo de la «máxima eficacia» del gabinete y su devolución en cuotas
 	elif String(ent["modulo"]) == "evolucion":
 		evolucion.reproducir(ent)
 	elif String(ent["modulo"]) == "veto":
