@@ -129,8 +129,7 @@ func _ready() -> void:
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
 		Movimiento.presion(n)
-		if Disposicion.escritorio:  # Windows: el cursor se vuelve mano sobre todo lo que se puede pulsar
-			(n as BaseButton).mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		PistasEscritorio.enganchar(n as BaseButton)  # Windows: cursor de mano y pista al pasar el ratón por todo lo que se puede pulsar (§EF punto 8)
 
 
 func _cambiar(p: Control) -> void:
@@ -251,7 +250,7 @@ func mostrar_gabinete() -> void:
 
 
 func _guardado_ok(g: Variant) -> bool:
-	return g is Dictionary and g.has("semilla") and g.has("entradas") and String(g.get("huella_datos", "")) == _huella_datos and ValidarGuardado.guardado_valido(g)
+	return g is Dictionary and g.has("semilla") and g.has("entradas") and str(g.get("huella_datos", "")) == _huella_datos and ValidarGuardado.guardado_valido(g)
 
 
 func continuar_guardado() -> void:
@@ -264,7 +263,7 @@ func continuar_guardado() -> void:
 			DirAccess.copy_absolute(ProjectSettings.globalize_path(RUTA_RESPALDO), ProjectSettings.globalize_path(RUTA_GUARDADO))
 			g = b
 			recuperado = true
-	if not (g is Dictionary) or not g.has("semilla") or not g.has("entradas") or String(g.get("huella_datos", "")) != _huella_datos:
+	if not (g is Dictionary) or not g.has("semilla") or not g.has("entradas") or str(g.get("huella_datos", "")) != _huella_datos:
 		push_warning("Guardado dañado o incompatible con esta versión de los datos.")
 		# se conserva una copia (por si sirve para diagnosticar) y se quita el original: así el botón no reaparece fallando otra vez
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO), ProjectSettings.globalize_path("user://guardado_descartado.json"))
@@ -324,7 +323,7 @@ func mostrar_fin() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
 		mostrar_menu())
 	f.continuar.connect(func() -> void:  # carrera política: oposición o reelección, y vuelta a jugar
-		if bool(motor.continuar_carrera()["ok"]):
+		if bool((motor.mandato.continuar_segundo_mandato() if f.segundo else motor.continuar_carrera())["ok"]):  # §EF punto 1: segundo mandato o carrera
 			motor.iniciar_turno()
 			UrbanoBase.reiniciar()
 			guardar()

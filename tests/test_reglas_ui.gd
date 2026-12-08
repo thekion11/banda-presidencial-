@@ -62,6 +62,8 @@ func _correr() -> void:
 		_check(not ocupada, "[%d] la esquina inferior derecha queda vacía (PR-02)" % alto)
 		var fr := float(dia._mapa.size.y) / root.get_visible_rect().size.y
 		_check(fr > 1.0 / 3.0, "[%d] el mapa ocupa más de un tercio (%.1f px de %d)" % [alto, dia._mapa.size.y, alto])
+		if alto == 693:  # 360×640: la mano se achica (§EF punto 6) y el mapa queda holgado sobre el tercio
+			_check(fr > 0.37, "[693] con la mano chica el mapa pasa del 37 %% (%.3f)" % fr)
 		main.queue_free()
 		await _cuadros(2)
 	root.content_scale_size = Vector2i(390, 844)

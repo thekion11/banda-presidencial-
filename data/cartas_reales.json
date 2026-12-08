@@ -7394,7 +7394,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20261105_093",
+   "evento": "evt_senado_energia_d36",
    "fiscal_min": null,
    "meta": null
   },
@@ -8064,9 +8064,9 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20261009_087",
+   "evento": null,
    "fiscal_min": null,
-   "meta": null
+   "meta": "meta_medioambiente_3"
   },
   "costo_pa": 2,
   "titulo": "Acelerar: Reposición APR Hualpín",
@@ -8402,7 +8402,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20260401_065",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -8984,7 +8984,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260820_082",
+   "evento": "evt_real_20260812_079",
    "fiscal_min": null,
    "meta": null
   },
@@ -9802,7 +9802,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20261117_096",
+   "evento": "evt_real_20261009_087",
    "fiscal_min": null,
    "meta": null
   },
@@ -10861,7 +10861,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20260731_078",
+   "evento": "evt_real_20261105_093",
    "fiscal_min": null,
    "meta": null
   },
@@ -11876,7 +11876,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20260525_070",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -12987,7 +12987,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260605_073",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -13180,7 +13180,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": "evt_real_20260820_082",
+   "evento": "evt_real_20260812_079",
    "fiscal_min": null,
    "meta": null
   },
@@ -14039,9 +14039,9 @@
    "modo": "acelerar"
   },
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 4,
-   "evento": "evt_real_20260401_065",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -14714,9 +14714,9 @@
    "modo": "acelerar"
   },
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 4,
-   "evento": "evt_real_20261017_090",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -16029,7 +16029,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260731_078",
+   "evento": "evt_real_20261105_093",
    "fiscal_min": null,
    "meta": null
   },
@@ -16464,9 +16464,9 @@
    "modo": "obra"
   },
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": "evt_real_20261009_088",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -17576,7 +17576,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260326_064",
+   "evento": "evt_real_20260731_078",
    "fiscal_min": null,
    "meta": null
   },
@@ -20515,8 +20515,8 @@
   },
   "disponibilidad": {
    "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20260605_073",
+   "anio_hasta": 1,
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -22497,7 +22497,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260525_070",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -23410,9 +23410,9 @@
    "modo": "obra"
   },
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": "evt_senado_energia_d36",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -26881,7 +26881,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260602_072",
+   "evento": "evt_real_20260326_064",
    "fiscal_min": null,
    "meta": null
   },
@@ -29273,8 +29273,8 @@
   },
   "disponibilidad": {
    "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20261009_088",
+   "anio_hasta": 1,
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -30790,9 +30790,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 4,
+   "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": "evt_fiestas_patrias_a4",
+   "evento": "evt_dia_trabajador_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -31217,7 +31217,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260914_084",
    "fiscal_min": null,
    "meta": null
   },
@@ -31474,9 +31474,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
-   "anio_hasta": 2,
-   "evento": null,
+   "anio_desde": 3,
+   "anio_hasta": 4,
+   "evento": "evt_salario_minimo_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -31700,7 +31700,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_presupuesto_a1",
+   "evento": "evt_presup_decision_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -31754,7 +31754,7 @@
   "disponibilidad": {
    "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": "evt_vota_presupuesto_a3",
+   "evento": "evt_presupuesto_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -31973,7 +31973,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20261113_095",
+   "evento": "evt_real_20260820_082",
    "fiscal_min": null,
    "meta": null
   },
@@ -32079,9 +32079,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260525_070",
    "fiscal_min": null,
    "meta": null
   },
@@ -32294,9 +32294,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20261123_097",
    "fiscal_min": null,
    "meta": null
   },
@@ -33035,9 +33035,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260814_080",
    "fiscal_min": null,
    "meta": null
   },
@@ -33497,9 +33497,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20260617_075",
    "fiscal_min": null,
    "meta": null
   },
@@ -33720,9 +33720,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260914_084",
    "fiscal_min": null,
    "meta": null
   },
@@ -34046,9 +34046,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": null,
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_navidad_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -35222,9 +35222,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_vota_presupuesto_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -36175,9 +36175,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260817_081",
    "fiscal_min": null,
    "meta": null
   },
@@ -37478,7 +37478,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260602_072",
    "fiscal_min": null,
    "meta": null
   },
@@ -38370,9 +38370,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 4,
-   "evento": "evt_real_20260814_080",
+   "evento": "evt_fiestas_patrias_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -39204,9 +39204,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20261113_095",
    "fiscal_min": null,
    "meta": null
   },
@@ -40247,9 +40247,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20261017_091",
+   "anio_desde": 2,
+   "anio_hasta": 3,
+   "evento": "evt_navidad_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -43643,9 +43643,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20260525_070",
    "fiscal_min": null,
    "meta": null
   },
@@ -44121,7 +44121,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": "evt_real_20260917_085",
+   "evento": "evt_navidad_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -45624,11 +45624,11 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20261017_090",
    "fiscal_min": null,
-   "meta": "meta_politica_3"
+   "meta": null
   },
   "meta": {
    "tipo": "proyecto_de_ley",
@@ -45792,9 +45792,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_salario_minimo_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -45901,7 +45901,7 @@
   "disponibilidad": {
    "anio_desde": 2,
    "anio_hasta": 4,
-   "evento": "evt_presupuesto_a2",
+   "evento": "evt_presup_decision_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -46059,9 +46059,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20261123_097",
    "fiscal_min": null,
    "meta": null
   },
@@ -47022,9 +47022,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": "evt_real_20260817_081",
+   "evento": "evt_fiestas_patrias_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -47904,9 +47904,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20260622_076",
    "fiscal_min": null,
    "meta": null
   },
@@ -49900,9 +49900,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20260817_081",
    "fiscal_min": null,
    "meta": null
   },
@@ -50485,9 +50485,9 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20261009_088",
    "fiscal_min": null,
-   "meta": "meta_politica_1"
+   "meta": null
   },
   "meta": {
    "tipo": "proyecto_de_ley",
@@ -50639,9 +50639,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20260617_075",
    "fiscal_min": null,
    "meta": null
   },
@@ -50738,9 +50738,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20260917_085",
    "fiscal_min": null,
    "meta": null
   },
@@ -51056,9 +51056,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": "evt_real_20260814_080",
+   "evento": "evt_fiestas_patrias_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -51383,9 +51383,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": "evt_real_20260622_076",
+   "evento": "evt_pueblos_indigenas_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -51601,7 +51601,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": "evt_cuenta_publica_a1",
+   "evento": "evt_censo_2024",
    "fiscal_min": null,
    "meta": null
   },
@@ -52310,7 +52310,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20261009_088",
    "fiscal_min": null,
    "meta": null
   },
@@ -52417,7 +52417,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260326_064",
+   "evento": "evt_real_20260731_078",
    "fiscal_min": null,
    "meta": null
   },
@@ -54043,9 +54043,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 3,
-   "evento": "evt_real_20260401_066",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_dia_trabajador_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -54412,9 +54412,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 3,
-   "evento": null,
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_vota_presupuesto_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -54467,7 +54467,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": "evt_vota_presupuesto_a1",
+   "evento": "evt_presupuesto_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -54613,11 +54613,11 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_elecciones_a2",
    "fiscal_min": null,
-   "meta": "meta_descentralizacion_3"
+   "meta": null
   },
   "meta": {
    "tipo": "proyecto_de_ley",
@@ -54720,9 +54720,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20261017_091",
    "fiscal_min": null,
    "meta": null
   },
@@ -55652,9 +55652,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20261109_094",
    "fiscal_min": null,
    "meta": null
   },
@@ -56538,9 +56538,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20261109_094",
    "fiscal_min": null,
    "meta": null
   },
@@ -57239,7 +57239,7 @@
   "disponibilidad": {
    "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_salario_minimo_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -57592,9 +57592,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_real_20260617_074",
    "fiscal_min": null,
    "meta": null
   },
@@ -59032,9 +59032,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 4,
    "anio_hasta": 4,
-   "evento": null,
+   "evento": "evt_vota_presupuesto_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -59127,9 +59127,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": "evt_real_20261017_091",
+   "evento": "evt_navidad_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -59397,7 +59397,7 @@
   "disponibilidad": {
    "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": "evt_vota_presupuesto_a2",
+   "evento": "evt_presupuesto_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -59564,9 +59564,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 3,
-   "evento": "evt_real_20260710_077",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_presup_decision_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -60095,9 +60095,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_salario_minimo_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -60198,9 +60198,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20260401_065",
    "fiscal_min": null,
    "meta": null
   },
@@ -60726,7 +60726,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20260401_065",
    "fiscal_min": null,
    "meta": null
   },
@@ -60833,7 +60833,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260812_079",
+   "evento": "evt_real_20260605_073",
    "fiscal_min": null,
    "meta": null
   },
@@ -60938,9 +60938,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
+   "anio_desde": 2,
    "anio_hasta": 4,
-   "evento": "evt_real_20260622_076",
+   "evento": "evt_pueblos_indigenas_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -62504,7 +62504,7 @@
   "disponibilidad": {
    "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": "evt_presupuesto_a3",
+   "evento": "evt_presup_decision_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -63597,9 +63597,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_vota_presupuesto_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -64695,9 +64695,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
-   "anio_hasta": 3,
-   "evento": null,
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_salario_minimo_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -65076,9 +65076,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 3,
-   "anio_hasta": 4,
-   "evento": "evt_cuenta_publica_a3",
+   "anio_desde": 2,
+   "anio_hasta": 3,
+   "evento": "evt_cuenta_publica_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -65235,7 +65235,7 @@
   "disponibilidad": {
    "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": "evt_vota_presupuesto_a3",
+   "evento": "evt_presupuesto_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -65282,9 +65282,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20260602_072",
    "fiscal_min": null,
    "meta": null
   },
@@ -65395,7 +65395,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260617_075",
+   "evento": "evt_fiestas_patrias_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -65442,9 +65442,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 3,
-   "evento": "evt_real_20260617_074",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_elecciones_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -66059,7 +66059,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20261117_096",
+   "evento": "evt_real_20261009_087",
    "fiscal_min": null,
    "meta": null
   },
@@ -66225,7 +66225,7 @@
   "disponibilidad": {
    "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": "evt_presupuesto_a2",
+   "evento": "evt_presup_decision_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -66341,7 +66341,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20261113_095",
+   "evento": "evt_real_20260820_082",
    "fiscal_min": null,
    "meta": null
   },
@@ -66446,9 +66446,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 3,
-   "evento": "evt_real_20261105_092",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_pueblos_indigenas_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -66554,9 +66554,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20260313_062",
    "fiscal_min": null,
    "meta": null
   },
@@ -66815,9 +66815,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": null,
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_salario_minimo_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -67240,9 +67240,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20260914_084",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_fiestas_patrias_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -67665,9 +67665,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20261109_094",
+   "anio_desde": 3,
+   "anio_hasta": 4,
+   "evento": "evt_navidad_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -68036,9 +68036,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20260904_083",
+   "anio_desde": 3,
+   "anio_hasta": 4,
+   "evento": "evt_pueblos_indigenas_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -68088,7 +68088,7 @@
   "disponibilidad": {
    "anio_desde": 4,
    "anio_hasta": 4,
-   "evento": "evt_vota_presupuesto_a4",
+   "evento": "evt_presupuesto_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -68193,9 +68193,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20261105_092",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_pueblos_indigenas_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -68449,9 +68449,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20261017_090",
    "fiscal_min": null,
    "meta": null
   },
@@ -68651,9 +68651,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20260817_081",
+   "anio_desde": 3,
+   "anio_hasta": 4,
+   "evento": "evt_fiestas_patrias_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -68923,9 +68923,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": null,
+   "anio_desde": 3,
+   "anio_hasta": 4,
+   "evento": "evt_vota_presupuesto_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -68976,9 +68976,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_fiestas_patrias_a1",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_cuenta_publica_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -69293,9 +69293,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20260914_084",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_fiestas_patrias_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -69612,8 +69612,8 @@
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
    "anio_desde": 1,
-   "anio_hasta": 1,
-   "evento": null,
+   "anio_hasta": 2,
+   "evento": "evt_real_20260710_077",
    "fiscal_min": null,
    "meta": null
   },
@@ -69830,9 +69830,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": null,
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_navidad_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -69932,9 +69932,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 3,
-   "anio_hasta": 4,
-   "evento": "evt_fiestas_patrias_a3",
+   "anio_desde": 2,
+   "anio_hasta": 3,
+   "evento": "evt_dia_trabajador_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -70384,7 +70384,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_presupuesto_a1",
+   "evento": "evt_presup_decision_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -70711,9 +70711,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 3,
-   "evento": "evt_fiestas_patrias_a1",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_cuenta_publica_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -70814,10 +70814,10 @@
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
    "anio_desde": 1,
-   "anio_hasta": 1,
-   "evento": null,
+   "anio_hasta": 2,
+   "evento": "evt_real_20260814_080",
    "fiscal_min": null,
-   "meta": "meta_politica_3"
+   "meta": null
   },
   "meta": {
    "tipo": "proyecto_de_ley",
@@ -71227,9 +71227,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
-   "anio_hasta": 3,
-   "evento": "evt_fiestas_patrias_a2",
+   "anio_desde": 1,
+   "anio_hasta": 2,
+   "evento": "evt_dia_trabajador_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -71272,9 +71272,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260917_085",
    "fiscal_min": null,
    "meta": null
   },
@@ -71594,9 +71594,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20260710_077",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_presup_decision_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -71750,9 +71750,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20261109_094",
+   "anio_desde": 3,
+   "anio_hasta": 4,
+   "evento": "evt_navidad_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -72033,7 +72033,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20260710_077",
    "fiscal_min": null,
    "meta": null
   },
@@ -72246,9 +72246,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 4,
+   "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": "evt_cuenta_publica_a4",
+   "evento": "evt_cuenta_publica_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -72413,7 +72413,7 @@
   "disponibilidad": {
    "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": "evt_presupuesto_a3",
+   "evento": "evt_presup_decision_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -72467,7 +72467,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260904_083",
    "fiscal_min": null,
    "meta": null
   },
@@ -72901,8 +72901,8 @@
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
    "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20261009_087",
+   "anio_hasta": 1,
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -73989,9 +73989,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
-   "anio_hasta": 3,
-   "evento": "evt_cuenta_publica_a2",
+   "anio_desde": 1,
+   "anio_hasta": 2,
+   "evento": "evt_cuenta_publica_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -74100,9 +74100,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
-   "anio_hasta": 3,
-   "evento": "evt_cuenta_publica_a2",
+   "anio_desde": 1,
+   "anio_hasta": 2,
+   "evento": "evt_cuenta_publica_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -74621,9 +74621,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
-   "anio_hasta": 3,
-   "evento": "evt_fiestas_patrias_a2",
+   "anio_desde": 1,
+   "anio_hasta": 2,
+   "evento": "evt_dia_trabajador_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -74886,7 +74886,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20260313_062",
+   "evento": "evt_pueblos_indigenas_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -75050,9 +75050,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20260904_083",
+   "anio_desde": 3,
+   "anio_hasta": 4,
+   "evento": "evt_pueblos_indigenas_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -75380,7 +75380,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20261105_092",
    "fiscal_min": null,
    "meta": null
   },
@@ -75908,9 +75908,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260401_066",
    "fiscal_min": null,
    "meta": null
   },
@@ -76064,9 +76064,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": null,
+   "anio_desde": 3,
+   "anio_hasta": 4,
+   "evento": "evt_vota_presupuesto_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -76122,9 +76122,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_vota_presupuesto_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -76176,9 +76176,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20261105_092",
    "fiscal_min": null,
    "meta": null
   },
@@ -76726,7 +76726,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20260602_072",
+   "evento": "evt_real_20260326_064",
    "fiscal_min": null,
    "meta": null
   },
@@ -76832,9 +76832,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260622_076",
    "fiscal_min": null,
    "meta": null
   },
@@ -76882,9 +76882,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 3,
-   "anio_hasta": 4,
-   "evento": "evt_fiestas_patrias_a3",
+   "anio_desde": 2,
+   "anio_hasta": 3,
+   "evento": "evt_dia_trabajador_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -77044,7 +77044,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_vota_presupuesto_a1",
+   "evento": "evt_presupuesto_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -77360,8 +77360,8 @@
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
    "anio_desde": 1,
-   "anio_hasta": 1,
-   "evento": null,
+   "anio_hasta": 2,
+   "evento": "evt_real_20261117_096",
    "fiscal_min": null,
    "meta": null
   },
@@ -77406,7 +77406,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20260917_085",
+   "evento": "evt_navidad_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -77569,9 +77569,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 3,
-   "anio_hasta": 4,
-   "evento": "evt_cuenta_publica_a3",
+   "anio_desde": 2,
+   "anio_hasta": 3,
+   "evento": "evt_cuenta_publica_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -77955,7 +77955,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_real_20260904_083",
    "fiscal_min": null,
    "meta": null
   },
@@ -78434,7 +78434,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20261017_091",
    "fiscal_min": null,
    "meta": null
   },
@@ -78533,7 +78533,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20260313_062",
+   "evento": "evt_pueblos_indigenas_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -78690,7 +78690,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20261105_093",
+   "evento": "evt_senado_energia_d36",
    "fiscal_min": null,
    "meta": null
   },
@@ -78956,8 +78956,8 @@
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
    "anio_desde": 2,
-   "anio_hasta": 2,
-   "evento": null,
+   "anio_hasta": 3,
+   "evento": "evt_vota_presupuesto_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -79014,7 +79014,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20260812_079",
+   "evento": "evt_real_20260605_073",
    "fiscal_min": null,
    "meta": null
   },
@@ -79126,7 +79126,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_cuenta_publica_a1",
+   "evento": "evt_censo_2024",
    "fiscal_min": null,
    "meta": null
   },
@@ -79286,8 +79286,8 @@
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
    "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20261017_090",
+   "anio_hasta": 1,
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -79623,7 +79623,7 @@
   "disponibilidad": {
    "anio_desde": 4,
    "anio_hasta": 4,
-   "evento": "evt_vota_presupuesto_a4",
+   "evento": "evt_presupuesto_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -80266,7 +80266,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_real_20261123_097",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -80502,7 +80502,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": null,
+   "evento": "evt_salario_minimo_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -80879,7 +80879,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20261113_095",
    "fiscal_min": null,
    "meta": null
   },
@@ -81141,9 +81141,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 4,
+   "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": "evt_fiestas_patrias_a4",
+   "evento": "evt_dia_trabajador_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -81751,7 +81751,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": "evt_senado_energia_d36",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -81848,9 +81848,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260617_074",
    "fiscal_min": null,
    "meta": null
   },
@@ -82680,9 +82680,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20260617_074",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_elecciones_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -82725,9 +82725,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": "evt_real_20260401_066",
+   "anio_desde": 4,
+   "anio_hasta": 4,
+   "evento": "evt_dia_trabajador_a4",
    "fiscal_min": null,
    "meta": null
   },
@@ -82780,7 +82780,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260313_062",
    "fiscal_min": null,
    "meta": null
   },
@@ -82951,9 +82951,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 4,
+   "anio_desde": 3,
    "anio_hasta": 4,
-   "evento": "evt_cuenta_publica_a4",
+   "evento": "evt_cuenta_publica_a3",
    "fiscal_min": null,
    "meta": null
   },
@@ -83208,9 +83208,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 1,
-   "anio_hasta": 2,
-   "evento": null,
+   "anio_desde": 3,
+   "anio_hasta": 4,
+   "evento": "evt_elecciones_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -84025,7 +84025,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20260617_075",
+   "evento": "evt_fiestas_patrias_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -84077,9 +84077,9 @@
   "camara_origen": "senado",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20261117_096",
    "fiscal_min": null,
    "meta": null
   },
@@ -84774,9 +84774,9 @@
   "camara_origen": "camara",
   "fuente": "fuentes.json#senado_tramitacion",
   "disponibilidad": {
-   "anio_desde": 2,
+   "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_real_20260401_066",
    "fiscal_min": null,
    "meta": null
   },
@@ -85418,7 +85418,7 @@
   "disponibilidad": {
    "anio_desde": 2,
    "anio_hasta": 3,
-   "evento": "evt_vota_presupuesto_a2",
+   "evento": "evt_presupuesto_a2",
    "fiscal_min": null,
    "meta": null
   },
@@ -85848,7 +85848,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 3,
-   "evento": "evt_real_20261123_097",
+   "evento": null,
    "fiscal_min": null,
    "meta": null
   },
@@ -86056,7 +86056,7 @@
   "disponibilidad": {
    "anio_desde": 1,
    "anio_hasta": 2,
-   "evento": null,
+   "evento": "evt_salario_minimo_a1",
    "fiscal_min": null,
    "meta": null
   },
@@ -86349,7 +86349,7 @@
   "id": "real_plebiscito_convencion_2022",
   "categoria": "politica",
   "costo_pa": 3,
-  "titulo": "Nueva Constitución: propuesta convencion 2022",
+  "titulo": "Nueva Constitución: propuesta Convención 2022",
   "efectos": [
    {
     "ind": "capital",

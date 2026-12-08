@@ -33,7 +33,7 @@ func _st() -> Dictionary:
 
 
 func pais(iso: String) -> Dictionary:
-	## Ficha del catálogo ({iso, nombre, continente, subregion, grupo_onu}) o {} si no existe.
+	## Ficha del catálogo ({iso, nombre, nombre_oficial, continente, subregion, grupo_onu}) o {} si no existe.
 	if _por_iso.is_empty():
 		for p in catalogo.get("paises", []):
 			_por_iso[String(p["iso"])] = p
@@ -134,7 +134,7 @@ func visitar(iso: String, objetivo: String) -> Dictionary:
 		m.fx.aplicar_efecto(e2, 1.0, "")
 		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
 	e.registrar_accion("visita_estado", {"pais": iso, "objetivo": objetivo, "exito": exito})
-	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso)["nombre"]))}
+	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso).get("nombre_oficial", pais(iso)["nombre"])))}
 
 
 func sumar_relacion(iso: String, delta: float) -> void:
@@ -146,7 +146,35 @@ func sumar_relacion(iso: String, delta: float) -> void:
 	m.estado.extra["mundo"] = st
 
 
+func jugar_exterior(idx: int, iso: String) -> Dictionary:
+	## §EE (dueño, 8-dic-2026: «3 a»): carta de relaciones exteriores arrastrada sobre un país del mapa: se juega como siempre y su
+	## efecto en la relación va a ese país. Solo cartas con «exterior». La entrada «destino» va DESPUÉS de la jugada en el guardado.
+	var e := m.estado
+	if idx < 0 or idx >= e.mano.size() or not (e.mano[idx] as Dictionary).has("exterior"):
+		return {"ok": false, "razon": "mundo_carta_no_exterior"}
+	if iso == "CHL" or pais(iso).is_empty():
+		return {"ok": false, "razon": "mundo_opcion_invalida"}
+	var id := String(e.mano[idx]["id"])
+	var res := m.jugar_carta(idx)
+	if bool(res.get("ok", false)):
+		e.registrar_entrada("ext", {"modulo": "mundo", "accion": "destino", "a": iso, "b": id})
+		_destino(iso, id)
+		res["pais"] = iso
+	return res
+
+
+func _destino(iso: String, id: String) -> void:
+	## Marca el país en la última jugada de esa carta (registro de acciones), que lee MotorEventos.gestiones_exteriores.
+	var reg := m.estado.registro_acciones
+	for i in range(reg.size() - 1, -1, -1):
+		if String(reg[i]["tipo"]) == "carta" and String(reg[i]["detalle"]["id"]) == id:
+			reg[i]["detalle"]["pais"] = iso
+			return
+
+
 func reproducir(ent: Dictionary) -> void:
 	## Replay de una entrada «ext» del módulo mundo.
 	if String(ent["accion"]) == "visita":
 		visitar(String(ent["a"]), String(ent["b"]))
+	elif String(ent["accion"]) == "destino":
+		_destino(String(ent["a"]), String(ent["b"]))

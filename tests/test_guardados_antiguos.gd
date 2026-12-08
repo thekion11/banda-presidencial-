@@ -62,15 +62,17 @@ func _correr() -> void:
 			respaldo[a] = FileAccess.get_file_as_bytes("user://" + a)
 	var datos := Datos.cargar_todo()
 	var huella := Datos.huella_rapida(datos)
-	for v in [2, 3, 4]:
+	for v in [2, 3, 4, 12, 15]:  # v12: último formato sin etapa previa; v15: con etapa previa (ver docs/FORMATO_GUARDADO.md)
 		var g: Variant = Datos.leer_json("res://tests/fixtures/guardado_v%d.json" % v)
 		_check(g is Dictionary and int(g["version"]) == v, "fixture v%d ilegible" % v)
 		if not (g is Dictionary):
 			continue
-		await _caso("v%d con la huella de datos original" % v, g, false)
+		if str(g["huella_datos"]) != huella:  # con los datos de entonces se descarta; si los datos no cambiaron desde que se generó, se omite
+			await _caso("v%d con la huella de datos original" % v, g, false)
 		var vig: Dictionary = g.duplicate(true)
 		vig["huella_datos"] = huella
 		await _caso("v%d con la huella de datos vigente" % v, vig, ValidarGuardado.guardado_valido(vig))
+	await _migracion_etapa_previa(datos, huella)
 	var base: Dictionary = (Datos.leer_json("res://tests/fixtures/guardado_v4.json") as Dictionary).duplicate(true)
 	base["huella_datos"] = huella
 	for ver in [ValidarGuardado.VERSION + 1, 99, 0, -1]:  # futuras y también 0 o negativas (nunca se escriben)
@@ -88,3 +90,26 @@ func _correr() -> void:
 	if _fallos == 0:
 		print("test_guardados_antiguos: OK")
 	quit(1 if _fallos > 0 else 0)
+
+
+func _migracion_etapa_previa(datos: Dictionary, huella: String) -> void:
+	## Guardado de versión anterior a la etapa previa: se reproduce empezando en la campaña aunque traiga la marca «previa» (Partida.reproducir la quita);
+	## el de versión actual con «previa» sí pasa por la etapa previa. Ambos cargan desde Main igual que su reproducción.
+	var v12: Dictionary = (Datos.leer_json("res://tests/fixtures/guardado_v12.json") as Dictionary).duplicate(true)
+	v12["huella_datos"] = huella
+	var con_marca: Dictionary = v12.duplicate(true)
+	con_marca["partido"]["previa"] = true
+	var a := Partida.reproducir(datos, v12)
+	var b := Partida.reproducir(datos, con_marca)
+	_check(a != null and b != null and a.estado.calcular_huella() == b.estado.calcular_huella(), "v12 con la marca previa debe reproducirse igual que sin ella (migración)")
+	await _caso("v12 con la marca previa", con_marca, true)
+	var v15: Dictionary = (Datos.leer_json("res://tests/fixtures/guardado_v15.json") as Dictionary).duplicate(true)
+	v15["huella_datos"] = huella
+	var sin_previa: Dictionary = v15.duplicate(true)
+	sin_previa["partido"].erase("previa")
+	var c := Partida.reproducir(datos, v15)
+	_check(c != null and Partida.reproducir(datos, sin_previa).estado.calcular_huella() != c.estado.calcular_huella(), "v15 con «previa» debe pasar por la etapa previa (no se migra)")
+	var cuenta := 0
+	for e in v15["entradas"]:
+		cuenta += 1 if String(e["tipo"]) == "cerrar" else 0
+	_check(c != null and c.estado.etapa == "campana" and cuenta > 8, "v15: tras %d semanas cerradas (8 de etapa previa) debe estar en campaña (está en %s)" % [cuenta, c.estado.etapa if c else "nulo"])

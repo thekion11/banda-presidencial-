@@ -10,6 +10,7 @@
 ## `Datos` (`sim/datos.gd`)
 
 - `static leer_json(ruta: String) -> Variant` — Lee un archivo JSON y devuelve su contenido (Variant); null si no existe o no se puede leer.
+- `static por_id(lista: Array, id: String) -> Dictionary` — Primer elemento de la lista cuyo «id» es igual a id; {} si no hay ninguno.
 - `static cargar_todo(base: String = "res://data/") -> Dictionary` — Carga todos los catálogos de data/ (cartas, eventos, leyes, ministros, regiones…) y arma los índices compartidos de solo lectura.
 - `static huella(d: Dictionary) -> String` — SHA-256 de los datos que afectan al resultado de la simulación. Un guardado solo es reproducible con la misma huella.
 - `static clave_archivos(base: String = "res://data/") -> String` — SHA-256 nativo (milisegundos) de los archivos de los que sale `cargar_todo`: identifica una versión exacta de los datos.
@@ -49,6 +50,12 @@
 - `static distritos_de(cfg: Dictionary, region: String) -> Array` — Distritos reales de la región (leyes.json › distritos_electorales), en orden de número; [] si no hay datos por distrito.
 - `static ruido_distrito(numero: int, ciclo: int, puntos: float) -> float` — Desvío ILUSTRATIVO del voto del distrito respecto del regional: determinista (solo depende del distrito y del ciclo; no usa el azar de la partida).
 - `static por_distritos(cfg: Dictionary, ciclo: int, region: String, voto_region: float, cupos: int, aportes: Array = []) -> Array` — Reparto de los diputados de la región distrito por distrito. Voto del distrito = voto regional + ruido centrado (el promedio ponderado
+
+## `EleccionesVecinas` (`sim/elecciones_vecinas.gd`)
+
+- `afin(el: Dictionary) -> bool` — Resultado ficticio y determinista: ¿gana un gobierno afín a Chile?
+- `delta_relacion(iso: String) -> float` — Lo que las elecciones ya ocurridas de ese país suman a la relación con Chile (0 fuera de gobierno o sin elecciones).
+- `eventos_semana() -> Array[Dictionary]` — Noticias de las elecciones vecinas que caen en la semana que se procesa (para la lista de MotorEventos y el noticiero).
 
 ## `EmpresasPropiedad` (`sim/empresas_propiedad.gd`)
 
@@ -177,6 +184,17 @@
 - `static es_completa(d: Dictionary) -> bool` — Estructura mínima para restaurar (una instantánea con huella y SHA válidos pero sin sus partes se ignora en vez de fallar).
 - `static vale_para(d: Dictionary, huella_datos: String, sha_guardado: String) -> bool` — true si la instantánea es completa y coincide con la huella de datos y el SHA del guardado actuales.
 - `static restaurar(datos: Dictionary, semilla: int, d: Dictionary) -> MotorTurno` — Mismo motor que daría reproducir el historial, sin simularlo.
+
+## `Jefaturas` (`sim/jefaturas.gd`)
+
+- `static cargo(m: MotorTurno, id: String) -> Dictionary` — Definición del cargo ({id, institucion, cargo, propone, quorum, cita, semanas, verificado}) o {} si no existe.
+- `static perfil(m: MotorTurno, id: String) -> Dictionary` — Perfil de candidato ({id, nombre, bono_votos, efectos}) o {} si no existe.
+- `static ventana(m: MotorTurno, id: String) -> Dictionary` — Vacante abierta hoy: {abierta, inicio_abs, quedan} (inicio en semanas absolutas; quedan = semanas que le restan, contando esta).
+- `static nombrado(m: MotorTurno, id: String) -> bool` — ¿Ya se nombró a alguien en la vacante abierta hoy?
+- `static prob(m: MotorTurno, id: String, perfil_id: String) -> float` — Probabilidad (0 a 1) de que el Senado apruebe a un candidato de ese perfil hoy. Solo lectura.
+- `static verificar(m: MotorTurno, id: String, perfil_id: String) -> Dictionary` — ¿Se puede proponer ahora? {ok, costo} o {ok:false, razon}.
+- `static proponer(m: MotorTurno, id: String, perfil_id: String) -> Dictionary` — Propone un candidato del perfil elegido y el Senado vota con el quórum real del cargo. Aprobado, aplica los efectos del perfil;
+- `static panel(m: MotorTurno) -> Array[Dictionary]` — Solo lectura para la interfaz: [{id, cargo, institucion, propone, cita, verificado, abierta, quedan, nombrado, perfil, probs: {perfil: p}}].
 
 ## `LegadoCarrera` (`sim/legado_carrera.gd`)
 
@@ -502,6 +520,8 @@
 - `tipo(id: String) -> Dictionary` — Definición de un tipo de ley (quórum, trámite, TC); {} si no existe.
 - `apoyo_base(estado: EstadoSimulacion) -> float` — Apoyo 0..1 de los parlamentarios que no son de tu bancada: base + capital + cohesión + el impulso de la luna de miel (D-BW, solo en las primeras semanas de gobierno).
 - `prob_aprobacion(estado: EstadoSimulacion, tipo_id: String, recargo: float = 0.0) -> Dictionary` — Probabilidad (0 a 1) de que cada cámara alcance el quórum del tipo de ley con el apoyo de hoy, sin usar el azar: {senado, camara}. Solo lectura.
+- `prob_acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> float` — Probabilidad (0 a 1) de que el Senado dé su acuerdo a un nombramiento con el quórum `quorum` ({regla, fraccion?, base_quorum}) y `bono` votos más; sin azar.
+- `acuerdo_senado(estado: EstadoSimulacion, quorum: Dictionary, bono: int = 0) -> Dictionary` — Vota en el Senado el acuerdo para un nombramiento (§EF punto 4; usa el azar): {aprobada, senado, min_senado, total_senado}.
 - `votar(estado: EstadoSimulacion, tipo_id: String, votos_firmes_senado: int = -1, recargo: float = 0.0) -> Dictionary` — Simula la votación de un tipo de ley en el Senado y la Cámara; devuelve votos, quórums y si fue aprobada (usa el azar).
 - `composicion(estado: EstadoSimulacion, camara: bool) -> Dictionary` — Bloques esperados de una cámara: bancada propia, aliados que suelen apoyar y oposición.
 - `resolver_tc(tipo_id: String, prob_exito_override: float = -1.0) -> Dictionary` — recurso: la oposición acude al TC. cae: el TC declara inconstitucional (el gobierno pierde).
@@ -543,6 +563,8 @@
 - `sucesion() -> String` — Texto de la sucesión presidencial (solo mandato completo): depende de la aprobación final; umbrales en data/leyes.json «sucesion».
 - `epilogo() -> Dictionary` — Final variado (solo texto, no toca el estado): primer epílogo de data/leyes.json «finales» cuyas condiciones se cumplen.
 - `continuar_carrera() -> Dictionary` — Tras un fin de periodo (mandato completo, caída del gobierno o derrota electoral) la carrera sigue: oposición, o campaña de reelección
+- `puede_segundo_mandato() -> bool` — §EF punto 1: ¿se ofrece seguir gobernando? Mandato completo, reforma de reelección aprobada, aprobación final alta y sin pasar el tope de mandatos seguidos.
+- `continuar_segundo_mandato() -> Dictionary` — Segundo mandato en la misma partida (§EF punto 1): 208 semanas más de gobierno, sin campaña, con el mismo gabinete, partido e
 - `amanecer_oposicion() -> void` — Cada semana de oposición: el gobierno rival se mueve (camino aleatorio hacia su media) y tu aprobación converge a un ancla que sube si el rival lo hace mal.
 - `cerrar_oposicion() -> void` — Terminadas las semanas de oposición empieza la campaña siguiente (cierre automático dentro de cerrar_turno).
 - `e_dias_oposicion() -> int` — Días jugados en el periodo actual (turnos jugados por días por turno).
@@ -575,7 +597,7 @@
 
 ## `MotorMundo` (`sim/motor_mundo.gd`)
 
-- `pais(iso: String) -> Dictionary` — Ficha del catálogo ({iso, nombre, continente, subregion, grupo_onu}) o {} si no existe.
+- `pais(iso: String) -> Dictionary` — Ficha del catálogo ({iso, nombre, nombre_oficial, continente, subregion, grupo_onu}) o {} si no existe.
 - `relacion(iso: String) -> float` — Relación de Chile con el país (0 a 100, ilustrativa): la inicial, más los eventos con vecinos ya ocurridos, más lo ganado o perdido en visitas.
 - `tramo(valor: float) -> String` — Texto del tramo de relación («Aliado cercano», «Relación fría»…).
 - `paises(continente: String = "") -> Array[Dictionary]` — Todos los países menos Chile (o los de un continente), con su relación: [{iso, nombre, continente, subregion, grupo_onu, relacion}].
@@ -584,6 +606,7 @@
 - `verificar_visita(iso: String, objetivo: String) -> Dictionary` — ¿Se puede hacer esta visita ahora? {ok, costo, costo_capital, prob} o {ok:false, razon}.
 - `visitar(iso: String, objetivo: String) -> Dictionary` — Visita de Estado: gasta movimientos y capital; según la relación cumple o no su objetivo, aplica sus efectos y mueve la relación.
 - `sumar_relacion(iso: String, delta: float) -> void` — Mueve la relación con un país (lo usan las gestiones de diplomacia); ignora países que no existen.
+- `jugar_exterior(idx: int, iso: String) -> Dictionary` — §EE (dueño, 8-dic-2026: «3 a»): carta de relaciones exteriores arrastrada sobre un país del mapa: se juega como siempre y su
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo mundo.
 
 ## `MotorObras` (`sim/motor_obras.gd`)
@@ -666,6 +689,17 @@
 - `restantes() -> int` — Interacciones que quedan esta semana.
 - `verificar(idx: int, accion_id: String) -> Dictionary` — ¿Se puede hacer esta interacción ahora? `idx` = publicación del muro a la que respondes, o −1 para publicar algo tuyo. {ok} o {ok:false, razon}.
 - `interactuar(idx: int, accion_id: String) -> Dictionary` — Responde a una publicación (idx ≥ 0) o publica algo tuyo (idx = −1). Aplica el efecto de los datos; con la probabilidad de `riesgo` sale
+
+## `MotorRemocion` (`sim/motor_remocion.gd`)
+
+- `cargo(cid: String) -> Dictionary` — Ficha de una autoridad autónoma ({} si no existe).
+- `verificar(accion: String, a: String, b: String) -> Dictionary` — accion «ministro» (a = saliente, b = entrante), «adp» (a = servicio) o «legal» (a = cargo autónomo). {ok} o {ok:false, razon}.
+- `cambiar_ministro(saliente: String, entrante: String) -> Dictionary` — Reemplaza a un ministro por otro candidato del mismo ministerio (exclusiva confianza).
+- `remover_jefe(sid: String) -> Dictionary` — Pide la renuncia a un jefe de servicio ADP: cuesta capital e indemnización; el cargo va a concurso.
+- `iniciar_legal(cid: String) -> Dictionary` — Inicia la vía legal contra una autoridad autónoma: se resuelve en N semanas, con resultado incierto.
+- `amanecer() -> void` — Cierra los procesos legales vencidos: prosperan (vacante y gancho) o fracasan (costo extra). Azar propio sembrado.
+- `panel() -> Dictionary` — Solo lectura para la interfaz: {autonomos: [{id, nombre, via, semanas_restantes, vacante, puede}], adp_jefes: [sid]}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo remocion.
 
 ## `MotorSectra` (`sim/motor_sectra.gd`)
 

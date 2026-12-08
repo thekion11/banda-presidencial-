@@ -191,6 +191,8 @@
       "fuente": "fuentes.json#cpr_chile_2026",
       "control_preventivo_tc": true,
       "prob_exito_control_tc": 0.9,
+      "prob_parcial_control_tc": 0.15,
+      "escala_parcial_tc": 0.6,
       "verificado": true,
       "base_quorum": "en_ejercicio",
       "regla": "mayoria",
@@ -200,7 +202,7 @@
     },
     {
       "id": "ley_interpretativa",
-      "nombre": "Ley interpretativa de la Constitución (4/7 de los en ejercicio)",
+      "nombre": "Ley interpretativa de la Constitución (4/7 de los miembros en ejercicio)",
       "articulo_constitucional": "Art. 66 CPR (4/7 de los en ejercicio, según la cita de normas.json)",
       "requiere_votacion": true,
       "dias_tramitacion_base": 63,
@@ -210,6 +212,8 @@
       "fuente": "fuentes.json#cpr_chile_2026",
       "control_preventivo_tc": true,
       "prob_exito_control_tc": 0.9,
+      "prob_parcial_control_tc": 0.15,
+      "escala_parcial_tc": 0.6,
       "verificado": true,
       "base_quorum": "en_ejercicio",
       "regla": "fraccion",
@@ -385,11 +389,11 @@
   },
   "afiliacion": {
     "defecto": "propio",
-    "nota": "PR-01: cómo entra el jugador a la política. aprobacion y cohesion se suman a los indicadores iniciales; escanos: propio e independiente = escanos_fijos (0, decisión del dueño del 4-dic-2026); existente = escaños del partido * multiplicador (mínimo). peso_postura: cuánto desplaza al partido existente lo que respondes en las preguntas de confirmación.",
+    "nota": "PR-01: cómo entra el jugador a la política. aprobacion y cohesion se suman a los indicadores iniciales; escanos: propio e independiente = escanos_fijos (0, decisión del dueño del 4-dic-2026); existente = escaños del partido * multiplicador (mínimo). peso_postura: cuánto desplaza al partido existente lo que respondes en las preguntas de confirmación. §EE (dueño, 8-dic-2026, «2 b»): calibrado con bots Monte Carlo para que las tres queden parejas y la independiente un poco más difícil (independiente → -0,5, sumado a su factor_dependencia de §ED; existente 1,0 → 0,0); guardia en tests/test_balance_afiliacion.gd.",
     "opciones": {
       "propio": {"nombre": "Fundar mi partido", "descripcion": "Tu ideología y tu identidad. Sin escaños propios al partir, máxima libertad.", "aprobacion": 0.0, "cohesion": 0.0, "escanos_fijos": 0},
-      "independiente": {"nombre": "Candidatura independiente", "descripcion": "Sin partido ni deudas: dependes menos de los partidos (los aliados enojados te cuestan la mitad), sin escaños propios al partir.", "aprobacion": 0.0, "cohesion": 0.0, "escanos_fijos": 0, "factor_dependencia": 0.5},
-      "existente": {"nombre": "Entrar a un partido", "descripcion": "Hereda su ideología y su bancada; basta confirmar 3 posturas.", "aprobacion": 1.0, "cohesion": 5.0, "escanos_mult": 2.0, "escanos_min": 6, "peso_postura": 0.5, "preguntas": 3}
+      "independiente": {"nombre": "Candidatura independiente", "descripcion": "Sin partido ni deudas: dependes menos de los partidos (los aliados enojados te cuestan la mitad), sin escaños propios al partir.", "aprobacion": -0.5, "cohesion": 0.0, "escanos_fijos": 0, "factor_dependencia": 0.5},
+      "existente": {"nombre": "Entrar a un partido", "descripcion": "Hereda su ideología y su bancada; basta confirmar 3 posturas.", "aprobacion": 0.0, "cohesion": 5.0, "escanos_mult": 2.0, "escanos_min": 6, "peso_postura": 0.5, "preguntas": 3}
     }
   },
   "impacto_carta": {
@@ -566,6 +570,23 @@
           }
         ]
       }
+    ]
+  },
+  "elecciones_vecinas": {
+    "nota": "§EE (dueño, 8-dic-2026, «4 a»): elecciones de Argentina, Perú y Bolivia en sus fechas reales (fuentes en data/fuentes.json; las de Argentina 2027 y 2029 son la fecha de la regla legal, aún sin convocatoria). Los RESULTADOS son FICTICIOS y van rotulados: gana un gobierno «afín» o «distante» con prob_afin = afin_base + afin_por_relacion × (relación inicial − 50), entre afin_min y afin_max, sorteado con la semilla de la partida y el id de la elección (sin estado nuevo en el guardado). Desde la semana de la elección la relación con ese país suma relacion_afin o relacion_distante (cifras ilustrativas) y la noticia entra al noticiero. Solo en gobierno.",
+    "afin_base": 0.5,
+    "afin_por_relacion": 0.01,
+    "afin_min": 0.2,
+    "afin_max": 0.8,
+    "relacion_afin": 6.0,
+    "relacion_distante": -5.0,
+    "rotulo": "Resultado ficticio del juego.",
+    "hora": "21:00",
+    "lista": [
+      {"id": "bol_sub_2026", "iso": "BOL", "fecha": "2026-03-22", "cargo": "las elecciones subnacionales", "fuente": "fuentes.json#oep_subnacionales_2026"},
+      {"id": "per_eg_2026", "iso": "PER", "fecha": "2026-06-07", "cargo": "la segunda vuelta presidencial", "fuente": "fuentes.json#jne_eg_2026"},
+      {"id": "arg_pres_2027", "iso": "ARG", "fecha": "2027-10-24", "cargo": "la elección presidencial", "fuente": "fuentes.json#arg_codigo_electoral_art53"},
+      {"id": "arg_leg_2029", "iso": "ARG", "fecha": "2029-10-28", "cargo": "las elecciones legislativas", "fuente": "fuentes.json#arg_codigo_electoral_art53"}
     ]
   },
   "mundo": {
@@ -1146,6 +1167,209 @@
     "costo_movimientos": 2,
     "costo_capital": 3.0,
     "semanas_entre_reformas": 8,
+    "jefaturas": {
+      "nota": "§EF punto 4 (8-dic-2026, «4 si»): nombramiento de jefes de instituciones autónomas con su regla real (quién propone y quórum del Senado, citados en data/instituciones.json). Ilustrativo: las semanas del mandato en que se abre cada vacante (semanas), el plazo, los perfiles y sus efectos. Las reglas marcadas verificado=false no se cotejaron con el texto oficial.",
+      "costo_movimientos": 1,
+      "plazo_semanas": 8,
+      "efectos_rechazo": [
+        {
+          "ind": "capital",
+          "delta": -2.0
+        }
+      ],
+      "perfiles": [
+        {
+          "id": "consenso",
+          "nombre": "De consenso con la oposición",
+          "bono_votos": 4,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 0.3
+            },
+            {
+              "ind": "capital",
+              "delta": -1.0
+            }
+          ]
+        },
+        {
+          "id": "carrera",
+          "nombre": "De carrera, con perfil técnico",
+          "bono_votos": 1,
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": 0.3
+            }
+          ]
+        },
+        {
+          "id": "afin",
+          "nombre": "Cercano a tu gobierno",
+          "bono_votos": -4,
+          "efectos": [
+            {
+              "ind": "capital",
+              "delta": 1.5
+            },
+            {
+              "ind": "cohesion",
+              "delta": 1.0
+            }
+          ]
+        }
+      ],
+      "cargos": [
+        {
+          "id": "contralor",
+          "institucion": "contraloria",
+          "cargo": "Contralor General de la República",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 3,
+              "den": 5
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "art. 98",
+          "semanas": [
+            60
+          ],
+          "verificado": true
+        },
+        {
+          "id": "fiscal_nacional",
+          "institucion": "ministeriopublico",
+          "cargo": "Fiscal Nacional",
+          "propone": "quina_corte_suprema",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 2,
+              "den": 3
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "art. 85",
+          "semanas": [
+            100
+          ],
+          "verificado": true
+        },
+        {
+          "id": "ministro_suprema",
+          "institucion": "cortesuprema",
+          "cargo": "Ministro de la Corte Suprema",
+          "propone": "quina_corte_suprema",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 2,
+              "den": 3
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "art. 78",
+          "semanas": [
+            30,
+            140
+          ],
+          "verificado": true
+        },
+        {
+          "id": "consejero_bc",
+          "institucion": "bancocentral",
+          "cargo": "Consejero del Banco Central",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "mayoria",
+            "base_quorum": "presentes"
+          },
+          "cita": "ley N.º 18.840, art. 7.º",
+          "semanas": [
+            52,
+            156
+          ],
+          "verificado": true
+        },
+        {
+          "id": "consejero_servel",
+          "institucion": "servel",
+          "cargo": "Consejero del Servicio Electoral",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 2,
+              "den": 3
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "art. 94 bis",
+          "semanas": [
+            80,
+            184
+          ],
+          "verificado": true
+        },
+        {
+          "id": "consejero_cplt",
+          "institucion": "consejotransparencia",
+          "cargo": "Consejero del Consejo para la Transparencia",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 2,
+              "den": 3
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "ley N.º 20.285, art. 36",
+          "semanas": [
+            120
+          ],
+          "verificado": true
+        },
+        {
+          "id": "consejero_adp",
+          "institucion": "consejoadp",
+          "cargo": "Consejero de Alta Dirección Pública",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "fraccion",
+            "fraccion": {
+              "num": 4,
+              "den": 7
+            },
+            "base_quorum": "en_ejercicio"
+          },
+          "cita": "ley N.º 19.882",
+          "semanas": [
+            40
+          ],
+          "verificado": false
+        },
+        {
+          "id": "comisionado_cmf",
+          "institucion": "cmf",
+          "cargo": "Comisionado de la CMF",
+          "propone": "presidente",
+          "quorum": {
+            "regla": "mayoria",
+            "base_quorum": "presentes"
+          },
+          "cita": "ley N.º 21.000",
+          "semanas": [
+            170
+          ],
+          "verificado": false
+        }
+      ]
+    },
     "efectos_rechazo": [
       {
         "ind": "capital",
@@ -2381,6 +2605,11 @@
       {"min_total": 2000, "nombre": "Ex Presidente"},
       {"min_total": 0, "nombre": "Ex gobernante"}
     ]
+  },
+  "segundo_mandato": {
+    "nota": "§EF punto 1 (8-dic-2026, «1 a»): si al terminar el mandato la reforma de reelección (carta reforma_reeleccion) está aprobada y la aprobación final llega a aprobacion_min (la misma vara de sucesion › umbral_gana), el juego ofrece seguir un segundo mandato de 208 semanas en la misma partida, con el mismo gabinete, partido y estado, sin campaña. mandatos_max: mandatos seguidos como máximo. Ilustrativo: la reelección inmediata no existe en la Constitución vigente (art. 25).",
+    "aprobacion_min": 55.0,
+    "mandatos_max": 2
   },
   "sucesion": {
     "nota": "PR-11: resultado de la sucesión al terminar el mandato (solo texto). Se evalúa con la aprobación final: gana tu sector si aprobacion >= umbral_gana; reñida entre ambos umbrales; si no, gana la oposición. legado_bono: puntos de bono ilustrativos para una próxima partida (no implementado: solo se muestra).",
@@ -3692,5 +3921,6 @@
     }
   },
   "pactos_electorales": {"nota": "Etapa 4 de docs/DISENO_CONGRESO_ELECCION.md (§EA de docs/DECISIONES.md, 8-dic-2026): pactos electorales con los partidos ficticios de data/coalicion.json en la etapa previa. REAL (Ley 18.700 tras la Ley 20.840, fuentes.json#loc_18700_art3bis_candidaturas): los partidos pueden ir en pacto (lista común) declarado junto con las candidaturas, hasta el cierre de inscripción; el escrutinio reparte primero entre listas por D'Hondt y luego, dentro de la lista, entre los partidos del pacto. ILUSTRATIVO: max_aliados, distancia_max (suma de diferencias de ejes con tu partido) y aporte_por_diputado (puntos de voto regional que cada aliado suma a la lista común por cada diputado ficticio que tiene). Los escaños de los aliados del pacto votan con tu bancada y no se cuentan dos veces si luego entran a tu coalición.", "activo": true, "max_aliados": 2, "distancia_max": 0.8, "aporte_por_diputado": 0.25, "cifras_ilustrativas": true},
+  "remocion": {"nota": "Remoción de cargos (dueño, 8-dic-2026, «2 a», docs/DECISIONES.md §EG). Ministros: exclusiva confianza del Presidente (art. 32 n.º 7 CPR), se cambian cuando quieras. Jefes de servicio ADP (Ley 19.882): pedir la renuncia cuesta capital político e indemnización; el cargo se provee por concurso. Contralor y Fiscal Nacional: solo por su vía legal (acusación constitucional, art. 52 n.º 2 c; remoción por la Corte Suprema, art. 89), proceso largo e incierto. Artículos SIN VERIFICAR contra el texto oficial (fuentes.json#remocion_cargos_cpr). TODAS las cifras son ILUSTRATIVAS.", "fuente": "fuentes.json#remocion_cargos_cpr", "texto_motivo": "remoción de una autoridad", "ministro": {"texto_motivo": "cambio de ministro", "efectos": {"capital": -0.5}}, "adp": {"texto_motivo": "remoción de un jefe de servicio", "capital_minimo": 3.0, "efectos": {"capital": -3.0, "fiscal": -0.2}}, "autonomos": [{"id": "contralor", "nombre": "Contralor General de la República", "via": "Acusación constitucional (art. 52 n.º 2 letra c CPR)", "semanas": 10, "prob_exito": 0.25, "capital_minimo": 8.0, "efectos_inicio": {"capital": -6.0, "cohesion": -1.0}, "efectos_fracaso": {"capital": -4.0, "aprobacion": -0.8}}, {"id": "fiscal_nacional", "nombre": "Fiscal Nacional", "via": "Remoción por la Corte Suprema a requerimiento del Presidente (art. 89 CPR)", "semanas": 8, "prob_exito": 0.3, "capital_minimo": 6.0, "efectos_inicio": {"capital": -5.0}, "efectos_fracaso": {"capital": -3.0, "aprobacion": -0.6}}]},
   "partido_estructura": {"nota": "Etapa 5 de docs/DISENO_CONGRESO_ELECCION.md (§EB de docs/DECISIONES.md, 8-dic-2026): partido estructurado en la etapa previa. REAL (Ley 18.603, fuentes.json#ley_18603_partidos): los partidos tienen una directiva central y afiliados (militantes); el Estado aporta a los partidos según los votos obtenidos (Ley 19.884, sin cifra verificada). ILUSTRATIVO: los estilos de directiva y sus efectos, los tipos de cabeza de lista por región y su bono de voto, la militancia inicial y su crecimiento semanal, y el aporte por voto que se cobra en capital tras la elección parlamentaria.", "activo": true, "directivas": {"tecnica": {"nombre": "Directiva técnica", "detalle": "Equipos de programa: más preparación por carta.", "cohesion": 2.0, "bono_voto": 0.0, "calidad_extra": 0.25}, "territorial": {"nombre": "Directiva territorial", "detalle": "Dirigentes regionales: algo de voto en todas las listas.", "cohesion": 0.0, "bono_voto": 0.5, "calidad_extra": 0.0}, "mediatica": {"nombre": "Directiva mediática", "detalle": "Rostros conocidos: más militancia nueva cada semana, menos cohesión.", "cohesion": -2.0, "bono_voto": 0.25, "calidad_extra": 0.0, "militancia_extra": 0.5}}, "figuras": {"local": {"nombre": "Figura local", "bono_voto": 1.0, "costo_capital": 0.0}, "nacional": {"nombre": "Rostro nacional", "bono_voto": 2.0, "costo_capital": 2.0}, "dirigente": {"nombre": "Dirigente del partido", "bono_voto": 0.5, "costo_capital": 0.0, "cohesion": 0.5}}, "max_rostros_nacionales": 3, "militancia_inicial": 1500, "militancia_semanal_por_aprobacion": 4.0, "militantes_por_punto_voto": 20000, "tope_bono_militancia": 1.0, "electores_por_mil_habitantes": 800, "aporte_por_voto_capital": 1e-06, "tope_fondos_capital": 8.0, "cifras_ilustrativas": true}
 }

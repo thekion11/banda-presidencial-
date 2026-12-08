@@ -77,6 +77,15 @@ func _correr() -> void:
 	_check(Ajustes.leer("mostrar_todo") and not Desbloqueos.activo(m), "tocar «Mostrar todo» apaga la entrada gradual")
 	_check(not _tabs(m).has("Mostrar todo"), "sin nada oculto, el botón desaparece")
 	_check(huella_antes == (m.estado.calcular_huella()), "el botón no toca la partida")
+	# §EG: «Modo simple» oculta para siempre los paneles avanzados, aun con «Mostrar todo», y no toca la partida
+	Ajustes.poner("modo_simple", true)
+	for k in Desbloqueos.SIMPLES:
+		_check(not Desbloqueos.visible(m, k), "modo simple oculta %s" % k)
+	_check(Desbloqueos.visible(m, "equipo") and not _tabs(m).has("Ciencia"), "modo simple deja Equipo y saca Ciencia")
+	_check(not Desbloqueos.quedan_ocultas(m), "modo simple no muestra «Mostrar todo»")
+	_check(huella_antes == (m.estado.calcular_huella()), "modo simple no toca la partida")
+	Ajustes.poner("modo_simple", false)
+	_check(Desbloqueos.visible(m, "ciencia"), "sin modo simple, Ciencia vuelve")
 	Ajustes.poner("mostrar_todo", false)
 	Ajustes.guardar()
 	for k in Desbloqueos.TEXTOS.keys():

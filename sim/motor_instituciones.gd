@@ -154,3 +154,5 @@ func reproducir(ent: Dictionary) -> void:
 	## Replay de una entrada «ext» del módulo de instituciones.
 	if String(ent["accion"]) == "reforma":
 		proponer(String(ent["a"]))
+	elif String(ent["accion"]) == "jefe":  # §EF punto 4: nombramiento de jefes de instituciones (Jefaturas)
+		Jefaturas.proponer(m, String(ent["a"]), String(ent["b"]))

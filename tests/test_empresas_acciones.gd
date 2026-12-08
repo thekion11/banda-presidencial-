@@ -52,6 +52,7 @@ func _init() -> void:
 	_check(bool(me.actuar("nombrar", "tvn", "operador")["ok"]), "nombrar operador en TVN")
 	_check(String(me.actuar("nombrar", "bancoestado", "costo_fiscal").get("razon", "")) == "empresa_parametro", "gerente inexistente")
 	for _i in range(16):
+		Bots.jugar_turno(m, "codicioso", rng)  # jugar cartas (entrada grabada, se reproduce) para que la aprobación no derribe el gobierno por crisis
 		m.terminar_turno()
 	_check(int(me.estado_de("enap")["mod_lista"]) == -1 and float(me.estado_de("enap")["cap"]) > 0.0, "la modernización queda lista en su plazo")
 	_check(String(me.actuar("modernizar", "enap").get("razon", "")) != "empresa_obra_en_curso", "tras terminar se puede modernizar de nuevo")
@@ -67,6 +68,7 @@ func _init() -> void:
 			costos.append(c0)
 			ganancias.append(float(me.estado_de("polla")["cap"]) - cap0)
 			_check(is_equal_approx(f1 - m.estado.ind("fiscal"), c0), "la expansión cobra su costo creciente")
+		Bots.jugar_turno(m, "codicioso", rng)
 		m.terminar_turno()
 	_check(n == 5, "las expansiones no tienen tope duro (%d de 5)" % n)
 	for k in range(1, costos.size()):

@@ -44,6 +44,8 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		var et_mo := Tema.etiqueta(t_mo, 12, Tema.TEXTO, false, 600)
 		et_mo.name = "AvanceModernizacion"
 		col.add_child(et_mo)
+	if gobierno:
+		col.add_child(PanelJefaturas.crear(motor, al_cambiar, rearmar))  # §EF punto 4: vacantes de jefes de instituciones
 	for par in PODERES:
 		var del_poder: Array = inst.catalogo.filter(func(i: Dictionary) -> bool: return String(i["poder"]) == String(par[0]))
 		if del_poder.is_empty():
