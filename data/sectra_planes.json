@@ -2005,7 +2005,7 @@
      "tir_pct": null,
      "mandante": "",
      "estado": "Prediseño",
-     "descripcion": "Longitud aproximada de 4 km. Perfil tipo de 17,5 km. Una calzada con una pista por sentido. Considera Ciclovía. El objetivo de esta propuesta de proyecto es mejorar la accesibilidad del sector norte de la ciudad por medio de un nuevo puente sobre el río Calle Calle. Su principal virtud es potenciar el eje Pedro Aguirre Cerda como una vía con preferencia para el transporte público mayor y descongestionar el nudo Picarte/Pedro Montt. También incorpora infraestructura específica para bicicletas."
+     "descripcion": "Longitud aproximada de 4 km. Perfil tipo de 17,5 m. Una calzada con una pista por sentido. Considera Ciclovía. El objetivo de esta propuesta de proyecto es mejorar la accesibilidad del sector norte de la ciudad por medio de un nuevo puente sobre el río Calle Calle. Su principal virtud es potenciar el eje Pedro Aguirre Cerda como una vía con preferencia para el transporte público mayor y descongestionar el nudo Picarte/Pedro Montt. También incorpora infraestructura específica para bicicletas."
     },
     {
      "nombre": "Habilitación conectividad norte sur de Las Animas, (Isabel Rodas)",
@@ -2013,7 +2013,7 @@
      "tir_pct": null,
      "mandante": "",
      "estado": "Prediseño",
-     "descripcion": "Longitud aproximada de 4 km. Perfil tipo de 17,5 km. Una calzada con una pista por sentido. Considera Ciclovía. El objetivo de esta propuesta de proyecto es mejorar la accesibilidad del sector norte de la ciudad por medio de un nuevo puente sobre el río Calle Calle. Su principal virtud es potenciar el eje Pedro Aguirre Cerda como una vía con preferencia para el transporte público mayor y descongestionar el nudo Picarte/Pedro Montt. También incorpora infraestructura específica para bicicletas. A nivel estratégico su emplazamiento se propone por Isabel Rodas y José Martí, desde Santa Elvira hasta Errázuriz, pasando sobre la costanera Arturo Prat, evitando sobrecargarla de flujos vehiculares."
+     "descripcion": "Longitud aproximada de 4 km. Perfil tipo de 17,5 m. Una calzada con una pista por sentido. Considera Ciclovía. El objetivo de esta propuesta de proyecto es mejorar la accesibilidad del sector norte de la ciudad por medio de un nuevo puente sobre el río Calle Calle. Su principal virtud es potenciar el eje Pedro Aguirre Cerda como una vía con preferencia para el transporte público mayor y descongestionar el nudo Picarte/Pedro Montt. También incorpora infraestructura específica para bicicletas. A nivel estratégico su emplazamiento se propone por Isabel Rodas y José Martí, desde Santa Elvira hasta Errázuriz, pasando sobre la costanera Arturo Prat, evitando sobrecargarla de flujos vehiculares."
     },
     {
      "nombre": "Habilitación Patricio Lynch - Las Zinnias",
@@ -2861,7 +2861,7 @@
      "tir_pct": null,
      "mandante": "SERVIU",
      "estado": "Prediseño",
-     "descripcion": "Propone medidas para mejorar la operación del transporte público y privado en el centro de Viña del Mar, propiciando vías segregadas de transporte público y la prohibición de estacionamiento en algunos ejes, así como reordenando la circulación en las vías que conforman la Población Vergara. En el sentido oriente-poniente existirán facilidades explícitas para buses en 1 Norte, una estandarización del perfil de 2 Norte, junto con la prohibición de estacionamientos en 2 Norte y 3 Norte. Da continuidad al eje 2 Norte, desde San Martín hasta Los Algarrobos generando la apertura del eje 2 Norte entre Los Castaños y Sporting Club, en un ancho de de faja de 14m. En sentido norte-sur existirán facilidades explícitas para buses en Libertad, que se implementará junto con prohibiciones de estacionamientos en las calles 1 Poniente y 1 Oriente, dando así preferencia a los vehículos livianos para transitar por estas vías. Tiene expropiaciones."
+     "descripcion": "Propone medidas para mejorar la operación del transporte público y privado en el centro de Viña del Mar, propiciando vías segregadas de transporte público y la prohibición de estacionamiento en algunos ejes, así como reordenando la circulación en las vías que conforman la Población Vergara. En el sentido oriente-poniente existirán facilidades explícitas para buses en 1 Norte, una estandarización del perfil de 2 Norte, junto con la prohibición de estacionamientos en 2 Norte y 3 Norte. Da continuidad al eje 2 Norte, desde San Martín hasta Los Algarrobos generando la apertura del eje 2 Norte entre Los Castaños y Sporting Club, en un ancho de faja de 14m. En sentido norte-sur existirán facilidades explícitas para buses en Libertad, que se implementará junto con prohibiciones de estacionamientos en las calles 1 Poniente y 1 Oriente, dando así preferencia a los vehículos livianos para transitar por estas vías. Tiene expropiaciones."
     },
     {
      "nombre": "Habilitación Subida Miraflores",
@@ -2893,7 +2893,7 @@
      "tir_pct": 3.3,
      "mandante": "SERVIU",
      "estado": "Prediseño",
-     "descripcion": "Mejora la conectividad entre Valparaíso y Viña del Mar generando una alternativa adicional a Av. España para realizar los movimientos entre ambas comunas. Se extiende por calle Los Peumos, y se conecta con el proyecto P58. Considera dos estructuras y un enlace en la Ruta 68 donde el proyecto P57 empalma con el proyecto P58 . Para la vía existente Javiera Carrera entre Av. Matta y Carmen, se propone una acción de mejoramiento del pavimento. Se proyecta una calzada bidireccional de ancho 7m, una pista por sentido. El perfil tipo es simétrico, con una acera de 2,5m y con una faja caminata de 2m. Tiene expropiaciones."
+     "descripcion": "Mejora la conectividad entre Valparaíso y Viña del Mar generando una alternativa adicional a Av. España para realizar los movimientos entre ambas comunas. Se extiende por calle Los Peumos, y se conecta con el proyecto P58. Considera dos estructuras y un enlace en la Ruta 68 donde el proyecto P57 empalma con el proyecto P58. Para la vía existente Javiera Carrera entre Av. Matta y Carmen, se propone una acción de mejoramiento del pavimento. Se proyecta una calzada bidireccional de ancho 7m, una pista por sentido. El perfil tipo es simétrico, con una acera de 2,5m y con una faja caminata de 2m. Tiene expropiaciones."
     },
     {
      "nombre": "Enlace Noruega",
@@ -3005,7 +3005,7 @@
      "tir_pct": 8.2,
      "mandante": "MOP",
      "estado": "Prediseño",
-     "descripcion": "Genera una nueva alternativa para atravesar la comuna de Viña del Mar, sacando flujos del tramo central del par Viana – Álvarez. Da continuidad al eje Alejandro Navarrete a través de nueva nueva vialidad ubicada por el borde poniente de la quebrada de la Quinta Vergara para después a través de un túnel atravezar la misma Quinta Vergara y conectar con el eje 5 Oriente. Tiene expropiaciones."
+     "descripcion": "Genera una nueva alternativa para atravesar la comuna de Viña del Mar, sacando flujos del tramo central del par Viana – Álvarez. Da continuidad al eje Alejandro Navarrete a través de nueva vialidad ubicada por el borde poniente de la quebrada de la Quinta Vergara para después a través de un túnel atravezar la misma Quinta Vergara y conectar con el eje 5 Oriente. Tiene expropiaciones."
     },
     {
      "nombre": "Mejoramiento Halimeda-Los Sargazos-Navarrete",
@@ -3075,7 +3075,7 @@
      "tir_pct": null,
      "mandante": "MTT",
      "estado": "Prefactibilidad en desarrollo",
-     "descripcion": "Corresponde al mejoramiento de la Ruta 150 entre la Rotonda General Bonilla y el acceso a Penco. El perfil contempla una doble calzada expresa, infraestructura exclusiva para el transporte público y vías locales para para el accesibilidad para los sectores residenciales. Se considera una desnivel en el sector Puente Andalién y Cosmito."
+     "descripcion": "Corresponde al mejoramiento de la Ruta 150 entre la Rotonda General Bonilla y el acceso a Penco. El perfil contempla una doble calzada expresa, infraestructura exclusiva para el transporte público y vías locales para la accesibilidad para los sectores residenciales. Se considera una desnivel en el sector Puente Andalién y Cosmito."
     },
     {
      "nombre": "Vasco Núñez de Gamboa",
@@ -3243,7 +3243,7 @@
      "tir_pct": null,
      "mandante": "MTT",
      "estado": "Prefactibilidad terminada",
-     "descripcion": "Se considera normalizar y sincronizar semáforos, desarrollo de Sistema de Control de Área de Tránsito (SCAT) en Los Ángeles y la eliminacion de estacionamientos informales en la calzada de las calles."
+     "descripcion": "Se considera normalizar y sincronizar semáforos, desarrollo de Sistema de Control de Área de Tránsito (SCAT) en Los Ángeles y la eliminación de estacionamientos informales en la calzada de las calles."
     },
     {
      "nombre": "Par Vial Bombero Rioseco / Galvarino",
@@ -3372,7 +3372,7 @@
      "descripcion": "En el caso del proyecto 7b, que une los ejes Martínez de Rozas y Grecia, la vía oriente – poniente se proyecta en doble calzada cruzando las caleteras existentes. La ubicación del desnivel afecta la incorporación de la caletera oriente hacia la vía expresa en el sentido sur – norte, por lo que esta se traslada hacia el norte, permitiendo que la nueva conexión acceda a la vía expresa."
     },
     {
-     "nombre": "P07c: Construcción Conexión Circunvalación – El Sol  (Ruta Travesía), Rancagua",
+     "nombre": "P07c: Construcción Conexión Circunvalación – El Sol (Ruta Travesía), Rancagua",
      "inversion_uf": null,
      "tir_pct": null,
      "mandante": "MTT",
@@ -3743,7 +3743,7 @@
      "tir_pct": 26.5,
      "mandante": "SECTRA / MTT",
      "estado": "Prefactibilidad en desarrollo",
-     "descripcion": "Ampliación de calle Rauquén a 23 metros en el tramo más céntrico. Surge como alternativa de menor costo al proyecto 12 original, concentrándose en el segmento con mayor impacto urbano entre Ámsterdam y Arturo Alessandri. Indicadores demográficos y sociales Población: 96.744 Hogares: 41.380 Indicadores de movilidad Vehículos privados: 21.004 Redes Viales: 209 km Viajes diarios: 188.510 Los indicadores anteriores sintetizan el diagnóstico del sistema de transporte urbano de Linares y permiten dimensionar los desafíos que el Plan Maestro busca abordar. Este plan es el producto de la Etapa II de la Actualización del Plan de Transporte de Linares, desarrollada por SECTRA sobre la base de la Encuesta de Movilidad 2019, los escenarios de desarrollo urbano y la visión objetivo construida con participación ciudadana en la Etapa I (2020). Mediante la calibración del modelo VIVALDI y una evaluación económica complementada con análisis multicriterio, se definió una cartera de proyectos de infraestructura vial, transporte público, carga y movilidad activa, priorizados según criterios técnicos y requerimientos de la comunidad local. A continuación , se detallan los proyectos que conforman el Plan Maestro Definitivo de Transporte de Linares. Notas generales del visor: Los colores de las rutas varían según el proyecto. Situación Base: En aquellos mapas donde se visualicen trazos en color negro, estos corresponderán a la situación base del plan. Proyectos Plan Maestro Síntesis del plan Hasta 2035 Plazo de Ejecución 19,7 Valor de la cartera (Millones de UF)"
+     "descripcion": "Ampliación de calle Rauquén a 23 metros en el tramo más céntrico. Surge como alternativa de menor costo al proyecto 12 original, concentrándose en el segmento con mayor impacto urbano entre Ámsterdam y Arturo Alessandri. Indicadores demográficos y sociales Población: 96.744 Hogares: 41.380 Indicadores de movilidad Vehículos privados: 21.004 Redes Viales: 209 km Viajes diarios: 188.510 Los indicadores anteriores sintetizan el diagnóstico del sistema de transporte urbano de Linares y permiten dimensionar los desafíos que el Plan Maestro busca abordar. Este plan es el producto de la Etapa II de la Actualización del Plan de Transporte de Linares, desarrollada por SECTRA sobre la base de la Encuesta de Movilidad 2019, los escenarios de desarrollo urbano y la visión objetivo construida con participación ciudadana en la Etapa I (2020). Mediante la calibración del modelo VIVALDI y una evaluación económica complementada con análisis multicriterio, se definió una cartera de proyectos de infraestructura vial, transporte público, carga y movilidad activa, priorizados según criterios técnicos y requerimientos de la comunidad local. A continuación, se detallan los proyectos que conforman el Plan Maestro Definitivo de Transporte de Linares. Notas generales del visor: Los colores de las rutas varían según el proyecto. Situación Base: En aquellos mapas donde se visualicen trazos en color negro, estos corresponderán a la situación base del plan. Proyectos Plan Maestro Síntesis del plan Hasta 2035 Plazo de Ejecución 19,7 Valor de la cartera (Millones de UF)"
     },
     {
      "nombre": "A01: Apertura San Martín",
@@ -3775,7 +3775,7 @@
      "tir_pct": null,
      "mandante": "MTT",
      "estado": "Perfil Terminado",
-     "descripcion": "Proyecto conjunto que busca dar conectividad al norte de la ciudad de Linares de extension aproximada de 5.5 kilometros. El proyecto tiene como objetivo mejorar el Par Vial Yungay – San Martin considerando ademas la incorporacion de un Paso Nivelado en Yungay que cruza la via ferrea (cruce EFE) y el mejoramiento de los ejes Salesianos y Los Arroceros desde su inicio hasta conexion con Av. Circunvalacion Norte. El perfil considera una pista por sentido en los tramos bidireccionales y dos pistas en el caso unidireccional."
+     "descripcion": "Proyecto conjunto que busca dar conectividad al norte de la ciudad de Linares de extensión aproximada de 5.5 kilómetros. El proyecto tiene como objetivo mejorar el Par Vial Yungay – San Martin considerando ademas la incorporacion de un Paso Nivelado en Yungay que cruza la via ferrea (cruce EFE) y el mejoramiento de los ejes Salesianos y Los Arroceros desde su inicio hasta conexion con Av. Circunvalacion Norte. El perfil considera una pista por sentido en los tramos bidireccionales y dos pistas en el caso unidireccional."
     },
     {
      "nombre": "A22: Apertura Oriente Coronel de Artillería/Oriente/Eleuterio Ramírez",

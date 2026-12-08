@@ -1115,6 +1115,41 @@ Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso to
 - **Huellas regeneradas** (`tests/oro/huellas.json` y `ORO` de `tests/test_prueba_oro_completa.gd`): D'Hondt en distritos de 3 a 8 escaños da otra bancada que D'Hondt sobre la región entera, y esa bancada entra en las votaciones del Congreso de toda la carrera. Las pruebas de oro de 4 semanas y 30 días no cambian (no llegan a la elección).
 - **Con pactos (etapa 4, §EA) y partido estructurado (etapa 5, §EB).** Al fusionar main, la lista común del pacto se reparte también por distrito: en cada distrito suma los aportes de los aliados, gana escaños por D'Hondt y los reparte dentro del pacto (`_dentro_pacto`) con el tope de tus candidatos en el distrito. Este cambio solo toca el reparto dentro de `sim/eleccion_parlamentaria.gd`, una línea de `sim/motor_mandato.gd` y la pantalla del Congreso electo.
 
+## EL. Pulido de contenido: cartas y eventos (8-dic-2026)
+Pedido del dueño: «solo pulir y optimizar». Mecánicas congeladas: solo se corrigen datos, sin filas ni campos nuevos. `cartas_reales.json` no se toca (lo regenera otro PR). Autorización para tocar `data/`: §CG («autorizo lo de tocar data»).
+
+- **Auditoría hecha** sobre `data/cartas.json`, `data/cartas_curadas.json`, `data/eventos.json` y `data/juego_eventos_reales.json`: ids y títulos duplicados (ninguno), fuentes que no existen en `data/fuentes.json` (ninguna: las 305 cartas y 213 eventos citan una clave válida), signo de la aprobación de campaña contra el de gobierno (ninguno invertido), ventanas de disponibilidad invertidas (ninguna), eventos con `requiere`, `plazo` o `ventana` que apuntan a un evento u opción que no existe (ninguno), cobertura por área y año (`test_cobertura`: mínimo 38 cartas, OK).
+- **Fechas fuera de su día (corregido).** El día 1 del mandato es el 11-mar-2026 (`game/componentes/barras.gd` resta 1 y `tools/generar_eventos.py` suma 1), pero 18 eventos de calendario de `data/eventos.json` se habían contado desde el día 0 y, además, sin el 29-feb-2028: caían un día antes (dos desde 2028). Se movió su `dia_objetivo` a la fecha real: Cuenta Pública el 1 de junio (art. 24 CPR; a1 82→83, a2 447→448, a3 812→814, a4 1177→1179), Fiestas Patrias el 18 de septiembre (191→192, 556→557, 921→923, 1286→1288), 1 de mayo (51→52, 416→417, 782→783, 1147→1148), Navidad y aguinaldo el 24 de diciembre (288→289, 653→654, 1019→1020, 1384→1385) y Día de los Pueblos Indígenas en el solsticio de 2026 y 2027 (21 de junio: 102→103, 467→468; los de 2028 y 2029 ya caían el 20 de junio, que es el solsticio en Chile). No se movieron la presentación y la votación del Presupuesto (ya dentro de los plazos del art. 67), la decisión del Presupuesto, las elecciones ni el reajuste del mínimo (sin fecha fija).
+- **Texto roto (corregido).** `cur_descentralizacion_conectividad_digital`: el sabor «pero los cortes a las comunidades» no tenía verbo; queda «La fibra óptica une a las regiones; un corte deja aisladas a comunidades enteras.» (también en `data/curadas/grupo_A.json`, su origen). Sin cambio de efectos.
+- **Revisado y dejado como está.** Seis pares de cartas comparten exactamente los mismos efectos (`pol_cadena`/`cur_politica_cadena_balance`, `ene_solar_norte`/`ene_hidrogeno`, los tres corredores de `com_*`, `opo_afiliacion`/`opo_escuela_dirigentes`, `plan_litio_baterias`/`plan_hidrogeno_enap`, `plan_red_ferroviaria`/`plan_metro_regiones`); son proyectos distintos con el mismo perfil, no copias, y quitarlos bajaría la cobertura. No se halló ningún efecto cuyo signo contradiga su texto de forma clara; los casos discutibles (p. ej. `cur_salud_reforma_seguro` con fiscal positivo) son de diseño y no se tocan sin el dueño.
+## EK — Pulido de balance (8-dic-2026)
+
+Cita del dueño: «después de eso no nuevas mecánicas, solo pulir y optimizar». Solo se tocan cifras de cartas (`data/cartas.json`, `data/cartas_curadas.json`); ninguna mecánica, pantalla ni sistema nuevo, y `data/leyes.json` no cambia.
+
+**Medición antes** (`tests/montecarlo.gd -- 200`, `tests/informe_dificultad.gd -- 60`, `tests/informe_afiliacion.gd -- 40`, `tests/analisis_cartas_muertas.gd -- 20 normal humano`):
+- Elección: codicioso 94 %, azar 46 %, pasivo 0 %. Dificultad (humano): fácil 100 %, normal 88 %, difícil 32 %; azar difícil 3 %. Escalera sana, sin ajuste.
+- Afiliación (humano, difícil): propio 35 %, independiente 45 %, existente 50 % (n = 40, dentro del ruido; normal 88-93 % en las tres). Sin ajuste.
+- Crisis 0 % en todas las políticas activas (ya anotado en §DQ como decisión pendiente del dueño; no se corrige con cifras de cartas).
+- Cartas muertas: 28 cartas diseñadas o curadas vistas ≥ 12 veces y nunca jugadas; la categoría «estado» se juega el 9 % de las veces que aparece. La causa común es un costo inmediato de caja o capital muy alto frente a un beneficio solo diferido.
+
+**Cambios** (solo el efecto inmediato; riesgo y diferido intactos, la identidad de cada carta se conserva):
+
+| Carta | Cambio |
+|---|---|
+| `plan_desaladoras` | fiscal −5 → −4, riesgo_ejecucion 2 → 1 |
+| `plan_carretera_hidrica` | fiscal −5 → −4 |
+| `plan_megapuertos` | fiscal −4 → −3 |
+| `plan_empresa_ia` | fiscal −3 → −2 |
+| `plan_refinacion_cobre`, `plan_hidrogeno_enap`, `plan_construccion_prefab` | fiscal −4 → −3 |
+| `estado_empresa_litio` | fiscal −6 → −5, capital −3 → −2 |
+| `estado_empresa_conectividad` | fiscal −5 → −4 |
+| `estado_expro_activos` | fiscal −7 → −6 |
+| `cur_energia_baterias_almacenamiento` | fiscal −2,0 → −1,5 |
+| `cur_economia_hidrogeno_verde` | fiscal −2,5 → −2,0 |
+| `ext_mesa_bolivia` | capital −2 → −1,5 |
+| `pol_ley_interpretativa` | capital −3 → −2 |
+
+**Medición después:** cartas muertas 28 → 25 (vuelven a jugarse, entre otras, `cur_economia_hidrogeno_verde`, `cur_energia_baterias_almacenamiento` y `plan_refinacion_cobre`); curadas jugadas 69 % → 71 %. Las cartas «estado» siguen poco jugadas (9 %): el bot no valora el efecto diferido, así que bajar más su costo las volvería dominantes para un humano; se deja así. `test_balance` sin cambio de veredicto. Huellas de `tests/test_determinismo.gd` regeneradas (`--regenerar`) porque cambian los datos de cartas.
 ## EJ. Congelamiento definitivo de mecánicas y último informe del dueño (8-dic-2026)
 Cita del dueño (8-dic-2026): «te envio el ultimo informe y despues de eso no nuevas mecanicas, solo pulir y optimizar».
 
@@ -1127,3 +1162,12 @@ Cita del dueño (8-dic-2026): «te envio el ultimo informe y despues de eso no n
 - **Calibración (tarea 1): valores iniciales sin cambio.** La partida empieza en 2025 y los iniciales (desempleo 8,4, IPC 3,8, tasa 4,75, crecimiento 2,2) son verosímiles para ese año. Subirlos a las cifras de dic-2026 (desempleo 10,0; PIB ≈ 0) haría que el gobierno empezara con un castigo semanal de aprobación que no corresponde a 2025 y movería todo el balance. El contexto 2026 entra por los choques de los eventos de arriba, que llevan el desempleo hacia ≈ 9–10 y el crecimiento hacia abajo en el primer año. La deuda bruta (44,7 % del PIB) no tiene indicador propio en el juego y no se agregó (sería una mecánica nueva). La inflación de 4,8 % tampoco se forzó: no hay evento del informe que la explique.
 - **Verificación.** No se verificó ninguna cifra nueva contra fuente oficial: bcn.cl y gob.cl rechazaron la conexión desde el entorno y las páginas de INE y Banco Central cargan las cifras con código. La publicación de las Leyes 21.735, 21.770, 21.850 y 21.855 ya estaba verificada en `data/eventos_reales.json` (Senado, corte 23-nov-2026); el resto (Ley 21.813, 21.719 postergada, votaciones 26–24 y 24–20, cifras macro, Codelco, H2V, PIVU, listas de espera) queda como «informe aportado por el dueño, sin verificar».
 
+
+## EM. Pulido de textos (8-dic-2026)
+Cita del dueño: «solo pulir y optimizar». Correcciones de texto sin cambiar números, ids ni mecánicas (§CG; `validate_data.py` y `test_determinismo` en verde, huella sin cambios):
+- `data/sectra_planes.json`: palabras repetidas («de de», «nueva nueva», «para para el»), tildes («eliminación», «extensión», «kilómetros»), espacios antes de signos y doble espacio; unidad del perfil tipo «17,5 km» corregida a «17,5 m» (2 fichas).
+- `data/cartas_reales.json`: «propuesta convencion 2022» -> «propuesta Convención 2022».
+- `data/cartas_curadas.json` y `data/curadas/grupo_C.json`: «vertirse» -> «verterse».
+- `data/eventos.json`: «Ministerio: Mineria» -> «Ministerio: Minería»; «Dejar que la mediación técnica trabaje».
+- `data/leyes.json`: «(4/7 de los en ejercicio)» -> «(4/7 de los miembros en ejercicio)».
+- Huella de oro regenerada (`ORO` de `tests/test_prueba_oro_completa.gd`): los textos corregidos entran en la huella de la partida integral; `test_determinismo` no cambia.
