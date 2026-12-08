@@ -180,6 +180,17 @@ func _una(semilla: int, idx: int) -> void:
 	_inv(main, ctx, "fundación")
 	if rng.randf() < 0.3:
 		_pausar_y_comprobar(main, ctx + " [pausa tras fundar]")
+	if main._pantalla is PantallaDesarrolloPartido:  # §EO: desarrollo del partido antes del juego
+		var dp: Node = main._pantalla
+		if rng.randf() < 0.5:
+			var bs: Array = dp.find_children("Directiva_*", "Button", true, false)
+			if not bs.is_empty():
+				(bs[rng.randi_range(0, bs.size() - 1)] as Button).pressed.emit()
+		var it: Node = dp.find_child("InscribirTodas", true, false)
+		if it != null and rng.randf() < 0.5:
+			(it as Button).pressed.emit()
+		(dp.find_child("Continuar", true, false) as Button).pressed.emit()
+		await process_frame
 	# 4) gabinete
 	if main._pantalla is PantallaGabinete:
 		var filas: Array = main._pantalla.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "" and b.get_child_count() > 0)

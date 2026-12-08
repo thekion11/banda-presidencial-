@@ -218,14 +218,12 @@ func _repetir_ultima() -> void:
 	_iniciar_campana(base, true)
 
 
-func _iniciar_campana(partido: Dictionary, _directo: bool = false) -> void:
+func _iniciar_campana(partido: Dictionary, directo: bool = false) -> void:
 	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
 	for r in [RUTA_RESPALDO, RUTA_GUARDADO]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
-	var tmp := RUTA_ULTIMA + ".tmp"  # como el guardado: se escribe aparte y se renombra, un corte no deja el archivo a medias
-	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	var tmp := RUTA_ULTIMA + ".tmp"; var f := FileAccess.open(tmp, FileAccess.WRITE)  # como el guardado: se escribe aparte y se renombra
 	if f != null:
-		f.store_string(JSON.stringify(partido))
-		f.close()
+		f.store_string(JSON.stringify(partido)); f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
 	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false))  # partida nueva: etapa previa (§DZ); el guardado lo recuerda
 	var semilla := int(Time.get_unix_time_from_system()) % 2000000000
@@ -234,7 +232,10 @@ func _iniciar_campana(partido: Dictionary, _directo: bool = false) -> void:
 	Desbloqueos.nueva_partida(semilla)  # §DV: entrada gradual de pestañas solo en partidas nuevas
 	UrbanoBase.reiniciar()  # líneas ocultas y líneas del jugador de la partida anterior no pasan a la nueva
 	guardar()
-	mostrar_dia()
+	if not directo and PantallaDesarrolloPartido.corresponde(motor):  # §EO: «Arma tu partido» antes de la pantalla de juego
+		var p := PantallaDesarrolloPartido.new(); p.motor = motor; p.listo.connect(func() -> void: guardar(); mostrar_dia()); _cambiar(p)
+	else:
+		mostrar_dia()
 	if anterior != null:
 		anterior.cerrar.call_deferred()  # libera los ciclos de referencias de la partida anterior (ya no se usa)
 

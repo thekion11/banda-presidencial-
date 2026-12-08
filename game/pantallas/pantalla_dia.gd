@@ -69,14 +69,14 @@ func _ready() -> void:
 	if Tutorial.debe_mostrar() and motor.estado.etapa in ["campana", "previa"] and motor.estado.turno_actual == 1:
 		var tut := Tutorial.new()
 		tut.leyes = motor.catalogo_leyes
-		tut.objetivos = [_mano, _r["pa"], _btn_deleg, Barras.boton_nav(_nav, "gabinete"), Barras.boton_nav(_nav, "mapa"), _btn_jugar]  # cada paso, su botón (#77)
+		tut.objetivos = [Barras.boton_nav(_nav, "congreso"), _mano, _r["pa"], Barras.boton_nav(_nav, "mapa"), _mano, _r["dia"], _btn_jugar, Barras.boton_nav(_nav, "gabinete")]  # §EO: un objetivo por paso, en orden  # cada paso, su botón (#77)
 		_capa.add_child(tut); tut.cerrado.connect(_siguiente_evento)  # los eventos esperan al tutorial (prueba 03-dic, punto 3)
 	elif Tutorial.debe_mostrar("ayuda_gobierno") and motor.estado.etapa == "gobierno" and motor.estado.turno_actual == 1 and motor.estado.ciclo == 1:
 		var ayuda := Tutorial.new()  # primer día de gobierno: delegar, agenda legislativa y ahorro (una sola vez)
 		ayuda.pasos = Tutorial.PASOS_GOBIERNO
 		ayuda.clave = "ayuda_gobierno"
 		ayuda.leyes = motor.catalogo_leyes
-		ayuda.objetivos = [_btn_deleg, Barras.boton_nav(_nav, "congreso"), _r["pa"], Barras.boton_nav(_nav, "mapa"), Barras.boton_nav(_nav, "congreso")]
+		ayuda.objetivos = [Barras.boton_nav(_nav, "congreso"), _btn_deleg, Barras.boton_nav(_nav, "gabinete"), Barras.boton_nav(_nav, "congreso"), _r["pa"], _r["dia"], Barras.boton_nav(_nav, "mapa")]
 		_capa.add_child(ayuda); ayuda.cerrado.connect(_siguiente_evento)
 	else:
 		_siguiente_evento()

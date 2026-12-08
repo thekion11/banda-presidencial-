@@ -68,7 +68,17 @@ func _una(semilla: int, idx: int = 0) -> void:
 		r_fundar = (ir_b[0] as Button).get_global_rect()
 	pp._fundar()
 	await process_frame
-	_check(main._pantalla is PantallaDia and main.motor.estado.etapa == "previa", "tras fundar el partido se va directo a la etapa previa de la campaña (§DZ; el gabinete se elige al ganar)")
+	_check(main._pantalla is PantallaDesarrolloPartido and main.motor.estado.etapa == "previa", "tras fundar el partido se abre la pantalla de desarrollo del partido, antes del juego (§EO)")
+	if main._pantalla is PantallaDesarrolloPartido:
+		for _k in range(4):
+			await process_frame
+		_check_tactil(main._pantalla, "desarrollo del partido")
+		var cont: Button = main._pantalla.find_child("Continuar", true, false)
+		_check(cont != null and r_fundar.size.x > 0.0 and cont.get_global_rect().position.y == r_fundar.position.y, "el botón principal del desarrollo del partido queda donde el de la fundación")
+		if cont != null:
+			cont.pressed.emit()
+			await process_frame
+	_check(main._pantalla is PantallaDia and main.motor.estado.etapa == "previa", "tras el desarrollo del partido se llega a la etapa previa de la campaña (§DZ; el gabinete se elige al ganar)")
 	var partido: Dictionary = main.motor.estado.partido.duplicate(true)
 	partido.erase("previa")  # el resto de la prueba recorre la campaña y el gobierno (la etapa previa la cubre test_etapa_previa)
 	if idx == 0:  # «Nueva partida como la última vez»
