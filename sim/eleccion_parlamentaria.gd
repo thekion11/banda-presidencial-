@@ -76,6 +76,12 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		for w in rivales:
 			votos.append((100.0 - lista) * float(w))
 		var dd := _dentro_pacto(dhondt(votos, int(dip_cfg[id]))[0], propia, aportes, cupos)
+		var dist := por_distritos(cfg, ciclo, id, propia, cupos, aportes)
+		if not dist.is_empty():  # etapa 6 (§EC): D'Hondt en cada uno de los distritos reales de la región
+			dd = [0, 0]
+			for x in dist:
+				dd[0] += int(x["listas"][0])
+				dd[1] += int(x["pacto"])
 		var renovado := renovadas.has(id)
 		var ss := [0, 0]
 		if renovado:
@@ -85,6 +91,8 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		por_region[id] = {"voto_lista": lista, "diputados": dd[0], "senadores": ss[0], "renovado": renovado}
 		if not listas.is_empty():
 			por_region[id]["candidatos"] = maxi(0, cupos)
+		if not dist.is_empty():
+			por_region[id]["distritos"] = dist
 		if not aportes.is_empty():
 			hay_pacto = true
 			por_region[id]["pacto_diputados"] = dd[1]
@@ -114,3 +122,81 @@ static func _dentro_pacto(escanos_lista: int, propia: float, aportes: Array, cup
 	for i in range(1, r.size()):
 		aliados += r[i]
 	return [mini(r[0], cupos), aliados]
+
+
+static func con_distritos(ce: Dictionary, catalogo: Dictionary) -> Dictionary:
+	## congreso_electo con la fila distritos_electorales de leyes.json (etapa 6, §EC); igual que ce si no existe o está inactiva.
+	var de: Dictionary = catalogo.get("distritos_electorales", {})
+	if de.is_empty() or not bool(de.get("activo", false)):
+		return ce
+	var r := ce.duplicate()
+	r["distritos_electorales"] = de
+	return r
+
+
+static func distritos_de(cfg: Dictionary, region: String) -> Array:
+	## Distritos reales de la región (leyes.json › distritos_electorales), en orden de número; [] si no hay datos por distrito.
+	var r: Array = []
+	for x in cfg.get("distritos_electorales", {}).get("distritos", []):
+		if String(x["region"]) == region:
+			r.append(x)
+	return r
+
+
+static func ruido_distrito(numero: int, ciclo: int, puntos: float) -> float:
+	## Desvío ILUSTRATIVO del voto del distrito respecto del regional: determinista (solo depende del distrito y del ciclo; no usa el azar de la partida).
+	var g := RandomNumberGenerator.new()
+	g.seed = hash("distrito_%d_ciclo_%d" % [numero, ciclo])
+	return g.randf_range(-puntos, puntos)
+
+
+static func por_distritos(cfg: Dictionary, ciclo: int, region: String, voto_region: float, cupos: int, aportes: Array = []) -> Array:
+	## Reparto de los diputados de la región distrito por distrito. Voto del distrito = voto regional + ruido centrado (el promedio ponderado
+	## por escaños sigue siendo el regional). Las candidaturas de la región se reparten entre distritos por D'Hondt sobre el tope real de cada
+	## uno (escaños + 1) y la lista no gana más escaños que candidatos en el distrito. Devuelve [{id, numero, escanos, voto_lista, candidatos,
+	## listas: [tuyos, A, B, C], pacto}]; [] si no hay datos por distrito (reparto regional de la etapa 1). Con pacto (§EA), la lista común suma los
+	## aportes de los aliados y sus escaños se reparten dentro del pacto en cada distrito (_dentro_pacto); los de los aliados quedan en `pacto`.
+	var ds := distritos_de(cfg, region)
+	if ds.is_empty():
+		return []
+	var clave := "escanos_2029" if cfg.has("diputados_por_region_2029") and ciclo >= int(cfg.get("ciclo_redistribucion", 2)) else "escanos"
+	var puntos := float(cfg["distritos_electorales"].get("ruido_puntos", 0.0))
+	var rivales: Array = cfg["reparto_rivales"]
+	var ruidos: Array = []
+	var topes: Array = []
+	var media := 0.0
+	var total := 0
+	for x in ds:
+		var n := int(x[clave])
+		ruidos.append(ruido_distrito(int(x["numero"]), ciclo, puntos))
+		topes.append(n + 1)
+		media += float(ruidos[-1]) * float(n)
+		total += n
+	media /= float(maxi(1, total))
+	var cand := dhondt(topes, mini(maxi(0, cupos), _suma(topes)))
+	var r: Array = []
+	for i in ds.size():
+		var n := int(ds[i][clave])
+		var desvio := float(ruidos[i]) - media
+		var v := clampf(voto_region + desvio, 0.0, 100.0) if voto_region > 0.0 else 0.0
+		var lista := v
+		for a in aportes:
+			lista += float(a)
+		lista = clampf(lista, 0.0, 100.0)
+		var votos: Array = [lista]
+		for w in rivales:
+			votos.append((100.0 - lista) * float(w))
+		var reparto: Array = Array(dhondt(votos, n))
+		var dd := _dentro_pacto(int(reparto[0]), v, aportes, int(cand[i]))
+		if int(reparto[0]) != int(dd[0]):  # aliados del pacto o menos candidatos que escaños: el resto, por D'Hondt entre los rivales
+			reparto = [int(dd[0])]
+			reparto.append_array(dhondt(rivales, n - int(dd[0]) - int(dd[1])))
+		r.append({"id": String(ds[i]["id"]), "numero": int(ds[i]["numero"]), "escanos": n, "voto_lista": v, "candidatos": int(cand[i]), "listas": reparto, "pacto": int(dd[1])})
+	return r
+
+
+static func _suma(a: Array) -> int:
+	var s := 0
+	for x in a:
+		s += int(x)
+	return s

@@ -1452,9 +1452,20 @@
     "institucion": "Biblioteca del Congreso Nacional (SIIT)",
     "titulo": "Conformación de nuevos distritos y circunscripciones (Ley 20.840): tabla de los 28 distritos con sus comunas y diputados, y de las circunscripciones con sus senadores (antes de Ñuble: Biobío 5; la Ley 21.033 lo divide en Biobío 3 y Ñuble 2 y el distrito 19 pasa a Ñuble)",
     "url": "https://www.bcn.cl/siit/actualidad-territorial/conformacion-de-nuevos-distritos-y-circunscripciones",
-    "fecha_corte": "2026-12-07",
+    "fecha_corte": "2026-12-08",
     "vigencia_dias": 1460,
-    "es_ilustrativa": false
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true
+  },
+  {
+    "id": "ley_21033_nuble_distritos",
+    "institucion": "Biblioteca del Congreso Nacional (Ley Chile)",
+    "titulo": "Ley 21.033 (2017), crea la Región de Ñuble: el distrito 19 queda en Ñuble y las comunas de Cabrero y Yumbel (Biobío) pasan al distrito 21 (data/leyes.json › distritos_electorales). El 8-dic-2026 no se pudo leer el texto oficial de forma automática; lo verificó el dueño el 8-dic-2026: «verifique, la segunda pregunta, si si estan en el 21»",
+    "url": "https://www.bcn.cl/leychile/navegar?idLey=21033",
+    "fecha_corte": "2026-12-08",
+    "vigencia_dias": 1460,
+    "es_ilustrativa": false,
+    "verificado_contra_texto": true
   },
   {
     "id": "servel_res_o129_2026",
