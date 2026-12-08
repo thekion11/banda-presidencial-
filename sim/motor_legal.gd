@@ -154,7 +154,12 @@ func resolver_tc(tipo_id: String, prob_exito_override: float = -1.0) -> Dictiona
 	if not recurso and not control:
 		return {"recurso": false, "cae": false}
 	var p_exito := prob_exito_override if prob_exito_override >= 0.0 else float(t["prob_exito_tc"] if recurso else t.get("prob_exito_control_tc", t["prob_exito_tc"]))
-	return {"recurso": true, "requerimiento": recurso, "control": control, "cae": rng.randf() >= p_exito, "prob_exito": p_exito}
+	## §EG (dueño, 8-dic-2026, «1a»): el control preventivo puede rechazar la ley entera (cae) o solo algunas disposiciones
+	## (parcial): se promulga con efectos a escala_parcial_tc. La misma tirada decide ambos, así el azar no cambia de secuencia.
+	var r := rng.randf()
+	var parcial := control and r < p_exito and r >= p_exito - float(t.get("prob_parcial_control_tc", 0.0))
+	return {"recurso": true, "requerimiento": recurso, "control": control, "cae": r >= p_exito, "prob_exito": p_exito,
+		"parcial": parcial, "escala": float(t.get("escala_parcial_tc", 1.0)) if parcial else 1.0}
 
 
 static func fmt_cifra(n: float, unidad: String) -> String:
