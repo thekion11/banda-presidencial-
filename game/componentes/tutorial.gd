@@ -12,7 +12,7 @@ const CLAVES := ["tutorial_visto", "ayuda_gobierno"]
 ## Paso 1 (§EQ): la semana del partido y sus cargos. Orden (dueño, 8-dic-2026, §EP: «el tutorial debe de actualizarse y explicarle al jugador lo que debe hacer»): lo que el jugador hace,
 ## en el orden en que lo hace, desde la etapa previa hasta asumir. Cada paso resalta su botón (objetivos de PantallaDia).
 const PASOS := [
-	["1. Tu partido", "Empiezas en la semana del partido, antes de las electorales: reparte presidencia, secretaría, tesorería y vocerías. En Congreso › Tu partido ajustas listas, pactos y cabezas de lista hasta el 18 de agosto."],
+	["1. Tu partido", "Empiezas en la semana del partido: reparte presidencia, secretaría, tesorería y vocerías. Listas y pactos, hasta el 18 de agosto."],
 	["2. Tus promesas", "Cada carta que juegas antes de la elección queda como promesa: al gobernar debes cumplirla. Elige las que puedas cumplir."],
 	["3. Movimientos", "Cada carta cuesta de 1 a 3. Tienes {pa} por semana (más bonos) y lo que no gastes se guarda, hasta {tope}."],
 	["4. Tu campaña", "En Mapa › Campaña arma el spot de la franja (apertura, mensaje y cierre) y sal a terreno por región con tu presupuesto."],
