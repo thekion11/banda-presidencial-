@@ -113,8 +113,13 @@ static func mods(pj: Dictionary, cfg: Dictionary, factor_contra: float = 1.0) ->
 	return tot
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes.get("personaje", {})
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes.get("personaje", {})
+	return _cfg_c
 
 
 func personaje() -> Dictionary:

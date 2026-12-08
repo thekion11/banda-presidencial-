@@ -3,6 +3,7 @@
 **Presidente de Chile** es un juego sin conexión.
 
 - **Datos que recopilamos:** ninguno. La app no pide cuentas, no usa anuncios, no incluye herramientas de análisis y no envía información a servidores.
+- **Métricas de prueba (opcionales, apagadas por defecto):** si las activas en Opciones, el juego anota en tu dispositivo la duración de cada sesión, las pantallas abiertas, la semana alcanzada, las cartas jugadas y cómo terminó la partida. No incluyen nombre ni identificadores, no se envían por internet y las borras con «Borrar métricas».
 - **Datos que se guardan en tu dispositivo:** tu partida (semilla, datos de tu partido y el historial de tus decisiones) en un archivo local de la aplicación. Se elimina al desinstalar la app o al terminar y borrar la partida.
 - **Permisos de Android:** la app no solicita permisos.
 - **Terceros:** no se comparte información con terceros. Los mapas usan datos de OpenStreetMap incluidos dentro de la app (sin consultas en línea).
