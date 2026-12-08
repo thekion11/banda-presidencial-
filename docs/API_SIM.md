@@ -586,6 +586,9 @@
 ## `MotorRecompensa` (`sim/motor_recompensa.gd`)
 
 - `activa() -> bool` — ¿Está encendida la recompensa en los datos? Con `activo` en false la interfaz no la ofrece y `cobrar` la rechaza.
+- `activa_en(plataforma: String) -> bool` — ¿Se ofrece en esta plataforma? Encendida en los datos y la plataforma no está en `sin_plataformas` (Windows no tiene anuncios).
+- `historico() -> int` — Videos vistos en toda la carrera (no se reinicia por periodo).
+- `cosmeticos() -> Array[Dictionary]` — Cosméticos de la recompensa con su estado: [{id, nombre, videos, desbloqueado}]. Solo apariencia: la simulación no los lee.
 - `usadas_periodo() -> int` — Recompensas cobradas en el periodo actual (campaña o gobierno de este ciclo).
 - `usadas_semana() -> int` — Recompensas cobradas en la semana en curso.
 - `tope_periodo() -> int` — Tope de recompensas del periodo actual (0 si la etapa no las admite).
