@@ -76,7 +76,7 @@ Composición de la APK de depuración del CI (43 MB):
 3. **`docs/.gdignore`:** Godot ya no importa las 135 imágenes de `docs/`, que nunca se exportaban. La importación y el CI son más rápidos y `.godot/` pesa menos.
 
 **Recomendado, sin hacer:**
-- **Publicar la APK de lanzamiento, no la de depuración.** El motor de lanzamiento pesa mucho menos que el de depuración (aquí 25,5 MB comprimidos). El CI hoy solo exporta la de depuración.
+- **APK de lanzamiento (hecho el mismo día):** el CI de Android ahora exporta también `presidente-apk`, firmada con los secretos `ANDROID_RELEASE_*` si existen o con una clave temporal si no, y la consola de trucos ya no existe fuera de depuración. Medido en el CI con este cambio: depuración 34,1 MB (antes 43) y lanzamiento 32,3 MB. La plantilla de lanzamiento ahorra poco; lo grande fue el arte.
   En Google Play, publicar un **AAB** en vez de APK hace que cada teléfono descargue solo lo suyo.
 - **Plantilla del motor a medida:** compilar Godot con `scons` sin los módulos que no se usan (por ejemplo `webrtc`, `openxr`, `navigation`, `csg`, `text_server_adv` si basta el simple, `mono`) suele recortar entre 30 % y 40 % del motor en Android y Windows. Requiere compilar el motor en el CI.
 - **Windows:** el artefacto de 91 MB trae el instalador y el portable juntos, cada uno con el motor. Para descargar basta uno de los dos. `relieve_2x.png` (2,1 MB) solo se usa en escritorio; está bien que vaya solo en Windows.
