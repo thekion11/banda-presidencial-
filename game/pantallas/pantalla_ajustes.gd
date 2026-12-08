@@ -52,7 +52,7 @@ func _ready() -> void:
 		dos.add_child(der)
 	else:
 		sc.add_child(filas)
-	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Animaciones rápidas", "rapidas"], ["Reducir movimiento", "reducir"], ["Avisos más largos", "avisos_largos"], ["Ahorro de batería", "ahorro"], ["Letra para dislexia", "dislexia"], ["Colores para daltonismo", "daltonico"], ["Mostrar todo desde el inicio", "mostrar_todo"]]:
+	for fila in [["Sonido", "sonido"], ["Música", "musica"], ["Vibración", "vibracion"], ["Animaciones y movimiento", "animaciones"], ["Animaciones rápidas", "rapidas"], ["Reducir movimiento", "reducir"], ["Avisos más largos", "avisos_largos"], ["Ahorro de batería", "ahorro"], ["Letra para dislexia", "dislexia"], ["Colores para daltonismo", "daltonico"], ["Mostrar todo desde el inicio", "mostrar_todo"], ["Modo simple", "modo_simple"]]:
 		var cb := CheckButton.new()
 		cb.text = fila[0]
 		cb.custom_minimum_size = Vector2(0, 52)
@@ -64,7 +64,7 @@ func _ready() -> void:
 			Feedback.sonar("toque"))
 		filas.add_child(cb)
 	filas.add_child(FilasOpciones.tamano_letra())
-	filas.add_child(Tema.etiqueta("El tamaño de letra se aplica al abrir cada pantalla. Ahorro de batería: menos cuadros por segundo y sin animaciones decorativas. Letra para dislexia: Atkinson Hyperlegible. Daltonismo: la escala de aprobación y lo que sube o baja pasan a azul y naranja. Mostrar todo: sin la entrada gradual, todas las pestañas desde la primera semana.", 11, Tema.TEXTO_SUAVE))
+	filas.add_child(Tema.etiqueta("El tamaño de letra se aplica al abrir cada pantalla. Ahorro de batería: menos cuadros por segundo y sin animaciones decorativas. Letra para dislexia: Atkinson Hyperlegible. Daltonismo: la escala de aprobación y lo que sube o baja pasan a azul y naranja. Mostrar todo: sin la entrada gradual, todas las pestañas desde la primera semana. Modo simple: oculta Mundo, Empresas, Ciencia, Fondos e Instituciones; la partida sigue igual.", 11, Tema.TEXTO_SUAVE))
 	var rep := Tema.boton(TXT_REPETIR, Tema.PANEL, Tema.TEXTO, 14, 52)
 	rep.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rep.pressed.connect(_repetir_tutorial)

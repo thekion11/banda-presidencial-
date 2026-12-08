@@ -77,7 +77,10 @@ func _prob_tc(tipo_id: String) -> float:
 	var t := m.legal.tipo(tipo_id)
 	if t.is_empty() or not bool(t.get("puede_ir_tc", false)):
 		return 1.0
-	return 1.0 - float(t["prob_recurso_tc"]) * (1.0 - float(t["prob_exito_tc"]))
+	var pr := float(t["prob_recurso_tc"])
+	if bool(t.get("control_preventivo_tc", false)):  # §EG: control obligatorio (Art. 93 n.º 1 CPR) aunque nadie recurra
+		return pr * float(t["prob_exito_tc"]) + (1.0 - pr) * float(t.get("prob_exito_control_tc", t["prob_exito_tc"]))
+	return 1.0 - pr * (1.0 - float(t["prob_exito_tc"]))
 
 
 func prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite") -> float:
@@ -326,6 +329,8 @@ func _resolver_etapa(p: Dictionary) -> Dictionary:
 				var tc := _m.legal.resolver_tc(String(p["tipo_ley"]))
 				p["tc_recurso"] = bool(tc["recurso"])
 				p["tc_cae"] = bool(tc["cae"])
+				if bool(tc.get("parcial", false)):  # §EG: rechazo parcial en el control preventivo
+					p["tc_escala"] = float(tc["escala"])
 				_entrar(p, "tc" if bool(tc["recurso"]) else "promulgacion")
 		"tc":
 			if bool(p["tc_cae"]):
@@ -333,7 +338,7 @@ func _resolver_etapa(p: Dictionary) -> Dictionary:
 				return _rechazar(p, p.get("ultimo_voto", {}), {"recurso": true, "cae": true}, false)
 			_entrar(p, "promulgacion")
 		_:
-			_m.cartas._ejecutar_carta(_m._cartas_por_id[p["carta_id"]], float(p["escala"]), String(p["region"]))
+			_m.cartas._ejecutar_carta(_m._cartas_por_id[p["carta_id"]], float(p["escala"]) * float(p.get("tc_escala", 1.0)), String(p["region"]))
 			_m.estado.registrar_accion("votacion", {"carta": p["carta_id"], "aprobada": true, "agenda": true, "tc": bool(p["tc_recurso"])})
 			return _final(p, true, p.get("ultimo_voto", {}), {"recurso": bool(p["tc_recurso"]), "cae": false})
 	return {}

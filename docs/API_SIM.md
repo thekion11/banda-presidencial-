@@ -660,6 +660,17 @@
 - `verificar(idx: int, accion_id: String) -> Dictionary` — ¿Se puede hacer esta interacción ahora? `idx` = publicación del muro a la que respondes, o −1 para publicar algo tuyo. {ok} o {ok:false, razon}.
 - `interactuar(idx: int, accion_id: String) -> Dictionary` — Responde a una publicación (idx ≥ 0) o publica algo tuyo (idx = −1). Aplica el efecto de los datos; con la probabilidad de `riesgo` sale
 
+## `MotorRemocion` (`sim/motor_remocion.gd`)
+
+- `cargo(cid: String) -> Dictionary` — Ficha de una autoridad autónoma ({} si no existe).
+- `verificar(accion: String, a: String, b: String) -> Dictionary` — accion «ministro» (a = saliente, b = entrante), «adp» (a = servicio) o «legal» (a = cargo autónomo). {ok} o {ok:false, razon}.
+- `cambiar_ministro(saliente: String, entrante: String) -> Dictionary` — Reemplaza a un ministro por otro candidato del mismo ministerio (exclusiva confianza).
+- `remover_jefe(sid: String) -> Dictionary` — Pide la renuncia a un jefe de servicio ADP: cuesta capital e indemnización; el cargo va a concurso.
+- `iniciar_legal(cid: String) -> Dictionary` — Inicia la vía legal contra una autoridad autónoma: se resuelve en N semanas, con resultado incierto.
+- `amanecer() -> void` — Cierra los procesos legales vencidos: prosperan (vacante y gancho) o fracasan (costo extra). Azar propio sembrado.
+- `panel() -> Dictionary` — Solo lectura para la interfaz: {autonomos: [{id, nombre, via, semanas_restantes, vacante, puede}], adp_jefes: [sid]}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo remocion.
+
 ## `MotorSectra` (`sim/motor_sectra.gd`)
 
 - `static etapa_de(estado_txt: String) -> int` — Etapa del plan según el estado publicado por SECTRA. -1 = ya ejecutado o en ejecución (no se gestiona).

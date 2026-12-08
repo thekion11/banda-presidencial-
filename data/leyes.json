@@ -187,6 +187,8 @@
       "fuente": "fuentes.json#cpr_chile_2026",
       "control_preventivo_tc": true,
       "prob_exito_control_tc": 0.9,
+      "prob_parcial_control_tc": 0.15,
+      "escala_parcial_tc": 0.6,
       "verificado": true,
       "base_quorum": "en_ejercicio",
       "regla": "mayoria",
@@ -206,6 +208,8 @@
       "fuente": "fuentes.json#cpr_chile_2026",
       "control_preventivo_tc": true,
       "prob_exito_control_tc": 0.9,
+      "prob_parcial_control_tc": 0.15,
+      "escala_parcial_tc": 0.6,
       "verificado": true,
       "base_quorum": "en_ejercicio",
       "regla": "fraccion",
@@ -3680,5 +3684,6 @@
       "gobierno": {"nombramientos": 1, "fondos": 3, "empresas": 5, "ciencia": 8}
     }
   },
-  "pactos_electorales": {"nota": "Etapa 4 de docs/DISENO_CONGRESO_ELECCION.md (§EA de docs/DECISIONES.md, 8-dic-2026): pactos electorales con los partidos ficticios de data/coalicion.json en la etapa previa. REAL (Ley 18.700 tras la Ley 20.840, fuentes.json#loc_18700_art3bis_candidaturas): los partidos pueden ir en pacto (lista común) declarado junto con las candidaturas, hasta el cierre de inscripción; el escrutinio reparte primero entre listas por D'Hondt y luego, dentro de la lista, entre los partidos del pacto. ILUSTRATIVO: max_aliados, distancia_max (suma de diferencias de ejes con tu partido) y aporte_por_diputado (puntos de voto regional que cada aliado suma a la lista común por cada diputado ficticio que tiene). Los escaños de los aliados del pacto votan con tu bancada y no se cuentan dos veces si luego entran a tu coalición.", "activo": true, "max_aliados": 2, "distancia_max": 0.8, "aporte_por_diputado": 0.25, "cifras_ilustrativas": true}
+  "pactos_electorales": {"nota": "Etapa 4 de docs/DISENO_CONGRESO_ELECCION.md (§EA de docs/DECISIONES.md, 8-dic-2026): pactos electorales con los partidos ficticios de data/coalicion.json en la etapa previa. REAL (Ley 18.700 tras la Ley 20.840, fuentes.json#loc_18700_art3bis_candidaturas): los partidos pueden ir en pacto (lista común) declarado junto con las candidaturas, hasta el cierre de inscripción; el escrutinio reparte primero entre listas por D'Hondt y luego, dentro de la lista, entre los partidos del pacto. ILUSTRATIVO: max_aliados, distancia_max (suma de diferencias de ejes con tu partido) y aporte_por_diputado (puntos de voto regional que cada aliado suma a la lista común por cada diputado ficticio que tiene). Los escaños de los aliados del pacto votan con tu bancada y no se cuentan dos veces si luego entran a tu coalición.", "activo": true, "max_aliados": 2, "distancia_max": 0.8, "aporte_por_diputado": 0.25, "cifras_ilustrativas": true},
+  "remocion": {"nota": "Remoción de cargos (dueño, 8-dic-2026, «2 a», docs/DECISIONES.md §EG). Ministros: exclusiva confianza del Presidente (art. 32 n.º 7 CPR), se cambian cuando quieras. Jefes de servicio ADP (Ley 19.882): pedir la renuncia cuesta capital político e indemnización; el cargo se provee por concurso. Contralor y Fiscal Nacional: solo por su vía legal (acusación constitucional, art. 52 n.º 2 c; remoción por la Corte Suprema, art. 89), proceso largo e incierto. Artículos SIN VERIFICAR contra el texto oficial (fuentes.json#remocion_cargos_cpr). TODAS las cifras son ILUSTRATIVAS.", "fuente": "fuentes.json#remocion_cargos_cpr", "texto_motivo": "remoción de una autoridad", "ministro": {"texto_motivo": "cambio de ministro", "efectos": {"capital": -0.5}}, "adp": {"texto_motivo": "remoción de un jefe de servicio", "capital_minimo": 3.0, "efectos": {"capital": -3.0, "fiscal": -0.2}}, "autonomos": [{"id": "contralor", "nombre": "Contralor General de la República", "via": "Acusación constitucional (art. 52 n.º 2 letra c CPR)", "semanas": 10, "prob_exito": 0.25, "capital_minimo": 8.0, "efectos_inicio": {"capital": -6.0, "cohesion": -1.0}, "efectos_fracaso": {"capital": -4.0, "aprobacion": -0.8}}, {"id": "fiscal_nacional", "nombre": "Fiscal Nacional", "via": "Remoción por la Corte Suprema a requerimiento del Presidente (art. 89 CPR)", "semanas": 8, "prob_exito": 0.3, "capital_minimo": 6.0, "efectos_inicio": {"capital": -5.0}, "efectos_fracaso": {"capital": -3.0, "aprobacion": -0.6}}]}
 }

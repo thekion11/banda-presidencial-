@@ -439,7 +439,7 @@ func resolver_proyectos() -> Array[Dictionary]:
 		else:
 			_m.fx.sumar_ind("capital", -float(_m.catalogo_leyes["congreso"]["penal_capital_rechazo"]), "el Congreso rechazó un proyecto")
 		if ok:
-			_ejecutar_carta(carta, float(p["escala"]), String(p["region"]))
+			_ejecutar_carta(carta, float(p["escala"]) * float(tc.get("escala", 1.0)), String(p["region"]))  # §EG: rechazo parcial del TC
 		else:
 			_m.agenda.liberar_rechazada(String(carta["id"]))  # no queda quemada: su promesa todavía se puede cumplir
 		_m.estado.registrar_accion("votacion", {"carta": carta["id"], "aprobada": ok, "senado": voto["senado"], "camara": voto["camara"], "tc": tc["recurso"]})

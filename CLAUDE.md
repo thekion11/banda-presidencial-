@@ -154,6 +154,7 @@ godot --headless --path . -s tests/test_atras.gd
 godot --headless --path . -s tests/test_reglas_ui.gd
 godot --headless --path . -s tests/test_estado_tardio.gd
 godot --headless --path . -s tests/test_tutorial_progresivo.gd   # entrada gradual de pestañas (§DV): semanas, aviso «Nuevo», «Mostrar todo», huella igual
+godot --headless --path . -s tests/test_remocion.gd              # §EG: rechazo parcial del TC, remoción de ministros, jefes ADP y autónomos, replay, hoja a 390 px
 godot --headless --path . -s tests/test_pactos.gd                # pactos electorales de la etapa previa (§EA): tope, afinidad, D'Hondt dentro de la lista, replay
 godot --headless --path . -s tests/test_zonas_seguras.gd        # muesca y barra de gestos de 0, 24 y 48 px: nada queda tapado
 godot --headless --path . -s tests/test_fichas_largas.gd        # ficha de cada carta y pantalla de cada evento con letra ×1,15 y ×1,5
