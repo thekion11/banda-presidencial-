@@ -1,5 +1,5 @@
 extends SceneTree
-## Etapa previa (etapa 3 de docs/DISENO_CONGRESO_ELECCION.md, §DV): fechas, cupos por región, cuota de género 40/60, efecto de las
+## Etapa previa (etapa 3 de docs/DISENO_CONGRESO_ELECCION.md, §DW): fechas, cupos por región, cuota de género 40/60, efecto de las
 ## candidaturas en el D'Hondt de la 1ª vuelta, migración de guardados de versión ≤ 12 y replay idéntico.
 
 var _fallos := 0

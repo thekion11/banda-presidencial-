@@ -177,6 +177,7 @@ static func _accesos(d: PantallaDia) -> Control:
 	b_tr.pressed.connect(d._abrir_urbano)
 	var b_mu := Barras.boton_redondo("globe")
 	b_mu.name = "AccesoMundo"
+	b_mu.visible = Desbloqueos.visible(d.motor, "mundo")  # §DW
 	b_mu.tooltip_text = "Mundo: países, visitas y organismos"
 	b_mu.pressed.connect(func() -> void:
 		d.set_meta("vista_nacion", 4)
@@ -184,6 +185,7 @@ static func _accesos(d: PantallaDia) -> Control:
 		d.remove_meta("vista_nacion"))
 	var b_co := Barras.boton_redondo("map")  # lista de bots #6 / #121: acceso directo al mapa del continente
 	b_co.name = "AccesoContinente"
+	b_co.visible = Desbloqueos.visible(d.motor, "continente")
 	b_co.tooltip_text = "Continente: Sudamérica y relaciones con los vecinos"
 	b_co.pressed.connect(func() -> void:
 		d.set_meta("vista_nacion", 1)

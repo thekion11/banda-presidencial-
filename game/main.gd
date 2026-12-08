@@ -220,8 +220,7 @@ func _repetir_ultima() -> void:
 
 
 func _iniciar_campana(partido: Dictionary, _directo: bool = false) -> void:
-	## El gabinete ya no se elige antes de la campaña (pedido del usuario del 27-nov-2026: «la elección del gabinete es
-	## después de las elecciones»): la campaña usa el automático de 25 y se elige en la transición, tras ganar.
+	## El gabinete se elige tras ganar (27-nov-2026: «la elección del gabinete es después de las elecciones»).
 	for r in [RUTA_RESPALDO, RUTA_GUARDADO]: DirAccess.remove_absolute(ProjectSettings.globalize_path(r))  # partida nueva: ni el respaldo ni el guardado de la anterior quedan como respaldo
 	var tmp := RUTA_ULTIMA + ".tmp"  # como el guardado: se escribe aparte y se renombra, un corte no deja el archivo a medias
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -229,10 +228,11 @@ func _iniciar_campana(partido: Dictionary, _directo: bool = false) -> void:
 		f.store_string(JSON.stringify(partido))
 		f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
-	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false))  # partida nueva: etapa previa (§DV); el guardado lo recuerda
+	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false))  # partida nueva: etapa previa (§DW); el guardado lo recuerda
 	var semilla := int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
+	Desbloqueos.nueva_partida(semilla)  # §DV: entrada gradual de pestañas solo en partidas nuevas
 	UrbanoBase.reiniciar()  # líneas ocultas y líneas del jugador de la partida anterior no pasan a la nueva
 	guardar()
 	mostrar_dia()

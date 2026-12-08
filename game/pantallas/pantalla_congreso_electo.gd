@@ -61,7 +61,7 @@ static func resumen(motor: MotorTurno) -> Dictionary:
 			s.append_array(EleccionParlamentaria.dhondt(rivales, ns - int(r["senadores"])))
 		else:
 			no_votados += ns
-		if int(d[0]) > int(r["diputados"]):  # lista con menos candidatos que escaños (etapa previa, §DV): el resto va a los rivales
+		if int(d[0]) > int(r["diputados"]):  # lista con menos candidatos que escaños (etapa previa, §DW): el resto va a los rivales
 			d = _con_tope(int(r["diputados"]), rivales, int(dip_cfg.get(id, 0)))
 		if bool(r["renovado"]) and int(s[0]) > int(r["senadores"]):
 			s = _con_tope(int(r["senadores"]), rivales, ns)

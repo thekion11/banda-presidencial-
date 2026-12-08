@@ -41,6 +41,8 @@ func construir() -> void:
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("adp"):
 		tabs = tabs.filter(func(t: Array) -> bool: return t[0] != "nombramientos")
+	var ocultas: Array = tabs.filter(func(t: Array) -> bool: return not Desbloqueos.visible(motor, t[0]))  # §DV: entrada gradual
+	tabs = tabs.filter(func(t: Array) -> bool: return not ocultas.has(t))
 	if not tabs.any(func(t: Array) -> bool: return t[0] == pestana):  # p. ej. la vieja «fondos», hoy en Hacienda
 		pestana = String(tabs[0][0])
 	fila.columns = mini(tabs.size(), 3)

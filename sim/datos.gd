@@ -40,7 +40,13 @@ static func huella(d: Dictionary) -> String:
 	var partes := {}
 	for n in ["cartas", "eventos", "leyes", "ministros", "ideologia", "regiones", "propuestas", "sectra", "grafo", "metas", "asesores", "coalicion", "mundo", "instituciones", "empresas_estado", "subsidios", "acuerdos"]:
 		partes[n] = d.get(n, {})
+	if partes["leyes"] is Dictionary and (partes["leyes"] as Dictionary).has(SOLO_PRESENTACION):
+		partes["leyes"] = (partes["leyes"] as Dictionary).duplicate()
+		(partes["leyes"] as Dictionary).erase(SOLO_PRESENTACION)
 	return Huella.sha(partes)
+
+
+const SOLO_PRESENTACION := "tutorial_progresivo"  # §DW: clave de leyes.json que solo usa la interfaz; no entra en la huella (los guardados siguen valiendo)
 
 
 const EXTRAS: Array[String] = ["cartas_reales.json", "cartas_curadas.json", "juego_eventos_reales.json", "geo/grafo_urbano.json", "sectra_planes.json"]

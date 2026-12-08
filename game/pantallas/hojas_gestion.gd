@@ -13,7 +13,7 @@ const HOJAS := [["hacienda", "Hacienda"], ["mundo", "Mundo"], ["partido", "Parti
 
 static func disponibles(motor: MotorTurno) -> Array:
 	## Las hojas que tienen contenido en esta etapa: Hacienda no existe en la oposición.
-	return HOJAS.filter(func(h: Array) -> bool: return not (h[0] == "hacienda" and motor.estado.etapa == "oposicion"))
+	return HOJAS.filter(func(h: Array) -> bool: return not (h[0] == "hacienda" and (motor.estado.etapa == "oposicion" or not Desbloqueos.visible(motor, "fondos"))))  # §DW
 
 
 static func fila(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Control:
@@ -110,6 +110,7 @@ static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: 
 	accesos.add_theme_constant_override("separation", 6)
 	var emp := Tema.boton_secundario("Empresas del Estado  ›", Tema.CREMA, 44)  # V3-05: su pantalla propia
 	emp.name = "BotonEmpresasEstado"
+	emp.visible = Desbloqueos.visible(motor, "empresas")  # §DV: entrada gradual
 	emp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	emp.pressed.connect(func() -> void: PantallaEmpresas.abrir(capa, motor))
 	accesos.add_child(emp)
