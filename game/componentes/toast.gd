@@ -3,6 +3,7 @@ extends Label
 ## Aviso breve sobre la pantalla (un mensaje a la vez; uno nuevo reemplaza al anterior).
 
 var _tween: Tween
+var _destino: Callable = Callable()  # mejora #34: panel que abre el aviso al tocarlo (vacío: el aviso no se toca)
 
 
 func _init() -> void:
@@ -18,8 +19,11 @@ func _init() -> void:
 	visible = false
 
 
-func mostrar(txt: String) -> void:
+func mostrar(txt: String, destino: Callable = Callable()) -> void:
 	text = txt
+	_destino = destino
+	mouse_filter = Control.MOUSE_FILTER_STOP if destino.is_valid() else Control.MOUSE_FILTER_IGNORE
+	custom_minimum_size = Vector2(350, 44 if destino.is_valid() else 0)  # tocable: zona de 44 px (CLAUDE.md §5)
 	var mal := txt.begins_with("Salió mal") or txt.begins_with("Falló") or txt.begins_with("Fracasó")  # malas noticias: rojo y crema (contraste 4,9:1), no oro
 	add_theme_color_override("font_color", Tema.CREMA if mal else Tema.TINTA)
 	add_theme_stylebox_override("normal", Tema.caja(Tema.ROJO if mal else Tema.ORO, 12))
@@ -35,3 +39,15 @@ func mostrar(txt: String) -> void:
 static func duracion() -> float:
 	## Segundos que queda a la vista un aviso: 2,6 s, o el doble con «Avisos más largos» en Ajustes (#219).
 	return 5.2 if Ajustes.avisos_largos else 2.6
+
+
+func _gui_input(ev: InputEvent) -> void:
+	## Mejora #34: tocar un aviso con destino abre el panel relacionado y lo cierra.
+	var toque: bool = (ev is InputEventMouseButton and not ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or (ev is InputEventScreenTouch and not ev.pressed)
+	if toque and _destino.is_valid():
+		var d := _destino
+		_destino = Callable()
+		visible = false
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		accept_event()
+		d.call()

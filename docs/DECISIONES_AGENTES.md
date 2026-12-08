@@ -337,3 +337,7 @@ El tope del turno medio en `tests/test_rendimiento.gd` sube de 1,0 a 1,2 ms: mai
 - Cambio de estilo entre gobiernos (oposición, campaña, fin de mandato): una vez por periodo, cuesta experiencia; entrada `ext` módulo «evolucion». Gobernando sigue el cambio pagado con capital de V3-19.
 - Interpretación de «madurar»: el defecto «se activa» cuando sale a la luz un esqueleto; tras `semanas_madurar_rasgo` semanas de carrera sin eso, el contra de todos los rasgos se multiplica por `factor_contra_madurado` al empezar el gobierno siguiente (`MotorPersonaje.mods`).
 - Reputación y relaciones ya se arrastraban entre gobiernos (`estado.extra.personaje`). UI: sección «Evolución en la carrera» en `ficha_personaje.gd` y requisito de experiencia en `seccion_habilidades.gd`. Prueba: `tests/test_evolucion_personaje.gd`.
+
+## PR-06 / PR-24 / PR-17: política exterior, consecuencias de actores y resultado del baúl (7-dic-2026)
+- Rama `feat/propuestas-actores`. Detalle y cita de autorización en `docs/DECISIONES.md` §DK. Sin tocar `main.gd` ni `pantalla_dia.gd`, ni los sistemas v3 ni PR-07/09/13/04-05 (otro agente).
+- 4 cartas exteriores con pin en el mapa del continente; `sim/motor_actores.gd` con consecuencias semanales; resultado de cada bala en el baúl. Huellas de oro regeneradas. Prueba: `tests/test_actores_exterior.gd`.

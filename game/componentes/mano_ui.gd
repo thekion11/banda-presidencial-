@@ -132,6 +132,24 @@ func _al_cambiar_tamano() -> void:
 		pintar(_motor, _sel_prev, _ministro)  # la ventana cambió de ancho: las cartas se deslizan a su nuevo lugar
 
 
+static func lugares_agrupados(mano: Array) -> Array[int]:
+	## Dueño, 7-dic-2026 (#158, «5 si»): lugar en el abanico de cada carta de la mano, agrupadas por color de ministerio
+	## (categoría, en el orden en que aparece cada una por primera vez; dentro del grupo, el orden de la mano). No toca la mano.
+	var grupos: Array[String] = []
+	for c in mano:
+		if not grupos.has(String(c["categoria"])):
+			grupos.append(String(c["categoria"]))
+	var res: Array[int] = []
+	res.resize(mano.size())
+	var k := 0
+	for g in grupos:
+		for i in mano.size():
+			if String(mano[i]["categoria"]) == g:
+				res[i] = k
+				k += 1
+	return res
+
+
 func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = []) -> void:
 	if Disposicion.activa() and size.x <= 0.0 and not motor.estado.mano.is_empty():  # horizontal: sin ancho real el abanico saldría mal; se espera al tamaño
 		_pendiente = [motor, sel, ministro, nuevas]
@@ -169,6 +187,7 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		if i != sel:
 			orden.append(i)
 	orden.append(sel)  # la elegida se dibuja encima
+	var lugar := lugares_agrupados(est.mano)  # #158: el abanico agrupa por color de ministerio (solo el dibujo; el índice en la mano no cambia)
 	var previas := _pos_prev
 	_pos_prev = {}
 	var k := 0
@@ -181,8 +200,8 @@ func pintar(motor: MotorTurno, sel: int, ministro: String = "", nuevas: Array = 
 		c.atenuada = i != sel or costo > est.pa_actual
 		c.size = Vector2(ANCHO, ALTO)
 		c.pivot_offset = Vector2(ANCHO * 0.5, ALTO)
-		var reposo := Vector2(x0 + paso * float(i), arriba)
-		var rot := float(i - (n - 1) * 0.5) * 5.0
+		var reposo := Vector2(x0 + paso * float(lugar[i]), arriba)
+		var rot := float(lugar[i] - (n - 1) * 0.5) * 5.0
 		var esc := Vector2.ONE
 		var destino := reposo
 		if i == sel:

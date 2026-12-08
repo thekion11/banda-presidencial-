@@ -231,7 +231,26 @@ func relacion_exterior(iso: String, base: float) -> float:
 	for evt in m.catalogo_eventos:
 		if String(evt.get("pais", "")) == iso and m.estado.eventos_ocurridos.has(String(evt["id"])):
 			rel += float(evt.get("relacion_delta", 0.0))
+	for g in gestiones_exteriores().get(iso, []):
+		rel += float(g["relacion"])
 	return clampf(rel, 0.0, 100.0)
+
+
+func gestiones_exteriores() -> Dictionary:
+	## PR-06: cartas de política exterior jugadas en la partida, por país: {iso: [{carta, titulo, relacion, turno}]}. Sirve para
+	## la relación con el vecino y para los pines del mapa del continente. Se deriva del registro de acciones (sin estado nuevo).
+	var res := {}
+	for a in m.estado.registro_acciones:
+		if String(a["tipo"]) != "carta":
+			continue
+		var c: Dictionary = m._cartas_por_id.get(String(a["detalle"]["id"]), {})
+		if not c.has("exterior"):
+			continue
+		var iso := String(c["exterior"]["pais"])
+		var lista: Array = res.get(iso, [])
+		lista.append({"carta": String(c["id"]), "titulo": String(c["titulo"]), "relacion": float(c["exterior"]["relacion"]), "turno": int(a["turno"])})
+		res[iso] = lista
+	return res
 
 
 func decidir(evento_id: String, idx: int) -> Dictionary:

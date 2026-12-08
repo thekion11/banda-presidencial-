@@ -98,9 +98,9 @@ static func iniciar() -> void:
 static var prefijo := "user://"  # solo lo cambian las pruebas, para no tocar nunca el guardado real
 
 
-## Archivos de la partida guardada (no incluye las preferencias ni «como la última vez»).
+## Archivos de la partida guardada en la ranura activa (no incluye las preferencias ni «como la última vez»).
 static func archivos_de_partida() -> Array[String]:
-	return [prefijo + "guardado.json", prefijo + "guardado.bak", prefijo + "guardado.cache"]
+	return [Ranuras.archivo(Ajustes.ranura, "json", prefijo), Ranuras.archivo(Ajustes.ranura, "bak", prefijo), Ranuras.archivo(Ajustes.ranura, "cache", prefijo)]
 
 
 ## Borra la partida guardada. Devuelve cuántos archivos borró.

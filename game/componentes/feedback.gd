@@ -56,3 +56,26 @@ static func tras_jugar(capa: Control, r: Dictionary, cambios: String, pos: Vecto
 		sonar("jugar")
 		vibrar(20)
 	flotante(capa, cambios, pos, Tema.bien() if not bool(r.get("salio_mal", false)) else Tema.mal())
+
+
+static func sello(capa: Control, texto: String, color: Color = Tema.ORO) -> void:
+	## Mejora #61: sello que cae sobre la pantalla al delegar (se estampa grande, asienta y se desvanece). Sin animaciones, no se muestra.
+	if not Movimiento.intenso() or capa == null:
+		return
+	var l := Tema.etiqueta_corta(texto, 26, Tema.CREMA if color == Tema.ROJO else color, true)  # el rojo va en el borde: contraste ≥ 4,5:1
+	l.add_theme_stylebox_override("normal", Tema.caja(Color(Tema.OCEANO, 0.85), 8, color, 3))
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.rotation = deg_to_rad(-8.0)
+	capa.add_child(l)
+	l.position = capa.size * 0.5 - l.get_combined_minimum_size() * 0.5
+	l.pivot_offset = l.get_combined_minimum_size() * 0.5
+	l.scale = Vector2.ONE * 1.8
+	l.modulate.a = 0.0
+	var tw := l.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(l, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(l, "modulate:a", 1.0, 0.12)
+	tw.chain().tween_interval(0.6)
+	tw.chain().tween_property(l, "modulate:a", 0.0, 0.35)
+	tw.chain().tween_callback(l.queue_free)
+	vibrar(25)

@@ -146,7 +146,9 @@ static func cabecera(refs: Dictionary) -> Control:
 			p.draw_rect(Rect2(8, p.size.y - 5, w, 2), Color("#274A66"))
 			p.draw_rect(Rect2(8, p.size.y - 5, w * clampf(float(p.get_meta("frac")), 0.0, 1.0), 2), p.get_meta("tinta", Tema.ORO))
 			if p.has_meta("piso"):  # piso ideológico: tu aprobación no baja de esta marca (pedido del usuario)
-				p.draw_rect(Rect2(8.0 + w * clampf(float(p.get_meta("piso")), 0.0, 1.0) - 1.0, p.size.y - 8, 2, 8), Tema.CREMA))
+				p.draw_rect(Rect2(8.0 + w * clampf(float(p.get_meta("piso")), 0.0, 1.0) - 1.0, p.size.y - 8, 2, 8), Tema.CREMA)
+			if float(p.get_meta("meta", -1.0)) > 0.0:  # umbral de la elección (en campaña)
+				p.draw_rect(Rect2(8.0 + w * clampf(float(p.get_meta("meta")), 0.0, 1.0) - 1.5, p.size.y - 10, 3, 10), Tema.ORO))
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 3)
 		var cap := Tema.etiqueta_corta(par[1], 10, Tema.TEXTO_SUAVE)
@@ -370,7 +372,7 @@ static func texto_decision(r: Dictionary, antes: Dictionary, despues: Dictionary
 	elif bool(r.get("salio_mal", false)):
 		t += " Salió mal."
 	if int(r.get("futuro", 0)) > 0:
-		t += " Habrá consecuencias en unas %d semanas." % int(r["futuro"])
+		t += " Habrá consecuencias en %s." % ("una semana" if int(r["futuro"]) == 1 else "unas %d semanas" % int(r["futuro"]))
 	if not r.get("renuncia", {}).is_empty():
 		t += " Renunció %s; asume %s." % [r["renuncia"]["ministro"], r["renuncia"]["nuevo"]]
 	return t
@@ -378,7 +380,7 @@ static func texto_decision(r: Dictionary, antes: Dictionary, despues: Dictionary
 
 static func sufijo_carta(r: Dictionary) -> String:
 	## Texto que se suma al aviso de una carta con riesgo o efecto a futuro.
-	return (" Salió mal." if bool(r.get("salio_mal", false)) else "") + (" Habrá consecuencias en unas %d semanas." % int(r["futuro"]) if int(r.get("futuro", 0)) > 0 else "")
+	return (" Salió mal." if bool(r.get("salio_mal", false)) else "") + (" Habrá consecuencias en %s." % ("una semana" if int(r["futuro"]) == 1 else "unas %d semanas" % int(r["futuro"])) if int(r.get("futuro", 0)) > 0 else "")
 
 
 static func texto_consecuencia(ev: Dictionary) -> String:
@@ -408,7 +410,7 @@ static func conectar_ayudas(refs: Dictionary, avisar: Callable) -> void:
 				avisar.call(String(par[1])))
 
 
-static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico: float = 0.0) -> void:
+static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico: float = 0.0, umbral_eleccion: float = 0.0) -> void:
 	## Indicadores de la cabecera. En oposición el chip de Fiscal pasa a mostrar la aprobación del gobierno rival.
 	for k in refs["chips"].keys():
 		var oposicion: bool = est.etapa == "oposicion" and k == "fiscal"
@@ -421,6 +423,8 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		l.set_meta("ind", ind)
 		Movimiento.contar(l, nuevo, func(x: float) -> String: return str(roundi(x)), previo, 0.55)  # la cifra cuenta hasta su valor
 		var chip: Control = l.get_parent().get_parent()
+		if k == "aprobacion":  # mejora #87: en campaña, una marca dorada en la barra señala el umbral para ganar la elección
+			chip.set_meta("meta", umbral_eleccion / 100.0 if est.etapa == "campana" and umbral_eleccion > 0.0 else -1.0)
 		var fiscal_malo: bool = k == "fiscal" and not oposicion and fiscal_critico > 0.0 and nuevo < fiscal_critico  # bajo el umbral la caja resta aprobación cada semana
 		chip.set_meta("tinta", Tema.mal() if fiscal_malo else (Tema.color_aprobacion(nuevo + 12.0) if k == "aprobacion" or oposicion else Tema.ORO))
 		if k == "fiscal":
@@ -432,7 +436,10 @@ static func pintar_chips(refs: Dictionary, est: EstadoSimulacion, fiscal_critico
 		else:
 			chip.set_meta("frac", nuevo / 100.0)
 			chip.queue_redraw()
-		if not is_equal_approx(previo, nuevo):  # el chip destella: verde si subió, coral si bajó (en «Rival», subir es malo)
+		if fiscal_malo and previo >= fiscal_critico:  # mejora #53: al cruzar el umbral fiscal el chip late en rojo
+			Movimiento.latido(chip, 1.16)
+			Movimiento.destello(chip, Tema.ROJO, 1.2)
+		elif not is_equal_approx(previo, nuevo):  # el chip destella: verde si subió, coral si bajó (en «Rival», subir es malo)
 			Movimiento.destello(l.get_parent().get_parent(), Tema.bien() if (nuevo > previo) != (ind == "rival") else Tema.mal())
 		l.add_theme_color_override("font_color", Tema.bien() if (k == "aprobacion" and est.ind(ind) >= 50.0) else Tema.TEXTO)
 

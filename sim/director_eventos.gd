@@ -199,7 +199,6 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 	var pesos: PackedFloat64Array = []
 	var total := 0.0
 	var mes := 0  # se calcula solo si algún candidato depende de la estación
-	var dec: Dictionary = _m.estado.decisiones
 	for i in range(ids.size()):
 		var t: Variant = oc.get(ids[i])
 		if t != null and ahora - int(t) < cd_evento:
@@ -208,12 +207,8 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 		if t != null and ahora - int(t) < cd_familia:
 			continue
 		var f := flags[i]
-		if f & 1:  # requisitos (misma regla que MotorEventos._cumple_requisitos, con las decisiones ya leídas)
-			var rq: Dictionary = pool[i]["requiere"]
-			if rq.has("decision") and int(dec.get(String(rq["decision"]["evento"]), -1)) != int(rq["decision"]["idx"]):
-				continue
-			if rq.has("relacion") and not ev._cumple_requisitos(pool[i]):
-				continue
+		if f & 1 and not ev._cumple_requisitos(pool[i]):
+			continue
 		if sin_menores and es_menor(pool[i]):
 			continue
 		var w := base[i]

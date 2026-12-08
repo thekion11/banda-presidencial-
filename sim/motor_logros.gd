@@ -49,10 +49,7 @@ func bono_semanal() -> float:
 func _pendientes(e: EstadoSimulacion) -> int:
 	## Promesas sin cumplir, contadas una vez por revisión (-1 = aún no contadas).
 	if _n_pend < 0:
-		_n_pend = 0  # mismo conteo que promesas_pendientes().size(), sin armar la lista
-		for p in e.promesas_campana:
-			if not bool(p.get("cumplida", false)):
-				_n_pend += 1
+		_n_pend = e.promesas_pendientes().size()
 	return _n_pend
 
 

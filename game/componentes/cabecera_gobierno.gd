@@ -64,4 +64,4 @@ static func conectar_pildora(refs: Dictionary, motor: MotorTurno, avisar: Callab
 				avisar.call("Elecciones regionales y municipales: tu aprobación en cada región decide gobernaciones y alcaldías.")
 				return
 			var lv := LunaDeMiel.vista(motor.estado, motor.catalogo_leyes)
-			avisar.call("%s. Quedan %d semanas: frena la caída de tu aprobación y se desvanece de a poco." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), int(lv["semanas_restantes"])]))
+			avisar.call("%s. %s: frena la caída de tu aprobación y se desvanece de a poco." % [String(motor.catalogo_leyes["luna_de_miel"]["texto_motivo"]), ("Queda 1 semana" if int(lv["semanas_restantes"]) == 1 else "Quedan %d semanas" % int(lv["semanas_restantes"]))]))

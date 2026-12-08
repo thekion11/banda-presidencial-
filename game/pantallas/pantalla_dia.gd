@@ -101,10 +101,10 @@ func _refrescar() -> void:
 	Movimiento.movimientos((_r["pa"] as Control).get_parent().get_parent(), _btn_jugar, est.pa_actual, _r["pa"].text != "" and _r["pa"].text != pa_txt)
 	_r["pa"].text = pa_txt
 	_lbl_mov.text = ManoUI.texto_movimientos(est)
-	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]))
+	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]), float(datos["leyes"]["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"]))
 	var fiscal_bajo := est.etapa == "gobierno" and est.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])
 	if fiscal_bajo and not _fiscal_bajo:
-		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere.")
+		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere. Toca para ver el presupuesto.", _abrir_panel.bind("gabinete"))
 	_fiscal_bajo = fiscal_bajo
 	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
 	if est.etapa == "gobierno":
@@ -257,8 +257,8 @@ func _delegar() -> void:
 		_refrescar()))
 
 
-func _avisar(txt: String) -> void:
-	_toast.mostrar(txt)
+func _avisar(txt: String, destino: Callable = Callable()) -> void:
+	_toast.mostrar(txt, destino)
 
 
 func _terminar_turno() -> void:
@@ -290,6 +290,8 @@ func _terminar_turno() -> void:
 		_avisar(String(cri["largo"]))
 	elif not corte.is_empty() and int(corte["faltan"]) <= 4:  # se acerca el corte de legado: cuánto costarán las promesas pendientes
 		_avisar(String(corte["texto"]))
+	elif PistasDia.pista(est) != "":  # mejoras #85 y #86: sin cartas 2 semanas o aprobación cayendo 3
+		_avisar(PistasDia.pista(est))
 	_cola_eventos.append_array(nuevos)
 	_refrescar()
 	var telon := func() -> void: TelonSemana.mostrar(_capa, antes, [String(_r["dia"].text), String(_r["fecha"].text)], ind_antes, est.indicadores, est.etapa == "oposicion", func() -> void: Noticiero.mostrar(_capa, _cola_eventos, _siguiente_evento), est.encuestas if est.etapa in ["campana", "oposicion"] else [], datos["regiones"], sem, motor.motivos_semana(),
@@ -429,7 +431,7 @@ func _aprobar(pid: String, variante: String, custom: Dictionary = {}, nombres: D
 
 
 func _abrir_cartera() -> void:
-	_capa.add_child(PantallaCartera.crear(datos, motor))
+	_capa.add_child(PantallaCartera.crear(datos, motor, _region))
 
 
 func _abrir_hito(obra: Dictionary) -> void:
