@@ -924,3 +924,15 @@ Respuesta del dueño (7-dic-2026), cita literal: «3 si pero primero hagamos un 
 - Escritorio horizontal (§CF): las dos cámaras lado a lado en un ancho de lectura de 900 px (`Disposicion.lado`).
 - Solo lectura: `sim/` no cambia. Los escaños de las listas rivales se rearman en la interfaz con `EleccionParlamentaria.dhondt` y la misma `congreso_electo › reparto_rivales`; en la primera elección, la mitad del Senado que no se votó se reparte entre tu partido (los `heredado`) y las rivales según su peso. Nombres de listas rivales y su reparto: ilustrativos (rotulado).
 - Sin cambio de resultados ni de huellas. Prueba nueva `tests/test_congreso_pantalla.gd`; la pantalla entra al recorrido de interfaz (`tests/recorrido_ui.gd`, con `tests/prueba_congreso.gd`) para táctil, zonas seguras y fichas largas.
+
+## DS. Respuestas del dueño a las 7 preguntas del 8-dic-2026
+**Cita literal:** «1 el video solo estetica y aprobacion y lo demas que quieres agregar esta bien, 2 en steam 4 dolares y en ithio limitado anuncios, 3 sip y nuevos pudiendo solucionarlos con ingenio y rapidez, 4 si, 5 sube un poco y la actividad economica y cosumo crecimientp debe impacatr en la recaudacion junto a las leyes, los efectos de las cartas algunos son permanentes aunque disminuidos despues del boom, seis en un futuro como pendiente congelado , 7 ambos pero difrentes estilos».
+Preguntas: (1) modelo de negocio: desbloqueo único o video con recompensa; (2) precio en Steam; (3) volver a traer las crisis; (4) que la dificultad afecte la etapa de gobierno; (5) la caja fiscal termina cerca de cero; (6) traducción completa al inglés; (7) confeti en «Buscar metas» o en las metas de legado de campaña.
+- **1 (video con recompensa):** el video solo da **aprobación** (la de §CK, sin cambio) y **cosméticos** (desbloqueos estéticos sin efecto en la simulación). Sigue apagado (`recompensa_video.activo = false`) y apagado en Windows. Cifras en `data/leyes.json › recompensa_video`.
+- **2 (precio, solo documentación):** Steam a **US$4**; en **itch.io** con **anuncios limitados**. Sin cambio de código.
+- **3 (crisis):** vuelven las crisis con cuenta regresiva (§DJ) con más presencia y se suman crisis nuevas; se resuelven con **ingenio** (una opción ingeniosa y barata) y **rapidez** (responder en la misma semana rinde más). Cifras en `data/leyes.json` y `data/eventos.json`.
+- **4 (dificultad):** los presets de dificultad (fácil, normal, difícil) también afectan la etapa de gobierno, no solo la campaña (cierra D16 de `docs/DECISIONES_PENDIENTES.md`).
+- **5 (fiscal):** la caja fiscal final sube un poco; la recaudación depende de la actividad económica, el consumo y el crecimiento, junto con las leyes; algunos efectos de cartas son permanentes, pero disminuidos tras el impulso inicial («boom»).
+- **6 (inglés, solo documentación):** la traducción completa al inglés queda como **pendiente congelado** para el futuro. Sin cambio de código.
+- **7 (confeti):** confeti en **ambos** casos («Buscar metas» y metas de legado de campaña) con **estilos distintos**. Solo presentación.
+Cada punto con código va en su propio PR pequeño con su prueba.
