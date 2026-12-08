@@ -9,7 +9,7 @@ static func boton_baul(refs: Dictionary) -> Button:
 	## Ícono propio del baúl con el número de balas que quedan (pedido del usuario: «falta poder usar las balas de plata»).
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(Tema.TACTIL, Tema.TACTIL)
-	b.tooltip_text = "Balas de plata"
+	b.tooltip_text = "Facultades presidenciales"
 	for e in ["normal", "hover", "pressed", "focus"]:
 		b.add_theme_stylebox_override(e, Tema.caja(Tema.PANEL, 22, Tema.ORO, 1))
 	var ic := Icono.crear("baul", Tema.ORO, 24.0)
