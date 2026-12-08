@@ -87,6 +87,23 @@ def validar_instituciones(inst: list, ids_fuentes: set, leyes: dict, validar_sch
             raise ValueError(f"leyes.json instituciones: la reforma {r['id']} nombra una institución desconocida")
         if r["tipo_ley"] not in tipos:
             raise ValueError(f"leyes.json instituciones: la reforma {r['id']} usa un tipo de ley sin votación o desconocido")
+    jef = leyes["instituciones"]["jefaturas"]  # §EF punto 4: cargos con institución real, perfiles conocidos y semanas dentro del mandato
+    perfiles = {p["id"] for p in jef["perfiles"]}
+    if len(perfiles) != len(jef["perfiles"]):
+        raise ValueError("leyes.json instituciones › jefaturas: perfiles repetidos")
+    cargos = set()
+    for c in jef["cargos"]:
+        if c["id"] in cargos:
+            raise ValueError(f"leyes.json jefaturas: cargo repetido ({c['id']})")
+        cargos.add(c["id"])
+        if c["institucion"] not in ids:
+            raise ValueError(f"leyes.json jefaturas: el cargo {c['id']} nombra una institución desconocida")
+        if c["propone"] not in ("presidente", "quina_corte_suprema", "senado"):
+            raise ValueError(f"leyes.json jefaturas: quién propone {c['id']} no es válido")
+        if c["quorum"]["regla"] not in ("mayoria", "fraccion") or (c["quorum"]["regla"] == "fraccion" and not 0 < c["quorum"]["fraccion"]["num"] <= c["quorum"]["fraccion"]["den"]):
+            raise ValueError(f"leyes.json jefaturas: quórum inválido en {c['id']}")
+        if not c["semanas"] or any(not 1 <= w <= 208 for w in c["semanas"]):
+            raise ValueError(f"leyes.json jefaturas: semanas fuera del mandato en {c['id']}")
     print(f"[INFO] Instituciones: {len(ids)} fichas, {len(vistos)} reformas")
     validar_subsidios(json.loads((Path(__file__).resolve().parents[1] / "data" / "subsidios.json").read_text(encoding="utf-8")), ids_fuentes, leyes)  # V3-11
 

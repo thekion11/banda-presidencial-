@@ -33,7 +33,7 @@ func _st() -> Dictionary:
 
 
 func pais(iso: String) -> Dictionary:
-	## Ficha del catálogo ({iso, nombre, continente, subregion, grupo_onu}) o {} si no existe.
+	## Ficha del catálogo ({iso, nombre, nombre_oficial, continente, subregion, grupo_onu}) o {} si no existe.
 	if _por_iso.is_empty():
 		for p in catalogo.get("paises", []):
 			_por_iso[String(p["iso"])] = p
@@ -134,7 +134,7 @@ func visitar(iso: String, objetivo: String) -> Dictionary:
 		m.fx.aplicar_efecto(e2, 1.0, "")
 		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
 	e.registrar_accion("visita_estado", {"pais": iso, "objetivo": objetivo, "exito": exito})
-	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso)["nombre"]))}
+	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso).get("nombre_oficial", pais(iso)["nombre"])))}
 
 
 func sumar_relacion(iso: String, delta: float) -> void:

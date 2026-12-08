@@ -8,6 +8,7 @@ extends RefCounted
 
 const PREF := "progresivo"  # en user://preferencias.json (Tutorial.ruta): {"semilla": int, "vistos": [claves anunciadas]}
 const PISTA := "¿Prefieres verlo todo ya? Toca «Mostrar todo» en Gabinete."  # dueño, 8-dic-2026 (§DW): «poder sacarlo con un boton»
+const SIMPLES := ["mundo", "empresas", "ciencia", "fondos", "instituciones"]  # §EG (dueño, 8-dic-2026, «3 a»): «Modo simple» las oculta siempre
 const TEXTOS := {
 	"equipo": ["Equipo", "En Gabinete › Equipo contratas asesores que suman movimientos cada semana."],
 	"redes": ["Redes", "En Mapa › Redes ves el muro de la semana: lo que se comenta de tu gobierno y de tus rivales."],
@@ -43,6 +44,9 @@ static func activo(motor: MotorTurno) -> bool:
 static func visible(motor: MotorTurno, clave: String) -> bool:
 	## ¿Se muestra ya esta pestaña o vista? Lo ya anunciado queda a la vista (también en la campaña siguiente de la carrera);
 	## lo de campaña se ve al gobernar; lo de gobierno espera su semana de gobierno. Claves sin semana se ven siempre.
+	## «Modo simple» (§EG) oculta los paneles avanzados de SIMPLES siempre, también fuera del tutorial progresivo.
+	if Ajustes.leer("modo_simple") and SIMPLES.has(clave):
+		return false
 	if not activo(motor) or _vistos().has(clave):
 		return true
 	var sem := _semanas(motor)
@@ -117,7 +121,7 @@ static func quedan_ocultas(motor: MotorTurno) -> bool:
 	if not activo(motor):
 		return false
 	for k in TEXTOS.keys():
-		if not visible(motor, String(k)):
+		if not visible(motor, String(k)) and not (Ajustes.leer("modo_simple") and SIMPLES.has(k)):
 			return true
 	return false
 

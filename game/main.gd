@@ -129,8 +129,7 @@ func _ready() -> void:
 func _al_agregar(n: Node) -> void:
 	if n is BaseButton:
 		Movimiento.presion(n)
-		if Disposicion.escritorio:  # Windows: el cursor se vuelve mano sobre todo lo que se puede pulsar
-			(n as BaseButton).mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		PistasEscritorio.enganchar(n as BaseButton)  # Windows: cursor de mano y pista al pasar el ratón por todo lo que se puede pulsar (§EF punto 8)
 
 
 func _cambiar(p: Control) -> void:
@@ -324,7 +323,7 @@ func mostrar_fin() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(RUTA_GUARDADO))
 		mostrar_menu())
 	f.continuar.connect(func() -> void:  # carrera política: oposición o reelección, y vuelta a jugar
-		if bool(motor.continuar_carrera()["ok"]):
+		if bool((motor.mandato.continuar_segundo_mandato() if f.segundo else motor.continuar_carrera())["ok"]):  # §EF punto 1: segundo mandato o carrera
 			motor.iniciar_turno()
 			UrbanoBase.reiniciar()
 			guardar()

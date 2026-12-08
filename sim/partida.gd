@@ -80,7 +80,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 			"sectra":
 				motor.impulsar_proyecto(String(e["pid"]))
 			"continuar":
-				if bool(motor.continuar_carrera()["ok"]):
+				var r_c := motor.mandato.continuar_segundo_mandato() if bool(e.get("segundo", false)) else motor.continuar_carrera()  # §EF punto 1
+				if bool(r_c["ok"]):
 					motor.iniciar_turno()
 			"decision":
 				motor.eventos.decidir(String(e["evento"]), int(e["idx"]))

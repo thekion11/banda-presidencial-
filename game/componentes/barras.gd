@@ -396,6 +396,7 @@ static func texto_consecuencia(ev: Dictionary) -> String:
 
 
 const EXPLICA_FISCAL := "Credibilidad fiscal: cuánto confían los mercados en que el Estado puede pagar lo que promete."  # ítem 172
+const EXPLICA_INDICADOR := {"aprobacion": "Aprobación: cuánta gente apoya tu gestión; decide elecciones y votos en el Congreso.", "capital": "Capital político: tu margen para negociar y empujar proyectos.", "cohesion": "Cohesión: qué tan unida está tu coalición.", "fiscal": EXPLICA_FISCAL}  # pistas de Windows (§EF punto 8)
 
 
 static func conectar_ayudas(refs: Dictionary, avisar: Callable) -> void:
