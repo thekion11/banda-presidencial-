@@ -931,3 +931,8 @@ Respuesta del dueño (7-dic-2026), cita literal: «3 si pero primero hagamos un 
 - Escritorio horizontal (§CF): las dos cámaras lado a lado en un ancho de lectura de 900 px (`Disposicion.lado`).
 - Solo lectura: `sim/` no cambia. Los escaños de las listas rivales se rearman en la interfaz con `EleccionParlamentaria.dhondt` y la misma `congreso_electo › reparto_rivales`; en la primera elección, la mitad del Senado que no se votó se reparte entre tu partido (los `heredado`) y las rivales según su peso. Nombres de listas rivales y su reparto: ilustrativos (rotulado).
 - Sin cambio de resultados ni de huellas. Prueba nueva `tests/test_congreso_pantalla.gd`; la pantalla entra al recorrido de interfaz (`tests/recorrido_ui.gd`, con `tests/prueba_congreso.gd`) para táctil, zonas seguras y fichas largas.
+
+## EM5. Ficha de tienda en español e inglés (mejora 5 del estudio de mercado, 8-dic-2026)
+**Cita del dueño (8-dic-2026):** «si lanza las mejoras de estudio de mercado» (mejora 5 de `docs/ESTUDIO_MERCADO.md` §5: «Ficha de Play en español e inglés con los diferenciadores de §3»).
+- `docs/FICHA_TIENDA.md`: título, descripción corta y larga para Google Play y descripción breve y etiquetas para Steam, en español y en inglés. Solo textos de tienda; el juego no se traduce. Sin cifras de ventas ni valoraciones; los números (regiones, ministerios, escaños, cartas, eventos, países) salen de `data/` y se anota cómo contarlos. La ficha inglesa avisa que el juego está solo en español.
+- Sin cambios en código ni en `data/`.
