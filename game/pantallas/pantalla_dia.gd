@@ -104,7 +104,7 @@ func _refrescar() -> void:
 	Barras.pintar_chips(_r, est, float(datos["leyes"]["dinamica"]["fiscal_critico"]), float(datos["leyes"]["hemiciclo"]["umbral_victoria_presidencial"]) + float(motor.mandato.nivel()["umbral_delta"]))
 	var fiscal_bajo := est.etapa == "gobierno" and est.ind("fiscal") < float(datos["leyes"]["dinamica"]["fiscal_critico"])
 	if fiscal_bajo and not _fiscal_bajo:
-		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere.")
+		_avisar("La caja fiscal cayó a zona crítica: baja tu aprobación cada semana hasta que se recupere. Toca para ver el presupuesto.", _abrir_panel.bind("gabinete"))
 	_fiscal_bajo = fiscal_bajo
 	_r["baul"].visible = est.etapa == "gobierno"  # las balas de plata solo existen en el gobierno
 	if est.etapa == "gobierno":
@@ -257,8 +257,8 @@ func _delegar() -> void:
 		_refrescar()))
 
 
-func _avisar(txt: String) -> void:
-	_toast.mostrar(txt)
+func _avisar(txt: String, destino: Callable = Callable()) -> void:
+	_toast.mostrar(txt, destino)
 
 
 func _terminar_turno() -> void:
