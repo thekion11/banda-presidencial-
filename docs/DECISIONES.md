@@ -30,7 +30,7 @@ Origen: **U** = idea u orden del usuario · **C** = propuesta o duda de Claude a
 | PR-02 | U | Jugar las cartas deslizándolas; botón del medio = avanzar; esquina inferior derecha vacía; delegar soltando sobre el ícono izquierdo; confirmar al terminar con movimientos sin usar; tocar dos veces como respaldo. | Hecho. Falta: sonido, vibración, animación sobre el mapa, soltar sobre una región | `01e8355`, `486ef83`; CLAUDE.md §4 y §5 |
 | PR-04 | U (25-nov) | El gabinete es el de la vida real: los 25 ministerios, con relleno automático. | Hecho | `486ef83`; `leyes.json` → `gabinete.tamano` |
 | PR-05 | U + C | Botón «Rellenar» (equilibrado o máxima eficacia) que nunca pisa lo escogido, explica el porqué y se puede deshacer. | Hecho. Falta: que «máxima eficacia» cueste capital | `72d2342` |
-| PR-05b | U + C | Ministros reales solo con sobrenombre documentado y neutral; si no, alias inventado; perfil real y público; revisión legal antes de publicar. | Criterio vigente; recreación de candidatos NO implementada (necesita investigación y revisión legal, U4) | PROPUESTAS.md |
+| PR-05b | U + C | Ministros reales solo con sobrenombre documentado y neutral; si no, alias inventado; perfil real y público; revisión legal antes de publicar. | **DESCARTADO** el 8-dic-2026 (§EF punto 2): candidatos siempre ficticios | PROPUESTAS.md |
 | PR-06c | U + C | Mapa del continente 2D (Sudamérica + potencias como íconos) y vecinos «vivos» con crisis y efecto sobre Chile. | Hecho en 2 etapas. Falta: cartas de política exterior, pines de proyectos internacionales, 2,5D | `a1ae463`, `039d88a` |
 | PR-07 | U + C | Eventos con opciones sin gastar movimientos, externos y sorpresa. | Hecho (4 eventos externos). Falta: cadenas, cuenta regresiva, ventanas de oportunidad | `f60e13d` |
 | PR-08 | U + C | Ministros con peticiones y decisiones. | Hecho (25 ministerios). Falta: retratos (U7) y eventos propios más variados | `f60e13d`, `11d6b8b` |
@@ -1031,3 +1031,18 @@ Pedido del dueño (8-dic-2026): «ve si puedes avanzar mas en lo del congreso to
 - **Guardado.** Versión 14: entrada `pacto` (accion «firmar» o «salir», id). Las versiones ≤ 13 no tienen pactos y se reproducen igual; no hace falta migración. Sin etapa previa no hay pacto y las huellas de oro no cambian.
 - **Fuera de esta etapa.** Partido estructurado (etapa 5) y reparto por distritos (etapa 6).
 
+
+## EF. Respuestas del dueño a las 12 preguntas del lote 3 (8-dic-2026)
+**Cita literal:** «1 a, 2 b, 3 a, 4 si, 5 b, 6 a, 7 a, 8 a, 9 b, 10 The Kion, 11 a, 12 a».
+- **1 (a) Segundo mandato en la misma partida:** si la reforma de reelección se aprobó y la aprobación final es alta, el juego ofrece seguir 208 semanas más con el mismo gabinete, partido y estado. Detalle abajo (PR de segundo mandato).
+- **2 (b) Candidatos:** **nunca** candidatos inspirados en personas reales; solo ficticios. PR-05b queda **descartado** (`docs/PROPUESTAS.md`, tabla de arriba). Sin cambio de código: `data/ministros.json` ya es ficticio.
+- **3 (a) Carta sobre el mapa:** sonido, vibración y animación al soltarla. Detalle abajo (PR de interfaz).
+- **4 (sí) Instituciones:** más fichas y nombramiento de sus jefes según la regla real. Detalle abajo (PR de datos).
+- **5 (b) `cartas_reales.json`:** se regenera con el generador actual. Detalle abajo (PR de datos).
+- **6 (a) 360×640:** la mano se achica para que el mapa ocupe más de un tercio. Detalle abajo (PR de interfaz).
+- **7 (a) Tamaño de interfaz:** opción manual en Ajustes (chica, normal, grande). Detalle abajo (PR de interfaz).
+- **8 (a) Tooltips en Windows:** también en indicadores y botones. Detalle abajo (PR de interfaz).
+- **9 (b) Nombres de países:** los oficiales largos de `data/mundo.json`, con respaldo visual si no caben a 390 px. Detalle abajo (PR de interfaz).
+- **10 (The Kion) Editor:** `export_presets.cfg` (`company_name` = «The Kion», `copyright` = «© 2026 The Kion. Obra de ficción satírica.») y `tools/windows/presidente.iss` (`AppPublisher` = «The Kion»). El nombre del juego no cambia.
+- **11 (a) Firma de código:** se compra después, si el juego gana el fondo. Solo documentación (`docs/WINDOWS.md`, `docs/PENDIENTES_USUARIO.md` E8).
+- **12 (a) Proteger `main`:** sí; no se puede desde el entorno de desarrollo, lo hace el dueño en Settings → Branches (`docs/PENDIENTES_USUARIO.md` U8).
