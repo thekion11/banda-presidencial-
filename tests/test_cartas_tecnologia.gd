@@ -30,6 +30,7 @@ static func _gobierno(datos: Dictionary, rng: RandomNumberGenerator) -> MotorTur
 		rng.seed = sd
 		m = Partida.crear(datos, sd, GeneradorPartido.construir_partido("Tec", "TEC", "metropolitana", resp, datos["ideologia"]))
 		for _s in range(int(datos["leyes"]["hemiciclo"]["semanas_campana"])):
+			Bots.jugar_turno(m, "codicioso", rng)
 			m.terminar_turno()
 		if Bots.elegir(m, datos, "codicioso", rng) and m.estado.etapa == "gobierno":
 			break
@@ -60,11 +61,15 @@ func _correr() -> void:
 	for c in m.estado.mano:
 		mano_ids.append(String(c["id"]))
 	_check(not mano_ids.has("clave_unica") and m.estado.mano.size() <= 5, "la carta permanente no ocupa cupo de la mano")
+	# Los movimientos se fuerzan solo para la comprobación y se restituyen: un cambio de estado que no pasa por una entrada no se
+	# reproduce al cargar (antes la prueba dejaba pa_actual = 3 a mano y el replay, con los movimientos reales, divergía).
+	var pa_real := m.estado.pa_actual
 	m.estado.pa_actual = 0
 	_check(String(mt.jugar_carta("clave_unica")["razon"]) == "pa_insuficiente", "sin movimientos no se juega")
-	m.estado.pa_actual = 3
+	m.estado.pa_actual = pa_real
+	_check(pa_real >= mt.costo_carta(), "quedan movimientos para jugarla (%d)" % pa_real)
 	_check(bool(mt.jugar_carta("clave_unica")["ok"]), "se juega con movimientos")
-	_check(m.estado.pa_actual == 3 - mt.costo_carta(), "cobra sus movimientos")
+	_check(m.estado.pa_actual == pa_real - mt.costo_carta(), "cobra sus movimientos")
 	_check(not mt.efectos_carta("clave_unica").is_empty(), "tiene efecto de rama")
 	_check(mt.recarga_restante("clave_unica") == int(cfg["recarga_semanas"]), "entra en recarga")
 	_check(String(mt.jugar_carta("clave_unica")["razon"]) == "tec_carta_recargando", "en recarga no se juega")
@@ -74,8 +79,7 @@ func _correr() -> void:
 			m.terminar_turno()
 	_check(mt.recarga_restante("clave_unica") == 0, "tras la recarga vuelve")
 	_check(mt.titular_nueva("clave_unica") == "Nueva tecnología: Nueva Clave Única", "titular breve")
-	if m.estado.etapa == "gobierno":
-		m.estado.pa_actual = maxi(m.estado.pa_actual, 1)
+	if m.estado.etapa == "gobierno" and m.estado.pa_actual >= mt.costo_carta():
 		mt.jugar_carta("clave_unica")
 	var g: Dictionary = JSON.parse_string(JSON.stringify(m.estado.exportar_guardado(Datos.huella(datos))))
 	var rep := Partida.reproducir(datos, g)
