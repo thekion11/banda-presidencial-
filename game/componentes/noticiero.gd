@@ -142,7 +142,7 @@ func _ready() -> void:
 	raya.custom_minimum_size.x = 0.0
 	_tercio.modulate.a = 0.0
 	banda.modulate.a = 0.0
-	_tw = create_tween()
+	_tw = create_tween().set_speed_scale(Ajustes.ritmo())
 	_tw.set_parallel(true)
 	_tw.tween_property(self, "modulate:a", 1.0, 0.14)
 	_tw.tween_method(func(x: float) -> void:
@@ -153,7 +153,7 @@ func _ready() -> void:
 	_tw.tween_property(raya, "custom_minimum_size:x", 120.0, 0.4).set_delay(0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tw.tween_property(banda, "modulate:a", 1.0, 0.2).set_delay(0.3)
 	var total := ENTRADA + POR_TITULAR * float(titulares.size())
-	create_tween().tween_property(corre, "position:x", -corre.get_combined_minimum_size().x * 0.6, total + 0.6).set_delay(0.3)  # tween aparte: no retrasa los titulares
+	create_tween().set_speed_scale(Ajustes.ritmo()).tween_property(corre, "position:x", -corre.get_combined_minimum_size().x * 0.6, total + 0.6).set_delay(0.3)  # tween aparte: no retrasa los titulares
 	var pulso := create_tween().set_loops()  # el punto de EN VIVO late
 	pulso.tween_property(punto, "modulate:a", 0.25, 0.45)
 	pulso.tween_property(punto, "modulate:a", 1.0, 0.45)
@@ -170,7 +170,7 @@ func _poner_titular(i: int) -> void:
 	_titular.text = titulares[i]
 	_tercio.modulate.a = 0.0
 	_tercio.position.x = -40.0
-	var tw := create_tween().set_parallel(true)
+	var tw := create_tween().set_parallel(true).set_speed_scale(Ajustes.ritmo())
 	tw.tween_property(_tercio, "modulate:a", 1.0, 0.16)
 	tw.tween_property(_tercio, "position:x", Disposicion.lado(20.0, 760.0), 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if Movimiento.intenso():
@@ -198,7 +198,7 @@ func _salir() -> void:
 	_saliendo = true
 	if _tw != null:
 		_tw.kill()
-	var tw := create_tween()
+	var tw := create_tween().set_speed_scale(Ajustes.ritmo())
 	tw.tween_property(self, "modulate:a", 0.0, 0.18)
 	tw.tween_callback(func() -> void:
 		var fin := al_terminar
