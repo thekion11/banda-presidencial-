@@ -12,6 +12,8 @@ var _piso: float = 0.0
 var _rend: float = 1.0
 var _derrame: float = 0.0
 var _motivos: Dictionary = {}  # «indicador|causa» -> cambio acumulado en la semana; solo salida para la UI (fuera del guardado y de la huella)
+var causa_en_curso: String = ""  # quien aplica efectos de una carta o de una decisión la fija para anotarlos en los motivos (solo salida)
+var _inicio: Dictionary = {}  # indicadores al empezar la semana (al reiniciar los motivos): «otras causas» = cambio total − lo explicado
 
 
 func configurar(p_estado: EstadoSimulacion, p_leyes: Dictionary, p_regiones: Regiones) -> void:
@@ -32,6 +34,15 @@ func configurar(p_estado: EstadoSimulacion, p_leyes: Dictionary, p_regiones: Reg
 func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 	## Aplica un efecto de carta o evento ({ind, delta[, alcance]}) escalado a un indicador o a la aprobación. `alcance` (solo en aprobación): «nacional» ignora la región elegida; «regional» va a la elegida (o a la de mayor potencial); sin alcance decide la región elegida.
 	var delta := float(ef["delta"]) * escala
+	if causa_en_curso != "":  # con causa: se aplica igual y se anota el cambio real del indicador nacional
+		var nombre := String(ef["ind"])
+		var causa := causa_en_curso
+		var antes := estado.ind(nombre)
+		causa_en_curso = ""
+		aplicar_efecto(ef, escala, region)
+		causa_en_curso = causa
+		anotar(nombre, causa, estado.ind(nombre) - antes)
+		return
 	if ef["ind"] == "aprobacion":
 		match String(ef.get("alcance", "")):
 			"nacional":
@@ -78,6 +89,7 @@ func reiniciar_motivos() -> void:
 	## Vacía los motivos de la semana (se llama al cerrar el turno; el amanecer siguiente sigue sumando).
 	_motivos = {}
 	regiones.piso_frenado = 0.0
+	_inicio = estado.indicadores.duplicate()
 
 
 func anotar(nombre: String, causa: String, delta: float) -> void:
@@ -107,3 +119,24 @@ func marcar_cumplida(carta_id: String) -> void:
 		if p["carta_id"] == carta_id and not bool(p["cumplida"]):
 			p["cumplida"] = true
 			return
+
+
+func motivos_de(nombre: String) -> Dictionary:
+	## Panel «¿Por qué pasó esto?»: todas las causas anotadas esta semana para un indicador, de mayor a menor |delta|.
+	## {filas: [{causa, delta}], total, otros, conocido}: total = cambio desde el cierre anterior; otros = lo que ninguna causa explica (conocido = false antes del primer cierre). Solo salida.
+	var minimo := float(leyes["dinamica"]["motivo_delta_minimo"])
+	var filas: Array[Dictionary] = []
+	var explicado := 0.0
+	for k in _motivos.keys():
+		var partes: PackedStringArray = String(k).split("|")
+		if partes[0] == nombre:
+			explicado += float(_motivos[k])
+			if absf(float(_motivos[k])) >= minimo:
+				filas.append({"causa": partes[1], "delta": float(_motivos[k])})
+	if nombre == "aprobacion" and regiones.piso_frenado >= minimo:
+		filas.append({"causa": String(leyes["piso_ideologico"]["texto_motivo"]), "delta": regiones.piso_frenado})
+		explicado += regiones.piso_frenado
+	filas.sort_custom(func(a, b): return absf(a["delta"]) > absf(b["delta"]) or (absf(a["delta"]) == absf(b["delta"]) and a["causa"] < b["causa"]))
+	var conocido := _inicio.has(nombre)
+	var total := estado.ind(nombre) - float(_inicio.get(nombre, estado.ind(nombre)))
+	return {"filas": filas, "total": total, "otros": total - explicado if conocido else 0.0, "conocido": conocido}
