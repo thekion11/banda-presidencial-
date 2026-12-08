@@ -5,7 +5,9 @@ extends RefCounted
 ## por la Ley 20.955 de 2016): dentro de los tres meses siguientes al inicio del período presidencial, el Presidente puede eximir del concurso
 ## hasta doce cargos de jefe superior de servicio afectos al Sistema de ADP (primer nivel jerárquico), una sola vez por cargo. Después, un
 ## cargo de primer nivel se provee por concurso. Cifras de efecto ILUSTRATIVAS en data/leyes.json › adp.
-## Estado: estado.extra["adp"] = {per, directos, usados: [sid], jefes: {sid: {perfil, sem, esc}}, conc: {sid: sem_fin}}. `per` identifica
+## «Mantener al actual» (dueño, 8-dic-2026): ratificar al jefe vigente dentro del plazo; no gasta cupo, da un efecto pequeño de continuidad
+## y cierra el nombramiento directo de ese cargo en el período (la decisión del Presidente sobre el cargo ya se tomó); el concurso posterior
+## sigue abierto. Estado: estado.extra["adp"] = {per, directos, usados: [sid], ratif: [sid], jefes: {sid: {perfil, sem, esc}}, conc: {sid: sem_fin}}. `per` identifica
 ## el período (estado.dias_carrera al empezar el gobierno): al cambiar, vuelven los 12 cupos y el plazo. Cada acción es una entrada «adp»;
 ## el escándalo usa azar propio sembrado (semilla, semana, servicio): no toca el RNG de la partida y el replay da lo mismo.
 
@@ -32,7 +34,7 @@ func activa() -> bool:
 func _st() -> Dictionary:
 	var st: Dictionary = m.estado.extra.get("adp", {})
 	if st.is_empty() or int(st["per"]) != m.estado.dias_carrera:  # período nuevo: cupos y plazo nuevos; los jefes siguen en sus cargos
-		st = {"per": m.estado.dias_carrera, "directos": 0, "usados": [], "jefes": st.get("jefes", {}), "conc": {}}
+		st = {"per": m.estado.dias_carrera, "directos": 0, "usados": [], "ratif": [], "jefes": st.get("jefes", {}), "conc": {}}
 	return st
 
 
@@ -68,7 +70,7 @@ func semanas_restantes() -> int:
 
 
 func verificar(accion: String, sid: String, perfil: String) -> Dictionary:
-	## ¿Se puede? accion «directo» (con perfil «tecnico» o «politico») o «concurso». {ok, ...} o {ok:false, razon}.
+	## ¿Se puede? accion «directo» (con perfil «tecnico» o «politico»), «mantener» (perfil vacío) o «concurso». {ok, ...} o {ok:false, razon}.
 	if not activa():
 		return {"ok": false, "razon": "adp_fuera_de_etapa"}
 	if servicio(sid).is_empty():
@@ -76,7 +78,18 @@ func verificar(accion: String, sid: String, perfil: String) -> Dictionary:
 	var st := _st()
 	if (st["conc"] as Dictionary).has(sid):
 		return {"ok": false, "razon": "adp_en_concurso"}
+	var ratif: Array = st.get("ratif", [])
+	if accion == "mantener":
+		if not en_plazo():
+			return {"ok": false, "razon": "adp_fuera_de_plazo"}
+		if (st["usados"] as Array).has(sid):
+			return {"ok": false, "razon": "adp_ya_nombrado"}
+		if ratif.has(sid):
+			return {"ok": false, "razon": "adp_ya_ratificado"}
+		return {"ok": true, "costo": 0}
 	if accion == "directo":
+		if ratif.has(sid):
+			return {"ok": false, "razon": "adp_ya_ratificado"}
 		if not (_cfg()["perfiles"] as Dictionary).has(perfil):
 			return {"ok": false, "razon": "adp_perfil_invalido"}
 		if not en_plazo():
@@ -99,6 +112,11 @@ func verificar(accion: String, sid: String, perfil: String) -> Dictionary:
 func nombrar(sid: String, perfil: String) -> Dictionary:
 	## Nombramiento directo (sin concurso) dentro del plazo.
 	return _actuar("directo", sid, perfil)
+
+
+func mantener(sid: String) -> Dictionary:
+	## Ratifica a la autoridad vigente dentro del plazo: no gasta cupo de nombramiento directo.
+	return _actuar("mantener", sid, "")
 
 
 func concursar(sid: String) -> Dictionary:
@@ -124,6 +142,16 @@ func _ejecutar(accion: String, sid: String, perfil: String) -> Dictionary:
 		m.estado.extra["adp"] = st
 		m.estado.registrar_accion("adp", {"servicio": sid, "perfil": perfil})
 		return {"ok": true, "perfil": perfil}
+	if accion == "mantener":
+		var r: Array = st.get("ratif", [])
+		r.append(sid)
+		st["ratif"] = r
+		var ef: Dictionary = _cfg()["mantener"]["efectos"]
+		for k in ef:
+			m.fx.sumar_ind(String(k), float(ef[k]), String(_cfg()["texto_motivo"]))
+		m.estado.extra["adp"] = st
+		m.estado.registrar_accion("adp_mantener", {"servicio": sid})
+		return {"ok": true}
 	var c: Dictionary = _cfg()["concurso"]
 	m.estado.pa_actual -= int(c["costo_movimientos"])
 	m.fx.sumar_ind("capital", -float(c["costo_capital"]), String(_cfg()["texto_motivo"]))
@@ -167,7 +195,7 @@ func amanecer() -> void:
 
 
 func panel() -> Dictionary:
-	## Solo lectura para la interfaz: {cupos, semanas, en_plazo, filas: [{id, nombre, sigla, perfil, escandalo, concurso_semanas, puede_directo, puede_concurso}]}.
+	## Solo lectura para la interfaz: {cupos, semanas, en_plazo, filas: [{id, nombre, sigla, perfil, ratificado, escandalo, concurso_semanas, puede_directo, puede_mantener, puede_concurso}]}.
 	var st := _st()
 	var sem := m.eventos.semana_abs()
 	var filas: Array = []
@@ -175,8 +203,10 @@ func panel() -> Dictionary:
 		var sid := String(s["id"])
 		var j: Dictionary = (st["jefes"] as Dictionary).get(sid, {})
 		var c := int((st["conc"] as Dictionary).get(sid, -1))
-		filas.append({"id": sid, "nombre": s["nombre"], "sigla": s["sigla"], "perfil": String(j.get("perfil", "")), "escandalo": bool(j.get("esc", false)),
+		filas.append({"id": sid, "nombre": s["nombre"], "sigla": s["sigla"], "perfil": String(j.get("perfil", "")),
+				"ratificado": (st.get("ratif", []) as Array).has(sid), "escandalo": bool(j.get("esc", false)),
 				"concurso_semanas": c - sem if c >= 0 else -1, "puede_directo": bool(verificar("directo", sid, "tecnico")["ok"]),
+				"puede_mantener": bool(verificar("mantener", sid, "")["ok"]),
 				"puede_concurso": bool(verificar("concurso", sid, "")["ok"])})
 	return {"cupos": cupos_restantes(), "semanas": semanas_restantes(), "en_plazo": activa() and en_plazo(), "filas": filas}
 

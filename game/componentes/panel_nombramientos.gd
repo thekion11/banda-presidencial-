@@ -1,7 +1,8 @@
 class_name PanelNombramientos
 extends RefCounted
 ## Hoja «Nombramientos» de la pestaña Gabinete (docs/DECISIONES.md §DS): jefes de servicio de la Alta Dirección Pública. En los tres meses
-## del art. trigésimo sexto bis de la Ley 19.882 puedes nombrar directo hasta 12 (técnico o político); después, solo por concurso.
+## del art. trigésimo sexto bis de la Ley 19.882 puedes nombrar directo hasta 12 (técnico o político) o mantener al actual (sin gastar
+## cupo); después, solo por concurso.
 ## Solo presentación: todo lo decide MotorAdp.
 
 const PERFILES := {"tecnico": "Técnico", "politico": "Político", "": "Sin cambio"}
@@ -29,6 +30,8 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 		var v := FilasUI.col(4)
 		v.add_child(Tema.etiqueta("%s · %s" % [String(f["sigla"]), String(f["nombre"])], 13, Tema.TEXTO, false, 600))
 		var estado := "Jefe: %s" % String(PERFILES.get(String(f["perfil"]), f["perfil"]))
+		if bool(f["ratificado"]) and String(f["perfil"]) == "":
+			estado = "Jefe: actual (ratificado)"
 		if int(f["concurso_semanas"]) >= 0:
 			estado = "En concurso: asume en %s" % Tema.cuantos(maxi(1, int(f["concurso_semanas"])), "semana", "semanas")
 		elif bool(f["escandalo"]):
@@ -41,7 +44,12 @@ static func crear(motor: MotorTurno, avisar: Callable, cambio: Callable) -> Cont
 				b.tooltip_text = String(cfg["perfiles"][pid]["detalle"])
 				b.pressed.connect(func() -> void: hecho.call(motor.mod.adp.nombrar(sid, pid), "Nombraste al nuevo jefe del %s." % String(f["sigla"])))
 				v.add_child(b)
-		elif bool(f["puede_concurso"]):
+		if bool(f["puede_mantener"]):
+			var k := Tema.boton_secundario("Mantener al actual", Tema.CREMA, 44)
+			k.tooltip_text = "Ratifica a la autoridad vigente: no gasta cupo, da continuidad al servicio y cierra el nombramiento directo de este cargo."
+			k.pressed.connect(func() -> void: hecho.call(motor.mod.adp.mantener(sid), "Ratificaste al jefe actual del %s." % String(f["sigla"])))
+			v.add_child(k)
+		if not bool(f["puede_directo"]) and not bool(f["puede_mantener"]) and bool(f["puede_concurso"]):
 			var c := Tema.boton_secundario("Llamar a concurso (%d semanas)" % int(cfg["concurso"]["semanas"]), Tema.CREMA, 44)
 			c.pressed.connect(func() -> void: hecho.call(motor.mod.adp.concursar(sid), "Llamaste a concurso para dirigir el %s." % String(f["sigla"])))
 			v.add_child(c)
