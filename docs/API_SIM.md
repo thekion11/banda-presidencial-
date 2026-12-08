@@ -54,7 +54,8 @@
 - `vigentes(base: Array) -> Array` — Catálogo real sin las cerradas ni las vendidas del todo (las vendidas en parte quedan como «parcial» con su parte) más las creadas.
 - `flujo_perdido_anual(base: Array) -> float` — Resultado base anual de las empresas reales vendidas o cerradas que ya no llega a la caja (en la caja de partida sí estaba).
 - `n_creadas() -> int` — Empresas creadas en la partida (también las ya vendidas o cerradas).
-- `costo_crear(modelo: String) -> float` — Caja fiscal que cuesta crear una empresa con ese modelo (el socio privado de la mixta pone parte).
+- `limite_creadas() -> int` — Empresas que se pueden crear en la carrera (§DU): creadas_por_gobierno por cada gobierno, el actual y los cerrados (acumulable).
+- `costo_crear(modelo: String) -> float` — Caja fiscal que cuesta crear una empresa con ese modelo (el socio privado de la mixta pone parte); sube con cada empresa ya creada.
 - `venta(e: Dictionary, b: String) -> float` — Ingreso único por privatizar («parcial» o «total») la parte que hoy tiene el Estado: múltiplo × resultado de hoy, con piso.
 - `indemnizacion(e: Dictionary) -> float` — Costo fiscal de cerrar la empresa (indemnizaciones por su dotación).
 - `verificar(accion: String, a: String, b: String) -> Dictionary` — crear (a = sector, b = modelo), privatizar (a = id, b = parcial|total), cerrar (a = id) o modelo (a = id, b = modelo).
@@ -194,6 +195,21 @@
 - `amanecer() -> void` — Cierra la negociación que vence (resultado y ratificación) y aplica el empuje semanal a la economía.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo acuerdos.
 
+## `MotorAdp` (`sim/motor_adp.gd`)
+
+- `activa() -> bool` — true si hay datos de ADP y se está gobernando.
+- `servicio(sid: String) -> Dictionary` — Ficha del servicio ({} si no existe).
+- `semana_gobierno() -> int` — Semana del período presidencial (1 = primera); 0 fuera del gobierno.
+- `en_plazo() -> bool` — ¿Sigue abierta la ventana de nombramiento directo (los tres meses del art. trigésimo sexto bis)?
+- `cupos_restantes() -> int` — Nombramientos directos que quedan en este período (0 fuera de plazo).
+- `semanas_restantes() -> int` — Semanas que le quedan a la ventana (0 si ya cerró).
+- `verificar(accion: String, sid: String, perfil: String) -> Dictionary` — ¿Se puede? accion «directo» (con perfil «tecnico» o «politico») o «concurso». {ok, ...} o {ok:false, razon}.
+- `nombrar(sid: String, perfil: String) -> Dictionary` — Nombramiento directo (sin concurso) dentro del plazo.
+- `concursar(sid: String) -> Dictionary` — Llama a concurso de ADP para el cargo: el jefe nuevo (perfil técnico) asume al terminar.
+- `amanecer() -> void` — Cada semana de gobierno: terminan los concursos vencidos y los jefes políticos pueden caer en un escándalo (una vez cada uno).
+- `panel() -> Dictionary` — Solo lectura para la interfaz: {cupos, semanas, en_plazo, filas: [{id, nombre, sigla, perfil, escandalo, concurso_semanas, puede_directo, puede_concurso}]}.
+- `reproducir(ent: Dictionary) -> void` — Replay de una entrada «adp».
+
 ## `MotorAgenda` (`sim/motor_agenda.gd`)
 
 - `urgencia(id: String) -> Dictionary` — Definición de una urgencia (simple, suma, inmediata); {} si no existe.
@@ -201,7 +217,7 @@
 - `prob_estimada(tipo_id: String, urg: Dictionary, desde: String = "primer_tramite") -> float` — Probabilidad estimada de aprobación (0 a 1) desde una etapa, con el apoyo de hoy (sin usar el azar). Salida de solo lectura para la UI.
 - `abrir(carta: Dictionary, escala: float, region_id: String, urgencia_id: String, delegada: bool) -> Dictionary` — Ingresa el proyecto a la agenda (lo llama MotorCartas al ejecutar una presentación) y lo deja en su primera etapa.
 - `agenda_catalogo(categoria: String = "") -> Array[Dictionary]` — Catálogo de proyectos que el gobierno puede presentar ahora (gabinete, ventana, etapa y quórum), aunque no estén en la mano.
-- `en_tramite() -> Array[Dictionary]` — Proyectos de la agenda en trámite: {carta_id, titulo, tipo_ley, urgencia, etapa, etapa_nombre, camara, semanas_restantes, prob_aprobacion, delegada}. Solo lectura.
+- `en_tramite() -> Array[Dictionary]` — Proyectos de la agenda en trámite: {carta_id, titulo, categoria, tipo_ley, urgencia, etapa, etapa_nombre, camara, semanas_restantes, prob_aprobacion, delegada}. Solo lectura.
 - `presentar(carta_id: String, urgencia_id: String = "simple", ministro_id: String = "", delegar: bool = false, region_id: String = "") -> Dictionary` — Mensaje del Ejecutivo: presenta una ley del catálogo (aunque no esté en la mano) con una urgencia. Cuesta los movimientos de la carta
 - `poner_en_discusion_inmediata(carta_id: String) -> Dictionary` — Sube un proyecto en trámite a discusión inmediata sin cobrar capital ni movimientos (lo cobra quien lo llama, p. ej. una bala): acorta el plazo de la etapa
 - `avanzar() -> Array[Dictionary]` — Cierre de semana: resuelve las etapas cuyo plazo venció (puede ser más de una por semana con urgencia alta) y devuelve los resultados finales.
@@ -311,8 +327,9 @@
 - `media(id: String) -> float` — Media de largo plazo de un indicador económico (0 si no existe).
 - `ajustar(deltas: Dictionary) -> void` — Empuje directo de una decisión de gobierno (p. ej. la Ley de Presupuestos): {id: delta}, dentro de los límites de cada indicador.
 - `choque_evento(evento_id: String) -> void` — Un evento con efecto económico (leyes.json › economia › eventos) mueve los indicadores una vez, al ocurrir.
-- `carta_jugada(categoria: String, escala: float = 1.0) -> void` — Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
+- `carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void` — Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 - `amanecer() -> void` — Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
+- `recaudacion_semanal() -> float` — §DT-5 (8-dic-2026): recaudación permanente de las leyes que subieron la caja, menor que su impulso inicial («boom») y movida
 - `toca_informe() -> bool` — ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
 - `proyeccion(id: String, semanas: int = 0) -> Dictionary` — Rango proyectado para un indicador a `semanas` (por defecto, un año): el valor esperado por la vuelta a la media, más y menos su banda,
 - `informe() -> Dictionary` — Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,
@@ -335,8 +352,11 @@
 - `factor(e: Dictionary) -> float` — Multiplicador del resultado por el precio ligado: 1 + elasticidad × (precio / media − 1); 1 si no está ligada a un precio del juego.
 - `resultado_anual(e: Dictionary) -> float` — Resultado anual de la empresa hoy, en puntos fiscales: base × factor del precio + |base| × (multiplicador de gestión − 1 + modelo).
 - `desvio_semanal() -> float` — Suma de (resultado de hoy − base) / semanas del año de las reales, más el resultado completo de las creadas, menos el flujo
+- `rendimiento() -> float` — Bono sobre la parte positiva del aporte de gestión: tecnologías (bono.recurrente.rendimiento_empresas) más habilidades, con tope_rendimiento.
+- `curva(x: float) -> float` — Rendimientos decrecientes sin techo (§DU), al año: lineal hasta `lineal_hasta` y luego lineal_hasta + escala × ln(1 + exceso / escala);
+- `aporte_anual() -> Dictionary` — Lo que las empresas agregan a la caja al año a este ritmo: {precio (acotado), gestion_bruta, gestion (con rendimiento y curva), total}.
 - `resumen() -> Dictionary` — Solo salida: {total_base, total_hoy, utilidad, deficit, n} del conjunto, en puntos fiscales al año.
-- `amanecer() -> void` — En gobierno, cada `cada_semanas` semanas suma a la caja el desvío de esas semanas (acotado a ± tope_periodo).
+- `amanecer() -> void` — En gobierno, cada `cada_semanas` semanas suma a la caja el aporte de esas semanas (precio acotado, gestión con la curva).
 - `estado_de(id: String) -> Dictionary` — Estado de gestión de una empresa (copia con valores por defecto si aún no hay acciones; no crea la clave).
 - `multiplicador(id: String) -> float` — 1 + capacidad ganada + efecto de la tarifa + efecto de la dotación + eficiencia del gerente (1 si no hubo acciones).
 - `buscar(id: String) -> Dictionary` — Registro del catálogo con ese id ({} si no existe).
@@ -346,6 +366,7 @@
 - `fijar_retiro(id: String, frac: float) -> void` — Fija el retiro de utilidades (0–1) de una empresa sin pasar por la decisión semanal (Ley de Presupuestos, directorio, creación).
 - `marcar_semana(id: String) -> void` — Anota que la empresa ya tuvo su decisión de esta semana.
 - `fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary` — Gancho de V3-10 para la Ley de Presupuestos: retiros {id: porcentaje} del año `anio` (ver EmpresasPropiedad.fijar_retiros_ley).
+- `costo(accion: String, id: String) -> float` — Caja que cuesta la acción hoy (la expansión sube con cada expansión hecha).
 
 ## `MotorEquipo` (`sim/motor_equipo.gd`)
 
@@ -490,6 +511,7 @@
 - `e_dias_oposicion() -> int` — Días jugados en el periodo actual (turnos jugados por días por turno).
 - `caducar_tramites() -> void` — El trámite legislativo muere con el periodo: los proyectos sin votar dejan de contar como ejecutados (una reforma en trámite no es una
 - `nivel() -> Dictionary` — Preset de dificultad de la partida (PR-01): fácil, normal o difícil, según estado.partido["dificultad"]; sin dato usa el defecto.
+- `mult_gobierno(clave: String) -> float` — §DT-4: multiplicador de la dificultad en la etapa de gobierno (regen_capital, regen_fiscal, desgaste_cohesion); 1 si el preset no lo trae.
 - `resolver_eleccion() -> Dictionary` — 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.
 
 ## `MotorMazo` (`sim/motor_mazo.gd`)
@@ -588,6 +610,9 @@
 ## `MotorRecompensa` (`sim/motor_recompensa.gd`)
 
 - `activa() -> bool` — ¿Está encendida la recompensa en los datos? Con `activo` en false la interfaz no la ofrece y `cobrar` la rechaza.
+- `activa_en(plataforma: String) -> bool` — ¿Se ofrece en esta plataforma? Encendida en los datos y la plataforma no está en `sin_plataformas` (Windows no tiene anuncios).
+- `historico() -> int` — Videos vistos en toda la carrera (no se reinicia por periodo).
+- `cosmeticos() -> Array[Dictionary]` — Cosméticos de la recompensa con su estado: [{id, nombre, videos, desbloqueado}]. Solo apariencia: la simulación no los lee.
 - `usadas_periodo() -> int` — Recompensas cobradas en el periodo actual (campaña o gobierno de este ciclo).
 - `usadas_semana() -> int` — Recompensas cobradas en la semana en curso.
 - `tope_periodo() -> int` — Tope de recompensas del periodo actual (0 si la etapa no las admite).
@@ -641,7 +666,8 @@
 - `verificar_inicio(id: String) -> Dictionary` — ¿Se puede iniciar este programa ahora? {ok} o {ok:false, razon}.
 - `iniciar(id: String) -> Dictionary` — Inicia un programa de investigación. {ok} o {ok:false, razon} sin cambiar nada.
 - `cancelar(id: String) -> Dictionary` — Cancela un programa en curso: lo gastado no se devuelve. {ok} o {ok:false, razon}.
-- `amanecer() -> void` — Paso semanal en gobierno: cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
+- `recurrente(clave: String) -> float` — Suma de bono.recurrente[clave] de las tecnologías completadas (§DU: fiscal_semanal, rendimiento_empresas). Siguen en otros gobiernos.
+- `amanecer() -> void` — Paso semanal en gobierno: suma el aporte recurrente a la caja, cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo tec.
 - `cartas_permanentes() -> Array` — Ids de las cartas permanentes (una por tecnología completada, en orden de completado).
 - `recarga_restante(id: String) -> int` — Semanas que faltan para volver a jugar la carta permanente `id` (0 si está lista).

@@ -234,6 +234,11 @@ func nivel() -> Dictionary:
 	return d["niveles"].get(String(m.estado.partido.get("dificultad", d["defecto"])), d["niveles"][d["defecto"]])
 
 
+func mult_gobierno(clave: String) -> float:
+	## §DT-4: multiplicador de la dificultad en la etapa de gobierno (regen_capital, regen_fiscal, desgaste_cohesion); 1 si el preset no lo trae.
+	return float((nivel().get("gobierno", {}) as Dictionary).get(clave, 1.0))
+
+
 func resolver_eleccion() -> Dictionary:
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## 1ª vuelta: gana quien supera el umbral; si no, pasa a la 2ª vuelta (semanas_balotaje más de campaña) con el piso configurado.

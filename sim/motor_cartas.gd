@@ -295,7 +295,7 @@ func _ejecutar_carta(carta: Dictionary, escala: float, region_id: String) -> voi
 	if carta["requisitos"]["ley"] != null and carta.has("diferido"):
 		_programar_diferido(carta)  # la ley ya rige: su efecto a futuro empieza a contar ahora
 	if _m.estado.etapa == "gobierno":
-		_m.economia.carta_jugada(String(carta["categoria"]), escala)  # lo ejecutado empuja la economía según su categoría (§CL)
+		_m.economia.carta_jugada(String(carta["categoria"]), escala, carta)  # lo ejecutado empuja la economía según su categoría (§CL)
 	var fx := _m.fx
 	var mult_pos := float(_m.catalogo_leyes["dinamica"].get("mult_aprobacion_positiva_cartas", 1.0))
 	var opo := _m.oposicion if _m.estado.etapa == "oposicion" else null  # fuera de oposición su multiplicador vale 1: no se consulta por cada efecto
