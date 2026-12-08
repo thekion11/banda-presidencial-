@@ -105,7 +105,7 @@ func _correr() -> void:
 	_pulsar("Iniciar Campaña")
 	await _cuadros(3)
 	var tras: String = "" if _main._pantalla == null else String(_main._pantalla.get_script().get_global_name())
-	if tras == "PantallaDesarrolloPartido":  # §EO
+	if tras == "PantallaDesarrolloPartido":  # §EP
 		await _paso("desarrollo_partido", 1)
 		_pulsar("Ir a la etapa previa")
 		await _cuadros(4)

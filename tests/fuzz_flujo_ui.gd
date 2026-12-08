@@ -180,7 +180,7 @@ func _una(semilla: int, idx: int) -> void:
 	_inv(main, ctx, "fundación")
 	if rng.randf() < 0.3:
 		_pausar_y_comprobar(main, ctx + " [pausa tras fundar]")
-	if main._pantalla is PantallaDesarrolloPartido:  # §EO: desarrollo del partido antes del juego
+	if main._pantalla is PantallaDesarrolloPartido:  # §EP: desarrollo del partido antes del juego
 		var dp: Node = main._pantalla
 		if rng.randf() < 0.5:
 			var bs: Array = dp.find_children("Directiva_*", "Button", true, false)

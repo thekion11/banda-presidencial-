@@ -1,5 +1,5 @@
 extends SceneTree
-## §EO (dueño, 8-dic-2026): pantalla de desarrollo del partido ANTES de la pantalla de juego, internos ocultos hasta gobernar y
+## §EP (dueño, 8-dic-2026): pantalla de desarrollo del partido ANTES de la pantalla de juego, internos ocultos hasta gobernar y
 ## tutorial ordenado que nombra todo lo nuevo. Las acciones de la pantalla son las de §EB/§DZ: entran al guardado y el replay es idéntico.
 
 var _fallos := 0

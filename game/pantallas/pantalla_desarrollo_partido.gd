@@ -1,6 +1,6 @@
 class_name PantallaDesarrolloPartido
 extends Control
-## Desarrollo del partido a pantalla completa (dueño, 8-dic-2026, docs/DECISIONES.md §EO): tras fundar el partido y ANTES de la
+## Desarrollo del partido a pantalla completa (dueño, 8-dic-2026, docs/DECISIONES.md §EP): tras fundar el partido y ANTES de la
 ## pantalla de juego, el jugador ve la identidad de su partido, elige la directiva central, inscribe sus listas parlamentarias y
 ## asigna los cabezas de lista por región, y conoce a las figuras de su entorno. Solo presentación: reutiliza los sistemas que ya
 ## existían (motor.mod.partido de §EB y motor.mod.previa de §DZ) con sus mismas acciones y entradas del guardado; no agrega cifras.

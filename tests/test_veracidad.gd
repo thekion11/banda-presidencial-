@@ -107,7 +107,7 @@ func _correr() -> void:
 	_check(ayudas.size() == 1 and (ayudas[0] as Tutorial).clave == "ayuda_gobierno", "el primer día de gobierno aparece la ayuda breve (agenda y ahorro)")
 	if ayudas.size() == 1:
 		var tope := int(motor.catalogo_leyes["mano"]["tope_ahorro"])
-		(ayudas[0] as Tutorial)._paso = Tutorial.PASOS_GOBIERNO.map(func(x: Array) -> String: return String(x[0])).find("Ahorro")  # §EO: el orden cambió
+		(ayudas[0] as Tutorial)._paso = Tutorial.PASOS_GOBIERNO.map(func(x: Array) -> String: return String(x[0])).find("Ahorro")  # §EP: el orden cambió
 		(ayudas[0] as Tutorial)._mostrar()
 		_check((ayudas[0] as Tutorial)._texto.text.contains("hasta %d" % tope), "la ayuda dice el tope de ahorro de leyes.json (%d)" % tope)
 		(ayudas[0] as Tutorial)._cerrar()

@@ -32,7 +32,7 @@ func construir() -> void:
 		tabs = [["coalicion", "Coalición"]]
 		pestana = "coalicion"
 	elif motor.estado.etapa != "gobierno":  # la investigación y los nombramientos solo existen gobernando
-		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "nombramientos", "remocion", "internos"].has(t[0]))  # §EO: los internos solo gobernando
+		tabs = TABS.filter(func(t: Array) -> bool: return not ["ciencia", "nombramientos", "remocion", "internos"].has(t[0]))  # §EP: los internos solo gobernando
 		if ["ciencia", "nombramientos", "remocion", "internos"].has(pestana):
 			pestana = "gabinete"
 	if not motor.catalogo_leyes.has("tecnologias"):

@@ -9,7 +9,7 @@ static var ruta: String = "user://preferencias.json"
 
 const CLAVES := ["tutorial_visto", "ayuda_gobierno"]
 
-## Orden (dueño, 8-dic-2026, §EO: «el tutorial debe de actualizarse y explicarle al jugador lo que debe hacer»): lo que el jugador hace,
+## Orden (dueño, 8-dic-2026, §EP: «el tutorial debe de actualizarse y explicarle al jugador lo que debe hacer»): lo que el jugador hace,
 ## en el orden en que lo hace, desde la etapa previa hasta asumir. Cada paso resalta su botón (objetivos de PantallaDia).
 const PASOS := [
 	["1. Tu partido", "Ya elegiste directiva y listas. En Congreso › Tu partido ajustas candidaturas, pactos y cabezas de lista hasta el 18 de agosto."],

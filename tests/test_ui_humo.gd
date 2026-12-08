@@ -68,7 +68,7 @@ func _una(semilla: int, idx: int = 0) -> void:
 		r_fundar = (ir_b[0] as Button).get_global_rect()
 	pp._fundar()
 	await process_frame
-	_check(main._pantalla is PantallaDesarrolloPartido and main.motor.estado.etapa == "previa", "tras fundar el partido se abre la pantalla de desarrollo del partido, antes del juego (§EO)")
+	_check(main._pantalla is PantallaDesarrolloPartido and main.motor.estado.etapa == "previa", "tras fundar el partido se abre la pantalla de desarrollo del partido, antes del juego (§EP)")
 	if main._pantalla is PantallaDesarrolloPartido:
 		for _k in range(4):
 			await process_frame
