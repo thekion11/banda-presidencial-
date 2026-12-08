@@ -22,6 +22,10 @@ func _init() -> void:
 		var er := String(mr.mandato.epilogo()["id"])
 		if er != "reelegido" and er != "reeleccion_fallida":
 			print("FALLO: la reforma de reelección debe dar su epílogo (%s)" % er); fallos += 1
+	mr.estado.promesas_campana.clear()  # §ED «1 reducido»: sin promesas el legado no es cero ni completo
+	var fr := mr.mandato.fraccion_legado()
+	if not (fr > 0.0 and fr < 1.0 and is_equal_approx(fr, float(datos["leyes"]["legado"]["fraccion_sin_promesas"]))):
+		print("FALLO: sin promesas el legado debe ser reducido (%s)" % fr); fallos += 1
 	print("epílogos vistos: ", ids.keys())
 	if ids.size() < 3:
 		print("FALLO: muy poca variedad de finales"); fallos += 1

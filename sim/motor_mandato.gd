@@ -57,12 +57,18 @@ func calcular_puntaje() -> int:
 	## Puntaje del mandato: aprobación, legado, obras, fiscal y capital con los pesos de leyes.json.
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var p: Dictionary = _m.catalogo_leyes["puntaje"]
-	var total := _m.estado.promesas_campana.size()
-	var cumplidas := total - _m.estado.promesas_pendientes().size()
-	var legado := float(cumplidas) / float(total) if total > 0 else 0.0  # sin promesas no hay legado (U3: intrascendente)
-	return roundi(_m.estado.ind("aprobacion") * float(p["peso_aprobacion"]) + legado * float(p["peso_legado"])
+	return roundi(_m.estado.ind("aprobacion") * float(p["peso_aprobacion"]) + fraccion_legado() * float(p["peso_legado"])
 			+ float(_m.estado.obras_terminadas.size()) * float(p["peso_obras"])
 			+ _m.estado.ind("fiscal") * float(p["peso_fiscal"]) + _m.estado.ind("capital") * float(p["peso_capital"]))
+
+
+func fraccion_legado() -> float:
+	## Proporción de promesas cumplidas (0 a 1). Sin promesas, legado reducido: legado.fraccion_sin_promesas (§ED, «1 reducido»).
+	var e := m.estado
+	var total := e.promesas_campana.size()
+	if total == 0:
+		return float(m.catalogo_leyes["legado"].get("fraccion_sin_promesas", 0.0))
+	return float(total - e.promesas_pendientes().size()) / float(total)
 
 
 func finalizar(motivo: String) -> void:
@@ -118,7 +124,7 @@ func epilogo() -> Dictionary:
 	## Final variado (solo texto, no toca el estado): primer epílogo de data/leyes.json «finales» cuyas condiciones se cumplen.
 	var e := m.estado
 	var total := e.promesas_campana.size()
-	var legado := float(total - e.promesas_pendientes().size()) / float(total) if total > 0 else 0.0
+	var legado := fraccion_legado()
 	for f in m.catalogo_leyes["finales"]["lista"]:
 		if String(f["motivo"]) != e.etapa:
 			continue
