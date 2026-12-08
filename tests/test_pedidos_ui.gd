@@ -1,6 +1,6 @@
 extends SceneTree
 ## Cierra cuatro huecos de docs/TRAZABILIDAD_PEDIDOS.md por la interfaz: (2) el selector de SECTRA trae las 16 regiones de
-## norte a sur; (8) la cabecera de movimientos lleva el rayo, sin «x/5», y mide lo táctil; (12) «Fondos» asigna un extra por
+## norte a sur; (8) la cabecera de movimientos lleva el rayo, sin «x/5», y mide lo táctil; (12) «Hacienda» asigna un extra por
 ## el botón de la pantalla; (13) el recuento de la elección anima con el movimiento encendido y no con él apagado.
 
 var _fallos := 0

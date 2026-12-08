@@ -114,3 +114,40 @@ Intervalos de confianza de Wilson al 95 % entre paréntesis (puntos porcentuales
 - Con la cohesión con desgaste (`regen_cohesion_semanal` −1,85), el codicioso que ignora la cohesión cae en crisis el 11 % (fácil), el 15 % (normal) y el 19 % (difícil) de las veces; «completo» (asesores, coalición, delegación, internos) casi nunca (0-1 %). Está por debajo del techo de 20 % de `test_balance`, pero los intervalos de normal y difícil llegan a ≈ 21 % y ≈ 28 %: `test_balance` solo exige el techo con el nivel por defecto; si se endurece, mirar estas celdas. El pasivo en fácil gana el 16,5 % y siempre cae en crisis.
 - Fácil es trivial para cualquiera que juegue (el azar gana el 100 %); difícil exige jugar bien (humano 18 %, codicioso 43 %).
 - El jugador casual simulado («humano») gana el 76 % en normal y completa el mandato el 70 %: no es un juego difícil para quien lo juega con atención.
+
+## V3-28: Monte Carlo de los sistemas v3 por dificultad y afiliación (7-dic-2026, main `7975081`)
+40 partidas por celda, semillas 30000-30039, una vez por política (humano, codicioso, completo) × dificultad × afiliación (PR-01). Reproducir: `godot --headless --path . -s tests/informe_v3.gd -- 40 <politica>` (≈ 2 min por política). La afiliación entra con el parámetro nuevo `afiliacion` de `Bots.partida_completa` (el partido «existente» se toma de `data/coalicion.json` según la semilla). Aprobación y fiscal: valor final medio de las partidas que llegaron al gobierno. Entran en juego todos los sistemas pasivos de hoy: personaje y habilidad por omisión, empresas del Estado, subsidios, Ley de Presupuestos, consecuencias de los actores, eventos nuevos, relleno de gabinete y Congreso electo con D'Hondt.
+
+**Antes** (datos de `origin/main`):
+
+| Política | Dificultad | Gana (propio / indep. / existente) | Aprob. final (p / i / e) | Fiscal final medio | Crisis |
+|---|---|---|---|---|---|
+| humano | fácil | 100 / 100 / 100 % | 27,4 / 28,0 / 33,7 | 2-4 | 0 |
+| humano | normal | 80 / 87,5 / 82,5 % | 25,8 / 27,4 / 32,3 | ≈ 2 | 0 |
+| humano | difícil | 40 / 45 / 40 % | 26,8 / 26,2 / 31,6 | 1-3 | 0 |
+| codicioso | fácil | 100 / 100 / 100 % | 34,2 / 34,5 / 37,5 | ≈ 1,5 | 0 |
+| codicioso | normal | 97,5 / 97,5 / 97,5 % | 30,0 / 32,2 / 37,3 | ≈ 1,5 | 0 |
+| codicioso | difícil | 50 / 65 / 60 % | 30,0 / 29,9 / 37,4 | ≈ 1 | 0 |
+| completo | fácil | 100 / 100 / 100 % | 58,2 / 58,5 / 58,9 | ≈ 1 | 0 |
+| completo | normal | 97,5 / 97,5 / 97,5 % | 60,6 / 60,3 / 60,5 | 0,3-1,8 | 0 |
+| completo | difícil | 50 / 65 / 60 % | 59,5 / 58,8 / 58,8 | ≈ 1 | 0 |
+
+**Después** (independiente `aprobacion` 1,5 → 1,0; lo demás igual):
+
+| Política | Dificultad | Gana (p / i / e) | Aprob. final (p / i / e) |
+|---|---|---|---|
+| humano | normal | 80 / 82,5 / 82,5 % | 25,8 / 27,3 / 32,3 |
+| humano | difícil | 40 / 40 / 40 % | 26,8 / 27,5 / 31,6 |
+| codicioso | normal | 97,5 / 97,5 / 97,5 % | 30,0 / 31,6 / 37,3 |
+| codicioso | difícil | 50 / 60 / 60 % | 30,0 / 31,1 / 37,4 |
+
+(Solo cambian las celdas del independiente; fácil igual. El independiente queda a 0-10 pp del propio en la elección).
+
+**Hallazgos**
+- **Escalera de dificultad**: se mantiene y es solo de campaña (como en D16): fácil 100 %, normal 80-97 %, difícil 40-65 %. La aprobación en el gobierno no depende de la dificultad.
+- **Crisis 0 %** en las 1.080 partidas (antes de v3: 6-19 % en humano/codicioso). Los sistemas v3 pasivos (luna de miel, consecuencias de actores aliados, relleno de gabinete) sostienen la cohesión; ya no hay riesgo real de caída para un bot que juega. No se tocó: sería subir el desgaste, un cambio grande que pide prueba con personas (U1).
+- **Fiscal pegado al piso**: en TODAS las celdas el fiscal termina en 0-4 y el mínimo es 0. El desglose por motivo (`fx._motivos`, humano normal, 20 partidas) da por mandato: recuperación semanal +33, empresas del Estado +1,1, recaudación −1, y ≈ −45 en cartas. El fiscal es un recurso que los bots gastan hasta el borde; el freno real es `fiscal_insuficiente` de `motor_legal`. Se probó `regen_fiscal_semanal` 0,2 → 0,25: el fiscal final siguió en 1-4 y solo subió la aprobación 1-3 puntos (más cartas pagadas); se revirtió porque no corrige el extremo y cambia todas las huellas.
+- **Afiliación**: «existente» gobierna con 5-7 puntos más de aprobación que «propio» en humano y codicioso (no en completo). Se probó bajar `escanos_mult` 2,0 → 1,5 y `cohesion` 5 → 2: la brecha no se movió (viene de la ideología del partido base, no de esas cifras); se revirtieron. «Independiente» ganaba en difícil 5-15 pp más que «propio» con su +1,5 de aprobación inicial y no daba nada en el gobierno; se bajó a +1,0 (queda 0-10 pp).
+- **Sistemas que dominan**: cartas (≈ 340 mil jugadas en completo) y «acelerar proyecto» (≈ 115 mil); delegación anulada ≈ 40 mil (ya sabido, §BO).
+- **Sistemas que los bots nunca usan**: investigación (tecnologías), cambio de estilo del personaje, puntos de habilidad, propiedad de empresas, ajuste/derogación de subsidios, acuerdos y TLC, presupuesto ministerial en humano/codicioso. Corren de forma pasiva pero ningún bot los elige: su balance activo solo se puede medir con jugadores (U1) o enseñándoselos a `tests/bots.gd` (pendiente).
+- **Valores extremos**: aprobación máxima 78,6 (completo); ninguna partida supera 80 ni cae en crisis. Fiscal mínimo 0 en todas las celdas (ver arriba).

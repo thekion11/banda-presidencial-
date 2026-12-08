@@ -192,4 +192,4 @@ Hacer **en este orden** (confirmado por el dueño: «si dale»), un PR por paso,
 - [x] V3-25 (B) Pestaña «Ciencia» en `panel_gestion`; 2º cupo con el nodo de C.
 - [x] V3-26 (G) Reparto por temas y ministerios con 3 modos: recomendaciones, relleno automático o manual.
 - [x] V3-27 (G) Debate presupuestario vivo: ministros piden, oposición negocia, comisión mixta, prensa.
-- [ ] V3-28 Balance con bots de todos los sistemas v3 y actualizar `docs/ESTADO_SISTEMAS.md`.
+- [x] V3-28 Balance con bots de todos los sistemas v3 y actualizar `docs/ESTADO_SISTEMAS.md`. HECHO (7-dic-2026, §DQ en `docs/DECISIONES.md`).

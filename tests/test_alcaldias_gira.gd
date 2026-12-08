@@ -48,6 +48,11 @@ func _init() -> void:
 	m2.estado.intermedias["regiones"][0]["alcaldias_oficialismo"] = 1
 	_check(AlcaldiasTexto.linea(m2, "maule").ends_with("1 de %d afín" % total), "singular con 1 alcaldía")
 	_check(AlcaldiasTexto.linea(m2, "region_inexistente") == "", "una región desconocida no muestra nada")
+	_check(AlcaldiasTexto.gobernador(m2, "maule") == "", "sin dato de gobernador no se muestra nada (#137)")
+	m2.estado.intermedias["regiones"][0]["gobernador"] = "oposicion"
+	_check(AlcaldiasTexto.gobernador(m2, "maule") == "Gobernación regional: la gana la oposición", "gobernador en la ficha (#137)")
+	m2.estado.intermedias["regiones"][0]["gobernador"] = "segunda_vuelta"
+	_check(AlcaldiasTexto.gobernador(m2, "maule").ends_with("segunda vuelta"), "gobernador en segunda vuelta (#137)")
 	for r in d["regiones"]:  # lista de bots #8: alcaldes ilustrativos en todas las regiones, rotulados
 		var al := AlcaldiasTexto.alcaldes(String(r["id"]))
 		_check(al.begins_with("Alcaldes (ilustrativo): ") and al.count(" · ") == 1, "alcaldes de %s: «%s»" % [r["id"], al])
