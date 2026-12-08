@@ -13,6 +13,9 @@ def validar(e: dict, por_id: dict, ctx: str) -> None:
             raise ValueError(f"{ctx}: el plazo apunta a un evento inexistente o que no es de tipo cadena")
         if not pz["resuelven"] or any(not 0 <= i < len(e["opciones"]) for i in pz["resuelven"]):
             raise ValueError(f"{ctx}: plazo.resuelven debe listar opciones existentes")
+    for i, o in enumerate(e.get("opciones", [])):  # §DT-3: la respuesta ingeniosa resuelve una crisis con cuenta regresiva
+        if o.get("ingenio") and ("plazo" not in e or i not in e["plazo"]["resuelven"]):
+            raise ValueError(f"{ctx} opción {i}: «ingenio» solo en una opción que resuelve una crisis con plazo")
     if "ventana" in e:  # ventana de oportunidad (PR-07)
         v = e["ventana"]
         if not 1 <= v["semanas"] <= 12 or not 1.0 < v["factor"] <= 2.0 or not v["categoria"]:

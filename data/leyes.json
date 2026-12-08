@@ -2840,6 +2840,12 @@
       "transportes": {"crecimiento": 0.02, "desempleo": -0.02, "inflacion": 0.01}
     }
   },
+  "crisis_rapidas": {
+    "nota": "§DT-3 (8-dic-2026, dueño: «sip y nuevos pudiendo solucionarlos con ingenio y rapidez»). Crisis con cuenta regresiva (eventos con `plazo`): si respondes con una opción que la resuelve dentro de semanas_rapidas desde que ocurre (0 = la misma semana), se suman los efectos de bono_rapidez; si además es la respuesta ingeniosa (opción con `ingenio`), se suma bono_ingenio. Cifras ilustrativas de balance.",
+    "semanas_rapidas": 0,
+    "bono_rapidez": [{"ind": "aprobacion", "delta": 0.5}, {"ind": "capital", "delta": 1.0}],
+    "bono_ingenio": [{"ind": "aprobacion", "delta": 0.5}]
+  },
   "recompensa_video": {
     "nota": "D30 (1-dic-2026, decisión del usuario: «lo de monetizar seria con anuncios pero que sea voluntario. ejemplo que suba la aprobacion 0.3% por cada video»; «dale hazlo»). Recompensa voluntaria por ver un video: delta_aprobacion puntos de aprobación nacional por video, con tope max_por_semana por semana de juego y max_por_periodo por periodo según la etapa (sin clave = no se ofrece en esa etapa). activo=false la deja apagada: la interfaz no la ofrece y el motor la rechaza; se enciende cuando exista un proveedor real de anuncios (docs/DECISIONES.md §CK). Cifras ilustrativas de balance.",
     "activo": false,
