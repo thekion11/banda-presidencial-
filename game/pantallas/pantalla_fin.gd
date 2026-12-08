@@ -105,7 +105,7 @@ func _ready() -> void:
 		"crisis":
 			detalle = "Tu aprobación cayó a %s y el gobierno no resistió la crisis política en la semana %d." % [Tema.pct(est.ind("aprobacion")), est.turno_actual]
 		_:
-			detalle = "Completaste los 4 años con %s %% de aprobación." % Tema.dec(float(r.get("aprobacion", 0.0)))
+			detalle = "Completaste %s con %s %% de aprobación." % ["tu año de gobierno (partida corta)" if motor.mandato.es_corta() else "los 4 años", Tema.dec(float(r.get("aprobacion", 0.0)))]
 			detalle += " " + nota_mandato(est.cartas_ejecutadas.has("reforma_reeleccion"))
 	col.add_child(Tema.etiqueta(detalle, 13, Tema.TEXTO_SUAVE))
 	if motor.mandato.sucesion() != "":
