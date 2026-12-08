@@ -85,14 +85,14 @@ func _ready() -> void:
 # ------------------------------------------------------------------ estado -> UI
 func _refrescar() -> void:
 	var est := motor.estado
-	var sem_camp := int(datos["leyes"]["hemiciclo"]["semanas_campana"])
+	var sem_camp := int(datos["leyes"]["hemiciclo"]["semanas_campana"]); var pv := motor.mod.previa  # la semana del partido (§EQ) va antes de las electorales
 	if est.etapa in ["campana", "previa"]:
-		_r["dia"].text = ("Campaña · Sem. %d/%d" if est.etapa == "campana" else "Etapa previa · Sem. %d/%d") % [mini(est.turno_actual, sem_camp), sem_camp]
+		_r["dia"].text = ("Semana del partido" if pv.es_semana_partido() else "Etapa previa · Sem. %d/%d" % [est.turno_actual, pv.semanas()]) if est.etapa == "previa" else "Campaña · Sem. %d/%d" % [mini(est.turno_actual, sem_camp), sem_camp]
 	elif est.etapa == "oposicion":
 		_r["dia"].text = "Oposición · Sem. %d/%d" % [est.turno_actual, motor.oposicion.semanas()]
 	else:
 		_r["dia"].text = "Semana %d" % est.turno_actual  # 1 turno = 1 semana (dueño, 7-dic-2026: «debería decir semanas no días»)
-	_r["fecha"].text = Barras.fecha_texto(datos["leyes"], est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera)
+	_r["fecha"].text = Barras.fecha_texto(datos["leyes"], est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))
 	var cri := Barras.crisis(est, datos["leyes"]["dinamica"])  # la cuenta regresiva reemplaza la fecha, en coral
 	if not cri.is_empty():
 		_r["fecha"].text = String(cri["corto"])
@@ -117,7 +117,7 @@ func _refrescar() -> void:
 	var props: Dictionary = {}
 	for pid in est.propuestas_abiertas:
 		props[String(motor.catalogo_propuestas[pid].get("region", ""))] = true
-	_mapa.actualizar(est.aprobacion_regional, obras, props); _mapa.poner_fiesta(Feriados.fiesta_semana(Barras.fecha_iso(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera)))  # feriados en el mapa vivo (#112)
+	_mapa.actualizar(est.aprobacion_regional, obras, props); _mapa.poner_fiesta(Feriados.fiesta_semana(Barras.fecha_iso(motor.catalogo_leyes, est.etapa, est.turno_actual, est.dia_actual, est.ciclo, est.dias_carrera, bool(est.partido.get("semana_partido", false)))))  # feriados en el mapa vivo (#112)
 	Barras.actualizar_evento(_r, motor)
 	_r["ev_cab"].text = "" if String(_r["ev_hora"].text).contains("SIN EVENTOS") else "· " + String(_r["ev_titulo"].text)  # tocarlo muestra el evento completo
 	_actualizar_region()
@@ -317,7 +317,7 @@ func _resolver_eleccion() -> void:
 					transicion.emit()
 				else:
 					_siguiente_evento()
-			if res["electo"]: CambioMando.mostrar(_capa, Barras.fecha_texto(datos["leyes"], e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera).substr(4), String(e.partido.get("nombre", "")), seguir, String(e.partido.get("duracion", "")) == "corta")
+			if res["electo"]: CambioMando.mostrar(_capa, Barras.fecha_texto(datos["leyes"], e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera, bool(e.partido.get("semana_partido", false))).substr(4), String(e.partido.get("nombre", "")), seguir, String(e.partido.get("duracion", "")) == "corta")
 			else: _siguiente_evento()
 		else:
 			terminado.emit()), geo))

@@ -4,7 +4,10 @@ extends RefCounted
 ## estilo de la directiva central (una vez), pone un cabeza de lista por región (figura local, rostro nacional o dirigente) y ve crecer
 ## la militancia; tras la elección parlamentaria cobra un aporte estatal por voto (en capital). Real: directiva y afiliados (Ley 18.603),
 ## aporte por voto (Ley 19.884); cifras ilustrativas en data/leyes.json › partido_estructura.
-## Estado: estado.extra["partido_org"] = {ciclo, directiva, figuras: {region: tipo}, militantes, fondos}. Solo existe con etapa previa.
+## Cargos de la directiva (§EQ): en la semana del partido se asignan presidencia, secretaría general, tesorería y vocerías a figuras
+## ficticias del partido (› cargos); cada cargo da un efecto pequeño una vez (o, la secretaría, preparación extra por carta).
+## Estado: estado.extra["partido_org"] = {ciclo, directiva, figuras: {region: tipo}, militantes, fondos, cargos?: {puesto: [figura]}}.
+## Solo existe con etapa previa; «cargos» se crea al asignar el primero (las partidas sin cargos no cambian de huella).
 
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
@@ -64,6 +67,8 @@ func verificar(accion: String, region: String, valor: String) -> Dictionary:
 	## {ok} o {ok: false, razon}: directiva una vez; figura solo en regiones con lista inscrita y con tope de rostros nacionales.
 	if not activa() or m.estado.etapa != "previa" or not m.mod.previa.inscripcion_abierta():
 		return {"ok": false, "razon": "fuera_de_previa"}
+	if accion == "cargo":
+		return verificar_cargo(region, valor)
 	if accion == "directiva":
 		if directiva() != "":
 			return {"ok": false, "razon": "directiva_elegida"}
@@ -90,7 +95,9 @@ func actuar(accion: String, region: String, valor: String) -> Dictionary:
 	m.estado.registrar_entrada("partido_org", {"accion": accion, "region": region, "valor": valor})
 	var st := _st()
 	var motivo := "Estructura del partido"
-	if accion == "directiva":
+	if accion == "cargo":
+		_asignar_cargo(st, region, valor)
+	elif accion == "directiva":
 		st["directiva"] = valor
 		m.fx.sumar_ind("cohesion", float(cfg()["directivas"][valor].get("cohesion", 0.0)), motivo)
 	else:
@@ -103,8 +110,71 @@ func actuar(accion: String, region: String, valor: String) -> Dictionary:
 
 
 func calidad_extra() -> float:
-	## Preparación extra por carta jugada en la etapa previa (directiva técnica).
-	return float(cfg()["directivas"].get(directiva(), {}).get("calidad_extra", 0.0)) if activa() else 0.0
+	## Preparación extra por carta jugada en la etapa previa (directiva técnica y secretaría general, §EQ).
+	if not activa():
+		return 0.0
+	var extra := 0.0
+	for id in cargo("secretaria"):
+		extra += float(_puestos()["secretaria"].get("calidad_extra", 0.0)) * _oficio("secretaria", String(id))
+	return float(cfg()["directivas"].get(directiva(), {}).get("calidad_extra", 0.0)) + extra
+
+
+# ---------------------------------------------------------------- Cargos de la directiva (§EQ)
+func _cfg_cargos() -> Dictionary:
+	return cfg().get("cargos", {})
+
+
+func _puestos() -> Dictionary:
+	return _cfg_cargos().get("puestos", {})
+
+
+func figuras_partido() -> Dictionary:
+	## Figuras ficticias del partido que pueden ocupar cargos: {id: {nombre, papel, oficio}}.
+	return _cfg_cargos().get("figuras_partido", {})
+
+
+func cargo(puesto: String) -> Array:
+	## Ids de las figuras que ocupan el puesto (vacío si nadie).
+	return _st().get("cargos", {}).get(puesto, [])
+
+
+func cargo_de(figura_id: String) -> String:
+	## Puesto que ocupa la figura o vacío.
+	for p in _st().get("cargos", {}):
+		if (_st()["cargos"][p] as Array).has(figura_id):
+			return String(p)
+	return ""
+
+
+func _oficio(puesto: String, figura_id: String) -> float:
+	## Multiplicador del efecto: mayor si el oficio de la figura coincide con el cargo.
+	return float(_cfg_cargos().get("multiplicador_oficio", 1.0)) if String(figuras_partido().get(figura_id, {}).get("oficio", "")) == puesto else 1.0
+
+
+func verificar_cargo(puesto: String, figura_id: String) -> Dictionary:
+	## {ok} o {ok: false, razon}: solo en la semana del partido, puesto con cupo libre y figura sin otro cargo.
+	if not activa() or not m.mod.previa.es_semana_partido():
+		return {"ok": false, "razon": "fuera_semana_partido"}
+	if not _puestos().has(puesto) or not figuras_partido().has(figura_id):
+		return {"ok": false, "razon": "opcion_invalida"}
+	if cargo_de(figura_id) != "":
+		return {"ok": false, "razon": "figura_con_cargo"}
+	if cargo(puesto).size() >= int(_puestos()[puesto].get("cupos", 1)):
+		return {"ok": false, "razon": "cargo_ocupado"}
+	return {"ok": true}
+
+
+func _asignar_cargo(st: Dictionary, puesto: String, figura_id: String) -> void:
+	if not st.has("cargos"):
+		st["cargos"] = {}
+	if not st["cargos"].has(puesto):
+		st["cargos"][puesto] = []
+	(st["cargos"][puesto] as Array).append(figura_id)
+	var c: Dictionary = _puestos()[puesto]
+	var k := _oficio(puesto, figura_id)
+	for ind in ["cohesion", "capital", "aprobacion"]:
+		if c.has(ind):
+			m.fx.sumar_ind(ind, float(c[ind]) * k, "Cargos del partido")
 
 
 func bono(region: String) -> float:
@@ -144,4 +214,4 @@ func cobrar_fondos(resultado: Dictionary) -> float:
 
 func vista() -> Dictionary:
 	## Resumen para la interfaz.
-	return {"directiva": directiva(), "militantes": militantes(), "rostros": _rostros(), "fondos": float(_st().get("fondos", -1.0)), "votos": float(_st().get("votos", 0.0))}
+	return {"directiva": directiva(), "cargos": _st().get("cargos", {}).duplicate(true), "militantes": militantes(), "rostros": _rostros(), "fondos": float(_st().get("fondos", -1.0)), "votos": float(_st().get("votos", 0.0))}

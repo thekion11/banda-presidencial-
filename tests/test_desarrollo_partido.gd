@@ -35,7 +35,7 @@ func _init() -> void:
 		_fin(main)
 		return
 	_check(main.motor.estado.etapa == "previa" and main.motor.estado.turno_actual == 1, "la pantalla va antes de la primera semana")
-	for n in ["Identidad", "PanelPartido", "PanelInscripcion", "Continuar"]:
+	for n in ["Identidad", "PanelCargos", "PanelPartido", "PanelInscripcion", "Continuar"]:
 		_check(p.find_child(n, true, false) != null, "la pantalla debe mostrar «%s»" % n)
 	var txt := " ".join(p.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text))
 	_check(txt.contains("Partido de Prueba") and txt.contains("PDP"), "la identidad muestra nombre y sigla")
@@ -54,6 +54,14 @@ func _init() -> void:
 		await process_frame
 	_check(main.motor.mod.partido.figura("maule") == "local", "asignar un cabeza de lista")
 	_check(main.motor.estado.exportar_json().contains("partido_org"), "las decisiones quedan como entradas del guardado")
+	# 2b) §EQ: la pantalla ocurre en la semana del partido y asigna los cargos de la directiva
+	_check(main.motor.mod.previa.es_semana_partido(), "la pantalla ocurre en la semana del partido")
+	var bp := _boton(p, "Cargo_presidencia_valdes")
+	_check(bp != null, "hay un botón para poner una figura en la presidencia")
+	if bp != null:
+		bp.pressed.emit()
+		await process_frame
+	_check(main.motor.mod.partido.cargo("presidencia") == ["valdes"], "asignar la presidencia desde la pantalla")
 	# 3) continuar lleva al juego
 	_boton(p, "Continuar").pressed.emit()
 	await process_frame
@@ -82,7 +90,7 @@ func _init() -> void:
 	_check(main._pantalla is PantallaDia, "la partida rápida va directo al juego")
 	# 7) tutorial: en orden y con todo lo nuevo
 	var titulos := " | ".join(Tutorial.PASOS.map(func(x: Array) -> String: return String(x[0]) + " " + String(x[1])))
-	for clave in ["partido", "promesa", "Movimientos", "Campaña", "planes nacionales", "cuenta regresiva", "Cerrar la semana", "delegación", "Internos"]:
+	for clave in ["partido", "semana del partido", "presidencia", "secretaría", "tesorería", "vocerías", "promesa", "Movimientos", "Campaña", "planes nacionales", "cuenta regresiva", "Cerrar la semana", "delegación", "Internos"]:
 		_check(titulos.to_lower().contains(clave.to_lower()), "el tutorial debe explicar «%s»" % clave)
 	_check(titulos.find("partido") < titulos.find("promesa") and titulos.find("promesa") < titulos.find("Cerrar la semana") and titulos.find("Cerrar la semana") < titulos.find("Al ganar"), "el tutorial va en el orden del juego")
 	for i in range(Tutorial.PASOS.size()):
