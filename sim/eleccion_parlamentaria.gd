@@ -58,6 +58,7 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 	var sen := 0
 	var pdip := 0
 	var psen := 0
+	var hay_pacto := false
 	for f in filas:
 		var id := String(f["id"])
 		if not dip_cfg.has(id):
@@ -85,6 +86,7 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		if not listas.is_empty():
 			por_region[id]["candidatos"] = maxi(0, cupos)
 		if not aportes.is_empty():
+			hay_pacto = true
 			por_region[id]["pacto_diputados"] = dd[1]
 			por_region[id]["pacto_senadores"] = ss[1]
 		dip += dd[0]
@@ -93,7 +95,11 @@ static func calcular(filas: Array, cfg: Dictionary, ciclo: int, escanos_afiliaci
 		psen += ss[1]
 	if prev_reg.is_empty():
 		sen += heredado  # primera elección: la mitad que no se vota se reparte según la afiliación (escaños de 2021)
-	return {"diputados": dip, "senadores": sen, "pacto_diputados": pdip, "pacto_senadores": psen, "por_region": por_region, "grupo": grupo, "heredado": heredado if prev_reg.is_empty() else 0}
+	var res := {"diputados": dip, "senadores": sen, "por_region": por_region, "grupo": grupo, "heredado": heredado if prev_reg.is_empty() else 0}
+	if hay_pacto:  # solo con pacto (§EA): sin él, el resultado es el mismo de antes y las huellas de oro no cambian
+		res["pacto_diputados"] = pdip
+		res["pacto_senadores"] = psen
+	return res
 
 
 static func _dentro_pacto(escanos_lista: int, propia: float, aportes: Array, cupos: int) -> Array:
