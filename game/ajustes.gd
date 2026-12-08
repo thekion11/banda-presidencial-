@@ -22,6 +22,7 @@ static var avisos_largos: bool = false  # los avisos breves (Toast) duran el dob
 static var rapidas: bool = false  # animaciones rápidas: el telón y el noticiero entre semanas corren al doble de velocidad (dueño, 8-dic-2026: «solo las de animaciones rapidas»)
 static var reducir: bool = false  # reducir movimiento: sin temblores, golpes de cámara, destellos ni partículas
 static var mostrar_todo: bool = false  # tutorial progresivo apagado: todas las pestañas desde la semana 1 (§DV)
+static var metricas: bool = false  # métricas anónimas de prueba (§DY): APAGADAS salvo que el jugador las active
 static var escala_prueba: float = 0.0  # solo pruebas: fuerza la escala de la letra (1,3 o 1,5, como la letra grande de Android)
 
 
@@ -56,6 +57,7 @@ static func cargar() -> void:
 		avisos_largos = bool(d.get("avisos_largos", false))
 		rapidas = bool(d.get("rapidas", false))
 		mostrar_todo = bool(d.get("mostrar_todo", false))
+		metricas = bool(d.get("metricas", false))
 	aplicar_ahorro()
 	if dislexia:
 		Tema.reiniciar_fuentes()  # el tema raíz usa la letra para dislexia desde el primer cuadro
@@ -72,7 +74,7 @@ static func aplicar_ahorro() -> void:
 static func guardar() -> void:
 	var f := FileAccess.open(RUTA, FileAccess.WRITE)
 	if f != null:
-		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo,
+		f.store_string(JSON.stringify({"sonido": sonido, "vibracion": vibracion, "animaciones": animaciones, "texto_grande": texto_grande, "daltonico": daltonico, "musica": musica, "reducir": reducir, "avisos_largos": avisos_largos, "rapidas": rapidas, "mostrar_todo": mostrar_todo, "metricas": metricas,
 			"tamano_letra": tamano_letra, "dislexia": dislexia, "ahorro": ahorro, "ranura": ranura}))
 
 
@@ -87,6 +89,7 @@ static func leer(clave: String) -> bool:
 		"avisos_largos": return avisos_largos
 		"rapidas": return rapidas
 		"mostrar_todo": return mostrar_todo
+		"metricas": return metricas
 		"dislexia": return dislexia
 		"ahorro": return ahorro
 		_: return animaciones
@@ -105,6 +108,7 @@ static func poner(clave: String, valor: bool) -> void:
 		"avisos_largos": avisos_largos = valor
 		"rapidas": rapidas = valor
 		"mostrar_todo": mostrar_todo = valor
+		"metricas": metricas = valor
 		"dislexia":
 			dislexia = valor
 			Tema.reiniciar_fuentes()

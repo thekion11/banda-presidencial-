@@ -28,7 +28,7 @@ Pedido del dueño (8-dic-2026): «si lanza el tutorial y planea como hacer lo de
 | 35–42 | Encuesta corta (sección 5). | Jugador |
 | 42–45 | «¿Qué cambiarías primero?» y «¿lo volverías a abrir mañana?». Gracias. | Ambos |
 
-Variante sin moderador (en casa): el probador sigue `docs/GUIA_PROBADOR.md`, juega 20 minutos y responde la encuesta; al final copia el «Informe de prueba» del menú.
+Variante sin moderador (en casa): el probador sigue `docs/GUIA_PROBADOR.md`, juega 20 minutos y responde la encuesta; antes de jugar activa Opciones › «Métricas de prueba» y al final copia el «Informe de prueba» del menú y «Copiar métricas».
 
 ## 4. Qué observar (anotar con la hora)
 - **Primer minuto:** ¿entiende qué es el juego y qué tiene que hacer?
@@ -55,14 +55,16 @@ Variante sin moderador (en casa): el probador sigue `docs/GUIA_PROBADOR.md`, jue
 - Abierta C: ¿Pagarías por la versión completa o prefieres ver un video voluntario? ¿Cuánto pagarías?
 
 ## 6. Métricas a registrar
-**Ya existe** el registro local `game/componentes/registro_prueba.gd` («Informe de prueba» en el menú, que el jugador copia y pega). Por sesión, anotar a mano en una planilla:
+**Ya existe** el registro local `game/componentes/registro_prueba.gd` («Informe de prueba» en el menú, que el jugador copia y pega); desde el 8-dic-2026 solo anota con Opciones › «Métricas de prueba» activado. Por sesión, anotar a mano en una planilla:
 - Minutos hasta la primera carta jugada; semanas jugadas en 20 minutos.
 - ¿Ganó la elección? Aprobación al votar.
 - Veces que pidió ayuda; tareas de la sección 3 resueltas (sí/no y toques).
 - Pestañas abiertas al menos una vez (Congreso, Gabinete, Mapa › Mundo, Redes…).
 - Promedio de la encuesta por pregunta.
 
-**Propuesta (no implementada, la decide el dueño):** ampliar el registro local anónimo y **opcional** con: duración de cada sesión, segundos por semana (mediana), semana de abandono, pestañas abiertas por primera vez (y si fue antes o después del aviso «Nuevo»), y saltos del tutorial. Reglas: se pregunta una vez («Guardar métricas de esta prueba en tu teléfono: Sí / No»), apagable en Opciones, **nada se envía por red**, sin identificadores (ni ID de publicidad ni de instalación), solo claves de una lista cerrada con una prueba que lo verifique; el jugador lo comparte a mano con «Copiar informe». Detalle en `docs/PRUEBA_CERRADA.md` §6.
+**Métricas de prueba (implementado, §DY; dueño, 8-dic-2026: «3 si»):** Opciones › «Métricas de prueba». **Apagadas por defecto**; el probador las activa al empezar la sesión (pedírselo en el paso 1 del guion). Se guardan en `user://metricas_prueba.json` (`game/componentes/metricas.gd`), sin red, sin nombre ni semilla. Por sesión: `fecha` (solo el día), `duracion_s`, `pantallas` (cuántas veces abrió cada una), `ultima_pantalla` (dónde dejó el juego), `etapa` y `semana_max` (hasta dónde llegó), `cartas_jugadas` y `fin` (motivo de la derrota o del fin de mandato, si llegó). Se guardan las últimas 60 sesiones. Para recibirlas: el probador toca Opciones › «Copiar métricas» y pega el texto en un mensaje o correo; «Borrar métricas» lo elimina. Al cerrar la tanda, pedir que las borren.
+
+**Propuesta anterior (lo que falta de ella queda para después):** ampliar el registro local anónimo y **opcional** con: duración de cada sesión, segundos por semana (mediana), semana de abandono, pestañas abiertas por primera vez (y si fue antes o después del aviso «Nuevo»), y saltos del tutorial. Reglas: se pregunta una vez («Guardar métricas de esta prueba en tu teléfono: Sí / No»), apagable en Opciones, **nada se envía por red**, sin identificadores (ni ID de publicidad ni de instalación), solo claves de una lista cerrada con una prueba que lo verifique; el jugador lo comparte a mano con «Copiar informe». Detalle en `docs/PRUEBA_CERRADA.md` §6.
 
 ## 7. De hallazgos a tareas
 1. Después de cada sesión, cada observación va a una fila: *qué pasó · pantalla · cuántas personas · gravedad*.
