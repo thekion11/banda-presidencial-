@@ -20,7 +20,8 @@ func _correr() -> void:
 	ArtePropio.olvidar()
 	_check(ArtePropio.carta({"id": "viv_acelerar"}) == "", "sin imagen propia, la carta usa su arte por categoría")
 	_check(ArtePropio.evento({"id": "x", "familia": "politica"}) == "", "sin imagen propia, el evento queda igual")
-	_check(ArtePropio.pantalla("menu", "res://game/arte/marca/portada.jpg") == "res://game/arte/marca/portada.jpg", "pantalla sin imagen: usa la de siempre")
+	_check(ArtePropio.pantalla("derrota", "res://game/arte/marca/portada.jpg") == "res://game/arte/marca/portada.jpg", "pantalla sin imagen: usa la de siempre")
+	_check(ArtePropio.pantalla("menu") == "res://game/arte/pantallas/menu.jpg", "la portada propia del menú está integrada (§ED)")
 	_check(TableroGabinete.Retrato.new("min_prueba", "tecnico", "La Prueba").propio == null, "retrato sin imagen: dibujado por código")
 	# Muestras
 	ArtePropio.base = "res://tests/arte_prueba/"
