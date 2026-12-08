@@ -77,29 +77,31 @@ static func crear(cual: String, motor: MotorTurno, avisar: Callable, cambio: Cal
 	var cuerpo := Control.new()
 	cuerpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(cuerpo)
-	var armar := {}
-	armar["f"] = func() -> void:
-		for h in cuerpo.get_children():
-			h.queue_free()
-		var tras := func() -> void:  # tras una acción: guardar, refrescar el día y rehacer la hoja con el estado nuevo
-			cambio.call()
-			if is_instance_valid(cuerpo):
-				(armar["f"] as Callable).call()
-		var c: Control
-		match cual:
-			"hacienda":
-				c = _hacienda(capa, motor, avisar, tras)
-			"mundo":
-				c = PanelMundo.crear(motor, func(t: String) -> void:
-					avisar.call(t)
-					cambio.call())
-			_:
-				c = _partido(capa, motor, avisar, cambio)
-		c.set_anchors_preset(Control.PRESET_FULL_RECT)
-		cuerpo.add_child(c)
-	(armar["f"] as Callable).call()
+	_armar(cuerpo, cual, capa, motor, avisar, cambio)
 	Movimiento.aparecer(col)
 	return capa
+
+
+static func _armar(cuerpo: Control, cual: String, capa: Control, motor: MotorTurno, avisar: Callable, cambio: Callable) -> void:
+	## Llena (o rehace) el cuerpo de la hoja. Sin closures que se referencien a sí mismas: un ciclo así nunca se libera (test_fuga_pantallas).
+	for h in cuerpo.get_children():
+		h.queue_free()
+	var tras := func() -> void:  # tras una acción: guardar, refrescar el día y rehacer la hoja con el estado nuevo
+		cambio.call()
+		if is_instance_valid(cuerpo):
+			_armar(cuerpo, cual, capa, motor, avisar, cambio)
+	var c: Control
+	match cual:
+		"hacienda":
+			c = _hacienda(capa, motor, avisar, tras)
+		"mundo":
+			c = PanelMundo.crear(motor, func(t: String) -> void:
+				avisar.call(t)
+				cambio.call())
+		_:
+			c = _partido(capa, motor, avisar, cambio)
+	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cuerpo.add_child(c)
 
 
 static func _hacienda(capa: Control, motor: MotorTurno, avisar: Callable, tras: Callable) -> Control:
