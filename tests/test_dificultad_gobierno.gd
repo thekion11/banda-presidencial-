@@ -1,5 +1,5 @@
 extends SceneTree
-## §DS-4 (8-dic-2026, dueño: «4 si»): la dificultad también pesa en la etapa de gobierno. Con la misma semilla y las mismas semanas
+## §DT-4 (8-dic-2026, dueño: «4 si»): la dificultad también pesa en la etapa de gobierno. Con la misma semilla y las mismas semanas
 ## sin jugar, fácil termina con más capital, caja y cohesión que normal, y normal más que difícil. Normal no cambia (multiplicadores 1).
 
 var _fallos := 0

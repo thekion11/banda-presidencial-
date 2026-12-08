@@ -2408,7 +2408,7 @@
   },
   "dificultad": {
     "defecto": "normal",
-    "nota": "PR-01: presets de dificultad. umbral_delta se suma al umbral de victoria de hemiciclo; aprobacion_inicial se suma a la aprobación con la que parte el partido; desgaste multiplica el desgaste semanal de aprobación. §DS-4 (8-dic-2026, dueño: «4 si»): gobierno multiplica en la etapa de gobierno la recuperación semanal de capital (regen_capital) y de caja fiscal (regen_fiscal) y el desgaste semanal de cohesión (desgaste_cohesion); normal = 1.",
+    "nota": "PR-01: presets de dificultad. umbral_delta se suma al umbral de victoria de hemiciclo; aprobacion_inicial se suma a la aprobación con la que parte el partido; desgaste multiplica el desgaste semanal de aprobación. §DT-4 (8-dic-2026, dueño: «4 si»): gobierno multiplica en la etapa de gobierno la recuperación semanal de capital (regen_capital) y de caja fiscal (regen_fiscal) y el desgaste semanal de cohesión (desgaste_cohesion); normal = 1.",
     "niveles": {
       "facil": {"nombre": "Fácil", "descripcion": "Más aprobación de partida, menos desgaste y un gobierno con más margen. Para aprender el juego.", "umbral_delta": -5.0, "aprobacion_inicial": 6.0, "desgaste": 0.85, "gobierno": {"regen_capital": 1.2, "regen_fiscal": 1.2, "desgaste_cohesion": 0.85}},
       "normal": {"nombre": "Normal", "descripcion": "La experiencia pensada para el juego.", "umbral_delta": 0.0, "aprobacion_inicial": 0.0, "desgaste": 1.0, "gobierno": {"regen_capital": 1.0, "regen_fiscal": 1.0, "desgaste_cohesion": 1.0}},
@@ -2800,11 +2800,13 @@
     ],
     "efectos": {
       "aprobacion": {"crecimiento": 0.03, "inflacion": -0.03, "desempleo": -0.03},
-      "fiscal": {"crecimiento": 0.05, "cobre": 0.0, "riesgo": -0.002},
+      "fiscal": {"crecimiento": 0.05, "consumo": 0.04, "cobre": 0.0, "riesgo": -0.002},
       "cada_semanas": 4,
       "tope_aprobacion": 0.15,
-      "tope_fiscal": 0.3
+      "tope_fiscal": 0.3,
+      "nota_recaudacion": "§DT-5 (8-dic-2026, dueño: «la actividad economica y cosumo crecimientp debe impacatr en la recaudacion junto a las leyes, los efectos de las cartas algunos son permanentes aunque disminuidos despues del boom»). El consumo también mueve la caja (efectos.fiscal.consumo). Las leyes que suben la caja dejan, tras su impulso inicial, una recaudación permanente: cada semana suma fraccion_semanal × (lo que subieron) × actividad, con actividad = 1 + peso_crecimiento × (crecimiento − media) + peso_consumo × (consumo − media) acotada a [actividad_min, actividad_max], y tope_semanal por semana. Cifras ilustrativas."
     },
+    "recaudacion": {"fraccion_semanal": 0.01, "peso_crecimiento": 0.15, "peso_consumo": 0.15, "actividad_min": 0.5, "actividad_max": 1.5, "tope_semanal": 0.25},
     "comunicados": {
       "tasa": {
         "sube": "El Consejo sube la tasa de política monetaria.",
@@ -2851,7 +2853,7 @@
     "activo": false,
     "delta_aprobacion": 0.3,
     "max_por_semana": 1,
-    "nota_cosmeticos": "§DS (8-dic-2026, dueño: «el video solo estetica y aprobacion»): además de la aprobación, los videos vistos en toda la carrera desbloquean cosméticos (solo apariencia, sin efecto en la simulación) al llegar a `videos`. Sin_plataformas: plataformas donde la recompensa no se ofrece aunque activo sea true (Windows: sin anuncios).",
+    "nota_cosmeticos": "§DT (8-dic-2026, dueño: «el video solo estetica y aprobacion»): además de la aprobación, los videos vistos en toda la carrera desbloquean cosméticos (solo apariencia, sin efecto en la simulación) al llegar a `videos`. Sin_plataformas: plataformas donde la recompensa no se ofrece aunque activo sea true (Windows: sin anuncios).",
     "sin_plataformas": ["Windows"],
     "cosmeticos": [{"id": "marco_dorado", "nombre": "Marco dorado del emblema", "videos": 3}, {"id": "banda_celeste", "nombre": "Banda presidencial con borde celeste", "videos": 8}, {"id": "fondo_estrellado", "nombre": "Fondo estrellado del perfil", "videos": 15}],
     "max_por_periodo": {

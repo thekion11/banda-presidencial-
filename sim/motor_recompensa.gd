@@ -3,7 +3,7 @@ extends RefCounted
 ## Recompensa voluntaria por ver un video (D30, docs/DECISIONES.md §CK): un pequeño empujón de aprobación nacional, con tope por semana y por periodo.
 ## El motor no sabe de anuncios: la interfaz llama a `cobrar()` solo cuando el proveedor confirma que el video se vio entero. Queda en el guardado
 ## como una entrada más, así que la partida se reproduce igual. Cifras en data/leyes.json › recompensa_video (apagada mientras `activo` sea false).
-## Estado: estado.recompensas = {ciclo, etapa, total, turno, en_turno, historico}. §DS (8-dic-2026): el video da solo aprobación y cosméticos;
+## Estado: estado.recompensas = {ciclo, etapa, total, turno, en_turno, historico}. §DT (8-dic-2026): el video da solo aprobación y cosméticos;
 ## `historico` cuenta los videos de toda la carrera y desbloquea los cosméticos de recompensa_video › cosmeticos (solo apariencia).
 
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo

@@ -102,7 +102,7 @@ func _init() -> void:
 	_check(b != null and b.estado.calcular_huella() == a.estado.calcular_huella(), "reproducir el guardado da la misma huella")
 	if b != null:
 		b.cerrar()
-	# 3) §DS (8-dic-2026): solo aprobación y cosméticos. Los cosméticos se desbloquean por videos de toda la carrera y no tocan
+	# 3) §DT (8-dic-2026): solo aprobación y cosméticos. Los cosméticos se desbloquean por videos de toda la carrera y no tocan
 	# ningún otro indicador; en Windows no se ofrece aunque esté encendida.
 	_check(not a.recompensa.activa_en("Windows") and a.recompensa.activa_en("Android"), "encendida: se ofrece en Android y no en Windows")
 	var mc := AyudaV2.gobierno(d2, 47, [])
