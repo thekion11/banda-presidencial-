@@ -222,7 +222,7 @@ func nivel() -> Dictionary:
 
 
 func mult_gobierno(clave: String) -> float:
-	## §DS-4: multiplicador de la dificultad en la etapa de gobierno (regen_capital, regen_fiscal, desgaste_cohesion); 1 si el preset no lo trae.
+	## §DT-4: multiplicador de la dificultad en la etapa de gobierno (regen_capital, regen_fiscal, desgaste_cohesion); 1 si el preset no lo trae.
 	return float((nivel().get("gobierno", {}) as Dictionary).get(clave, 1.0))
 
 

@@ -2408,7 +2408,7 @@
   },
   "dificultad": {
     "defecto": "normal",
-    "nota": "PR-01: presets de dificultad. umbral_delta se suma al umbral de victoria de hemiciclo; aprobacion_inicial se suma a la aprobación con la que parte el partido; desgaste multiplica el desgaste semanal de aprobación. §DS-4 (8-dic-2026, dueño: «4 si»): gobierno multiplica en la etapa de gobierno la recuperación semanal de capital (regen_capital) y de caja fiscal (regen_fiscal) y el desgaste semanal de cohesión (desgaste_cohesion); normal = 1.",
+    "nota": "PR-01: presets de dificultad. umbral_delta se suma al umbral de victoria de hemiciclo; aprobacion_inicial se suma a la aprobación con la que parte el partido; desgaste multiplica el desgaste semanal de aprobación. §DT-4 (8-dic-2026, dueño: «4 si»): gobierno multiplica en la etapa de gobierno la recuperación semanal de capital (regen_capital) y de caja fiscal (regen_fiscal) y el desgaste semanal de cohesión (desgaste_cohesion); normal = 1.",
     "niveles": {
       "facil": {"nombre": "Fácil", "descripcion": "Más aprobación de partida, menos desgaste y un gobierno con más margen. Para aprender el juego.", "umbral_delta": -5.0, "aprobacion_inicial": 6.0, "desgaste": 0.85, "gobierno": {"regen_capital": 1.2, "regen_fiscal": 1.2, "desgaste_cohesion": 0.85}},
       "normal": {"nombre": "Normal", "descripcion": "La experiencia pensada para el juego.", "umbral_delta": 0.0, "aprobacion_inicial": 0.0, "desgaste": 1.0, "gobierno": {"regen_capital": 1.0, "regen_fiscal": 1.0, "desgaste_cohesion": 1.0}},
@@ -2853,7 +2853,7 @@
     "activo": false,
     "delta_aprobacion": 0.3,
     "max_por_semana": 1,
-    "nota_cosmeticos": "§DS (8-dic-2026, dueño: «el video solo estetica y aprobacion»): además de la aprobación, los videos vistos en toda la carrera desbloquean cosméticos (solo apariencia, sin efecto en la simulación) al llegar a `videos`. Sin_plataformas: plataformas donde la recompensa no se ofrece aunque activo sea true (Windows: sin anuncios).",
+    "nota_cosmeticos": "§DT (8-dic-2026, dueño: «el video solo estetica y aprobacion»): además de la aprobación, los videos vistos en toda la carrera desbloquean cosméticos (solo apariencia, sin efecto en la simulación) al llegar a `videos`. Sin_plataformas: plataformas donde la recompensa no se ofrece aunque activo sea true (Windows: sin anuncios).",
     "sin_plataformas": ["Windows"],
     "cosmeticos": [{"id": "marco_dorado", "nombre": "Marco dorado del emblema", "videos": 3}, {"id": "banda_celeste", "nombre": "Banda presidencial con borde celeste", "videos": 8}, {"id": "fondo_estrellado", "nombre": "Fondo estrellado del perfil", "videos": 15}],
     "max_por_periodo": {
