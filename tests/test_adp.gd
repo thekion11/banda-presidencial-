@@ -1,5 +1,5 @@
 extends SceneTree
-## §DQ: nombramientos de la Alta Dirección Pública (Ley 19.882, art. trigésimo sexto bis). Hasta 12 nombramientos directos en las primeras
+## §DS: nombramientos de la Alta Dirección Pública (Ley 19.882, art. trigésimo sexto bis). Hasta 12 nombramientos directos en las primeras
 ## 13 semanas del gobierno, una vez por cargo; después solo concurso (cuesta movimientos y capital y tarda semanas); el rechazo no cambia
 ## nada; el escándalo usa azar propio; el replay es idéntico; la hoja de la pestaña Gabinete se arma y el asesor avisa de los cupos.
 

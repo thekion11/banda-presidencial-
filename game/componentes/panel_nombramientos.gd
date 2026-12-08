@@ -1,6 +1,6 @@
 class_name PanelNombramientos
 extends RefCounted
-## Hoja «Nombramientos» de la pestaña Gabinete (docs/DECISIONES.md §DQ): jefes de servicio de la Alta Dirección Pública. En los tres meses
+## Hoja «Nombramientos» de la pestaña Gabinete (docs/DECISIONES.md §DS): jefes de servicio de la Alta Dirección Pública. En los tres meses
 ## del art. trigésimo sexto bis de la Ley 19.882 puedes nombrar directo hasta 12 (técnico o político); después, solo por concurso.
 ## Solo presentación: todo lo decide MotorAdp.
 

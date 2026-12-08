@@ -136,7 +136,7 @@ func _correr() -> void:
 	_check(dia._r["baul"].visible and dia._r["baul_n"].text == str(motor.balas.usos_restantes()), "baúl: el ícono muestra las balas que quedan (%s)" % dia._r["baul_n"].text)
 	dia._abrir_baul()
 	await _cuadros(2)
-	var hoja_b: Array = dia._capa.get_children().filter(func(h: Node) -> bool: return h.has_meta("atras") and not h.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.begins_with("BALAS DE PLATA")).is_empty())
+	var hoja_b: Array = dia._capa.get_children().filter(func(h: Node) -> bool: return h.has_meta("atras") and not h.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.text.begins_with("FACULTADES PRESIDENCIALES")).is_empty())
 	_check(hoja_b.size() == 1, "baúl: se abre la hoja de las balas")
 	if hoja_b.size() == 1:
 		var bb := motor.balas.baul()

@@ -167,10 +167,10 @@ func _avanzar() -> void:
 	var urnas := est.eleccion_pendiente(int(datos["leyes"]["hemiciclo"]["semanas_campana"]))
 	var minimo := int(datos["leyes"]["campana"]["min_promesas"])
 	var ah := motor.movimientos.ahorro_movimientos()
-	if not _confirmar_fin and ((urnas and est.promesas_campana.size() < minimo) or (not urnas and int(ah["se_pierden"]) > 0)):
+	var pend := "" if urnas or int(ah["se_pierden"]) > 0 else Pendientes.resumen(motor)  # lo que quedó sin hacer (dueño, 8-dic-2026)
+	if not _confirmar_fin and ((urnas and est.promesas_campana.size() < minimo) or (not urnas and int(ah["se_pierden"]) > 0) or pend != ""):
 		_confirmar_fin = true
-		_avisar("Con menos de %d promesas serás intrascendente y perderás votos. Pulsa de nuevo para votar igual." % minimo if urnas else
-			"Llegaste al tope de %d: se guardan %d y se pierden %d. Pulsa de nuevo para terminar la semana." % [int(ah["tope_efectivo"]), int(ah["se_guardan"]), int(ah["se_pierden"])])
+		_avisar("Con menos de %d promesas serás intrascendente y perderás votos. Pulsa de nuevo para votar igual." % minimo if urnas else pend if pend != "" else "Llegaste al tope de %d: se guardan %d y se pierden %d. Pulsa de nuevo para terminar la semana." % [int(ah["tope_efectivo"]), int(ah["se_guardan"]), int(ah["se_pierden"])])
 		return
 	_confirmar_fin = false
 	_terminar_turno()
@@ -307,7 +307,7 @@ func _resolver_eleccion() -> void:
 	if res["electo"] or res["balotaje"]:
 		motor.iniciar_turno()  # mismo orden que la reproducción desde guardado
 	accion_hecha.emit()
-	_capa.add_child(PantallaEleccion.crear(motor, datos["regiones"], regional, res, func() -> void:
+	_capa.add_child(PantallaEleccion.crear(motor, datos["regiones"], regional, res, func() -> void: PantallaCongresoElecto.tras_vuelta(_capa, motor, int(res["ronda"]), func() -> void:
 		if res["electo"] or res["balotaje"]:
 			_cola_eventos = motor.ultimos_eventos.duplicate()
 			_refrescar()
@@ -320,7 +320,7 @@ func _resolver_eleccion() -> void:
 			if res["electo"]: CambioMando.mostrar(_capa, Barras.fecha_texto(datos["leyes"], e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera).substr(4), String(e.partido.get("nombre", "")), seguir)
 			else: _siguiente_evento()
 		else:
-			terminado.emit(), geo))
+			terminado.emit()), geo))
 
 
 func _siguiente_evento() -> void:

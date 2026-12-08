@@ -1,6 +1,6 @@
 class_name PanelGestion
 extends VBoxContainer
-## Panel "Gabinete" de la barra inferior: pestañas Gabinete, Equipo (asesores), Coalición e Internos (movimientos internos), Fondos, Ciencia (investigación de tecnologías, V3-25) y Nombramientos (Alta Dirección Pública, §DQ).
+## Panel "Gabinete" de la barra inferior: pestañas Gabinete, Equipo (asesores), Coalición e Internos (movimientos internos), Fondos, Ciencia (investigación de tecnologías, V3-25) y Nombramientos (Alta Dirección Pública, §DS).
 ## Solo llama al facade MotorTurno; cada acción queda en el guardado por eventos.
 
 const TABS := [["gabinete", "Gabinete"], ["equipo", "Equipo"], ["coalicion", "Coalición"], ["internos", "Internos"], ["fondos", "Fondos"], ["ciencia", "Ciencia"], ["nombramientos", "Nombramientos"]]

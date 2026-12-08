@@ -1,7 +1,7 @@
 class_name MotorAdp
 extends RefCounted
 ## Nombramientos de la Alta Dirección Pública (dueño, 8-dic-2026: «las balas de plata en la vida real son puestos de grandes instituciones
-## que el presidente puede cambiar […]» y «si a todo»; docs/DECISIONES.md §DQ). Regla real: Ley 19.882, art. trigésimo sexto bis (agregado
+## que el presidente puede cambiar […]» y «si a todo»; docs/DECISIONES.md §DS). Regla real: Ley 19.882, art. trigésimo sexto bis (agregado
 ## por la Ley 20.955 de 2016): dentro de los tres meses siguientes al inicio del período presidencial, el Presidente puede eximir del concurso
 ## hasta doce cargos de jefe superior de servicio afectos al Sistema de ADP (primer nivel jerárquico), una sola vez por cargo. Después, un
 ## cargo de primer nivel se provee por concurso. Cifras de efecto ILUSTRATIVAS en data/leyes.json › adp.
