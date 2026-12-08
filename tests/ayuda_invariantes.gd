@@ -4,7 +4,7 @@ extends RefCounted
 ## decisiones, etapa y resultado final coherentes). Es la lógica de tests/test_invariantes_estado.gd como ayudante estático para que la usen también los fuzz
 ## de acciones aleatorias e inválidas: `AyudaInvariantes.revisar(motor, contexto)` devuelve los mensajes de lo que falla.
 
-const ETAPAS := ["campana", "gobierno", "oposicion", "crisis", "fin_mandato", "derrota_electoral"]
+const ETAPAS := ["previa", "campana", "gobierno", "oposicion", "crisis", "fin_mandato", "derrota_electoral"]
 const FINALES := ["crisis", "fin_mandato", "derrota_electoral"]
 
 

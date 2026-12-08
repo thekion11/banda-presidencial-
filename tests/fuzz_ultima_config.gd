@@ -67,7 +67,7 @@ func _correr() -> void:
 		var ctx := "mutación %d" % i
 		_check(main._pantalla is PantallaDia and main.motor != null, "%s: no se llegó a la pantalla del día con motor" % ctx)
 		if main.motor != null:
-			_check(main.motor.estado.etapa == "campana", "%s: la partida rápida no empieza en campaña (%s)" % [ctx, main.motor.estado.etapa])
+			_check(main.motor.estado.etapa == "previa", "%s: la partida rápida no empieza en la etapa previa (%s)" % [ctx, main.motor.estado.etapa])
 			for ind in main.motor.estado.indicadores:
 				var v := float(main.motor.estado.indicadores[ind])
 				_check(is_finite(v) and (ind == "viviendas_anio" or (v >= -0.001 and v <= 100.001)), "%s: indicador %s fuera de rango (%s)" % [ctx, ind, str(v)])

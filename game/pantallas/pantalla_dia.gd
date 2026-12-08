@@ -209,7 +209,7 @@ func _jugar() -> void:
 		_avisar(Razones.texto(r))
 		return
 	_leer_reposicion(n_reg)
-	var msg := "Carta jugada."
+	var msg := "Carta jugada." if not r.get("previa", false) else "Lista de candidaturas preparada: +%s de voto en la región (etapa previa)." % Tema.dec(float(r["sube"]))
 	if r.get("promesa", false):
 		var donde := "nacional"  # sin región elegida la promesa reparte por igual entre todas
 		for rg in datos["regiones"]:
@@ -223,7 +223,7 @@ func _jugar() -> void:
 		_abrir_panel("comite")
 	elif r.get("proyecto") != null:
 		msg = "Proyecto ingresado al Congreso."
-	elif r["corrector"].get("aplica", false):
+	elif r.get("corrector", {}).get("aplica", false):
 		msg = "Versión viable aplicada (%s)." % Tema.pct_frac(float(r["corrector"]["ratio"]))
 	var cambios := Barras.resumen_cambios(antes, motor.estado.indicadores)  # consecuencia visible de la carta
 	_avisar((msg if cambios == "" else msg + " " + cambios) + Barras.sufijo_carta(r))

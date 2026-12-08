@@ -68,8 +68,9 @@ func _una(semilla: int, idx: int = 0) -> void:
 		r_fundar = (ir_b[0] as Button).get_global_rect()
 	pp._fundar()
 	await process_frame
-	_check(main._pantalla is PantallaDia and main.motor.estado.etapa == "campana", "tras fundar el partido se va directo a la campaña (el gabinete se elige al ganar)")
+	_check(main._pantalla is PantallaDia and main.motor.estado.etapa == "previa", "tras fundar el partido se va directo a la etapa previa de la campaña (§DS; el gabinete se elige al ganar)")
 	var partido: Dictionary = main.motor.estado.partido.duplicate(true)
+	partido.erase("previa")  # el resto de la prueba recorre la campaña y el gobierno (la etapa previa la cubre test_etapa_previa)
 	if idx == 0:  # «Nueva partida como la última vez»
 		main.mostrar_menu()
 		await process_frame

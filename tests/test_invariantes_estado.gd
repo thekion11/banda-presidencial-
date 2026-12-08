@@ -4,7 +4,7 @@ extends SceneTree
 ## calendario consistente; decisiones dentro de sus opciones; etapa y resultado final coherentes. Se revisan después de cada acción de partidas con bots.
 
 var _fallos := 0
-const ETAPAS := ["campana", "gobierno", "oposicion", "crisis", "fin_mandato", "derrota_electoral"]
+const ETAPAS := ["previa", "campana", "gobierno", "oposicion", "crisis", "fin_mandato", "derrota_electoral"]
 const FINALES := ["crisis", "fin_mandato", "derrota_electoral"]
 
 
