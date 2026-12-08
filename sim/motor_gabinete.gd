@@ -12,8 +12,13 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes["gabinete"]
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes["gabinete"]
+	return _cfg_c
 
 
 func por_defecto() -> Array[String]:
@@ -231,11 +236,12 @@ func abrir_contexto() -> void:
 	## Entre abrir y cerrar no debe cambiar el estado. Mismo resultado que `bloqueo`, sin crear diccionarios por carta.
 	_ctx_nivel += 1
 	if _ctx_nivel == 1:
+		var _m := m  # una sola resolución de la referencia débil
 		_cx_cats = categorias_activas()
 		_cx_alias = _cfg()["categorias_alias"]
 		_cx_anio = anio_gobierno()
-		_cx_fiscal = m.estado.ind("fiscal")
-		_cx_opo = m.estado.etapa == "oposicion"
+		_cx_fiscal = _m.estado.ind("fiscal")
+		_cx_opo = _m.estado.etapa == "oposicion"
 
 
 func cerrar_contexto() -> void:

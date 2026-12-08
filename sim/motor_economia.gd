@@ -28,8 +28,13 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 
+var _cfg_c: Dictionary = {}  # caché de la sección de leyes (los datos no se reemplazan durante la partida; solo se ajustan en su lugar)
+
+
 func _cfg() -> Dictionary:
-	return m.catalogo_leyes["economia"]
+	if _cfg_c.is_empty():
+		_cfg_c = m.catalogo_leyes["economia"]
+	return _cfg_c
 
 
 func _asegurar() -> Dictionary:
@@ -90,7 +95,8 @@ func choque_evento(evento_id: String) -> void:
 func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void:
 	## Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 	## §DT-5: si es una ley que sube la caja, una parte de ese impulso queda como recaudación permanente (ver `recaudacion_semanal`).
-	if carta.get("requisitos", {}).get("ley", null) != null:
+	var rq: Variant = carta.get("requisitos", null)
+	if rq != null and (rq as Dictionary).get("ley", null) != null:
 		var suma := 0.0
 		for ef in carta.get("efectos", []):
 			suma += maxf(0.0, float(ef["delta"])) * escala if String(ef["ind"]) == "fiscal" else 0.0

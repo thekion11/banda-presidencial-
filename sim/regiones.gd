@@ -105,15 +105,15 @@ func aplicar_delta(estado: EstadoSimulacion, delta: float, region: String, derra
 	refrescar_pisos()
 	var reg: Dictionary = estado.aprobacion_regional
 	var s := 0.0
+	var con_region := region != ""
+	var d_der := delta * derrame
 	for i in range(_ids.size()):
 		var id: String = _ids[i]
-		var f := 1.0
-		if region != "":
-			f = 1.0 if id == region else derrame
-		var v := clampf(float(reg[id]) + delta * f, 0.0, 100.0)
-		if v < _p[i]:  # el piso ideológico frena la caída (y sube a quien ya estaba debajo)
-			piso_frenado += (_p[i] - v) * _w[i] if delta < 0.0 else 0.0
-			v = _p[i]
+		var v := clampf(float(reg[id]) + ((delta if id == region else d_der) if con_region else delta * 1.0), 0.0, 100.0)
+		var p: float = _p[i]
+		if v < p:  # el piso ideológico frena la caída (y sube a quien ya estaba debajo)
+			piso_frenado += (p - v) * _w[i] if delta < 0.0 else 0.0
+			v = p
 		reg[id] = v
 		s += v * _w[i]
 	if not _ids.is_empty():
