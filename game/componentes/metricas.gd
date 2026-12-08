@@ -97,6 +97,7 @@ static func texto() -> String:
 static func borrar() -> void:
 	if FileAccess.file_exists(ruta):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
+	RegistroPrueba.borrar()  # el informe de prueba va unido a estas métricas (§DY)
 
 
 static func filas(avisar: Callable) -> VBoxContainer:

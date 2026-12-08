@@ -35,6 +35,16 @@ func _correr() -> void:
 		resp.append(p["opciones"][0])
 	main.motor = Partida.crear(main.datos, 17, GeneradorPartido.construir_partido("A", "A", "metropolitana", resp, main.datos["ideologia"]))
 	var huella: String = main.motor.estado.calcular_huella()
+	# §DY: el «Informe de prueba» viejo va unido al mismo interruptor y no guarda la semilla
+	RegistroPrueba.borrar()
+	Ajustes.poner("metricas", false)
+	RegistroPrueba.anotar("accion", main.motor, "abc")
+	_check(not FileAccess.file_exists(RegistroPrueba.RUTA), "informe de prueba: apagado no escribe")
+	Ajustes.poner("metricas", true)
+	RegistroPrueba.anotar("accion", main.motor, "abc")
+	var reg := FileAccess.get_file_as_string(RegistroPrueba.RUTA)
+	_check(reg != "" and not reg.contains("\"sem\":17") and not reg.contains("\"sem\":\"17\""), "informe de prueba: activado escribe, sin la semilla")
+	_check(RegistroPrueba.informe().contains("partida "), "el informe habla de partidas, no de semillas")
 	main.mostrar_dia()
 	await process_frame
 	var d := Metricas.leer()
@@ -61,7 +71,7 @@ func _correr() -> void:
 	for b in ops.find_children("*", "Button", true, false):
 		if (b as Button).text == "Borrar métricas":
 			(b as Button).pressed.emit()
-	_check(not FileAccess.file_exists(RUTA_PRUEBA), "«Borrar métricas» borra el archivo")
+	_check(not FileAccess.file_exists(RUTA_PRUEBA) and not FileAccess.file_exists(RegistroPrueba.RUTA), "«Borrar métricas» borra los dos archivos")
 	ops.queue_free()
 	Ajustes.poner("metricas", false)
 	main.queue_free()

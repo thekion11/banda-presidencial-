@@ -28,7 +28,7 @@ Pedido del dueño (8-dic-2026): «si lanza el tutorial y planea como hacer lo de
 | 35–42 | Encuesta corta (sección 5). | Jugador |
 | 42–45 | «¿Qué cambiarías primero?» y «¿lo volverías a abrir mañana?». Gracias. | Ambos |
 
-Variante sin moderador (en casa): el probador sigue `docs/GUIA_PROBADOR.md`, juega 20 minutos y responde la encuesta; al final copia el «Informe de prueba» del menú.
+Variante sin moderador (en casa): el probador sigue `docs/GUIA_PROBADOR.md`, juega 20 minutos y responde la encuesta; antes de jugar activa Opciones › «Métricas de prueba» y al final copia el «Informe de prueba» del menú y «Copiar métricas».
 
 ## 4. Qué observar (anotar con la hora)
 - **Primer minuto:** ¿entiende qué es el juego y qué tiene que hacer?
@@ -55,7 +55,7 @@ Variante sin moderador (en casa): el probador sigue `docs/GUIA_PROBADOR.md`, jue
 - Abierta C: ¿Pagarías por la versión completa o prefieres ver un video voluntario? ¿Cuánto pagarías?
 
 ## 6. Métricas a registrar
-**Ya existe** el registro local `game/componentes/registro_prueba.gd` («Informe de prueba» en el menú, que el jugador copia y pega). Por sesión, anotar a mano en una planilla:
+**Ya existe** el registro local `game/componentes/registro_prueba.gd` («Informe de prueba» en el menú, que el jugador copia y pega); desde el 8-dic-2026 solo anota con Opciones › «Métricas de prueba» activado. Por sesión, anotar a mano en una planilla:
 - Minutos hasta la primera carta jugada; semanas jugadas en 20 minutos.
 - ¿Ganó la elección? Aprobación al votar.
 - Veces que pidió ayuda; tareas de la sección 3 resueltas (sí/no y toques).
