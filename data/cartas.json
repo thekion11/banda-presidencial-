@@ -73,7 +73,7 @@
       },
       {
         "ind": "fiscal",
-        "delta": -2
+        "delta": -1
       }
     ],
     "requisitos": {
@@ -3102,7 +3102,7 @@
   {
     "id": "opo_movilizar",
     "categoria": "oposicion",
-    "costo_pa": 3,
+    "costo_pa": 2,
     "titulo": "Convocar a una movilización social",
     "sabor": "La calle se convoca fácil y se controla difícil.",
     "efectos": [
