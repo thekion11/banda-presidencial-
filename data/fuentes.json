@@ -1423,8 +1423,8 @@
     "id": "ley_21578_ingreso_minimo",
     "institucion": "Biblioteca del Congreso Nacional (BCN)",
     "titulo": "Ley N.º 21.578: reajusta el ingreso mínimo mensual ($500.000 desde julio de 2024); el reajuste anual del juego es ilustrativo",
-    "url": "https://www.bcn.cl/leychile/",
-    "fecha_corte": "2026-12-07",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1192720",
+    "fecha_corte": "2026-12-08",
     "vigencia_dias": 365,
     "es_ilustrativa": false
   },
@@ -1432,8 +1432,8 @@
     "id": "ley_19973_feriados",
     "institucion": "Biblioteca del Congreso Nacional (BCN)",
     "titulo": "Ley N.º 19.973: feriados irrenunciables del comercio (1 de mayo, entre otros)",
-    "url": "https://www.bcn.cl/leychile/",
-    "fecha_corte": "2026-12-07",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=230132",
+    "fecha_corte": "2026-12-08",
     "vigencia_dias": 3650,
     "es_ilustrativa": false
   },
@@ -1441,17 +1441,17 @@
     "id": "ley_21357_pueblos_indigenas",
     "institucion": "Biblioteca del Congreso Nacional (BCN)",
     "titulo": "Ley N.º 21.357: feriado del Día Nacional de los Pueblos Indígenas (solsticio de invierno)",
-    "url": "https://www.bcn.cl/leychile/",
-    "fecha_corte": "2026-12-07",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1161743",
+    "fecha_corte": "2026-12-08",
     "vigencia_dias": 3650,
     "es_ilustrativa": false
   },
   {
     "id": "ley_21724_reajuste_aguinaldo",
-    "institucion": "Senado de Chile (tramitación, boletines 17286-05 y 18036-05)",
-    "titulo": "Leyes N.º 21.724 y 21.806: reajuste del sector público y aguinaldos (montos del juego ilustrativos)",
-    "url": "https://tramitacion.senado.cl/appsenado/templates/tramitacion/index.php?boletin_ini=17286-05",
-    "fecha_corte": "2026-12-07",
+    "institucion": "Biblioteca del Congreso Nacional (BCN)",
+    "titulo": "Ley N.º 21.724 (art. 2: aguinaldo de Navidad), modificada por la Ley N.º 21.806 (Diario Oficial, 05-02-2026): reajuste del sector público y aguinaldos (montos del juego ilustrativos)",
+    "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209939",
+    "fecha_corte": "2026-12-08",
     "vigencia_dias": 365,
     "es_ilustrativa": false
   },
@@ -1460,7 +1460,7 @@
     "institucion": "Directorio de Transporte Público Metropolitano (DTPM)",
     "titulo": "Electromovilidad en el sistema Red Movilidad (la flota del evento es ilustrativa)",
     "url": "https://www.dtpm.cl/",
-    "fecha_corte": "2026-12-07",
+    "fecha_corte": "2026-12-08",
     "vigencia_dias": 365,
     "es_ilustrativa": true
   }
