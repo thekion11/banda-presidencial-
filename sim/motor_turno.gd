@@ -132,7 +132,8 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 			+ float(d["ancla_peso_cohesion"]) * (estado.ind("cohesion") - 50.0) \
 			+ float(d["ancla_peso_capital"]) * (estado.ind("capital") - 50.0)
 	ancla -= maxf(0.0, float(d["fiscal_critico"]) - estado.ind("fiscal")) * float(d["penal_fiscal_critico"])
-	var desg := float(d["desgaste_aprobacion_semanal"]) * float(mandato.nivel()["desgaste"])
+	var niv := mandato.nivel()  # dificultad: se lee una vez (mult_gobierno(clave) = niv.gobierno[clave] o 1)
+	var desg := float(d["desgaste_aprobacion_semanal"]) * float(niv["desgaste"])
 	var li := LunaDeMiel.intensidad(estado, catalogo_leyes)  # luna de miel: el impulso del inicio del gobierno se desvanece (leyes.json › luna_de_miel)
 	fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, estado.ind("aprobacion"), ancla, float(d["reversion_semanal"]), desg))
 	var lm := LunaDeMiel.ajustes(catalogo_leyes, li)
@@ -143,13 +144,12 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 	else:
 		regiones.revertir(estado, ancla, float(d["reversion_semanal"]), float(d.get("sesgo_regional_persistente", 0.0)))
 	fx.delta_aprobacion(-desg * float(lm["desgaste"]), "")
-	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * mandato.mult_gobierno("regen_fiscal"), "recuperación fiscal de la semana")
+	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * float(niv.get("gobierno", {}).get("regen_fiscal", 1.0)), "recuperación fiscal de la semana")
 	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]))
 	fx.sumar_ind("riesgo_ejecucion", float(extra) * float(d["riesgo_por_obra_extra"]) - float(d["riesgo_regen_semanal"]), "obras en curso y equipos que corrigen errores")
-	if estado.ind("riesgo_ejecucion") > float(d["riesgo_umbral"]):
-		fx.delta_aprobacion(-float(d["penal_aprobacion_riesgo"]), "")
-	fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * mandato.mult_gobierno("regen_capital"), "capital político que se recupera")
-	fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]) * mandato.mult_gobierno("desgaste_cohesion"), "desgaste semanal del gobierno")
+	if estado.ind("riesgo_ejecucion") > float(d["riesgo_umbral"]): fx.delta_aprobacion(-float(d["penal_aprobacion_riesgo"]), "")
+	fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * float(niv.get("gobierno", {}).get("regen_capital", 1.0)), "capital político que se recupera")
+	fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]) * float(niv.get("gobierno", {}).get("desgaste_cohesion", 1.0)), "desgaste semanal del gobierno")
 	gabinete.amanecer()  # estilos y afinidad de los ministros (Fase C)
 	presupuesto.amanecer()  # presupuesto extra a ministerios: aceleran sus proyectos y a veces se desvían
 	mod.amanecer_gobierno()  # sintonía con partido y sector (P07-07) y logros (P07-02), después del piso y de la luna de miel
