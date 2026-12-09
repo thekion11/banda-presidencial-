@@ -11,15 +11,16 @@ static func _tramo(x: float, media: float, banda: float, umbral: float) -> Strin
 	return "sobre" if x > media + banda * umbral else ("bajo" if x < media - banda * umbral else "en")
 
 
-static func ampliar(eco: MotorEconomia, cfg: Dictionary, base: Dictionary) -> Dictionary:
+static func ampliar(eco: MotorEconomia, cfg: Dictionary, base: Dictionary, valores: Variant = null, fiscal: Variant = null) -> Dictionary:
 	## Devuelve las secciones extra del informe: {resumen: [{tema, estado, plantilla, cifras}], tabla: [{id, nombre, unidad, decimales, rangos}],
 	## horizontes, corredor: [{trimestre, centro, min, max}], trayectoria, escenarios: [{id, nombre, texto, tasa, inflacion}], riesgos: {sesgo, texto}}.
+	## `valores` y `fiscal`: los de la semana del informe si se arma después (MotorEconomia.completar_informe); si no, los de hoy.
 	var r: Dictionary = cfg["informe_real"]
 	var defs := {}
 	for ind in cfg["indicadores"]:
 		defs[String(ind["id"])] = ind
 	# Tabla de proyecciones: un rango por horizonte.
-	var v: Dictionary = eco.m.estado.economia["valores"]  # valores de hoy, leídos una vez (proyeccion() los vuelve a leer en cada llamada)
+	var v: Dictionary = eco.m.estado.economia["valores"] if valores == null else valores  # valores de hoy, leídos una vez (proyeccion() los vuelve a leer en cada llamada)
 	var base_h := float(cfg["semanas_proyeccion"])
 	var tabla: Array[Dictionary] = []
 	for id in r["tabla"]:
@@ -72,7 +73,7 @@ static func ampliar(eco: MotorEconomia, cfg: Dictionary, base: Dictionary) -> Di
 	resumen.append({"tema": "politica", "titulo": String(res["politica"]["titulo"]), "estado": trayectoria, "plantilla": "%s %s" % [String(res["politica"]["decision"][String(base["tasa"]["decision"])]), String(res["politica"]["trayectoria"][trayectoria])],
 			"cifras": {"valor": [hoy, int(dt["decimales"])], "fin": [fin, int(dt["decimales"])]}})
 	var em := eco.m
-	var fis := em.estado.ind("fiscal")  # finanzas públicas en la unidad fiscal de los sistemas v3 (leyes.json › unidad_fiscal)
+	var fis: float = em.estado.ind("fiscal") if fiscal == null else float(fiscal)  # finanzas públicas en la unidad fiscal de los sistemas v3 (leyes.json › unidad_fiscal)
 	resumen.append({"tema": "fiscal", "titulo": String(res["fiscal"]["titulo"]), "estado": "en", "plantilla": String(res["fiscal"]["texto"]),
 			"cifras": {"valor": [fis, 0], "musd": [UnidadFiscal.a_musd(em.catalogo_leyes, fis) / 1000.0, 1], "pct": [UnidadFiscal.a_pct_pib(em.catalogo_leyes, fis), 1]}})
 	return {"resumen": resumen, "tabla": tabla, "horizontes": r["horizontes_semanas"], "corredor": corredor, "trayectoria": trayectoria, "escenarios": escenarios,

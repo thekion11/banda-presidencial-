@@ -50,9 +50,9 @@ func resultado_modelo(id: String) -> float:
 
 func vigentes(base: Array) -> Array:
 	## Catálogo real sin las cerradas ni las vendidas del todo (las vendidas en parte quedan como «parcial» con su parte) más las creadas.
-	var st := _st()
 	if not m.estado.extra.has("empresas_prop"):
-		return base
+		return base  # sin cambios de propiedad: el catálogo tal cual, sin armar el estado (§EX)
+	var st := _st()
 	var res: Array = []
 	for e in base:
 		_agregar(res, e, st)
@@ -82,7 +82,8 @@ func _agregar(res: Array, e: Dictionary, st: Dictionary) -> void:
 
 func flujo_perdido_anual(base: Array) -> float:
 	## Resultado base anual de las empresas reales vendidas o cerradas que ya no llega a la caja (en la caja de partida sí estaba).
-	if not m.estado.extra.has("empresas_prop"):
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("empresas_prop"):
 		return 0.0
 	var st := _st()
 	var s := 0.0
@@ -100,8 +101,9 @@ func n_creadas() -> int:
 
 func limite_creadas() -> int:
 	## Empresas que se pueden crear en la carrera (§DU): creadas_por_gobierno por cada gobierno, el actual y los cerrados (acumulable).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var gob := 1
-	for entrada in m.estado.carrera:
+	for entrada in _m.estado.carrera:
 		gob += 1 if String(entrada.get("resultado", "")) in ["fin_mandato", "crisis"] else 0
 	return int(cfg()["creadas_por_gobierno"]) * gob
 
@@ -126,12 +128,13 @@ func indemnizacion(e: Dictionary) -> float:
 
 func verificar(accion: String, a: String, b: String) -> Dictionary:
 	## crear (a = sector, b = modelo), privatizar (a = id, b = parcial|total), cerrar (a = id) o modelo (a = id, b = modelo).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := cfg()
 	if c.is_empty() or not (accion in ACCIONES):
 		return {"ok": false, "razon": "empresa_invalida"}
-	if m.estado.etapa != "gobierno":
+	if _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "empresa_sin_gobierno"}
-	if m.estado.ind("capital") < float(c["costo_capital_ley"]):
+	if _m.estado.ind("capital") < float(c["costo_capital_ley"]):
 		return {"ok": false, "razon": "empresa_sin_capital"}
 	if accion == "crear":
 		if not c["sectores"].has(a) or not c["modelos"].has(b):
@@ -140,23 +143,23 @@ func verificar(accion: String, a: String, b: String) -> Dictionary:
 			return {"ok": false, "razon": "empresa_ya_creada"}
 		if n_creadas() >= limite_creadas():
 			return {"ok": false, "razon": "empresa_tope"}
-		if m.estado.ind("fiscal") < costo_crear(b):
+		if _m.estado.ind("fiscal") < costo_crear(b):
 			return {"ok": false, "razon": "empresa_sin_caja"}
 		return {"ok": true}
-	var me: MotorEmpresas = m.mod.empresas
+	var me: MotorEmpresas = _m.mod.empresas
 	var e := me.buscar(a)
 	if e.is_empty():
 		return {"ok": false, "razon": "empresa_invalida"}
 	if String(e["control"]) != "total" and not (accion == "privatizar" and b == "total" and _st()["vendida"].has(a)):
 		return {"ok": false, "razon": "empresa_parcial"}
-	if int(me.estado_de(a)["ult"]) == m.estado.turno_actual:
+	if int(me.estado_de(a)["ult"]) == _m.estado.turno_actual:
 		return {"ok": false, "razon": "empresa_ya_semana"}
 	match accion:
 		"privatizar":
 			if not (b in ["parcial", "total"]) or (b == "parcial" and _st()["vendida"].has(a)):
 				return {"ok": false, "razon": "empresa_parametro"}
 		"cerrar":
-			if m.estado.ind("fiscal") < indemnizacion(e):
+			if _m.estado.ind("fiscal") < indemnizacion(e):
 				return {"ok": false, "razon": "empresa_sin_caja"}
 		"modelo":
 			if not c["modelos"].has(b) or modelo_de(a) == b:
@@ -166,16 +169,17 @@ func verificar(accion: String, a: String, b: String) -> Dictionary:
 
 func aplicar(accion: String, a: String, b: String) -> String:
 	## Aplica una acción ya verificada (la registra MotorEmpresas). Devuelve el texto para el jugador.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := cfg()
 	var motivo := String(c["texto_motivo"])
 	var st := _st()
-	var me: MotorEmpresas = m.mod.empresas
-	m.fx.sumar_ind("capital", -float(c["costo_capital_ley"]), motivo)
+	var me: MotorEmpresas = _m.mod.empresas
+	_m.fx.sumar_ind("capital", -float(c["costo_capital_ley"]), motivo)
 	var texto := ""
 	match accion:
 		"crear":
 			var id := PREFIJO + a
-			m.fx.sumar_ind("fiscal", -costo_crear(b), motivo)
+			_m.fx.sumar_ind("fiscal", -costo_crear(b), motivo)
 			st["creadas"][id] = a
 			st["modelos"][id] = b
 			_guardar(st)
@@ -184,16 +188,16 @@ func aplicar(accion: String, a: String, b: String) -> String:
 			a = id
 		"privatizar":
 			var e := me.buscar(a)
-			m.fx.sumar_ind("fiscal", venta(e, b), motivo)
+			_m.fx.sumar_ind("fiscal", venta(e, b), motivo)
 			var previa := float(st["vendida"].get(a, 0.0))
 			st["vendida"][a] = 1.0 if b == "total" else previa + float(c["privatizar"]["parcial"]) * (1.0 - previa)
-			m.fx.delta_aprobacion(float(c["privatizar"]["aprobacion_" + b]), "")
+			_m.fx.delta_aprobacion(float(c["privatizar"]["aprobacion_" + b]), "")
 			_guardar(st)
 			texto = "Privatización %s: entra la venta a la caja y se pierde su flujo." % ("parcial" if b == "parcial" else "total")
 		"cerrar":
-			m.fx.sumar_ind("fiscal", -indemnizacion(me.buscar(a)), motivo)
+			_m.fx.sumar_ind("fiscal", -indemnizacion(me.buscar(a)), motivo)
 			st["cerradas"][a] = true
-			m.fx.delta_aprobacion(float(c["cerrar"]["aprobacion"]), "")
+			_m.fx.delta_aprobacion(float(c["cerrar"]["aprobacion"]), "")
 			_guardar(st)
 			texto = "Empresa cerrada: se pagan las indemnizaciones y deja de sumar o restar a la caja."
 		"modelo":
@@ -206,28 +210,30 @@ func aplicar(accion: String, a: String, b: String) -> String:
 
 func periodo() -> void:
 	## Cada periodo: aprobación de cada modelo y, en el Estado empresario, posibles críticas por competir con privados (azar sembrado).
-	if not m.estado.extra.has("empresas_prop"):
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("empresas_prop"):
 		return
 	var st := _st()
-	var me: MotorEmpresas = m.mod.empresas
+	var me: MotorEmpresas = _m.mod.empresas
 	for id in st["modelos"].keys():
 		if me.buscar(String(id)).is_empty():
 			continue
 		var mo: Dictionary = cfg()["modelos"][String(st["modelos"][id])]
 		if not is_zero_approx(float(mo["aprobacion_periodo"])):
-			m.fx.delta_aprobacion(float(mo["aprobacion_periodo"]), "")
-		_azar.seed = Huella.fnv32("%d:%d:%d:%s:critica" % [m.estado.semilla, m.estado.ciclo, m.estado.turno_actual, String(id)])
+			_m.fx.delta_aprobacion(float(mo["aprobacion_periodo"]), "")
+		_azar.seed = Huella.fnv32("%d:%d:%d:%s:critica" % [_m.estado.semilla, _m.estado.ciclo, _m.estado.turno_actual, String(id)])
 		if _azar.randf() < float(mo["prob_critica"]):
-			m.fx.delta_aprobacion(float(mo["critica_aprobacion"]), "")
+			_m.fx.delta_aprobacion(float(mo["critica_aprobacion"]), "")
 
 
 func verificar_retiros(retiros: Variant) -> Dictionary:
 	## ¿Sirve este reparto de retiros {id: porcentaje} para la Ley de Presupuestos? Solo empresas vigentes de control total y
 	## porcentajes de la lista empresas_estado › acciones › retiros. {ok} o {ok:false, razon}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not (retiros is Dictionary):
 		return {"ok": false, "razon": "empresa_parametro"}
-	var me: MotorEmpresas = m.mod.empresas
-	var lista: Array = m.catalogo_leyes["empresas_estado"]["acciones"]["retiros"]
+	var me: MotorEmpresas = _m.mod.empresas
+	var lista: Array = _m.catalogo_leyes["empresas_estado"]["acciones"]["retiros"]
 	for id in (retiros as Dictionary).keys():
 		var e := me.buscar(String(id))
 		if e.is_empty() or String(e["control"]) != "total":
@@ -242,11 +248,12 @@ func fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary:
 	## Gancho de V3-10 para la Ley de Presupuestos (sim/motor_ley_presupuestos.gd): fija el retiro de utilidades {id: porcentaje} del
 	## año `anio` y marca ese año como fijado por ley (el directorio ya no lo toca). No registra entrada: la registra la ley y se
 	## reproduce al reproducir la ley. {ok} o {ok:false, razon}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar_retiros(retiros)
 	if not bool(v["ok"]):
 		return v
 	for id in (retiros as Dictionary).keys():
-		m.mod.empresas.fijar_retiro(String(id), float(roundi(float(retiros[id]))) / 100.0)
+		_m.mod.empresas.fijar_retiro(String(id), float(roundi(float(retiros[id]))) / 100.0)
 	var st := _st()
 	st["retiros"][str(anio)] = "ley"
 	_guardar(st)
@@ -256,16 +263,17 @@ func fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary:
 func retiro_anual() -> void:
 	## V3-10 autónomo: en la última semana del plazo de la Ley de Presupuestos, si esa ley no fijó los retiros del año, el directorio
 	## de cada empresa con modelo aplica el retiro de su modelo. Sin empresas con modelo no hace nada (no crea estado).
-	if not m.estado.extra.has("empresas_prop") or (_st()["modelos"] as Dictionary).is_empty():
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("empresas_prop") or (_st()["modelos"] as Dictionary).is_empty():
 		return
-	var v: Dictionary = m.mod.ley_presupuestos.ventana()
+	var v: Dictionary = _m.mod.ley_presupuestos.ventana()
 	if not bool(v["abierta"]) or int(v["semanas_restantes"]) > 0 or _st()["retiros"].has(str(int(v["anio"]))):
 		return
 	var st := _st()
 	for id in st["modelos"].keys():
-		var e: Dictionary = m.mod.empresas.buscar(String(id))
+		var e: Dictionary = _m.mod.empresas.buscar(String(id))
 		if not e.is_empty() and String(e["control"]) == "total":
-			m.mod.empresas.fijar_retiro(String(id), float(cfg()["modelos"][String(st["modelos"][id])]["retiro_anual"]) / 100.0)
+			_m.mod.empresas.fijar_retiro(String(id), float(cfg()["modelos"][String(st["modelos"][id])]["retiro_anual"]) / 100.0)
 	st = _st()
 	st["retiros"][str(int(v["anio"]))] = "directorio"
 	_guardar(st)

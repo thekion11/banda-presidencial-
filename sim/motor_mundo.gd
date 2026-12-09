@@ -111,19 +111,20 @@ func verificar_visita(iso: String, objetivo: String) -> Dictionary:
 func visitar(iso: String, objetivo: String) -> Dictionary:
 	## Visita de Estado: gasta movimientos y capital; según la relación cumple o no su objetivo, aplica sus efectos y mueve la relación.
 	## Se registra en el guardado. {ok, exito, efectos, relacion, texto} o {ok:false, razon} sin cambiar nada.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar_visita(iso, objetivo)
 	if not bool(v["ok"]):
 		return v
-	var e := m.estado
+	var e := _m.estado
 	var o := _objetivo(objetivo)
 	e.registrar_entrada("ext", {"modulo": "mundo", "accion": "visita", "a": iso, "b": objetivo})
-	_azar.seed = Huella.fnv32("%d:%d:mundo:%s:%s" % [e.semilla, m.eventos.semana_abs(), iso, objetivo])
+	_azar.seed = Huella.fnv32("%d:%d:mundo:%s:%s" % [e.semilla, _m.eventos.semana_abs(), iso, objetivo])
 	var exito := _azar.randf() < float(v["prob"])
 	e.pa_actual -= int(v["costo"])
-	m.fx.sumar_ind("capital", -float(v["costo_capital"]))
+	_m.fx.sumar_ind("capital", -float(v["costo_capital"]))
 	var st: Dictionary = _st().duplicate(true)
 	st["rel"][iso] = float(st["rel"].get(iso, 0.0)) + float(o["relacion_exito" if exito else "relacion_fracaso"])
-	st["ultima"] = m.eventos.semana_abs()
+	st["ultima"] = _m.eventos.semana_abs()
 	st["visitas"] = int(st["visitas"]) + 1
 	e.extra["mundo"] = st
 	var hechos: Array = []
@@ -131,7 +132,7 @@ func visitar(iso: String, objetivo: String) -> Dictionary:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
-		m.fx.aplicar_efecto(e2, 1.0, "")
+		_m.fx.aplicar_efecto(e2, 1.0, "")
 		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
 	e.registrar_accion("visita_estado", {"pais": iso, "objetivo": objetivo, "exito": exito})
 	return {"ok": true, "exito": exito, "efectos": hechos, "relacion": relacion(iso), "texto": String(o["texto_exito" if exito else "texto_fracaso"]).replace("{pais}", String(pais(iso).get("nombre_oficial", pais(iso)["nombre"])))}
@@ -149,13 +150,14 @@ func sumar_relacion(iso: String, delta: float) -> void:
 func jugar_exterior(idx: int, iso: String) -> Dictionary:
 	## §EE (dueño, 8-dic-2026: «3 a»): carta de relaciones exteriores arrastrada sobre un país del mapa: se juega como siempre y su
 	## efecto en la relación va a ese país. Solo cartas con «exterior». La entrada «destino» va DESPUÉS de la jugada en el guardado.
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
 	if idx < 0 or idx >= e.mano.size() or not (e.mano[idx] as Dictionary).has("exterior"):
 		return {"ok": false, "razon": "mundo_carta_no_exterior"}
 	if iso == "CHL" or pais(iso).is_empty():
 		return {"ok": false, "razon": "mundo_opcion_invalida"}
 	var id := String(e.mano[idx]["id"])
-	var res := m.jugar_carta(idx)
+	var res := _m.jugar_carta(idx)
 	if bool(res.get("ok", false)):
 		e.registrar_entrada("ext", {"modulo": "mundo", "accion": "destino", "a": iso, "b": id})
 		_destino(iso, id)
@@ -165,7 +167,8 @@ func jugar_exterior(idx: int, iso: String) -> Dictionary:
 
 func _destino(iso: String, id: String) -> void:
 	## Marca el país en la última jugada de esa carta (registro de acciones), que lee MotorEventos.gestiones_exteriores.
-	var reg := m.estado.registro_acciones
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var reg := _m.estado.registro_acciones
 	for i in range(reg.size() - 1, -1, -1):
 		if String(reg[i]["tipo"]) == "carta" and String(reg[i]["detalle"]["id"]) == id:
 			reg[i]["detalle"]["pais"] = iso

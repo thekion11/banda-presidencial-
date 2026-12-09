@@ -28,21 +28,23 @@ func _cfg() -> Dictionary:
 
 func animo_partido() -> float:
 	## -1..1: satisfacción de tu propio partido (o la cohesión si no está en la coalición).
-	for c in m.estado.coalicion.values():
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	for c in _m.estado.coalicion.values():
 		if bool(c.get("propio", false)):
 			return (float(c["satisfaccion"]) - 50.0) / 50.0
-	return (m.estado.ind("cohesion") - 50.0) / 50.0
+	return (float(_m.estado.indicadores.get("cohesion", 0.0)) - 50.0) / 50.0
 
 
 func animo_sector() -> float:
 	## -1..1: satisfacción media de los aliados, pesada por su afinidad ideológica contigo (0 sin aliados).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var s := 0.0
 	var w := 0.0
-	for id in m.estado.coalicion:
-		var c: Dictionary = m.estado.coalicion[id]
-		if bool(c.get("propio", false)) or not m.coalicion.partidos.has(id):
+	for id in _m.estado.coalicion:
+		var c: Dictionary = _m.estado.coalicion[id]
+		if bool(c.get("propio", false)) or not _m.coalicion.partidos.has(id):
 			continue
-		var a := m.coalicion.afinidad(String(id))
+		var a := _m.coalicion.afinidad(String(id))
 		s += a * (float(c["satisfaccion"]) - 50.0) / 50.0
 		w += a
 	return s / w if w > 0.0 else 0.0
@@ -59,8 +61,9 @@ func efecto() -> float:
 
 func amanecer() -> void:
 	## Paso 1 (gobierno): aplica la sintonía y la anota en los motivos de la semana.
-	if m.estado.etapa != "gobierno" or _cfg().is_empty():
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.estado.etapa != "gobierno" or _cfg().is_empty():
 		return
 	var e := efecto()
 	if e != 0.0:
-		m.fx.sumar_ind("aprobacion", e, String(_cfg()["texto_motivo"]))
+		_m.fx.sumar_ind("aprobacion", e, String(_cfg()["texto_motivo"]))

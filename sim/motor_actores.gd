@@ -6,7 +6,7 @@ extends RefCounted
 ## el gabinete (renuncia y «rinde más»). Todo se deriva de estado.decisiones: sin estado ni entrada de guardado nuevos y sin RNG.
 
 var _ref: WeakRef
-var _clave_cache: int = 0  # hash de estado.decisiones con que se calculó _cache (las relaciones solo cambian al decidir)
+var _lista_cache: Array[Dictionary] = []  # lista de relaciones (MotorEventos.relaciones_memo) con que se calculó _cache: cambia solo al decidir
 var _cache: Array[Dictionary] = []
 var _hay_cache := false
 var m: MotorTurno:
@@ -47,17 +47,17 @@ func consecuencias() -> Array[Dictionary]:
 func _llenar() -> void:
 	## Recalcula la caché solo si cambiaron las decisiones (amanecer la recorre sin copiarla).
 	var _m := m
-	var clave: int = _m.estado.decisiones.hash()
-	if _hay_cache and clave == _clave_cache:
+	var lista := _m.eventos.relaciones_memo()  # misma lista (el mismo objeto) mientras no cambien las decisiones (§EX)
+	if _hay_cache and is_same(lista, _lista_cache):
 		return
+	_lista_cache = lista
 	var c := _cfg()
 	var res: Array[Dictionary] = []
 	if c.is_empty():
 		_cache = res
-		_clave_cache = clave
 		_hay_cache = true
 		return
-	for a in _m.eventos.relaciones_actores():
+	for a in lista:
 		var r := regla(String(a["id"]))
 		if r.is_empty():
 			continue
@@ -75,7 +75,6 @@ func _llenar() -> void:
 			texto = String(r["texto_hostil"])
 		res.append({"id": String(a["id"]), "nombre": String(a["nombre"]), "relacion": rel, "estado": est, "ind": String(r["ind"]), "delta": delta, "texto": texto})
 	_cache = res
-	_clave_cache = clave
 	_hay_cache = true
 
 
@@ -90,7 +89,8 @@ func estado_de(id: String) -> String:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: aplica la ayuda o el estorbo de cada institución aliada u hostil, con su causa en los motivos.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	_llenar()  # llena la caché si cambiaron las decisiones; se recorre sin copiarla
 	for x in _cache:
 		if float(x["delta"]) != 0.0:
-			m.fx.sumar_ind(String(x["ind"]), float(x["delta"]), String(x["texto"]))
+			_m.fx.sumar_ind(String(x["ind"]), float(x["delta"]), String(x["texto"]))

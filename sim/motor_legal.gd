@@ -31,12 +31,22 @@ func umbral(t: Dictionary, total: int) -> int:
 	return base / 2 + 1
 
 
+var _tipos_arr: Variant = null  # índice id -> tipo (el primero con ese id), rearmado si cambia el arreglo o su tamaño (§EX)
+var _tipos_n := -1
+var _tipos_idx := {}
+
+
 func tipo(id: String) -> Dictionary:
 	## Definición de un tipo de ley (quórum, trámite, TC); {} si no existe.
-	for t in leyes.get("tipos_ley", []):
-		if t["id"] == id:
-			return t
-	return {}
+	var arr: Variant = leyes.get("tipos_ley", [])
+	if not is_same(arr, _tipos_arr) or (arr as Array).size() != _tipos_n:
+		_tipos_idx = {}
+		for t in arr:
+			if not _tipos_idx.has(t["id"]):
+				_tipos_idx[t["id"]] = t
+		_tipos_arr = arr
+		_tipos_n = (arr as Array).size()
+	return _tipos_idx.get(id, {})
 
 
 func _votos_camara(propios: int, total: int, apoyo: float) -> int:
@@ -46,7 +56,7 @@ func _votos_camara(propios: int, total: int, apoyo: float) -> int:
 func apoyo_base(estado: EstadoSimulacion) -> float:
 	## Apoyo 0..1 de los parlamentarios que no son de tu bancada: base + capital + cohesión + el impulso de la luna de miel (D-BW, solo en las primeras semanas de gobierno).
 	var c: Dictionary = leyes["congreso"]
-	return clampf(float(c["apoyo_base"]) + float(c["peso_capital"]) * estado.ind("capital") + float(c["peso_cohesion"]) * estado.ind("cohesion")
+	return clampf(float(c["apoyo_base"]) + float(c["peso_capital"]) * float(estado.indicadores.get("capital", 0.0)) + float(c["peso_cohesion"]) * float(estado.indicadores.get("cohesion", 0.0))
 			+ LunaDeMiel.valor(leyes, LunaDeMiel.intensidad(estado, leyes), "bono_apoyo") + MotorPersonaje.apoyo_congreso(estado, leyes), 0.0, 1.0)
 
 
@@ -222,7 +232,7 @@ func presupuesto(efectos: Array, estado: EstadoSimulacion) -> Dictionary:
 	## (nunca un «no» seco: dice cuánto falta y qué hacer). Vacío si alcanza. Dueño, 7-dic-2026: «cuando el fiscal llega a 0
 	## nos sigue permitiendo usar cartas con fisco y eso está mal».
 	var c := costo_fiscal(efectos)
-	var caja := estado.ind("fiscal")
+	var caja := float(estado.indicadores.get("fiscal", 0.0))
 	if c <= 0.0 or c <= caja:
 		return {}
 	var msg := "La caja fiscal tiene %s puntos y esta acción pide %s." % [_coma(caja), _coma(c)]

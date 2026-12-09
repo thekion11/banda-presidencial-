@@ -147,7 +147,7 @@ func _cumplir_pendientes() -> Array[Dictionary]:
 			for ef in p["efectos"]:
 				_m.fx.aplicar_efecto(ef, 1.0, "")
 			res.append({"id": "dif_" + String(p["origen"]), "titulo": "Consecuencia de tu decisión", "descripcion": String(p.get("texto", "")), "hora": "09:00", "votacion": null, "efectos": p["efectos"], "menor": bool(p.get("carta", false))})
-			_m.estado.registrar_accion("consecuencia", {"origen": p["origen"]})
+			_m.estado.registrar_accion("consecuencia", {"origen": p["origen"]}, true)
 		else:
 			_indice()
 			if String(p["tipo"]) == "plazo" and _resuelta(p):
@@ -166,13 +166,27 @@ var _rel_mapa: Dictionary = {}  # actor -> relación, válido mientras no cambie
 
 func relacion_actor(id: String) -> float:
 	## Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
-	var firma := m.estado.decisiones.hash()
+	relaciones_memo()
+	return float(_rel_mapa[id]) if _rel_mapa.has(id) else _rel_base
+
+
+var _rel_lista: Array[Dictionary] = []  # última lista de relaciones_actores (solo lectura), válida mientras `_rel_firma` sea la firma de las decisiones
+var _rel_base: float = 0.0
+
+
+func relaciones_memo() -> Array[Dictionary]:
+	## Como relaciones_actores, pero memoizada por la firma de las decisiones y compartida (no se debe modificar): la consultan cada carta
+	## jugada, el gabinete y las consecuencias de los actores; antes cada uno recorría los eventos con actor por su cuenta (§EX).
+	var _m := m
+	var firma := _m.estado.decisiones.hash()
 	if firma != _rel_firma:
 		_rel_firma = firma
 		_rel_mapa.clear()
-		for a in relaciones_actores():
+		_rel_lista = relaciones_actores()
+		_rel_base = float(_m.catalogo_leyes["actores"]["base"])
+		for a in _rel_lista:
 			_rel_mapa[String(a["id"])] = float(a["relacion"])
-	return float(_rel_mapa.get(id, m.catalogo_leyes["actores"]["base"]))
+	return _rel_lista
 
 
 var director: DirectorEventos  # elige el evento aleatorio de la semana (sim/director_eventos.gd)
@@ -220,7 +234,7 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 	if aplicar and opciones == null:
 		for ef in evt["efectos_base"]:
 			_m.fx.aplicar_efecto(ef, 1.0, "")
-	_m.estado.registrar_accion("evento", {"id": evt["id"], "aplicado": aplicar})
+	_m.estado.registrar_accion("evento", {"id": evt["id"], "aplicado": aplicar}, true)
 	director.registrar(evt, semana_abs())  # deja constancia en lo ocurrido y en el historial del director
 	_m.mazo.incorporar(_m.mazo.ids_con_disponibilidad("evento", String(evt["id"])))  # desbloquea cartas ligadas a este evento
 	return res
@@ -228,24 +242,26 @@ func aplicar_evento(evt: Dictionary) -> Dictionary:
 
 func relacion_exterior(iso: String, base: float) -> float:
 	## Relación con un país vecino: valor base (data/vecinos.json) + efecto de los eventos «vecino» ya ocurridos en la partida (sin estado nuevo).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var rel := base
-	for evt in m.catalogo_eventos:
-		if String(evt.get("pais", "")) == iso and m.estado.eventos_ocurridos.has(String(evt["id"])):
+	for evt in _m.catalogo_eventos:
+		if String(evt.get("pais", "")) == iso and _m.estado.eventos_ocurridos.has(String(evt["id"])):
 			rel += float(evt.get("relacion_delta", 0.0))
 	for g in gestiones_exteriores().get(iso, []):
 		rel += float(g["relacion"])
-	rel += m.mod.vecinas.delta_relacion(iso)  # elecciones vecinas ya ocurridas (§EE)
+	rel += _m.mod.vecinas.delta_relacion(iso)  # elecciones vecinas ya ocurridas (§EE)
 	return clampf(rel, 0.0, 100.0)
 
 
 func gestiones_exteriores() -> Dictionary:
 	## PR-06: cartas de política exterior jugadas en la partida, por país: {iso: [{carta, titulo, relacion, turno}]}. Sirve para
 	## la relación con el vecino y para los pines del mapa del continente. Se deriva del registro de acciones (sin estado nuevo).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var res := {}
-	for a in m.estado.registro_acciones:
+	for a in _m.estado.registro_acciones:
 		if String(a["tipo"]) != "carta":
 			continue
-		var c: Dictionary = m._cartas_por_id.get(String(a["detalle"]["id"]), {})
+		var c: Dictionary = _m._cartas_por_id.get(String(a["detalle"]["id"]), {})
 		if not c.has("exterior"):
 			continue
 		var iso := String(a["detalle"].get("pais", c["exterior"]["pais"]))  # §EE: arrastrada sobre otro país del mapa
@@ -373,12 +389,14 @@ func mult_ventana(categoria: String) -> float:
 	## Multiplicador de las cartas de una categoría por las ventanas de oportunidad abiertas (PR-07). Se deriva de lo ocurrido y
 	## de las decisiones (sin estado nuevo): la ventana dura `semanas` desde el evento y, si pide una opción, solo se abre con ella.
 	var _m := m
-	_indice()
+	if _n_catalogo != _m.catalogo_eventos.size():  # = _indice() sin volver a resolver el motor (se llama en cada carta jugada, §EX)
+		_indice()
 	var mult := 1.0
 	var lista: Array = _ventana_cat.get(categoria, [])
 	if lista.is_empty():
 		return mult
-	var ahora := semana_abs()
+	var est := _m.estado
+	var ahora := est.dias_carrera / est.dias_por_turno + est.turno_actual  # = semana_abs()
 	for evt in lista:
 		var v: Dictionary = evt["ventana"]
 		var id := String(evt["id"])

@@ -38,7 +38,8 @@ func _cfg() -> Dictionary:
 
 
 func _asegurar() -> Dictionary:
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
 	if not e.economia.has("valores"):
 		var v := {}
 		for ind in _cfg()["indicadores"]:
@@ -95,6 +96,7 @@ func choque_evento(evento_id: String) -> void:
 func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}) -> void:
 	## Una carta ejecutada empuja la economía según su categoría (leyes.json › economia › cartas), en proporción a lo que se ejecutó.
 	## §DT-5: si es una ley que sube la caja, una parte de ese impulso queda como recaudación permanente (ver `recaudacion_semanal`).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var rq: Variant = carta.get("requisitos", null)
 	if rq != null and (rq as Dictionary).get("ley", null) != null:
 		var suma := 0.0
@@ -102,7 +104,7 @@ func carta_jugada(categoria: String, escala: float = 1.0, carta: Dictionary = {}
 			suma += maxf(0.0, float(ef["delta"])) * escala if String(ef["ind"]) == "fiscal" else 0.0
 		if suma > 0.0:
 			_asegurar()
-			m.estado.economia["leyes_fiscales"] = float(m.estado.economia.get("leyes_fiscales", 0.0)) + suma
+			_m.estado.economia["leyes_fiscales"] = float(_m.estado.economia.get("leyes_fiscales", 0.0)) + suma
 	var c: Dictionary = _cfg()["cartas"]
 	if c.has(categoria):
 		_empujar(c[categoria], escala)
@@ -132,10 +134,11 @@ func _preparar() -> void:
 func amanecer() -> void:
 	## Paso semanal: vuelta a la media, ruido de la semana y enlaces entre indicadores (todo calculado sobre los valores de la semana anterior);
 	## cada `semanas_informe` guarda un punto de la serie; en gobierno, la economía mueve la aprobación y la caja fiscal dentro de sus topes.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if _ids.is_empty():
 		_preparar()
 	var cfg := _cfg()
-	var e := m.estado
+	var e := _m.estado
 	var v := _asegurar()
 	var n := _ids.size()
 	var semana := int(e.economia["semana"]) + 1  # contador propio: el calendario de la partida reinicia la semana al pasar de campaña a gobierno
@@ -176,10 +179,10 @@ func amanecer() -> void:
 	e.economia["acum"] = [0.0, 0.0]
 	if not is_zero_approx(apr):
 		var a0 := e.ind("aprobacion")
-		m.fx.delta_aprobacion(apr, "")
-		m.fx.anotar("aprobacion", String(cfg["texto_motivo"]), e.ind("aprobacion") - a0)
+		_m.fx.delta_aprobacion(apr, "")
+		_m.fx.anotar("aprobacion", String(cfg["texto_motivo"]), e.ind("aprobacion") - a0)
 	if not is_zero_approx(fis):
-		m.fx.sumar_ind("fiscal", fis, String(cfg["texto_motivo_fiscal"]))
+		_m.fx.sumar_ind("fiscal", fis, String(cfg["texto_motivo_fiscal"]))
 
 
 func recaudacion_semanal() -> float:
@@ -196,9 +199,10 @@ func recaudacion_semanal() -> float:
 
 func toca_informe() -> bool:
 	## ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	_asegurar()
-	var serie: Array = m.estado.economia["serie"]
-	return serie.size() > 1 and int(serie.back()["semana"]) == int(m.estado.economia["semana"])
+	var serie: Array = _m.estado.economia["serie"]
+	return serie.size() > 1 and int(serie.back()["semana"]) == int(_m.estado.economia["semana"])
 
 
 func proyeccion(id: String, semanas: int = 0) -> Dictionary:
@@ -215,13 +219,23 @@ static func _proyectar(ind: Dictionary, x: float, base: float, semanas: int) -> 
 	return {"min": maxf(float(ind["min"]), esperado - banda), "max": minf(float(ind["max"]), esperado + banda)}
 
 
-func informe() -> Dictionary:
+func informe(diferir: bool = false) -> Dictionary:
 	## Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,
 	## proy_max, bueno_si_sube}], tasa: {valor, anterior, decision}, comunicado, serie}. `anterior` es el informe previo (o el inicio).
-	var cfg := _cfg()
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := _asegurar()
-	var serie: Array = m.estado.economia["serie"]
+	var serie: Array = _m.estado.economia["serie"]
 	var previo: Dictionary = serie[serie.size() - 2]["valores"] if toca_informe() else serie.back()["valores"]
+	if diferir:  # todo el informe se arma después (completar_informe) con lo de hoy, que se guarda aquí; los puntos de la serie no cambian tras agregarse (§EX)
+		return {"_diferido": {"valores": v.duplicate(), "previo": previo, "semana": int(_m.estado.economia["semana"]), "serie": serie.duplicate(), "fiscal": _m.estado.ind("fiscal")}}
+	var inf_base := _informe_base(v, previo, int(_m.estado.economia["semana"]), serie.duplicate())
+	inf_base.merge(InformeEconomia.ampliar(self, _cfg(), inf_base))  # resumen, tabla a tres años, corredor de la tasa, escenarios y riesgos
+	return inf_base
+
+
+func _informe_base(v: Dictionary, previo: Dictionary, semana: int, serie: Array) -> Dictionary:
+	## Filas, tasa, inflación y comunicado del informe (la parte corta), con los valores dados.
+	var cfg := _cfg()
 	var paso := float(cfg["paso_tasa"])
 	var filas: Array[Dictionary] = []
 	var base_h := float(cfg["semanas_proyeccion"])
@@ -240,10 +254,27 @@ func informe() -> Dictionary:
 	var inf := _visible(float(v["inflacion"]), int(_def("inflacion")["decimales"]))
 	var clave := "en_meta" if inf >= float(meta_inf["min"]) and inf <= float(meta_inf["max"]) else ("sobre_meta" if inf > float(meta_inf["max"]) else "bajo_meta")
 	var te: Dictionary = cfg["textos_estado"]
-	var inf_base := {"semana": int(m.estado.economia["semana"]), "filas": filas, "grupos": cfg["grupos"], "inflacion": {"estado": clave, "texto": String(te[clave])}, "texto_tasa": String(te[decision]), "tasa": {"valor": snappedf(float(v["tasa"]), paso), "anterior": snappedf(float(previo["tasa"]), paso), "cambio": d_tasa, "decision": decision},
-			"comunicado": "%s %s" % [String(cfg["comunicados"]["tasa"][decision]), String(cfg["comunicados"]["inflacion"][clave])], "serie": serie.duplicate()}  # copia superficial: los puntos de la serie no se modifican tras agregarse (cada uno es un diccionario nuevo)
-	inf_base.merge(InformeEconomia.ampliar(self, cfg, inf_base))  # resumen, tabla a tres años, corredor de la tasa, escenarios y riesgos
+	var inf_base := {"semana": semana, "filas": filas, "grupos": cfg["grupos"], "inflacion": {"estado": clave, "texto": String(te[clave])}, "texto_tasa": String(te[decision]), "tasa": {"valor": snappedf(float(v["tasa"]), paso), "anterior": snappedf(float(previo["tasa"]), paso), "cambio": d_tasa, "decision": decision},
+			"comunicado": "%s %s" % [String(cfg["comunicados"]["tasa"][decision]), String(cfg["comunicados"]["inflacion"][clave])], "serie": serie}  # copia superficial: los puntos de la serie no se modifican tras agregarse (cada uno es un diccionario nuevo)
 	return inf_base
+
+
+var diferir_informe := false  # Partida.reproducir: los avisos de las semanas ya jugadas nadie los ve; la parte larga del informe se arma solo si se pide (§EX)
+
+
+func completar_informe(inf: Dictionary) -> void:
+	## Arma la parte larga de un informe diferido con los valores guardados al publicarlo: queda igual que si se hubiera armado entonces.
+	if not inf.has("_diferido"):
+		return
+	var d: Dictionary = inf["_diferido"]
+	inf.erase("_diferido")
+	inf.merge(_informe_base(d["valores"], d["previo"], int(d["semana"]), d["serie"]))
+	inf.merge(InformeEconomia.ampliar(self, _cfg(), inf, d["valores"], float(d["fiscal"])))
+
+
+func descripcion_informe(inf: Dictionary) -> String:
+	## Texto del aviso del informe (el comunicado y la advertencia de que es ilustrativo); "" si el informe está diferido.
+	return "" if inf.has("_diferido") else "%s %s" % [String(inf["comunicado"]), String(_cfg()["texto_ilustrativo"])]
 
 
 func evento_informe() -> Dictionary:
@@ -251,6 +282,6 @@ func evento_informe() -> Dictionary:
 	if not toca_informe():
 		return {}
 	var cfg := _cfg()
-	var inf := informe()
-	return {"id": "eco_informe", "titulo": String(cfg["titulo_informe"]), "descripcion": "%s %s" % [String(inf["comunicado"]), String(cfg["texto_ilustrativo"])], "hora": String(cfg["hora_informe"]),
+	var inf := informe(diferir_informe)
+	return {"id": "eco_informe", "titulo": String(cfg["titulo_informe"]), "descripcion": descripcion_informe(inf), "hora": String(cfg["hora_informe"]),
 			"votacion": null, "efectos": [], "menor": false, "informe": inf}

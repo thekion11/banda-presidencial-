@@ -25,8 +25,9 @@ func _cfg() -> Dictionary:
 
 func usados() -> int:
 	## Canjes hechos en el mandato actual (el contador se reinicia con cada periodo de la carrera).
-	var st: Dictionary = m.estado.extra.get("canje_promesa", {})
-	return int(st.get("usados", 0)) if int(st.get("ciclo", -1)) == m.estado.ciclo else 0
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var st: Dictionary = _m.estado.extra.get("canje_promesa", {})
+	return int(st.get("usados", 0)) if int(st.get("ciclo", -1)) == _m.estado.ciclo else 0
 
 
 func restantes() -> int:
@@ -35,7 +36,8 @@ func restantes() -> int:
 
 
 func _en_mano(carta_id: String) -> bool:
-	for c in m.estado.mano:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	for c in _m.estado.mano:
 		if String(c["id"]) == carta_id:
 			return true
 	return false
@@ -61,9 +63,10 @@ func motivo_promesa(carta_id: String) -> String:
 
 func promesas() -> Array[Dictionary]:
 	## Salida para la UI: promesas pendientes (sin repetir carta) con {carta_id, titulo, motivo}; motivo "" = se puede canjear.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	var vistas := {}
-	for p in m.estado.promesas_pendientes():
+	for p in _m.estado.promesas_pendientes():
 		var cid := String(p["carta_id"])
 		if vistas.has(cid):
 			continue

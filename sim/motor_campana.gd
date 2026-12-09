@@ -28,10 +28,11 @@ func _cfg() -> Dictionary:
 
 func _st() -> Dictionary:
 	## Estado de la campaña en curso (solo lectura: se escribe al actuar; cada campaña parte con su presupuesto completo).
-	var st: Dictionary = m.estado.extra.get("campana", {})
-	if int(st.get("ciclo", -1)) == m.estado.ciclo:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var st: Dictionary = _m.estado.extra.get("campana", {})
+	if int(st.get("ciclo", -1)) == _m.estado.ciclo:
 		return st
-	return {"ciclo": m.estado.ciclo, "fondo": float(_cfg()["fondo_inicial"]), "spots": 0, "usos": {}}
+	return {"ciclo": _m.estado.ciclo, "fondo": float(_cfg()["fondo_inicial"]), "spots": 0, "usos": {}}
 
 
 func coherencia(apertura: String, mensaje: String, cierre: String) -> float:
@@ -49,7 +50,8 @@ func coherencia(apertura: String, mensaje: String, cierre: String) -> float:
 
 func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary:
 	## ¿Se puede grabar este spot ahora? {ok, costo, coherencia} o {ok:false, razon}.
-	if m.estado.etapa != "campana" or m.estado.eleccion_pendiente(int(m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.estado.etapa != "campana" or _m.estado.eleccion_pendiente(int(_m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
 		return {"ok": false, "razon": "camp_fuera_de_etapa"}
 	var s: Dictionary = _cfg()["spot"]
 	var st := _st()
@@ -58,7 +60,7 @@ func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictio
 		return {"ok": false, "razon": "camp_opcion_invalida"}
 	if int(st["spots"]) >= int(s["max_por_campana"]):
 		return {"ok": false, "razon": "camp_tope_spots"}
-	if int(st["usos"].get("spot", -1)) == m.estado.turno_actual:
+	if int(st["usos"].get("spot", -1)) == _m.estado.turno_actual:
 		return {"ok": false, "razon": "camp_ya_esta_semana"}
 	if float(st["fondo"]) < float(s["costo_fondo"]):
 		return {"ok": false, "razon": "camp_sin_fondo"}
@@ -67,13 +69,14 @@ func verificar_spot(apertura: String, mensaje: String, cierre: String) -> Dictio
 
 func verificar_terreno(accion: String, region: String) -> Dictionary:
 	## ¿Se puede hacer este trabajo en terreno ahora? {ok, costo} o {ok:false, razon}.
-	if m.estado.etapa != "campana" or m.estado.eleccion_pendiente(int(m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.estado.etapa != "campana" or _m.estado.eleccion_pendiente(int(_m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
 		return {"ok": false, "razon": "camp_fuera_de_etapa"}
 	var a := Datos.por_id(_cfg()["terreno"], accion)
-	if a.is_empty() or (bool(a["regional"]) and not m.estado.aprobacion_regional.has(region)):
+	if a.is_empty() or (bool(a["regional"]) and not _m.estado.aprobacion_regional.has(region)):
 		return {"ok": false, "razon": "camp_opcion_invalida"}
 	var st := _st()
-	if int(st["usos"].get("terreno", -1)) == m.estado.turno_actual:
+	if int(st["usos"].get("terreno", -1)) == _m.estado.turno_actual:
 		return {"ok": false, "razon": "camp_ya_esta_semana"}
 	if float(st["fondo"]) < float(a["costo_fondo"]):
 		return {"ok": false, "razon": "camp_sin_fondo"}
@@ -81,12 +84,13 @@ func verificar_terreno(accion: String, region: String) -> Dictionary:
 
 
 func _aplicar(efectos: Array, escala: float, region: String) -> Array:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var hechos: Array = []
 	for ef in efectos:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"]) * escala}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "regional" if region != "" else "nacional"
-		m.fx.aplicar_efecto(e2, 1.0, region)
+		_m.fx.aplicar_efecto(e2, 1.0, region)
 		hechos.append({"ind": ef["ind"], "delta": float(e2["delta"])})
 	return hechos
 
@@ -94,10 +98,11 @@ func _aplicar(efectos: Array, escala: float, region: String) -> Array:
 func grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionary:
 	## Graba y emite un spot de la franja: aplica el efecto del mensaje por la coherencia de tono; un cierre de ataque puede salir mal.
 	## Se registra en el guardado. {ok, coherencia, salio_mal, efectos} o {ok:false, razon} sin cambiar nada.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar_spot(apertura, mensaje, cierre)
 	if not bool(v["ok"]):
 		return v
-	var e := m.estado
+	var e := _m.estado
 	var s: Dictionary = _cfg()["spot"]
 	var st := _st()
 	e.registrar_entrada("camp", {"accion": "spot", "a": apertura, "b": mensaje, "c": cierre})
@@ -106,7 +111,7 @@ func grabar_spot(apertura: String, mensaje: String, cierre: String) -> Dictionar
 	st["usos"]["spot"] = e.turno_actual
 	e.extra["campana"] = st
 	var ci := Datos.por_id(s["cierres"], cierre)
-	_azar.seed = Huella.fnv32("%d:%d:camp:spot:%s%s%s" % [e.semilla, m.eventos.semana_abs(), apertura, mensaje, cierre])
+	_azar.seed = Huella.fnv32("%d:%d:camp:spot:%s%s%s" % [e.semilla, _m.eventos.semana_abs(), apertura, mensaje, cierre])
 	var mal := _azar.randf() < float(ci.get("riesgo", 0.0))
 	var efectos := _aplicar(s["mal"] if mal else Datos.por_id(s["mensajes"], mensaje)["efectos"], 1.0 if mal else float(v["coherencia"]), "")
 	e.registrar_accion("spot_campana", {"apertura": apertura, "mensaje": mensaje, "cierre": cierre, "mal": mal})
@@ -140,6 +145,7 @@ func reproducir(ent: Dictionary) -> void:
 
 func vista() -> Dictionary:
 	## Para la interfaz (solo lectura): {fondo, spots_restantes, spot_esta_semana, terreno_esta_semana}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	return {"fondo": float(st["fondo"]), "spots_restantes": maxi(0, int(_cfg()["spot"]["max_por_campana"]) - int(st["spots"])),
-			"spot_esta_semana": int(st["usos"].get("spot", -1)) == m.estado.turno_actual, "terreno_esta_semana": int(st["usos"].get("terreno", -1)) == m.estado.turno_actual}
+			"spot_esta_semana": int(st["usos"].get("spot", -1)) == _m.estado.turno_actual, "terreno_esta_semana": int(st["usos"].get("terreno", -1)) == _m.estado.turno_actual}

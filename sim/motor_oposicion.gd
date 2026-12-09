@@ -37,9 +37,10 @@ func _st() -> Dictionary:
 
 func semanas() -> int:
 	## Cuántas semanas dura este periodo de oposición (la duración elegida, o la corta por defecto).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var d: Dictionary = _cfg()["duraciones"]
-	var elegida := String(m.estado.opo.get("semanas", "")) if int(m.estado.opo.get("ciclo", -1)) == m.estado.ciclo else ""
-	return int(d[elegida]["semanas"]) if d.has(elegida) else int(m.catalogo_leyes["oposicion"]["semanas"])
+	var elegida := String(_m.estado.opo.get("semanas", "")) if int(_m.estado.opo.get("ciclo", -1)) == _m.estado.ciclo else ""
+	return int(d[elegida]["semanas"]) if d.has(elegida) else int(_m.catalogo_leyes["oposicion"]["semanas"])
 
 
 func multiplicador(carta: Dictionary, ef: Dictionary) -> float:
@@ -52,16 +53,18 @@ func multiplicador(carta: Dictionary, ef: Dictionary) -> float:
 
 func prob_negociar() -> float:
 	## Probabilidad de éxito al negociar una comisión o una mesa con el gobierno: sale de tu peso en el Congreso (bancada, aliados y cohesión).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["negociacion"]
-	return clampf(float(c["base"]) + float(c["peso_bloqueo"]) * m.eventos.prob_bloqueo() + m.mod.personaje.reaccion("oposicion_mesa"), float(c["min"]), float(c["max"]))
+	return clampf(float(c["base"]) + float(c["peso_bloqueo"]) * _m.eventos.prob_bloqueo() + _m.mod.personaje.reaccion("oposicion_mesa"), float(c["min"]), float(c["max"]))
 
 
 func bono_bloqueo() -> float:
 	## Lo que suman tus comisiones a la probabilidad de que tu postura prospere en las votaciones del gobierno.
-	if m.estado.etapa != "oposicion" or int(m.estado.opo.get("ciclo", -1)) != m.estado.ciclo:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.estado.etapa != "oposicion" or int(_m.estado.opo.get("ciclo", -1)) != _m.estado.ciclo:
 		return 0.0
 	var total := 0.0
-	for id in m.estado.opo["comisiones"]:
+	for id in _m.estado.opo["comisiones"]:
 		total += float(Datos.por_id(_cfg()["comisiones"], String(id)).get("prob_bloqueo", 0.0))
 	return total
 
@@ -119,27 +122,30 @@ func verificar(accion: String, id: String) -> Dictionary:
 
 
 func _aplicar(efectos: Array, escala: float = 1.0) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	for ef in efectos:
-		m.fx.aplicar_efecto({"ind": ef["ind"], "delta": float(ef["delta"]) * escala, "alcance": "nacional"}, 1.0, "")
+		_m.fx.aplicar_efecto({"ind": ef["ind"], "delta": float(ef["delta"]) * escala, "alcance": "nacional"}, 1.0, "")
 
 
 func _suerte(clave: String, prob: float) -> bool:
-	_azar.seed = Huella.fnv32("%d:%d:opo:%s" % [m.estado.semilla, m.eventos.semana_abs(), clave])
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	_azar.seed = Huella.fnv32("%d:%d:opo:%s" % [_m.estado.semilla, _m.eventos.semana_abs(), clave])
 	return _azar.randf() < prob
 
 
 func actuar(accion: String, id: String) -> Dictionary:
 	## Ejecuta una acción de oposición y la registra en el guardado. {ok, exito, efectos, texto} o {ok:false, razon} sin cambiar nada.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar(accion, id)
 	if not bool(v["ok"]):
 		return v
-	var e := m.estado
+	var e := _m.estado
 	var cfg := _cfg()
 	var st := _st()
 	e.opo = st  # a partir de la primera acción el periodo tiene estado propio
 	e.registrar_entrada("opo", {"accion": accion, "id": id})
 	if float(v.get("costo", 0.0)) > 0.0:
-		m.fx.sumar_ind("capital", -float(v["costo"]))
+		_m.fx.sumar_ind("capital", -float(v["costo"]))
 	var exito := true
 	var efectos: Array = []
 	match accion:
@@ -174,9 +180,10 @@ func actuar(accion: String, id: String) -> Dictionary:
 
 func amanecer() -> void:
 	## Cada semana de oposición: el beneficio de las comisiones que presides.
-	if int(m.estado.opo.get("ciclo", -1)) != m.estado.ciclo:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if int(_m.estado.opo.get("ciclo", -1)) != _m.estado.ciclo:
 		return
-	for id in m.estado.opo["comisiones"]:
+	for id in _m.estado.opo["comisiones"]:
 		_aplicar(Datos.por_id(_cfg()["comisiones"], String(id)).get("semanal", []))
 
 

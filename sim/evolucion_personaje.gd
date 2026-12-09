@@ -33,9 +33,10 @@ func _ext() -> Dictionary:
 
 
 func _asegurar() -> Dictionary:
-	if not m.estado.extra.has("evolucion"):
-		m.estado.extra["evolucion"] = {"exp": {}, "crisis": {}, "esc": {}, "rev": 0, "ult_rev": 0, "en_crisis": false, "gastada": 0, "cambio": 0}
-	return m.estado.extra["evolucion"]
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("evolucion"):
+		_m.estado.extra["evolucion"] = {"exp": {}, "crisis": {}, "esc": {}, "rev": 0, "ult_rev": 0, "en_crisis": false, "gastada": 0, "cambio": 0}
+	return _m.estado.extra["evolucion"]
 
 
 func _activa() -> bool:
@@ -44,10 +45,11 @@ func _activa() -> bool:
 
 func experiencia() -> int:
 	## Experiencia ganada en toda la carrera (gobiernos completos + hechos de cada gobierno, con tope por gobierno). 0 sin personaje propio.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not _activa():
 		return 0
 	var suma := 0
-	for c in m.estado.carrera:
+	for c in _m.estado.carrera:
 		if String(c["resultado"]) == "fin_mandato":
 			suma += int(_cfg()["exp_por_evento"]["gobierno_completo"])
 	var ex: Dictionary = _ext().get("exp", {})
@@ -63,12 +65,13 @@ func disponible() -> int:
 
 func exp_gobierno() -> int:
 	## Experiencia del gobierno en curso según lo vivido hasta ahora (acotada a tope_por_gobierno).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	if not _activa() or m.estado.etapa != "gobierno":
+	if not _activa() or _m.estado.etapa != "gobierno":
 		return 0
 	var ev: Dictionary = c["exp_por_evento"]
-	var clave := str(m.estado.ciclo)
-	var cumplidas := m.estado.promesas_campana.size() - m.estado.promesas_pendientes().size()
+	var clave := str(_m.estado.ciclo)
+	var cumplidas := _m.estado.promesas_campana.size() - _m.estado.promesas_pendientes().size()
 	var n := cumplidas * int(ev["ley_emblematica"]) + int(_ext().get("crisis", {}).get(clave, 0)) * int(ev["crisis_superada"]) \
 			+ int(_ext().get("esc", {}).get(clave, 0)) * int(ev["escandalo_sobrevivido"])
 	return mini(n, int(c["tope_por_gobierno"]))
@@ -91,23 +94,24 @@ func factor_contra() -> float:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: anota crisis superadas, escándalos sobrevividos y la experiencia del gobierno en curso.
-	if not _activa() or m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _activa() or _m.estado.etapa != "gobierno":
 		return
-	var clave := str(m.estado.ciclo)
-	if m.estado.semanas_en_crisis > 0 and not bool(_ext().get("en_crisis", false)):
+	var clave := str(_m.estado.ciclo)
+	if _m.estado.semanas_en_crisis > 0 and not bool(_ext().get("en_crisis", false)):
 		_asegurar()["en_crisis"] = true
-	elif m.estado.semanas_en_crisis == 0 and bool(_ext().get("en_crisis", false)):
+	elif _m.estado.semanas_en_crisis == 0 and bool(_ext().get("en_crisis", false)):
 		var st := _asegurar()
 		st["en_crisis"] = false
 		st["crisis"][clave] = int(st["crisis"].get(clave, 0)) + 1
-		m.estado.registrar_accion("evolucion", {"hecho": "crisis_superada"})
-	var rev := m.mod.personaje.revelados().size()
+		_m.estado.registrar_accion("evolucion", {"hecho": "crisis_superada"})
+	var rev := _m.mod.personaje.revelados().size()
 	if rev > int(_ext().get("rev", 0)):
 		var st := _asegurar()
 		st["esc"][clave] = int(st["esc"].get(clave, 0)) + rev - int(st["rev"])
 		st["rev"] = rev
-		st["ult_rev"] = m.eventos.semana_abs()
-		m.estado.registrar_accion("evolucion", {"hecho": "escandalo_sobrevivido"})
+		st["ult_rev"] = _m.eventos.semana_abs()
+		_m.estado.registrar_accion("evolucion", {"hecho": "escandalo_sobrevivido"})
 	var n := exp_gobierno()
 	if n > int(_ext().get("exp", {}).get(clave, 0)):
 		_asegurar()["exp"][clave] = n
@@ -115,11 +119,12 @@ func amanecer() -> void:
 
 func verificar_cambio(nuevo: String) -> Dictionary:
 	## ¿Se puede cambiar al estilo `nuevo` entre gobiernos? Una vez por periodo, pagando experiencia. En gobierno se usa MotorPersonaje.
-	if not _activa() or m.estado.etapa == "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _activa() or _m.estado.etapa == "gobierno":
 		return {"ok": false, "razon": "evo_solo_entre_gobiernos"}
-	if not m.catalogo_leyes["personaje"]["estilos"].has(nuevo) or nuevo == m.mod.personaje.estilo():
+	if not _m.catalogo_leyes["personaje"]["estilos"].has(nuevo) or nuevo == _m.mod.personaje.estilo():
 		return {"ok": false, "razon": "personaje_estilo"}
-	if int(_ext().get("cambio", 0)) == m.estado.ciclo:
+	if int(_ext().get("cambio", 0)) == _m.estado.ciclo:
 		return {"ok": false, "razon": "evo_estilo_usado"}
 	if disponible() < int(_cfg()["costo_cambio_estilo_exp"]):
 		return {"ok": false, "razon": "evo_sin_experiencia"}
@@ -137,11 +142,12 @@ func cambiar_estilo(nuevo: String) -> Dictionary:
 
 
 func _aplicar(nuevo: String) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _asegurar()
 	st["gastada"] = int(st["gastada"]) + int(_cfg()["costo_cambio_estilo_exp"])
-	st["cambio"] = m.estado.ciclo
-	m.mod.personaje.fijar_estilo(nuevo)
-	m.estado.registrar_accion("personaje_estilo", {"estilo": nuevo})
+	st["cambio"] = _m.estado.ciclo
+	_m.mod.personaje.fijar_estilo(nuevo)
+	_m.estado.registrar_accion("personaje_estilo", {"estilo": nuevo})
 
 
 func reproducir(ent: Dictionary) -> void:

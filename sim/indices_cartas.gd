@@ -16,6 +16,11 @@ var r_cat := PackedInt32Array()
 var r_cond := PackedByteArray()
 var r_cats: Array[String] = []
 var disp: Dictionary = {}  # clave de disponibilidad -> valor normalizado -> cartas, en el orden del catálogo
+var cats: Array[String] = []  # todas las categorías del catálogo, en orden de aparición
+var info: Dictionary = {}  # id -> índice de su categoría en `cats` * 2 + 1 si tiene condiciones de disponibilidad (para revisar mazos sin llamar a disponible por carta)
+var nr_ids := PackedStringArray()  # cartas diseñadas (no_reales) en arrays paralelos: id y su `info`
+var nr_info := PackedInt32Array()
+var por_propuesta: Dictionary = {}  # propuesta del Comité -> ids de las cartas que la abren, en el orden del catálogo (§EX)
 
 
 static func clave(v: Variant) -> String:
@@ -38,6 +43,11 @@ static func construir(cartas: Array) -> IndicesCartas:
 		x.por_id[id] = c
 		var real := tipo_real(c)
 		x.es_real[id] = real
+		var ca := String(c["categoria"])
+		if not x.cats.has(ca):
+			x.cats.append(ca)
+		var inf := x.cats.find(ca) * 2 + (1 if c.get("disponibilidad", null) != null else 0)
+		x.info[id] = inf
 		if real:
 			x.reales.append(c)
 			x.r_ids.append(id)
@@ -48,6 +58,13 @@ static func construir(cartas: Array) -> IndicesCartas:
 			x.r_cond.append(1 if c.get("disponibilidad", null) != null else 0)
 		else:
 			x.no_reales.append(c)
+			x.nr_ids.append(id)
+			x.nr_info.append(inf)
+		var pr: Variant = c.get("abre_propuesta_comite", null)
+		if pr != null:
+			if not x.por_propuesta.has(pr):
+				x.por_propuesta[pr] = []
+			x.por_propuesta[pr].append(id)
 		var d: Variant = c.get("disponibilidad", null)
 		if d == null:
 			continue
@@ -61,3 +78,16 @@ static func construir(cartas: Array) -> IndicesCartas:
 				x.disp[k][vk] = []
 			x.disp[k][vk].append(c)
 	return x
+
+
+func que_abren(prop_id: String, catalogo: Array) -> Array[String]:
+	## Ids de las cartas que abren la propuesta del Comité, en el orden del catálogo. Usa el índice si el catálogo es el indexado
+	## (una prueba puede agregar cartas sueltas: entonces se recorre el catálogo como antes).
+	var res: Array[String] = []
+	if n == catalogo.size():
+		res.assign(por_propuesta.get(prop_id, []))
+		return res
+	for c in catalogo:
+		if c.get("abre_propuesta_comite", null) == prop_id:
+			res.append(String(c["id"]))
+	return res

@@ -66,10 +66,11 @@ func costo_base() -> float:
 
 func verificar(accion: String, id: String, dir: int) -> Dictionary:
 	## ¿Se puede ajustar (dir ±1) o derogar ese subsidio ahora? {ok} o {ok:false, razon}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var s := subsidio(id)
 	if _cfg().is_empty() or s.is_empty() or not accion in ["ajustar", "derogar"]:
 		return {"ok": false, "razon": "subsidio_invalido"}
-	if m.estado.etapa != "gobierno":
+	if _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "subsidio_fuera_gobierno"}
 	if not bool(s["flexible"]):
 		return {"ok": false, "razon": "subsidio_inflexible"}
@@ -80,7 +81,7 @@ func verificar(accion: String, id: String, dir: int) -> Dictionary:
 		return {"ok": true}
 	if dir != 1 and dir != -1:
 		return {"ok": false, "razon": "subsidio_invalido"}
-	if st["sem"].has(id) and m.eventos.semana_abs() - int(st["sem"][id]) < int(_cfg()["semanas_entre_ajustes"]):
+	if st["sem"].has(id) and _m.eventos.semana_abs() - int(st["sem"][id]) < int(_cfg()["semanas_entre_ajustes"]):
 		return {"ok": false, "razon": "subsidio_ajustado"}
 	var nuevo := factor(id) + float(dir) * float(_cfg()["ajuste_paso"])
 	var lo := float(_cfg()["factor_min"])
@@ -109,10 +110,11 @@ func derogar(id: String) -> Dictionary:
 
 
 func _ejecutar(accion: String, id: String, dir: int) -> Dictionary:
-	if not m.estado.extra.has("subsidios"):
-		m.estado.extra["subsidios"] = {"f": {}, "der": {}, "sem": {}}
-	var st: Dictionary = m.estado.extra["subsidios"]
-	var sem := m.eventos.semana_abs()
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("subsidios"):
+		_m.estado.extra["subsidios"] = {"f": {}, "der": {}, "sem": {}}
+	var st: Dictionary = _m.estado.extra["subsidios"]
+	var sem := _m.eventos.semana_abs()
 	var motivo := String(_cfg()["texto_motivo"])
 	var delta := 0.0
 	if accion == "derogar":
@@ -122,19 +124,20 @@ func _ejecutar(accion: String, id: String, dir: int) -> Dictionary:
 		st["f"][id] = factor(id) + float(dir) * float(_cfg()["ajuste_paso"])
 		st["sem"][id] = sem
 		delta = float(_cfg()["aprobacion_alza"]) if dir > 0 else float(_cfg()["aprobacion_recorte"])
-	m.fx.delta_aprobacion(delta, "")
-	m.fx.anotar("aprobacion", motivo, delta)
-	m.estado.registrar_accion("subsidio", {"accion": accion, "id": id, "dir": dir})
+	_m.fx.delta_aprobacion(delta, "")
+	_m.fx.anotar("aprobacion", motivo, delta)
+	_m.estado.registrar_accion("subsidio", {"accion": accion, "id": id, "dir": dir})
 	return {"ok": true, "factor": factor(id)}
 
 
 func amanecer() -> void:
 	## Cobra cada semana de gobierno la diferencia de gasto permanente respecto de la partida (ahorro si se recortó).
-	if _cfg().is_empty() or m.estado.etapa != "gobierno" or not m.estado.extra.has("subsidios"):
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or not _m.estado.extra.has("subsidios"):
 		return
 	var d := costo_base() - costo_total()
 	if not is_zero_approx(d):
-		m.fx.sumar_ind("fiscal", d, String(_cfg()["texto_motivo"]))
+		_m.fx.sumar_ind("fiscal", d, String(_cfg()["texto_motivo"]))
 
 
 func panel() -> Dictionary:

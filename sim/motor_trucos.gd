@@ -54,7 +54,8 @@ func paso(clave: String) -> float:
 
 func estadisticas() -> Array[Dictionary]:
 	## Lista de lo que se puede tocar ahora: [{clave, nombre, valor}].
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
 	var res: Array[Dictionary] = []
 	var nombres := {"aprobacion": "Aprobación nacional", "capital": "Capital político", "cohesion": "Cohesión", "fiscal": "Caja fiscal"}
 	for k in INDICADORES:
@@ -70,8 +71,8 @@ func estadisticas() -> Array[Dictionary]:
 	alis.sort()
 	for a in alis:
 		res.append({"clave": "aliado:" + String(a), "nombre": "Satisfacción " + String(a), "valor": float(e.coalicion[a].get("satisfaccion", 0.0))})
-	for ind in m.catalogo_leyes.get("economia", {}).get("indicadores", []):
-		res.append({"clave": "eco:" + String(ind["id"]), "nombre": String(ind["nombre"]), "valor": m.economia.valor(String(ind["id"]))})
+	for ind in _m.catalogo_leyes.get("economia", {}).get("indicadores", []):
+		res.append({"clave": "eco:" + String(ind["id"]), "nombre": String(ind["nombre"]), "valor": _m.economia.valor(String(ind["id"]))})
 	return res
 
 
@@ -100,23 +101,24 @@ func _valor(clave: String) -> float:
 
 
 func _ejecutar(clave: String, delta: float) -> void:
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
 	var st: Dictionary = e.extra.get("trucos", {"usos": 0}).duplicate()
 	st["usos"] = int(st["usos"]) + 1
 	e.extra["trucos"] = st
 	if clave in INDICADORES:
-		m.fx.sumar_ind(clave, delta)
+		_m.fx.sumar_ind(clave, delta)
 	elif clave == "movimientos":
 		e.pa_actual = maxi(0, e.pa_actual + int(delta))
 	elif clave == "internos":
 		e.internos_actual = maxi(0, e.internos_actual + int(delta))
 	elif clave.begins_with("region:"):
-		m.fx.regiones.aplicar_delta(e, delta, clave.substr(7), 0.0)
+		_m.fx.regiones.aplicar_delta(e, delta, clave.substr(7), 0.0)
 	elif clave.begins_with("aliado:"):
 		var c: Dictionary = e.coalicion[clave.substr(7)]
 		c["satisfaccion"] = clampf(float(c["satisfaccion"]) + delta, 0.0, 100.0)
 	elif clave.begins_with("eco:"):
-		m.economia.ajustar({clave.substr(4): delta})
+		_m.economia.ajustar({clave.substr(4): delta})
 
 
 func reproducir(ent: Dictionary) -> void:

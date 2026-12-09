@@ -156,14 +156,14 @@ static func normalizar(v: Variant) -> Variant:
 	return v
 
 
-func registrar_accion(tipo: String, detalle: Dictionary) -> void:
-	## Agrega al registro de acciones (para la interfaz y los resúmenes) una acción ya ocurrida; no entra al guardado.
-	registro_acciones.append({"turno": turno_actual, "dia": dia_actual, "etapa": etapa, "tipo": tipo, "detalle": detalle.duplicate(true)})
+func registrar_accion(tipo: String, detalle: Dictionary, propio := false) -> void:
+	## Agrega al registro de acciones (para la interfaz y los resúmenes) una acción ya ocurrida; no entra al guardado. `propio`: el detalle es un diccionario nuevo que nadie más guarda (no se copia, §EX).
+	registro_acciones.append({"turno": turno_actual, "dia": dia_actual, "etapa": etapa, "tipo": tipo, "detalle": detalle if propio else detalle.duplicate(true)})
 
 
-func registrar_entrada(tipo: String, datos: Dictionary) -> void:
-	## Agrega al historial del guardado una decisión del jugador (tipo + datos); es lo único que se reproduce al cargar.
-	var e: Dictionary = datos.duplicate(true)
+func registrar_entrada(tipo: String, datos: Dictionary, propio := false) -> void:
+	## Agrega al historial del guardado una decisión del jugador (tipo + datos); es lo único que se reproduce al cargar. `propio`: como en registrar_accion.
+	var e: Dictionary = datos if propio else datos.duplicate(true)
 	e["tipo"] = tipo
 	entradas.append(e)
 

@@ -15,16 +15,18 @@ func _init(p_motor: MotorTurno) -> void:
 
 
 func _titulo(carta_id: String) -> String:
-	for c in m.catalogo_cartas:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	for c in _m.catalogo_cartas:
 		if String(c["id"]) == carta_id:
 			return String(c["titulo"])
 	return carta_id
 
 
 func _asesor(i: int) -> String:
-	var a := m.estado.asesores
-	var id := a[posmod(i + m.estado.turno_actual, a.size())]
-	return String(m.equipo.asesores.get(id, {}).get("nombre", id))
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var a := _m.estado.asesores
+	var id := a[posmod(i + _m.estado.turno_actual, a.size())]
+	return String(_m.equipo.asesores.get(id, {}).get("nombre", id))
 
 
 func pendientes() -> Array[Dictionary]:
@@ -52,11 +54,12 @@ func pendientes() -> Array[Dictionary]:
 
 func de_la_semana() -> Array[Dictionary]:
 	## Avisos de esta semana (hasta el tope), cada uno con el asesor que lo da: [{asesor, texto, tipo, ...}]. Vacío sin asesores.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
-	if m.estado.asesores.is_empty():
+	if _m.estado.asesores.is_empty():
 		return res
 	var todos := pendientes()
-	for i in range(mini(todos.size(), int(m.catalogo_leyes["asesores_aviso"]["tope_semana"]))):
+	for i in range(mini(todos.size(), int(_m.catalogo_leyes["asesores_aviso"]["tope_semana"]))):
 		var a: Dictionary = todos[i].duplicate()
 		a["asesor"] = _asesor(i)
 		res.append(a)

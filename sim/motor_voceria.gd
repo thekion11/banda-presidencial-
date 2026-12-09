@@ -68,16 +68,17 @@ func riesgo(id: String) -> float:
 
 func verificar(id: String) -> Dictionary:
 	## ¿Se puede usar la vocería de tipo `id` ahora? {ok, costo, efecto, riesgo} o {ok:false, razon}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var t := tipo(id)
 	if t.is_empty():
 		return {"ok": false, "razon": "voceria_invalida"}
-	if m.estado.etapa != "gobierno":
+	if _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "mundo_fuera_de_etapa"}
 	if usada_esta_semana():
 		return {"ok": false, "razon": "voceria_usada"}
 	if bool(t.get("requiere_logro", false)) and not hay_logro():
 		return {"ok": false, "razon": "voceria_sin_logro"}
-	if m.estado.pa_actual < int(_cfg()["costo_movimientos"]):
+	if _m.estado.pa_actual < int(_cfg()["costo_movimientos"]):
 		return {"ok": false, "razon": "pa_insuficiente", "costo": int(_cfg()["costo_movimientos"])}
 	return {"ok": true, "costo": int(_cfg()["costo_movimientos"]), "efecto": float(t["efecto"]) * rendimiento(id), "riesgo": riesgo(id)}
 
@@ -92,8 +93,9 @@ func usar(id: String) -> Dictionary:
 
 
 func _ejecutar(id: String, v: Dictionary) -> Dictionary:
-	var e := m.estado
-	var sem := m.eventos.semana_abs()
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
+	var sem := _m.eventos.semana_abs()
 	var st := _st()
 	var racha := int(st["racha"]) + 1 if String(st["tipo"]) == id and sem - int(st["sem"]) <= 1 else 1
 	e.extra["voceria"] = {"sem": sem, "tipo": id, "racha": racha}
@@ -101,8 +103,8 @@ func _ejecutar(id: String, v: Dictionary) -> Dictionary:
 	_azar.seed = Huella.fnv32("%d:%d:voceria:%s" % [e.semilla, sem, id])
 	var mal := _azar.randf() < float(v["riesgo"])
 	var delta := float(tipo(id)["mal"]) if mal else float(v["efecto"])
-	m.fx.delta_aprobacion(delta, "")
-	m.fx.anotar("aprobacion", String(_cfg()["texto_motivo"]), delta)
+	_m.fx.delta_aprobacion(delta, "")
+	_m.fx.anotar("aprobacion", String(_cfg()["texto_motivo"]), delta)
 	e.registrar_accion("voceria", {"tipo": id, "mal": mal})
 	return {"ok": true, "salio_mal": mal, "delta": delta}
 
