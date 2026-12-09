@@ -74,13 +74,13 @@ jobs:
           mkdir -p build/windows
           python tools/generar_version.py
           "$GODOT" --headless --import --path . || true
-          "$GODOT" --headless --path . --export-release "Windows" build/windows/mis-anos-en-la-moneda.exe
+          "$GODOT" --headless --path . --export-release "Windows" build/windows/mi-tiempo-en-la-moneda.exe
           ls -l build/windows
-          test -s build/windows/mis-anos-en-la-moneda.exe
+          test -s build/windows/mi-tiempo-en-la-moneda.exe
 
       - name: Prueba de humo del .exe (arranca y cierra sin error)
         run: |
-          timeout 90 build/windows/mis-anos-en-la-moneda.exe --headless --quit-after 120
+          timeout 90 build/windows/mi-tiempo-en-la-moneda.exe --headless --quit-after 120
           echo "El .exe arrancó y cerró sin errores"
 
       - name: Firma de código (solo si hay certificado)
@@ -96,8 +96,8 @@ jobs:
           fi
           echo "$PFX_B64" | base64 -d > cert.pfx
           signtool="$(ls /c/Program\ Files\ \(x86\)/Windows\ Kits/10/bin/*/x64/signtool.exe | sort | tail -n 1)"
-          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Mis Años en La Moneda" build/windows/mis-anos-en-la-moneda.exe
-          MSYS2_ARG_CONV_EXCL='*' "$signtool" verify /pa build/windows/mis-anos-en-la-moneda.exe
+          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Mis Años en La Moneda" build/windows/mi-tiempo-en-la-moneda.exe
+          MSYS2_ARG_CONV_EXCL='*' "$signtool" verify /pa build/windows/mi-tiempo-en-la-moneda.exe
           rm -f cert.pfx
           echo "firmado=si" >> "$GITHUB_OUTPUT"
 
@@ -116,10 +116,10 @@ jobs:
         run: |
           destino="$RUNNER_TEMP/Mis Años en La Moneda ñandú"
           destino_w="$(cygpath -w "$destino")"
-          setup_w="$(cygpath -w "$PWD/build/Mis-Anos-en-La-Moneda-Setup-${VERSION}.exe")"
+          setup_w="$(cygpath -w "$PWD/build/Mi-Tiempo-en-La-Moneda-Setup-${VERSION}.exe")"
           powershell.exe -NoProfile -Command "Start-Process -FilePath '$setup_w' -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=\"$destino_w\"' -Wait"
-          test -f "$destino/mis-anos-en-la-moneda.exe" || { echo "El instalador no dejó el .exe en $destino"; exit 1; }
-          exe_w="$(cygpath -w "$destino/mis-anos-en-la-moneda.exe")"
+          test -f "$destino/mi-tiempo-en-la-moneda.exe" || { echo "El instalador no dejó el .exe en $destino"; exit 1; }
+          exe_w="$(cygpath -w "$destino/mi-tiempo-en-la-moneda.exe")"
           archivo=$(powershell.exe -NoProfile -Command "(Get-Item '$exe_w').VersionInfo.FileVersion" | tr -d '\r')
           producto=$(powershell.exe -NoProfile -Command "(Get-Item '$exe_w').VersionInfo.ProductName" | tr -d '\r')
           echo "Metadatos del .exe instalado: versión «$archivo», producto «$producto»"
@@ -127,8 +127,8 @@ jobs:
           [ "$producto" = "Mis Años en La Moneda" ] || { echo "El producto del .exe es «$producto»"; exit 1; }
           test -f "$destino/unins000.exe" || { echo "No hay desinstalador"; exit 1; }
           powershell.exe -NoProfile -Command "Start-Process -FilePath '$(cygpath -w "$destino/unins000.exe")' -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait"
-          for i in $(seq 1 30); do [ -f "$destino/mis-anos-en-la-moneda.exe" ] || break; sleep 1; done
-          [ ! -f "$destino/mis-anos-en-la-moneda.exe" ] || { echo "La desinstalación no quitó el .exe"; exit 1; }
+          for i in $(seq 1 30); do [ -f "$destino/mi-tiempo-en-la-moneda.exe" ] || break; sleep 1; done
+          [ ! -f "$destino/mi-tiempo-en-la-moneda.exe" ] || { echo "La desinstalación no quitó el .exe"; exit 1; }
           echo "Instalación, metadatos y desinstalación correctos"
 
       - name: Firmar el instalador (solo si hay certificado)
@@ -139,14 +139,14 @@ jobs:
         run: |
           echo "$PFX_B64" | base64 -d > cert.pfx
           signtool="$(ls /c/Program\ Files\ \(x86\)/Windows\ Kits/10/bin/*/x64/signtool.exe | sort | tail -n 1)"
-          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Mis Años en La Moneda" "build/Mis-Anos-en-La-Moneda-Setup-${VERSION}.exe"
+          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Mis Años en La Moneda" "build/Mi-Tiempo-en-La-Moneda-Setup-${VERSION}.exe"
           rm -f cert.pfx
 
       - name: Portable y sumas de verificación
         run: |
           mkdir -p dist
-          cp "build/Mis-Anos-en-La-Moneda-Setup-${VERSION}.exe" dist/
-          (cd build/windows && 7z a -tzip "../../dist/Mis-Anos-en-La-Moneda-${VERSION}-portable.zip" mis-anos-en-la-moneda.exe > /dev/null)
+          cp "build/Mi-Tiempo-en-La-Moneda-Setup-${VERSION}.exe" dist/
+          (cd build/windows && 7z a -tzip "../../dist/Mi-Tiempo-en-La-Moneda-${VERSION}-portable.zip" mi-tiempo-en-la-moneda.exe > /dev/null)
           (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
       - uses: actions/upload-artifact@v4

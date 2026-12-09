@@ -66,7 +66,7 @@ Funda tu partido, gana la elección y gobierna Chile cuatro años, una semana po
 
 Idioma: solo español (Chile).
 
-**Descargas:** `Mis-Anos-en-La-Moneda-Setup-<versión>.exe` (instalador) y `Mis-Anos-en-La-Moneda-<versión>-portable.zip`. Windows puede mostrar un aviso de SmartScreen mientras el ejecutable no esté firmado: «Más información › Ejecutar de todas formas».
+**Descargas:** `Mi-Tiempo-en-La-Moneda-Setup-<versión>.exe` (instalador) y `Mi-Tiempo-en-La-Moneda-<versión>-portable.zip`. Windows puede mostrar un aviso de SmartScreen mientras el ejecutable no esté firmado: «Más información › Ejecutar de todas formas».
 
 *Obra de ficción y sátira política. Cifras ilustrativas. Mapas: © colaboradores de OpenStreetMap (ODbL).*
 

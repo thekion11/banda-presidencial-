@@ -1,6 +1,6 @@
 # Postulación al Fondo Audiovisual: línea Producción de Videojuegos
 
-Plan de postulación de «Mis Años en La Moneda» (repositorio *mis-anos-en-la-moneda*). Corte de la investigación: 5-dic-2026.
+Plan de postulación de «Mis Años en La Moneda» (repositorio *mi-tiempo-en-la-moneda*). Corte de la investigación: 5-dic-2026.
 Se distingue siempre lo **[CONFIRMADO]** (leído en la fuente oficial citada) de lo **[SUPUESTO]** (inferencia que hay que volver a revisar cuando se publiquen las bases nuevas).
 
 ## 1. Qué convocatoria es la próxima

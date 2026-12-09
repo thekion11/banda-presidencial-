@@ -11,7 +11,7 @@
 #endif
 #define AppNombre "Mis Años en La Moneda"
 #define AppEditor "The Kion"
-#define AppExe "mis-anos-en-la-moneda.exe"
+#define AppExe "mi-tiempo-en-la-moneda.exe"
 
 [Setup]
 AppId={{6F1B5A3E-9C47-4E0B-8B1D-2C7A5D0E4F11}
@@ -26,7 +26,7 @@ UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppNombre}
 SetupIconFile=..\..\game\arte\marca\icono.ico
 OutputDir=..\..\build
-OutputBaseFilename=Mis-Anos-en-La-Moneda-Setup-{#AppVersion}
+OutputBaseFilename=Mi-Tiempo-en-La-Moneda-Setup-{#AppVersion}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern

@@ -6,8 +6,8 @@ Segunda plataforma del juego (ampliación autorizada el 1-dic-2026, `docs/DECISI
 Cada ejecución del flujo **Windows (instalador y portable)** deja el artefacto `presidente-windows` con:
 | Archivo | Para qué |
 |---|---|
-| `Mis-Anos-en-La-Moneda-Setup-<versión>.exe` | Instalador en español: instala sin permisos de administrador (o para todos los usuarios si se elige), accesos directos, desinstalador en «Aplicaciones» |
-| `Mis-Anos-en-La-Moneda-<versión>-portable.zip` | El `.exe` solo, sin instalar |
+| `Mi-Tiempo-en-La-Moneda-Setup-<versión>.exe` | Instalador en español: instala sin permisos de administrador (o para todos los usuarios si se elige), accesos directos, desinstalador en «Aplicaciones» |
+| `Mi-Tiempo-en-La-Moneda-<versión>-portable.zip` | El `.exe` solo, sin instalar |
 | `SHA256SUMS.txt` | Sumas de verificación para comprobar la descarga |
 
 El `.exe` lleva icono, versión, descripción y copyright en sus Propiedades, y los datos del juego adentro.
@@ -43,7 +43,7 @@ Con un certificado `.pfx`, solo hay que crear dos secretos en GitHub (Settings �
 Con Godot 4.7.2 y sus plantillas de exportación, y rcedit configurado en Editor Settings (`export/windows/rcedit`):
 ```
 godot --headless --import --path .
-godot --headless --path . --export-release "Windows" build/windows/mis-anos-en-la-moneda.exe
+godot --headless --path . --export-release "Windows" build/windows/mi-tiempo-en-la-moneda.exe
 ```
 Para el instalador: Inno Setup 6 y `ISCC /DAppVersion=<versión> tools\windows\presidente.iss`.
 

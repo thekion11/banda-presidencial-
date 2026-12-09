@@ -1,10 +1,10 @@
 # Página de itch.io: «Mis Años en La Moneda» (texto listo para pegar)
 
-Se crea a mano en https://itch.io/game/new (itch.io no permite crear la página por API). Después, butler sube las descargas al proyecto.
+Se crea a mano en https://itch.io/game/new: la API de itch.io no permite crear ni editar la página (texto, etiquetas, imágenes). Lo que sí se hace desde aquí es subir y actualizar las descargas con butler.
 
 ## Campos
 - **Title:** Mis Años en La Moneda
-- **Project URL:** `mis-anos-en-la-moneda` → `https://<usuario>.itch.io/mis-anos-en-la-moneda`
+- **Project URL:** `mi-tiempo-en-la-moneda` → `https://thekion11.itch.io/mi-tiempo-en-la-moneda`
 - **Short description / tagline:** Gobierna Chile cuatro años, una semana por turno. Simulador político satírico.
 - **Classification:** Games · **Kind of project:** Downloadable
 - **Release status:** In development (beta)
@@ -18,15 +18,15 @@ Se crea a mano en https://itch.io/game/new (itch.io no permite crear la página 
 ## Descargas (las sube butler)
 | Canal de butler | Archivo | Rótulo en la página |
 |---|---|---|
-| `windows-installer` | `Mis-Anos-en-La-Moneda-Setup-<versión>.exe` | Windows: instalador (recomendado; crea acceso en el menú Inicio) |
-| `windows-portable` | `Mis-Anos-en-La-Moneda-<versión>-portable.zip` | Windows: portable (sin instalar) |
-| `android` | `mis-anos-en-la-moneda.apk` | Android: APK |
+| `windows-installer` | `Mi-Tiempo-en-La-Moneda-Setup-<versión>.exe` | Windows: instalador (recomendado; crea acceso en el menú Inicio) |
+| `windows-portable` | `Mi-Tiempo-en-La-Moneda-<versión>-portable.zip` | Windows: portable (sin instalar) |
+| `android` | `mi-tiempo-en-la-moneda.apk` | Android: APK |
 
 Comandos (con `BUTLER_API_KEY` en los Network secrets del entorno; nunca en el repositorio ni en el chat):
 ```
-butler push Mis-Anos-en-La-Moneda-Setup-0.9.5.exe <usuario>/mis-anos-en-la-moneda:windows-installer --userversion 0.9.5
-butler push Mis-Anos-en-La-Moneda-0.9.5-portable.zip <usuario>/mis-anos-en-la-moneda:windows-portable --userversion 0.9.5
-butler push mis-anos-en-la-moneda.apk <usuario>/mis-anos-en-la-moneda:android --userversion 0.9.5
+butler push Mi-Tiempo-en-La-Moneda-Setup-0.9.5.exe thekion11/mi-tiempo-en-la-moneda:windows-installer --userversion 0.9.5
+butler push Mi-Tiempo-en-La-Moneda-0.9.5-portable.zip thekion11/mi-tiempo-en-la-moneda:windows-portable --userversion 0.9.5
+butler push mi-tiempo-en-la-moneda.apk thekion11/mi-tiempo-en-la-moneda:android --userversion 0.9.5
 ```
 
 ## Descripción (pegar en «Description»)
