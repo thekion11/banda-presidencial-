@@ -76,6 +76,7 @@ static func construir(d: PantallaDia) -> Control:
 			d.add_child(FichaRegion.crear(d.motor, id, func() -> void: d._abrir_panel("nacion"))))
 	d._mapa.add_child(d._riel)
 	d._mapa.add_child(_accesos(d))
+	d.add_child(DeslizarPestanas.crear(d))  # #27: deslizar sobre la barra o la cabecera cambia de pestaña (nunca sobre el mapa ni la mano)
 	var cab_mano := HBoxContainer.new()
 	var mm := MarginContainer.new()
 	mm.add_theme_constant_override("margin_left", 14)
@@ -194,7 +195,11 @@ static func _accesos(d: PantallaDia) -> Control:
 		d.set_meta("vista_nacion", 1)
 		d._abrir_panel("nacion")
 		d.remove_meta("vista_nacion"))
-	for b: Button in [b_tr, b_co, b_mu]:
+	var b_bu := Barras.boton_redondo("card")  # #32: buscador de cartas por texto (solo lectura)
+	b_bu.name = "AccesoBuscar"
+	b_bu.tooltip_text = "Buscar cartas por texto"
+	b_bu.pressed.connect(func() -> void: d._capa.add_child(BuscadorCartas.crear(d.motor)))
+	for b: Button in [b_tr, b_co, b_mu, b_bu]:
 		b.custom_minimum_size = Vector2(48, 48)  # zona táctil de 48 dp (ítem 222)
 		caja.add_child(b)
 	return caja

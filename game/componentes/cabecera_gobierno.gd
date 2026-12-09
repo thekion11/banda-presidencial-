@@ -50,6 +50,8 @@ static func pintar_gobierno(refs: Dictionary, motor: MotorTurno) -> void:
 	chip_ap.set_meta("piso", float(piso["nacional"]) / 100.0)
 	chip_ap.queue_redraw()
 	var clave := "%d|%d" % [est.ciclo, est.turno_actual]
+	HistorialAvisos.poner_semana("%s|%s" % [est.etapa, clave])  # #35: semana nueva, lista de avisos nueva
+	Racha.pintar(refs, motor)  # #62: semanas seguidas con la aprobación al alza
 	if float(piso["frenado"]) > 0.05 and Movimiento.activo() and String(chip_ap.get_meta("piso_visto", "")) != clave:  # tu base te sostuvo: rebote
 		chip_ap.set_meta("piso_visto", clave)
 		Movimiento.latido(chip_ap, 1.1)

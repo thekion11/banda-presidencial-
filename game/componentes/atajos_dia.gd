@@ -10,7 +10,7 @@ const JUGAR := "jugar"
 const DELEGAR := "delegar"
 const AVANZAR := "avanzar"
 
-const AYUDA := "Teclado: 1 a 5 eligen carta · Enter la juega · D delega · Espacio termina la semana"
+const AYUDA := "Teclado: 1 a 5 eligen carta · Enter la juega · D delega · Espacio termina la semana · F1 a F6 cambian de pestaña"
 
 
 ## Acción de un evento de teclado: {"tipo", "valor"} (valor = índice de carta o paso) o {} si no es un atajo. `cartas` es el tamaño de la mano.
@@ -37,9 +37,11 @@ static func accion(ev: InputEvent, cartas: int) -> Dictionary:
 
 ## Ejecuta el atajo en la pantalla del día, solo si el día está a la vista y sin nada abierto encima (evento, votación, tutorial, panel).
 static func ejecutar(dia: PantallaDia, ev: InputEvent) -> void:
-	if not Disposicion.escritorio or dia.motor == null or dia._panel_actual != "mapa":
+	if not Disposicion.escritorio or dia.motor == null:
 		return
 	if dia._capa.get_children().any(func(h: Node) -> bool: return h != dia._toast):
+		return
+	if AtajosPestanas.ejecutar(dia, ev) or dia._panel_actual != "mapa":  # #28: F1-F6 o Ctrl+1-6 cambian de pestaña desde cualquiera
 		return
 	var a := accion(ev, dia.motor.estado.mano.size())
 	if a.is_empty():

@@ -300,13 +300,13 @@ func mostrar_dia(repetir_eventos: bool = true) -> void:
 	if PanelGabinete.transicion_pendiente(motor):  # recién ganada la elección (también al continuar un guardado): primero el gabinete
 		mostrar_gabinete()
 		return
-	Musica.etapa(motor.estado.etapa)
+	Musica.etapa(motor.estado.etapa, Musica.es_semana_eleccion(motor.estado, int(datos["leyes"]["hemiciclo"]["semanas_campana"])))  # ítem 64
 	var d := PantallaDia.new()
 	d.motor = motor
 	d.datos = datos
 	d.geo = geo
 	d.reabrir = not repetir_eventos  # rearmado por cambio de formato: no vuelve a pasar los eventos de la semana ya vistos
-	d.accion_hecha.connect(func() -> void: guardar(); Particulas.revisar_legado(get_tree(), motor.estado))  # §DT-7: serpentinas al cumplir una meta de legado
+	d.accion_hecha.connect(func() -> void: guardar(); Particulas.revisar_legado(get_tree(), motor.estado); Musica.realce(Musica.es_semana_eleccion(motor.estado, int(datos["leyes"]["hemiciclo"]["semanas_campana"]))))  # §DT-7: serpentinas al cumplir una meta de legado
 	d.terminado.connect(mostrar_fin)
 	d.transicion.connect(func() -> void:
 		guardar()

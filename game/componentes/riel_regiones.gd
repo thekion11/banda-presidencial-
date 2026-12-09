@@ -12,6 +12,15 @@ var _valores: Dictionary = {}  # id -> Label del porcentaje
 var _seleccion := ""
 var _previos: Dictionary = {}  # id -> aprobación mostrada: al cambiar, la cifra cuenta y aparece una flecha
 var _flechas: Dictionary = {}  # id -> Icono «up» / «down»
+var _norte_sur: Array[String] = []  # orden geográfico de los datos (el de siempre)
+var _nombres: Dictionary = {}  # id -> nombre corto
+var _aprob: Dictionary = {}  # última aprobación pintada
+var _col: VBoxContainer
+var cabecera: Button  # #19: alterna el orden norte-sur, por aprobación y por nombre
+
+const ORDENES := ["norte_sur", "aprobacion", "nombre"]
+const TEXTO_ORDEN := {"norte_sur": "Orden: norte a sur", "aprobacion": "Orden: aprobación", "nombre": "Orden: nombre"}
+static var orden := "norte_sur"  # #19 (dueño, 9-dic-2026): norte-sur por defecto; se recuerda mientras la app está abierta
 
 
 func construir(regiones: Array) -> void:
@@ -20,8 +29,25 @@ func construir(regiones: Array) -> void:
 	col.add_theme_constant_override("separation", 6)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(col)
+	_col = col
+	cabecera = Button.new()
+	cabecera.name = "OrdenRiel"
+	cabecera.custom_minimum_size = Vector2(0.0, Tema.TACTIL)
+	cabecera.add_theme_font_override("font", Tema.fuente_texto(600))
+	cabecera.add_theme_font_size_override("font_size", 11)
+	cabecera.add_theme_color_override("font_color", Tema.ORO)
+	cabecera.add_theme_color_override("font_hover_color", Tema.ORO)
+	cabecera.add_theme_color_override("font_pressed_color", Tema.ORO)
+	for e in ["normal", "hover", "pressed"]:
+		cabecera.add_theme_stylebox_override(e, Tema.caja(Color(0.04, 0.13, 0.21, 0.92), 12, Color("#2B5D86"), 1))
+	cabecera.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	cabecera.tooltip_text = "Toca para cambiar el orden: norte a sur, por aprobación o por nombre"
+	cabecera.pressed.connect(alternar_orden)
+	col.add_child(cabecera)
 	for r in regiones:
 		var id := String(r["id"])
+		_norte_sur.append(id)
+		_nombres[id] = PanelSectra.nombre_corto(String(r["nombre"]))
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(48.0, 48.0)  # #222: 48×48 dp en el riel (sobre el mínimo general de 44)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -54,12 +80,15 @@ func construir(regiones: Array) -> void:
 		col.add_child(b)
 		_botones[id] = b
 		_valores[id] = valor
+	_ordenar()
 
 
 func pintar(aprobacion: Dictionary, seleccion: String) -> void:
 	## Porcentaje y color de cada región; la elegida con borde dorado y siempre a la vista en el riel.
 	var cambio := seleccion != _seleccion
 	_seleccion = seleccion
+	_aprob = aprobacion.duplicate()
+	_ordenar()
 	for id in _botones.keys():
 		var v := float(aprobacion.get(id, 0.0))
 		var antes: float = _previos.get(id, v)
@@ -87,3 +116,44 @@ func pintar(aprobacion: Dictionary, seleccion: String) -> void:
 
 func boton(id: String) -> Control:
 	return _botones.get(id, null)
+
+
+## #19: ids en el orden pedido. «aprobacion» va de mayor a menor (empate: norte a sur); «nombre», alfabético sin tildes.
+static func ordenar_ids(norte_sur: Array[String], modo: String, aprobacion: Dictionary, nombres: Dictionary) -> Array[String]:
+	var ids: Array[String] = norte_sur.duplicate()
+	if modo == "aprobacion":
+		ids.sort_custom(func(a: String, b: String) -> bool:
+			var va := float(aprobacion.get(a, 0.0))
+			var vb := float(aprobacion.get(b, 0.0))
+			return va > vb if not is_equal_approx(va, vb) else norte_sur.find(a) < norte_sur.find(b))
+	elif modo == "nombre":
+		ids.sort_custom(func(a: String, b: String) -> bool:
+			return PantallaCartera._sin_tildes(String(nombres.get(a, a))) < PantallaCartera._sin_tildes(String(nombres.get(b, b))))
+	return ids
+
+
+func alternar_orden() -> void:
+	orden = ORDENES[(ORDENES.find(orden) + 1) % ORDENES.size()]
+	_ordenar()
+	if _botones.has(_seleccion):
+		ensure_control_visible.call_deferred(_botones[_seleccion])
+
+
+## Ids en el orden en que se ven ahora en el riel.
+func orden_visible() -> Array[String]:
+	var r: Array[String] = []
+	for h in _col.get_children():
+		for id in _botones.keys():
+			if _botones[id] == h:
+				r.append(String(id))
+	return r
+
+
+func _ordenar() -> void:
+	if _col == null:
+		return
+	cabecera.text = String(TEXTO_ORDEN.get(orden, TEXTO_ORDEN["norte_sur"]))
+	var i := 1  # la cabecera va siempre primero
+	for id in ordenar_ids(_norte_sur, orden, _aprob, _nombres):
+		_col.move_child(_botones[id], i)
+		i += 1

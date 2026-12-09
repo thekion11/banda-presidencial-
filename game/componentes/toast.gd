@@ -21,6 +21,7 @@ func _init() -> void:
 
 func mostrar(txt: String, destino: Callable = Callable()) -> void:
 	text = txt
+	HistorialAvisos.anotar(txt)  # #35: la pausa muestra los últimos 10 avisos de la semana
 	_destino = destino
 	mouse_filter = Control.MOUSE_FILTER_STOP if destino.is_valid() else Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(350, 44 if destino.is_valid() else 0)  # tocable: zona de 44 px (CLAUDE.md §5)
