@@ -35,9 +35,10 @@ func _st() -> Dictionary:
 
 
 func _st_rw() -> Dictionary:
-	if not m.estado.extra.has("acuerdos"):
-		m.estado.extra["acuerdos"] = {"vig": {}, "caps": {}, "neg": {}, "resp": {}}
-	return m.estado.extra["acuerdos"]
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("acuerdos"):
+		_m.estado.extra["acuerdos"] = {"vig": {}, "caps": {}, "neg": {}, "resp": {}}
+	return _m.estado.extra["acuerdos"]
 
 
 func acuerdo(id: String) -> Dictionary:
@@ -66,12 +67,13 @@ func negociacion() -> Dictionary:
 
 func relacion_socios(id: String) -> float:
 	## Relación media de Chile con los socios del acuerdo.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var socios: Array = acuerdo(id).get("socios", [])
 	if socios.is_empty():
 		return float(_cfg()["relacion_neutral"])
 	var s := 0.0
 	for iso in socios:
-		s += m.mod.mundo.relacion(String(iso))
+		s += _m.mod.mundo.relacion(String(iso))
 	return s / float(socios.size())
 
 
@@ -149,22 +151,24 @@ func _empezar(accion: String, id: String, cap: String, bono: float = 0.0) -> Dic
 
 
 func _iniciar(accion: String, id: String, cap: String, v: Dictionary, bono: float) -> Dictionary:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	m.estado.pa_actual -= int(v["costo"])
-	m.fx.sumar_ind("capital", -float(v["costo_capital"]), String(c["texto_motivo"]))
-	var fin := m.eventos.semana_abs() + int(c["semanas_negociacion" if accion == "negociar" else "semanas_modernizacion"])
+	_m.estado.pa_actual -= int(v["costo"])
+	_m.fx.sumar_ind("capital", -float(v["costo_capital"]), String(c["texto_motivo"]))
+	var fin := _m.eventos.semana_abs() + int(c["semanas_negociacion" if accion == "negociar" else "semanas_modernizacion"])
 	_st_rw()["neg"] = {"id": id, "cap": cap, "fin": fin, "bono": bono}
-	m.estado.registrar_accion("acuerdo", {"accion": accion, "id": id, "capitulo": cap})
+	_m.estado.registrar_accion("acuerdo", {"accion": accion, "id": id, "capitulo": cap})
 	return {"ok": true, "fin": fin}
 
 
 func propuesta() -> Dictionary:
 	## Propuesta de un país abierta ahora (P07-08): {inicio, id, iso, vence} o {} si no hay.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	if c.is_empty() or m.estado.etapa != "gobierno":
+	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return {}
 	var p: Dictionary = c["propuestas"]
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	var ini := sem - posmod(sem, int(p["cada_semanas"]))
 	if sem - ini >= int(p["plazo_semanas"]) or (_st()["resp"] as Dictionary).has(str(ini)):
 		return {}
@@ -178,7 +182,7 @@ func propuesta() -> Dictionary:
 				total += maxf(relacion_socios(String(a["id"])), 1.0)
 	if cands.is_empty():
 		return {}
-	_azar.seed = Huella.fnv32("%d:%d:acuerdo_propuesta" % [m.estado.semilla, ini])
+	_azar.seed = Huella.fnv32("%d:%d:acuerdo_propuesta" % [_m.estado.semilla, ini])
 	var r := _azar.randf() * total
 	for a in cands:
 		r -= maxf(relacion_socios(String(a["id"])), 1.0)
@@ -229,44 +233,46 @@ func efecto_semanal() -> Dictionary:
 
 func amanecer() -> void:
 	## Cierra la negociación que vence (resultado y ratificación) y aplica el empuje semanal a la economía.
-	if _cfg().is_empty() or m.estado.etapa != "gobierno" or not m.estado.extra.has("acuerdos"):
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno" or not _m.estado.extra.has("acuerdos"):
 		return
 	var st := _st_rw()
 	var neg: Dictionary = st["neg"]
-	if not neg.is_empty() and m.eventos.semana_abs() >= int(neg["fin"]):
+	if not neg.is_empty() and _m.eventos.semana_abs() >= int(neg["fin"]):
 		_cerrar(neg)
 	var ef := efecto_semanal()
 	var hay := false
 	for k in ef:
 		hay = hay or float(ef[k]) != 0.0
 	if hay:
-		m.economia.ajustar(ef)
+		_m.economia.ajustar(ef)
 
 
 func _cerrar(neg: Dictionary) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	var e := m.estado
+	var e := _m.estado
 	var st := _st_rw()
 	var id := String(neg["id"])
 	var cap := String(neg["cap"])
 	st["neg"] = {}
-	_azar.seed = Huella.fnv32("%d:%d:acuerdo:%s:%s" % [e.semilla, m.eventos.semana_abs(), id, cap])
+	_azar.seed = Huella.fnv32("%d:%d:acuerdo:%s:%s" % [e.semilla, _m.eventos.semana_abs(), id, cap])
 	var exito := _azar.randf() < prob_exito(id, float(neg["bono"]))
 	var ratificado := false
 	if exito:
-		ratificado = bool(m.legal.votar(e, String(c["tipo_ley"]))["aprobada"])
+		ratificado = bool(_m.legal.votar(e, String(c["tipo_ley"]))["aprobada"])
 	var socios: Array = acuerdo(id)["socios"]
 	for iso in socios:
-		m.mod.mundo.sumar_relacion(String(iso), float(c["relacion_ratificado" if ratificado else "relacion_fracaso"]) / float(socios.size()))
+		_m.mod.mundo.sumar_relacion(String(iso), float(c["relacion_ratificado" if ratificado else "relacion_fracaso"]) / float(socios.size()))
 	if ratificado:
 		if cap == "":
-			st["vig"][id] = m.eventos.semana_abs()
+			st["vig"][id] = _m.eventos.semana_abs()
 		else:
 			var caps: Array = (st["caps"] as Dictionary).get(id, []).duplicate()
 			caps.append(cap)
 			st["caps"][id] = caps
 	elif exito:
-		m.fx.sumar_ind("capital", float(c["capital_rechazo_congreso"]), String(c["texto_motivo"]))
+		_m.fx.sumar_ind("capital", float(c["capital_rechazo_congreso"]), String(c["texto_motivo"]))
 	e.registrar_accion("acuerdo_cierre", {"id": id, "capitulo": cap, "exito": exito, "ratificado": ratificado})
 
 

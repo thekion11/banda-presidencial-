@@ -33,10 +33,11 @@ func definicion(id: String) -> Dictionary:
 
 func _usadas_del_ciclo() -> Dictionary:
 	## id -> turno de las balas usadas en el periodo actual (cada periodo de gobierno tiene su propia reserva).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var res := {}
-	var todas: Dictionary = m.estado.balas.get("usadas", {})
+	var todas: Dictionary = _m.estado.balas.get("usadas", {})
 	for id in todas.keys():
-		if int(todas[id][0]) == m.estado.ciclo:
+		if int(todas[id][0]) == _m.estado.ciclo:
 			res[id] = int(todas[id][1])
 	return res
 
@@ -54,31 +55,34 @@ func usos_restantes() -> int:
 
 func semanas_de_espera() -> int:
 	## Semanas que faltan para poder usar otra bala (0 si no hay enfriamiento).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var ultimo := 0
 	var hay := false
 	for t in _usadas_del_ciclo().values():
 		ultimo = maxi(ultimo, int(t))
 		hay = true
-	return maxi(0, ultimo + int(_cfg()["enfriamiento_semanas"]) - m.estado.turno_actual) if hay else 0
+	return maxi(0, ultimo + int(_cfg()["enfriamiento_semanas"]) - _m.estado.turno_actual) if hay else 0
 
 
 func _proyectos() -> Array[Dictionary]:
 	## Proyectos de ley en trámite por las dos vías (cartas de la mano y agenda legislativa): {fuente, pos, p}. El índice de la lista es el `idx` de los objetivos.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
-	for i in range(m.estado.proyectos_ley.size()):
-		res.append({"fuente": "ley", "pos": i, "p": m.estado.proyectos_ley[i]})
-	for j in range(m.estado.agenda.size()):
-		res.append({"fuente": "agenda", "pos": j, "p": m.estado.agenda[j]})
+	for i in range(_m.estado.proyectos_ley.size()):
+		res.append({"fuente": "ley", "pos": i, "p": _m.estado.proyectos_ley[i]})
+	for j in range(_m.estado.agenda.size()):
+		res.append({"fuente": "agenda", "pos": j, "p": _m.estado.agenda[j]})
 	return res
 
 
 func objetivos(def: Dictionary) -> Array[Dictionary]:
 	## Proyectos de ley en trámite sobre los que la bala puede actuar ({idx, carta_id, titulo, tipo_ley, dias, fuente}); vacío si la bala no necesita objetivo.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[Dictionary] = []
 	var accion := String(def["accion"])
 	if accion != "adelantar_votacion" and accion != "saltar_congreso":
 		return res
-	var e := m.estado
+	var e := _m.estado
 	var vedados: Array = def.get("tipos_vedados", [])
 	var todos := _proyectos()
 	for i in range(todos.size()):
@@ -94,7 +98,7 @@ func objetivos(def: Dictionary) -> Array[Dictionary]:
 			dias = int(p["dia_etapa_fin"]) - e.dia_actual
 			if accion == "adelantar_votacion" and (p["urgencia"] == "inmediata" or not (MotorAgenda.ETAPAS_VOTO.has(p["etapa"]) or p["etapa"] == "comision_mixta")):
 				continue  # ya está en discusión inmediata o en una etapa sin votación que acelerar
-		var carta: Dictionary = m._cartas_por_id.get(String(p["carta_id"]), {})
+		var carta: Dictionary = _m._cartas_por_id.get(String(p["carta_id"]), {})
 		res.append({"idx": i, "carta_id": String(p["carta_id"]), "titulo": String(carta.get("titulo", p["carta_id"])), "tipo_ley": String(p["tipo_ley"]),
 				"dias": maxi(0, dias), "fuente": String(todos[i]["fuente"])})
 	return res
@@ -131,10 +135,11 @@ func _cumple(cond: Dictionary, def: Dictionary) -> bool:
 
 func _ministros_sin_firma(minimo: float) -> Array[String]:
 	## Alias de los ministros del gabinete cuya relación contigo está bajo el mínimo (no firmarían un decreto de insistencia).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[String] = []
-	for id in m.estado.gabinete:
-		if m.eventos.relacion_actor(m.gabinete.slot_de(id)) < minimo:
-			res.append(String(m.catalogo_ministros[id].get("alias", id)))
+	for id in _m.estado.gabinete:
+		if _m.eventos.relacion_actor(_m.gabinete.slot_de(id)) < minimo:
+			res.append(String(_m.catalogo_ministros[id].get("alias", id)))
 	return res
 
 
@@ -203,7 +208,8 @@ func baul() -> Dictionary:
 func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 	## Usa una bala de la reserva. objetivo: índice en estado.proyectos_ley (-1 = el proyecto más lejano de votarse). reducida: acepta la versión con menos
 	## capital. Devuelve {ok, ...resultado} o {ok:false, razon, mensaje, alternativa}. Una sola tirada de azar (el riesgo).
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
 	var def := definicion(id)
 	if def.is_empty():
 		return {"ok": false, "razon": "bala_desconocida", "mensaje": "Esa facultad no existe.", "alternativa": "Elige una de la reserva."}
@@ -223,8 +229,8 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 					mejor = o
 			elegido = int(mejor["idx"])
 	var prob := riesgo_estimado(def)
-	var mal := m.rng.randf() < prob
-	m.fx.sumar_ind("capital", -float(v["costo"]), "facultad: " + String(def["titulo"]))
+	var mal := _m.rng.randf() < prob
+	_m.fx.sumar_ind("capital", -float(v["costo"]), "facultad: " + String(def["titulo"]))
 	var resultado := {"ok": true, "id": id, "titulo": String(def["titulo"]), "salio_mal": mal, "riesgo": prob, "escala": escala, "costo_capital": float(v["costo"]), "objetivo": elegido}
 	var anula: bool = mal and bool(def["riesgo"]["anula_efectos"])
 	match String(def["accion"]):
@@ -233,7 +239,7 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 			if t["fuente"] == "ley":
 				e.proyectos_ley[int(t["pos"])]["dia_votacion"] = e.dia_actual
 			else:
-				m.agenda.poner_en_discusion_inmediata(String(t["p"]["carta_id"]))  # la agenda legislativa pone el plazo de la discusión inmediata
+				_m.agenda.poner_en_discusion_inmediata(String(t["p"]["carta_id"]))  # la agenda legislativa pone el plazo de la discusión inmediata
 		"saltar_congreso":
 			var t2: Dictionary = _proyectos()[elegido]
 			var p: Dictionary = t2["p"]
@@ -242,18 +248,18 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 			else:
 				e.agenda.remove_at(int(t2["pos"]))
 			if not mal:
-				m.cartas._ejecutar_carta(m._cartas_por_id[String(p["carta_id"])], float(p["escala"]), String(p["region"]))
+				_m.cartas._ejecutar_carta(_m._cartas_por_id[String(p["carta_id"])], float(p["escala"]), String(p["region"]))
 			else:
-				m.agenda.liberar_rechazada(String(p["carta_id"]))  # el decreto fallido no quema la ley
+				_m.agenda.liberar_rechazada(String(p["carta_id"]))  # el decreto fallido no quema la ley
 		"anular_pendiente_negativo":
 			resultado["anulado"] = _anular_pendiente_negativo()
 	if not anula:
 		for ef in def["efectos"]:
-			m.fx.aplicar_efecto(ef, escala, "")
+			_m.fx.aplicar_efecto(ef, escala, "")
 	if mal:
 		resultado["texto_riesgo"] = String(def["riesgo"]["texto"])
 		for ef in def["riesgo"]["efectos"]:
-			m.fx.aplicar_efecto(ef, 1.0, "")
+			_m.fx.aplicar_efecto(ef, 1.0, "")
 	var usadas: Dictionary = e.balas.get("usadas", {})
 	usadas[id] = [e.ciclo, e.turno_actual]
 	e.balas["usadas"] = usadas
@@ -263,9 +269,10 @@ func usar(id: String, objetivo: int = -1, reducida: bool = false) -> Dictionary:
 
 func _anular_pendiente_negativo() -> String:
 	## Quita de las consecuencias programadas la de efecto neto más negativo; devuelve su origen ('' si no había).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var peor := -1
 	var peor_suma := 0.0
-	var lista := m.estado.pendientes
+	var lista := _m.estado.pendientes
 	for i in range(lista.size()):
 		if String(lista[i].get("tipo", "")) != "efecto":
 			continue
@@ -284,8 +291,9 @@ func _anular_pendiente_negativo() -> String:
 
 func _salio_mal(id: String, turno: int) -> bool:
 	## Resultado del último uso de la bala en esa semana (registro de acciones), para el historial del baúl.
-	for i in range(m.estado.registro_acciones.size() - 1, -1, -1):
-		var a: Dictionary = m.estado.registro_acciones[i]
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	for i in range(_m.estado.registro_acciones.size() - 1, -1, -1):
+		var a: Dictionary = _m.estado.registro_acciones[i]
 		if String(a["tipo"]) == "bala" and String(a["detalle"]["id"]) == id and int(a["turno"]) == turno:
 			return bool(a["detalle"]["mal"])
 	return false

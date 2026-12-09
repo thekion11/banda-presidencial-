@@ -35,9 +35,10 @@ func amanecer() -> void:
 
 func bono_aprobacion() -> int:
 	## DISENO_V2 §11: movimientos extra por cada umbral de aprobación superado (tramos en leyes.json › bono_movimientos).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var total := 0
-	var apr := m.estado.ind("aprobacion")
-	for t in m.catalogo_leyes["bono_movimientos"]["tramos"]:
+	var apr := float(_m.estado.indicadores.get("aprobacion", 0.0))
+	for t in _m.catalogo_leyes["bono_movimientos"]["tramos"]:
 		var u := float(t["desde"])
 		while u <= float(t["hasta"]) + 0.0001:
 			if apr >= u:
@@ -64,17 +65,19 @@ func fijar_movimientos() -> void:
 func ahorro_movimientos() -> Dictionary:
 	## Salida para la UI (solo lectura): {disponibles, ingreso, tope, tope_efectivo, se_guardan, se_pierden}. `ingreso` = base + bono + asesores de esta semana;
 	## `tope` es el del ahorro (mano.tope_ahorro) y `tope_efectivo` = max(tope, ingreso); lo que sobra al cerrar la semana se guarda hasta ese tope.
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
 	var ingreso: int = e.pa_maximo + int(e.bono_mov["aprobacion"]) + int(e.bono_mov["asesores"])
-	var tope := int(m.catalogo_leyes["mano"]["tope_ahorro"])
+	var tope := int(_m.catalogo_leyes["mano"]["tope_ahorro"])
 	var guardan := mini(e.pa_actual, maxi(0, maxi(tope, ingreso) - ingreso))
 	return {"disponibles": e.pa_actual, "ingreso": ingreso, "tope": tope, "tope_efectivo": maxi(tope, ingreso), "se_guardan": guardan, "se_pierden": e.pa_actual - guardan}
 
 
 func _cobrar(costo: int) -> Dictionary:
-	if m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "solo_en_gobierno"}
-	if costo > m.estado.internos_actual:
+	if costo > _m.estado.internos_actual:
 		return {"ok": false, "razon": "movimientos_insuficientes", "costo": costo}
 	return {"ok": true}
 

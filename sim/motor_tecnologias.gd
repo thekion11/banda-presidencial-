@@ -33,9 +33,10 @@ func _est() -> Dictionary:
 
 
 func _est_rw() -> Dictionary:
-	if not m.estado.extra.has("tec"):
-		m.estado.extra["tec"] = {"activos": {}, "completas": []}
-	return m.estado.extra["tec"]
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("tec"):
+		_m.estado.extra["tec"] = {"activos": {}, "completas": []}
+	return _m.estado.extra["tec"]
 
 
 func definicion(id: String) -> Dictionary:
@@ -48,8 +49,9 @@ func definicion(id: String) -> Dictionary:
 
 func cupos() -> int:
 	## Programas que pueden investigarse a la vez: cupos_base más los del nodo «Ciencia» del árbol de habilidades (V3-25), con tope cupos_max.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	var extra := int(m.mod.habilidad.mod("cupos_tecnologia")) if m.mod != null and m.mod.habilidad != null else 0
+	var extra := int(_m.mod.habilidad.mod("cupos_tecnologia")) if _m.mod != null and _m.mod.habilidad != null else 0
 	return mini(int(c.get("cupos_base", 0)) + extra, int(c.get("cupos_max", c.get("cupos_base", 0))))
 
 
@@ -139,20 +141,21 @@ func recurrente(clave: String) -> float:
 
 func amanecer() -> void:
 	## Paso semanal en gobierno: suma el aporte recurrente a la caja, cobra el costo de cada programa, avanza (salvo retraso) y completa los que llegan a su plazo.
-	if _cfg().is_empty() or m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno":
 		return
 	var c := _cfg()
 	var rec := recurrente("fiscal_semanal")
 	if rec != 0.0:
-		m.fx.sumar_ind("fiscal", rec, String(c["texto_motivo"]))
+		_m.fx.sumar_ind("fiscal", rec, String(c["texto_motivo"]))
 	if activos().is_empty():
 		return
 	var ids: Array = activos().keys()
 	ids.sort()
 	for id in ids:
 		var t := definicion(String(id))
-		m.fx.sumar_ind("fiscal", -float(t["costo_fiscal_semanal"]), String(c["texto_motivo"]))
-		_azar.seed = Huella.fnv32("%d:%d:%d:%s:tec" % [m.estado.semilla, m.estado.ciclo, m.estado.turno_actual, String(id)])
+		_m.fx.sumar_ind("fiscal", -float(t["costo_fiscal_semanal"]), String(c["texto_motivo"]))
+		_azar.seed = Huella.fnv32("%d:%d:%d:%s:tec" % [_m.estado.semilla, _m.estado.ciclo, _m.estado.turno_actual, String(id)])
 		if _azar.randf() < float(c["prob_retraso_semanal"]):
 			continue
 		var est := _est_rw()
@@ -162,21 +165,22 @@ func amanecer() -> void:
 
 
 func _completar(t: Dictionary) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var id := String(t["id"])
 	var est := _est_rw()
 	est["activos"].erase(id)
 	est["completas"].append(id)
 	var bono: Dictionary = t.get("bono", {})
 	if not (bono.get("economia", {}) as Dictionary).is_empty():
-		m.economia.ajustar(bono["economia"])
+		_m.economia.ajustar(bono["economia"])
 	for ef in bono.get("efectos", []):
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
-		m.fx.aplicar_efecto(e2, 1.0, "")
-	m.fx.delta_aprobacion(float(_cfg()["aprobacion_titular"]), "")
-	var nuevas := m.mazo.incorporar(t.get("desbloquea", []))
-	m.estado.registrar_accion("tec", {"id": id, "accion": "completa", "cartas": nuevas})
+		_m.fx.aplicar_efecto(e2, 1.0, "")
+	_m.fx.delta_aprobacion(float(_cfg()["aprobacion_titular"]), "")
+	var nuevas := _m.mazo.incorporar(t.get("desbloquea", []))
+	_m.estado.registrar_accion("tec", {"id": id, "accion": "completa", "cartas": nuevas})
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -220,13 +224,14 @@ func costo_carta() -> int:
 
 func verificar_carta(id: String) -> Dictionary:
 	## ¿Se puede jugar la carta permanente `id`? {ok, costo} o {ok:false, razon}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not cartas_permanentes().has(id):
 		return {"ok": false, "razon": "tec_carta_no_tuya"}
-	if m.estado.etapa != "gobierno":
+	if _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "tec_solo_gobierno"}
 	if recarga_restante(id) > 0:
 		return {"ok": false, "razon": "tec_carta_recargando", "semanas": recarga_restante(id)}
-	if m.estado.pa_actual < costo_carta():
+	if _m.estado.pa_actual < costo_carta():
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo_carta()}
 	return {"ok": true, "costo": costo_carta()}
 
@@ -242,19 +247,20 @@ func jugar_carta(id: String) -> Dictionary:
 
 
 func _jugar_carta(id: String) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg_carta()
-	m.estado.pa_actual -= costo_carta()
+	_m.estado.pa_actual -= costo_carta()
 	for ef in efectos_carta(id):
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
-		m.fx.aplicar_efecto(e2, 1.0, "")
-		m.fx.anotar(String(ef["ind"]), String(c["texto_motivo"]), float(ef["delta"]))
+		_m.fx.aplicar_efecto(e2, 1.0, "")
+		_m.fx.anotar(String(ef["ind"]), String(c["texto_motivo"]), float(ef["delta"]))
 	var est := _est_rw()
 	if not est.has("recarga"):
 		est["recarga"] = {}
-	est["recarga"][id] = m.eventos.semana_abs() + int(c["recarga_semanas"])
-	m.estado.registrar_accion("tec", {"id": id, "accion": "jugar"})
+	est["recarga"][id] = _m.eventos.semana_abs() + int(c["recarga_semanas"])
+	_m.estado.registrar_accion("tec", {"id": id, "accion": "jugar"})
 
 
 func titular_nueva(id: String) -> String:

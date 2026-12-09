@@ -1324,3 +1324,15 @@ El dueño autorizó el 9-dic-2026 los ítems de interfaz marcados «DECISIÓN DE
 - **Precalentado** (`ComiteMapa3D.precalentar`, llamado al abrir el menú): miniescena de 16 px fuera de pantalla con las mismas mallas, materiales, luz y MSAA. En el CI no se puede medir: el primer cuadro (~1,1–2,4 s) es la compilación JIT de llvmpipe, que se repite incluso al abrir la vista por segunda vez en el mismo proceso (visto con gdb). En el teléfono (Mobile, Godot 4.7, con ubershaders) hay que medirlo en el aparato.
 - **Cajas compartidas** (`CajasCompartidas.caja` y `.degradada`): las cartas y el rótulo del mapa ya no crean un StyleBox por carta y por `_draw`. Llamadas de dibujo del día: 195 antes y después; el renderizador ya agrupaba, el ahorro es solo de objetos.
 - **Plantilla de motor a medida: propuesta, no hecha.** `tools/motor/custom.py` deja los módulos verificados como no usados (webrtc, openxr, csg, navegación, multiplayer, gltf, theora, mp3, etc.). Se quedan regex, ogg/vorbis, webp (arte importado en WebP), svg y text_server_adv. No entra al CI todavía: compilar las plantillas de Android (además del `.apk` base con gradle y SDK) y de Windows, release y debug, toma del orden de 1 a 2 h por corrida sin caché en los runners gratuitos, y un flujo `workflow_dispatch` no se puede probar antes de fusionarlo. Propuesta: workflow aparte, manual o semanal, con `actions/cache` de scons por versión de Godot y hash de `custom.py`, que publique las plantillas como artefacto; `android.yml` y `windows.yml` las usan si existen.
+
+## EX. Costo por turno de la simulación (9-dic-2026)
+
+Pedido del dueño: bajar el costo de cada turno (instrucciones de callgrind por turno: reproducir 3 partidas de 216 turnos con el bot «codicioso», diferencia entre REPS=1 y REPS=0, dividida por 648 turnos). Sin cambiar el comportamiento: las huellas de `tests/oro/*`, `huellas.json` y el determinismo quedan idénticos.
+
+- **Medición:** main antes, 6.622.531 Ir por turno; esta rama, 5.507.700 Ir por turno (−16,8 %). Meta inicial del 18 %; el dueño aceptó cerrar por sobre el 15 %.
+- **Referencia débil `m` resuelta una vez por función** (`var _m := m`), y `ind()` en línea en los recorridos frecuentes.
+- **Cachés con clave segura** (mismo objeto y mismo tamaño o mismos valores): pisos ideológicos (campos sueltos en vez de un arreglo), índice de tipos de ley, logros pendientes, bono semanal, promesas por carta.
+- **Contexto de disponibilidad** de cartas también al incorporar cartas, y la condición de cada carta en línea al robar.
+- **Informe económico diferido** al reproducir: solo se completa el de la última semana; la descripción sale del informe completo.
+- **Menos llamadas en lo más frecuente:** el titular del gabinete se resuelve una vez por carta, `aplicar_efecto` hace en línea lo de `delta_aprobacion` y `sumar_ind`, y `aplicar_delta` solo copia los pisos cuando cambiaron.
+- **Probado y descartado:** cambiar `clampf` por comparaciones en el recorrido de regiones sube el costo (+10 mil Ir por turno): cada instrucción de GDScript cuesta más que la llamada a la función nativa.

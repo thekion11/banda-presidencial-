@@ -37,9 +37,10 @@ func activa() -> bool:
 
 
 func _st() -> Dictionary:
-	var st: Dictionary = m.estado.extra.get("adp", {})
-	if st.is_empty() or int(st["per"]) != m.estado.dias_carrera:  # período nuevo: cupos y plazo nuevos; los jefes siguen en sus cargos
-		st = {"per": m.estado.dias_carrera, "directos": 0, "usados": [], "ratif": [], "jefes": st.get("jefes", {}), "conc": {}}
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var st: Dictionary = _m.estado.extra.get("adp", {})
+	if st.is_empty() or int(st["per"]) != _m.estado.dias_carrera:  # período nuevo: cupos y plazo nuevos; los jefes siguen en sus cargos
+		st = {"per": _m.estado.dias_carrera, "directos": 0, "usados": [], "ratif": [], "jefes": st.get("jefes", {}), "conc": {}}
 	return st
 
 
@@ -76,6 +77,7 @@ func semanas_restantes() -> int:
 
 func verificar(accion: String, sid: String, perfil: String) -> Dictionary:
 	## ¿Se puede? accion «directo» (con perfil «tecnico» o «politico»), «mantener» (perfil vacío) o «concurso». {ok, ...} o {ok:false, razon}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activa():
 		return {"ok": false, "razon": "adp_fuera_de_etapa"}
 	if servicio(sid).is_empty():
@@ -106,9 +108,9 @@ func verificar(accion: String, sid: String, perfil: String) -> Dictionary:
 		return {"ok": true, "costo": 0}
 	if accion == "concurso":
 		var c: Dictionary = _cfg()["concurso"]
-		if m.estado.pa_actual < int(c["costo_movimientos"]):
+		if _m.estado.pa_actual < int(c["costo_movimientos"]):
 			return {"ok": false, "razon": "pa_insuficiente", "costo": int(c["costo_movimientos"])}
-		if m.estado.ind("capital") < float(c["costo_capital"]):
+		if _m.estado.ind("capital") < float(c["costo_capital"]):
 			return {"ok": false, "razon": "adp_sin_capital"}
 		return {"ok": true, "costo": int(c["costo_movimientos"]), "semanas": int(c["semanas"])}
 	return {"ok": false, "razon": "adp_accion_invalida"}
@@ -138,14 +140,15 @@ func _actuar(accion: String, sid: String, perfil: String) -> Dictionary:
 
 
 func _ejecutar(accion: String, sid: String, perfil: String) -> Dictionary:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	if accion == "directo":
 		st["directos"] = int(st["directos"]) + 1
 		(st["usados"] as Array).append(sid)
 		_asumir(st, sid, perfil, sem)
-		m.estado.extra["adp"] = st
-		m.estado.registrar_accion("adp", {"servicio": sid, "perfil": perfil})
+		_m.estado.extra["adp"] = st
+		_m.estado.registrar_accion("adp", {"servicio": sid, "perfil": perfil})
 		return {"ok": true, "perfil": perfil}
 	if accion == "mantener":
 		var r: Array = st.get("ratif", [])
@@ -153,32 +156,34 @@ func _ejecutar(accion: String, sid: String, perfil: String) -> Dictionary:
 		st["ratif"] = r
 		var ef: Dictionary = _cfg()["mantener"]["efectos"]
 		for k in ef:
-			m.fx.sumar_ind(String(k), float(ef[k]), String(_cfg()["texto_motivo"]))
-		m.estado.extra["adp"] = st
-		m.estado.registrar_accion("adp_mantener", {"servicio": sid})
+			_m.fx.sumar_ind(String(k), float(ef[k]), String(_cfg()["texto_motivo"]))
+		_m.estado.extra["adp"] = st
+		_m.estado.registrar_accion("adp_mantener", {"servicio": sid})
 		return {"ok": true}
 	var c: Dictionary = _cfg()["concurso"]
-	m.estado.pa_actual -= int(c["costo_movimientos"])
-	m.fx.sumar_ind("capital", -float(c["costo_capital"]), String(_cfg()["texto_motivo"]))
+	_m.estado.pa_actual -= int(c["costo_movimientos"])
+	_m.fx.sumar_ind("capital", -float(c["costo_capital"]), String(_cfg()["texto_motivo"]))
 	(st["conc"] as Dictionary)[sid] = sem + int(c["semanas"])
-	m.estado.extra["adp"] = st
-	m.estado.registrar_accion("adp_concurso", {"servicio": sid})
+	_m.estado.extra["adp"] = st
+	_m.estado.registrar_accion("adp_concurso", {"servicio": sid})
 	return {"ok": true, "semanas": int(c["semanas"])}
 
 
 func _asumir(st: Dictionary, sid: String, perfil: String, sem: int) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	(st["jefes"] as Dictionary)[sid] = {"perfil": perfil, "sem": sem, "esc": false}
 	var ef: Dictionary = _cfg()["perfiles"][perfil]["efectos"]
 	for k in ef:
-		m.fx.sumar_ind(String(k), float(ef[k]), String(_cfg()["texto_motivo"]))
+		_m.fx.sumar_ind(String(k), float(ef[k]), String(_cfg()["texto_motivo"]))
 
 
 func amanecer() -> void:
 	## Cada semana de gobierno: terminan los concursos vencidos y los jefes políticos pueden caer en un escándalo (una vez cada uno).
-	if not activa() or not m.estado.extra.has("adp"):
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not activa() or not _m.estado.extra.has("adp"):
 		return
 	var st := _st()
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	var conc: Dictionary = st["conc"]
 	for sid in conc.keys():
 		if int(conc[sid]) <= sem:
@@ -190,19 +195,20 @@ func amanecer() -> void:
 		var p: Dictionary = _cfg()["perfiles"][String(j["perfil"])]
 		if bool(j["esc"]) or float(p["riesgo_escandalo"]) <= 0.0 or sem - int(j["sem"]) > int(p["semanas_riesgo"]):
 			continue
-		_azar.seed = Huella.fnv32("%d:%d:adp:%s" % [m.estado.semilla, sem, String(sid)])
+		_azar.seed = Huella.fnv32("%d:%d:adp:%s" % [_m.estado.semilla, sem, String(sid)])
 		if _azar.randf() < float(p["riesgo_escandalo"]):
 			j["esc"] = true
 			for k in p["escandalo"]:
-				m.fx.sumar_ind(String(k), float(p["escandalo"][k]), String(_cfg()["texto_escandalo"]))
-			m.estado.registrar_accion("adp_escandalo", {"servicio": sid})
-	m.estado.extra["adp"] = st
+				_m.fx.sumar_ind(String(k), float(p["escandalo"][k]), String(_cfg()["texto_escandalo"]))
+			_m.estado.registrar_accion("adp_escandalo", {"servicio": sid})
+	_m.estado.extra["adp"] = st
 
 
 func panel() -> Dictionary:
 	## Solo lectura para la interfaz: {cupos, semanas, en_plazo, filas: [{id, nombre, sigla, perfil, ratificado, escandalo, concurso_semanas, puede_directo, puede_mantener, puede_concurso}]}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	var filas: Array = []
 	for s in _cfg().get("servicios", []):
 		var sid := String(s["id"])
