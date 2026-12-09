@@ -31,7 +31,8 @@ func por_defecto() -> Array[String]:
 
 func slot_de(id: String) -> String:
 	## Ministerio (cargo) que ocupa un candidato: cada ministerio tiene 3 candidatos con perfil propio (Fase C).
-	return String(m.catalogo_ministros[id].get("ministerio", id)) if m.catalogo_ministros.has(id) else id
+	var cm: Dictionary = m.catalogo_ministros  # una sola resolución de la referencia débil
+	return String(cm[id].get("ministerio", id)) if cm.has(id) else id
 
 
 func tiene_ministerio(slot: String) -> bool:

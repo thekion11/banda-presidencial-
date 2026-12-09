@@ -1,0 +1,50 @@
+name: Reporte de fallo (testers)
+description: Cuéntanos un error que encontraste jugando la Beta.
+title: "[Fallo] "
+labels: ["fallo-tester"]
+body:
+  - type: markdown
+    attributes:
+      value: "¡Gracias por probar **Presidente de Chile**! No hace falta saber programar: cuenta con tus palabras qué pasó."
+  - type: dropdown
+    id: plataforma
+    attributes:
+      label: ¿En qué jugaste?
+      options: [Android, Windows]
+    validations: {required: true}
+  - type: input
+    id: equipo
+    attributes:
+      label: Modelo de teléfono o computador (opcional)
+      placeholder: "Ej.: Samsung A14 / notebook Lenovo"
+  - type: dropdown
+    id: momento
+    attributes:
+      label: ¿En qué parte del juego pasó?
+      options: [Menú o arma tu partido, Campaña, Elección, Gobierno (semanas), Congreso o leyes, Mapa, Gabinete, Guardado o al volver a abrir, Otra]
+    validations: {required: true}
+  - type: textarea
+    id: hacia
+    attributes:
+      label: ¿Qué estabas haciendo justo antes?
+    validations: {required: true}
+  - type: textarea
+    id: paso
+    attributes:
+      label: ¿Qué pasó?
+      description: "Ej.: se cerró, se congeló, un botón no respondía, un texto se cortaba, un número raro."
+    validations: {required: true}
+  - type: textarea
+    id: esperaba
+    attributes:
+      label: ¿Qué esperabas que pasara?
+  - type: dropdown
+    id: repite
+    attributes:
+      label: ¿Se repite si lo vuelves a hacer?
+      options: [Sí, siempre, A veces, Pasó una vez, No lo intenté]
+  - type: textarea
+    id: captura
+    attributes:
+      label: Captura de pantalla o video (opcional)
+      description: Arrastra la imagen aquí.

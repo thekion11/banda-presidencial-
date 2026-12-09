@@ -96,7 +96,7 @@ static func crear(motor: MotorTurno, urbano: Dictionary, al_volver: Callable, al
 		cuerpo.add_child(der)
 		col.add_child(cuerpo)
 	UrbanoBase.propias = motor.estado.lineas_jugador
-	UrbanoBase.fecha_iso = Barras.fecha_iso(motor.catalogo_leyes, motor.estado.etapa, motor.estado.turno_actual, motor.estado.dia_actual, motor.estado.ciclo, motor.estado.dias_carrera)
+	UrbanoBase.fecha_iso = Barras.fecha_iso(motor.catalogo_leyes, motor.estado.etapa, motor.estado.turno_actual, motor.estado.dia_actual, motor.estado.ciclo, motor.estado.dias_carrera, bool(motor.estado.partido.get("semana_partido", false)))
 	var leyenda := LeyendaMetro.new()
 	leyenda.compacta = true  # una fila deslizable y las notas bajo el mapa: el mapa gana alto, como en la maqueta
 	var notas := VBoxContainer.new()
