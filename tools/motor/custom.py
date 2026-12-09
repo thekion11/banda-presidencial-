@@ -1,4 +1,4 @@
-# Propuesta de plantilla de exportación a medida (docs/DECISIONES.md §ET). NO se usa todavía en el CI.
+# Propuesta de plantilla de exportación a medida (docs/DECISIONES.md §EV). NO se usa todavía en el CI.
 # Uso, desde un clon de godotengine/godot en la etiqueta 4.7.2-stable:
 #   scons platform=android arch=arm64 target=template_release profile=/ruta/a/tools/motor/custom.py
 #   scons platform=windows arch=x86_64 target=template_release profile=/ruta/a/tools/motor/custom.py

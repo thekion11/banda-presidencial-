@@ -1,6 +1,6 @@
 class_name CajasCompartidas
 extends RefCounted
-## Estilos de caja compartidos por todo el juego (auditoría 08-dic §4, docs/DECISIONES.md §ET).
+## Estilos de caja compartidos por todo el juego (auditoría 08-dic §4, docs/DECISIONES.md §EV).
 
 static var _cajas: Dictionary = {}
 

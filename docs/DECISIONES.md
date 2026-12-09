@@ -1277,7 +1277,7 @@ Cita del dueño (tras ver comparaciones antes/después del arte revertido en §E
 
 - Cotejo de estaciones con la lista del dueño: sin diferencias reales (ULA = Unión Latinoamericana); informe en `docs/METRO_ESTACIONES_DUENO.md`.
 
-## ET. Rendimiento gráfico del Comité 3D y peso del motor (9-dic-2026)
+## EV. Rendimiento gráfico del Comité 3D y peso del motor (9-dic-2026)
 
 Área autorizada por el dueño el 9-dic-2026 (auditoría 08-dic, §4 y §5). Medido con `tests/medir_cuadros.gd` (xvfb, render por software: valen las diferencias, no los ms).
 
