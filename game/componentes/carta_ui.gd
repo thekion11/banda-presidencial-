@@ -116,7 +116,7 @@ func _dibujar_sup() -> void:
 	var base: Color = COLORES_CATEGORIA.get(String(carta["categoria"]), Tema.PANEL)
 	var cat: String = NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())
 	var cinta := Rect2(size.x - 68.0, 9, 62, 16)
-	_sup.draw_style_box(Tema.caja_degradada(Tema.ROJO if elegida else base.darkened(0.25), Tema.ROJO.darkened(0.25) if elegida else base.darkened(0.5), 5), cinta)
+	_sup.draw_style_box(CajasCompartidas.degradada(Tema.ROJO if elegida else base.darkened(0.25), Tema.ROJO.darkened(0.25) if elegida else base.darkened(0.5), 5), cinta)
 	_sup.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
 	_gema_en(_sup, Vector2(21, 21), 14.0)
 
@@ -145,7 +145,7 @@ func _gui_input(event: InputEvent) -> void:
 func _fondo_sin_arte(ci: CanvasItem, arte: Rect2, base: Color) -> void:
 	## Respaldo si faltara la ilustración: panel con el color de la categoría y su nombre al centro, para que la carta nunca
 	## se vea vacía o rota (todas las categorías tienen arte: tests/test_claridad.gd lo comprueba).
-	ci.draw_style_box(Tema.caja_degradada(base.darkened(0.15), base.darkened(0.5), 9), arte)
+	ci.draw_style_box(CajasCompartidas.degradada(base.darkened(0.15), base.darkened(0.5), 9), arte)
 	var nom: String = NOMBRES_CAT.get(String(carta.get("categoria", "")), String(carta.get("categoria", "")).to_upper())
 	ci.draw_string(Tema.fuente_titulo(), Vector2(arte.position.x, arte.get_center().y + 5.0), nom, HORIZONTAL_ALIGNMENT_CENTER, arte.size.x, 13, Color(Tema.CREMA, 0.75))
 
@@ -161,7 +161,7 @@ func _gema_en(ci: CanvasItem, c: Vector2, r: float) -> void:
 
 func _chip_efecto(ci: CanvasItem, r: Rect2, delta: float, texto: String) -> void:
 	var bueno := delta >= 0.0
-	ci.draw_style_box(Tema.caja(Color("#23825A") if bueno else Tema.ROJO, 9), r)
+	ci.draw_style_box(CajasCompartidas.caja(Color("#23825A") if bueno else Tema.ROJO, 9), r)
 	var cx := r.position.x + 8.0
 	var cy := r.position.y + r.size.y * 0.5
 	if bueno:
@@ -229,18 +229,18 @@ func _pintar(ci: CanvasItem) -> void:
 	if elegida:
 		for k in range(4):
 			var g := 3.0 + float(k) * 3.0
-			ci.draw_style_box(Tema.caja(Color(Tema.ORO, 0.07), 16 + k * 2), Rect2(-g, -g, w + g * 2.0, h + g * 2.0))
+			ci.draw_style_box(CajasCompartidas.caja(Color(Tema.ORO, 0.07), 16 + k * 2), Rect2(-g, -g, w + g * 2.0, h + g * 2.0))
 	var borde := Tema.ORO if elegida else Color("#7C8EA0")
-	var marco := Tema.caja_degradada(Color("#FFE08A"), Color("#B8851A"), 13) if elegida else Tema.caja_degradada(Color("#AEBCCB"), Color("#5D6E80"), 13)
+	var marco := CajasCompartidas.degradada(Color("#FFE08A"), Color("#B8851A"), 13) if elegida else CajasCompartidas.degradada(Color("#AEBCCB"), Color("#5D6E80"), 13)
 	ci.draw_style_box(marco, Rect2(Vector2.ZERO, size))
-	ci.draw_style_box(Tema.caja_degradada(Color("#12395C"), Color("#0A2037"), 11), Rect2(Vector2(2.5, 2.5), size - Vector2(5, 5)))
+	ci.draw_style_box(CajasCompartidas.degradada(Color("#12395C"), Color("#0A2037"), 11), Rect2(Vector2(2.5, 2.5), size - Vector2(5, 5)))
 	var arte := Rect2(5, 5, w - 10, h * 0.50)
 	if _arte == null:
 		_fondo_sin_arte(ci, arte, base)
 	var cat: String = NOMBRES_CAT.get(String(carta["categoria"]), String(carta["categoria"]).to_upper())
 	if _arte == null:
 		var cinta := Rect2(w - 68.0, 9, 62, 16)
-		ci.draw_style_box(Tema.caja(Tema.ROJO if elegida else base.darkened(0.35), 4), cinta)
+		ci.draw_style_box(CajasCompartidas.caja(Tema.ROJO if elegida else base.darkened(0.35), 4), cinta)
 		ci.draw_string(Tema.fuente_texto(800), cinta.position + Vector2(0, 11.5), cat, HORIZONTAL_ALIGNMENT_CENTER, 62, 10, Tema.CREMA)
 		_gema_en(ci, Vector2(21, 21), 14.0)
 	var tam_tit := 12 if elegida else 11
@@ -257,7 +257,7 @@ func _pintar(ci: CanvasItem) -> void:
 		_chip_efecto(ci, Rect2(6, y + float(n) * 19.0, w - 12, 17), delta, "%s %s" % [cifra, _nombre_ind(String(ef["ind"]))])
 		n += 1
 	if atenuada:
-		ci.draw_style_box(Tema.caja(Color(0.03, 0.09, 0.15, 0.22), 13), Rect2(Vector2.ZERO, size))
+		ci.draw_style_box(CajasCompartidas.caja(Color(0.03, 0.09, 0.15, 0.22), 13), Rect2(Vector2.ZERO, size))
 
 
 static func _titulo_ajustado(texto: String, ancho: float, tam: int) -> Array:
