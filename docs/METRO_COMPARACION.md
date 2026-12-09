@@ -21,10 +21,10 @@ Nombres y orden de las 7 líneas iguales a la lista; 132 estaciones del mapa com
 
 
 ## Líneas 7, 8 y 9 (futuras)
-Trazado y estaciones: relaciones de ruta de OpenStreetMap (`tools/geo/osm_metro_futuro.py`, `data/geo/metro_futuro.json`). Colores: es.wikipedia / Wikidata (L7 gris #96989A, L8 naranjo #FF6414, L9 rosado #EE7FA9; Wikidata trae #FF00FF para L9), sin confirmar por Metro S.A.
-- L7: 19 estaciones (ficha: 19), en construcción, apertura est. 2028 (segundo semestre). Estaciones en OSM: Estoril, Padre Hurtado, Gerónimo de Alderete, Parque Araucano, Américo Vespucio, Vitacura, Isidora Goyenechea, Pedro de Valdivia, Baquedano, Puente Cal y Canto, Parque de los Reyes, Matucana, General Velásquez, Radal, Cerro Navia, Huelén, Salvador Gutiérrez, José Miguel Infante, Brasil.
-- L8: 14 estaciones (ficha: 14), en licitación, apertura c. 2032. Estaciones en OSM: El Peral, Diego Portales, Trinidad Oriente, La Florida Alto, Walker Martínez, Macul, Juan Pinto Durán, Punta de Rieles, Zañartu, Juan Gómez Millas, Chile España, Campus Oriente, Eliodoro Yáñez, Los Leones.
-- L9: 19 estaciones (ficha: 19), en construcción, apertura c. 2030 (por tramos hasta 2033). Estaciones en OSM: Plaza de Puente Alto, Ejército Libertador, Bajos de Mena, Eyzaguirre, El Castillo, Plaza de La Pintana, Antumapu, Hospital Padre Hurtado, Santa Rosa, Fernández Albano, La Castrina, Berlioz, Salvador Allende, La Legua, Bío Bío, Ñuble Poniente, Matta, Santa Lucía, Puente Cal y Canto.
+Trazado y estaciones: relaciones de ruta de OpenStreetMap (`tools/geo/osm_metro_futuro.py`, `data/geo/metro_futuro.json`). Colores: L7 gris #888a8c y L8 naranjo #e65a0a de la ficha de colores de Metro aportada por el dueño (8-dic-2026); L9 rosado #EE7FA9 de es.wikipedia (familia confirmada, sin hex oficial).
+- L7: 19 estaciones (ficha: 19), en construcción, apertura dic-2028 (meta oficial; Metro advierte posible atraso). Estaciones en OSM: Estoril, Padre Hurtado, Gerónimo de Alderete, Parque Araucano, Américo Vespucio, Vitacura, Isidora Goyenechea, Pedro de Valdivia, Baquedano, Puente Cal y Canto, Parque de los Reyes, Matucana, General Velásquez, Radal, Cerro Navia, Huelén, Salvador Gutiérrez, José Miguel Infante, Brasil.
+- L8: 14 estaciones (ficha: 14), en licitación, apertura 2032 (tramo 1) y 2033 (tramo 2). Estaciones en OSM: El Peral, Diego Portales, Trinidad Oriente, La Florida Alto, Walker Martínez, Macul, Juan Pinto Durán, Punta de Rieles, Zañartu, Juan Gómez Millas, Chile España, Campus Oriente, Eliodoro Yáñez, Los Leones.
+- L9: 19 estaciones (ficha: 19), en construcción, apertura 2030 (tramo 1), 2032 (tramo 2) y 2033 (tramo 3). Estaciones en OSM: Plaza de Puente Alto, Ejército Libertador, Bajos de Mena, Eyzaguirre, El Castillo, Plaza de La Pintana, Antumapu, Hospital Padre Hurtado, Santa Rosa, Fernández Albano, La Castrina, Berlioz, Salvador Allende, La Legua, Bío Bío, Ñuble Poniente, Matta, Santa Lucía, Puente Cal y Canto.
 Los nombres de estación de OSM difieren en parte de la lista de Wikipedia (p. ej. L7: Parque de los Reyes, General Velásquez, Cerro Navia en OSM; Cumming, Walker Martínez, Neptuno en Wikipedia): son provisionales y hay que cotejarlos con Metro S.A.
 
 
@@ -35,10 +35,11 @@ Todas las estaciones del mapa calzan con una línea de la lista y ninguna está 
 Las 11 estaciones fuera de la ventana son extensiones periféricas (L2 sur, L3 norte, L4 sur); el mapa las indica con una flecha en el borde.
 
 ## Líneas futuras (no se dibujan; fuente y fecha en data/metro_oficial.json)
-- L7: en construcción, apertura est. 2028
-- L8: en licitación, apertura c. 2032-2033
-- L9: en construcción por tramos, apertura 2030 (Bío Bío - La Pintana), 2032, 2033
-- Extensión L6: en construcción, apertura desde 2028 (Lo Errázuriz, Isidora Goyenechea)
+- L7: en construcción, apertura dic-2028 (meta oficial; posible atraso)
+- L8: en ingeniería/licitación, apertura 2032 tramo 1 (Mall Plaza Tobalaba - Chile España, 11 est.); 2033 tramo 2 (Chile España - Los Leones, 3 est.)
+- L9: en construcción por tramos, apertura 2030 tramo 1 (Bío Bío - Plaza de La Pintana); 2032 tramo 2 (Puente Cal y Canto - Bío Bío); 2033 tramo 3 (Plaza de La Pintana - Plaza de Puente Alto, por Bajos de Mena)
+- Extensión L6: en construcción, apertura por confirmar (desde 2028 según prensa)
+- Línea A: en estudio (sin ingreso de EIA), apertura 2032
 
 ## Discrepancias abiertas
 - Los Leones L1-L8: 2033 (L1 y L8) frente a 2030 (L6), sin resolver
