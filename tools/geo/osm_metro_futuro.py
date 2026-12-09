@@ -16,7 +16,7 @@ import osmium
 RAIZ = Path(__file__).resolve().parents[2]
 # id de la relación de ruta en OSM (dos sentidos por línea; se usa el primero para el orden y ambos para el trazado)
 RELACIONES = {"L7": [15789478, 17824814], "L8": [15782337, 17824838], "L9": [15809438, 17824839]}
-COLORES = {"L7": "#96989A", "L8": "#FF6414", "L9": "#EE7FA9"}  # gris, naranjo, rosado (es.wikipedia / Wikidata; L9: el infobox y el texto dicen rosado, Wikidata trae #FF00FF)
+COLORES = {"L7": "#888a8c", "L8": "#e65a0a", "L9": "#EE7FA9"}  # L7 y L8: ficha de colores de Metro aportada por el dueño (8-dic-2026); L9 rosado: hex de es.wikipedia (familia confirmada, sin hex oficial)
 ESTADOS = {"L7": "en construcción", "L8": "en licitación", "L9": "en construcción"}
 APERTURA = {"L7": "est. 2028 (segundo semestre)", "L8": "c. 2032", "L9": "c. 2030 (por tramos hasta 2033)"}
 APERTURA_FECHA = {"L7": "2028-07-01", "L8": "2032-01-01", "L9": "2030-06-01"}  # estimaciones para marcar la línea como abierta en la partida
@@ -60,7 +60,7 @@ def main():
     vias = {ref for ms in m.rel.values() for t, ref, _ in ms if t == "w"}
     g = Geometria(nodos, vias)
     g.apply_file(pbf, locations=True)
-    salida = {"fuente": "OpenStreetMap contributors (ODbL), extracto BBBike de Gran Santiago", "colores": "es.wikipedia / Wikidata, sin confirmar por Metro S.A.", "lineas": {}}
+    salida = {"fuente": "OpenStreetMap contributors (ODbL), extracto BBBike de Gran Santiago", "colores": "L7 #888a8c (PANTONE Cool Gray 8) y L8 #e65a0a (PANTONE 166): ficha de colores de Metro aportada por el dueño (8-dic-2026). L9 #EE7FA9 de es.wikipedia / Wikidata; familia rosado confirmada por la misma ficha, sin hex oficial", "lineas": {}}
     for lid, ids in RELACIONES.items():
         paradas, trazos = [], []
         for k, rid in enumerate(ids):

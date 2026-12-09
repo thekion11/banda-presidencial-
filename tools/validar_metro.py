@@ -127,7 +127,7 @@ def main() -> int:
     md += ["", "## Cotejo con el GTFS oficial (Red Metropolitana, DTPM)", f"Fuente: {gtfs['fuente']} (vigencia {gtfs['vigencia']}; corte {gtfs['corte']}). {gtfs['url']}",
            f"Nombres y orden de las 7 líneas iguales a la lista; {comp} estaciones del mapa comparadas en posición: la mayor diferencia es de {round(max_d)} m (límite 250 m).", ""]
     md += ["", "## Líneas 7, 8 y 9 (futuras)", "Trazado y estaciones: relaciones de ruta de OpenStreetMap (`tools/geo/osm_metro_futuro.py`, `data/geo/metro_futuro.json`). "
-           "Colores: es.wikipedia / Wikidata (L7 gris #96989A, L8 naranjo #FF6414, L9 rosado #EE7FA9; Wikidata trae #FF00FF para L9), sin confirmar por Metro S.A."]
+           "Colores: L7 gris #888a8c y L8 naranjo #e65a0a de la ficha de colores de Metro aportada por el dueño (8-dic-2026); L9 rosado #EE7FA9 de es.wikipedia (familia confirmada, sin hex oficial)."]
     for lid, info in fut["lineas"].items():
         md.append(f"- {lid}: {len(info['estaciones'])} estaciones (ficha: {cifras.get(lid)}), {info['estado']}, apertura {info['apertura']}. Estaciones en OSM: {', '.join(e['n'] for e in info['estaciones'])}.")
     md += ["Los nombres de estación de OSM difieren en parte de la lista de Wikipedia (p. ej. L7: Parque de los Reyes, General Velásquez, Cerro Navia en OSM; Cumming, Walker Martínez, Neptuno en Wikipedia): son provisionales y hay que cotejarlos con Metro S.A.", ""]

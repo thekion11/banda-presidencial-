@@ -1276,3 +1276,13 @@ Mecánica nueva autorizada por el dueño pese al congelamiento de §EJ. Cita lit
 - **Tutorial**: el paso 1 explica que empiezas en la semana del partido, antes de las electorales, y que repartes presidencia, secretaría, tesorería y vocerías.
 - **Pruebas**: `tests/test_cargos_partido.gd` (efectos, cupos, una figura un cargo, solo en la semana del partido, calendario 20-jul / 27-jul / cierre en la semana 5 / campaña el 21-sep, mes del director, replay idéntico, migración desde la 17) y `test_desarrollo_partido` (asignar un cargo desde la pantalla, tutorial).
 - **Rendimiento** (CI de este PR: turno medio 1,28 ms con tope 1,2): sin subir topes ni cambiar huellas. `Regiones.aplicar_delta` (lo más llamado: cada cambio de aprobación) busca la región objetivo una vez y recorre `_ids` como `PackedStringArray`; `MotorCartas.es_real` guarda el índice `es_real` (solo lectura) y `_con_titular`/`MotorGabinete.slot_de` resuelven la referencia débil al motor una vez; `MotorLogros` cuenta las promesas pendientes sin armar el arreglo. Medido con callgrind (reproducir 2 mandatos de 208 semanas): 8,59 → 8,50 millones de instrucciones por turno (−1 %); huellas de oro y `huella_semillas` idénticas. El perfil restante es plano (ningún módulo pasa del ~5 % del turno).
+
+## ES. Colores oficiales del Metro (U5) (8-dic-2026)
+- Fuente: ficha de colores de Metro aportada por el dueño (8-dic-2026), que cita metro.cl/centrodemarca/files/02_color_metro.ai y el manual de normas gráficas de DTPM.
+- Aplicados: L1 `#e32731` (PANTONE 186; antes `#cc0000` de OSM) en `data/metro_oficial.json` y `data/geo/urbano_real.json`; L7 `#888a8c` (PANTONE Cool Gray 8; antes `#96989A`) y L8 `#e65a0a` (PANTONE 166; antes `#FF6414`) en `data/geo/metro_futuro.json` y en `tools/geo/osm_metro_futuro.py` (para que una regeneración no los revierta). `tools/validar_metro.py` y `docs/METRO_COMPARACION.md` citan la nueva fuente.
+- Familias confirmadas sin hex nuevo: L2 amarillo, L3 café, L4 azul, L4A celeste, L5 verde, L6 morado, L9 rosado. Los hex actuales (OSM; L9 es.wikipedia) coinciden con la familia y se mantienen; no se inventan códigos.
+- Línea A: sin color oficial (se representa con un avión). Queda gris neutro provisional `#9e9e9e` en `metro_oficial.json › futuras`. La Línea A no se dibuja aún en el mapa urbano, así que el ícono de avión queda pendiente (U5).
+- Rutas expresas de L2, L4 y L5 (rojo y verde en punta): registradas en `metro_oficial.json › colores`, no modeladas.
+- Datos: solo cambian colores; ningún oro ni huella del repo depende de ellos (sin regenerar nada; pruebas del mapa y oros en verde).
+
+- Cotejo de estaciones con la lista del dueño: sin diferencias reales (ULA = Unión Latinoamericana); informe en `docs/METRO_ESTACIONES_DUENO.md`.
