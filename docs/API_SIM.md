@@ -287,6 +287,9 @@
 - `liberar_rechazada(carta_id: String) -> void` — Una ley que cayó (Congreso, Tribunal Constitucional o un DFL fallido) no queda quemada: deja de contar como ejecutada y puede volver a
 - `en_espera(carta_id: String) -> bool` — true si la ley fue rechazada hace poco y todavía no puede volver a presentarse (ni por la agenda ni desde la mano).
 - `anular_carta(carta_id: String) -> void` — La ley no llegó a regir: deja de contar como ejecutada y se anula la consecuencia que programó al presentarse (si se presenta de nuevo, la programa otra vez).
+- `puede_reingresar(carta_id: String, urgencia_id: String = "simple") -> Dictionary` — D14 b (dueño, 9-dic-2026): tras un rechazo, la ley puede volver de inmediato como «versión reducida» (menos efecto, menos costo,
+- `reingresables() -> Array[Dictionary]` — Leyes rechazadas que hoy admiten la versión reducida (urgencia simple): [{carta_id, titulo, costo, prob, escala}]. Solo lectura.
+- `reingresar_reducida(carta_id: String, urgencia_id: String = "simple") -> Dictionary` — Presenta de nuevo, sin esperar, una ley recién rechazada en su versión reducida (ver puede_reingresar). Entra a la agenda como un mensaje
 
 ## `MotorAjustes` (`sim/motor_ajustes.gd`)
 

@@ -121,9 +121,10 @@ func motivos_semana() -> Array[Dictionary]:
 func marcar_cumplida(carta_id: String) -> void:
 	## Marca como cumplida la primera promesa de campaña pendiente de esa carta.
 	var pr := estado.promesas_campana
-	if not is_same(pr, _prom_de) or pr.size() != _prom_n:  # índice carta -> sus promesas, en orden (las promesas solo se agregan o se reemplazan enteras, §EX)
+	if not is_same(pr, _prom_de) or pr.size() != _prom_n or (_prom_n > 0 and not is_same(pr[_prom_n - 1], _prom_ult)):  # índice carta -> sus promesas, en orden: las promesas solo se agregan; la última distingue una lista vaciada y vuelta a llenar (§EX)
 		_prom_de = pr
 		_prom_n = pr.size()
+		_prom_ult = pr[_prom_n - 1] if _prom_n > 0 else {}
 		_prom_idx = {}
 		for p in pr:
 			var k := String(p["carta_id"])
@@ -138,6 +139,7 @@ func marcar_cumplida(carta_id: String) -> void:
 
 var _prom_de: Array[Dictionary] = []
 var _prom_n := -1
+var _prom_ult: Dictionary = {}
 var _prom_idx: Dictionary = {}
 
 

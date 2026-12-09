@@ -52,9 +52,11 @@ func reconstruir() -> void:
 		if evt.is_empty():
 			continue
 		var sem := int(oc[id])
-		_ultima = maxi(_ultima, sem)
 		if not es_menor(evt):
 			_ultima_mayor = maxi(_ultima_mayor, sem)
+		if evt.get("ceremonia", false):
+			continue  # ceremonia anual (§EW): no consume el ritmo, las familias ni el cupo de decisiones de los eventos aleatorios
+		_ultima = maxi(_ultima, sem)
 		_ult_fam[String(evt.get("familia", ""))] = maxi(int(_ult_fam.get(String(evt.get("familia", "")), -1000)), sem)
 		if evt.has("opciones"):
 			_ult_dec = maxi(_ult_dec, sem)
@@ -243,9 +245,11 @@ func registrar(evt: Dictionary, ahora: int) -> void:
 	_sincronizar()
 	_m.estado.eventos_ocurridos[String(evt["id"])] = ahora
 	_n_visto = _m.estado.eventos_ocurridos.size()
-	_ultima = ahora
 	if not es_menor(evt):  # reloj aparte: semanas sin un evento de pantalla completa (un aviso breve no lo reinicia)
 		_ultima_mayor = ahora
+	if evt.get("ceremonia", false):
+		return  # ceremonia anual (§EW): ver reconstruir
+	_ultima = ahora
 	_ult_fam[String(evt.get("familia", ""))] = ahora
 	if evt.has("opciones"):
 		_ult_dec = ahora

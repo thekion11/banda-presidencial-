@@ -234,21 +234,58 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: segundo año",
-    "descripcion": "Balance de medio período.",
+    "descripcion": "1 de junio: el Presidente da cuenta al Congreso Pleno del estado de la Nación (Art. 24). ¿Qué tono elige?",
     "votacion": null,
-    "efectos_base": [
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#cpr_chile_2026",
+    "familia": "politica",
+    "opciones": [
       {
-        "ind": "capital",
-        "delta": 2
+        "texto": "Discurso conciliador con anuncios acotados",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
       },
       {
-        "ind": "aprobacion",
-        "delta": 1
+        "texto": "Discurso confrontacional contra el Congreso",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Anuncios grandes con costo fiscal",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
       }
     ],
-    "etapa": "gobierno",
-    "fuente": "fuentes.json#ficticio_2026",
-    "familia": "politica"
+    "ceremonia": true
   },
   {
     "id": "evt_presupuesto_a2",
@@ -280,21 +317,58 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: tercer año",
-    "descripcion": "Se acerca el cierre del mandato.",
+    "descripcion": "1 de junio: el Presidente da cuenta al Congreso Pleno del estado de la Nación (Art. 24). ¿Qué tono elige?",
     "votacion": null,
-    "efectos_base": [
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#cpr_chile_2026",
+    "familia": "politica",
+    "opciones": [
       {
-        "ind": "capital",
-        "delta": 2
+        "texto": "Discurso conciliador con anuncios acotados",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
       },
       {
-        "ind": "aprobacion",
-        "delta": 1
+        "texto": "Discurso confrontacional contra el Congreso",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Anuncios grandes con costo fiscal",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
       }
     ],
-    "etapa": "gobierno",
-    "fuente": "fuentes.json#ficticio_2026",
-    "familia": "politica"
+    "ceremonia": true
   },
   {
     "id": "evt_presupuesto_a3",
@@ -349,21 +423,58 @@
     "hora_etiqueta": "11:00",
     "peso_sorteo": 1.0,
     "titulo": "Cuenta Pública: último año",
-    "descripcion": "Última cuenta pública del período.",
+    "descripcion": "1 de junio: el Presidente da cuenta al Congreso Pleno del estado de la Nación (Art. 24). ¿Qué tono elige?",
     "votacion": null,
-    "efectos_base": [
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#cpr_chile_2026",
+    "familia": "politica",
+    "opciones": [
       {
-        "ind": "capital",
-        "delta": 2
+        "texto": "Discurso conciliador con anuncios acotados",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
       },
       {
-        "ind": "aprobacion",
-        "delta": 1
+        "texto": "Discurso confrontacional contra el Congreso",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Anuncios grandes con costo fiscal",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
       }
     ],
-    "etapa": "gobierno",
-    "fuente": "fuentes.json#ficticio_2026",
-    "familia": "politica"
+    "ceremonia": true
   },
   {
     "id": "evt_franja",
@@ -1386,6 +1497,23 @@
           "evento": "evt_cad_reclamos",
           "semanas": 4
         }
+      },
+      {
+        "texto": "Cadena nacional y visita a la zona de catástrofe",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
       }
     ],
     "familia": "externo"
@@ -1538,6 +1666,23 @@
           {
             "ind": "cohesion",
             "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Cadena nacional y visita a la zona de catástrofe",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
           }
         ]
       }
@@ -8301,1857 +8446,1857 @@
     ],
     "familia": "economia"
   },
- {
-  "id": "evt_ext_cumbre_regional",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Cumbre regional en Santiago",
-  "descripcion": "Los presidentes de la región llegan a una cumbre y esperan un anfitrión con propuesta.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Proponer una agenda común de comercio",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 2
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Centrar la cumbre en seguridad fronteriza",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "cohesion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Ser un anfitrión sobrio y sin anuncios",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 1
-     },
-     {
-      "ind": "capital",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "externo"
- },
- {
-  "id": "evt_ext_arancel_sorpresa",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "08:30",
-  "peso_sorteo": 0.03,
-  "titulo": "Un socio comercial sube aranceles",
-  "descripcion": "Un gran comprador anuncia un arancel a productos que el país exporta.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Negociar con discreción",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "fiscal",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Reclamar ante el organismo de comercio",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     },
-     {
-      "ind": "capital",
-      "delta": -2
-     }
-    ]
-   },
-   {
-    "texto": "Compensar a los exportadores afectados",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2
-     }
-    ]
-   }
-  ],
-  "familia": "externo"
- },
- {
-  "id": "evt_ext_refugiados",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "11:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Llegada de familias desplazadas",
-  "descripcion": "Una crisis en otro país empuja a cientos de familias hacia la frontera norte.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Abrir un plan de acogida ordenada",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 1
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Reforzar el control fronterizo",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "cohesion",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Pedir ayuda a los organismos internacionales",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "fiscal",
-      "delta": 0.5
-     }
-    ]
-   }
-  ],
-  "familia": "externo"
- },
- {
-  "id": "evt_ext_voto_asamblea",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "16:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Votación incómoda en la Asamblea General",
-  "descripcion": "Dos potencias piden el voto de Chile en una resolución que las enfrenta.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Votar según la tradición diplomática del país",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 1
-     },
-     {
-      "ind": "cohesion",
-      "delta": -0.5
-     }
-    ]
-   },
-   {
-    "texto": "Abstenerse",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "cohesion",
-      "delta": 0.5
-     }
-    ]
-   },
-   {
-    "texto": "Negociar el voto a cambio de cooperación",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 1.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "externo"
- },
- {
-  "id": "evt_inst_contraloria_informe",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "10:30",
-  "peso_sorteo": 0.03,
-  "titulo": "Informe duro de la Contraloría",
-  "descripcion": "Una auditoría detecta desorden en las compras de un servicio público.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Pedir la renuncia del director del servicio",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "cohesion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Anunciar un plan de corrección con plazos",
-    "efectos": [
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": -2
-     },
-     {
-      "ind": "capital",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Defender la gestión y esperar los descargos",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1.5
-     }
-    ]
-   }
-  ],
-  "familia": "institucion"
- },
- {
-  "id": "evt_inst_fiscalia_recursos",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "12:00",
-  "peso_sorteo": 0.03,
-  "titulo": "La Fiscalía pide más recursos",
-  "descripcion": "El Ministerio Público dice que no da abasto con las causas de crimen organizado.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Entregar un refuerzo de emergencia",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2
-     }
-    ]
-   },
-   {
-    "texto": "Reasignar fondos de otros programas",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 1.5
-     }
-    ]
-   },
-   {
-    "texto": "Pedir primero metas de gestión",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "institucion"
- },
- {
-  "id": "evt_inst_tc_requerimiento",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "17:30",
-  "peso_sorteo": 0.03,
-  "titulo": "Requerimiento ante el Tribunal Constitucional",
-  "descripcion": "La oposición lleva al Tribunal un decreto del gobierno.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Defender el decreto con todo el equipo jurídico",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1.5
-     },
-     {
-      "ind": "cohesion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Corregir el decreto antes del fallo",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Convertirlo en proyecto de ley",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": -1
-     },
-     {
-      "ind": "capital",
-      "delta": 1.5
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 1
-     }
-    ]
-   }
-  ],
-  "familia": "institucion"
- },
- {
-  "id": "evt_inst_banco_central_aviso",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "08:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Aviso del Banco Central",
-  "descripcion": "El Consejo advierte que el gasto público complica el control de la inflación.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Anunciar un ajuste moderado del gasto",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 2
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Responder que cada institución tiene su rol",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 1
-     },
-     {
-      "ind": "capital",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Coordinar una reunión técnica y bajar el tono",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 1
-     },
-     {
-      "ind": "cohesion",
-      "delta": -0.5
-     }
-    ]
-   }
-  ],
-  "familia": "institucion"
- },
- {
-  "id": "evt_inst_gobernadores_carta",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "13:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Carta de los gobernadores regionales",
-  "descripcion": "Los gobernadores piden más atribuciones y recursos en una carta pública.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Acelerar el traspaso de competencias",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 1.5
-     }
-    ]
-   },
-   {
-    "texto": "Abrir una mesa con calendario",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 0.5
-     },
-     {
-      "ind": "capital",
-      "delta": -0.5
-     }
-    ]
-   },
-   {
-    "texto": "Recordar los límites del presupuesto",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1.5
-     }
-    ]
-   }
-  ],
-  "familia": "institucion"
- },
- {
-  "id": "evt_eco_remate_cobre",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:30",
-  "peso_sorteo": 0.03,
-  "titulo": "Salto del precio del cobre",
-  "descripcion": "El cobre sube con fuerza y todos tienen una idea para gastar la plata extra.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Ahorrar el excedente",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 3
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Financiar un bono a las familias",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 2.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Destinarlo a inversión pública",
-    "efectos": [
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": -1.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": 1
-     },
-     {
-      "ind": "cohesion",
-      "delta": -0.5
-     }
-    ]
-   }
-  ],
-  "familia": "economia"
- },
- {
-  "id": "evt_eco_cierre_planta",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "07:30",
-  "peso_sorteo": 0.03,
-  "titulo": "Cierra una gran planta industrial",
-  "descripcion": "Una empresa anuncia el cierre de su planta y cientos de despidos en una ciudad intermedia.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Plan de reconversión laboral",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Buscar un comprador con apoyo estatal",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 2
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2.5
-     },
-     {
-      "ind": "capital",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Dejar que actúe el seguro de cesantía",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -2
-     }
-    ]
-   }
-  ],
-  "familia": "economia"
- },
- {
-  "id": "evt_eco_deuda_hogares",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "18:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Informe sobre la deuda de los hogares",
-  "descripcion": "Un informe muestra que el endeudamiento de las familias llegó a un máximo.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Limitar los intereses de los créditos de consumo",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 2
-     },
-     {
-      "ind": "capital",
-      "delta": -2
-     }
-    ]
-   },
-   {
-    "texto": "Programa de educación y renegociación",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -0.5
-     }
-    ]
-   },
-   {
-    "texto": "No intervenir en el mercado del crédito",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1.5
-     }
-    ]
-   }
-  ],
-  "familia": "economia"
- },
- {
-  "id": "evt_eco_paro_camioneros",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "06:30",
-  "peso_sorteo": 0.03,
-  "titulo": "Paro de camioneros",
-  "descripcion": "Los camioneros bloquean rutas por el precio del diésel y los peajes.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Mediar hasta lograr un acuerdo",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 1
-     },
-     {
-      "ind": "capital",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Aplicar la ley para despejar las rutas",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 1
-     },
-     {
-      "ind": "cohesion",
-      "delta": -2
-     }
-    ]
-   },
-   {
-    "texto": "Ofrecer mejoras con cargo al Estado",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2
-     }
-    ]
-   }
-  ],
-  "familia": "economia"
- },
- {
-  "id": "evt_soc_listas_espera",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "10:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Suben las listas de espera",
-  "descripcion": "Las cifras de espera en hospitales públicos empeoran y llegan a los noticiarios.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Comprar atenciones al sector privado",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 2
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2.5
-     }
-    ]
-   },
-   {
-    "texto": "Operativos de fin de semana en hospitales",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Transparentar las cifras y pedir paciencia",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1.5
-     }
-    ]
-   }
-  ],
-  "familia": "social"
- },
- {
-  "id": "evt_soc_toma_liceos",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "08:15",
-  "peso_sorteo": 0.03,
-  "titulo": "Tomas en liceos emblemáticos",
-  "descripcion": "Estudiantes ocupan varios liceos y piden infraestructura y seguridad.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Dialogar y comprometer un plan de arreglos",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 1
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Pedir el desalojo a los sostenedores",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     },
-     {
-      "ind": "cohesion",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Dejar el conflicto en manos de los municipios",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "social"
- },
- {
-  "id": "evt_soc_campamentos",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "15:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Crecen los campamentos",
-  "descripcion": "Un catastro muestra más familias viviendo en campamentos que hace un año.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Plan de arriendo protegido",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2
-     }
-    ]
-   },
-   {
-    "texto": "Urbanizar los campamentos existentes",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 1.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Priorizar las listas ya inscritas",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 0.5
-     },
-     {
-      "ind": "cohesion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "social"
- },
- {
-  "id": "evt_soc_cuidadoras",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "11:30",
-  "peso_sorteo": 0.03,
-  "titulo": "Las cuidadoras piden reconocimiento",
-  "descripcion": "Quienes cuidan a familiares dependientes piden apoyo del Estado en una jornada nacional.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Crear un pago mensual para cuidadoras",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 2
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2.5
-     }
-    ]
-   },
-   {
-    "texto": "Ampliar los centros de respiro",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Recibirlas y comprometer un estudio",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "social"
- },
- {
-  "id": "evt_med_filtracion_minuta",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "21:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Se filtra una minuta interna",
-  "descripcion": "Un medio publica una minuta de La Moneda con la estrategia para la próxima votación.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Asumirla y explicar la estrategia",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 1
-     },
-     {
-      "ind": "cohesion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Investigar quién la filtró",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": -1.5
-     },
-     {
-      "ind": "capital",
-      "delta": 1.5
-     }
-    ]
-   },
-   {
-    "texto": "Restarle importancia",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     },
-     {
-      "ind": "cohesion",
-      "delta": 0.5
-     }
-    ]
-   }
-  ],
-  "familia": "medios"
- },
- {
-  "id": "evt_med_entrevista_dificil",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "22:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Entrevista en horario estelar",
-  "descripcion": "Un programa político te ofrece una hora en vivo, sin preguntas pactadas.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Ir y responder todo",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "capital",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Enviar a un ministro",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -0.5
-     }
-    ]
-   },
-   {
-    "texto": "Declinar y hablar por redes",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "medios"
- },
- {
-  "id": "evt_med_noticia_falsa",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "19:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Una noticia falsa se vuelve viral",
-  "descripcion": "Circula un video manipulado que te atribuye una frase que no dijiste.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Desmentir con el registro original",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     },
-     {
-      "ind": "capital",
-      "delta": -0.5
-     }
-    ]
-   },
-   {
-    "texto": "Ignorarlo para no amplificarlo",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Llevar el caso a la justicia",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 0.5
-     },
-     {
-      "ind": "capital",
-      "delta": -1.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ]
-   }
-  ],
-  "familia": "medios"
- },
- {
-  "id": "evt_nat_sequia_larga",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "07:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Otro año de sequía",
-  "descripcion": "Los embalses están bajo lo normal y varias comunas dependen de camiones aljibe.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Decretar emergencia hídrica y racionar",
-    "efectos": [
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Subsidiar pozos y riego tecnificado",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2
-     }
-    ]
-   },
-   {
-    "texto": "Acelerar plantas desaladoras",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -1.5
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 1.5
-     },
-     {
-      "ind": "capital",
-      "delta": 1.5
-     }
-    ]
-   }
-  ],
-  "familia": "naturaleza"
- },
- {
-  "id": "evt_nat_incendios_verano",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "14:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Temporada dura de incendios",
-  "descripcion": "Los incendios forestales amenazan zonas pobladas en tres regiones.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Desplegar todos los recursos y pedir ayuda externa",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2
-     }
-    ]
-   },
-   {
-    "texto": "Evacuar de forma preventiva",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     },
-     {
-      "ind": "cohesion",
-      "delta": -0.5
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Mantener el plan habitual",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -2
-     }
-    ]
-   }
-  ],
-  "familia": "naturaleza"
- },
- {
-  "id": "evt_nat_marejadas",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "05:30",
-  "peso_sorteo": 0.03,
-  "titulo": "Marejadas dañan el borde costero",
-  "descripcion": "El oleaje destruye caletas y parte de una costanera turística.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Reconstruir con estándar más alto",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -2
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": -2
-     }
-    ]
-   },
-   {
-    "texto": "Ayuda directa a pescadores y comerciantes",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Reparar lo urgente y evaluar después",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "naturaleza"
- },
- {
-  "id": "evt_pol_encuesta_sorpresa",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "20:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Encuesta inesperada",
-  "descripcion": "Una encuesta muestra un cambio brusco en lo que más preocupa a la gente.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Reordenar las prioridades del gobierno",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     },
-     {
-      "ind": "cohesion",
-      "delta": -1.5
-     }
-    ]
-   },
-   {
-    "texto": "Mantener el rumbo y explicarlo mejor",
-    "efectos": [
-     {
-      "ind": "cohesion",
-      "delta": 1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Convocar a los partidos a revisar la agenda",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "cohesion",
-      "delta": 0.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ]
-   }
-  ],
-  "familia": "politica"
- },
- {
-  "id": "evt_ext_derrame",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.06,
-  "titulo": "Derrame de petróleo frente a la costa",
-  "descripcion": "Un buque pierde combustible cerca de una bahía con caletas de pescadores.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Contener con la Armada y cobrar a la naviera",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -2
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     }
-    ]
-   },
-   {
-    "texto": "Fondo de emergencia para las caletas",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -2
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Esperar el informe de la autoridad marítima",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "plazo": {
-   "semanas": 3,
-   "evento": "evt_cad_marea_negra",
-   "resuelven": [
-    0,
-    1
-   ]
-  },
-  "familia": "externo"
- },
- {
-  "id": "evt_cad_marea_negra",
-  "tipo": "cadena",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.0,
-  "titulo": "La marea negra llega a las caletas",
-  "descripcion": "Nadie contuvo el derrame a tiempo y el petróleo cubre playas y botes.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Zona de catástrofe y bono a los pescadores",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -3
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ]
-   },
-   {
-    "texto": "Demandar a la naviera en tribunales",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ],
-    "riesgo": {
-     "prob": 0.4,
-     "efectos": [
+  {
+    "id": "evt_ext_cumbre_regional",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Cumbre regional en Santiago",
+    "descripcion": "Los presidentes de la región llegan a una cumbre y esperan un anfitrión con propuesta.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
       {
-       "ind": "aprobacion",
-       "delta": -2
-      }
-     ]
-    }
-   }
-  ],
-  "familia": "cadena"
- },
- {
-  "id": "evt_ext_puente_caido",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.06,
-  "titulo": "Un puente clave queda inhabilitado",
-  "descripcion": "Una crecida daña un puente de la ruta principal y varios pueblos quedan con un solo acceso.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Puente provisorio del Ejército en dos semanas",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -2
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 2
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Desvío y transbordador provisorio",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ]
-   },
-   {
-    "texto": "Licitar un puente nuevo, sin apuro",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "plazo": {
-   "semanas": 4,
-   "evento": "evt_cad_pueblos_aislados",
-   "resuelven": [
-    0
-   ]
-  },
-  "familia": "externo"
- },
- {
-  "id": "evt_cad_pueblos_aislados",
-  "tipo": "cadena",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.0,
-  "titulo": "Pueblos aislados por el puente caído",
-  "descripcion": "El desvío no alcanzó: faltan alimentos y los alcaldes acusan abandono.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Puente aéreo con alimentos y medicinas",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -2
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Visitar la zona y pedir paciencia",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -0.5
-     }
-    ],
-    "riesgo": {
-     "prob": 0.35,
-     "efectos": [
+        "texto": "Proponer una agenda común de comercio",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
       {
-       "ind": "aprobacion",
-       "delta": -1.5
-      }
-     ]
-    }
-   }
-  ],
-  "familia": "cadena"
- },
- {
-  "id": "evt_ext_gripe_aviar",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Brote de influenza aviar en planteles",
-  "descripcion": "El servicio agrícola confirma el virus en granjas del centro del país.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Sacrificio sanitario con compensación",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -1.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ],
-    "cadena": {
-     "evento": "evt_cad_precio_huevos",
-     "semanas": 4
-    }
-   },
-   {
-    "texto": "Cuarentena parcial de los planteles",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -0.5
-     }
-    ],
-    "cadena": {
-     "evento": "evt_cad_precio_huevos",
-     "semanas": 3
-    }
-   }
-  ],
-  "familia": "externo"
- },
- {
-  "id": "evt_cad_precio_huevos",
-  "tipo": "cadena",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.0,
-  "titulo": "Sube el precio de los huevos",
-  "descripcion": "La oferta cayó tras el brote y el precio del huevo se dispara en ferias y supermercados.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Importar con arancel cero por tres meses",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     }
-    ],
-    "cadena": {
-     "evento": "evt_cad_bioseguridad",
-     "semanas": 5
-    }
-   },
-   {
-    "texto": "Dejar que el mercado se ajuste",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -1.5
-     },
-     {
-      "ind": "capital",
-      "delta": 1
-     }
-    ],
-    "cadena": {
-     "evento": "evt_cad_bioseguridad",
-     "semanas": 5
-    }
-   }
-  ],
-  "familia": "cadena"
- },
- {
-  "id": "evt_cad_bioseguridad",
-  "tipo": "cadena",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.0,
-  "titulo": "Balance sanitario del brote",
-  "descripcion": "Controlado el virus, el sector pide reglas para que no se repita.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Proyecto de bioseguridad avícola",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "cohesion",
-      "delta": 1
-     }
-    ],
-    "diferido": {
-     "semanas": 12,
-     "texto": "Las nuevas reglas de bioseguridad evitan otro brote.",
-     "efectos": [
+        "texto": "Centrar la cumbre en seguridad fronteriza",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
       {
-       "ind": "aprobacion",
-       "delta": 1
+        "texto": "Ser un anfitrión sobrio y sin anuncios",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
       }
-     ]
-    }
-   },
-   {
-    "texto": "Dar el caso por cerrado",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 1
-     }
-    ]
-   }
-  ],
-  "familia": "cadena"
- },
- {
-  "id": "evt_ext_alza_litio",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.03,
-  "titulo": "El precio del litio se dispara",
-  "descripcion": "La demanda de baterías empuja el precio del litio a niveles altos. Las cartas de energía rinden más mientras dure.",
-  "votacion": null,
-  "efectos_base": [
-   {
-    "ind": "fiscal",
-    "delta": 1
-   }
-  ],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "ventana": {
-   "semanas": 6,
-   "categoria": "energia",
-   "factor": 1.3
+    ],
+    "familia": "externo"
   },
-  "familia": "externo"
- },
- {
-  "id": "evt_ext_credito_multilateral",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Un banco multilateral ofrece crédito para obras",
-  "descripcion": "Hay fondos baratos disponibles por pocas semanas para obras públicas.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Tomar el crédito ahora",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     },
-     {
-      "ind": "fiscal",
-      "delta": -1
-     },
-     {
-      "ind": "capital",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Declinar y cuidar la deuda",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 0.5
-     }
-    ]
-   }
-  ],
-  "ventana": {
-   "semanas": 5,
-   "categoria": "obras",
-   "factor": 1.4,
-   "opcion": 0
+  {
+    "id": "evt_ext_arancel_sorpresa",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "08:30",
+    "peso_sorteo": 0.03,
+    "titulo": "Un socio comercial sube aranceles",
+    "descripcion": "Un gran comprador anuncia un arancel a productos que el país exporta.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Negociar con discreción",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Reclamar ante el organismo de comercio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Compensar a los exportadores afectados",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "familia": "externo"
   },
-  "familia": "externo"
- },
- {
-  "id": "evt_ext_gremio_vivienda",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.03,
-  "titulo": "La construcción ofrece acelerar viviendas",
-  "descripcion": "Con obras paradas, el gremio ofrece cuadrillas y precios bajos por unas semanas.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Firmar el acuerdo con el gremio",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     },
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "cohesion",
-      "delta": -0.5
-     }
-    ]
-   },
-   {
-    "texto": "No comprometer al Estado",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": 0.5
-     }
-    ]
-   }
-  ],
-  "ventana": {
-   "semanas": 6,
-   "categoria": "vivienda",
-   "factor": 1.3,
-   "opcion": 0
+  {
+    "id": "evt_ext_refugiados",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Llegada de familias desplazadas",
+    "descripcion": "Una crisis en otro país empuja a cientos de familias hacia la frontera norte.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Abrir un plan de acogida ordenada",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Reforzar el control fronterizo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Pedir ayuda a los organismos internacionales",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "externo"
   },
-  "familia": "externo"
- },
+  {
+    "id": "evt_ext_voto_asamblea",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "16:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Votación incómoda en la Asamblea General",
+    "descripcion": "Dos potencias piden el voto de Chile en una resolución que las enfrenta.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Votar según la tradición diplomática del país",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Abstenerse",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Negociar el voto a cambio de cooperación",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "externo"
+  },
+  {
+    "id": "evt_inst_contraloria_informe",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:30",
+    "peso_sorteo": 0.03,
+    "titulo": "Informe duro de la Contraloría",
+    "descripcion": "Una auditoría detecta desorden en las compras de un servicio público.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Pedir la renuncia del director del servicio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Anunciar un plan de corrección con plazos",
+        "efectos": [
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -2
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Defender la gestión y esperar los descargos",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          }
+        ]
+      }
+    ],
+    "familia": "institucion"
+  },
+  {
+    "id": "evt_inst_fiscalia_recursos",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "12:00",
+    "peso_sorteo": 0.03,
+    "titulo": "La Fiscalía pide más recursos",
+    "descripcion": "El Ministerio Público dice que no da abasto con las causas de crimen organizado.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Entregar un refuerzo de emergencia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Reasignar fondos de otros programas",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1.5
+          }
+        ]
+      },
+      {
+        "texto": "Pedir primero metas de gestión",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "institucion"
+  },
+  {
+    "id": "evt_inst_tc_requerimiento",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "17:30",
+    "peso_sorteo": 0.03,
+    "titulo": "Requerimiento ante el Tribunal Constitucional",
+    "descripcion": "La oposición lleva al Tribunal un decreto del gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Defender el decreto con todo el equipo jurídico",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Corregir el decreto antes del fallo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Convertirlo en proyecto de ley",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "institucion"
+  },
+  {
+    "id": "evt_inst_banco_central_aviso",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "08:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Aviso del Banco Central",
+    "descripcion": "El Consejo advierte que el gasto público complica el control de la inflación.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Anunciar un ajuste moderado del gasto",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Responder que cada institución tiene su rol",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Coordinar una reunión técnica y bajar el tono",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
+    "familia": "institucion"
+  },
+  {
+    "id": "evt_inst_gobernadores_carta",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "13:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Carta de los gobernadores regionales",
+    "descripcion": "Los gobernadores piden más atribuciones y recursos en una carta pública.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Acelerar el traspaso de competencias",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1.5
+          }
+        ]
+      },
+      {
+        "texto": "Abrir una mesa con calendario",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Recordar los límites del presupuesto",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          }
+        ]
+      }
+    ],
+    "familia": "institucion"
+  },
+  {
+    "id": "evt_eco_remate_cobre",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:30",
+    "peso_sorteo": 0.03,
+    "titulo": "Salto del precio del cobre",
+    "descripcion": "El cobre sube con fuerza y todos tienen una idea para gastar la plata extra.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Ahorrar el excedente",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 3
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Financiar un bono a las familias",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Destinarlo a inversión pública",
+        "efectos": [
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
+    "familia": "economia"
+  },
+  {
+    "id": "evt_eco_cierre_planta",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "07:30",
+    "peso_sorteo": 0.03,
+    "titulo": "Cierra una gran planta industrial",
+    "descripcion": "Una empresa anuncia el cierre de su planta y cientos de despidos en una ciudad intermedia.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Plan de reconversión laboral",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Buscar un comprador con apoyo estatal",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Dejar que actúe el seguro de cesantía",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "familia": "economia"
+  },
+  {
+    "id": "evt_eco_deuda_hogares",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "18:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Informe sobre la deuda de los hogares",
+    "descripcion": "Un informe muestra que el endeudamiento de las familias llegó a un máximo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Limitar los intereses de los créditos de consumo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "capital",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Programa de educación y renegociación",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "No intervenir en el mercado del crédito",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          }
+        ]
+      }
+    ],
+    "familia": "economia"
+  },
+  {
+    "id": "evt_eco_paro_camioneros",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "06:30",
+    "peso_sorteo": 0.03,
+    "titulo": "Paro de camioneros",
+    "descripcion": "Los camioneros bloquean rutas por el precio del diésel y los peajes.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Mediar hasta lograr un acuerdo",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Aplicar la ley para despejar las rutas",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Ofrecer mejoras con cargo al Estado",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "familia": "economia"
+  },
+  {
+    "id": "evt_soc_listas_espera",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Suben las listas de espera",
+    "descripcion": "Las cifras de espera en hospitales públicos empeoran y llegan a los noticiarios.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Comprar atenciones al sector privado",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          }
+        ]
+      },
+      {
+        "texto": "Operativos de fin de semana en hospitales",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Transparentar las cifras y pedir paciencia",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          }
+        ]
+      }
+    ],
+    "familia": "social"
+  },
+  {
+    "id": "evt_soc_toma_liceos",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "08:15",
+    "peso_sorteo": 0.03,
+    "titulo": "Tomas en liceos emblemáticos",
+    "descripcion": "Estudiantes ocupan varios liceos y piden infraestructura y seguridad.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Dialogar y comprometer un plan de arreglos",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Pedir el desalojo a los sostenedores",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Dejar el conflicto en manos de los municipios",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "social"
+  },
+  {
+    "id": "evt_soc_campamentos",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "15:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Crecen los campamentos",
+    "descripcion": "Un catastro muestra más familias viviendo en campamentos que hace un año.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Plan de arriendo protegido",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Urbanizar los campamentos existentes",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Priorizar las listas ya inscritas",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "social"
+  },
+  {
+    "id": "evt_soc_cuidadoras",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "11:30",
+    "peso_sorteo": 0.03,
+    "titulo": "Las cuidadoras piden reconocimiento",
+    "descripcion": "Quienes cuidan a familiares dependientes piden apoyo del Estado en una jornada nacional.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Crear un pago mensual para cuidadoras",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          }
+        ]
+      },
+      {
+        "texto": "Ampliar los centros de respiro",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Recibirlas y comprometer un estudio",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "social"
+  },
+  {
+    "id": "evt_med_filtracion_minuta",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "21:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Se filtra una minuta interna",
+    "descripcion": "Un medio publica una minuta de La Moneda con la estrategia para la próxima votación.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asumirla y explicar la estrategia",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Investigar quién la filtró",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1.5
+          }
+        ]
+      },
+      {
+        "texto": "Restarle importancia",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "medios"
+  },
+  {
+    "id": "evt_med_entrevista_dificil",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "22:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Entrevista en horario estelar",
+    "descripcion": "Un programa político te ofrece una hora en vivo, sin preguntas pactadas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Ir y responder todo",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a un ministro",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Declinar y hablar por redes",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "medios"
+  },
+  {
+    "id": "evt_med_noticia_falsa",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "19:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Una noticia falsa se vuelve viral",
+    "descripcion": "Circula un video manipulado que te atribuye una frase que no dijiste.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Desmentir con el registro original",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Ignorarlo para no amplificarlo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Llevar el caso a la justicia",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "medios"
+  },
+  {
+    "id": "evt_nat_sequia_larga",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "07:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Otro año de sequía",
+    "descripcion": "Los embalses están bajo lo normal y varias comunas dependen de camiones aljibe.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Decretar emergencia hídrica y racionar",
+        "efectos": [
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Subsidiar pozos y riego tecnificado",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Acelerar plantas desaladoras",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1.5
+          }
+        ]
+      }
+    ],
+    "familia": "naturaleza"
+  },
+  {
+    "id": "evt_nat_incendios_verano",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "14:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Temporada dura de incendios",
+    "descripcion": "Los incendios forestales amenazan zonas pobladas en tres regiones.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Desplegar todos los recursos y pedir ayuda externa",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Evacuar de forma preventiva",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Mantener el plan habitual",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -2
+          }
+        ]
+      }
+    ],
+    "familia": "naturaleza"
+  },
+  {
+    "id": "evt_nat_marejadas",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "05:30",
+    "peso_sorteo": 0.03,
+    "titulo": "Marejadas dañan el borde costero",
+    "descripcion": "El oleaje destruye caletas y parte de una costanera turística.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Reconstruir con estándar más alto",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Ayuda directa a pescadores y comerciantes",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Reparar lo urgente y evaluar después",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "naturaleza"
+  },
+  {
+    "id": "evt_pol_encuesta_sorpresa",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "20:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Encuesta inesperada",
+    "descripcion": "Una encuesta muestra un cambio brusco en lo que más preocupa a la gente.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Reordenar las prioridades del gobierno",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1.5
+          }
+        ]
+      },
+      {
+        "texto": "Mantener el rumbo y explicarlo mejor",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Convocar a los partidos a revisar la agenda",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "politica"
+  },
+  {
+    "id": "evt_ext_derrame",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.06,
+    "titulo": "Derrame de petróleo frente a la costa",
+    "descripcion": "Un buque pierde combustible cerca de una bahía con caletas de pescadores.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Contener con la Armada y cobrar a la naviera",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -2
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          }
+        ]
+      },
+      {
+        "texto": "Fondo de emergencia para las caletas",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Esperar el informe de la autoridad marítima",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "plazo": {
+      "semanas": 3,
+      "evento": "evt_cad_marea_negra",
+      "resuelven": [
+        0,
+        1
+      ]
+    },
+    "familia": "externo"
+  },
+  {
+    "id": "evt_cad_marea_negra",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "La marea negra llega a las caletas",
+    "descripcion": "Nadie contuvo el derrame a tiempo y el petróleo cubre playas y botes.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Zona de catástrofe y bono a los pescadores",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -3
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Demandar a la naviera en tribunales",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            }
+          ]
+        }
+      }
+    ],
+    "familia": "cadena"
+  },
+  {
+    "id": "evt_ext_puente_caido",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.06,
+    "titulo": "Un puente clave queda inhabilitado",
+    "descripcion": "Una crecida daña un puente de la ruta principal y varios pueblos quedan con un solo acceso.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Puente provisorio del Ejército en dos semanas",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Desvío y transbordador provisorio",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Licitar un puente nuevo, sin apuro",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "plazo": {
+      "semanas": 4,
+      "evento": "evt_cad_pueblos_aislados",
+      "resuelven": [
+        0
+      ]
+    },
+    "familia": "externo"
+  },
+  {
+    "id": "evt_cad_pueblos_aislados",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Pueblos aislados por el puente caído",
+    "descripcion": "El desvío no alcanzó: faltan alimentos y los alcaldes acusan abandono.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Puente aéreo con alimentos y medicinas",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Visitar la zona y pedir paciencia",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      }
+    ],
+    "familia": "cadena"
+  },
+  {
+    "id": "evt_ext_gripe_aviar",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Brote de influenza aviar en planteles",
+    "descripcion": "El servicio agrícola confirma el virus en granjas del centro del país.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Sacrificio sanitario con compensación",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_precio_huevos",
+          "semanas": 4
+        }
+      },
+      {
+        "texto": "Cuarentena parcial de los planteles",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_precio_huevos",
+          "semanas": 3
+        }
+      }
+    ],
+    "familia": "externo"
+  },
+  {
+    "id": "evt_cad_precio_huevos",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Sube el precio de los huevos",
+    "descripcion": "La oferta cayó tras el brote y el precio del huevo se dispara en ferias y supermercados.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Importar con arancel cero por tres meses",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_bioseguridad",
+          "semanas": 5
+        }
+      },
+      {
+        "texto": "Dejar que el mercado se ajuste",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ],
+        "cadena": {
+          "evento": "evt_cad_bioseguridad",
+          "semanas": 5
+        }
+      }
+    ],
+    "familia": "cadena"
+  },
+  {
+    "id": "evt_cad_bioseguridad",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Balance sanitario del brote",
+    "descripcion": "Controlado el virus, el sector pide reglas para que no se repita.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Proyecto de bioseguridad avícola",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ],
+        "diferido": {
+          "semanas": 12,
+          "texto": "Las nuevas reglas de bioseguridad evitan otro brote.",
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": 1
+            }
+          ]
+        }
+      },
+      {
+        "texto": "Dar el caso por cerrado",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "cadena"
+  },
+  {
+    "id": "evt_ext_alza_litio",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.03,
+    "titulo": "El precio del litio se dispara",
+    "descripcion": "La demanda de baterías empuja el precio del litio a niveles altos. Las cartas de energía rinden más mientras dure.",
+    "votacion": null,
+    "efectos_base": [
+      {
+        "ind": "fiscal",
+        "delta": 1
+      }
+    ],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "ventana": {
+      "semanas": 6,
+      "categoria": "energia",
+      "factor": 1.3
+    },
+    "familia": "externo"
+  },
+  {
+    "id": "evt_ext_credito_multilateral",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Un banco multilateral ofrece crédito para obras",
+    "descripcion": "Hay fondos baratos disponibles por pocas semanas para obras públicas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Tomar el crédito ahora",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Declinar y cuidar la deuda",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "ventana": {
+      "semanas": 5,
+      "categoria": "obras",
+      "factor": 1.4,
+      "opcion": 0
+    },
+    "familia": "externo"
+  },
+  {
+    "id": "evt_ext_gremio_vivienda",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.03,
+    "titulo": "La construcción ofrece acelerar viviendas",
+    "descripcion": "Con obras paradas, el gremio ofrece cuadrillas y precios bajos por unas semanas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Firmar el acuerdo con el gremio",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "No comprometer al Estado",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "ventana": {
+      "semanas": 6,
+      "categoria": "vivienda",
+      "factor": 1.3,
+      "opcion": 0
+    },
+    "familia": "externo"
+  },
   {
     "id": "evt_salario_minimo_a1",
     "tipo": "programado",
@@ -11126,639 +11271,2654 @@
       }
     ]
   },
- {
-  "id": "evt_cri_apagon",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.05,
-  "titulo": "Apagón en el Norte Grande",
-  "descripcion": "Una falla en una subestación deja sin luz a tres regiones del norte; hospitales y faenas funcionan con generadores.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Ingenio: pedir a las mineras que inyecten su generación de respaldo a la red",
-    "ingenio": true,
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     }
+  {
+    "id": "evt_cri_apagon",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.05,
+    "titulo": "Apagón en el Norte Grande",
+    "descripcion": "Una falla en una subestación deja sin luz a tres regiones del norte; hospitales y faenas funcionan con generadores.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Ingenio: pedir a las mineras que inyecten su generación de respaldo a la red",
+        "ingenio": true,
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Racionamiento por sectores mientras se repara",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Esperar el informe de la empresa transmisora",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "externo",
+    "plazo": {
+      "semanas": 2,
+      "evento": "evt_cad_apagon_largo",
+      "resuelven": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "evt_cad_apagon_largo",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "El apagón se alarga una semana más",
+    "descripcion": "Sin respuesta a tiempo, se pierden alimentos refrigerados y las faenas paran.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Compensación a hogares y comercios",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -3
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Culpar a la empresa y multarla",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      }
+    ],
+    "familia": "cadena"
+  },
+  {
+    "id": "evt_cri_ciberataque",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.05,
+    "titulo": "Ciberataque a los servicios del Estado",
+    "descripcion": "Un secuestro de datos bloquea trámites en línea y amenaza con publicar información de ciudadanos.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Ingenio: convocar a equipos universitarios de seguridad informática",
+        "ingenio": true,
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Contratar una empresa extranjera de respuesta a incidentes",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Negar que haya datos comprometidos",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "externo",
+    "plazo": {
+      "semanas": 2,
+      "evento": "evt_cad_datos_filtrados",
+      "resuelven": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "evt_cad_datos_filtrados",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "Se publican datos de ciudadanos",
+    "descripcion": "Los atacantes cumplen su amenaza y la prensa revisa los archivos filtrados.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Pedir perdón y notificar a cada afectado",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Minimizar la filtración",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.45,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -2
+            }
+          ]
+        }
+      }
+    ],
+    "familia": "cadena"
+  },
+  {
+    "id": "evt_cri_incendio",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.05,
+    "titulo": "Incendio forestal fuera de control",
+    "descripcion": "El viento empuja un incendio hacia las casas de una comuna rural y las brigadas no dan abasto.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Ingenio: cortafuegos con la maquinaria agrícola de los vecinos",
+        "ingenio": true,
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          }
+        ]
+      },
+      {
+        "texto": "Arrendar aviones cisterna",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Dejar la emergencia a las brigadas existentes",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "externo",
+    "plazo": {
+      "semanas": 2,
+      "evento": "evt_cad_incendio_urbano",
+      "resuelven": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": "evt_cad_incendio_urbano",
+    "tipo": "cadena",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.0,
+    "titulo": "El fuego llega a las casas",
+    "descripcion": "El incendio alcanza un sector poblado y decenas de familias pierden su vivienda.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Zona de catástrofe y viviendas de emergencia",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -3
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Visitar la zona y pedir calma",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1.5
+            }
+          ]
+        }
+      }
+    ],
+    "familia": "cadena"
+  },
+  {
+    "id": "evt_inf26_ajuste_fiscal",
+    "tipo": "programado",
+    "dia_objetivo": 35,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Hacienda pide recortar cada partida",
+    "descripcion": "La caja no cuadra: Hacienda propone un ajuste parejo a todos los ministerios. Cifras ilustrativas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "familia": "economia",
+    "opciones": [
+      {
+        "texto": "Recorte parejo en todas las partidas",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 2
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "texto": "Recortar solo gasto no prioritario",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "capital",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Postergar el ajuste",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "fiscal",
+              "delta": -1
+            }
+          ]
+        }
+      }
     ]
-   },
-   {
-    "texto": "Racionamiento por sectores mientras se repara",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -0.5
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 1
-     }
+  },
+  {
+    "id": "evt_inf26_cotizacion_empleador",
+    "tipo": "programado",
+    "dia_objetivo": 143,
+    "hora_etiqueta": "08:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Empieza el aporte del empleador a las pensiones",
+    "descripcion": "Por la reforma de pensiones vigente, los empleadores comienzan a cotizar un porcentaje extra. Las pymes reclaman.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "familia": "economia",
+    "opciones": [
+      {
+        "texto": "Apoyo transitorio a las pymes",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Mantener el calendario sin cambios",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Pedir al Congreso postergarlo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          }
+        ],
+        "riesgo": {
+          "prob": 0.4,
+          "efectos": [
+            {
+              "ind": "cohesion",
+              "delta": -1
+            }
+          ]
+        }
+      }
     ]
-   },
-   {
-    "texto": "Esperar el informe de la empresa transmisora",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
+  },
+  {
+    "id": "evt_inf26_desempleo",
+    "tipo": "programado",
+    "dia_objetivo": 262,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "El desempleo llega a su nivel más alto en años",
+    "descripcion": "La encuesta de empleo trae malas noticias y la informalidad no cede.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "familia": "economia",
+    "opciones": [
+      {
+        "texto": "Subsidio a la contratación",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Plan de empleo en obras públicas",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1.5
+          }
+        ]
+      },
+      {
+        "texto": "Confiar en la recuperación",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1.5
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
     ]
-   }
-  ],
-  "familia": "externo",
-  "plazo": {
-   "semanas": 2,
-   "evento": "evt_cad_apagon_largo",
-   "resuelven": [
-    0,
-    1
-   ]
+  },
+  {
+    "id": "evt_inf26_codelco_produccion",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Cae la producción de la cuprífera estatal",
+    "descripcion": "La mayor mina subterránea del país produce mucho menos tras un accidente y la empresa anota pérdidas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "familia": "economia",
+    "opciones": [
+      {
+        "texto": "Capitalizar la empresa",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -2
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Exigir un plan de gestión al directorio",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -0.5
+          },
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Abrir la puerta a socios privados",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -2
+          }
+        ],
+        "riesgo": {
+          "prob": 0.35,
+          "efectos": [
+            {
+              "ind": "aprobacion",
+              "delta": -1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_inf26_hidrogeno_retiro",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 0.03,
+    "titulo": "Una petrolera retira su megaproyecto de hidrógeno verde",
+    "descripcion": "El proyecto en Magallanes no llega a decisión de inversión y la región pierde su gran apuesta.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#informe_dueno_politicas_2026",
+    "familia": "economia",
+    "opciones": [
+      {
+        "texto": "Ofrecer incentivos para retener a otros",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Agilizar permisos de los proyectos que siguen",
+        "efectos": [
+          {
+            "ind": "riesgo_ejecucion",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Aceptarlo y mirar otras industrias",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_incendios_temporada_a2",
+    "tipo": "programado",
+    "dia_objetivo": 671,
+    "hora_etiqueta": "08:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Plan de la temporada de incendios",
+    "descripcion": "Empieza el peak de incendios forestales. CONAF y Senapred piden definir el despliegue del verano.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Reforzar brigadas y aviones desde ahora",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Plan habitual con alerta temprana",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Delegar en los gobiernos regionales",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
+          }
+        ]
+      }
+    ],
+    "familia": "naturaleza",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_receso_legislativo_a2",
+    "tipo": "programado",
+    "dia_objetivo": 694,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Receso legislativo de febrero",
+    "descripcion": "El Congreso entra en su semana distrital larga de febrero. La agenda se detiene hasta marzo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Aprovechar para recorrer regiones",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Preparar en silencio la agenda de marzo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Pedir a la coalición que no se vaya de vacaciones",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "politica",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_vuelta_clases_a2",
+    "tipo": "programado",
+    "dia_objetivo": 725,
+    "hora_etiqueta": "08:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Vuelta a clases",
+    "descripcion": "Comienza el año escolar: el Ministerio de Educación revisa transporte escolar, alimentación y matrículas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Inaugurar el año escolar en una escuela pública",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la ministra o ministro de Educación",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_aniversario_fach_a2",
+    "tipo": "programado",
+    "dia_objetivo": 376,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Aniversario de la Fuerza Aérea",
+    "descripcion": "La Fuerza Aérea celebra su aniversario con una ceremonia en su escuela.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asistir a la ceremonia",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la ministra o ministro de Defensa",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_aniversario_carabineros_a2",
+    "tipo": "programado",
+    "dia_objetivo": 413,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Aniversario de Carabineros",
+    "descripcion": "Carabineros celebra un nuevo aniversario institucional y espera un discurso sobre seguridad.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Discurso de respaldo a la institución",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Discurso de respaldo con llamado a la reforma policial",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la ministra o ministro de Seguridad",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_glorias_navales_a2",
+    "tipo": "programado",
+    "dia_objetivo": 437,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Glorias Navales",
+    "descripcion": "21 de mayo: homenaje a los héroes de Iquique en Valparaíso, frente a la Armada.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Discurso conciliador",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Discurso confrontacional contra la oposición",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_temporal_invierno_a2",
+    "tipo": "programado",
+    "dia_objetivo": 485,
+    "hora_etiqueta": "06:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Sistema frontal en la zona centro sur",
+    "descripcion": "Lluvias y viento dejan cortes de luz y anegamientos. Los alcaldes piden apoyo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Visitar la zona afectada",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Coordinar desde Senapred sin viajar",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Cadena nacional para pedir prevención",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "naturaleza",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_te_deum_evangelico_a2",
+    "tipo": "programado",
+    "dia_objetivo": 552,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Te Deum evangélico",
+    "descripcion": "Las iglesias evangélicas celebran su Te Deum por Fiestas Patrias e invitan al gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asistir con el gabinete",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Asistir y defender la agenda del gobierno",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a una ministra o ministro",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_asamblea_onu_a2",
+    "tipo": "programado",
+    "dia_objetivo": 561,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Asamblea General de la ONU",
+    "descripcion": "Nueva York: la semana de alto nivel de Naciones Unidas espera el discurso de Chile.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Viajar y hablar de cambio climático",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Viajar y hablar de comercio y litio",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la canciller o el canciller",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "externo",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_licenciaturas_a2",
+    "tipo": "programado",
+    "dia_objetivo": 640,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Licenciaturas de las escuelas matrices",
+    "descripcion": "Las escuelas matrices de las Fuerzas Armadas y de Orden gradúan a sus nuevos oficiales.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Presidir las licenciaturas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Presidir solo la de Carabineros",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Delegar en el ministerio de Defensa",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_teleton_a2",
+    "tipo": "programado",
+    "dia_objetivo": 631,
+    "hora_etiqueta": "20:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Teletón",
+    "descripcion": "La campaña solidaria llega a su cierre en el Estadio Nacional y el país mira la cifra final.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Ir al cierre y aportar como persona",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Saludar por video",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "No participar",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_anio_nuevo_a2",
+    "tipo": "programado",
+    "dia_objetivo": 661,
+    "hora_etiqueta": "23:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Mensaje de Año Nuevo",
+    "descripcion": "Último día del año: el país espera un saludo y un balance del gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Mensaje conciliador por cadena nacional",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Mensaje de logros y metas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Saludo breve en redes",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "politica",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_cumbre_apec_a2",
+    "tipo": "programado",
+    "dia_objetivo": 614,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Cumbre de APEC",
+    "descripcion": "Los líderes de Asia Pacífico se reúnen y Chile busca acuerdos de comercio.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asistir y firmar acuerdos",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Asistir con un discurso de integración",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la canciller o el canciller",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "externo",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_incendios_temporada_a3",
+    "tipo": "programado",
+    "dia_objetivo": 1037,
+    "hora_etiqueta": "08:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Plan de la temporada de incendios",
+    "descripcion": "Empieza el peak de incendios forestales. CONAF y Senapred piden definir el despliegue del verano.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Reforzar brigadas y aviones desde ahora",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Plan habitual con alerta temprana",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Delegar en los gobiernos regionales",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
+          }
+        ]
+      }
+    ],
+    "familia": "naturaleza",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_receso_legislativo_a3",
+    "tipo": "programado",
+    "dia_objetivo": 1060,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Receso legislativo de febrero",
+    "descripcion": "El Congreso entra en su semana distrital larga de febrero. La agenda se detiene hasta marzo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Aprovechar para recorrer regiones",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Preparar en silencio la agenda de marzo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Pedir a la coalición que no se vaya de vacaciones",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "politica",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_vuelta_clases_a3",
+    "tipo": "programado",
+    "dia_objetivo": 1090,
+    "hora_etiqueta": "08:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Vuelta a clases",
+    "descripcion": "Comienza el año escolar: el Ministerio de Educación revisa transporte escolar, alimentación y matrículas.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Inaugurar el año escolar en una escuela pública",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la ministra o ministro de Educación",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_aniversario_fach_a3",
+    "tipo": "programado",
+    "dia_objetivo": 742,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Aniversario de la Fuerza Aérea",
+    "descripcion": "La Fuerza Aérea celebra su aniversario con una ceremonia en su escuela.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asistir a la ceremonia",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la ministra o ministro de Defensa",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_aniversario_carabineros_a3",
+    "tipo": "programado",
+    "dia_objetivo": 779,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Aniversario de Carabineros",
+    "descripcion": "Carabineros celebra un nuevo aniversario institucional y espera un discurso sobre seguridad.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Discurso de respaldo a la institución",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Discurso de respaldo con llamado a la reforma policial",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la ministra o ministro de Seguridad",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_glorias_navales_a3",
+    "tipo": "programado",
+    "dia_objetivo": 803,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Glorias Navales",
+    "descripcion": "21 de mayo: homenaje a los héroes de Iquique en Valparaíso, frente a la Armada.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Discurso conciliador",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Discurso confrontacional contra la oposición",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_temporal_invierno_a3",
+    "tipo": "programado",
+    "dia_objetivo": 851,
+    "hora_etiqueta": "06:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Sistema frontal en la zona centro sur",
+    "descripcion": "Lluvias y viento dejan cortes de luz y anegamientos. Los alcaldes piden apoyo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Visitar la zona afectada",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Coordinar desde Senapred sin viajar",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Cadena nacional para pedir prevención",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "naturaleza",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_te_deum_evangelico_a3",
+    "tipo": "programado",
+    "dia_objetivo": 918,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Te Deum evangélico",
+    "descripcion": "Las iglesias evangélicas celebran su Te Deum por Fiestas Patrias e invitan al gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asistir con el gabinete",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Asistir y defender la agenda del gobierno",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a una ministra o ministro",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_asamblea_onu_a3",
+    "tipo": "programado",
+    "dia_objetivo": 927,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Asamblea General de la ONU",
+    "descripcion": "Nueva York: la semana de alto nivel de Naciones Unidas espera el discurso de Chile.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Viajar y hablar de cambio climático",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Viajar y hablar de comercio y litio",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la canciller o el canciller",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "externo",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_licenciaturas_a3",
+    "tipo": "programado",
+    "dia_objetivo": 1006,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Licenciaturas de las escuelas matrices",
+    "descripcion": "Las escuelas matrices de las Fuerzas Armadas y de Orden gradúan a sus nuevos oficiales.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Presidir las licenciaturas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Presidir solo la de Carabineros",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Delegar en el ministerio de Defensa",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_teleton_a3",
+    "tipo": "programado",
+    "dia_objetivo": 997,
+    "hora_etiqueta": "20:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Teletón",
+    "descripcion": "La campaña solidaria llega a su cierre en el Estadio Nacional y el país mira la cifra final.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Ir al cierre y aportar como persona",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Saludar por video",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "No participar",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_anio_nuevo_a3",
+    "tipo": "programado",
+    "dia_objetivo": 1027,
+    "hora_etiqueta": "23:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Mensaje de Año Nuevo",
+    "descripcion": "Último día del año: el país espera un saludo y un balance del gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Mensaje conciliador por cadena nacional",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Mensaje de logros y metas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Saludo breve en redes",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "politica",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_cumbre_celac_a3",
+    "tipo": "programado",
+    "dia_objetivo": 762,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Cumbre de la CELAC",
+    "descripcion": "América Latina y el Caribe se reúnen y Chile debe fijar su postura regional.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asistir y firmar acuerdos",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Asistir con un discurso de integración",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la canciller o el canciller",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "externo",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_incendios_temporada_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1402,
+    "hora_etiqueta": "08:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Plan de la temporada de incendios",
+    "descripcion": "Empieza el peak de incendios forestales. CONAF y Senapred piden definir el despliegue del verano.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Reforzar brigadas y aviones desde ahora",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Plan habitual con alerta temprana",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Delegar en los gobiernos regionales",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 2
+          }
+        ]
+      }
+    ],
+    "familia": "naturaleza",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_receso_legislativo_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1425,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Receso legislativo de febrero",
+    "descripcion": "El Congreso entra en su semana distrital larga de febrero. La agenda se detiene hasta marzo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Aprovechar para recorrer regiones",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Preparar en silencio la agenda de marzo",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Pedir a la coalición que no se vaya de vacaciones",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "politica",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_aniversario_fach_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1107,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Aniversario de la Fuerza Aérea",
+    "descripcion": "La Fuerza Aérea celebra su aniversario con una ceremonia en su escuela.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asistir a la ceremonia",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la ministra o ministro de Defensa",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_aniversario_carabineros_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1144,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Aniversario de Carabineros",
+    "descripcion": "Carabineros celebra un nuevo aniversario institucional y espera un discurso sobre seguridad.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Discurso de respaldo a la institución",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Discurso de respaldo con llamado a la reforma policial",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la ministra o ministro de Seguridad",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_glorias_navales_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1168,
+    "hora_etiqueta": "10:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Glorias Navales",
+    "descripcion": "21 de mayo: homenaje a los héroes de Iquique en Valparaíso, frente a la Armada.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Discurso conciliador",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Discurso confrontacional contra la oposición",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_temporal_invierno_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1216,
+    "hora_etiqueta": "06:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Sistema frontal en la zona centro sur",
+    "descripcion": "Lluvias y viento dejan cortes de luz y anegamientos. Los alcaldes piden apoyo.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Visitar la zona afectada",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Coordinar desde Senapred sin viajar",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Cadena nacional para pedir prevención",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "naturaleza",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_te_deum_evangelico_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1283,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Te Deum evangélico",
+    "descripcion": "Las iglesias evangélicas celebran su Te Deum por Fiestas Patrias e invitan al gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asistir con el gabinete",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Asistir y defender la agenda del gobierno",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a una ministra o ministro",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_asamblea_onu_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1292,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Asamblea General de la ONU",
+    "descripcion": "Nueva York: la semana de alto nivel de Naciones Unidas espera el discurso de Chile.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Viajar y hablar de cambio climático",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Viajar y hablar de comercio y litio",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la canciller o el canciller",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "externo",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_licenciaturas_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1371,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Licenciaturas de las escuelas matrices",
+    "descripcion": "Las escuelas matrices de las Fuerzas Armadas y de Orden gradúan a sus nuevos oficiales.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Presidir las licenciaturas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Presidir solo la de Carabineros",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Delegar en el ministerio de Defensa",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ],
+    "familia": "institucion",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_teleton_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1362,
+    "hora_etiqueta": "20:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Teletón",
+    "descripcion": "La campaña solidaria llega a su cierre en el Estadio Nacional y el país mira la cifra final.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Ir al cierre y aportar como persona",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Saludar por video",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "No participar",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          },
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "social",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_anio_nuevo_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1392,
+    "hora_etiqueta": "23:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Mensaje de Año Nuevo",
+    "descripcion": "Último día del año: el país espera un saludo y un balance del gobierno.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Mensaje conciliador por cadena nacional",
+        "efectos": [
+          {
+            "ind": "cohesion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Mensaje de logros y metas",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Saludo breve en redes",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "politica",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_cumbre_mercosur_a4",
+    "tipo": "programado",
+    "dia_objetivo": 1210,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Cumbre del Mercosur",
+    "descripcion": "Chile asiste como Estado asociado a la cumbre semestral del Mercosur.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Asistir y firmar acuerdos",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "fiscal",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Asistir con un discurso de integración",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Enviar a la canciller o el canciller",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          }
+        ]
+      }
+    ],
+    "familia": "externo",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_mitad_mandato_a3",
+    "tipo": "programado",
+    "dia_objetivo": 732,
+    "hora_etiqueta": "11:00",
+    "peso_sorteo": 1.0,
+    "titulo": "Mitad del mandato",
+    "descripcion": "Se cumplen dos años de gobierno. Los medios hacen el balance y la coalición pide un nuevo impulso.",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "opciones": [
+      {
+        "texto": "Cambio de gabinete simbólico",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": -1
+          },
+          {
+            "ind": "cohesion",
+            "delta": 1
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      },
+      {
+        "texto": "Defender lo hecho y seguir igual",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      },
+      {
+        "texto": "Anunciar las prioridades de la segunda mitad",
+        "efectos": [
+          {
+            "ind": "aprobacion",
+            "delta": 0.5
+          }
+        ]
+      }
+    ],
+    "familia": "politica",
+    "ceremonia": true
+  },
+  {
+    "id": "evt_eco_litio_record",
+    "tipo": "aleatorio_semilla",
+    "dia_objetivo": null,
+    "hora_etiqueta": "09:00",
+    "peso_sorteo": 0.05,
+    "titulo": "El litio sube a precio récord",
+    "descripcion": "El precio internacional del litio se dispara y los ingresos fiscales por royalty suben (ilustrativo).",
+    "votacion": null,
+    "efectos_base": [],
+    "etapa": "gobierno",
+    "fuente": "fuentes.json#ficticio_2026",
+    "familia": "economia",
+    "opciones": [
+      {
+        "texto": "Ahorrar el excedente en el fondo de estabilización",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Gastar en las regiones productoras",
+        "efectos": [
+          {
+            "ind": "fiscal",
+            "delta": -0.5
+          },
+          {
+            "ind": "aprobacion",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "texto": "Anunciarlo como logro del gobierno",
+        "efectos": [
+          {
+            "ind": "capital",
+            "delta": 1
+          },
+          {
+            "ind": "cohesion",
+            "delta": -0.5
+          }
+        ]
+      }
+    ]
   }
- },
- {
-  "id": "evt_cad_apagon_largo",
-  "tipo": "cadena",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.0,
-  "titulo": "El apagón se alarga una semana más",
-  "descripcion": "Sin respuesta a tiempo, se pierden alimentos refrigerados y las faenas paran.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Compensación a hogares y comercios",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -3
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ]
-   },
-   {
-    "texto": "Culpar a la empresa y multarla",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ],
-    "riesgo": {
-     "prob": 0.4,
-     "efectos": [
-      {
-       "ind": "aprobacion",
-       "delta": -1.5
-      }
-     ]
-    }
-   }
-  ],
-  "familia": "cadena"
- },
- {
-  "id": "evt_cri_ciberataque",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.05,
-  "titulo": "Ciberataque a los servicios del Estado",
-  "descripcion": "Un secuestro de datos bloquea trámites en línea y amenaza con publicar información de ciudadanos.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Ingenio: convocar a equipos universitarios de seguridad informática",
-    "ingenio": true,
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Contratar una empresa extranjera de respuesta a incidentes",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -2
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ]
-   },
-   {
-    "texto": "Negar que haya datos comprometidos",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "externo",
-  "plazo": {
-   "semanas": 2,
-   "evento": "evt_cad_datos_filtrados",
-   "resuelven": [
-    0,
-    1
-   ]
-  }
- },
- {
-  "id": "evt_cad_datos_filtrados",
-  "tipo": "cadena",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.0,
-  "titulo": "Se publican datos de ciudadanos",
-  "descripcion": "Los atacantes cumplen su amenaza y la prensa revisa los archivos filtrados.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Pedir perdón y notificar a cada afectado",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -0.5
-     }
-    ]
-   },
-   {
-    "texto": "Minimizar la filtración",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ],
-    "riesgo": {
-     "prob": 0.45,
-     "efectos": [
-      {
-       "ind": "aprobacion",
-       "delta": -2
-      }
-     ]
-    }
-   }
-  ],
-  "familia": "cadena"
- },
- {
-  "id": "evt_cri_incendio",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.05,
-  "titulo": "Incendio forestal fuera de control",
-  "descripcion": "El viento empuja un incendio hacia las casas de una comuna rural y las brigadas no dan abasto.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Ingenio: cortafuegos con la maquinaria agrícola de los vecinos",
-    "ingenio": true,
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     }
-    ]
-   },
-   {
-    "texto": "Arrendar aviones cisterna",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -2
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Dejar la emergencia a las brigadas existentes",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ]
-   }
-  ],
-  "familia": "externo",
-  "plazo": {
-   "semanas": 2,
-   "evento": "evt_cad_incendio_urbano",
-   "resuelven": [
-    0,
-    1
-   ]
-  }
- },
- {
-  "id": "evt_cad_incendio_urbano",
-  "tipo": "cadena",
-  "dia_objetivo": null,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 0.0,
-  "titulo": "El fuego llega a las casas",
-  "descripcion": "El incendio alcanza un sector poblado y decenas de familias pierden su vivienda.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#ficticio_2026",
-  "opciones": [
-   {
-    "texto": "Zona de catástrofe y viviendas de emergencia",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -3
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ]
-   },
-   {
-    "texto": "Visitar la zona y pedir calma",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ],
-    "riesgo": {
-     "prob": 0.35,
-     "efectos": [
-      {
-       "ind": "aprobacion",
-       "delta": -1.5
-      }
-     ]
-    }
-   }
-  ],
-  "familia": "cadena"
- },
- {
-  "id": "evt_inf26_ajuste_fiscal",
-  "tipo": "programado",
-  "dia_objetivo": 35,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 1.0,
-  "titulo": "Hacienda pide recortar cada partida",
-  "descripcion": "La caja no cuadra: Hacienda propone un ajuste parejo a todos los ministerios. Cifras ilustrativas.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#informe_dueno_politicas_2026",
-  "familia": "economia",
-  "opciones": [
-   {
-    "texto": "Recorte parejo en todas las partidas",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 2
-     },
-     {
-      "ind": "cohesion",
-      "delta": -2
-     }
-    ]
-   },
-   {
-    "texto": "Recortar solo gasto no prioritario",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 1
-     },
-     {
-      "ind": "capital",
-      "delta": -0.5
-     }
-    ]
-   },
-   {
-    "texto": "Postergar el ajuste",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -1.5
-     },
-     {
-      "ind": "capital",
-      "delta": 0.5
-     }
-    ],
-    "riesgo": {
-     "prob": 0.35,
-     "efectos": [
-      {
-       "ind": "fiscal",
-       "delta": -1
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "evt_inf26_cotizacion_empleador",
-  "tipo": "programado",
-  "dia_objetivo": 143,
-  "hora_etiqueta": "08:00",
-  "peso_sorteo": 1.0,
-  "titulo": "Empieza el aporte del empleador a las pensiones",
-  "descripcion": "Por la reforma de pensiones vigente, los empleadores comienzan a cotizar un porcentaje extra. Las pymes reclaman.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#informe_dueno_politicas_2026",
-  "familia": "economia",
-  "opciones": [
-   {
-    "texto": "Apoyo transitorio a las pymes",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -1.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ]
-   },
-   {
-    "texto": "Mantener el calendario sin cambios",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -0.5
-     },
-     {
-      "ind": "cohesion",
-      "delta": 0.5
-     }
-    ]
-   },
-   {
-    "texto": "Pedir al Congreso postergarlo",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -1.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     }
-    ],
-    "riesgo": {
-     "prob": 0.4,
-     "efectos": [
-      {
-       "ind": "cohesion",
-       "delta": -1
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "evt_inf26_desempleo",
-  "tipo": "programado",
-  "dia_objetivo": 262,
-  "hora_etiqueta": "09:00",
-  "peso_sorteo": 1.0,
-  "titulo": "El desempleo llega a su nivel más alto en años",
-  "descripcion": "La encuesta de empleo trae malas noticias y la informalidad no cede.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#informe_dueno_politicas_2026",
-  "familia": "economia",
-  "opciones": [
-   {
-    "texto": "Subsidio a la contratación",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -2
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Plan de empleo en obras públicas",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -2.5
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": 1
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 1.5
-     }
-    ]
-   },
-   {
-    "texto": "Confiar en la recuperación",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -1.5
-     },
-     {
-      "ind": "capital",
-      "delta": 0.5
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "evt_inf26_codelco_produccion",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "10:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Cae la producción de la cuprífera estatal",
-  "descripcion": "La mayor mina subterránea del país produce mucho menos tras un accidente y la empresa anota pérdidas.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#informe_dueno_politicas_2026",
-  "familia": "economia",
-  "opciones": [
-   {
-    "texto": "Capitalizar la empresa",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -2
-     },
-     {
-      "ind": "cohesion",
-      "delta": 1
-     }
-    ]
-   },
-   {
-    "texto": "Exigir un plan de gestión al directorio",
-    "efectos": [
-     {
-      "ind": "capital",
-      "delta": -0.5
-     },
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Abrir la puerta a socios privados",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": 1
-     },
-     {
-      "ind": "cohesion",
-      "delta": -2
-     }
-    ],
-    "riesgo": {
-     "prob": 0.35,
-     "efectos": [
-      {
-       "ind": "aprobacion",
-       "delta": -1
-      }
-     ]
-    }
-   }
-  ]
- },
- {
-  "id": "evt_inf26_hidrogeno_retiro",
-  "tipo": "aleatorio_semilla",
-  "dia_objetivo": null,
-  "hora_etiqueta": "10:00",
-  "peso_sorteo": 0.03,
-  "titulo": "Una petrolera retira su megaproyecto de hidrógeno verde",
-  "descripcion": "El proyecto en Magallanes no llega a decisión de inversión y la región pierde su gran apuesta.",
-  "votacion": null,
-  "efectos_base": [],
-  "etapa": "gobierno",
-  "fuente": "fuentes.json#informe_dueno_politicas_2026",
-  "familia": "economia",
-  "opciones": [
-   {
-    "texto": "Ofrecer incentivos para retener a otros",
-    "efectos": [
-     {
-      "ind": "fiscal",
-      "delta": -1.5
-     },
-     {
-      "ind": "aprobacion",
-      "delta": 0.5
-     }
-    ]
-   },
-   {
-    "texto": "Agilizar permisos de los proyectos que siguen",
-    "efectos": [
-     {
-      "ind": "riesgo_ejecucion",
-      "delta": -1
-     },
-     {
-      "ind": "cohesion",
-      "delta": -1
-     }
-    ]
-   },
-   {
-    "texto": "Aceptarlo y mirar otras industrias",
-    "efectos": [
-     {
-      "ind": "aprobacion",
-      "delta": -1
-     },
-     {
-      "ind": "capital",
-      "delta": 0.5
-     }
-    ]
-   }
-  ]
- }
 ]

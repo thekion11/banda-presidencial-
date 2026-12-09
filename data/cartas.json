@@ -1845,6 +1845,20 @@
       "tipo": "estado_empresario",
       "subtipo": "empresa_publica",
       "cifras_ilustrativas": true
+    },
+    "diferido": {
+      "semanas": 40,
+      "texto": "La empresa pública del litio empieza a vender y deja caja (ilustrativo).",
+      "efectos": [
+        {
+          "ind": "fiscal",
+          "delta": 4
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 2.0
+        }
+      ]
     }
   },
   {
@@ -1884,6 +1898,16 @@
       "tipo": "estado_empresario",
       "subtipo": "empresa_publica",
       "cifras_ilustrativas": true
+    },
+    "diferido": {
+      "semanas": 12,
+      "texto": "Las farmacias estatales bajan precios en los barrios (ilustrativo).",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2.0
+        }
+      ]
     }
   },
   {
@@ -1927,6 +1951,20 @@
       "tipo": "estado_empresario",
       "subtipo": "empresa_publica",
       "cifras_ilustrativas": true
+    },
+    "diferido": {
+      "semanas": 26,
+      "texto": "La red estatal llega a las localidades aisladas.",
+      "efectos": [
+        {
+          "ind": "cohesion",
+          "delta": 3
+        },
+        {
+          "ind": "aprobacion",
+          "delta": 1.0
+        }
+      ]
     }
   },
   {
@@ -1970,6 +2008,25 @@
       "tipo": "estado_empresario",
       "subtipo": "privatizacion",
       "cifras_ilustrativas": true
+    },
+    "diferido": {
+      "semanas": 26,
+      "texto": "La inversión comprometida en agua potable se empieza a ver.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 2.0
+        }
+      ]
+    },
+    "riesgo": {
+      "prob": 0.3,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -1.0
+        }
+      ]
     }
   },
   {
@@ -2013,6 +2070,25 @@
       "tipo": "estado_empresario",
       "subtipo": "privatizacion",
       "cifras_ilustrativas": true
+    },
+    "diferido": {
+      "semanas": 26,
+      "texto": "La nueva generación baja las cuentas de luz (ilustrativo).",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.5
+        }
+      ]
+    },
+    "riesgo": {
+      "prob": 0.25,
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": -1.0
+        }
+      ]
     }
   },
   {
@@ -2056,6 +2132,20 @@
       "tipo": "estado_empresario",
       "subtipo": "privatizacion",
       "cifras_ilustrativas": true
+    },
+    "diferido": {
+      "semanas": 20,
+      "texto": "Los terrenos vendidos se convierten en proyectos y empleo.",
+      "efectos": [
+        {
+          "ind": "aprobacion",
+          "delta": 1.0
+        },
+        {
+          "ind": "cohesion",
+          "delta": 1
+        }
+      ]
     }
   },
   {
