@@ -1286,3 +1286,18 @@ Mecánica nueva autorizada por el dueño pese al congelamiento de §EJ. Cita lit
 - Datos: solo cambian colores; ningún oro ni huella del repo depende de ellos (sin regenerar nada; pruebas del mapa y oros en verde).
 
 - Cotejo de estaciones con la lista del dueño: sin diferencias reales (ULA = Unión Latinoamericana); informe en `docs/METRO_ESTACIONES_DUENO.md`.
+
+## ET. Audio y efectos autorizados por el dueño (9-dic-2026)
+
+El 9-dic-2026 el dueño autorizó los ítems marcados «DECISIÓN DEL DUEÑO» de audio y efectos de `docs/MEJORAS_PRUEBA_03DIC.md` (registro en `docs/PROPUESTAS.md` D-04). Es solo presentación: sin cambios en `data/` ni en `sim/`, y no agrega mecánicas (§EJ).
+
+- **Sonidos nuevos (ítems 50, 54 y 69):** `ley_aprobada.wav`, `ley_rechazada.wav`, `fanfarria.wav` y `multitud.wav`, sintetizados por `tools/audio/generar_sonidos.py` (senoidales, bronce de armónicos y ruido filtrado; sin muestras de terceros). El script acepta nombres para generar solo esos; regenerar todo deja los `.wav` anteriores idénticos (es determinista). `SelloVoto` usa los de ley en lugar de `exito`/`error`; el cambio de mando, la fanfarria; la gira a terreno de la campaña y la visita de Estado, la multitud.
+- **Pistas nuevas (ítem 201):** `musica_eleccion.ogg` (noche electoral, desde `PantallaEleccion`) y `musica_fin.ogg` (pantalla final), con `tools/audio/generar_musica.py`. Al salir del resultado vuelve la pista de la etapa.
+- **Semana de la elección (ítem 64):** `Musica.es_semana_eleccion` (última semana de campaña o de segunda vuelta y el paso a las urnas) sube la pista 2 dB (`Musica.REALCE`) sobre el volumen del reproductor; el bus, el volumen de Ajustes y la atenuación sin foco no cambian. Se revisa en cada acción del día (`main.gd`).
+- **Cambio de mando (ítem 54):** suena la fanfarria y un destello crema recorre la banda tras la piocha (sin destello con «Reducir movimiento»).
+- **Fundido Campaña → Gobierno (ítem 67):** `game/componentes/transicion_etapa.gd`: al cerrar el cambio de mando un velo pasa del rojo y oro de la campaña al océano del gobierno y se desvanece (más corto con «Reducir movimiento»; no aparece sin animaciones; no bloquea los toques).
+- **Confeti tricolor (ítem 55):** estilo `tricolor` de `Particulas` (PANEL, CREMA y ROJO como la banda; el azul con filo crema; una pieza de cada ocho es la estrella) en el resultado de la elección ganada.
+- **La Moneda (ítem 56):** `game/componentes/silueta_moneda.gd`, fachada dibujada por código en crema translúcido al pie del telón semanal. Estática.
+- **Titular de diario (ítem 63):** `game/componentes/titular_diario.gd` y `GolpePrensa.titular_ley`: al promulgarse una ley de quórum calificado, orgánica constitucional, interpretativa o reforma constitucional entra la portada del diario ficticio «El Vocero Nacional». No hay fuente de periódico OFL en el repositorio: la cabecera y el titular son Space Grotesk 700 con estilo (interletra, condensada al 82 % y engrosada) y la bajada es Inter inclinada, con `FontVariation`.
+- **Pruebas:** `tests/test_audio_efectos.gd`.
+- **Para revertir:** borrar los cuatro `.wav` y los dos `.ogg` nuevos y los tres componentes nuevos, y volver `SelloVoto`, `CambioMando`, `Particulas`, `PantallaEleccion`, `PantallaFin`, `TelonSemana`, `Musica`, `OverlaysDia`, `PanelCampana`, `PanelMundo` y la línea de `accion_hecha` de `main.gd` a su versión anterior.

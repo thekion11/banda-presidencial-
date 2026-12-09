@@ -70,6 +70,18 @@ static func mostrar(capa: Control, ministro: Dictionary, chips: Array) -> void:
 		temblar(c as Control)
 
 
+static func titular_ley(nodo: Control, ev: Dictionary, demora: float = 2.0) -> void:
+	## Ítem 63 (dueño, 9-dic-2026): tras la firma de una ley grande, portada del diario ficticio (TitularDiario) sobre la
+	## pantalla. `nodo` es la tarjeta de consecuencias recién creada: la portada sale cuando ya está en pantalla.
+	if not Movimiento.activo() or not TitularDiario.es_grande(ev):
+		return
+	var ref: WeakRef = weakref(nodo)  # si la tarjeta se cierra antes, la portada no sale
+	nodo.ready.connect(func() -> void: nodo.get_tree().create_timer(demora).timeout.connect(func() -> void:
+		var vivo: Control = ref.get_ref()
+		if vivo != null and vivo.is_inside_tree():
+			TitularDiario.mostrar(vivo.get_tree().root, ev)), CONNECT_ONE_SHOT)
+
+
 static func temblar(c: Control, fuerza: float = 4.0) -> void:
 	## Sacudida horizontal breve. Si el control está en un contenedor, este lo reacomoda al final.
 	if not Movimiento.intenso() or c == null:

@@ -72,7 +72,7 @@ func _centrar() -> void:
 
 
 func _golpe() -> void:
-	Feedback.sonar("exito" if aprobada else "error")
+	Feedback.sonar("ley_aprobada" if aprobada else "ley_rechazada")  # ítem 50: sonido propio de la ley, distinto de exito y error
 	Feedback.vibrar(45 if aprobada else 70)
 	var capa := get_parent()  # la columna del evento tiembla un instante (no es un contenedor: su posición no se reinicia)
 	if Movimiento.intenso() and capa != null and capa.get_parent() is Control and not (capa.get_parent() is Container):
