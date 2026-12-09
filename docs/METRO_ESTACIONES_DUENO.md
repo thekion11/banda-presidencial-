@@ -13,4 +13,6 @@ Lista aportada por el dueño (8-dic-2026, sacada de un buscador con IA) cotejada
 | L5 | Combinaciones (7) | 30 estaciones; incluye San Pablo, Baquedano, Santa Ana, Plaza de Armas, Irarrázaval, Vicente Valdés y Ñuble | Solo combinaciones | Las 7 están en el juego; sin cambios |
 | L6 | Estaciones nombradas (8) | 10 estaciones, Cerrillos a Los Leones | Cerrillos, Lo Valledor, Franklin, Ñuble, Estadio Nacional, Ñuñoa, Inés de Suárez, Los Leones | Las 8 están en el juego; sin cambios |
 
+Extensiones L2 sur (El Bosque, Observatorio, Copa Lo Martínez, Hospital El Pino) y L3 norte (Plaza Quilicura, Lo Cruzat, Ferrocarril, Los Libertadores): en operación, confirmado por el dueño (9-dic-2026). Ya estaban en los datos (GTFS de DTPM y OSM), así que no se modifican.
+
 Resultado: ninguna diferencia real; no se corrigen datos. Las líneas futuras (L7, L8, L9, Línea A) no venían en la lista y sus nombres siguen provisionales (U5).
