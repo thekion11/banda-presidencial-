@@ -20,5 +20,6 @@ Simulador político por turnos para Android y Windows, hecho con Godot 4 y GDScr
 - `docs/DATOS.md`: fuentes, licencias y datos por verificar.
 - `docs/ANDROID.md`: compilar el APK. `docs/WINDOWS.md`: instalador, portable y firma para Windows.
 - `docs/DIFERENCIAS_MAQUETA.md`: en qué se aparta el juego de la maqueta.
+- `LICENSE`: términos de uso. Gratis de jugar; todos los derechos reservados (prohibido copiar, modificar o redistribuir sin permiso del autor).
 
 Obra de ficción satírica: políticos reales con alias, personajes y cifras ilustrativas rotuladas como tales.
