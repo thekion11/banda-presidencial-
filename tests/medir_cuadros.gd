@@ -64,6 +64,18 @@ func _correr() -> void:
 	if not b3d.is_empty():
 		b3d[0].pressed.emit()
 		filas.append(await _medir("Comité 3D (giro automático)"))
+		# LOD y recorte por bloques (auditoría 08-dic §4): de cerca se descartan bloques fuera de cuadro y de muy lejos los
+		# edificios bajos; a la distancia inicial no cambia nada.
+		var c3d: ComiteMapa3D = dia._zona_panel.find_children("*", "ComiteMapa3D", true, false)[0]
+		var d0: float = c3d._distancia
+		c3d._distancia = d0 * 0.3
+		c3d._actualizar_camara()
+		filas.append(await _medir("Comité 3D de cerca (0,3 × distancia)"))
+		c3d._distancia = 300.0  # el tope del pellizco
+		c3d._actualizar_camara()
+		filas.append(await _medir("Comité 3D de lejos (%.1f × distancia, tope del zoom)" % (300.0 / d0)))
+		c3d._distancia = d0
+		c3d._actualizar_camara()
 	main.mostrar_dia()
 	await _cuadros(4)
 	dia = main._pantalla
