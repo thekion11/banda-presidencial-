@@ -175,7 +175,7 @@ const TEXTOS := {
 	"redes_publicacion_invalida": "Esa publicación ya no está en el muro: elige otra de las de esta semana.",
 	"redes_ya_respondida": "Ya respondiste a esa publicación: elige otra o publica algo tuyo.",
 	"redes_accion_invalida": "Esa respuesta no sirve para esta publicación: elige una de las que aparecen debajo.",
-	"en_espera_tras_rechazo": "El Congreso rechazó este proyecto hace poco: intenta más adelante, cuando pasen unas semanas, o reingresa una versión reducida desde «Presentar un proyecto».",
+	"en_espera_tras_rechazo": "El Congreso lo rechazó hace poco: espera unas semanas o reingresa una versión reducida desde «Presentar un proyecto».",
 	"ya_reingresada": "Este proyecto ya volvió una vez en versión reducida: ahora debe esperar.",
 	"sin_rechazo_reciente": "La versión reducida solo se ofrece después de un rechazo.",
 	"carta_no_habilitada": "Tu gabinete o el año de gobierno aún no habilitan este proyecto: revisa tu gabinete o espera la próxima ventana.",
