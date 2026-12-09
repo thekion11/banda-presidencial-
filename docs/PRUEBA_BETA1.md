@@ -3,13 +3,13 @@
 Objetivo: **encontrar errores** antes de seguir. No es la prueba cerrada de Google Play (esa queda para después del concurso).
 
 ## Descargas (enlaces públicos)
-- **Android:** https://github.com/thekion11/banda-presidencial-/raw/descargas-beta/Presidente-de-Chile-beta1.apk
-- **Windows (portable):** https://github.com/thekion11/banda-presidencial-/raw/descargas-beta/Presidente-de-Chile-beta1-Windows-portable.zip
+- **Android:** https://github.com/thekion11/cuatro-anos-en-la-moneda/raw/descargas-beta/Presidente-de-Chile-beta1.apk
+- **Windows (portable):** https://github.com/thekion11/cuatro-anos-en-la-moneda/raw/descargas-beta/Presidente-de-Chile-beta1-Windows-portable.zip
 
 Versión: `main` 32cb4a8. Los archivos viven en la rama `descargas-beta`, separada del código. Instalación paso a paso: `docs/TESTERS.md` §3.
 
 ## Cómo reportar un fallo
-- **Con cuenta de GitHub:** https://github.com/thekion11/banda-presidencial-/issues/new?template=reporte_fallo.yml
+- **Con cuenta de GitHub:** https://github.com/thekion11/cuatro-anos-en-la-moneda/issues/new?template=reporte_fallo.yml
 - **Sin cuenta:** formulario de Google con las mismas preguntas (enlace por agregar cuando el dueño lo cree). Preguntas:
   1. ¿En qué jugaste? (Android / Windows)
   2. Modelo de teléfono o computador (opcional)

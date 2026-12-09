@@ -6,7 +6,7 @@ Antes de publicar, reemplaza lo que está entre corchetes: `[ENLACE DEL JUEGO]`,
 
 ## 1. Texto de la página del juego (itch.io)
 
-**Título:** Presidente de Chile
+**Título:** Cuatro Años en La Moneda
 
 **Descripción corta:** Simulador político por turnos: gana la elección y gobierna cuatro años, semana a semana.
 
@@ -30,7 +30,7 @@ Disponible para Android (APK) y Windows. Sesiones de unos 20 minutos. Solo en es
 
 > **Busco testers para un simulador político por turnos (Android y Windows, en español)**
 >
-> Hola. Estoy terminando «Presidente de Chile», un juego de estrategia casual donde haces campaña y luego gobiernas semana a semana jugando cartas. Sesiones de unos 20 minutos.
+> Hola. Estoy terminando «Cuatro Años en La Moneda», un juego de estrategia casual donde haces campaña y luego gobiernas semana a semana jugando cartas. Sesiones de unos 20 minutos.
 >
 > Me sirve sobre todo saber dónde te perdiste, qué no se entendió y en qué momento te dieron ganas de dejarlo. No hace falta saber de política chilena.
 >
@@ -62,7 +62,7 @@ Disponible para Android (APK) y Windows. Sesiones de unos 20 minutos. Solo en es
 
 1. Descarga el archivo `.apk` desde la página del juego. Si se descarga como `.zip`, ábrelo y saca el `.apk` de adentro.
 2. Tócalo para instalar. El teléfono avisará que la aplicación no viene de la tienda: permite la instalación desde el navegador o el gestor de archivos que estés usando.
-3. Abre «Presidente de Chile». No pide cuenta ni permisos especiales.
+3. Abre «Cuatro Años en La Moneda». No pide cuenta ni permisos especiales.
 4. Para borrarlo: mantén presionado el ícono y elige «Desinstalar».
 
 ### Windows

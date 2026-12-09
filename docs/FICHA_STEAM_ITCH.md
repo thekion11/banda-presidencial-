@@ -8,7 +8,7 @@ Reglas: sin cifras de ventas, valoraciones ni premios; las cifras de los efectos
 
 ## Steam
 
-**Nombre:** Presidente de Chile
+**Nombre:** Cuatro Años en La Moneda
 **Desarrollador / editor:** The Kion
 **Precio:** US$4,00
 **Idiomas:** Español (Latinoamérica) — interfaz, sin voces.
@@ -47,7 +47,7 @@ Sesiones de unos 20 minutos, guardado automático y juego sin conexión. Ventana
 
 ## itch.io
 
-**Título:** Presidente de Chile
+**Título:** Cuatro Años en La Moneda
 **Lema (tagline):** Gana la campaña y gobierna Chile semana a semana, con cartas y un Congreso real.
 **Precio:** US$4,00 (mínimo; se puede pagar más)
 **Clasificación:** Estrategia · Simulación · Cartas
@@ -66,7 +66,7 @@ Funda tu partido, gana la elección y gobierna Chile cuatro años, una semana po
 
 Idioma: solo español (Chile).
 
-**Descargas:** `Presidente-de-Chile-Setup-<versión>.exe` (instalador) y `Presidente-de-Chile-<versión>-portable.zip`. Windows puede mostrar un aviso de SmartScreen mientras el ejecutable no esté firmado: «Más información › Ejecutar de todas formas».
+**Descargas:** `Cuatro-Anos-en-La-Moneda-Setup-<versión>.exe` (instalador) y `Cuatro-Anos-en-La-Moneda-<versión>-portable.zip`. Windows puede mostrar un aviso de SmartScreen mientras el ejecutable no esté firmado: «Más información › Ejecutar de todas formas».
 
 *Obra de ficción y sátira política. Cifras ilustrativas. Mapas: © colaboradores de OpenStreetMap (ODbL).*
 

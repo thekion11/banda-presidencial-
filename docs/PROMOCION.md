@@ -31,5 +31,5 @@ Objetivo inmediato: conseguir **12+ testers reales** para la prueba cerrada de 1
 Testers activos en el día 14, partidas completadas por tester, % que llega a la elección, % que termina el mandato, calificación media y reseñas negativas por tema.
 
 ## Textos listos para publicar (borrador)
-- *"¿Y si te toca gobernar? Presidente de Chile: funda tu partido, juega tus cartas, negocia en el Congreso y construye el Metro. Buscamos 15 testers para la prueba cerrada."*
-- *"Cada carta es una promesa. Cada promesa, una deuda. Presidente de Chile, para Android."*
+- *"¿Y si te toca gobernar? Cuatro Años en La Moneda: funda tu partido, juega tus cartas, negocia en el Congreso y construye el Metro. Buscamos 15 testers para la prueba cerrada."*
+- *"Cada carta es una promesa. Cada promesa, una deuda. Cuatro Años en La Moneda, para Android."*

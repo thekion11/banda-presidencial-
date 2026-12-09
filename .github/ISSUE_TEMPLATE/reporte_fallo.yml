@@ -5,7 +5,7 @@ labels: ["fallo-tester"]
 body:
   - type: markdown
     attributes:
-      value: "¡Gracias por probar **Presidente de Chile**! No hace falta saber programar: cuenta con tus palabras qué pasó."
+      value: "¡Gracias por probar **Cuatro Años en La Moneda**! No hace falta saber programar: cuenta con tus palabras qué pasó."
   - type: dropdown
     id: plataforma
     attributes:

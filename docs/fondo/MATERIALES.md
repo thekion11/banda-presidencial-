@@ -37,13 +37,13 @@ Ver `POSTULACION_FONDO_AUDIOVISUAL.md` §5 (arte, audio, pruebas, legal y operac
 
 ## 6. Declaración de neutralidad política y uso de alias satíricos (ítem 298)
 
-«Presidente de Chile» es un juego de ficción satírica y educativa. No promueve partidos, candidaturas ni posiciones. Los 15 partidos del juego son ficticios. Las figuras públicas reales aparecen solo con alias satíricos, sin imputarles delitos ni hechos falsos, y sin exponer su vida privada (Ley 19.733; Código Penal, arts. 412 y siguientes). Toda cifra de la partida va rotulada como ilustrativa, y los resultados electorales del juego nunca se presentan como reales. Las reglas institucionales (quórums, plazos y competencias) se toman de la Constitución vigente y de Servel, con su fuente en `data/fuentes.json`. El contenido apunta a una clasificación de 12 años o más. Marco completo en `docs/COMPLIANCE_CHILE_ONU.md`. *La revisión de un abogado chileno sigue pendiente (tarea humana 5).*
+«Cuatro Años en La Moneda» es un juego de ficción satírica y educativa. No promueve partidos, candidaturas ni posiciones. Los 15 partidos del juego son ficticios. Las figuras públicas reales aparecen solo con alias satíricos, sin imputarles delitos ni hechos falsos, y sin exponer su vida privada (Ley 19.733; Código Penal, arts. 412 y siguientes). Toda cifra de la partida va rotulada como ilustrativa, y los resultados electorales del juego nunca se presentan como reales. Las reglas institucionales (quórums, plazos y competencias) se toman de la Constitución vigente y de Servel, con su fuente en `data/fuentes.json`. El contenido apunta a una clasificación de 12 años o más. Marco completo en `docs/COMPLIANCE_CHILE_ONU.md`. *La revisión de un abogado chileno sigue pendiente (tarea humana 5).*
 
 ## 7. Ficha técnica (ítem 299)
 
 | Campo | Valor |
 |---|---|
-| Título | Presidente de Chile |
+| Título | Cuatro Años en La Moneda |
 | Género | Simulador político estratégico por turnos, casual y educativo |
 | Motor | Godot 4.7 (GDScript tipado), renderizador `gl_compatibility` |
 | Plataformas | Android (principal, vertical 390×844) y Windows (instalador y portable, también en horizontal) |
@@ -60,7 +60,7 @@ Ver `POSTULACION_FONDO_AUDIOVISUAL.md` §5 (arte, audio, pruebas, legal y operac
 
 > [Ciudad], [fecha]
 > Señores Fondo de Fomento Audiovisual, Ministerio de las Culturas, las Artes y el Patrimonio:
-> Yo, [nombre], profesor(a) de [asignatura] del [establecimiento], comuna de [comuna], región de [región], declaro que el [fecha] probé con [N] estudiantes de [curso] el videojuego «Presidente de Chile». La experiencia sirvió para trabajar [contenido: por ejemplo, la formación de la ley y los quórums]. Apoyo su postulación y, si se adjudica, me comprometo a participar en [una o dos sesiones de prueba de la Beta].
+> Yo, [nombre], profesor(a) de [asignatura] del [establecimiento], comuna de [comuna], región de [región], declaro que el [fecha] probé con [N] estudiantes de [curso] el videojuego «Cuatro Años en La Moneda». La experiencia sirvió para trabajar [contenido: por ejemplo, la formación de la ley y los quórums]. Apoyo su postulación y, si se adjudica, me comprometo a participar en [una o dos sesiones de prueba de la Beta].
 > [Firma, RUT y contacto]
 
 *No se puede firmar a nombre de nadie: el dueño debe conseguirla con una prueba real.*
@@ -69,5 +69,5 @@ Ver `POSTULACION_FONDO_AUDIOVISUAL.md` §5 (arte, audio, pruebas, legal y operac
 
 - **Logo:** `icon.svg` (raíz del repositorio).
 - **Capturas:** `docs/fondo/capturas/` (mapa de Chile, hemiciclo votando y transporte público; las genera `tests/captura_pendientes.gd`).
-- **Párrafo 1:** «Presidente de Chile» es un simulador político por turnos para el teléfono: fundas un partido, haces campaña región por región y gobiernas cuatro años con las reglas reales de la Constitución, del Congreso y del Tribunal Constitucional.
+- **Párrafo 1:** «Cuatro Años en La Moneda» es un simulador político por turnos para el teléfono: fundas un partido, haces campaña región por región y gobiernas cuatro años con las reglas reales de la Constitución, del Congreso y del Tribunal Constitucional.
 - **Párrafo 2:** Hecho en Chile con Godot, funciona sin conexión en Android y Windows, con sesiones de 20 minutos, fuentes oficiales citadas y sátira con alias. Una herramienta para que estudiantes y adultos entiendan la política jugando.

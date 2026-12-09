@@ -160,7 +160,7 @@ func mostrar_error_datos(faltan: Array) -> void:
 	col.add_theme_constant_override("separation", 14)
 	fondo.add_child(col)
 	col.add_child(Tema.etiqueta("No se pudieron cargar los datos del juego", 20, Tema.TEXTO, true))
-	col.add_child(Tema.etiqueta("Faltan archivos de la instalación (%s). Actualiza o reinstala Presidente de Chile desde Google Play." % ", ".join(faltan.map(func(n: String) -> String: return n + ".json")), 13, Tema.TEXTO_SUAVE))
+	col.add_child(Tema.etiqueta("Faltan archivos de la instalación (%s). Actualiza o reinstala Cuatro Años en La Moneda desde Google Play." % ", ".join(faltan.map(func(n: String) -> String: return n + ".json")), 13, Tema.TEXTO_SUAVE))
 	var b := Barras.boton_jugar()
 	b.text = "Cerrar el juego"
 	b.pressed.connect(func() -> void: get_tree().quit())

@@ -6,8 +6,8 @@ Segunda plataforma del juego (ampliación autorizada el 1-dic-2026, `docs/DECISI
 Cada ejecución del flujo **Windows (instalador y portable)** deja el artefacto `presidente-windows` con:
 | Archivo | Para qué |
 |---|---|
-| `Presidente-de-Chile-Setup-<versión>.exe` | Instalador en español: instala sin permisos de administrador (o para todos los usuarios si se elige), accesos directos, desinstalador en «Aplicaciones» |
-| `Presidente-de-Chile-<versión>-portable.zip` | El `.exe` solo, sin instalar |
+| `Cuatro-Anos-en-La-Moneda-Setup-<versión>.exe` | Instalador en español: instala sin permisos de administrador (o para todos los usuarios si se elige), accesos directos, desinstalador en «Aplicaciones» |
+| `Cuatro-Anos-en-La-Moneda-<versión>-portable.zip` | El `.exe` solo, sin instalar |
 | `SHA256SUMS.txt` | Sumas de verificación para comprobar la descarga |
 
 El `.exe` lleva icono, versión, descripción y copyright en sus Propiedades, y los datos del juego adentro.
@@ -35,7 +35,7 @@ Sin firma, Windows SmartScreen muestra «Windows protegió su PC / editor descon
 Con un certificado `.pfx`, solo hay que crear dos secretos en GitHub (Settings → Secrets and variables → Actions): `WINDOWS_CERT_PFX_BASE64` (el .pfx en base64) y `WINDOWS_CERT_PASSWORD`. El flujo firma el `.exe` y el instalador y lo verifica. No se ha probado con un certificado real: la primera vez revisa el registro del paso «Firma de código».
 
 ## Antes de publicarlo
-- Cambiar el nombre del editor («Presidente de Chile» hoy) en `export_presets.cfg` (`company_name`, `copyright`) y `tools/windows/presidente.iss` (`AppPublisher`) por el real.
+- El nombre del editor ya es «The Kion» (ver DECISIONES §EF punto 10); el nombre del juego es «Cuatro Años en La Moneda».
 - Medir rendimiento en un PC real y revisar la política de privacidad y el aviso de ficción satírica (`docs/POLITICA_PRIVACIDAD.md`, `docs/COMPLIANCE_CHILE_ONU.md`), que aplican igual.
 - Probar el instalador en un Windows limpio (instalar, abrir, desinstalar). Lo único verificado hasta ahora es que el CI compila y empaqueta.
 
@@ -43,7 +43,7 @@ Con un certificado `.pfx`, solo hay que crear dos secretos en GitHub (Settings �
 Con Godot 4.7.2 y sus plantillas de exportación, y rcedit configurado en Editor Settings (`export/windows/rcedit`):
 ```
 godot --headless --import --path .
-godot --headless --path . --export-release "Windows" build/windows/presidente-de-chile.exe
+godot --headless --path . --export-release "Windows" build/windows/cuatro-anos-en-la-moneda.exe
 ```
 Para el instalador: Inno Setup 6 y `ISCC /DAppVersion=<versión> tools\windows\presidente.iss`.
 

@@ -1,4 +1,4 @@
-# Presidente de Chile — ~300 mejoras simples y de bajo costo
+# Cuatro Años en La Moneda — ~300 mejoras simples y de bajo costo
 
 Lista de mejoras pequeñas (horas, no semanas) para llegar a la Beta: pulido, comodidad, contenido, precisión cívica, accesibilidad, rendimiento y bugs. Se revisó el código del repositorio (`game/`, `sim/`, `data/`, `tools/`, `tests/`, `docs/`) y se citan los archivos donde se haría cada cambio.
 

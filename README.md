@@ -1,4 +1,4 @@
-# Presidente de Chile
+# Cuatro Años en La Moneda
 
 Simulador político por turnos para Android y Windows, hecho con Godot 4 y GDScript. Funda tu partido con un test ideológico, gana la elección en 8 semanas de campaña y gobierna 208 semanas con Congreso bicameral, Tribunal Constitucional, 25 ministros, obras en 5 fases y Corrector de Realismo.
 

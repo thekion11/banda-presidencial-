@@ -1,4 +1,4 @@
-# Estudio de mercado: Banda Presidencial frente a otros juegos políticos
+# Estudio de mercado: Cuatro Años en La Moneda frente a otros juegos políticos
 
 Consulta: 8-dic-2026 (todas las fuentes, salvo que se indique otra fecha). Las cifras de agregadores (SteamDB, Steambase, Wasdland, Similarweb) son fotos de fechas distintas y pueden no coincidir con la tienda en vivo. Cuando no se encontró un dato se escribe «no encontrado». Este documento no toca código.
 

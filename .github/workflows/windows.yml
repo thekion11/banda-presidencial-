@@ -74,13 +74,13 @@ jobs:
           mkdir -p build/windows
           python tools/generar_version.py
           "$GODOT" --headless --import --path . || true
-          "$GODOT" --headless --path . --export-release "Windows" build/windows/presidente-de-chile.exe
+          "$GODOT" --headless --path . --export-release "Windows" build/windows/cuatro-anos-en-la-moneda.exe
           ls -l build/windows
-          test -s build/windows/presidente-de-chile.exe
+          test -s build/windows/cuatro-anos-en-la-moneda.exe
 
       - name: Prueba de humo del .exe (arranca y cierra sin error)
         run: |
-          timeout 90 build/windows/presidente-de-chile.exe --headless --quit-after 120
+          timeout 90 build/windows/cuatro-anos-en-la-moneda.exe --headless --quit-after 120
           echo "El .exe arrancó y cerró sin errores"
 
       - name: Firma de código (solo si hay certificado)
@@ -96,8 +96,8 @@ jobs:
           fi
           echo "$PFX_B64" | base64 -d > cert.pfx
           signtool="$(ls /c/Program\ Files\ \(x86\)/Windows\ Kits/10/bin/*/x64/signtool.exe | sort | tail -n 1)"
-          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Presidente de Chile" build/windows/presidente-de-chile.exe
-          MSYS2_ARG_CONV_EXCL='*' "$signtool" verify /pa build/windows/presidente-de-chile.exe
+          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Cuatro Años en La Moneda" build/windows/cuatro-anos-en-la-moneda.exe
+          MSYS2_ARG_CONV_EXCL='*' "$signtool" verify /pa build/windows/cuatro-anos-en-la-moneda.exe
           rm -f cert.pfx
           echo "firmado=si" >> "$GITHUB_OUTPUT"
 
@@ -114,21 +114,21 @@ jobs:
 
       - name: Probar el instalador (ruta con espacios y tildes, metadatos del .exe y desinstalación)
         run: |
-          destino="$RUNNER_TEMP/Presidente de Chile ñandú"
+          destino="$RUNNER_TEMP/Cuatro Años en La Moneda ñandú"
           destino_w="$(cygpath -w "$destino")"
-          setup_w="$(cygpath -w "$PWD/build/Presidente-de-Chile-Setup-${VERSION}.exe")"
+          setup_w="$(cygpath -w "$PWD/build/Cuatro-Anos-en-La-Moneda-Setup-${VERSION}.exe")"
           powershell.exe -NoProfile -Command "Start-Process -FilePath '$setup_w' -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=\"$destino_w\"' -Wait"
-          test -f "$destino/presidente-de-chile.exe" || { echo "El instalador no dejó el .exe en $destino"; exit 1; }
-          exe_w="$(cygpath -w "$destino/presidente-de-chile.exe")"
+          test -f "$destino/cuatro-anos-en-la-moneda.exe" || { echo "El instalador no dejó el .exe en $destino"; exit 1; }
+          exe_w="$(cygpath -w "$destino/cuatro-anos-en-la-moneda.exe")"
           archivo=$(powershell.exe -NoProfile -Command "(Get-Item '$exe_w').VersionInfo.FileVersion" | tr -d '\r')
           producto=$(powershell.exe -NoProfile -Command "(Get-Item '$exe_w').VersionInfo.ProductName" | tr -d '\r')
           echo "Metadatos del .exe instalado: versión «$archivo», producto «$producto»"
           [ "$archivo" = "$VINFO" ] || { echo "La versión del .exe ($archivo) no es la esperada ($VINFO): rcedit no aplicó los metadatos"; exit 1; }
-          [ "$producto" = "Presidente de Chile" ] || { echo "El producto del .exe es «$producto»"; exit 1; }
+          [ "$producto" = "Cuatro Años en La Moneda" ] || { echo "El producto del .exe es «$producto»"; exit 1; }
           test -f "$destino/unins000.exe" || { echo "No hay desinstalador"; exit 1; }
           powershell.exe -NoProfile -Command "Start-Process -FilePath '$(cygpath -w "$destino/unins000.exe")' -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait"
-          for i in $(seq 1 30); do [ -f "$destino/presidente-de-chile.exe" ] || break; sleep 1; done
-          [ ! -f "$destino/presidente-de-chile.exe" ] || { echo "La desinstalación no quitó el .exe"; exit 1; }
+          for i in $(seq 1 30); do [ -f "$destino/cuatro-anos-en-la-moneda.exe" ] || break; sleep 1; done
+          [ ! -f "$destino/cuatro-anos-en-la-moneda.exe" ] || { echo "La desinstalación no quitó el .exe"; exit 1; }
           echo "Instalación, metadatos y desinstalación correctos"
 
       - name: Firmar el instalador (solo si hay certificado)
@@ -139,14 +139,14 @@ jobs:
         run: |
           echo "$PFX_B64" | base64 -d > cert.pfx
           signtool="$(ls /c/Program\ Files\ \(x86\)/Windows\ Kits/10/bin/*/x64/signtool.exe | sort | tail -n 1)"
-          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Presidente de Chile" "build/Presidente-de-Chile-Setup-${VERSION}.exe"
+          MSYS2_ARG_CONV_EXCL='*' "$signtool" sign /f cert.pfx /p "$PFX_PASS" /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /d "Cuatro Años en La Moneda" "build/Cuatro-Anos-en-La-Moneda-Setup-${VERSION}.exe"
           rm -f cert.pfx
 
       - name: Portable y sumas de verificación
         run: |
           mkdir -p dist
-          cp "build/Presidente-de-Chile-Setup-${VERSION}.exe" dist/
-          (cd build/windows && 7z a -tzip "../../dist/Presidente-de-Chile-${VERSION}-portable.zip" presidente-de-chile.exe > /dev/null)
+          cp "build/Cuatro-Anos-en-La-Moneda-Setup-${VERSION}.exe" dist/
+          (cd build/windows && 7z a -tzip "../../dist/Cuatro-Anos-en-La-Moneda-${VERSION}-portable.zip" cuatro-anos-en-la-moneda.exe > /dev/null)
           (cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
       - uses: actions/upload-artifact@v4
@@ -166,4 +166,4 @@ jobs:
           case "$VERSION" in *-*) flag="--prerelease";; esac
           notes="Instalador y portable de Windows. Compruebe la descarga con SHA256SUMS.txt. Sin firma de código: Windows puede mostrar SmartScreen (ver docs/WINDOWS.md)."
           [ "${{ steps.firma.outputs.firmado }}" = "si" ] && notes="Instalador y portable de Windows, firmados. Compruebe la descarga con SHA256SUMS.txt."
-          gh release create "$tag" dist/* --title "Presidente de Chile $VERSION" --notes "$notes" $flag
+          gh release create "$tag" dist/* --title "Cuatro Años en La Moneda $VERSION" --notes "$notes" $flag
