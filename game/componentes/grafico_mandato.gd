@@ -25,7 +25,7 @@ static func crear(motor: MotorTurno) -> GraficoMandato:
 		if String(a["tipo"]) == "cierre_turno":
 			var et := String(a["etapa"])
 			var tu := int(a["turno"])
-			var iso := Barras.fecha_iso(motor.catalogo_leyes, et, tu, (tu - 1) * 7 + 1, motor.estado.ciclo, motor.estado.dias_carrera)
+			var iso := Barras.fecha_iso(motor.catalogo_leyes, et, tu, (tu - 1) * 7 + 1, motor.estado.ciclo, motor.estado.dias_carrera, bool(motor.estado.partido.get("semana_partido", false)))
 			g.puntos.append({"etapa": et, "turno": tu, "aprobacion": float(a["detalle"].get("aprobacion", 0.0)), "anio": int(iso.left(4))})
 	for i in range(1, g.puntos.size()):
 		if g.puntos[i - 1]["etapa"] == "campana" and g.puntos[i]["etapa"] != "campana":

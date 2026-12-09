@@ -5,7 +5,8 @@ extends Control
 ## asigna los cabezas de lista por región, y conoce a las figuras de su entorno. Solo presentación: reutiliza los sistemas que ya
 ## existían (motor.mod.partido de §EB y motor.mod.previa de §DZ) con sus mismas acciones y entradas del guardado; no agrega cifras.
 ## Los puestos que hoy existen en los datos son la directiva central (leyes.json › partido_estructura › directivas) y los cabezas de
-## lista por región (› figuras); presidencia, secretaría o tesorería no tienen datos propios y no se inventan aquí.
+## lista por región (› figuras). Desde §ER la pantalla ocurre en la semana del partido (semana 1 de la etapa previa, una semana antes de
+## las electorales) y suma los cargos de la directiva: presidencia, secretaría general, tesorería y vocerías (› cargos, PanelCargos).
 
 signal listo
 
@@ -34,7 +35,7 @@ func _ready() -> void:
 	var cab := HBoxContainer.new()  # cabecera con el emblema de la banda a la derecha (dueño, 8-dic-2026, §EQ)
 	var tit := FilasUI.col(2)
 	tit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tit.add_child(Tema.etiqueta("ANTES DE LA CAMPAÑA", 10, Tema.ORO, true))
+	tit.add_child(Tema.etiqueta("SEMANA DEL PARTIDO" if motor.mod.previa.es_semana_partido() else "ANTES DE LA CAMPAÑA", 10, Tema.ORO, true))
 	tit.add_child(Tema.etiqueta("Arma tu partido", 24, Tema.TEXTO, true))
 	cab.add_child(tit)
 	if ResourceLoader.exists(EMBLEMA):
@@ -48,7 +49,10 @@ func _ready() -> void:
 		em.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cab.add_child(em)
 	v.add_child(cab)
-	v.add_child(Tema.etiqueta("Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción.", 12, Tema.TEXTO_SUAVE))
+	var intro := "Elige la directiva, inscribe tus listas al Congreso y pon un cabeza de lista en cada región. Todo se puede seguir ajustando en Congreso › Tu partido hasta el cierre de la inscripción."
+	if motor.mod.previa.es_semana_partido():
+		intro = "Esta semana, antes de las semanas electorales, es solo para tu partido: reparte los cargos (presidencia, secretaría, tesorería y vocerías), que se fijan al cerrar la semana. " + intro
+	v.add_child(Tema.etiqueta(intro, 12, Tema.TEXTO_SUAVE))
 	_aviso = Tema.etiqueta("", 12, Tema.ORO, true)
 	_aviso.name = "Aviso"
 	v.add_child(_aviso)
@@ -57,7 +61,7 @@ func _ready() -> void:
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(sc)
 	_pintar()
-	var ir := FilasUI.boton_pie("Ir a la etapa previa")
+	var ir := FilasUI.boton_pie("Jugar la semana del partido" if motor.mod.previa.es_semana_partido() else "Ir a la etapa previa")
 	ir.name = "Continuar"
 	ir.pressed.connect(func() -> void: listo.emit())
 	add_child(ir)
@@ -73,6 +77,7 @@ func _pintar() -> void:
 	for h in _cuerpo.get_children():
 		h.queue_free()
 	_cuerpo.add_child(identidad(motor))
+	_cuerpo.add_child(PanelCargos.crear(motor, _cambio))  # cargos de la directiva en la semana del partido (§ER)
 	_cuerpo.add_child(PanelPartido.crear(motor, _cambio))  # directiva central y cabezas de lista (§EB)
 	_cuerpo.add_child(PanelInscripcion.crear(motor, _cambio))  # listas parlamentarias (§DZ)
 	var f := figuras(motor)

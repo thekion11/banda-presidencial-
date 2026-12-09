@@ -153,7 +153,7 @@ static func _ficha(col: VBoxContainer, motor: MotorTurno, al_cambiar: Callable, 
 		b.disabled = not bool(v["ok"])
 		b.pressed.connect(func() -> void:
 			var r := mundo.visitar(iso, String(o["id"]))
-			Feedback.sonar("decision")
+			Feedback.sonar("multitud")  # ítem 69: la multitud que recibe la visita de Estado
 			if al_cambiar.is_valid():
 				al_cambiar.call(texto_resultado(r))
 			rearmar.call())

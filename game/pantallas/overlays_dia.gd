@@ -126,6 +126,7 @@ static func _consecuencias(col: VBoxContainer, ev: Dictionary, voto: Dictionary,
 	cv.add_child(Tema.etiqueta(texto, 12, Tema.TEXTO))
 	if primera_ok and segunda_ok and not bool(tc.get("cae", false)):
 		cv.add_child(FirmaLey.crear())  # issue #101: la firma presidencial se traza al promulgar
+		GolpePrensa.titular_ley(cv, ev)  # ítem 63: portada del diario si la ley es grande
 	tarjeta.add_child(cv)
 	if primera_ok and segunda_ok and bool(tc.get("cae", false)):  # mejora #46: la ley que cae en el TC sacude la tarjeta (se apaga con «Reducir movimiento»)
 		var ref: WeakRef = weakref(tarjeta)  # el temporizador del árbol sobrevive a la tarjeta: capturarla directo da «Lambda capture was freed» si se cierra antes de 0,3 s

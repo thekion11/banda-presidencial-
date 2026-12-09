@@ -121,6 +121,6 @@ static func _armar(col: VBoxContainer, motor: MotorTurno, regiones: Array, al_ca
 			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			b.set_meta("terreno", String(a["id"]))
 			b.disabled = not ok
-			b.pressed.connect(func() -> void: avisar.call(motor.mod.campana.terreno(String(a["id"]), String(sel["region"]))))
+			b.pressed.connect(func() -> void: Feedback.sonar("multitud"); avisar.call(motor.mod.campana.terreno(String(a["id"]), String(sel["region"]))))  # ítem 69: multitud lejana en la gira
 			col.add_child(b)
 	col.add_child(FilasUI.nota("Presupuesto y efectos ilustrativos: no son el gasto electoral real."))

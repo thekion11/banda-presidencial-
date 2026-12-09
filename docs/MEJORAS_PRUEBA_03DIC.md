@@ -69,26 +69,26 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 47. [S] Contador animado de aprobación al cerrar la semana (si `telon_semana.gd` no lo hace ya, verificar). **YA RESUELTO (`telon_semana.gd` ya cuenta cada indicador con `Movimiento.contar`).**
 48. [S] Partículas doradas (`particulas.gd`) al cumplir una meta de legado. **HECHO (3897c1c: confeti dorado al cumplir una meta en «Buscar metas»).**
 49. [S] Vibración háptica corta en Android al jugar una carta (`Input.vibrate_handheld(30)`), apagable en Ajustes. **YA RESUELTO (66badf5: `Feedback.vibrar` con `Input.vibrate_handheld`, apagable en Ajustes).**
-50. [S] Sonido distinto para «ley aprobada» y para «ley rechazada» (hoy solo están `exito.wav` y `error.wav`). **DECISIÓN DEL DUEÑO: sonidos nuevos = assets de audio.**
+50. [S] Sonido distinto para «ley aprobada» y para «ley rechazada» (hoy solo están `exito.wav` y `error.wav`). **DECISIÓN DEL DUEÑO: sonidos nuevos = assets de audio.** **HECHO (9-dic-2026, dueño autorizó; §ET): `ley_aprobada.wav` y `ley_rechazada.wav` sintetizados, suenan en el sello de la votación.**
 51. [S] Que la carta jugada «vuele» hasta la región elegida en el mapa (`mano_vuelo.gd` ya existe: confirmar que tenga como destino la región). **YA RESUELTO (`ManoVuelo.lanzar` vuela a la región elegida y el mapa reacciona).**
 52. [S] Número flotante «+1,2 %» sobre la región al aplicar un efecto regional. **YA RESUELTO (`Feedback.tras_jugar` hace flotar el cambio sobre la región al llegar la carta).**
 53. [S] Pulso rojo en el indicador fiscal al cruzar `fiscal_critico` (el aviso de texto ya existe en `pantalla_dia.gd`). **HECHO (9ca3daa: el chip Fiscal late y destella en rojo al cruzar `fiscal_critico`).**
-54. [S] Animación de banda presidencial en `cambio_mando.gd` con un sonido de fanfarria corto. **DECISIÓN DEL DUEÑO: animación y fanfarria nuevas (arte y audio).**
-55. [S] Confeti tricolor al ganar la elección (`pantalla_eleccion.gd`). **DECISIÓN DEL DUEÑO: efecto nuevo; visto bueno con la paleta congelada.**
-56. [S] Silueta de La Moneda en el telón semanal (`telon_semana.gd`). **DECISIÓN DEL DUEÑO: arte nuevo.**
+54. [S] Animación de banda presidencial en `cambio_mando.gd` con un sonido de fanfarria corto. **DECISIÓN DEL DUEÑO: animación y fanfarria nuevas (arte y audio).** **HECHO (9-dic-2026, §ET): `fanfarria.wav` sintetizada y destello que recorre la banda.**
+55. [S] Confeti tricolor al ganar la elección (`pantalla_eleccion.gd`). **DECISIÓN DEL DUEÑO: efecto nuevo; visto bueno con la paleta congelada.** **HECHO (9-dic-2026, §ET): estilo `tricolor` de `Particulas`.**
+56. [S] Silueta de La Moneda en el telón semanal (`telon_semana.gd`). **DECISIÓN DEL DUEÑO: arte nuevo.** **HECHO (9-dic-2026, §ET): `SiluetaMoneda`, dibujada por código.**
 57. [S] Barra de progreso de obra que «se llena» al abrir la ficha (`pantalla_hito.gd`). **HECHO (3076589: `Movimiento.barra` llena la barra desde 0 al abrir la ficha).**
 58. [S] Fuegos de obra terminada (`fuegos_mapa.gd`) también al terminar líneas de Metro. **YA RESUELTO (las líneas de Metro son obras en curso de su región: al terminar disparan los fuegos).**
 59. [S] Pulso en la región al llegar un evento regional. **PENDIENTE: enlazar el evento regional con el mapa desde `pantalla_dia.gd`.**
 60. [S] Rebote leve de la mano al reponer cartas. **YA RESUELTO (`mano_ui.gd`: las cartas repuestas entran con rebote y giro dorado).**
 61. [S] Efecto de «sello» al delegar a un ministro (`panel_delegar.gd`). **HECHO (00f062f: `Feedback.sello` estampa «Delegada» o «Falló» al delegar).**
 62. [S] Indicador de «racha» de semanas con aprobación al alza. **DECISIÓN DEL DUEÑO: indicador nuevo en la cabecera.** **HECHO (9-dic-2026, dueño, §EU): píldora «Racha N sem» junto a la fecha (`Racha`).**
-63. [S] Titular tipo diario (`golpe_prensa.gd`) con la tipografía del periódico ficticio al aprobar una ley grande. **DECISIÓN DEL DUEÑO: tipografía de periódico = asset nuevo.**
-64. [S] Banda sonora que sube 2 dB en la semana de la elección. **DECISIÓN DEL DUEÑO: ajuste de mezcla de audio.**
+63. [S] Titular tipo diario (`golpe_prensa.gd`) con la tipografía del periódico ficticio al aprobar una ley grande. **DECISIÓN DEL DUEÑO: tipografía de periódico = asset nuevo.** **HECHO (9-dic-2026, §ET): `TitularDiario` con estilo sobre Space Grotesk e Inter (no hay fuente de periódico OFL en el repositorio).**
+64. [S] Banda sonora que sube 2 dB en la semana de la elección. **DECISIÓN DEL DUEÑO: ajuste de mezcla de audio.** **HECHO (9-dic-2026, §ET): `Musica.REALCE` en la semana de la elección.**
 65. [S] Mostrar en el hemiciclo (`hemiciclo.gd`) los asientos del oficialismo destacados al votar. **PENDIENTE: `hemiciclo.gd` no recibe quién es oficialismo; hay que pasar el dato desde el motor.**
 66. [S] Pequeña animación de «tic» verde en cada etapa del camino de la ley (`overlays_dia.gd::_camino`). **HECHO (28d9874: cada etapa cumplida aparece con un rebote escalonado; se apaga con «Reducir movimiento»).**
-67. [S] Transición suave entre «Campaña» y «Gobierno» (fundido con cambio de paleta). **DECISIÓN DEL DUEÑO: transición y cambio de paleta.**
+67. [S] Transición suave entre «Campaña» y «Gobierno» (fundido con cambio de paleta). **DECISIÓN DEL DUEÑO: transición y cambio de paleta.** **HECHO (9-dic-2026, §ET): `TransicionEtapa` al cerrar el cambio de mando.**
 68. [S] Retrato del ministro que «asiente» o «niega» al delegar. **DECISIÓN DEL DUEÑO: retratos animados = arte nuevo.**
-69. [S] Sonido de multitud lejana en las giras o visitas regionales (crítica 10). **DECISIÓN DEL DUEÑO: sonido nuevo.**
+69. [S] Sonido de multitud lejana en las giras o visitas regionales (crítica 10). **DECISIÓN DEL DUEÑO: sonido nuevo.** **HECHO (9-dic-2026, §ET): `multitud.wav` en la gira a terreno y la visita de Estado.**
 70. [S] Etiqueta «¡Nuevo!» en las cartas que entran a la mano por primera vez. **PENDIENTE: marcar las cartas ya vistas toca estado o preferencias.**
 
 ## 3. Tutorial y onboarding
@@ -241,7 +241,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 
 ## 9. Audio
 
-201. [V] Solo hay 3 pistas de música (campaña, gobierno, oposición): agregar una pista corta para la elección y otra para el fin. **PENDIENTE: pistas nuevas con `tools/audio/generar_musica.py`; música definitiva en el Hito 1 (tarea humana).**
+201. [V] Solo hay 3 pistas de música (campaña, gobierno, oposición): agregar una pista corta para la elección y otra para el fin. **HECHO (9-dic-2026, §ET): `musica_eleccion.ogg` y `musica_fin.ogg` con `tools/audio/generar_musica.py`; la música definitiva sigue en el Hito 1 (tarea humana).**
 202. [V] Los efectos de sonido son `.wav`: están bien por la latencia, pero son pequeños; revisar que se importen como «ADPCM» para ahorrar memoria. **YA RESUELTO (los `.import` no se versionan y Godot 4.7 importa los `.wav` con `compress/mode=2`, Quite OK Audio, más liviano que PCM).**
 203. [S] Deslizadores separados para música y efectos (ya existe el bus propio en `musica.gd` [V]). **PENDIENTE: en Windows ya existen (`AjustesEscritorio`); en Android exige tocar `pantalla_ajustes.gd` y la maqueta de Ajustes.**
 204. [S] Bus «SFX» propio para poder silenciar los efectos sin tocar Master. **HECHO (6e372b0: el bus de efectos existe en todas las plataformas).**

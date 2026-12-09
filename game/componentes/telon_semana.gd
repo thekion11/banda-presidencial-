@@ -86,6 +86,7 @@ func _ready() -> void:
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.add_child(fondo)
+	_panel.add_child(SiluetaMoneda.crear())  # ítem 56: La Moneda al pie del telón (arte propio por código)
 	var filo := ColorRect.new()  # borde dorado inferior del telón
 	filo.color = Tema.ORO
 	filo.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
