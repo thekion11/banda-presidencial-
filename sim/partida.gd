@@ -77,6 +77,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				motor.aprobar_propuesta(String(e["prop"]), String(e["variante"]), String(e["region"]), e.get("custom", {}), e.get("nombres", {}))
 			"presentar":
 				motor.agenda.presentar(String(e["carta"]), String(e["urgencia"]), String(e["ministro"]), bool(e["delegar"]), String(e["region"]))
+			"reingresar":
+				motor.agenda.reingresar_reducida(String(e["carta"]), String(e["urgencia"]))
 			"sectra":
 				motor.impulsar_proyecto(String(e["pid"]))
 			"continuar":

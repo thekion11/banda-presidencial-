@@ -15,7 +15,7 @@ const A := TYPE_ARRAY
 const ENTRADAS := {
 	"jugar": {"idx": I, "ministro": S, "region": S}, "gabinete": {"ids": A}, "asesor": {"accion": S, "id": S}, "coalicion": {"accion": S, "id": S},
 	"cuota": {"id": S, "clase": S, "valor": S, "quitar": B}, "meta": {"meta": S}, "sector": {"sector": S, "dir": I}, "errores": {}, "recompensa": {}, "red": {"idx": I, "accion": S}, "opo": {"accion": S, "id": S}, "camp": {"accion": S, "a": S, "b": S, "c": S}, "ext": {"modulo": S, "accion": S, "a": S, "b": S}, "acelerar": {"idx": I}, "adp": {"accion": S, "id": S, "perfil": S},
-	"aprobar_propuesta": {"prop": S, "variante": S, "region": S}, "sectra": {"pid": S}, "continuar": {}, "decision": {"evento": S, "idx": I}, "presentar": {"carta": S, "urgencia": S, "ministro": S, "region": S, "delegar": B}, "cerrar": {}, "eleccion": {}, "bala": {"id": S, "objetivo": I, "reducida": B}, "presupuesto": {"accion": S, "slot": S, "nivel": S, "prio": A},
+	"aprobar_propuesta": {"prop": S, "variante": S, "region": S}, "sectra": {"pid": S}, "continuar": {}, "decision": {"evento": S, "idx": I}, "presentar": {"carta": S, "urgencia": S, "ministro": S, "region": S, "delegar": B}, "reingresar": {"carta": S, "urgencia": S}, "cerrar": {}, "eleccion": {}, "bala": {"id": S, "objetivo": I, "reducida": B}, "presupuesto": {"accion": S, "slot": S, "nivel": S, "prio": A},
 	"canje_promesa": {"idx": I, "carta": S, "pago": S}, "inscribir": {"region": S, "mujeres": I, "hombres": I}, "pacto": {"accion": S, "id": S}, "partido_org": {"accion": S, "region": S, "valor": S}, "ley_presupuestos": {"anio": I, "orientacion": S, "retiros": D, "ajustes": D},
 }
 

@@ -2822,6 +2822,7 @@
   "agenda": {
     "max_simultaneos": 3,
     "cooldown_rechazo_semanas": 8,
+    "reingreso_reducido": {"escala_efecto": 0.6, "factor_costo": 0.5, "bono_votos": 0.03, "nota": "D14 b (dueño, 9-dic-2026): tras un rechazo, reingresar una versión reducida sin esperar: 60 % del efecto, mitad de movimientos y de capital de urgencia y 3 puntos de apoyo; una vez por carta en el mandato. Cifras ilustrativas de balance."},
     "prob_comision_mixta": 0.3,
     "dias_mixta_frac": 0.5,
     "dias_tc": 14,

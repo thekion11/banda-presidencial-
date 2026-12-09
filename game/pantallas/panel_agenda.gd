@@ -94,6 +94,16 @@ static func presentar(motor: MotorTurno, al_presentar: Callable, abierto_inicial
 	if not bool(ea["puede_presentar"]):
 		col.add_child(Tema.etiqueta(Razones.texto({"razon": ea["razon"]}), 12, Tema.ORO, false, 600))
 		return col
+	for rr in motor.agenda.reingresables():  # D14 b: tras un rechazo, la versión reducida vuelve sin esperar
+		var rid := String(rr["carta_id"])
+		var b := Tema.boton("Reingresar versión reducida: «%s» (%d %% del efecto, %d mov., %s de aprobación)" % [rr["titulo"], roundi(float(rr["escala"]) * 100.0), int(rr["costo"]), Tema.pct(float(rr["prob"]) * 100.0)], Tema.OCEANO.lightened(0.14), Tema.TEXTO, 12, Tema.TACTIL)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.pressed.connect(func() -> void:
+			if bool(motor.agenda.reingresar_reducida(rid).get("ok", false)):
+				Feedback.sonar("decision")
+				_recien = rid
+				al_presentar.call("Versión reducida reingresada: «%s». Lo ves arriba, en la agenda del gobierno." % motor._cartas_por_id[rid]["titulo"]))
+		col.add_child(b)
 	var catalogo := motor.agenda.agenda_catalogo()
 	if catalogo.is_empty():
 		col.add_child(Tema.etiqueta("Con tu gabinete y esta etapa no hay proyectos de ley presentables. Revisa el gabinete o espera la próxima ventana.", 12, Tema.TEXTO_SUAVE))

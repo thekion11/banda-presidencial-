@@ -319,7 +319,7 @@ func _resolver_etapa(p: Dictionary) -> Dictionary:
 	var etapa := String(p["etapa"])
 	match etapa:
 		"primer_tramite", "segundo_tramite", "comision_mixta":
-			var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, _recargo(urgencia(String(p["urgencia"]))))
+			var voto := _m.legal.votar(_m.estado, String(p["tipo_ley"]), -1, _recargo(urgencia(String(p["urgencia"]))) + float(p.get("recargo_extra", 0.0)))
 			var cam := _camara_de(p) if etapa != "comision_mixta" else ""
 			var ok: bool = bool(voto["aprobada"]) if cam == "" else (int(voto[cam]) >= int(voto["min_" + cam]))
 			_m.estado.registrar_accion("tramite", {"carta": p["carta_id"], "etapa": etapa, "ok": ok, "senado": voto["senado"], "camara": voto["camara"]})
@@ -380,3 +380,78 @@ func _rechazar(p: Dictionary, voto: Dictionary, tc: Dictionary, penal: bool = tr
 	liberar_rechazada(String(p["carta_id"]))
 	_m.estado.registrar_accion("votacion", {"carta": p["carta_id"], "aprobada": false, "agenda": true, "etapa": p["etapa"], "tc": bool(tc["recurso"])})
 	return _final(p, false, voto, tc)
+
+
+func _cfg_reingreso() -> Dictionary:
+	return _cfg().get("reingreso_reducido", {})
+
+
+func puede_reingresar(carta_id: String, urgencia_id: String = "simple") -> Dictionary:
+	## D14 b (dueño, 9-dic-2026): tras un rechazo, la ley puede volver de inmediato como «versión reducida» (menos efecto, menos costo,
+	## algo más de apoyo), una sola vez por carta en el mandato. Solo lectura: {ok, razon, costo, capital, prob, escala}.
+	var _m := m
+	var c := _cfg_reingreso()
+	if c.is_empty() or not _m._cartas_por_id.has(carta_id):
+		return {"ok": false, "razon": "carta_inexistente"}
+	var carta: Dictionary = _m._cartas_por_id[carta_id]
+	var urg := urgencia(urgencia_id)
+	if urg.is_empty():
+		return {"ok": false, "razon": "urgencia_invalida"}
+	var est := estado_agenda()
+	if not bool(est["puede_presentar"]):
+		return {"ok": false, "razon": est["razon"]}
+	if not en_espera(carta_id):
+		return {"ok": false, "razon": "sin_rechazo_reciente"}
+	if bool(_m.estado.extra.get("reingresos", {}).get(carta_id, false)):
+		return {"ok": false, "razon": "ya_reingresada"}
+	if _en_agenda(carta_id) or _m.estado.cartas_ejecutadas.has(carta_id) or not _m.carta_disponible(carta):
+		return {"ok": false, "razon": "carta_no_habilitada"}
+	var costo := ceili(float(_m.costo_carta(carta)) * float(c["factor_costo"]))
+	var capital := float(urg["costo_capital"]) * float(c["factor_costo"])
+	if costo > _m.estado.pa_actual:
+		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
+	if _m.estado.ind("capital") < capital:
+		return {"ok": false, "razon": "capital_insuficiente"}
+	var ley := String(carta["requisitos"]["ley"])
+	var t := _m.legal.tipo(ley)
+	var pr := _m.legal.prob_aprobacion(_m.estado, ley, _recargo(urg) - float(c["bono_votos"]))
+	var prob := float(pr["senado"]) * float(pr["camara"]) if bool(t.get("requiere_votacion", true)) else 1.0
+	return {"ok": true, "razon": "", "costo": costo, "capital": capital, "prob": clampf(prob, 0.0, 1.0), "escala": float(c["escala_efecto"])}
+
+
+func reingresables() -> Array[Dictionary]:
+	## Leyes rechazadas que hoy admiten la versión reducida (urgencia simple): [{carta_id, titulo, costo, prob, escala}]. Solo lectura.
+	var _m := m
+	var res: Array[Dictionary] = []
+	for cid in _m.estado.agenda_rechazos:
+		var v := puede_reingresar(String(cid))
+		if bool(v["ok"]):
+			res.append({"carta_id": cid, "titulo": _m._cartas_por_id[cid]["titulo"], "costo": v["costo"], "prob": v["prob"], "escala": v["escala"]})
+	return res
+
+
+func reingresar_reducida(carta_id: String, urgencia_id: String = "simple") -> Dictionary:
+	## Presenta de nuevo, sin esperar, una ley recién rechazada en su versión reducida (ver puede_reingresar). Entra a la agenda como un mensaje
+	## del Ejecutivo con sus efectos escalados y un bono de votos en cada trámite. Devuelve {ok, razon, ...}.
+	var _m := m
+	var v := puede_reingresar(carta_id, urgencia_id)
+	if not bool(v["ok"]):
+		return v
+	var c := _cfg_reingreso()
+	var carta: Dictionary = _m._cartas_por_id[carta_id]
+	_m.estado.registrar_entrada("reingresar", {"carta": carta_id, "urgencia": urgencia_id})
+	if not _m.estado.extra.has("reingresos"):
+		_m.estado.extra["reingresos"] = {}
+	_m.estado.extra["reingresos"][carta_id] = true
+	_m.estado.agenda_rechazos.erase(carta_id)
+	_m.estado.pa_actual -= int(v["costo"])
+	_m.fx.sumar_ind("capital", -float(v["capital"]), "urgencia legislativa")
+	var res := _m.cartas._jugar_en_gobierno(carta, "", "", false, urgencia_id, float(c["escala_efecto"]))
+	if res.get("proyecto", null) is Dictionary:
+		res["proyecto"]["recargo_extra"] = -float(c["bono_votos"])
+		res["proyecto"]["reducida"] = true
+	res["ok"] = true
+	res["costo"] = v["costo"]
+	res["prob"] = v["prob"]
+	_m.estado.registrar_accion("reingresar", {"id": carta_id, "urgencia": urgencia_id, "costo": v["costo"]})
+	return res
