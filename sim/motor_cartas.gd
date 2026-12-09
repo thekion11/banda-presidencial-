@@ -2,6 +2,7 @@ class_name MotorCartas
 extends RefCounted
 ## Pasos 4-6 y 7 (leyes): jugar cartas, delegar en ministros, Corrector de Realismo, propuestas del Comité y votación de proyectos.
 
+var _esr: Dictionary = {}  # caché de indices.es_real (solo lectura, no cambia en la partida)
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
 	get:
@@ -14,12 +15,9 @@ func _init(p_motor: MotorTurno) -> void:
 
 func _con_titular(carta: Dictionary, ministro_id: String) -> String:
 	## Sin delegar, en gobierno, la carta la lleva el ministro titular de su área (Fase C): su ahorro de costo y su bono cuentan.
-	if ministro_id != "":
+	if ministro_id != "" or m.estado.etapa != "gobierno":
 		return ministro_id
-	var _m := m  # una sola resolución de la referencia débil
-	if _m.estado.etapa != "gobierno":
-		return ministro_id
-	return _m.gabinete.titular(String(carta["categoria"]))
+	return m.gabinete.titular(String(carta["categoria"]))
 
 
 func costo_carta(carta: Dictionary, ministro_id: String = "") -> int:
@@ -43,18 +41,14 @@ func descartar_mano() -> void:
 		_m.estado.descarte.append(String(_m.estado.mano.pop_front()["id"]))
 
 
-var _esr: Dictionary = {}  # caché de indices.es_real
-
-
 func es_real(carta: Dictionary) -> bool:
 	## true si la carta es de un proyecto real (usa el índice; cae a su tipo si no está en el catálogo).
 	var id: String = carta["id"]
 	if _esr.is_empty():
-		_esr = m.indices.es_real  # el índice es de solo lectura y no cambia en la partida: se resuelve una vez
-	var x := _esr
-	if not x.has(id):
+		_esr = m.indices.es_real
+	if not _esr.has(id):
 		return IndicesCartas.tipo_real(carta)  # carta suelta que no está en el catálogo (pruebas)
-	return x[id]
+	return _esr[id]
 
 
 func no_reales() -> Array[Dictionary]:
