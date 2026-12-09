@@ -1266,3 +1266,17 @@ Cita del dueño (tras ver comparaciones antes/después del arte revertido en §E
 - **Eventos sociales:** vuelve `game/arte/eventos/social.jpg`, pero `ArtePropio.evento` la alterna con las ilustraciones sociales de siempre (`cartas/social`, `social_familia`, `social_pensiones`) según el hash del id del evento (`ArtePropio.VARIANTES`): siempre la misma para un mismo evento, sin RNG de la simulación ni costo por semana; huellas sin cambios.
 - **Capturas:** se regenera solo `tests/golden/*/menu.png` por esta elección del dueño. `tests/test_arte_propio.gd` comprueba portada, emblema y rotación (estable por evento y ≥ 3 ilustraciones distintas).
 - **Para revertir:** borrar `menu.jpg`, `eventos/social.jpg` y `emblema.png`, `splash.png` de 39c6703, quitar `VARIANTES` y la cabecera del emblema.
+
+## ET. Mejoras de interfaz y comodidad autorizadas por el dueño (9-dic-2026)
+
+El dueño autorizó el 9-dic-2026 los ítems de interfaz marcados «DECISIÓN DEL DUEÑO» de `docs/MEJORAS_PRUEBA_03DIC.md`. Es pulido de presentación (§EJ): ninguno cambia el motor, `data/`, el guardado ni la huella. Rama `feat/interfaz-mejoras`; prueba `tests/test_interfaz_mejoras.gd`.
+
+- **#19 Orden del riel:** la cabecera del riel («Orden: norte a sur») alterna con un toque entre norte a sur (por defecto, la lectura geográfica de siempre), mayor aprobación y nombre (`RielRegiones.ordenar_ids`). El orden elegido se recuerda mientras la app está abierta.
+- **#21 Texto bajo los íconos:** la barra inferior ya llevaba el nombre bajo cada ícono (`Barras.nav`); la prueba lo fija para que no se pierda.
+- **#27 Deslizar entre pestañas:** solo cuenta si el gesto **empieza sobre la barra de pestañas o la cabecera** (`DeslizarPestanas`); sobre el mapa, la mano o un panel no hace nada, así no choca con el arrastre de cartas ni con el del mapa. Izquierda = pestaña siguiente (Mapa, Comité, Congreso, Gestión). La prueba arrastra por el camino real (`Input.parse_input_event`) sobre el mapa, la mano, la barra y la cabecera.
+- **#28 y #29 Atajos de pestañas en Windows:** F1 a F6 o Ctrl+1 a Ctrl+6 (Mapa, Comité, Congreso, Gestión, Nación, Transporte), porque 1 a 5 siguen eligiendo carta (`AtajosPestanas`). La pista de cada botón de la barra dice su atajo.
+- **#30 Cerrar tocando fuera:** la pausa y la hoja de delegar se cierran al tocar fuera de la tarjeta (`CerrarFuera`); en delegar, con un ministro elegido sin confirmar, el primer toque fuera avisa y el segundo (en 3 s) cierra. El baúl y la ficha del gabinete ya lo hacían.
+- **#32 Buscador de cartas:** lupa en el mapa (`AccesoBuscar`) que busca por título y descripción sin tildes y dice dónde está cada carta (mano, mazo, jugada o bloqueada y por qué). Solo lectura (`BuscadorCartas`).
+- **#35 Avisos de la semana:** la pausa (Windows) tiene «Avisos de la semana» con los últimos 10 avisos, del más reciente al más antiguo (`HistorialAvisos`, en memoria).
+- **#62 Racha:** píldora verde «Racha N sem» junto a la fecha cuando la aprobación nacional subió 2 o más semanas seguidas (`Racha`, lee `cierre_turno` del registro, como el gráfico del mandato).
+- **Para revertir:** quitar las llamadas en `cuerpo_dia.gd` (lupa y deslizar), `cabecera_gobierno.gd` (racha e historial), `atajos_dia.gd`, `distintivos_nav.gd`, `panel_pausa.gd`, `panel_delegar.gd`, `toast.gd` y la cabecera de `riel_regiones.gd`.
