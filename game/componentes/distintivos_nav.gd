@@ -7,6 +7,7 @@ extends RefCounted
 static func pintar(nav: Control, motor: MotorTurno) -> void:
 	## Pendiente rápida 23: un número sobre «Comité» (propuestas abiertas) y «Congreso» (proyectos propios en trámite); solo en gobierno.
 	var gob := motor.estado.etapa == "gobierno"
+	AtajosPestanas.pistas(nav)  # #29: en Windows, la pista de cada pestaña dice su atajo
 	for par in [["comite", motor.estado.propuestas_abiertas.size() if gob else 0], ["congreso", motor.agenda.en_tramite().size() if gob else 0], ["gabinete", Pendientes.por_pestana(motor, "gabinete")]]:
 		var b := nav.find_child("Nav_" + String(par[0]), true, false) as Control
 		if b == null:

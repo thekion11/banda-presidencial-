@@ -5,7 +5,8 @@ extends RefCounted
 static var _jugadores: Dictionary = {}  # nombre -> AudioStreamPlayer
 static var _ultimo: Dictionary = {}  # nombre -> ms del último disparo (evita el mismo sonido doble encadenado)
 const ANTIRREBOTE_MS := 120  # dos disparos del mismo sonido más juntos que esto suenan como uno solo
-const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error", "pluma", "mazo"]  # pluma y mazo: ítems 206 y 207
+const SONIDOS := ["toque", "jugar", "exito", "alerta", "evento", "decision", "turno", "error", "pluma", "mazo",
+	"ley_aprobada", "ley_rechazada", "fanfarria", "multitud"]  # pluma y mazo: ítems 206 y 207; ley_*: ítem 50; fanfarria: 54; multitud: 69
 
 
 static func iniciar(raiz: Node) -> void:

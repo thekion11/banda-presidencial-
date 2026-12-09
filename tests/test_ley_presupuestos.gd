@@ -33,7 +33,7 @@ func _gobierno_real(datos: Dictionary, semilla: int) -> MotorTurno:
 
 func _fecha(m: MotorTurno) -> String:
 	var e := m.estado
-	return Barras.fecha_iso(m.catalogo_leyes, e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera)
+	return Barras.fecha_iso(m.catalogo_leyes, e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera, bool(e.partido.get("semana_partido", false)))
 
 
 func _avanzar_hasta_plazo(m: MotorTurno, rng: RandomNumberGenerator, avisos: Array) -> void:

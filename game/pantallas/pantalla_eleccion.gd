@@ -149,11 +149,13 @@ static func crear(motor: MotorTurno, regiones: Array, regional: Dictionary, res:
 		var conf := Particulas.new()
 		conf.modo = "confeti"
 		conf.cantidad = 46
-		raiz.add_child(conf)  # oro, rojo y crema al ganar
+		conf.estilo = "tricolor"  # ítem 55: confeti de la bandera al ganar
+		raiz.add_child(conf)
 		raiz.move_child(conf, 1)  # sobre el fondo y bajo el contenido: el confeti no tapa el título ni las cifras
 	var b := FilasUI.boton_pie(String(ver[2]), 900.0)
 	b.pressed.connect(func() -> void:
 		raiz.queue_free()
+		Musica.etapa(motor.estado.etapa)  # sale la pista de la noche electoral (balotaje: vuelve la de campaña; al ganar, CambioMando pone la de gobierno)
 		al_continuar.call())
 	raiz.add_child(b)
 	raiz.set_meta("atras", "Toca el botón de abajo para seguir.")  # Atrás no salta el resultado de la elección
