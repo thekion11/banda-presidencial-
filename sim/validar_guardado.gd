@@ -3,7 +3,7 @@ extends RefCounted
 ## Validación estructural previa a reproducir un guardado por eventos (GDScript no captura errores en ejecución): semilla, partido y entradas con las claves y tipos
 ## que usa Partida.reproducir. La tabla ENTRADAS documenta además el formato del guardado. Un guardado que no pasa se descarta antes de tocar el motor.
 
-const VERSION := 18  # última subida: 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (carta exterior arrastrada a un país, §EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
+const VERSION := 19  # última subida: 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (carta exterior arrastrada a un país, §EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
 const VERSION_SEMANA_PARTIDO := 18  # primera versión con la semana del partido (§ER): antes la marca se descarta al cargar
 const VERSION_ETAPA_PREVIA := 13  # primera versión con etapa previa (§DZ); si otra rama sube VERSION antes, se reajusta solo este número
 const INDICADORES := ["aprobacion", "capital", "cohesion", "fiscal", "riesgo_ejecucion", "viviendas_anio"]

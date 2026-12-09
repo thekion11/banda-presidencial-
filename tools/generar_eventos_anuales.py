@@ -34,12 +34,12 @@ ANUALES = [
      "Empieza el peak de incendios forestales. CONAF y Senapred piden definir el despliegue del verano.",
      [op("Reforzar brigadas y aviones desde ahora", fiscal=-1, aprobacion=1),
       op("Plan habitual con alerta temprana", capital=1),
-      op("Delegar en los gobiernos regionales", cohesion=-1, capital=1)]),
+      op("Delegar en los gobiernos regionales", cohesion=-1, capital=2)]),
     ("receso_legislativo", 2, 2, "10:00", "politica", "Receso legislativo de febrero",
      "El Congreso entra en su semana distrital larga de febrero. La agenda se detiene hasta marzo.",
      [op("Aprovechar para recorrer regiones", capital=-1, aprobacion=1),
       op("Preparar en silencio la agenda de marzo", capital=1),
-      op("Pedir a la coalición que no se vaya de vacaciones", cohesion=-1, capital=1)]),
+      op("Pedir a la coalición que no se vaya de vacaciones", cohesion=-1, aprobacion=0.5)]),
     ("vuelta_clases", 3, 4, "08:00", "social", "Vuelta a clases",
      "Comienza el año escolar: el Ministerio de Educación revisa transporte escolar, alimentación y matrículas.",
      [op("Inaugurar el año escolar en una escuela pública", capital=-1, aprobacion=1),
@@ -99,7 +99,7 @@ CUMBRES = {  # una cumbre principal por año (ítem 163 de MEJORAS_PRUEBA_03DIC)
 def evento(clave, anio, mes, d, hora, familia, titulo, desc, opciones):
     return {"id": f"evt_{clave}_a{anio}", "tipo": "programado", "dia_objetivo": dia(anio, mes, d),
             "hora_etiqueta": hora, "peso_sorteo": 1.0, "titulo": titulo, "descripcion": desc, "votacion": None,
-            "efectos_base": [], "etapa": "gobierno", "fuente": FIC, "opciones": opciones, "familia": familia}
+            "efectos_base": [], "etapa": "gobierno", "fuente": FIC, "opciones": opciones, "familia": familia, "ceremonia": True}
 
 
 def nuevos():
@@ -149,10 +149,15 @@ def main():
             e["fuente"] = "fuentes.json#cpr_chile_2026"
             e["opciones"] = CUENTA
             e["efectos_base"] = []
+        if e["id"] in ("evt_cuenta_publica_a2", "evt_cuenta_publica_a3", "evt_cuenta_publica_a4"):
+            e["ceremonia"] = True  # no consume el cupo de decisiones aleatorias (director_eventos)
         if e["id"] in ("evt_ext_terremoto", "evt_ext_incendio") and all(o["texto"] != CATASTROFE["texto"] for o in e["opciones"]):
             e["opciones"].append(CATASTROFE)
+    pos = {e["id"]: i for i, e in enumerate(datos)}
     for e in nuevos():
-        if e["id"] not in ids:
+        if e["id"] in pos:
+            datos[pos[e["id"]]] = e
+        else:
             datos.append(e)
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(datos, f, ensure_ascii=False, indent=2)

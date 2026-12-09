@@ -284,7 +284,8 @@
           }
         ]
       }
-    ]
+    ],
+    "ceremonia": true
   },
   {
     "id": "evt_presupuesto_a2",
@@ -366,7 +367,8 @@
           }
         ]
       }
-    ]
+    ],
+    "ceremonia": true
   },
   {
     "id": "evt_presupuesto_a3",
@@ -471,7 +473,8 @@
           }
         ]
       }
-    ]
+    ],
+    "ceremonia": true
   },
   {
     "id": "evt_franja",
@@ -11947,12 +11950,13 @@
           },
           {
             "ind": "capital",
-            "delta": 1
+            "delta": 2
           }
         ]
       }
     ],
-    "familia": "naturaleza"
+    "familia": "naturaleza",
+    "ceremonia": true
   },
   {
     "id": "evt_receso_legislativo_a2",
@@ -11997,13 +12001,14 @@
             "delta": -1
           },
           {
-            "ind": "capital",
-            "delta": 1
+            "ind": "aprobacion",
+            "delta": 0.5
           }
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "ceremonia": true
   },
   {
     "id": "evt_vuelta_clases_a2",
@@ -12041,7 +12046,8 @@
         ]
       }
     ],
-    "familia": "social"
+    "familia": "social",
+    "ceremonia": true
   },
   {
     "id": "evt_aniversario_fach_a2",
@@ -12083,7 +12089,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_aniversario_carabineros_a2",
@@ -12138,7 +12145,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_glorias_navales_a2",
@@ -12180,7 +12188,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_temporal_invierno_a2",
@@ -12235,7 +12244,8 @@
         ]
       }
     ],
-    "familia": "naturaleza"
+    "familia": "naturaleza",
+    "ceremonia": true
   },
   {
     "id": "evt_te_deum_evangelico_a2",
@@ -12290,7 +12300,8 @@
         ]
       }
     ],
-    "familia": "social"
+    "familia": "social",
+    "ceremonia": true
   },
   {
     "id": "evt_asamblea_onu_a2",
@@ -12341,7 +12352,8 @@
         ]
       }
     ],
-    "familia": "externo"
+    "familia": "externo",
+    "ceremonia": true
   },
   {
     "id": "evt_licenciaturas_a2",
@@ -12392,7 +12404,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_teleton_a2",
@@ -12439,7 +12452,8 @@
         ]
       }
     ],
-    "familia": "social"
+    "familia": "social",
+    "ceremonia": true
   },
   {
     "id": "evt_anio_nuevo_a2",
@@ -12486,7 +12500,8 @@
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "ceremonia": true
   },
   {
     "id": "evt_cumbre_apec_a2",
@@ -12537,7 +12552,8 @@
         ]
       }
     ],
-    "familia": "externo"
+    "familia": "externo",
+    "ceremonia": true
   },
   {
     "id": "evt_incendios_temporada_a3",
@@ -12583,12 +12599,13 @@
           },
           {
             "ind": "capital",
-            "delta": 1
+            "delta": 2
           }
         ]
       }
     ],
-    "familia": "naturaleza"
+    "familia": "naturaleza",
+    "ceremonia": true
   },
   {
     "id": "evt_receso_legislativo_a3",
@@ -12633,13 +12650,14 @@
             "delta": -1
           },
           {
-            "ind": "capital",
-            "delta": 1
+            "ind": "aprobacion",
+            "delta": 0.5
           }
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "ceremonia": true
   },
   {
     "id": "evt_vuelta_clases_a3",
@@ -12677,7 +12695,8 @@
         ]
       }
     ],
-    "familia": "social"
+    "familia": "social",
+    "ceremonia": true
   },
   {
     "id": "evt_aniversario_fach_a3",
@@ -12719,7 +12738,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_aniversario_carabineros_a3",
@@ -12774,7 +12794,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_glorias_navales_a3",
@@ -12816,7 +12837,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_temporal_invierno_a3",
@@ -12871,7 +12893,8 @@
         ]
       }
     ],
-    "familia": "naturaleza"
+    "familia": "naturaleza",
+    "ceremonia": true
   },
   {
     "id": "evt_te_deum_evangelico_a3",
@@ -12926,7 +12949,8 @@
         ]
       }
     ],
-    "familia": "social"
+    "familia": "social",
+    "ceremonia": true
   },
   {
     "id": "evt_asamblea_onu_a3",
@@ -12977,7 +13001,8 @@
         ]
       }
     ],
-    "familia": "externo"
+    "familia": "externo",
+    "ceremonia": true
   },
   {
     "id": "evt_licenciaturas_a3",
@@ -13028,7 +13053,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_teleton_a3",
@@ -13075,7 +13101,8 @@
         ]
       }
     ],
-    "familia": "social"
+    "familia": "social",
+    "ceremonia": true
   },
   {
     "id": "evt_anio_nuevo_a3",
@@ -13122,7 +13149,8 @@
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "ceremonia": true
   },
   {
     "id": "evt_cumbre_celac_a3",
@@ -13173,7 +13201,8 @@
         ]
       }
     ],
-    "familia": "externo"
+    "familia": "externo",
+    "ceremonia": true
   },
   {
     "id": "evt_incendios_temporada_a4",
@@ -13219,12 +13248,13 @@
           },
           {
             "ind": "capital",
-            "delta": 1
+            "delta": 2
           }
         ]
       }
     ],
-    "familia": "naturaleza"
+    "familia": "naturaleza",
+    "ceremonia": true
   },
   {
     "id": "evt_receso_legislativo_a4",
@@ -13269,13 +13299,14 @@
             "delta": -1
           },
           {
-            "ind": "capital",
-            "delta": 1
+            "ind": "aprobacion",
+            "delta": 0.5
           }
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "ceremonia": true
   },
   {
     "id": "evt_aniversario_fach_a4",
@@ -13317,7 +13348,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_aniversario_carabineros_a4",
@@ -13372,7 +13404,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_glorias_navales_a4",
@@ -13414,7 +13447,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_temporal_invierno_a4",
@@ -13469,7 +13503,8 @@
         ]
       }
     ],
-    "familia": "naturaleza"
+    "familia": "naturaleza",
+    "ceremonia": true
   },
   {
     "id": "evt_te_deum_evangelico_a4",
@@ -13524,7 +13559,8 @@
         ]
       }
     ],
-    "familia": "social"
+    "familia": "social",
+    "ceremonia": true
   },
   {
     "id": "evt_asamblea_onu_a4",
@@ -13575,7 +13611,8 @@
         ]
       }
     ],
-    "familia": "externo"
+    "familia": "externo",
+    "ceremonia": true
   },
   {
     "id": "evt_licenciaturas_a4",
@@ -13626,7 +13663,8 @@
         ]
       }
     ],
-    "familia": "institucion"
+    "familia": "institucion",
+    "ceremonia": true
   },
   {
     "id": "evt_teleton_a4",
@@ -13673,7 +13711,8 @@
         ]
       }
     ],
-    "familia": "social"
+    "familia": "social",
+    "ceremonia": true
   },
   {
     "id": "evt_anio_nuevo_a4",
@@ -13720,7 +13759,8 @@
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "ceremonia": true
   },
   {
     "id": "evt_cumbre_mercosur_a4",
@@ -13771,7 +13811,8 @@
         ]
       }
     ],
-    "familia": "externo"
+    "familia": "externo",
+    "ceremonia": true
   },
   {
     "id": "evt_mitad_mandato_a3",
@@ -13826,7 +13867,8 @@
         ]
       }
     ],
-    "familia": "politica"
+    "familia": "politica",
+    "ceremonia": true
   },
   {
     "id": "evt_eco_litio_record",

@@ -382,15 +382,11 @@ func _rechazar(p: Dictionary, voto: Dictionary, tc: Dictionary, penal: bool = tr
 	return _final(p, false, voto, tc)
 
 
-func _cfg_reingreso() -> Dictionary:
-	return _cfg().get("reingreso_reducido", {})
-
-
 func puede_reingresar(carta_id: String, urgencia_id: String = "simple") -> Dictionary:
 	## D14 b (dueño, 9-dic-2026): tras un rechazo, la ley puede volver de inmediato como «versión reducida» (menos efecto, menos costo,
 	## algo más de apoyo), una sola vez por carta en el mandato. Solo lectura: {ok, razon, costo, capital, prob, escala}.
 	var _m := m
-	var c := _cfg_reingreso()
+	var c: Dictionary = _cfg().get("reingreso_reducido", {})
 	if c.is_empty() or not _m._cartas_por_id.has(carta_id):
 		return {"ok": false, "razon": "carta_inexistente"}
 	var carta: Dictionary = _m._cartas_por_id[carta_id]
@@ -437,12 +433,10 @@ func reingresar_reducida(carta_id: String, urgencia_id: String = "simple") -> Di
 	var v := puede_reingresar(carta_id, urgencia_id)
 	if not bool(v["ok"]):
 		return v
-	var c := _cfg_reingreso()
+	var c: Dictionary = _cfg().get("reingreso_reducido", {})
 	var carta: Dictionary = _m._cartas_por_id[carta_id]
 	_m.estado.registrar_entrada("reingresar", {"carta": carta_id, "urgencia": urgencia_id})
-	if not _m.estado.extra.has("reingresos"):
-		_m.estado.extra["reingresos"] = {}
-	_m.estado.extra["reingresos"][carta_id] = true
+	_m.estado.extra.get_or_add("reingresos", {})[carta_id] = true
 	_m.estado.agenda_rechazos.erase(carta_id)
 	_m.estado.pa_actual -= int(v["costo"])
 	_m.fx.sumar_ind("capital", -float(v["capital"]), "urgencia legislativa")
@@ -450,8 +444,6 @@ func reingresar_reducida(carta_id: String, urgencia_id: String = "simple") -> Di
 	if res.get("proyecto", null) is Dictionary:
 		res["proyecto"]["recargo_extra"] = -float(c["bono_votos"])
 		res["proyecto"]["reducida"] = true
-	res["ok"] = true
-	res["costo"] = v["costo"]
-	res["prob"] = v["prob"]
+	res.merge({"ok": true, "costo": v["costo"], "prob": v["prob"]}, true)
 	_m.estado.registrar_accion("reingresar", {"id": carta_id, "urgencia": urgencia_id, "costo": v["costo"]})
 	return res
