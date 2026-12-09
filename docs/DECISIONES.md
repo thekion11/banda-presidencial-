@@ -1266,3 +1266,13 @@ Cita del dueño (tras ver comparaciones antes/después del arte revertido en §E
 - **Eventos sociales:** vuelve `game/arte/eventos/social.jpg`, pero `ArtePropio.evento` la alterna con las ilustraciones sociales de siempre (`cartas/social`, `social_familia`, `social_pensiones`) según el hash del id del evento (`ArtePropio.VARIANTES`): siempre la misma para un mismo evento, sin RNG de la simulación ni costo por semana; huellas sin cambios.
 - **Capturas:** se regenera solo `tests/golden/*/menu.png` por esta elección del dueño. `tests/test_arte_propio.gd` comprueba portada, emblema y rotación (estable por evento y ≥ 3 ilustraciones distintas).
 - **Para revertir:** borrar `menu.jpg`, `eventos/social.jpg` y `emblema.png`, `splash.png` de 39c6703, quitar `VARIANTES` y la cabecera del emblema.
+
+## ES. Colores oficiales del Metro (U5) (8-dic-2026)
+- Fuente: ficha de colores de Metro aportada por el dueño (8-dic-2026), que cita metro.cl/centrodemarca/files/02_color_metro.ai y el manual de normas gráficas de DTPM.
+- Aplicados: L1 `#e32731` (PANTONE 186; antes `#cc0000` de OSM) en `data/metro_oficial.json` y `data/geo/urbano_real.json`; L7 `#888a8c` (PANTONE Cool Gray 8; antes `#96989A`) y L8 `#e65a0a` (PANTONE 166; antes `#FF6414`) en `data/geo/metro_futuro.json` y en `tools/geo/osm_metro_futuro.py` (para que una regeneración no los revierta). `tools/validar_metro.py` y `docs/METRO_COMPARACION.md` citan la nueva fuente.
+- Familias confirmadas sin hex nuevo: L2 amarillo, L3 café, L4 azul, L4A celeste, L5 verde, L6 morado, L9 rosado. Los hex actuales (OSM; L9 es.wikipedia) coinciden con la familia y se mantienen; no se inventan códigos.
+- Línea A: sin color oficial (se representa con un avión). Queda gris neutro provisional `#9e9e9e` en `metro_oficial.json › futuras`. La Línea A no se dibuja aún en el mapa urbano, así que el ícono de avión queda pendiente (U5).
+- Rutas expresas de L2, L4 y L5 (rojo y verde en punta): registradas en `metro_oficial.json › colores`, no modeladas.
+- Datos: solo cambian colores; ningún oro ni huella del repo depende de ellos (sin regenerar nada; pruebas del mapa y oros en verde).
+
+- Cotejo de estaciones con la lista del dueño: sin diferencias reales (ULA = Unión Latinoamericana); informe en `docs/METRO_ESTACIONES_DUENO.md`.

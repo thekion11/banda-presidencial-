@@ -2,9 +2,16 @@
  "fuente": "Wikipedia en español, artículos de cada línea del Metro de Santiago (https://es.wikipedia.org/wiki/Línea_1_del_Metro_de_Santiago y análogos L2, L3, L4, L4A, L5, L6)",
  "corte": "2026-11-24",
  "verificacion": "Lista de Wikipedia en español cotejada contra el GTFS oficial de la Red Metropolitana (DTPM, V171.20261114): coincide en nombres y orden en las 7 líneas (solo difiere la abreviatura «Pdte.» de L6). metro.cl respondió 403.",
+ "colores": {
+  "fuente": "ficha de colores de Metro aportada por el dueño (8-dic-2026) (metro.cl/centrodemarca/files/02_color_metro.ai y manual de normas gráficas de DTPM)",
+  "oficiales": "L1 #e32731 (PANTONE 186), L7 #888a8c (PANTONE Cool Gray 8), L8 #e65a0a (PANTONE 166)",
+  "familia_confirmada": "L2 amarillo, L3 café, L4 azul, L4A celeste, L5 verde, L6 morado, L9 rosado: la ficha coincide con la familia de los hex actuales (OSM; L9 es.wikipedia), que se mantienen; faltan sus hex oficiales",
+  "linea_a": "sin color oficial; se suele representar con un avión. Provisional: gris neutro #9e9e9e. La Línea A aún no se dibuja en el mapa urbano, así que el ícono de avión queda pendiente",
+  "expresas": "las rutas expresas de L2, L4 y L5 usan rojo y verde en horario punta (no modelado en el juego)"
+ },
  "lineas": {
   "L1": {
-   "color": "#cc0000",
+   "color": "#e32731",
    "estaciones": [
     "San Pablo",
     "Neptuno",
@@ -229,6 +236,8 @@
   },
   {
    "linea": "Línea A",
+   "color": "#9e9e9e",
+   "color_nota": "provisional neutro; sin color oficial (se representa con un avión)",
    "estado": "en estudio (sin ingreso de EIA)",
    "apertura": "2032",
    "dia": "por confirmar",
