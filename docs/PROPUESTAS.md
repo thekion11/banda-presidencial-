@@ -19,7 +19,7 @@
 | PR-17 balas de plata | Hecha (reserva aparte, 7 tipos, §BO; baúl con resultado de cada uso, §DK) | — |
 | PR-18 a PR-23 presupuesto, elecciones, comisiones, Contraloría, autónomas, medios | Hecha como eventos con decisión (19) | pantallas propias, mini-juego de presupuesto |
 | PR-24 marco de actores | Hecha (consecuencias semanales de instituciones, §DK) | — |
-| **Ampliación autorizada (9-dic-2026, dueño: «lanza todos los bots»):** D8, D5 opción 2 y D14 opción b | Hecha (DECISIONES §ET): 39 eventos anuales y ceremonias en los años 2 a 4, Cuenta Pública con decisión, beneficio diferido en 6 cartas de Estado y «reingresar una versión reducida» tras una ley rechazada | medir con testers si los años 2 a 4 siguen sintiéndose vacíos |
+| **Ampliación autorizada (9-dic-2026, dueño: «lanza todos los bots»):** D8, D5 opción 2 y D14 opción b | Hecha (DECISIONES §EW): 39 eventos anuales y ceremonias en los años 2 a 4, Cuenta Pública con decisión, beneficio diferido en 6 cartas de Estado y «reingresar una versión reducida» tras una ley rechazada | medir con testers si los años 2 a 4 siguen sintiéndose vacíos |
 
 Mecánicas nuevas aún sin autorización (alcance congelado): noche electoral y carta que sigue al dedo (D9). El reingreso de una versión reducida (D14 b) quedó autorizado el 9-dic-2026.
 
