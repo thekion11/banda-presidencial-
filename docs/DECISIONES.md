@@ -1348,3 +1348,14 @@ Pedido del dueño: bajar el costo de cada turno (instrucciones de callgrind por 
 - **Menos llamadas en lo más frecuente:** el titular del gabinete se resuelve una vez por carta, `aplicar_efecto` hace en línea lo de `delta_aprobacion` y `sumar_ind`, y `aplicar_delta` solo copia los pisos cuando cambiaron.
 - **Corrección al integrar §EW:** el índice de promesas de `marcar_cumplida` se rehacía solo si cambiaba el tamaño de la lista; al empezar otro gobierno la lista se vacía y se vuelve a llenar, y con el mismo tamaño quedaba vieja (lo destapó la semilla 14 de `test_determinismo` con los datos de §EW). Ahora también compara la última promesa.
 - **Probado y descartado:** cambiar `clampf` por comparaciones en el recorrido de regiones sube el costo (+10 mil Ir por turno): cada instrucción de GDScript cuesta más que la llamada a la función nativa.
+
+## EY. Nombre definitivo: «Mis Años en La Moneda» (9-dic-2026)
+
+Cita del dueño: «el nombre del juego sera , mis años en la moneda, pero con las mayusculas correspondientes»; confirmado ante la pregunta de si reemplaza a «Cuatro Años en La Moneda» (§ del PR #247).
+
+- **Dónde cambia:** `project.godot`, presets de exportación (el ícono de Android, que aún decía «Presidente», ahora dice «Mis Años en La Moneda»), instalador de Windows (`tools/windows/presidente.iss`; el `AppId` no cambia, así que el instalador nuevo actualiza la instalación anterior), CI, `README.md`, `LICENSE`, `CLAUDE.md` y los documentos de tienda y prueba. Archivos: `Mi-Tiempo-en-La-Moneda-Setup-<versión>.exe` y `Mi-Tiempo-en-La-Moneda-<versión>-portable.zip`.
+- **Menú:** el título grande pasa de «Presidente de Chile» a «Mis Años en La Moneda».
+- **Sin cambios a propósito:** `data/` (las URL de `fuentes.json` apuntan al nombre anterior del repositorio; GitHub redirige y no se toca la huella, así que los guardados de los testers siguen valiendo), `package/unique_name` (`cl.presidente.juego`, para que el APK nuevo actualice al anterior) y la carpeta de guardado (`Presidente de Chile`).
+- **Repositorio:** el dueño debe renombrarlo en GitHub Settings a `mi-tiempo-en-la-moneda`.
+- **Reporte de fallos:** el repositorio es privado y el formulario de GitHub ya no es público; los fallos se reportan en los comentarios de la página de itch.io (`docs/PRUEBA_BETA1.md`).
+- **URL y archivos sin «ñ»:** «mis-anos» se lee mal, así que la URL de itch.io, el nombre del repositorio y los archivos usan `mi-tiempo-en-la-moneda` (`Mi-Tiempo-en-La-Moneda-Setup-<versión>.exe`, `…-portable.zip`, `mi-tiempo-en-la-moneda.exe`). Cita del dueño: «tenemos problemas la url pues dice ano», y ante la pregunta de qué escritura usar, «mi tempo en la moneda», solo en la URL y los archivos. En pantalla el juego sigue llamándose «Mis Años en La Moneda». El repositorio se renombra a `mi-tiempo-en-la-moneda`.

@@ -1,4 +1,4 @@
-# Manual del jugador — Cuatro Años en La Moneda
+# Manual del jugador — Mis Años en La Moneda
 
 Manual breve de los sistemas que ya existen en el juego. Obra de ficción y sátira política: los partidos y personajes de pantalla son inventados y las cifras de los efectos son ilustrativas.
 

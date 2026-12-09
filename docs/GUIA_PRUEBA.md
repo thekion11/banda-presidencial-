@@ -1,6 +1,6 @@
 # Guía de prueba (10-15 minutos)
 
-**Qué es:** una versión de prueba de «Cuatro Años en La Moneda». Es ficción satírica: los partidos aliados son inventados y las cifras de los efectos son ilustrativas. Puede fallar; justo eso es lo que queremos saber.
+**Qué es:** una versión de prueba de «Mis Años en La Moneda». Es ficción satírica: los partidos aliados son inventados y las cifras de los efectos son ilustrativas. Puede fallar; justo eso es lo que queremos saber.
 
 ## Cómo instalarla
 1. Copia `presidente-debug.apk` al teléfono (Android, 64 bits) y ábrela. Android pedirá permitir «instalar apps de fuentes desconocidas».

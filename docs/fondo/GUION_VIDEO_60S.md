@@ -16,6 +16,6 @@ ffmpeg -framerate 30 -i /tmp/video/cuadro%08d.png -i /tmp/video/cuadro.wav -c:v 
 | 20–30 | Pantalla de elección: voto por región frente al umbral | «Gana la elección.» |
 | 30–45 | Votación en el hemiciclo, sello APROBADA y firma presidencial que se traza | «Gobierna con las reglas reales.» |
 | 45–55 | Mapa vivo con banderas de Fiestas Patrias | «Vive cuatro años de Chile.» |
-| 55–60 | Logo y «Android · Windows · sin conexión» | «Cuatro Años en La Moneda» |
+| 55–60 | Logo y «Android · Windows · sin conexión» | «Mis Años en La Moneda» |
 
 La versión grabada en esta sesión, sin música definitiva ni textos superpuestos, es `video_fondo_borrador.mp4` (entregada fuera del repositorio por su tamaño). La versión final con música licenciada y rótulos depende de las tareas humanas 1 y 2.

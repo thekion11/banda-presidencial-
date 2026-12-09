@@ -79,7 +79,7 @@ jobs:
             echo "Firma: clave definitiva (secretos del repositorio)"
           else
             KS_PASS="$(openssl rand -hex 16)"; KS_ALIAS="presidente"
-            keytool -genkeypair -keystore "$KS" -alias "$KS_ALIAS" -storepass "$KS_PASS" -keypass "$KS_PASS" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Cuatro Años en La Moneda,C=CL"
+            keytool -genkeypair -keystore "$KS" -alias "$KS_ALIAS" -storepass "$KS_PASS" -keypass "$KS_PASS" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Mis Años en La Moneda,C=CL"
             echo "::warning::APK de lanzamiento firmado con una clave temporal; agrega los secretos ANDROID_RELEASE_* para la clave definitiva"
           fi
           echo "::add-mask::$KS_PASS"

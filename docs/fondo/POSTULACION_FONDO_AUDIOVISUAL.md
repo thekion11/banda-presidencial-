@@ -1,6 +1,6 @@
 # Postulación al Fondo Audiovisual: línea Producción de Videojuegos
 
-Plan de postulación de «Cuatro Años en La Moneda» (repositorio *cuatro-anos-en-la-moneda*). Corte de la investigación: 5-dic-2026.
+Plan de postulación de «Mis Años en La Moneda» (repositorio *mi-tiempo-en-la-moneda*). Corte de la investigación: 5-dic-2026.
 Se distingue siempre lo **[CONFIRMADO]** (leído en la fuente oficial citada) de lo **[SUPUESTO]** (inferencia que hay que volver a revisar cuando se publiquen las bases nuevas).
 
 ## 1. Qué convocatoria es la próxima
@@ -82,7 +82,7 @@ Aporte propio (no exigido, pero suma a la viabilidad): horas del responsable fue
 
 ## 7. Pitch
 
-**Título:** Cuatro Años en La Moneda.
+**Título:** Mis Años en La Moneda.
 **Una línea:** un simulador político por turnos para el teléfono donde gobiernas Chile por cuatro años y aprendes, jugando, cómo funcionan de verdad el Congreso, el Tribunal Constitucional, la Ley de Presupuestos y las regiones.
 **Párrafo:** fundas un partido, haces campaña región por región y, si ganas, cada semana decides qué leyes empujar, qué obras construir y a quién nombrar en tu gabinete. Las reglas son las de la Constitución vigente: quórums, urgencias y control preventivo del TC, con su artículo y su fuente oficial. Las cifras de la partida van rotuladas como ilustrativas, y las figuras reales aparecen solo con alias satíricos. Hecho en Chile con Godot, funciona sin conexión en Android y Windows, en sesiones de unos 20 minutos, para estudiantes de 3.° y 4.° medio y cualquiera que quiera entender la política sin un manual.
 

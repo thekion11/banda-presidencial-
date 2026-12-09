@@ -23,7 +23,7 @@ Publicación en pausa por decisión del usuario. Esta lista no es asesoría lega
 - **Imágenes con IA (Gemini, Canva, Figma):** el uso comercial no está confirmado. Play pide divulgar contenido generado con IA en algunos casos. **Decide el usuario**.
 - **OpenStreetMap (ODbL):** atribución visible en Créditos ya incluida; falta ofrecer la base derivada bajo ODbL.
 - **GeoJSON de regiones y datos de SECTRA:** licencia o autorización sin confirmar.
-- **Marcas:** el nombre «Cuatro Años en La Moneda» y las siglas ficticias de los partidos no deben coincidir con marcas registradas reales (`ley_19039_marcas` en `fuentes.json`); no se hizo búsqueda de marcas en INAPI. **Decide el usuario**.
+- **Marcas:** el nombre «Mis Años en La Moneda» y las siglas ficticias de los partidos no deben coincidir con marcas registradas reales (`ley_19039_marcas` en `fuentes.json`); no se hizo búsqueda de marcas en INAPI. **Decide el usuario**.
 
 ## 5. Requisitos técnicos de la tienda
 - Paquete AAB (no APK) para publicar; nivel de API objetivo vigente; soporte de páginas de 16 KB para Android 15+ (hallazgo A1 en `docs/REVISION.md`); tamaño de descarga < 150 MB (hoy ≈ 31 MB de APK de depuración, `tools/check_presupuesto.py`).

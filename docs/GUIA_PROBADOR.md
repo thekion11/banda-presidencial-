@@ -1,4 +1,4 @@
-# Guía para quien probará «Cuatro Años en La Moneda» (versión no técnica)
+# Guía para quien probará «Mis Años en La Moneda» (versión no técnica)
 
 Gracias por probarlo. Es un juego de ficción y sátira: los partidos aliados son inventados y las cifras de los efectos son ilustrativas. **Puede fallar o confundir; justo eso queremos saber.** No necesitas saber de política ni de tecnología. Tu sesión dura unos 20 minutos.
 
@@ -11,7 +11,7 @@ Gracias por probarlo. Es un juego de ficción y sátira: los partidos aliados so
 4. Para actualizar a una versión nueva, instala el nuevo APK encima: tu partida se conserva.
 
 ### En un PC con Windows (10 u 11, 64 bits)
-1. Te enviaremos `Cuatro-Anos-en-La-Moneda-Setup-<versión>.exe` (instalador) o `Cuatro-Anos-en-La-Moneda-<versión>-portable.zip` (sin instalar), junto con `SHA256SUMS.txt` para comprobar la descarga si quieres.
+1. Te enviaremos `Mi-Tiempo-en-La-Moneda-Setup-<versión>.exe` (instalador) o `Mi-Tiempo-en-La-Moneda-<versión>-portable.zip` (sin instalar), junto con `SHA256SUMS.txt` para comprobar la descarga si quieres.
 2. **Instalador:** ábrelo y sigue los pasos; no necesita permisos de administrador. **Portable:** descomprime el `.zip` en una carpeta y abre el `.exe`.
 3. Windows puede mostrar «Windows protegió su PC» porque el programa aún no está firmado. Es esperable en esta etapa: pulsa **Más información › Ejecutar de todas formas**.
 4. La ventana se puede agrandar; `F11` o `Alt+Enter` cambian a pantalla completa y `Esc` funciona como «Atrás». En la pantalla del día: `1` a `5` eligen carta, `Enter` la juega, `D` la delega y `Espacio` termina la semana.
