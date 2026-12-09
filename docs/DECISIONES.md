@@ -1277,7 +1277,7 @@ Cita del dueño (tras ver comparaciones antes/después del arte revertido en §E
 
 - Cotejo de estaciones con la lista del dueño: sin diferencias reales (ULA = Unión Latinoamericana); informe en `docs/METRO_ESTACIONES_DUENO.md`.
 
-## ET. Mejoras de interfaz y comodidad autorizadas por el dueño (9-dic-2026)
+## EU. Mejoras de interfaz y comodidad autorizadas por el dueño (9-dic-2026)
 
 El dueño autorizó el 9-dic-2026 los ítems de interfaz marcados «DECISIÓN DEL DUEÑO» de `docs/MEJORAS_PRUEBA_03DIC.md`. Es pulido de presentación (§EJ): ninguno cambia el motor, `data/`, el guardado ni la huella. Rama `feat/interfaz-mejoras`; prueba `tests/test_interfaz_mejoras.gd`.
 
