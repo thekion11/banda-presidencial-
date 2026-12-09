@@ -1,4 +1,4 @@
-# CLAUDE.md — Reglas del Proyecto: Presidente de Chile
+# CLAUDE.md — Reglas del Proyecto: Cuatro Años en La Moneda
 
 ## 1. Regla de Oro
 La maqueta manda. Si el código y la maqueta discrepan en colores, proporciones, textos o jerarquía visual, se corrige el código.
