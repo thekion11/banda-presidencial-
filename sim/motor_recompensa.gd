@@ -51,13 +51,15 @@ func cosmeticos() -> Array[Dictionary]:
 
 func usadas_periodo() -> int:
 	## Recompensas cobradas en el periodo actual (campaña o gobierno de este ciclo).
-	var r: Dictionary = m.estado.recompensas
-	return int(r.get("total", 0)) if int(r.get("ciclo", -1)) == m.estado.ciclo and String(r.get("etapa", "")) == m.estado.etapa else 0
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var r: Dictionary = _m.estado.recompensas
+	return int(r.get("total", 0)) if int(r.get("ciclo", -1)) == _m.estado.ciclo and String(r.get("etapa", "")) == _m.estado.etapa else 0
 
 
 func usadas_semana() -> int:
 	## Recompensas cobradas en la semana en curso.
-	return int(m.estado.recompensas.get("en_turno", 0)) if usadas_periodo() > 0 and int(m.estado.recompensas.get("turno", -1)) == m.estado.turno_actual else 0
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	return int(_m.estado.recompensas.get("en_turno", 0)) if usadas_periodo() > 0 and int(_m.estado.recompensas.get("turno", -1)) == _m.estado.turno_actual else 0
 
 
 func tope_periodo() -> int:
@@ -74,13 +76,14 @@ func estado() -> Dictionary:
 
 func verificar() -> Dictionary:
 	## Comprueba sin cambiar nada si se puede cobrar una recompensa ahora; {ok} o {ok:false, razon}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activa():
 		return {"ok": false, "razon": "recompensa_apagada"}
 	if tope_periodo() <= 0:
 		return {"ok": false, "razon": "recompensa_fuera_de_etapa"}
-	if m.estado.eleccion_pendiente(int(m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
+	if _m.estado.eleccion_pendiente(int(_m.catalogo_leyes["hemiciclo"]["semanas_campana"])):
 		return {"ok": false, "razon": "recompensa_fuera_de_semana"}  # la campaña terminó y toca votar: no hay semana en curso
-	if m.estado.ind("aprobacion") >= float(m.catalogo_leyes["limites_indicadores"]["max"]):
+	if _m.estado.ind("aprobacion") >= float(_m.catalogo_leyes["limites_indicadores"]["max"]):
 		return {"ok": false, "razon": "recompensa_sin_efecto"}  # la aprobación ya está en su máximo: no se gasta un video por nada
 	if usadas_semana() >= int(_cfg()["max_por_semana"]):
 		return {"ok": false, "razon": "recompensa_tope_semana"}

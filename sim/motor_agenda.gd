@@ -356,7 +356,8 @@ func _final(p: Dictionary, aprobada: bool, voto: Dictionary, tc: Dictionary) -> 
 func liberar_rechazada(carta_id: String) -> void:
 	## Una ley que cayó (Congreso, Tribunal Constitucional o un DFL fallido) no queda quemada: deja de contar como ejecutada y puede volver a
 	## presentarse después de la espera de `agenda › cooldown_rechazo_semanas`.
-	m.estado.agenda_rechazos[carta_id] = m.eventos.semana_abs() + int(_cfg()["cooldown_rechazo_semanas"])
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	_m.estado.agenda_rechazos[carta_id] = _m.eventos.semana_abs() + int(_cfg()["cooldown_rechazo_semanas"])
 	anular_carta(carta_id)
 
 

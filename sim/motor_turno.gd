@@ -128,26 +128,26 @@ func ejecutar_amanecer() -> void:  # Paso 1: regenera movimientos y aplica la di
 		movimientos.fijar_movimientos()
 		return
 	var d: Dictionary = catalogo_leyes["dinamica"]
-	var ancla := float(d["ancla_base"]) + float(d["ancla_peso_fiscal"]) * (estado.ind("fiscal") - 50.0) \
-			+ float(d["ancla_peso_cohesion"]) * (estado.ind("cohesion") - 50.0) \
-			+ float(d["ancla_peso_capital"]) * (estado.ind("capital") - 50.0)
-	ancla -= maxf(0.0, float(d["fiscal_critico"]) - estado.ind("fiscal")) * float(d["penal_fiscal_critico"])
+	var ancla := float(d["ancla_base"]) + float(d["ancla_peso_fiscal"]) * (float(estado.indicadores.get("fiscal", 0.0)) - 50.0) \
+			+ float(d["ancla_peso_cohesion"]) * (float(estado.indicadores.get("cohesion", 0.0)) - 50.0) \
+			+ float(d["ancla_peso_capital"]) * (float(estado.indicadores.get("capital", 0.0)) - 50.0)
+	ancla -= maxf(0.0, float(d["fiscal_critico"]) - float(estado.indicadores.get("fiscal", 0.0))) * float(d["penal_fiscal_critico"])
 	var niv := mandato.nivel()  # dificultad: se lee una vez (mult_gobierno(clave) = niv.gobierno[clave] o 1)
 	var desg := float(d["desgaste_aprobacion_semanal"]) * float(niv["desgaste"])
 	var li := LunaDeMiel.intensidad(estado, catalogo_leyes)  # luna de miel: el impulso del inicio del gobierno se desvanece (leyes.json › luna_de_miel)
-	fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, estado.ind("aprobacion"), ancla, float(d["reversion_semanal"]), desg))
+	fx.anotar("aprobacion", String(catalogo_leyes["luna_de_miel"]["texto_motivo"]), LunaDeMiel.efecto_aprobacion(catalogo_leyes, li, float(estado.indicadores.get("aprobacion", 0.0)), ancla, float(d["reversion_semanal"]), desg))
 	var lm := LunaDeMiel.ajustes(catalogo_leyes, li)
 	ancla += float(lm["ancla"])
 	LunaDeMiel.amanecer(estado, catalogo_leyes)
 	if regiones.pesos.is_empty():
-		fx.sumar_ind("aprobacion", (ancla - estado.ind("aprobacion")) * float(d["reversion_semanal"]))
+		fx.sumar_ind("aprobacion", (ancla - float(estado.indicadores.get("aprobacion", 0.0))) * float(d["reversion_semanal"]))
 	else:
 		regiones.revertir(estado, ancla, float(d["reversion_semanal"]), float(d.get("sesgo_regional_persistente", 0.0)))
 	fx.delta_aprobacion(-desg * float(lm["desgaste"]), "")
 	fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * float(niv.get("gobierno", {}).get("regen_fiscal", 1.0)), "recuperación fiscal de la semana")
 	var extra := maxi(0, estado.obras_en_curso.size() - int(d["max_obras_concurrentes"]))
 	fx.sumar_ind("riesgo_ejecucion", float(extra) * float(d["riesgo_por_obra_extra"]) - float(d["riesgo_regen_semanal"]), "obras en curso y equipos que corrigen errores")
-	if estado.ind("riesgo_ejecucion") > float(d["riesgo_umbral"]): fx.delta_aprobacion(-float(d["penal_aprobacion_riesgo"]), "")
+	if float(estado.indicadores.get("riesgo_ejecucion", 0.0)) > float(d["riesgo_umbral"]): fx.delta_aprobacion(-float(d["penal_aprobacion_riesgo"]), "")
 	fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * float(niv.get("gobierno", {}).get("regen_capital", 1.0)), "capital político que se recupera")
 	fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]) * float(niv.get("gobierno", {}).get("desgaste_cohesion", 1.0)), "desgaste semanal del gobierno")
 	gabinete.amanecer()  # estilos y afinidad de los ministros (Fase C)
@@ -172,7 +172,7 @@ func cerrar_turno() -> void:  # Pasos 7 y 8: votaciones, obras, crisis y avance 
 		mandato.evaluar_legado()
 		intermedias.avanzar()  # elecciones de mitad de mandato (si la semana que se cierra contiene su fecha)
 		mandato.evaluar_crisis()
-	estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(estado.ind("aprobacion"), 0.01), "resumen": resumen.size()})
+	estado.registrar_accion("cierre_turno", {"aprobacion": snappedf(float(estado.indicadores.get("aprobacion", 0.0)), 0.01), "resumen": resumen.size()}, true)
 	estado.registrar_entrada("cerrar", {})
 	cartas.descartar_mano()
 	if not ETAPAS_JUEGO.has(estado.etapa):

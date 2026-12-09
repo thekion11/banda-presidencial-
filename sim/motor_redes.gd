@@ -34,21 +34,23 @@ func activa() -> bool:
 
 func foto(eventos: Array) -> void:
 	## Al empezar la semana (ya con sus eventos): guarda la situación que verán las publicaciones y reinicia las interacciones de la semana.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activa():
 		return
 	var f := {"titular": ""}
-	var est := m.estado
+	var est := _m.estado
 	for k in _cfg()["indicadores_foto"]:
-		f[k] = est.ind(String(k))
+		f[k] = float(est.indicadores.get(String(k), 0.0))
 	for ev in eventos:
 		if not bool(ev.get("menor", false)) and String(ev.get("titulo", "")) != "" and not ev.has("informe") and not ev.has("ley_presupuestos"):
 			f["titular"] = String(ev["titulo"])
 			break
-	m.estado.redes = {"semana": m.eventos.semana_abs(), "usadas": 0, "hechas": [], "foto": f}
+	_m.estado.redes = {"semana": _m.eventos.semana_abs(), "usadas": 0, "hechas": [], "foto": f}
 
 
 func _foto() -> Dictionary:
-	return m.estado.redes.get("foto", {}) if int(m.estado.redes.get("semana", -1)) == m.eventos.semana_abs() else {}
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	return _m.estado.redes.get("foto", {}) if int(_m.estado.redes.get("semana", -1)) == _m.eventos.semana_abs() else {}
 
 
 func _cumple(cuando: Dictionary, f: Dictionary) -> bool:
@@ -93,7 +95,8 @@ func muro() -> Array[Dictionary]:
 
 func usadas_semana() -> int:
 	## Interacciones hechas en la semana en curso.
-	return int(m.estado.redes.get("usadas", 0)) if int(m.estado.redes.get("semana", -1)) == m.eventos.semana_abs() else 0
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	return int(_m.estado.redes.get("usadas", 0)) if int(_m.estado.redes.get("semana", -1)) == _m.eventos.semana_abs() else 0
 
 
 func restantes() -> int:
@@ -130,11 +133,12 @@ func verificar(idx: int, accion_id: String) -> Dictionary:
 func interactuar(idx: int, accion_id: String) -> Dictionary:
 	## Responde a una publicación (idx ≥ 0) o publica algo tuyo (idx = −1). Aplica el efecto de los datos; con la probabilidad de `riesgo` sale
 	## mal y aplica `mal` en su lugar. Se registra en el guardado. {ok, salio_mal, efectos} o {ok:false, razon} sin cambiar nada.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar(idx, accion_id)
 	if not bool(v["ok"]):
 		return v
-	var e := m.estado
-	var semana := m.eventos.semana_abs()
+	var e := _m.estado
+	var semana := _m.eventos.semana_abs()
 	var usadas := usadas_semana()
 	var hechas: Array = (e.redes.get("hechas", []) as Array).duplicate()
 	var a: Dictionary
@@ -154,9 +158,9 @@ func interactuar(idx: int, accion_id: String) -> Dictionary:
 	e.registrar_entrada("red", {"idx": idx, "accion": accion_id})
 	for ef in efectos:
 		if String(ef["ind"]) == "aprobacion":
-			m.fx.delta_aprobacion(float(ef["delta"]), "")
-			m.fx.anotar("aprobacion", String(_cfg()["texto_motivo"]), float(ef["delta"]))
+			_m.fx.delta_aprobacion(float(ef["delta"]), "")
+			_m.fx.anotar("aprobacion", String(_cfg()["texto_motivo"]), float(ef["delta"]))
 		else:
-			m.fx.sumar_ind(String(ef["ind"]), float(ef["delta"]), String(_cfg()["texto_motivo"]))
+			_m.fx.sumar_ind(String(ef["ind"]), float(ef["delta"]), String(_cfg()["texto_motivo"]))
 	e.registrar_accion("red_social", {"idx": idx, "accion": accion_id, "mal": mal})
 	return {"ok": true, "salio_mal": mal, "efectos": efectos}

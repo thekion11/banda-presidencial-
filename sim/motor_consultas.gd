@@ -44,25 +44,27 @@ func _inicio(sem: int) -> int:
 
 func ministro_de(inicio: int) -> String:
 	## Id del ministro que consulta en el periodo que empieza en la semana `inicio` ("" sin gabinete).
-	var g: Array[String] = m.estado.gabinete.duplicate()
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var g: Array[String] = _m.estado.gabinete.duplicate()
 	if g.is_empty():
 		return ""
 	g.sort()
-	return g[Huella.fnv32("%d:%d:consulta" % [m.estado.semilla, inicio]) % g.size()]
+	return g[Huella.fnv32("%d:%d:consulta" % [_m.estado.semilla, inicio]) % g.size()]
 
 
 func pendiente() -> Dictionary:
 	## Consulta abierta ahora: {inicio, ministro, cartera, vence} o {} si no hay ninguna.
-	if _cfg().is_empty() or m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno":
 		return {}
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	var ini := _inicio(sem)
 	if sem - ini >= int(_cfg()["plazo_semanas"]) or _st()["resp"].has(str(ini)):
 		return {}
 	var id := ministro_de(ini)
 	if id == "":
 		return {}
-	return {"inicio": ini, "ministro": id, "cartera": m.gabinete.slot_de(id), "vence": ini + int(_cfg()["plazo_semanas"])}
+	return {"inicio": ini, "ministro": id, "cartera": _m.gabinete.slot_de(id), "vence": ini + int(_cfg()["plazo_semanas"])}
 
 
 func lealtad(cartera: String) -> float:
@@ -84,10 +86,11 @@ func responder(id: String) -> Dictionary:
 
 
 func _aplicar(p: Dictionary, id: String) -> Dictionary:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var o := opcion(id)
-	if not m.estado.extra.has("consultas"):
-		m.estado.extra["consultas"] = {"resp": {}, "leal": {}}
-	var st: Dictionary = m.estado.extra["consultas"]
+	if not _m.estado.extra.has("consultas"):
+		_m.estado.extra["consultas"] = {"resp": {}, "leal": {}}
+	var st: Dictionary = _m.estado.extra["consultas"]
 	var cartera := String(p["cartera"])
 	var tope := float(_cfg()["lealtad_tope"])
 	st["resp"][str(int(p["inicio"]))] = id
@@ -96,25 +99,26 @@ func _aplicar(p: Dictionary, id: String) -> Dictionary:
 	var ef: Dictionary = o.get("efectos", {})
 	for ind in ef:
 		if String(ind) == "aprobacion":
-			m.fx.delta_aprobacion(float(ef[ind]), "")
-			m.fx.anotar("aprobacion", motivo, float(ef[ind]))
+			_m.fx.delta_aprobacion(float(ef[ind]), "")
+			_m.fx.anotar("aprobacion", motivo, float(ef[ind]))
 		else:
-			m.fx.sumar_ind(String(ind), float(ef[ind]), motivo)
-	m.estado.registrar_accion("consulta", {"ministro": p["ministro"], "opcion": id})
+			_m.fx.sumar_ind(String(ind), float(ef[ind]), motivo)
+	_m.estado.registrar_accion("consulta", {"ministro": p["ministro"], "opcion": id})
 	return {"ok": true, "cartera": cartera, "lealtad": st["leal"][cartera]}
 
 
 func amanecer() -> void:
 	## Si la consulta del periodo venció sin respuesta, cuenta como posponer.
-	if _cfg().is_empty() or m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno":
 		return
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	var ini := _inicio(sem)
 	if sem - ini != int(_cfg()["plazo_semanas"]) or _st()["resp"].has(str(ini)):
 		return
 	var id := ministro_de(ini)
 	if id != "":
-		_aplicar({"inicio": ini, "ministro": id, "cartera": m.gabinete.slot_de(id)}, "posponer")
+		_aplicar({"inicio": ini, "ministro": id, "cartera": _m.gabinete.slot_de(id)}, "posponer")
 
 
 func reproducir(ent: Dictionary) -> void:

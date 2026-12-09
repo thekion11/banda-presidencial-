@@ -103,15 +103,28 @@ func recalcular(estado: EstadoSimulacion) -> void:
 func aplicar_delta(estado: EstadoSimulacion, delta: float, region: String, derrame: float) -> void:
 	## Si hay región objetivo, recibe el delta completo y el resto un derrame; si no, todas por igual. Actualiza y promedia en una sola pasada.
 	## Es lo más llamado de la simulación (cada cambio de aprobación): la región objetivo se busca una vez y el recorrido usa arrays paralelos.
-	refrescar_pisos()
+	if not proveedor_pisos.is_valid() or not is_same(proveedor_pisos.call(), _ult_pisos):
+		refrescar_pisos()  # solo si los pisos cambiaron (el proveedor guarda su resultado: la segunda consulta no recalcula, §EX)
 	var reg: Dictionary = estado.aprobacion_regional
 	var n := _ids.size()
 	if n == 0:
 		return
 	var s := 0.0
-	var ir := _ids.find(region) if region != "" else -1
-	var d_otras := delta * derrame if region != "" else delta * 1.0
 	var baja := delta < 0.0
+	if region == "":  # sin región objetivo (lo más común): el mismo delta para todas, sin comparar el índice en cada vuelta (§EX)
+		for i in n:
+			var id := _ids[i]
+			var v := clampf(reg[id] + delta, 0.0, 100.0)  # clampf ya convierte a float (mismo valor que con float())
+			if v < _p[i]:
+				var p := _p[i]
+				piso_frenado += (p - v) * _w[i] if baja else 0.0
+				v = p
+			reg[id] = v
+			s += v * _w[i]
+		estado.indicadores["aprobacion"] = clampf(s, 0.0, 100.0)
+		return
+	var ir := _ids.find(region)
+	var d_otras := delta * derrame
 	for i in n:
 		var id := _ids[i]
 		var v := clampf(float(reg[id]) + (delta if i == ir else d_otras), 0.0, 100.0)
@@ -132,6 +145,7 @@ func revertir(estado: EstadoSimulacion, ancla: float, tasa: float, persistencia:
 	var media_base := 0.0
 	for i in range(_ids.size()):
 		media_base += float(base.get(_ids[i], 0.0)) * _w[i]
+	var s := 0.0  # = promedio(estado) tras el recorrido, sumado en el mismo orden (§EX)
 	for i in range(_ids.size()):
 		var id: String = _ids[i]
 		var a := float(reg[id])
@@ -141,7 +155,9 @@ func revertir(estado: EstadoSimulacion, ancla: float, tasa: float, persistencia:
 			piso_frenado += (_p[i] - nuevo) * _w[i] if nuevo < a else 0.0
 			nuevo = _p[i]
 		reg[id] = nuevo
-	recalcular(estado)
+		s += nuevo * _w[i]
+	if not pesos.is_empty():
+		estado.indicadores["aprobacion"] = clampf(s, 0.0, 100.0)
 
 
 func revertir_a_base(estado: EstadoSimulacion, tasa: float) -> void:

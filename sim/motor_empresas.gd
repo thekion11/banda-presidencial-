@@ -43,14 +43,15 @@ func empresas() -> Array:
 
 func factor(e: Dictionary) -> float:
 	## Multiplicador del resultado por el precio ligado: 1 + elasticidad × (precio / media − 1); 1 si no está ligada a un precio del juego.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var liga: Variant = e.get("ligada_a", null)
 	var el: Dictionary = _cfg().get("elasticidad", {})
 	if liga == null or not el.has(String(liga)):
 		return 1.0
-	var media := m.economia.media(String(liga))
+	var media := _m.economia.media(String(liga))
 	if media <= 0.0:
 		return 1.0
-	return 1.0 + float(el[String(liga)]) * (m.economia.valor(String(liga)) / media - 1.0)
+	return 1.0 + float(el[String(liga)]) * (_m.economia.valor(String(liga)) / media - 1.0)
 
 
 func resultado_anual(e: Dictionary) -> float:
@@ -96,8 +97,9 @@ func _partes() -> Dictionary:
 
 func rendimiento() -> float:
 	## Bono sobre la parte positiva del aporte de gestión: tecnologías (bono.recurrente.rendimiento_empresas) más habilidades, con tope_rendimiento.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg().get("curva", {})
-	var r := m.mod.tecnologias.recurrente("rendimiento_empresas") + m.mod.habilidad.mod("rendimiento_empresas")
+	var r := _m.mod.tecnologias.recurrente("rendimiento_empresas") + _m.mod.habilidad.mod("rendimiento_empresas")
 	return clampf(r, 0.0, float(c.get("tope_rendimiento", 0.0)))
 
 
@@ -144,17 +146,18 @@ func resumen() -> Dictionary:
 
 func amanecer() -> void:
 	## En gobierno, cada `cada_semanas` semanas suma a la caja el aporte de esas semanas (precio acotado, gestión con la curva).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	if c.is_empty() or empresas().is_empty() or m.estado.etapa != "gobierno":
+	if c.is_empty() or empresas().is_empty() or _m.estado.etapa != "gobierno":
 		return
 	prop.retiro_anual()
-	if m.estado.turno_actual % int(c["cada_semanas"]) != 0:
+	if _m.estado.turno_actual % int(c["cada_semanas"]) != 0:
 		return
 	prop.periodo()
 	var d := float(aporte_anual()["total"]) * float(c["cada_semanas"]) / float(c["semanas_por_anio"])
 	d += _periodo_acciones()
 	if not is_zero_approx(d):
-		m.fx.sumar_ind("fiscal", d, String(c["texto_motivo"]))
+		_m.fx.sumar_ind("fiscal", d, String(c["texto_motivo"]))
 
 
 # --- Acciones por empresa (V3-06..V3-08) ---
@@ -195,21 +198,22 @@ func buscar(id: String) -> Dictionary:
 
 func verificar(accion: String, id: String, b: String) -> Dictionary:
 	## ¿Se puede hacer `accion` sobre la empresa `id` con parámetro `b`? {ok} o {ok:false, razon} (texto en razones.gd).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if accion in EmpresasPropiedad.ACCIONES:
 		return prop.verificar(accion, id, b)
 	var a := _acc()
 	var e := buscar(id)
 	if a.is_empty() or e.is_empty() or not (accion in ["retiro", "potenciar", "modernizar", "expandir", "tarifa", "dotacion", "nombrar"]):
 		return {"ok": false, "razon": "empresa_invalida"}
-	if m.estado.etapa != "gobierno":
+	if _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "empresa_sin_gobierno"}
 	if String(e["control"]) != "total":
 		return {"ok": false, "razon": "empresa_parcial"}
 	var s := estado_de(id)
-	if int(s["ult"]) == m.estado.turno_actual:
+	if int(s["ult"]) == _m.estado.turno_actual:
 		return {"ok": false, "razon": "empresa_ya_semana"}
 	var cf := costo(accion, id)
-	if cf > 0.0 and m.estado.ind("fiscal") < cf:
+	if cf > 0.0 and _m.estado.ind("fiscal") < cf:
 		return {"ok": false, "razon": "empresa_sin_caja"}
 	match accion:
 		"retiro":
@@ -275,6 +279,7 @@ func fijar_retiros_ley(anio: int, retiros: Variant) -> Dictionary:
 
 
 func _aplicar(accion: String, id: String, b: String) -> String:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var a := _acc()
 	var cfg: Dictionary = a[accion]
 	var motivo := String(a["texto_motivo"])
@@ -282,7 +287,7 @@ func _aplicar(accion: String, id: String, b: String) -> String:
 	var texto := ""
 	var cf := costo(accion, id)
 	if cf > 0.0:
-		m.fx.sumar_ind("fiscal", -cf, motivo)
+		_m.fx.sumar_ind("fiscal", -cf, motivo)
 	match accion:
 		"retiro":
 			s["retiro"] = float(int(b)) / 100.0
@@ -291,38 +296,38 @@ func _aplicar(accion: String, id: String, b: String) -> String:
 			s["cap"] = _crecer(float(s["cap"]), float(cfg["capacidad"]))
 			texto = "Aporte de capital hecho: la empresa rinde más."
 		"modernizar":
-			s["mod_lista"] = m.estado.turno_actual + int(cfg["semanas"])
+			s["mod_lista"] = _m.estado.turno_actual + int(cfg["semanas"])
 			s["mod_cap"] = float(cfg["capacidad"])
 			texto = "Modernización en marcha: lista en %d semanas." % int(cfg["semanas"])
 		"expandir":
 			s["cap"] = _crecer(float(s["cap"]), float(cfg["capacidad"]))
 			s["exp"] = int(s["exp"]) + 1
-			m.fx.delta_aprobacion(float(cfg["aprobacion"]), "")
+			_m.fx.delta_aprobacion(float(cfg["aprobacion"]), "")
 			texto = "Expansión inaugurada: más cobertura y algo de aprobación."
 		"tarifa":
 			var paso := 1 if b == "subir" else -1
 			s["tarifa"] = int(s["tarifa"]) + paso
-			m.fx.delta_aprobacion(-float(paso) * float(cfg["aprobacion"]), "")
+			_m.fx.delta_aprobacion(-float(paso) * float(cfg["aprobacion"]), "")
 			texto = "Tarifa %s." % ("al alza: mejor resultado, menos aprobación" if paso > 0 else "a la baja: más aprobación, menos resultado")
 		"dotacion":
 			var paso2 := 1.0 if b == "mas" else -1.0
 			s["dot"] = float(s["dot"]) + paso2 * float(cfg["paso"])
 			texto = "Dotación %s." % ("aumentada" if paso2 > 0.0 else "recortada")
 			if paso2 > 0.0:
-				m.fx.delta_aprobacion(float(cfg["aprobacion_mas"]), "")
+				_m.fx.delta_aprobacion(float(cfg["aprobacion_mas"]), "")
 			else:
-				_azar.seed = Huella.fnv32("%d:%d:%d:%s:huelga" % [m.estado.semilla, m.estado.ciclo, m.estado.turno_actual, id])
+				_azar.seed = Huella.fnv32("%d:%d:%d:%s:huelga" % [_m.estado.semilla, _m.estado.ciclo, _m.estado.turno_actual, id])
 				if _azar.randf() < float(cfg["prob_huelga"]):
-					m.fx.delta_aprobacion(float(cfg["huelga_aprobacion"]), "")
-					m.fx.sumar_ind("capital", float(cfg["huelga_capital"]), motivo)
+					_m.fx.delta_aprobacion(float(cfg["huelga_aprobacion"]), "")
+					_m.fx.sumar_ind("capital", float(cfg["huelga_capital"]), motivo)
 					texto += " Los sindicatos van a huelga."
 		"nombrar":
 			s["gerente"] = b
-			m.fx.sumar_ind("capital", float(cfg[b]["capital"]), motivo)
+			_m.fx.sumar_ind("capital", float(cfg[b]["capital"]), motivo)
 			texto = "Nuevo gerente general: %s." % String(cfg[b]["texto"])
-	s["ult"] = m.estado.turno_actual
+	s["ult"] = _m.estado.turno_actual
 	_guardar(id, s)
-	m.estado.registrar_accion("empresa", {"accion": accion, "id": id, "b": b})
+	_m.estado.registrar_accion("empresa", {"accion": accion, "id": id, "b": b})
 	return texto
 
 
@@ -345,15 +350,17 @@ func costo(accion: String, id: String) -> float:
 
 
 func _guardar(id: String, s: Dictionary) -> void:
-	if not m.estado.extra.has("empresas"):
-		m.estado.extra["empresas"] = {}
-	m.estado.extra["empresas"][id] = s
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("empresas"):
+		_m.estado.extra["empresas"] = {}
+	_m.estado.extra["empresas"][id] = s
 
 
 func _periodo_acciones() -> float:
 	## Cada periodo: retiro distinto del de partida mueve caja y capacidad, obras listas suman capacidad y el operador puede dar escándalo.
 	## Devuelve lo que el retiro agrega a la caja en el periodo.
-	var todos: Dictionary = m.estado.extra.get("empresas", {})
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var todos: Dictionary = _m.estado.extra.get("empresas", {})
 	if todos.is_empty():
 		return 0.0
 	var a := _acc()
@@ -367,15 +374,15 @@ func _periodo_acciones() -> float:
 		var dif := float(s["retiro"]) - float(a["retiro_defecto"])
 		extra += dif * maxf(resultado_anual(e), 0.0) * float(c["cada_semanas"]) / float(c["semanas_por_anio"])
 		s["cap"] = _cap(float(s["cap"]) - dif * float(a["efecto_retiro_capacidad"]))
-		if int(s["mod_lista"]) >= 0 and m.estado.turno_actual >= int(s["mod_lista"]):
+		if int(s["mod_lista"]) >= 0 and _m.estado.turno_actual >= int(s["mod_lista"]):
 			s["cap"] = _crecer(float(s["cap"]), float(s["mod_cap"]))
 			s["mod_lista"] = -1
 			s["mod_cap"] = 0.0
 		if String(s["gerente"]) != "":
 			var g: Dictionary = a["nombrar"][String(s["gerente"])]
-			_azar.seed = Huella.fnv32("%d:%d:%d:%s:escandalo" % [m.estado.semilla, m.estado.ciclo, m.estado.turno_actual, String(id)])
+			_azar.seed = Huella.fnv32("%d:%d:%d:%s:escandalo" % [_m.estado.semilla, _m.estado.ciclo, _m.estado.turno_actual, String(id)])
 			if _azar.randf() < float(g.get("escandalo_prob", 0.0)):
-				m.fx.delta_aprobacion(float(g["escandalo_aprobacion"]), "")
-				m.estado.registrar_accion("empresa", {"accion": "escandalo", "id": String(id), "b": ""})
+				_m.fx.delta_aprobacion(float(g["escandalo_aprobacion"]), "")
+				_m.estado.registrar_accion("empresa", {"accion": "escandalo", "id": String(id), "b": ""})
 		_guardar(String(id), s)
 	return extra

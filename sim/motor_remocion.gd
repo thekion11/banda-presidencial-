@@ -33,8 +33,9 @@ func _st() -> Dictionary:
 
 
 func _cobrar(ef: Dictionary, motivo: String) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	for k in ef:
-		m.fx.sumar_ind(String(k), float(ef[k]), motivo)
+		_m.fx.sumar_ind(String(k), float(ef[k]), motivo)
 
 
 func cargo(cid: String) -> Dictionary:
@@ -47,18 +48,19 @@ func cargo(cid: String) -> Dictionary:
 
 func verificar(accion: String, a: String, b: String) -> Dictionary:
 	## accion «ministro» (a = saliente, b = entrante), «adp» (a = servicio) o «legal» (a = cargo autónomo). {ok} o {ok:false, razon}.
-	if _cfg().is_empty() or m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _cfg().is_empty() or _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "remocion_fuera_de_etapa"}
 	if accion == "ministro":
-		var g := m.gabinete
-		if not m.estado.gabinete.has(a) or m.estado.gabinete.has(b) or not m.catalogo_ministros.has(b) or g.slot_de(a) != g.slot_de(b):
+		var g := _m.gabinete
+		if not _m.estado.gabinete.has(a) or _m.estado.gabinete.has(b) or not _m.catalogo_ministros.has(b) or g.slot_de(a) != g.slot_de(b):
 			return {"ok": false, "razon": "remocion_ministro_invalido"}
 		return {"ok": true}
 	if accion == "adp":
-		var st: Dictionary = m.estado.extra.get("adp", {})
+		var st: Dictionary = _m.estado.extra.get("adp", {})
 		if not (st.get("jefes", {}) as Dictionary).has(a):
 			return {"ok": false, "razon": "remocion_sin_jefe"}
-		if m.estado.ind("capital") < float(_cfg()["adp"]["capital_minimo"]):
+		if _m.estado.ind("capital") < float(_cfg()["adp"]["capital_minimo"]):
 			return {"ok": false, "razon": "adp_sin_capital"}
 		return {"ok": true}
 	if accion == "legal":
@@ -67,7 +69,7 @@ func verificar(accion: String, a: String, b: String) -> Dictionary:
 			return {"ok": false, "razon": "remocion_cargo_invalido"}
 		if (_st()["proc"] as Dictionary).has(a) or (_st()["vacantes"] as Array).has(a):
 			return {"ok": false, "razon": "remocion_en_curso"}
-		if m.estado.ind("capital") < float(c["capital_minimo"]):
+		if _m.estado.ind("capital") < float(c["capital_minimo"]):
 			return {"ok": false, "razon": "adp_sin_capital"}
 		return {"ok": true, "semanas": int(c["semanas"]), "prob": float(c["prob_exito"])}
 	return {"ok": false, "razon": "adp_accion_invalida"}
@@ -97,41 +99,43 @@ func _actuar(accion: String, a: String, b: String) -> Dictionary:
 
 
 func _ejecutar(accion: String, a: String, b: String) -> Dictionary:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var cfg := _cfg()
 	if accion == "ministro":
-		m.estado.gabinete[m.estado.gabinete.find(a)] = b
+		_m.estado.gabinete[_m.estado.gabinete.find(a)] = b
 		_cobrar(cfg["ministro"]["efectos"], String(cfg["ministro"]["texto_motivo"]))
-		m.estado.registrar_accion("remocion_ministro", {"sale": a, "entra": b})
-		m.mazo.refiltrar_mano()
+		_m.estado.registrar_accion("remocion_ministro", {"sale": a, "entra": b})
+		_m.mazo.refiltrar_mano()
 		return {"ok": true}
 	if accion == "adp":
-		var st: Dictionary = m.estado.extra["adp"]
+		var st: Dictionary = _m.estado.extra["adp"]
 		(st["jefes"] as Dictionary).erase(a)
 		_cobrar(cfg["adp"]["efectos"], String(cfg["adp"]["texto_motivo"]))
-		m.estado.registrar_accion("remocion_adp", {"servicio": a})
+		_m.estado.registrar_accion("remocion_adp", {"servicio": a})
 		return {"ok": true}
 	var c := cargo(a)
 	var st2 := _st()
-	(st2["proc"] as Dictionary)[a] = m.eventos.semana_abs() + int(c["semanas"])
-	m.estado.extra["remocion"] = st2
+	(st2["proc"] as Dictionary)[a] = _m.eventos.semana_abs() + int(c["semanas"])
+	_m.estado.extra["remocion"] = st2
 	_cobrar(c["efectos_inicio"], String(cfg["texto_motivo"]))
-	m.estado.registrar_accion("remocion_legal", {"cargo": a})
+	_m.estado.registrar_accion("remocion_legal", {"cargo": a})
 	return {"ok": true, "semanas": int(c["semanas"])}
 
 
 func amanecer() -> void:
 	## Cierra los procesos legales vencidos: prosperan (vacante y gancho) o fracasan (costo extra). Azar propio sembrado.
-	if not m.estado.extra.has("remocion"):
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("remocion"):
 		return
 	var st := _st()
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	var proc: Dictionary = st["proc"]
 	for cid in proc.keys():
 		if int(proc[cid]) > sem:
 			continue
 		proc.erase(cid)
 		var c := cargo(String(cid))
-		_azar.seed = Huella.fnv32("%d:%d:remocion:%s" % [m.estado.semilla, sem, String(cid)])
+		_azar.seed = Huella.fnv32("%d:%d:remocion:%s" % [_m.estado.semilla, sem, String(cid)])
 		var ok := _azar.randf() < float(c["prob_exito"])
 		if ok:
 			(st["vacantes"] as Array).append(cid)
@@ -139,21 +143,22 @@ func amanecer() -> void:
 				al_remover.call(String(cid))
 		else:
 			_cobrar(c["efectos_fracaso"], String(_cfg()["texto_motivo"]))
-		m.estado.registrar_accion("remocion_resultado", {"cargo": cid, "ok": ok})
-	m.estado.extra["remocion"] = st
+		_m.estado.registrar_accion("remocion_resultado", {"cargo": cid, "ok": ok})
+	_m.estado.extra["remocion"] = st
 
 
 func panel() -> Dictionary:
 	## Solo lectura para la interfaz: {autonomos: [{id, nombre, via, semanas_restantes, vacante, puede}], adp_jefes: [sid]}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	var filas: Array = []
 	for c in _cfg().get("autonomos", []):
 		var cid := String(c["id"])
 		var fin := int((st["proc"] as Dictionary).get(cid, -1))
 		filas.append({"id": cid, "nombre": c["nombre"], "via": c["via"], "semanas_restantes": fin - sem if fin >= 0 else -1,
 				"vacante": (st["vacantes"] as Array).has(cid), "puede": bool(verificar("legal", cid, "")["ok"])})
-	var jefes: Dictionary = m.estado.extra.get("adp", {}).get("jefes", {})
+	var jefes: Dictionary = _m.estado.extra.get("adp", {}).get("jefes", {})
 	return {"autonomos": filas, "adp_jefes": jefes.keys()}
 
 

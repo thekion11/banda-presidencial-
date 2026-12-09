@@ -49,9 +49,11 @@ func _asegurar_disenadas() -> void:
 	var n_dis := 0
 	var esr: Dictionary = _m.indices.es_real
 	for c in e.mano:
-		var id: String = c["id"]
-		if not (esr[id] if esr.has(id) else _m.cartas.es_real(c)):
+		var r: Variant = esr.get(c["id"])  # una consulta al índice; null = carta suelta fuera del catálogo
+		if not (r if r != null else _m.cartas.es_real(c)):
 			n_dis += 1
+			if n_dis >= minimo:
+				return  # ya alcanza el mínimo: no hace falta contar el resto (§EX)
 	if n_dis >= minimo:
 		return
 	_m.gabinete.abrir_contexto()  # puede revisar muchas cartas del mazo: el contexto de disponibilidad se calcula una vez
@@ -62,24 +64,35 @@ func _asegurar_disenadas() -> void:
 func _completar_disenadas(n_dis: int, minimo: int) -> void:
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	var e := _m.estado
+	var esr: Dictionary = _m.indices.es_real  # el mazo es casi todo de cartas reales: se descartan con una consulta al índice (§EX)
+	var por_id: Dictionary = _m._cartas_por_id
+	var ej: Dictionary = e.cartas_ejecutadas
 	while n_dis < minimo:
-		var ia := -1
-		for i in range(e.mazo.size() - 1, -1, -1):
-			var c: Dictionary = _m._cartas_por_id[e.mazo[i]]
-			if not _m.cartas.es_real(c) and not e.cartas_ejecutadas.has(String(c["id"])) and _m.gabinete.disponible(c):
-				ia = i
-				break
-		var ir := -1
+		var ir := -1  # primero la carta real de la mano (barato): sin ella no hay cambio y el mazo no se recorre
 		for j in range(e.mano.size() - 1, -1, -1):
 			if _m.cartas.es_real(e.mano[j]):
 				ir = j
 				break
-		if ia < 0 or ir < 0:
+		if ir < 0:
+			return
+		var ia := -1
+		var mazo: Array[String] = e.mazo
+		for i in range(mazo.size() - 1, -1, -1):
+			var id := mazo[i]
+			var r: Variant = esr.get(id)
+			if (r != null and r) or ej.has(id):
+				continue
+			var c: Dictionary = por_id[id]
+			if (r == null and _m.cartas.es_real(c)) or not _m.gabinete.disponible(c):
+				continue
+			ia = i
+			break
+		if ia < 0:
 			return
 		var real: Dictionary = e.mano[ir]
-		e.mano[ir] = _m._cartas_por_id[e.mazo[ia]]
-		e.mazo.remove_at(ia)
-		e.mazo.insert(0, String(real["id"]))
+		e.mano[ir] = por_id[mazo[ia]]
+		mazo.remove_at(ia)
+		mazo.insert(0, String(real["id"]))
 		n_dis += 1
 
 
@@ -95,8 +108,14 @@ func reponer() -> bool:
 	var por_id: Dictionary = _m._cartas_por_id
 	var mazo := e.mazo
 	gab.abrir_contexto()
+	var ix := _m.indices
+	var cat_ok := PackedByteArray()  # una carta sin condiciones propias está disponible si circula su categoría: se calcula una vez por categoría (§EX)
+	for cat in ix.cats:
+		cat_ok.append(1 if gab.categoria_circula(cat) else 0)
+	var info: Dictionary = ix.info
 	for id in e.descarte:
-		if gab.disponible(por_id[id]):
+		var inf: Variant = info.get(id)
+		if (gab.disponible(por_id[id]) if inf == null or int(inf) & 1 else cat_ok[int(inf) >> 1] == 1):
 			mazo.append(id)
 		else:
 			restos.append(id)
@@ -106,9 +125,10 @@ func reponer() -> bool:
 	for id in e.descarte:
 		presentes[id] = true
 	var ejec: Dictionary = e.cartas_ejecutadas
-	for c in _m.cartas.no_reales():  # cartas nuevas que nunca entraron al mazo (filtradas antes, p. ej. por gabinete)
-		var id := String(c["id"])
-		if not presentes.has(id) and not ejec.has(id) and gab.disponible(c):
+	var nr := ix.no_reales  # = cartas.no_reales(): cartas nuevas que nunca entraron al mazo (filtradas antes, p. ej. por gabinete)
+	for i in range(nr.size()):
+		var id := ix.nr_ids[i]
+		if not presentes.has(id) and not ejec.has(id) and (gab.disponible(nr[i]) if ix.nr_info[i] & 1 else cat_ok[ix.nr_info[i] >> 1] == 1):
 			mazo.append(id)
 	gab.cerrar_contexto()
 	e.mazo.append_array(_m.cartas.reales_para_mazo())
@@ -142,6 +162,9 @@ func incorporar(ids: Array) -> Array[String]:
 	## Desbloqueo (meta, evento o ventana): las cartas disponibles pasan al tope del mazo para robarse pronto.
 	var e := _m.estado
 	var nuevas: Array[String] = []
+	if ids.is_empty():
+		return nuevas
+	_m.gabinete.abrir_contexto()  # incorporar no cambia la disponibilidad: categorías, año y fiscal se calculan una vez (§EX)
 	for id in ids:
 		var sid := String(id)
 		if not _m._cartas_por_id.has(sid) or e.cartas_ejecutadas.has(sid) or not _m.gabinete.disponible(_m._cartas_por_id[sid]):
@@ -152,14 +175,16 @@ func incorporar(ids: Array) -> Array[String]:
 		e.descarte.erase(sid)
 		e.mazo.append(sid)
 		nuevas.append(sid)
+	_m.gabinete.cerrar_contexto()
 	return nuevas
 
 
 func ids_con_disponibilidad(clave: String, valor: Variant, solo_no_reales: bool = false) -> Array[String]:
 	## Cartas ligadas a una condición (evento, año...): índice precalculado con los datos (antes recorría las ~2.000 cartas por cada evento).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var res: Array[String] = []
-	for c in m.indices.disp.get(clave, {}).get(IndicesCartas.clave(valor), []):
-		if not (solo_no_reales and m.cartas.es_real(c)):
+	for c in _m.indices.disp.get(clave, {}).get(IndicesCartas.clave(valor), []):
+		if not (solo_no_reales and _m.cartas.es_real(c)):
 			res.append(String(c["id"]))
 	return res
 

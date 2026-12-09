@@ -55,20 +55,32 @@ static func partido_valido(p: Variant) -> bool:
 
 static func entrada_valida(e: Variant) -> bool:
 	## true si la entrada tiene un tipo conocido y las claves obligatorias de ese tipo con su tipo.
-	if not (e is Dictionary) or not (e.get("tipo") is String) or not ENTRADAS.has(e["tipo"]):
+	## Mismas reglas que con `_es`, en línea: se revisa cada entrada de cada guardado que se reproduce (§EX).
+	if not (e is Dictionary):
 		return false
-	var req: Dictionary = ENTRADAS[e["tipo"]]
+	var tipo: Variant = e.get("tipo")
+	if not (tipo is String):
+		return false
+	var req: Variant = ENTRADAS.get(tipo)
+	if req == null:
+		return false
 	for k in req:
-		if not e.has(k) or not _es(e[k], req[k]):
+		var v: Variant = e.get(k)  # clave ausente = null, que no es de ningún tipo pedido (igual que exigir e.has(k))
+		var t: int = req[k]
+		if t == I:
+			if not ((v is int) or ((v is float) and v == floorf(v))):
+				return false
+		elif typeof(v) != t:
 			return false
-	if e["tipo"] == "gabinete":
-		return (e["ids"] as Array).all(func(x: Variant) -> bool: return x is String)
-	if e["tipo"] == "aprobar_propuesta" and ((e.has("custom") and not (e["custom"] is Dictionary)) or (e.has("nombres") and not (e["nombres"] is Dictionary))):
-		return false
-	if e["tipo"] == "presupuesto" and not (e["prio"] as Array).all(func(x: Variant) -> bool: return x is String):
-		return false
-	if e["tipo"] == "jugar" and e.has("delegada") and not (e["delegada"] is bool):
-		return false
+	match String(tipo):
+		"jugar":
+			return not (e.has("delegada") and not (e["delegada"] is bool))
+		"gabinete":
+			return (e["ids"] as Array).all(func(x: Variant) -> bool: return x is String)
+		"aprobar_propuesta":
+			return not ((e.has("custom") and not (e["custom"] is Dictionary)) or (e.has("nombres") and not (e["nombres"] is Dictionary)))
+		"presupuesto":
+			return (e["prio"] as Array).all(func(x: Variant) -> bool: return x is String)
 	return true
 
 

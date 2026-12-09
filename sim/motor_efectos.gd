@@ -13,6 +13,7 @@ var _rend: float = 1.0
 var _derrame: float = 0.0
 var _motivos: Dictionary = {}  # «indicador|causa» -> cambio acumulado en la semana; solo salida para la UI (fuera del guardado y de la huella)
 var causa_en_curso: String = ""  # quien aplica efectos de una carta o de una decisión la fija para anotarlos en los motivos (solo salida)
+var motivos_activos := true  # Partida.reproducir lo apaga hasta el último cierre: los motivos se vacían en cada cierre y solo se ven los de la semana en curso (§EX)
 var _inicio: Dictionary = {}  # indicadores al empezar la semana (al reiniciar los motivos): «otras causas» = cambio total − lo explicado
 
 
@@ -44,10 +45,15 @@ func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 			"regional":
 				if region == "":
 					region = regiones.mayor_potencial(estado, _max)  # sin región elegida cae en la región donde más rinde (mucha población y poca aprobación)
-		delta_aprobacion(delta, region, true)
-	else:
-		sumar_ind(nombre, delta)
-	if causa_en_curso != "":
+		if delta > 0.0:  # = delta_aprobacion(delta, region, true), en línea (§EX)
+			delta *= maxf(_piso, 1.0 - float(ind.get("aprobacion", 0.0)) / _rend)
+		if regiones.pesos.is_empty():
+			sumar_ind("aprobacion", delta)
+		else:
+			regiones.aplicar_delta(estado, delta, region, _derrame)
+	else:  # = sumar_ind(nombre, delta) para un indicador que no es la aprobación y sin causa, en línea (§EX)
+		ind[nombre] = clampf(antes + delta, _min, _max_viv if nombre == "viviendas_anio" else _max)
+	if causa_en_curso != "" and motivos_activos:
 		var k := nombre + "|" + causa_en_curso
 		_motivos[k] = float(_motivos.get(k, 0.0)) + float(ind.get(nombre, 0.0)) - antes
 
@@ -55,7 +61,7 @@ func aplicar_efecto(ef: Dictionary, escala: float, region: String) -> void:
 func delta_aprobacion(delta: float, region: String, decreciente: bool = false) -> void:
 	## Cambia la aprobación (nacional o de una región) con rendimientos decrecientes al subir cuando es alta.
 	if decreciente and delta > 0.0:
-		delta *= maxf(_piso, 1.0 - estado.ind("aprobacion") / _rend)
+		delta *= maxf(_piso, 1.0 - float(estado.indicadores.get("aprobacion", 0.0)) / _rend)
 	if regiones.pesos.is_empty():
 		sumar_ind("aprobacion", delta)
 	else:
@@ -77,7 +83,7 @@ func sumar_ind(nombre: String, delta: float, causa: String = "") -> void:
 		if float(ind[nombre]) < regiones.piso_nacional:
 			regiones.piso_frenado += regiones.piso_nacional - float(ind[nombre]) if delta < 0.0 else 0.0
 			ind[nombre] = regiones.piso_nacional
-	if causa != "":
+	if causa != "" and motivos_activos:
 		var k := nombre + "|" + causa
 		_motivos[k] = float(_motivos.get(k, 0.0)) + float(ind[nombre]) - antes
 
@@ -91,6 +97,8 @@ func reiniciar_motivos() -> void:
 
 func anotar(nombre: String, causa: String, delta: float) -> void:
 	## Anota en los motivos de la semana un cambio ya explicado (solo salida para la UI; no toca indicadores).
+	if not motivos_activos:
+		return
 	var k := nombre + "|" + causa
 	_motivos[k] = float(_motivos.get(k, 0.0)) + delta
 
@@ -112,10 +120,27 @@ func motivos_semana() -> Array[Dictionary]:
 
 func marcar_cumplida(carta_id: String) -> void:
 	## Marca como cumplida la primera promesa de campaña pendiente de esa carta.
-	for p in estado.promesas_campana:
-		if p["carta_id"] == carta_id and not bool(p["cumplida"]):
+	var pr := estado.promesas_campana
+	if not is_same(pr, _prom_de) or pr.size() != _prom_n or (_prom_n > 0 and not is_same(pr[_prom_n - 1], _prom_ult)):  # índice carta -> sus promesas, en orden: las promesas solo se agregan; la última distingue una lista vaciada y vuelta a llenar (§EX)
+		_prom_de = pr
+		_prom_n = pr.size()
+		_prom_ult = pr[_prom_n - 1] if _prom_n > 0 else {}
+		_prom_idx = {}
+		for p in pr:
+			var k := String(p["carta_id"])
+			if not _prom_idx.has(k):
+				_prom_idx[k] = []
+			_prom_idx[k].append(p)
+	for p in _prom_idx.get(carta_id, []):
+		if not bool(p["cumplida"]):
 			p["cumplida"] = true
 			return
+
+
+var _prom_de: Array[Dictionary] = []
+var _prom_n := -1
+var _prom_ult: Dictionary = {}
+var _prom_idx: Dictionary = {}
 
 
 func motivos_de(nombre: String) -> Dictionary:

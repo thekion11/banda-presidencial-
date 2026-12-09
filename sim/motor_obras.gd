@@ -38,7 +38,7 @@ func iniciar(estado: EstadoSimulacion, nombre: String, dias_totales: int, region
 	}
 	obra.merge(extra, true)
 	estado.obras_en_curso.append(obra)
-	estado.registrar_accion("obra_iniciada", {"obra": obra["id"], "nombre": nombre, "dias": obra["dias_totales"]})
+	estado.registrar_accion("obra_iniciada", {"obra": obra["id"], "nombre": nombre, "dias": obra["dias_totales"]}, true)
 	return obra
 
 
@@ -55,7 +55,7 @@ func ajuste_gobernador(estado: EstadoSimulacion, region: String) -> float:
 
 func prob_retraso(estado: EstadoSimulacion, region: String) -> float:
 	## Probabilidad de que una obra de esa región se retrase esta semana: riesgo nacional más el ajuste de su gobernador.
-	var riesgo := estado.ind("riesgo_ejecucion") + ajuste_gobernador(estado, region)
+	var riesgo := float(estado.indicadores.get("riesgo_ejecucion", 0.0)) + ajuste_gobernador(estado, region)
 	return clampf(riesgo * float(leyes["obras"]["prob_retraso_por_riesgo"]), 0.0, float(leyes["obras"]["tope_prob_retraso"]))
 
 
@@ -81,7 +81,7 @@ func avanzar(estado: EstadoSimulacion, dias: int, aplicar_efecto: Callable, marc
 				if String(obra.get("propuesta", "")) != "" and ln["prop"] == obra["propuesta"] and ln["estado"] == "en_construccion":
 					ln["estado"] = "operativa"
 					ln["dia_apertura"] = estado.dia_actual
-			estado.registrar_accion("obra_terminada", {"obra": obra["id"], "nombre": obra["nombre"], "retrasos": obra["retrasos"]})
+			estado.registrar_accion("obra_terminada", {"obra": obra["id"], "nombre": obra["nombre"], "retrasos": obra["retrasos"]}, true)
 		else:
 			restantes.append(obra)
 	estado.obras_en_curso = restantes

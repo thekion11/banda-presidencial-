@@ -1335,3 +1335,16 @@ El dueño autorizó el 9-dic-2026 los ítems de interfaz marcados «DECISIÓN DE
 - **Guardado:** `ValidarGuardado.VERSION` sube de 18 a 19 por la entrada nueva `reingresar`; se regeneró `tests/oro/formato_guardado.json`.
 - **Huella y oros:** cambian los datos y el ritmo de eventos, así que cambian la huella de datos (los guardados de los testers se descartan, D17) y las carreras: se regeneraron `tests/oro/huellas.json` (`test_determinismo -- --regenerar`) y las constantes `ORO` de `test_prueba_oro_30_dias`, `_4_semanas` y `_completa`.
 - **Rendimiento:** en esta máquina `test_rendimiento` falla igual en `main` (turno medio 1,35 ms) que en esta rama (1,38 ms): es la máquina, no el cambio; no se tocaron topes.
+
+## EX. Costo por turno de la simulación (9-dic-2026)
+
+Pedido del dueño: bajar el costo de cada turno (instrucciones de callgrind por turno: reproducir 3 partidas de 216 turnos con el bot «codicioso», diferencia entre REPS=1 y REPS=0, dividida por 648 turnos). Sin cambiar el comportamiento: las huellas de `tests/oro/*`, `huellas.json` y el determinismo quedan idénticos.
+
+- **Medición:** main antes, 6.622.531 Ir por turno; esta rama, 5.507.700 Ir por turno (−16,8 %). Meta inicial del 18 %; el dueño aceptó cerrar por sobre el 15 %.
+- **Referencia débil `m` resuelta una vez por función** (`var _m := m`), y `ind()` en línea en los recorridos frecuentes.
+- **Cachés con clave segura** (mismo objeto y mismo tamaño o mismos valores): pisos ideológicos (campos sueltos en vez de un arreglo), índice de tipos de ley, logros pendientes, bono semanal, promesas por carta.
+- **Contexto de disponibilidad** de cartas también al incorporar cartas, y la condición de cada carta en línea al robar.
+- **Informe económico diferido** al reproducir: solo se completa el de la última semana; la descripción sale del informe completo.
+- **Menos llamadas en lo más frecuente:** el titular del gabinete se resuelve una vez por carta, `aplicar_efecto` hace en línea lo de `delta_aprobacion` y `sumar_ind`, y `aplicar_delta` solo copia los pisos cuando cambiaron.
+- **Corrección al integrar §EW:** el índice de promesas de `marcar_cumplida` se rehacía solo si cambiaba el tamaño de la lista; al empezar otro gobierno la lista se vacía y se vuelve a llenar, y con el mismo tamaño quedaba vieja (lo destapó la semilla 14 de `test_determinismo` con los datos de §EW). Ahora también compara la última promesa.
+- **Probado y descartado:** cambiar `clampf` por comparaciones en el recorrido de regiones sube el costo (+10 mil Ir por turno): cada instrucción de GDScript cuesta más que la llamada a la función nativa.

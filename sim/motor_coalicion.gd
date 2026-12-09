@@ -32,21 +32,23 @@ func _cfg() -> Dictionary:
 
 func afinidad(id: String) -> float:
 	## 1 = misma ideología que el partido del jugador; 0 = distancia >= distancia_max (ejes eco/inst).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var ide: Dictionary = partidos[id]["ideologia"]
-	var dist := Vector2(float(ide["eco"]) - float(m.estado.partido.get("eje_eco", 0.0)), float(ide["inst"]) - float(m.estado.partido.get("eje_inst", 0.0))).length()
+	var dist := Vector2(float(ide["eco"]) - float(_m.estado.partido.get("eje_eco", 0.0)), float(ide["inst"]) - float(_m.estado.partido.get("eje_inst", 0.0))).length()
 	return clampf(1.0 - dist / float(_cfg()["distancia_max"]), 0.0, 1.0)
 
 
 func adoptar_partido_propio(id: String) -> void:
 	## PR-01: quien entra a un partido existente lo lleva como aliado permanente que pide poder (sus ministerios) y castiga si se le ignora.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not partidos.has(id):
 		return
 	var pet: Dictionary = partidos[id]["peticion"]
 	var mins: Array = []
 	for mid in partidos[id]["ministerios_pedidos"]:
-		if m.gabinete.tiene_ministerio(String(mid)) and mins.size() < int(pet["ministerios"]):
+		if _m.gabinete.tiene_ministerio(String(mid)) and mins.size() < int(pet["ministerios"]):
 			mins.append(mid)  # las cuotas se guardan por ministerio (cargo), no por persona
-	m.estado.coalicion[id] = {"satisfaccion": float(_cfg()["satisfaccion_inicial"]), "ministros": mins, "asesores": [], "propio": true}
+	_m.estado.coalicion[id] = {"satisfaccion": float(_cfg()["satisfaccion_inicial"]), "ministros": mins, "asesores": [], "propio": true}
 
 
 func _n_aliados() -> int:
@@ -137,20 +139,24 @@ func cumplimiento(id: String) -> float:
 
 func objetivo(id: String) -> float:
 	## Satisfacción hacia la que tiende un aliado según se cumplan sus peticiones y su afinidad ideológica.
-	var luna := LunaDeMiel.valor(m.catalogo_leyes, LunaDeMiel.intensidad(m.estado, m.catalogo_leyes), "bono_satisfaccion")  # luna de miel: los aliados parten más contentos
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var luna := LunaDeMiel.valor(_m.catalogo_leyes, LunaDeMiel.intensidad(_m.estado, _m.catalogo_leyes), "bono_satisfaccion")  # luna de miel: los aliados parten más contentos
 	return minf(100.0, 100.0 * cumplimiento(id) * (1.0 - float(_cfg()["peso_ideologia"]) * (1.0 - afinidad(id))) + luna)
 
 
 func carta_jugada(carta: Dictionary) -> void:
 	## Jugar cartas de las categorías que pide un aliado mejora su satisfacción.
 	## Y las de una categoría que rechaza la empeoran.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var cambio := false
-	for id in m.estado.coalicion.keys():
-		var c: Dictionary = m.estado.coalicion[id]
-		if partidos[id]["categorias_pedidas"].has(carta["categoria"]):
+	var coal: Dictionary = _m.estado.coalicion  # una sola resolución de la referencia débil; el recorrido solo cambia valores, no claves (§EX)
+	var cat: Variant = carta["categoria"]
+	for id in coal:
+		var c: Dictionary = coal[id]
+		if partidos[id]["categorias_pedidas"].has(cat):
 			c["satisfaccion"] = minf(100.0, float(c["satisfaccion"]) + float(_cfg()["bono_carta_afin"]))
 			cambio = true
-		elif partidos[id]["categorias_rechazadas"].has(carta["categoria"]):
+		elif partidos[id]["categorias_rechazadas"].has(cat):
 			c["satisfaccion"] = maxf(0.0, float(c["satisfaccion"]) - float(_cfg()["penal_carta_rechazada"]))
 			cambio = true
 	if cambio:  # el apoyo en el Congreso solo se recalcula si cambió alguna satisfacción
@@ -160,7 +166,8 @@ func carta_jugada(carta: Dictionary) -> void:
 func mult_carta(carta: Dictionary) -> float:
 	## Multiplicador del efecto de una carta de gobierno: un aliado satisfecho potencia las cartas de las categorías que pide;
 	## uno descontento (bajo el umbral de malestar) frena las que rechaza. Sin aliados vale 1.
-	var coal: Dictionary = m.estado.coalicion  # una sola resolución de la referencia débil (cada acceso a `m` cuesta ~0,5 us)
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var coal: Dictionary = _m.estado.coalicion  # una sola resolución de la referencia débil (cada acceso a `m` cuesta ~0,5 us)
 	if coal.is_empty():
 		return 1.0
 	var cfg := _cfg()
@@ -204,7 +211,8 @@ func amanecer() -> void:
 
 func dependencia() -> float:
 	## §ED («3 menos dependencia»): multiplicador de lo que te cuestan los aliados enojados (1 = normal; menor si tu afiliación lo fija).
-	var op: Dictionary = m.catalogo_leyes["afiliacion"]["opciones"].get(String(m.estado.partido.get("afiliacion", "")), {})
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var op: Dictionary = _m.catalogo_leyes["afiliacion"]["opciones"].get(String(_m.estado.partido.get("afiliacion", "")), {})
 	return float(op.get("factor_dependencia", 1.0))
 
 
@@ -222,6 +230,7 @@ func _cargos_faltan(id: String) -> bool:
 
 func _exigir_cargos(est: EstadoSimulacion, cfg: Dictionary) -> void:
 	## Cuenta las semanas sin los ministerios pedidos; pasada la gracia, castiga cada semana con capital y cohesión.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if est.etapa != "gobierno" or not cfg.has("exigencia"):
 		return
 	var ex: Dictionary = cfg["exigencia"]
@@ -232,8 +241,8 @@ func _exigir_cargos(est: EstadoSimulacion, cfg: Dictionary) -> void:
 		c["semanas_sin_cargos"] = int(c.get("semanas_sin_cargos", 0)) + 1 if _cargos_faltan(id) else 0
 		if int(c["semanas_sin_cargos"]) > int(ex["semanas_gracia"]):
 			var dep := dependencia()
-			m.fx.sumar_ind("capital", -float(ex["castigo_capital"]) * dep, "%s exige sus cargos" % String(partidos[id]["sigla"]))
-			m.fx.sumar_ind("cohesion", -float(ex["castigo_cohesion"]) * dep, "%s exige sus cargos" % String(partidos[id]["sigla"]))
+			_m.fx.sumar_ind("capital", -float(ex["castigo_capital"]) * dep, "%s exige sus cargos" % String(partidos[id]["sigla"]))
+			_m.fx.sumar_ind("cohesion", -float(ex["castigo_cohesion"]) * dep, "%s exige sus cargos" % String(partidos[id]["sigla"]))
 
 
 func _recalcular_apoyo() -> void:

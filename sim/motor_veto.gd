@@ -43,8 +43,9 @@ func _inicio(sem: int) -> int:
 
 func mocion_de(inicio: int) -> Dictionary:
 	## Moción que despacha el Congreso en el periodo que empieza en la semana de gobierno `inicio`.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var lista: Array = _cfg()["mociones"]
-	return lista[Huella.fnv32("%d:%d:%d:mocion" % [m.estado.semilla, m.estado.ciclo, inicio]) % lista.size()]
+	return lista[Huella.fnv32("%d:%d:%d:mocion" % [_m.estado.semilla, _m.estado.ciclo, inicio]) % lista.size()]
 
 
 func pendiente() -> Dictionary:
@@ -90,30 +91,32 @@ func decidir(accion: String) -> Dictionary:
 
 
 func _efectos(mo: Dictionary) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	for ef in mo["efectos"]:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
-		m.fx.aplicar_efecto(e2, 1.0, "")
+		_m.fx.aplicar_efecto(e2, 1.0, "")
 
 
 func _aplicar(p: Dictionary, accion: String) -> String:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var mo: Dictionary = p["mocion"]
 	var resultado := "promulgada" if accion == "promulgar" else ("tacita" if accion == "tacita" else "vetada")
 	if accion == "vetar":
-		m.fx.sumar_ind("capital", -float(c["costo_capital_veto"]), String(c["texto_motivo"]))
-		_azar.seed = Huella.fnv32("%d:%d:%d:insiste" % [m.estado.semilla, m.estado.ciclo, int(p["inicio"])])
+		_m.fx.sumar_ind("capital", -float(c["costo_capital_veto"]), String(c["texto_motivo"]))
+		_azar.seed = Huella.fnv32("%d:%d:%d:insiste" % [_m.estado.semilla, _m.estado.ciclo, int(p["inicio"])])
 		if _azar.randf() < float(p["prob_insistencia"]):
 			resultado = "insistida"
-			m.fx.sumar_ind("capital", float(c["capital_si_insisten"]), String(c["texto_motivo"]))
-			m.fx.delta_aprobacion(float(c["aprobacion_si_insisten"]), "")
+			_m.fx.sumar_ind("capital", float(c["capital_si_insisten"]), String(c["texto_motivo"]))
+			_m.fx.delta_aprobacion(float(c["aprobacion_si_insisten"]), "")
 	if resultado != "vetada":
 		_efectos(mo)
-	if not m.estado.extra.has("veto"):
-		m.estado.extra["veto"] = {"res": {}}
-	m.estado.extra["veto"]["res"][str(int(p["inicio"]))] = resultado
-	m.estado.registrar_accion("veto", {"mocion": mo["id"], "resultado": resultado})
+	if not _m.estado.extra.has("veto"):
+		_m.estado.extra["veto"] = {"res": {}}
+	_m.estado.extra["veto"]["res"][str(int(p["inicio"]))] = resultado
+	_m.estado.registrar_accion("veto", {"mocion": mo["id"], "resultado": resultado})
 	return resultado
 
 

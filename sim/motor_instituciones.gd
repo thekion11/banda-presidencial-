@@ -49,12 +49,13 @@ func reforma(id: String) -> Dictionary:
 
 func reformas_de(institucion_id: String) -> Array[Dictionary]:
 	## Reformas posibles de una institución, con su situación: [{…definición, vigente, prob_senado, prob_camara}].
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	var lista: Array[Dictionary] = []
 	for r in _cfg()["reformas"]:
 		if String(r["institucion"]) == institucion_id:
 			var f: Dictionary = r.duplicate()
-			var p := m.legal.prob_aprobacion(m.estado, String(r["tipo_ley"]))
+			var p := _m.legal.prob_aprobacion(_m.estado, String(r["tipo_ley"]))
 			f["vigente"] = (st["vigentes"] as Dictionary).has(String(r["id"]))
 			f["prob_senado"] = float(p["senado"])
 			f["prob_camara"] = float(p["camara"])
@@ -121,30 +122,31 @@ func proponer(id: String) -> Dictionary:
 	## Propone la reforma: gasta movimientos y capital y se vota en el Senado y la Cámara con el quórum de su tipo de norma. Si se aprueba queda
 	## vigente y aplica sus efectos; si se rechaza cuesta capital. Se registra en el guardado.
 	## {ok, aprobada, voto, efectos} o {ok:false, razon} sin cambiar nada.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var v := verificar(id)
 	if not bool(v["ok"]):
 		return v
-	var e := m.estado
+	var e := _m.estado
 	var cfg := _cfg()
 	var r := reforma(id)
 	e.registrar_entrada("ext", {"modulo": "inst", "accion": "reforma", "a": id, "b": ""})
 	e.pa_actual -= int(v["costo"])
-	m.fx.sumar_ind("capital", -float(v["costo_capital"]))
-	var voto := m.legal.votar(e, String(r["tipo_ley"]))
+	_m.fx.sumar_ind("capital", -float(v["costo_capital"]))
+	var voto := _m.legal.votar(e, String(r["tipo_ley"]))
 	var st: Dictionary = _st().duplicate(true)
-	st["ultima"] = m.eventos.semana_abs()
+	st["ultima"] = _m.eventos.semana_abs()
 	var aprobada := bool(voto["aprobada"])
 	var hechos: Array = []
 	if aprobada:
-		st["vigentes"][id] = m.eventos.semana_abs()
+		st["vigentes"][id] = _m.eventos.semana_abs()
 	else:
-		st["rechazadas"][id] = m.eventos.semana_abs()
+		st["rechazadas"][id] = _m.eventos.semana_abs()
 	e.extra["inst"] = st
 	for ef in (r["efectos"] if aprobada else cfg["efectos_rechazo"]):
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
-		m.fx.aplicar_efecto(e2, 1.0, "")
+		_m.fx.aplicar_efecto(e2, 1.0, "")
 		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
 	e.registrar_accion("reforma_institucional", {"id": id, "aprobada": aprobada})
 	return {"ok": true, "aprobada": aprobada, "voto": voto, "efectos": hechos}

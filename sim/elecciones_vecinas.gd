@@ -38,21 +38,23 @@ func _hoy() -> int:
 
 func afin(el: Dictionary) -> bool:
 	## Resultado ficticio y determinista: ¿gana un gobierno afín a Chile?
-	var clave := "%d:%s" % [m.estado.semilla, String(el["id"])]
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var clave := "%d:%s" % [_m.estado.semilla, String(el["id"])]
 	if _afin.has(clave):
 		return _afin[clave]
 	var c := _cfg()
-	var mu: Dictionary = m.catalogo_leyes["mundo"]
+	var mu: Dictionary = _m.catalogo_leyes["mundo"]
 	var neutral := float(mu["relacion_neutral"])
 	var ini := float(mu["relaciones_iniciales"].get(String(el["iso"]), neutral))
 	var p := clampf(float(c["afin_base"]) + float(c["afin_por_relacion"]) * (ini - neutral), float(c["afin_min"]), float(c["afin_max"]))
-	_afin[clave] = float(Huella.fnv32("%d:vecina:%s" % [m.estado.semilla, String(el["id"])]) % 10000) / 10000.0 < p
+	_afin[clave] = float(Huella.fnv32("%d:vecina:%s" % [_m.estado.semilla, String(el["id"])]) % 10000) / 10000.0 < p
 	return _afin[clave]
 
 
 func delta_relacion(iso: String) -> float:
 	## Lo que las elecciones ya ocurridas de ese país suman a la relación con Chile (0 fuera de gobierno o sin elecciones).
-	if m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.estado.etapa != "gobierno":
 		return 0.0
 	var c := _cfg()
 	var hoy := _hoy()
@@ -65,16 +67,17 @@ func delta_relacion(iso: String) -> float:
 
 func eventos_semana() -> Array[Dictionary]:
 	## Noticias de las elecciones vecinas que caen en la semana que se procesa (para la lista de MotorEventos y el noticiero).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var r: Array[Dictionary] = []
-	if m.estado.etapa != "gobierno":
+	if _m.estado.etapa != "gobierno":
 		return r
 	var c := _cfg()
 	var hoy := _hoy()
 	for el in c["lista"]:
 		var dia := _dia(el)
-		if dia < hoy or dia >= hoy + m.estado.dias_por_turno:
+		if dia < hoy or dia >= hoy + _m.estado.dias_por_turno:
 			continue
-		var nombre := String(m.mod.mundo.pais(String(el["iso"])).get("nombre", el["iso"]))
+		var nombre := String(_m.mod.mundo.pais(String(el["iso"])).get("nombre", el["iso"]))
 		var ok := afin(el)
 		var tit := "%s: gana un gobierno %s a Chile" % [nombre, "afín" if ok else "distante"]
 		var desc := "Tras %s, la relación con %s %s %d puntos. %s" % [String(el["cargo"]), nombre, "sube" if ok else "baja", absi(roundi(float(c["relacion_afin" if ok else "relacion_distante"]))), String(c["rotulo"])]
