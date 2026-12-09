@@ -10,7 +10,9 @@ extends Control
 var modo: String = "motas"  # "motas" | "confeti"
 var cantidad: int = 22
 var duracion: float = 3.2  # confeti: segundos emitiendo; luego se apaga solo
-var estilo: String = "eleccion"  # confeti: "eleccion" | "metas" | "legado"
+var estilo: String = "eleccion"  # confeti: "eleccion" | "metas" | "legado" | "tricolor"
+## «tricolor» (ítem 55, ganar la elección): azul, blanco y rojo de la bandera con los tonos de la paleta congelada (PANEL, CREMA,
+## ROJO, como la banda de CambioMando); el azul lleva filo crema para verse sobre el océano y una de cada ocho piezas es la estrella.
 
 var _p: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
@@ -39,10 +41,10 @@ func _nueva(inicial: bool) -> Dictionary:
 		return {"pos": Vector2(_rng.randf_range(0.0, w), _rng.randf_range(-h * 0.4, -20.0) if inicial else -40.0), "vel": Vector2(_rng.randf_range(-12.0, 12.0), _rng.randf_range(70.0, 120.0)),
 			"giro": _rng.randf_range(-1.5, 1.5), "ang": _rng.randf_range(-0.4, 0.4), "tam": Vector2(3.0, _rng.randf_range(22.0, 34.0)), "color": [Tema.ORO, Tema.CREMA][_rng.randi_range(0, 1)]}
 	if modo == "confeti":
-		var col: Color = [Tema.ORO, Tema.ROJO, Tema.CREMA][_rng.randi_range(0, 2)]
+		var col: Color = ([Tema.PANEL, Tema.CREMA, Tema.ROJO] if estilo == "tricolor" else [Tema.ORO, Tema.ROJO, Tema.CREMA])[_rng.randi_range(0, 2)]
 		return {"pos": Vector2(_rng.randf_range(0.0, w), _rng.randf_range(-h * 0.3, -10.0) if inicial else -14.0),
 			"vel": Vector2(_rng.randf_range(-30.0, 30.0), _rng.randf_range(160.0, 260.0)), "giro": _rng.randf_range(-6.0, 6.0),
-			"ang": _rng.randf_range(0.0, TAU), "tam": Vector2(_rng.randf_range(5.0, 8.0), _rng.randf_range(9.0, 13.0)), "color": col}
+			"ang": _rng.randf_range(0.0, TAU), "tam": Vector2(_rng.randf_range(5.0, 8.0), _rng.randf_range(9.0, 13.0)), "color": col, "estrella": estilo == "tricolor" and _rng.randi_range(0, 7) == 0}
 	var c: Color = Tema.ORO if _rng.randf() < 0.6 else Tema.CREMA
 	return {"pos": Vector2(_rng.randf_range(0.0, w), _rng.randf_range(h * 0.35, h) if inicial else h + 6.0),
 		"vel": Vector2(_rng.randf_range(-6.0, 6.0), -_rng.randf_range(14.0, 34.0)), "fase": _rng.randf_range(0.0, TAU),
@@ -83,6 +85,8 @@ func _draw() -> void:
 			if estilo == "metas":
 				draw_circle(Vector2.ZERO, t.x * 2.0, Color(p["color"], 0.25))
 				draw_circle(Vector2.ZERO, t.x, p["color"])
+			elif estilo == "tricolor":
+				_pieza_tricolor(t, p["color"], bool(p["estrella"]))
 			else:
 				draw_rect(Rect2(-t * 0.5, t), p["color"])
 		else:
@@ -93,6 +97,21 @@ func _draw() -> void:
 			draw_circle(p["pos"], float(p["tam"]) * 2.2, Color(col, a * 0.18))
 			draw_circle(p["pos"], float(p["tam"]), Color(col, a))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func _pieza_tricolor(t: Vector2, col: Color, estrella: bool) -> void:
+	## Papelito de la bandera (ítem 55). La estrella es la de cinco puntas de la bandera, en crema.
+	if estrella:
+		var pts := PackedVector2Array()
+		for k in range(10):
+			var ang := -PI * 0.5 + PI * float(k) / 5.0
+			pts.append(Vector2(cos(ang), sin(ang)) * (t.y * 0.6 if k % 2 == 0 else t.y * 0.24))
+		draw_colored_polygon(pts, Tema.CREMA)
+		return
+	var r := Rect2(-t * 0.5, t)
+	draw_rect(r, col)
+	if col == Tema.PANEL:
+		draw_rect(r, Color(Tema.CREMA, 0.7), false, 1.0)
 
 
 static func lanzar(arbol: SceneTree, p_estilo: String, p_cantidad: int, p_duracion: float) -> void:

@@ -4,6 +4,8 @@ extends Control
 ## presidencial (azul, crema y rojo con filo dorado, en la paleta congelada) cruza la pantalla sobre La Moneda y
 ## la piocha dorada aparece en el cruce. Se va sola en ~3,5 s o al tocarla. Solo presentación: el motor ya inició
 ## el gobierno. Sin animaciones no aparece y `al_terminar` corre al instante.
+## Ítem 54 (dueño, 9-dic-2026): suena una fanfarria corta al desplegarse la banda y un brillo la recorre; ítem 67: al salir,
+## fundido de la paleta de campaña a la de gobierno (TransicionEtapa).
 
 const DURACION := 3.6
 
@@ -13,6 +15,7 @@ var corta: bool = false  # partida corta: un año de gobierno (SelectorDuracion)
 var al_terminar: Callable
 var _avance: float = 0.0
 var _piocha: float = 0.0
+var _brillo: float = -1.0  # 0..1: destello que recorre la banda tras la piocha (ítem 54)
 var _saliendo: bool = false
 
 
@@ -66,12 +69,18 @@ func _ready() -> void:
 		_avance = t
 		banda.queue_redraw(), 0.0, 1.0, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(func() -> void:
-		Feedback.sonar("exito")
+		Feedback.sonar("fanfarria")  # ítem 54
 		Feedback.vibrar(40))
 	tw.tween_method(func(t: float) -> void:
 		_piocha = t
 		banda.queue_redraw(), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(DURACION - 1.7)
+	if Movimiento.intenso():  # con «Reducir movimiento» la banda queda quieta, sin el destello
+		tw.tween_method(func(t: float) -> void:
+			_brillo = t
+			banda.queue_redraw(), 0.0, 1.0, 0.7).set_trans(Tween.TRANS_SINE)
+		tw.tween_interval(DURACION - 2.4)
+	else:
+		tw.tween_interval(DURACION - 1.7)
 	tw.tween_callback(_salir)
 
 
@@ -89,6 +98,11 @@ func _dibujar_banda(b: Control) -> void:
 		var o0 := nor * (-ancho * 1.5 + ancho * float(i))
 		var o1 := nor * (-ancho * 1.5 + ancho * float(i + 1))
 		b.draw_colored_polygon(PackedVector2Array([a + o0, fin + o0, fin + o1, a + o1]), franjas[i])
+	if _brillo > 0.0 and _brillo < 1.0:  # destello crema que cruza la banda en diagonal
+		var p := a.lerp(z, _brillo)
+		var paso := dir * 18.0
+		var alto := nor * (ancho * 1.5)
+		b.draw_colored_polygon(PackedVector2Array([p - paso - alto, p + paso - alto, p + paso * 0.4 + alto, p - paso * 1.6 + alto]), Color(Tema.CREMA, 0.45 * sin(_brillo * PI)))
 	if _piocha <= 0.0:
 		return
 	var c := a.lerp(z, 0.62)  # la piocha: estrella dorada de cinco puntas sobre la banda
@@ -111,6 +125,7 @@ func _salir() -> void:
 	tw.tween_property(self, "modulate:a", 0.0, 0.35)
 	tw.tween_callback(func() -> void:
 		var fin := al_terminar
+		TransicionEtapa.mostrar(get_parent(), "campana", "gobierno")  # ítem 67
 		queue_free()
 		if fin.is_valid():
 			fin.call())
