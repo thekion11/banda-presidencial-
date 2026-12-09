@@ -43,6 +43,9 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 	if int(guardado["version"]) < ValidarGuardado.VERSION_ETAPA_PREVIA and partido.has("previa"):
 		partido = partido.duplicate(true)
 		partido.erase("previa")  # migración: un guardado de versión ≤ 12 empieza en la campaña con candidaturas automáticas
+	if int(guardado["version"]) < ValidarGuardado.VERSION_SEMANA_PARTIDO and partido.has("semana_partido"):
+		partido = partido.duplicate(true)
+		partido.erase("semana_partido")  # migración desde la 17: sin semana del partido, mismo calendario de la etapa previa que antes (§ER)
 	var motor := crear(datos, int(guardado["semilla"]), partido)
 	for e in guardado["entradas"]:
 		match String(e["tipo"]):

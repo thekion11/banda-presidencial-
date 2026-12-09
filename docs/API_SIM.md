@@ -100,8 +100,12 @@
 - `cfg() -> Dictionary` — Fila data/leyes.json › etapa_previa ({} si no existe).
 - `iniciar() -> void` — Al aplicar el partido: si el partido pide la etapa previa (partida nueva desde la interfaz) y está activa, la partida empieza en ella.
 - `hay_previa() -> bool` — true si este periodo de la carrera tuvo (o tiene) etapa previa: sus candidaturas son las inscritas y no las automáticas.
-- `semanas() -> int` — Semanas de la etapa previa (leyes.json › etapa_previa › semanas).
-- `ultima_semana_inscripcion() -> int` — Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4).
+- `semana_partido() -> bool` — true si la partida tiene la semana del partido (§ER): una semana jugable al principio de la etapa, antes de las semanas electorales.
+- `es_semana_partido() -> bool` — true durante la semana del partido (semana 1 de la etapa previa de una partida con la marca).
+- `semanas() -> int` — Semanas de la etapa previa (leyes.json › etapa_previa › semanas), más la semana del partido si la hay.
+- `fecha_inicio() -> String` — Primer día de la etapa: fecha_inicio, o dias antes con la semana del partido (20-jul-2025). Mismo fin y mismo cierre de inscripción.
+- `static inicio(c: Dictionary, con_semana_partido: bool) -> String` — Fecha ISO de inicio de la etapa previa según los datos y la marca de la partida (la usan también Barras y el director de eventos).
+- `ultima_semana_inscripcion() -> int` — Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4; 5 con la semana del partido).
 - `inscripcion_abierta() -> bool` — true mientras se puede inscribir: etapa previa en curso hasta la semana que contiene el cierre del Servel.
 - `cupo_max(region: String) -> int` — Tope legal de candidaturas en la región: escaños a elegir + 1 por cada distrito (art. 4 de la Ley 18.700). 0 si la región no existe.
 - `regiones() -> Array` — Ids de las regiones con diputados en la elección de este ciclo.
@@ -837,7 +841,11 @@
 - `militantes() -> int` — Afiliados al partido (ilustrativo).
 - `verificar(accion: String, region: String, valor: String) -> Dictionary` — {ok} o {ok: false, razon}: directiva una vez; figura solo en regiones con lista inscrita y con tope de rostros nacionales.
 - `actuar(accion: String, region: String, valor: String) -> Dictionary` — Elige la directiva o un cabeza de lista. Sin costo en movimientos; se registra la entrada «partido_org».
-- `calidad_extra() -> float` — Preparación extra por carta jugada en la etapa previa (directiva técnica).
+- `calidad_extra() -> float` — Preparación extra por carta jugada en la etapa previa (directiva técnica y secretaría general, §ER).
+- `figuras_partido() -> Dictionary` — Figuras ficticias del partido que pueden ocupar cargos: {id: {nombre, papel, oficio}}.
+- `cargo(puesto: String) -> Array` — Ids de las figuras que ocupan el puesto (vacío si nadie).
+- `cargo_de(figura_id: String) -> String` — Puesto que ocupa la figura o vacío.
+- `verificar_cargo(puesto: String, figura_id: String) -> Dictionary` — {ok} o {ok: false, razon}: solo en la semana del partido, puesto con cupo libre y figura sin otro cargo.
 - `bono(region: String) -> float` — Puntos de voto que la estructura suma a la lista de la región: directiva, cabeza de lista y militancia (con tope).
 - `semana() -> void` — Cierre de semana de la etapa previa o de la campaña: la militancia crece con la aprobación (y la directiva mediática).
 - `cobrar_fondos(resultado: Dictionary) -> float` — Tras la elección parlamentaria: aporte estatal por voto de tus listas (votos ilustrativos por región), en capital y con tope.

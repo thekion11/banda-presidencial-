@@ -46,9 +46,33 @@ func hay_previa() -> bool:
 	return not _st().is_empty()
 
 
+func semana_partido() -> bool:
+	## true si la partida tiene la semana del partido (§ER): una semana jugable al principio de la etapa, antes de las semanas electorales.
+	return bool(cfg().get("semana_partido", {}).get("activo", false)) and bool(m.estado.partido.get("semana_partido", false))
+
+
+func es_semana_partido() -> bool:
+	## true durante la semana del partido (semana 1 de la etapa previa de una partida con la marca).
+	return semana_partido() and m.estado.etapa == "previa" and not _st().is_empty() and m.estado.turno_actual == 1
+
+
 func semanas() -> int:
-	## Semanas de la etapa previa (leyes.json › etapa_previa › semanas).
-	return int(cfg().get("semanas", 8))
+	## Semanas de la etapa previa (leyes.json › etapa_previa › semanas), más la semana del partido si la hay.
+	return int(cfg().get("semanas", 8)) + (1 if semana_partido() else 0)
+
+
+func fecha_inicio() -> String:
+	## Primer día de la etapa: fecha_inicio, o dias antes con la semana del partido (20-jul-2025). Mismo fin y mismo cierre de inscripción.
+	return EtapaPrevia.inicio(cfg(), semana_partido())
+
+
+static func inicio(c: Dictionary, con_semana_partido: bool) -> String:
+	## Fecha ISO de inicio de la etapa previa según los datos y la marca de la partida (la usan también Barras y el director de eventos).
+	var base := String(c.get("fecha_inicio", "2025-07-27"))
+	if not con_semana_partido or not bool(c.get("semana_partido", {}).get("activo", false)):
+		return base
+	var t := Time.get_unix_time_from_datetime_string(base + "T00:00:00") - int(c["semana_partido"]["dias"]) * 86400
+	return Time.get_date_string_from_unix_time(t)
 
 
 static func _dias_entre(desde_iso: String, hasta_iso: String) -> int:
@@ -56,8 +80,8 @@ static func _dias_entre(desde_iso: String, hasta_iso: String) -> int:
 
 
 func ultima_semana_inscripcion() -> int:
-	## Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4).
-	var d := _dias_entre(String(cfg()["fecha_inicio"]), String(cfg()["fecha_limite_inscripcion"]))
+	## Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4; 5 con la semana del partido).
+	var d := _dias_entre(fecha_inicio(), String(cfg()["fecha_limite_inscripcion"]))
 	return clampi(d / m.estado.dias_por_turno + 1, 1, semanas())
 
 
@@ -267,5 +291,5 @@ func pactar(id: String, firmar: bool) -> Dictionary:
 
 func vista() -> Dictionary:
 	## Resumen para la interfaz: semana, cierre, cuota y regiones sin inscribir.
-	return {"semana": m.estado.turno_actual, "semanas": semanas(), "ultima_inscripcion": ultima_semana_inscripcion(), "abierta": inscripcion_abierta(),
+	return {"semana": m.estado.turno_actual, "semanas": semanas(), "semana_partido": es_semana_partido(), "ultima_inscripcion": ultima_semana_inscripcion(), "abierta": inscripcion_abierta(),
 		"cuota": cuota(), "sin_inscribir": regiones_sin_inscribir(), "rechazada": bool(_st().get("rechazada", false)), "cerrada": bool(_st().get("cerrada", false))}
