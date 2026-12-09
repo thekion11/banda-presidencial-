@@ -26,7 +26,7 @@ func _dia(iso: String) -> int:
 
 func _iso(m: MotorTurno) -> String:
 	var e := m.estado
-	return Barras.fecha_iso(_datos["leyes"], e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera)
+	return Barras.fecha_iso(_datos["leyes"], e.etapa, e.turno_actual, e.dia_actual, e.ciclo, e.dias_carrera, bool(e.partido.get("semana_partido", false)))
 
 
 func _init() -> void:

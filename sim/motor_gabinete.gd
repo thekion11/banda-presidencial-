@@ -31,7 +31,8 @@ func por_defecto() -> Array[String]:
 
 func slot_de(id: String) -> String:
 	## Ministerio (cargo) que ocupa un candidato: cada ministerio tiene 3 candidatos con perfil propio (Fase C).
-	return String(m.catalogo_ministros[id].get("ministerio", id)) if m.catalogo_ministros.has(id) else id
+	var cm: Dictionary = m.catalogo_ministros  # una sola resolución de la referencia débil
+	return String(cm[id].get("ministerio", id)) if cm.has(id) else id
 
 
 func tiene_ministerio(slot: String) -> bool:
@@ -41,7 +42,8 @@ func tiene_ministerio(slot: String) -> bool:
 
 func de_ministerio(slot: String) -> String:
 	## Id del ministro que ocupa un cargo ('' si está vacío).
-	for id in m.estado.gabinete:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	for id in _m.estado.gabinete:
 		if slot_de(id) == slot:
 			return id
 	return ""
@@ -169,7 +171,11 @@ var _cats: Dictionary = {}
 
 func categorias_activas() -> Dictionary:
 	## Categorías de cartas habilitadas por el gabinete actual (con caché por firma del gabinete).
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	return _categorias(m)
+
+
+func _categorias(_m: MotorTurno) -> Dictionary:
+	## categorias_activas con el motor ya resuelto (abrir_contexto lo resuelve una sola vez, §EX).
 	var firma := _m.estado.gabinete.hash()
 	if firma != _cats_firma:
 		_cats = {}
@@ -187,12 +193,16 @@ func categoria_activa(cat: String) -> bool:
 
 
 func anio_gobierno() -> int:
-	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
 	## Año de mandato 1..N (en campaña cuenta como año 1).
-	if _m.estado.etapa != "gobierno":
+	return _anio(m)
+
+
+func _anio(_m: MotorTurno) -> int:
+	var est := _m.estado
+	if est.etapa != "gobierno":
 		return 1
-	var dias_anio := int(_m._h("duracion_mandato_dias")) / int(_cfg()["anios_mandato"])
-	return clampi(1 + (_m.estado.turno_actual - 1) * _m.estado.dias_por_turno / dias_anio, 1, int(_cfg()["anios_mandato"]))
+	var anios := int(_cfg()["anios_mandato"])
+	return clampi(1 + (est.turno_actual - 1) * est.dias_por_turno / (int(_m.catalogo_leyes["hemiciclo"]["duracion_mandato_dias"]) / anios), 1, anios)
 
 
 func bloqueo(carta: Dictionary) -> Dictionary:
@@ -237,10 +247,10 @@ func abrir_contexto() -> void:
 	_ctx_nivel += 1
 	if _ctx_nivel == 1:
 		var _m := m  # una sola resolución de la referencia débil
-		_cx_cats = categorias_activas()
+		_cx_cats = _categorias(_m)
 		_cx_alias = _cfg()["categorias_alias"]
-		_cx_anio = anio_gobierno()
-		_cx_fiscal = _m.estado.ind("fiscal")
+		_cx_anio = _anio(_m)
+		_cx_fiscal = float(_m.estado.indicadores.get("fiscal", 0.0))
 		_cx_opo = _m.estado.etapa == "oposicion"
 
 
@@ -262,30 +272,62 @@ func categoria_circula(cat: String) -> bool:
 func disponible(carta: Dictionary) -> bool:
 	## Misma regla que `bloqueo` (que además explica el motivo), sin crear diccionarios. Dentro de abrir/cerrar_contexto usa valores ya calculados.
 	var cat: String = carta["categoria"]
-	var en_ctx := _ctx_nivel > 0  # dentro de un contexto no se resuelve la referencia débil `m` (~0,5 us por acceso) salvo que haga falta
-	var opo: bool = _cx_opo if en_ctx else m.estado.etapa == "oposicion"
+	if _ctx_nivel > 0:  # dentro de un contexto no se resuelve la referencia débil `m` (~0,5 us por acceso) salvo que haga falta
+		if _cx_opo != (cat == "oposicion"):
+			return false
+		if _cx_opo:
+			return true
+		if not _cx_cats.has(String(_cx_alias.get(cat, cat))):
+			return false
+		var dc: Variant = carta.get("disponibilidad", null)
+		if dc == null:
+			return true
+		var d: Dictionary = dc  # = _disp_condiciones(dc, _cx_anio, _cx_fiscal, true), en línea: es lo más consultado al robar (§EX)
+		var desde: Variant = d.get("anio_desde", null)
+		if desde != null and _cx_anio < int(desde):
+			return false
+		var hasta: Variant = d.get("anio_hasta", null)
+		if hasta != null and _cx_anio > int(hasta):
+			return false
+		var ev: Variant = d.get("evento", null)
+		if ev != null and not m.estado.eventos_ocurridos.has(String(ev)):
+			return false
+		var fmin: Variant = d.get("fiscal_min", null)
+		if fmin != null and _cx_fiscal < float(fmin):
+			return false
+		var meta: Variant = d.get("meta", null)
+		return meta == null or m.estado.metas_cumplidas.has(String(meta))
+	var _m := m
+	var opo: bool = _m.estado.etapa == "oposicion"
 	if opo != (cat == "oposicion"):
 		return false
 	if opo:
 		return true
-	var cats: Dictionary = _cx_cats if en_ctx else categorias_activas()
-	var alias: Dictionary = _cx_alias if en_ctx else _cfg()["categorias_alias"]
-	if not cats.has(String(alias.get(cat, cat))):
+	if not categorias_activas().has(String(_cfg()["categorias_alias"].get(cat, cat))):
 		return false
 	var d: Variant = carta.get("disponibilidad", null)
-	if d == null:
-		return true
-	if d.get("anio_desde", null) != null or d.get("anio_hasta", null) != null:
-		var anio: int = _cx_anio if en_ctx else anio_gobierno()
-		if d.get("anio_desde", null) != null and anio < int(d["anio_desde"]):
+	return d == null or _disp_condiciones(d, 0, 0.0, false)
+
+
+func _disp_condiciones(d: Dictionary, anio_cx: int, fiscal_cx: float, en_ctx: bool) -> bool:
+	## Condiciones propias de la carta (año, evento, fiscal y meta), en el mismo orden que `bloqueo`; cada clave se lee una vez (§EX).
+	## La referencia débil `m` se resuelve solo si hace falta: en un contexto abierto, año y fiscal ya están calculados.
+	var desde: Variant = d.get("anio_desde", null)
+	var hasta: Variant = d.get("anio_hasta", null)
+	if desde != null or hasta != null:
+		var anio: int = anio_cx if en_ctx else anio_gobierno()
+		if desde != null and anio < int(desde):
 			return false
-		if d.get("anio_hasta", null) != null and anio > int(d["anio_hasta"]):
+		if hasta != null and anio > int(hasta):
 			return false
-	if d.get("evento", null) != null and not m.estado.eventos_ocurridos.has(String(d["evento"])):
+	var ev: Variant = d.get("evento", null)
+	if ev != null and not m.estado.eventos_ocurridos.has(String(ev)):
 		return false
-	if d.get("fiscal_min", null) != null and (_cx_fiscal if en_ctx else m.estado.ind("fiscal")) < float(d["fiscal_min"]):
+	var fmin: Variant = d.get("fiscal_min", null)
+	if fmin != null and (fiscal_cx if en_ctx else m.estado.ind("fiscal")) < float(fmin):
 		return false
-	if d.get("meta", null) != null and not m.estado.metas_cumplidas.has(String(d["meta"])):
+	var meta: Variant = d.get("meta", null)
+	if meta != null and not m.estado.metas_cumplidas.has(String(meta)):
 		return false
 	return true
 
@@ -318,59 +360,10 @@ func amanecer() -> void:
 	_m.fx.sumar_ind("cohesion", float(cfg["peso_afinidad"]) * (_ident_afin / float(_m.estado.gabinete.size()) - 0.5), "afinidad del gabinete con tu ideología")
 
 
-func pendiente_confirmar() -> bool:
-	## Solo salida: true en la transición, o sea recién ganada la elección (turno 1 de gobierno) y sin nombrar gabinete desde la votación. La pantalla del gabinete
-	## se muestra entonces; confirmar el que viene preseleccionado también cuenta (se llama a `elegir` con esos mismos ids y queda registrado). Se deduce del historial: sirve tras recargar.
-	var est := m.estado
-	if est.etapa != "gobierno" or est.turno_actual != 1:
-		return false
-	for i in range(est.entradas.size() - 1, -1, -1):
-		var tipo := String(est.entradas[i]["tipo"])
-		if tipo == "gabinete":
-			return false
-		if tipo == "eleccion":
-			return true
-	return false  # sin votación en el historial (partida creada directamente en gobierno) no hay nada que confirmar
-
-
-func efecto_semanal_de(ids: Array) -> Dictionary:
-	## Solo salida (no cambia el estado): efecto semanal que daría este gabinete por estilos y afinidad, {indicador: delta}; lo mismo que aplica `amanecer`.
-	var cfg: Dictionary = _cfg()["identidad"]
-	var res := {}
-	var afin := 0.0
-	for id in ids:
-		var est: Dictionary = cfg["estilos"].get(String(m.catalogo_ministros[id].get("estilo", "")), {})
-		for ind in est.keys():
-			res[ind] = float(res.get(ind, 0.0)) + float(est[ind])
-		afin += afinidad(String(id))
-	if not ids.is_empty():
-		res["cohesion"] = float(res.get("cohesion", 0.0)) + float(cfg["peso_afinidad"]) * (afin / float(ids.size()) - 0.5)
-	return res
-
-
-func ficha_candidato(id: String) -> Dictionary:
-	## Solo salida: lo que el motor sabe de un candidato para mostrarlo (alias, cartera, estilo, afinidad 0 a 1 con tu partido, ahorro y bono, riesgo de escándalo).
-	var mi: Dictionary = m.catalogo_ministros[id]
-	return {"id": id, "alias": mi["alias"], "cartera": mi["cartera"], "ministerio": mi["ministerio"], "estilo": mi.get("estilo", ""), "rasgo": mi.get("rasgo", ""),
-			"categoria_afin": mi["categoria_afin"], "afinidad": afinidad(id), "reduccion_costo_pa": int(mi["reduccion_costo_pa"]),
-			"bono_ejecucion": float(mi["bono_ejecucion"]), "riesgo_escandalo": float(mi["riesgo_escandalo"])}
-
-
-func efecto_de_nombrar(id: String) -> Dictionary:
-	## Solo salida: cómo cambiaría el efecto semanal del gabinete si nombraras a `id` (reemplaza al que ocupe su ministerio, o se suma si está vacío): {indicador: diferencia por semana}.
-	var nuevo: Array = []
-	for x in m.estado.gabinete:
-		if slot_de(String(x)) != slot_de(id):
-			nuevo.append(x)
-	nuevo.append(id)
-	var antes := efecto_semanal_de(m.estado.gabinete)
-	var despues := efecto_semanal_de(nuevo)
-	var dif := {}
-	for k in despues.keys() + antes.keys():
-		var d := float(despues.get(k, 0.0)) - float(antes.get(k, 0.0))
-		if not is_zero_approx(d):
-			dif[k] = d
-	return dif
+func pendiente_confirmar() -> bool: return GabineteVistas.pendiente_confirmar(self)  # Solo salida: gabinete por confirmar tras ganar la elección (sim/gabinete_vistas.gd).
+func efecto_semanal_de(ids: Array) -> Dictionary: return GabineteVistas.efecto_semanal_de(self, ids)  # Solo salida: efecto semanal de ese gabinete.
+func ficha_candidato(id: String) -> Dictionary: return GabineteVistas.ficha_candidato(self, id)  # Solo salida: ficha de un candidato.
+func efecto_de_nombrar(id: String) -> Dictionary: return GabineteVistas.efecto_de_nombrar(self, id)  # Solo salida: cambio del efecto semanal al nombrar a `id`.
 
 
 func revisar_renuncia(actor_id: String, forzar: bool = false) -> Dictionary:
@@ -418,7 +411,7 @@ func prob_fallo(carta: Dictionary, ministro_id: String) -> float:
 	var d: Dictionary = _m.catalogo_leyes["delegacion"]
 	var mi: Dictionary = _m.catalogo_ministros[ministro_id]
 	var p := float(d["prob_fallo_base"]) + float(mi["riesgo_escandalo"]) * float(d["peso_riesgo_escandalo"]) \
-			+ _m.estado.ind("riesgo_ejecucion") / 100.0 * float(d["peso_riesgo_ejecucion"])
+			+ float(_m.estado.indicadores.get("riesgo_ejecucion", 0.0)) / 100.0 * float(d["peso_riesgo_ejecucion"])
 	if mi["categoria_afin"] == carta["categoria"]:
 		p -= float(mi["bono_ejecucion"]) * float(d["peso_bono_ejecucion"])
 	else:

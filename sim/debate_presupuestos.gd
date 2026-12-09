@@ -54,6 +54,7 @@ func actual() -> Dictionary:
 func reparto_de(modo: String, orientacion: String) -> Dictionary:
 	## Reparto inicial (partida -> % del gasto, suma 100) de un modo: «automatico» sigue la orientación; «recomendado» parte de la base y suma
 	## el bono a cada partida cuyo ministro piensa como tu partido (lo descuenta del resto); «manual» parte de la base.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var res := {}
 	if modo == "automatico":
@@ -67,8 +68,8 @@ func reparto_de(modo: String, orientacion: String) -> Dictionary:
 			if String(id) == "resto" or int(res["resto"]) - int(rc["bono"]) < int(c["minimo_partida"]):
 				continue
 			for mi in c["partidas"][id]["ministerios"]:
-				var t := m.gabinete.de_ministerio(String(mi))
-				if t != "" and m.gabinete.afinidad(t) >= float(rc["umbral_afinidad"]):
+				var t := _m.gabinete.de_ministerio(String(mi))
+				if t != "" and _m.gabinete.afinidad(t) >= float(rc["umbral_afinidad"]):
 					res[id] = int(res[id]) + int(rc["bono"])
 					res["resto"] = int(res["resto"]) - int(rc["bono"])
 					break
@@ -77,8 +78,9 @@ func reparto_de(modo: String, orientacion: String) -> Dictionary:
 
 func demanda(anio: int, semana: int) -> Dictionary:
 	## Demanda del debate de esa semana: {id, partida, nombre, texto, titular, ceder, mantener}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	var h := Huella.fnv32("%d:%d:%d:%d:lpd" % [m.estado.semilla, m.estado.ciclo, anio, semana])
+	var h := Huella.fnv32("%d:%d:%d:%d:lpd" % [_m.estado.semilla, _m.estado.ciclo, anio, semana])
 	var d: Dictionary = (c["demandas"][h % (c["demandas"] as Array).size()] as Dictionary).duplicate(true)
 	var cand: Array = []
 	for id in c["orden"]:
@@ -95,17 +97,19 @@ func demanda(anio: int, semana: int) -> Dictionary:
 
 func demanda_pendiente() -> Dictionary:
 	## Demanda de esta semana aún sin responder, o {}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var r := actual()
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	if r.is_empty() or (r["resp"] as Dictionary).has(str(sem)):
 		return {}
-	return demanda(int(m.mod.ley_presupuestos.ventana()["anio"]), sem)
+	return demanda(int(_m.mod.ley_presupuestos.ventana()["anio"]), sem)
 
 
 func prob_aprobacion() -> float:
 	## Probabilidad de despacho (la cámara más difícil) con el apoyo ganado hasta ahora (para la interfaz).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var r := actual()
-	var p := m.legal.prob_aprobacion(m.estado, String(m.catalogo_leyes["ley_presupuestos"]["tipo_ley"]), -float(r.get("apoyo", 0.0)))
+	var p := _m.legal.prob_aprobacion(_m.estado, String(_m.catalogo_leyes["ley_presupuestos"]["tipo_ley"]), -float(r.get("apoyo", 0.0)))
 	return minf(float(p["senado"]), float(p["camara"]))
 
 
@@ -149,9 +153,10 @@ func reproducir(ent: Dictionary) -> void:
 
 
 func _guardar(anio: int, r: Dictionary) -> void:
-	if not m.estado.extra.has("lpd"):
-		m.estado.extra["lpd"] = {"anios": {}}
-	m.estado.extra["lpd"]["anios"][str(anio)] = r
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("lpd"):
+		_m.estado.extra["lpd"] = {"anios": {}}
+	_m.estado.extra["lpd"]["anios"][str(anio)] = r
 
 
 func _mover(r: Dictionary, hacia: String, desde: String, puntos: int) -> void:
@@ -171,19 +176,21 @@ func _mayor(r: Dictionary, salvo: String) -> String:
 
 
 func _efectos(lista: Array, factor: float) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	for ef in lista:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"]) * factor}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
-		m.fx.aplicar_efecto(e2, 1.0, "")
+		_m.fx.aplicar_efecto(e2, 1.0, "")
 
 
 func _aplicar(accion: String, a: String, b: String) -> Dictionary:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	var anio := int(m.mod.ley_presupuestos.ventana()["anio"])
+	var anio := int(_m.mod.ley_presupuestos.ventana()["anio"])
 	if accion == "abrir":
-		_guardar(anio, {"orientacion": a, "modo": b, "reparto": reparto_de(b, a), "apoyo": 0.0, "semana_ini": m.eventos.semana_abs(), "resp": {}, "votada": false})
-		m.estado.registrar_accion("debate_presupuestos", {"anio": anio, "accion": accion, "orientacion": a, "modo": b})
+		_guardar(anio, {"orientacion": a, "modo": b, "reparto": reparto_de(b, a), "apoyo": 0.0, "semana_ini": _m.eventos.semana_abs(), "resp": {}, "votada": false})
+		_m.estado.registrar_accion("debate_presupuestos", {"anio": anio, "accion": accion, "orientacion": a, "modo": b})
 		return {"ok": true, "anio": anio}
 	var r: Dictionary = registro(anio).duplicate(true)
 	if accion == "mover":
@@ -197,9 +204,9 @@ func _aplicar(accion: String, a: String, b: String) -> Dictionary:
 		elif mv < 0:
 			_mover(r, "resto", String(d["partida"]), -mv)
 		r["apoyo"] = clampf(float(r["apoyo"]) + float(op["apoyo"]), float(c["apoyo_min"]), float(c["apoyo_max"]))
-		r["resp"][str(m.eventos.semana_abs())] = accion
+		r["resp"][str(_m.eventos.semana_abs())] = accion
 		_efectos(op["efectos"], 1.0)
-		m.estado.registrar_accion("debate_presupuestos", {"anio": anio, "accion": accion, "titular": d["titular"]})
+		_m.estado.registrar_accion("debate_presupuestos", {"anio": anio, "accion": accion, "titular": d["titular"]})
 	elif accion == "votar":
 		_guardar(anio, r)
 		return _votar(anio)
@@ -208,11 +215,12 @@ func _aplicar(accion: String, a: String, b: String) -> Dictionary:
 
 
 func _votar(anio: int) -> Dictionary:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var r: Dictionary = registro(anio).duplicate(true)
 	r["votada"] = true
 	_guardar(anio, r)
-	var res := m.mod.ley_presupuestos.aplicar(anio, String(r["orientacion"]), float(r["apoyo"]))
+	var res := _m.mod.ley_presupuestos.aplicar(anio, String(r["orientacion"]), float(r["apoyo"]))
 	for id in c["orden"]:  # rige aunque el Congreso no la despache (Art. 67 CPR): el reparto se aplica igual
 		_efectos(c["partidas"][id]["efectos_por_punto"], float(int(r["reparto"][id]) - int(c["partidas"][id]["base"])))
 	return res
@@ -220,9 +228,10 @@ func _votar(anio: int) -> Dictionary:
 
 func amanecer() -> void:
 	## Si el plazo llega a su última semana (o ya cerró) con el debate abierto, el Congreso vota solo.
-	if not m.estado.extra.has("lpd") or m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("lpd") or _m.estado.etapa != "gobierno":
 		return
-	var v := m.mod.ley_presupuestos.ventana()
+	var v := _m.mod.ley_presupuestos.ventana()
 	for k in _anios().keys():
 		if abierto(int(k)) and (not bool(v["abierta"]) or int(v["anio"]) != int(k) or int(v["semanas_restantes"]) == 0):
 			_votar(int(k))

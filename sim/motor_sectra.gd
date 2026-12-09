@@ -93,9 +93,10 @@ func musd(p: Dictionary) -> float:
 
 func en_curso() -> int:
 	## Cantidad de proyectos SECTRA en trámite.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var n := 0
-	for k in m.estado.sectra.keys():
-		if int(m.estado.sectra[k]["hasta"]) > 0:
+	for k in _m.estado.sectra.keys():
+		if int(_m.estado.sectra[k]["hasta"]) > 0:
 			n += 1
 	return n
 

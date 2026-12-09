@@ -32,9 +32,10 @@ func _ext() -> Dictionary:
 
 
 func _asegurar() -> Dictionary:
-	if not m.estado.extra.has("habilidad"):
-		m.estado.extra["habilidad"] = {"nodos": [], "hitos": {}}
-	return m.estado.extra["habilidad"]
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("habilidad"):
+		_m.estado.extra["habilidad"] = {"nodos": [], "hitos": {}}
+	return _m.estado.extra["habilidad"]
 
 
 func comprados() -> Array:
@@ -44,25 +45,31 @@ func comprados() -> Array:
 
 func puntos_legado() -> int:
 	## Puntos que dejan los gobiernos cerrados de la carrera (tramo de legado × mult_puntos de la dificultad, hacia abajo).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	if c.is_empty():
 		return 0
 	var suma := 0
-	for entrada in m.estado.carrera:
-		var t := LegadoCarrera.tramo(entrada, m.catalogo_leyes["legado_carrera"])
+	for entrada in _m.estado.carrera:
+		var t := LegadoCarrera.tramo(entrada, _m.catalogo_leyes["legado_carrera"])
 		if not t.is_empty():
 			suma += int(c["por_tramo"].get(String(t["id"]), 0))
-	var nivel := String(m.estado.partido.get("dificultad", m.catalogo_leyes["dificultad"]["defecto"]))
+	var nivel := String(_m.estado.partido.get("dificultad", _m.catalogo_leyes["dificultad"]["defecto"]))
 	return floori(suma * float(c["mult_puntos"].get(nivel, 1.0)))
 
 
 func hitos_actuales() -> int:
 	## Hitos del gobierno en curso: umbrales de promesas de campaña cumplidas ya alcanzados (con tope por mandato).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	var total := m.estado.promesas_campana.size()
-	if c.is_empty() or m.estado.etapa != "gobierno" or total == 0:
+	var total := _m.estado.promesas_campana.size()
+	if c.is_empty() or _m.estado.etapa != "gobierno" or total == 0:
 		return 0
-	var prop := float(total - m.estado.promesas_pendientes().size()) / float(total)
+	var cumplidas := 0  # = total - promesas_pendientes().size(), sin armar el arreglo (§EX)
+	for p in _m.estado.promesas_campana:
+		if bool(p.get("cumplida", false)):
+			cumplidas += 1
+	var prop := float(cumplidas) / float(total)
 	var n := 0
 	for u in c["umbrales_hito"]:
 		if prop >= float(u):
@@ -111,6 +118,7 @@ func mod(clave: String) -> float:
 
 func verificar(id: String) -> Dictionary:
 	## ¿Se puede comprar el nodo `id`? {ok} o {ok:false, razon}.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	if c.is_empty() or not c["nodos"].has(id):
 		return {"ok": false, "razon": "hab_invalida"}
@@ -119,7 +127,7 @@ func verificar(id: String) -> Dictionary:
 	for r in c["nodos"][id]["req"]:
 		if not comprados().has(String(r)):
 			return {"ok": false, "razon": "hab_sin_requisito"}
-	if m.mod.evolucion.experiencia() < int(c["nodos"][id].get("exp_min", 0)):  # nodos de personaje (V3-23)
+	if _m.mod.evolucion.experiencia() < int(c["nodos"][id].get("exp_min", 0)):  # nodos de personaje (V3-23)
 		return {"ok": false, "razon": "hab_sin_experiencia"}
 	if disponibles() < int(c["nodos"][id]["costo"]):
 		return {"ok": false, "razon": "hab_sin_puntos"}
@@ -181,33 +189,36 @@ func arbol() -> Array[Dictionary]:
 
 func amanecer() -> void:
 	## Cada semana de gobierno: anota los hitos nuevos del mandato y aplica los modificadores de los nodos sobre la dinámica semanal.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	if c.is_empty() or m.estado.etapa != "gobierno":
+	if c.is_empty() or _m.estado.etapa != "gobierno":
 		return
 	var h := hitos_actuales()
-	var clave := str(m.estado.ciclo)
-	if h > int(_ext()["hitos"].get(clave, 0)):
-		_asegurar()["hitos"][clave] = h
-		m.estado.registrar_accion("habilidad", {"accion": "hito", "id": clave})
-	if comprados().is_empty():
+	var clave := str(_m.estado.ciclo)
+	var x: Dictionary = _m.estado.extra.get("habilidad", {"nodos": [], "hitos": {}})  # = _ext(), resuelto una vez
+	if h > int(x["hitos"].get(clave, 0)):
+		x = _asegurar()
+		x["hitos"][clave] = h
+		_m.estado.registrar_accion("habilidad", {"accion": "hito", "id": clave})
+	if (x["nodos"] as Array).is_empty():
 		return
-	var d: Dictionary = m.catalogo_leyes["dinamica"]
+	var d: Dictionary = _m.catalogo_leyes["dinamica"]
 	var motivo := String(c["texto_motivo"])
 	var coh := mod("cohesion_desgaste")
 	if coh != 0.0:  # regen_cohesion_semanal es negativo (desgaste): un mod negativo lo reduce
-		m.fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]) * coh, motivo)
+		_m.fx.sumar_ind("cohesion", float(d["regen_cohesion_semanal"]) * coh, motivo)
 	var apr := mod("aprobacion_desgaste")
 	if apr != 0.0:
-		m.fx.delta_aprobacion(float(d["desgaste_aprobacion_semanal"]) * apr, "")
+		_m.fx.delta_aprobacion(float(d["desgaste_aprobacion_semanal"]) * apr, "")
 	var cap := mod("capital_regen")
 	if cap != 0.0:
-		m.fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * cap, motivo)
+		_m.fx.sumar_ind("capital", float(d["regen_capital_semanal"]) * cap, motivo)
 	var fs := mod("fiscal_semanal")  # Fondo soberano y Regla de superávit (§DU): caja fija por semana
 	if fs != 0.0:
-		m.fx.sumar_ind("fiscal", fs, motivo)
+		_m.fx.sumar_ind("fiscal", fs, motivo)
 	var fis := mod("fiscal_regen")
 	if fis != 0.0:
-		m.fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * fis, motivo)
+		_m.fx.sumar_ind("fiscal", float(d["regen_fiscal_semanal"]) * fis, motivo)
 
 
 func reproducir(ent: Dictionary) -> void:

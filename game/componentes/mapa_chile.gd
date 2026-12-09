@@ -172,7 +172,7 @@ func _draw() -> void:
 			draw_circle(desde, 3.0, Tema.ORO)
 	if leyenda:
 		var r := Rect2(size.x - 178.0 - margen_leyenda, size.y - 34.0, 168.0, 26.0)
-		draw_style_box(Tema.caja(Color(0.04, 0.13, 0.21, 0.85), 10), r)
+		draw_style_box(CajasCompartidas.caja(Color(0.04, 0.13, 0.21, 0.85), 10), r)
 		draw_string(Tema.fuente_texto(500), r.position + Vector2(8, 17), "Aprobación", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Tema.TEXTO_SUAVE)
 		for k in range(60):
 			draw_rect(Rect2(r.position.x + 74.0 + float(k) * 1.4, r.position.y + 9.0, 1.6, 8.0), Tema.color_aprobacion(30.0 + float(k) / 59.0 * 30.0))

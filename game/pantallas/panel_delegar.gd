@@ -155,4 +155,5 @@ static func crear(motor: MotorTurno, idx: int, region: String, al_terminar: Call
 	if mejor != "":
 		elegir.call(mejor)
 	raiz.set_meta("atras", cerrar)  # botón Atrás de Android: cierra la hoja
+	CerrarFuera.conectar(velo, cerrar, func() -> bool: return motivo == "" and String(elegido[0]) != "", "Toca fuera otra vez para cerrar sin delegar.")  # #30: hay un ministro elegido sin confirmar
 	return raiz

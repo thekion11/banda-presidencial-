@@ -10,6 +10,8 @@ const REAL_W_M := 26003.0
 const REAL_H_M := 21128.0
 const EXAG_RELIEVE := 1.8
 const MAX_EDIFICIOS := 4500  # menos edificios: el trazado debe destacar sobre el relieve
+const LOTES := 3  # edificios en 3×3 bloques: recorte por frustum al acercar, sin multiplicar las llamadas de dibujo
+const ALCANCE_BAJOS := 1.8  # los edificios bajos dejan de dibujarse más allá de 1,8 × la distancia inicial de la cámara
 
 var semilla: int = 7
 var _vp: SubViewport
@@ -44,6 +46,13 @@ func _init() -> void:
 	_cam.near = 0.5
 	_cam.far = 800.0
 	_vp.add_child(_cam)
+	_poner_luz(_vp)
+	_trazado_nodo = Node3D.new()
+	_raiz.add_child(_trazado_nodo)
+
+
+static func _poner_luz(vp: SubViewport) -> void:
+	## Fondo, luz ambiente y sol de la escena. Lo usan la vista y el precalentado, que debe compilar las mismas variantes.
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color("#0B2236")  # océano de la paleta del juego (antes celeste, fuera de paleta)
@@ -53,14 +62,50 @@ func _init() -> void:
 	env.ambient_light_energy = 0.75 * k
 	var we := WorldEnvironment.new()
 	we.environment = env
-	_vp.add_child(we)
+	vp.add_child(we)
 	var sol := DirectionalLight3D.new()
 	sol.rotation_degrees = Vector3(-48.0, -35.0, 0.0)
 	sol.light_energy = 1.05 * k
 	sol.light_color = Color("#FFE8C2")
-	_vp.add_child(sol)
-	_trazado_nodo = Node3D.new()
-	_raiz.add_child(_trazado_nodo)
+	vp.add_child(sol)
+
+
+static func precalentar(padre: Node) -> void:
+	## Primer cuadro del Comité 3D: ~0,9 s compilando shaders (docs/AUDITORIA_08DIC.md §4). Se dibuja una vez, fuera de
+	## pantalla y al arrancar, una miniescena con las mismas combinaciones de malla, material, luz y MSAA; el driver deja
+	## los shaders compilados y en la caché de disco, y abrir la vista 3D ya no se traba.
+	if DisplayServer.get_name() == "headless":
+		return  # sin GPU no hay nada que compilar
+	var vp := SubViewport.new()
+	vp.size = Vector2i(16, 16)
+	vp.own_world_3d = true  # no se mezcla con ninguna otra escena 3D abierta
+	vp.msaa_3d = Viewport.MSAA_2X
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_poner_luz(vp)
+	var cam := Camera3D.new()
+	vp.add_child(cam)
+	cam.look_at_from_position(Vector3(0, 6, 6), Vector3.ZERO, Vector3.UP)
+	var st := SurfaceTool.new()  # el terreno: colores por vértice y normales
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for q in [Vector3(-1, 0, -1), Vector3(1, 0, -1), Vector3(0, 0, 1)]:
+		st.set_color(Color.WHITE)
+		st.add_vertex(q)
+	st.generate_normals()
+	var ter := MeshInstance3D.new()
+	ter.mesh = st.commit()
+	ter.material_override = _material(Color.WHITE, 0.0, true)
+	vp.add_child(ter)
+	var uno: Array[Transform3D] = [Transform3D.IDENTITY]
+	var col: Array[Color] = [Color.WHITE]
+	vp.add_child(_multi(uno, _material(Color.WHITE, 0.0, true), col, true))  # calles y Metro
+	vp.add_child(_multi(uno, _material(Color.WHITE), [], true))  # río
+	vp.add_child(_multi(uno, _material(Color.WHITE, 0.0, true), col))  # edificios
+	vp.add_child(_multi(uno, _material(Color.WHITE, 0.4)))  # trazado, estaciones y pilares
+	padre.add_child(vp)
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	if is_instance_valid(vp):
+		vp.queue_free()
 
 
 static func luz_renderizador() -> float:
@@ -82,7 +127,7 @@ func _pos(p: Array, extra: float = 0.0) -> Vector3:
 	return Vector3(q.x, _alto(float(p[0]), float(p[1])) + extra, q.y)
 
 
-func _material(color: Color, emision: float = 0.0, vertex: bool = false) -> StandardMaterial3D:
+static func _material(color: Color, emision: float = 0.0, vertex: bool = false) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = color
 	m.roughness = 0.95
@@ -96,7 +141,7 @@ func _material(color: Color, emision: float = 0.0, vertex: bool = false) -> Stan
 	return m
 
 
-func _multi(trans: Array[Transform3D], material: Material, colores: Array[Color] = [], plano: bool = false) -> MultiMeshInstance3D:
+static func _multi(trans: Array[Transform3D], material: Material, colores: Array[Color] = [], plano: bool = false) -> MultiMeshInstance3D:
 	## `plano`: calles, río y Metro son cintas finas de las que solo se ve la cara de arriba: un plano (2 triángulos)
 	## en vez de una caja (12) quita ~4/5 de los triángulos de la escena sin cambiar lo que se ve.
 	var mm := MultiMesh.new()
@@ -225,8 +270,15 @@ func _construir(ventana: Rect2) -> void:
 					metro.append(_tramo(_pos(via[i], 0.09), _pos(via[i + 1], 0.09), 0.32 * _lod, 0.05))
 					col_m.append(Color(String(l["color"])))
 	_escena.add_child(_multi(metro, _material(Color.WHITE, 0.0, true), col_m, true))
-	var blds: Array[Transform3D] = []
-	var col_b: Array[Color] = []
+	# Edificios en una grilla de LOTES×LOTES bloques, cada uno un MultiMesh (mismo material y malla): al acercar la cámara
+	# el recorte por frustum descarta los bloques fuera de cuadro, y los edificios bajos de un bloque lejano dejan de
+	# dibujarse (visibility_range) solo al alejar la cámara bastante más que la distancia inicial, donde miden menos de
+	# un píxel. Los altos (≥ 10 pisos, en azul) se ven siempre: son la silueta de la ciudad.
+	var blds: Array = []  # [bloque][0 = bajos, 1 = altos] -> Array[Transform3D]
+	var cols: Array = []
+	for b in range(LOTES * LOTES):
+		blds.append([[] as Array[Transform3D], [] as Array[Transform3D]])
+		cols.append([[] as Array[Color], [] as Array[Color]])
 	for e in UrbanoBase.edificios_en(ventana, MAX_EDIFICIOS):
 		var pisos := int(e["pisos"])
 		var h := absi(hash("%d:%d:%d" % [semilla, int(float(e["x"]) * 65535.0), int(float(e["y"]) * 65535.0)])) % 100
@@ -235,12 +287,30 @@ func _construir(ventana: Rect2) -> void:
 		var w := maxf(float(e["w"]), 6.0) / M_POR_U * 1.6 * lod
 		var dd := maxf(float(e["d"]), 6.0) / M_POR_U * 1.6 * lod
 		var base := Basis(Vector3.UP, deg_to_rad(float(e["ang"]))).scaled(Vector3(w, alto, dd))
-		blds.append(Transform3D(base, _pos([e["x"], e["y"]], alto * 0.5)))
-		col_b.append(Color("#CFC7B3") if h % 3 != 0 else Color("#C4B999"))  # tonos apagados para no competir con el trazado
+		var rel := (Vector2(float(e["x"]), float(e["y"])) - ventana.position) / ventana.size
+		var bloque := clampi(int(rel.x * LOTES), 0, LOTES - 1) + LOTES * clampi(int(rel.y * LOTES), 0, LOTES - 1)
+		var alto_i := 1 if pisos >= 10 else 0
+		blds[bloque][alto_i].append(Transform3D(base, _pos([e["x"], e["y"]], alto * 0.5)))
 		if pisos >= 10:
-			col_b[col_b.size() - 1] = Color("#A9BBCE")
-	_escena.add_child(_multi(blds, _material(Color.WHITE, 0.0, true), col_b))
+			cols[bloque][alto_i].append(Color("#A9BBCE"))
+		else:
+			cols[bloque][alto_i].append(Color("#CFC7B3") if h % 3 != 0 else Color("#C4B999"))  # tonos apagados para no competir con el trazado
 	_distancia = maxf(ventana.size.x * REAL_W_M, ventana.size.y * REAL_H_M) / M_POR_U * 1.05
+	var mat_b := _material(Color.WHITE, 0.0, true)  # un solo material: el renderizador no cambia de estado entre bloques
+	var altos: Array[Transform3D] = []
+	var col_altos: Array[Color] = []
+	for b in range(LOTES * LOTES):
+		altos.append_array(blds[b][1])
+		col_altos.append_array(cols[b][1])
+		if blds[b][0].is_empty():
+			continue
+		var mi := _multi(blds[b][0], mat_b, cols[b][0])
+		# Desde la cámara inicial el centro del bloque más lejano queda a ≤ 1,45 × _distancia: con 1,8 × (y margen de 0,1) nada cambia a la distancia normal.
+		mi.visibility_range_end = _distancia * ALCANCE_BAJOS
+		mi.visibility_range_end_margin = _distancia * 0.1
+		_escena.add_child(mi)
+	if not altos.is_empty():
+		_escena.add_child(_multi(altos, mat_b, col_altos))
 	_actualizar_camara()
 
 

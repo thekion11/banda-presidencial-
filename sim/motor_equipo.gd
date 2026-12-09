@@ -59,8 +59,9 @@ func despedir(id: String) -> Dictionary:
 
 func afinidad(id: String) -> float:
 	## 1 = misma ideología que el partido; 0 = distancia mayor o igual a `distancia_max` (ejes eco/inst de data/ideologia.json).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var ide: Dictionary = asesores[id]["ideologia"]
-	var dist := Vector2(float(ide["eco"]) - float(m.estado.partido.get("eje_eco", 0.0)), float(ide["inst"]) - float(m.estado.partido.get("eje_inst", 0.0))).length()
+	var dist := Vector2(float(ide["eco"]) - float(_m.estado.partido.get("eje_eco", 0.0)), float(ide["inst"]) - float(_m.estado.partido.get("eje_inst", 0.0))).length()
 	return clampf(1.0 - dist / float(_cfg()["distancia_max"]), 0.0, 1.0)
 
 
@@ -76,8 +77,9 @@ func movimientos_extra() -> int:
 
 func mult_categoria(categoria: String) -> float:
 	## Multiplicador de efecto para una categoría de cartas según los asesores (bueno o malo).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var mult := 1.0
-	for id in m.estado.asesores:
+	for id in _m.estado.asesores:
 		for clave in _CLAVES_EFECTO:
 			var ef: Dictionary = asesores[id][clave]
 			if ef["tipo"] == "categoria" and ef["categoria"] == categoria:
@@ -90,8 +92,9 @@ const _CLAVES_EFECTO: Array[String] = ["efecto_positivo", "efecto_negativo"]
 
 func efectos_amanecer() -> void:
 	## Efectos de indicador de los asesores, una vez por turno de gobierno.
-	for id in m.estado.asesores:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	for id in _m.estado.asesores:
 		for clave in ["efecto_positivo", "efecto_negativo"]:
 			var ef: Dictionary = asesores[id][clave]
 			if ef["tipo"] == "indicador":
-				m.fx.aplicar_efecto(ef, _factor(id, ef, clave == "efecto_positivo"), "")
+				_m.fx.aplicar_efecto(ef, _factor(id, ef, clave == "efecto_positivo"), "")

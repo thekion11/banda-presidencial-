@@ -3,9 +3,12 @@
 
 Cuatro bucles sin costura (8 compases cada uno): campaña (mayor, esperanzada), gobierno (solemne),
 oposición (dórica, inquieta) y tensión (votaciones: pulso grave y reloj). Requiere numpy y ffmpeg con libvorbis.
-Uso: python3 tools/audio/generar_musica.py
+Ítem 201 de MEJORAS_PRUEBA_03DIC: pistas cortas para la noche de la elección (musica_eleccion) y para el fin de
+la partida (musica_fin).
+Uso: python3 tools/audio/generar_musica.py [nombre ...]   (sin nombres, todas; con nombres, solo esas, p. ej. musica_fin)
 """
 import subprocess
+import sys
 import tempfile
 import wave
 from pathlib import Path
@@ -95,7 +98,12 @@ def pista(bpm, compases, acordes, arpegio, paso_arp, vol_arp, golpes, extra=None
     return buf / (np.max(np.abs(buf)) + 1e-9) * 0.55
 
 
+SOLO = set(sys.argv[1:])
+
+
 def guardar(nombre, x):
+    if SOLO and nombre not in SOLO:
+        return
     with tempfile.TemporaryDirectory() as d:
         wav = Path(d) / (nombre + ".wav")
         with wave.open(str(wav), "wb") as w:
@@ -126,6 +134,13 @@ def main():
             poner(tic(0.06), c * compas + k * negra + negra / 2)
     guardar("musica_tension", pista(100, 8, [[50, 51, 57], [50, 51, 57], [50, 53, 58], [49, 52, 57]],
                                     [0, 1], 60 / 100, 0.05, [0, 1, 2, 3], reloj))
+
+    # Elección (ítem 201): la mayor con el cuarto grado prestado, pulso de corcheas y timbal en 1 y 3 (expectación que se resuelve).
+    guardar("musica_eleccion", pista(104, 8, [[57, 61, 64], [62, 65, 69], [57, 61, 64], [64, 68, 71]],
+                                     [0, 1, 2, 1], 60 / 104 / 2, 0.12, [0, 2]))
+    # Fin (ítem 201): si bemol mayor lento, I - iii - IV - I, arpegio en blancas (balance del mandato, reflexivo).
+    guardar("musica_fin", pista(64, 8, [[58, 62, 65], [62, 65, 69], [63, 67, 70], [58, 62, 65]],
+                                [0, 1, 2], 60 / 64 * 2, 0.13, [0]))
 
 
 if __name__ == "__main__":

@@ -43,11 +43,26 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 	if int(guardado["version"]) < ValidarGuardado.VERSION_ETAPA_PREVIA and partido.has("previa"):
 		partido = partido.duplicate(true)
 		partido.erase("previa")  # migración: un guardado de versión ≤ 12 empieza en la campaña con candidaturas automáticas
+	if int(guardado["version"]) < ValidarGuardado.VERSION_SEMANA_PARTIDO and partido.has("semana_partido"):
+		partido = partido.duplicate(true)
+		partido.erase("semana_partido")  # migración desde la 17: sin semana del partido, mismo calendario de la etapa previa que antes (§ER)
 	var motor := crear(datos, int(guardado["semilla"]), partido)
-	for e in guardado["entradas"]:
+	motor.economia.diferir_informe = true  # los informes de las semanas que se reproducen no se muestran: solo el de la última se completa (§EX)
+	var entradas: Array = guardado["entradas"]
+	var ultimo_cierre := entradas.size() - 1
+	while ultimo_cierre >= 0 and String(entradas[ultimo_cierre]["tipo"]) != "cerrar":
+		ultimo_cierre -= 1
+	motor.fx.motivos_activos = ultimo_cierre < 0  # los motivos se vacían en cada cierre: solo cuentan desde el último (§EX)
+	for i in range(entradas.size()):
+		var e: Dictionary = entradas[i]
+		if i == ultimo_cierre:
+			motor.fx.motivos_activos = true
 		match String(e["tipo"]):
 			"jugar":
 				motor.cartas.jugar_carta(int(e["idx"]), String(e["ministro"]), String(e["region"]), bool(e.get("delegada", false)))
+			"cerrar":
+				# después de «jugar», la entrada más frecuente: el match compara los tipos en orden (§EX)
+				motor.terminar_turno()
 			"gabinete":
 				motor.elegir_gabinete(e["ids"])
 			"asesor":
@@ -77,6 +92,8 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				motor.aprobar_propuesta(String(e["prop"]), String(e["variante"]), String(e["region"]), e.get("custom", {}), e.get("nombres", {}))
 			"presentar":
 				motor.agenda.presentar(String(e["carta"]), String(e["urgencia"]), String(e["ministro"]), bool(e["delegar"]), String(e["region"]))
+			"reingresar":
+				motor.agenda.reingresar_reducida(String(e["carta"]), String(e["urgencia"]))
 			"sectra":
 				motor.impulsar_proyecto(String(e["pid"]))
 			"continuar":
@@ -114,10 +131,14 @@ static func reproducir(datos: Dictionary, guardado: Dictionary) -> MotorTurno:
 				motor.mod.previa.pactar(String(e["id"]), String(e["accion"]) == "firmar")
 			"inscribir":
 				motor.mod.previa.inscribir(String(e["region"]), int(e["mujeres"]), int(e["hombres"]))
-			"cerrar":
-				motor.terminar_turno()
 			"eleccion":
 				var r := motor.resolver_eleccion_presidencial()
 				if bool(r["electo"]) or bool(r["balotaje"]):
 					motor.iniciar_turno()
+	motor.economia.diferir_informe = false
+	motor.fx.motivos_activos = true
+	for ev in motor.ultimos_eventos:
+		if ev.has("informe"):
+			motor.economia.completar_informe(ev["informe"])
+			ev["descripcion"] = motor.economia.descripcion_informe(ev["informe"])
 	return motor

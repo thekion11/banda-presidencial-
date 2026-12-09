@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Genera los efectos de sonido de game/audio/*.wav (síntesis propia: senoidales con envolvente y ruido filtrado; sin muestras de terceros).
-Uso: python3 tools/audio/generar_sonidos.py"""
+Uso: python3 tools/audio/generar_sonidos.py [nombre ...]   (sin nombres, todos; con nombres, solo esos)"""
 import math
+import sys
 import random
 import struct
 import wave
@@ -45,13 +46,52 @@ def ruido(dur, vol=0.3, decay=20.0, lp=0.3):
     return out
 
 
+def metal(f, dur, vol=0.35, ataque=0.03, caida=2.5):
+    """Bronce sintetizado (fanfarria): armónicos 1 a 6 con ataque breve y caída lenta, y un vibrato leve."""
+    out = []
+    for i in range(int(SR * dur)):
+        t = i / SR
+        env = min(1.0, t / ataque) * math.exp(-caida * t)
+        ff = f * (1 + 0.004 * math.sin(2 * math.pi * 5.5 * t))
+        v = sum(math.sin(2 * math.pi * ff * k * t) / (k ** 1.3) for k in range(1, 7))
+        out.append(vol * env * v)
+    return out
+
+
+def multitud(dur, vol=0.5):
+    """Multitud lejana (ítem 69): muchas «voces» de ruido filtrado con su propio vaivén, una oleada que crece y cae, y aplausos sueltos."""
+    rng = random.Random(11)
+    n = int(SR * dur)
+    out = [0.0] * n
+    for _ in range(14):
+        lp, fase, vel = rng.uniform(0.04, 0.12), rng.uniform(0, 6.28), rng.uniform(1.5, 4.0)
+        y = 0.0
+        for i in range(n):
+            y += (rng.uniform(-1, 1) - y) * lp
+            out[i] += y * (0.6 + 0.4 * math.sin(2 * math.pi * vel * i / SR + fase))
+    for _ in range(40):  # aplausos: chasquidos cortos y agudos
+        i0 = int(rng.uniform(0.15, 0.8) * n)
+        for k in range(int(SR * 0.012)):
+            if i0 + k < n:
+                out[i0 + k] += rng.uniform(-1, 1) * 0.9 * math.exp(-k / (SR * 0.003))
+    for i in range(n):
+        t = i / n
+        out[i] *= vol * min(1.0, t / 0.25) * min(1.0, (1 - t) / 0.35)
+    return out
+
+
 def guardar(nombre, datos):
+    if SOLO and nombre not in SOLO:
+        return
     m = max(0.001, max(abs(x) for x in datos))
     with wave.open(str(SALIDA / f"{nombre}.wav"), "w") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(b"".join(struct.pack("<h", int(max(-1, min(1, x / m * 0.8)) * 32000)) for x in datos))
+
+
+SOLO = set(sys.argv[1:])
 
 
 def main() -> None:
@@ -67,6 +107,17 @@ def main() -> None:
     # Ítems 206 y 207 de MEJORAS_PRUEBA_03DIC: pluma de la firma (roce de ruido agudo en tres trazos) y mazo de la votación (dos golpes graves)
     guardar("pluma", secuencia([(ruido(0.16, 0.4, decay=8, lp=0.7), 0.04), (ruido(0.12, 0.35, decay=10, lp=0.7), 0.03), (ruido(0.22, 0.4, decay=6, lp=0.7), 0.0)]))
     guardar("mazo", secuencia([(mezcla(tono(110, 0.18, 0.6, decay=22, arm=2.7), ruido(0.05, 0.5, decay=60, lp=0.2)), 0.12), (mezcla(tono(110, 0.3, 0.7, decay=16, arm=2.7), ruido(0.06, 0.6, decay=50, lp=0.2)), 0.0)]))
+
+    # Ítem 50: ley aprobada (campana brillante que sube a la octava) y ley rechazada (caída menor con zumbido grave), distintos de exito y error
+    guardar("ley_aprobada", secuencia([(tono(523, 0.1, decay=12, arm=2.0), 0.0), (tono(659, 0.1, decay=12, arm=2.0), 0.0), (tono(784, 0.1, decay=12, arm=2.0), 0.0),
+                                       (mezcla(tono(1047, 0.6, 0.4, decay=4.5, arm=2.76), tono(523, 0.6, 0.25, decay=4), tono(659, 0.6, 0.18, decay=4)), 0.0)]))
+    guardar("ley_rechazada", secuencia([(tono(392, 0.16, 0.45, decay=8, arm=1.5), 0.02), (tono(311, 0.16, 0.45, decay=8, arm=1.5), 0.02),
+                                        (mezcla(tono(233, 0.5, 0.5, decay=5, arm=1.5), tono(117, 0.5, 0.3, decay=5, arm=3.0)), 0.0)]))
+    # Ítem 54: fanfarria corta del cambio de mando (sol - do - mi - sol en bronce, acorde final sostenido)
+    guardar("fanfarria", secuencia([(metal(392, 0.16, caida=6), 0.0), (metal(523, 0.16, caida=6), 0.0), (metal(659, 0.16, caida=6), 0.0),
+                                    (mezcla(metal(784, 1.1, 0.4, caida=2.2), metal(523, 1.1, 0.3, caida=2.2), metal(392, 1.1, 0.25, caida=2.2)), 0.0)]))
+    # Ítem 69: multitud lejana en las giras a terreno y las visitas de Estado
+    guardar("multitud", multitud(1.8))
 
 
 if __name__ == "__main__":

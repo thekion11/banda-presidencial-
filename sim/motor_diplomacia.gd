@@ -28,9 +28,10 @@ func _cfg() -> Dictionary:
 
 func _st() -> Dictionary:
 	## Estado (solo lectura; se escribe al actuar). Las membresías ganadas duran toda la partida; las gestiones y la candidatura son de cada gobierno.
-	var st: Dictionary = m.estado.extra.get("dip", {})
-	var limpio := {"ciclo": m.estado.ciclo, "miembro": st.get("miembro", {}), "gestion": {}, "cs": {"fase": "", "desde": 0, "apoyo": {}, "ultima_gestion": -1, "ultimo_voto": 0, "votos": 0, "resueltas": 0}}
-	if st.is_empty() or int(st["ciclo"]) != m.estado.ciclo:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var st: Dictionary = _m.estado.extra.get("dip", {})
+	var limpio := {"ciclo": _m.estado.ciclo, "miembro": st.get("miembro", {}), "gestion": {}, "cs": {"fase": "", "desde": 0, "apoyo": {}, "ultima_gestion": -1, "ultimo_voto": 0, "votos": 0, "resueltas": 0}}
+	if st.is_empty() or int(st["ciclo"]) != _m.estado.ciclo:
 		if not st.is_empty() and String(st["cs"]["fase"]) in ["asiento", "espera"]:  # el asiento y la espera siguen su calendario aunque cambie el gobierno
 			limpio["cs"] = st["cs"]
 		return limpio
@@ -49,12 +50,13 @@ func _candidato(id: String) -> Dictionary:
 
 
 func _aplicar(efectos: Array) -> Array:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var hechos: Array = []
 	for ef in efectos:
 		var e2 := {"ind": ef["ind"], "delta": float(ef["delta"])}
 		if String(ef["ind"]) == "aprobacion":
 			e2["alcance"] = "nacional"
-		m.fx.aplicar_efecto(e2, 1.0, "")
+		_m.fx.aplicar_efecto(e2, 1.0, "")
 		hechos.append({"ind": ef["ind"], "delta": float(ef["delta"])})
 	return hechos
 
@@ -67,7 +69,8 @@ func _registrar(accion: String, a: String = "") -> void:
 
 func estado_organismo(id: String) -> String:
 	## Situación de Chile en el organismo en esta partida: la real del catálogo, o «miembro» si ya ganó el ingreso. "" si no existe.
-	for o in m.mod.mundo.catalogo.get("organismos", []):
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	for o in _m.mod.mundo.catalogo.get("organismos", []):
 		if String(o["id"]) == id:
 			return "miembro" if bool(_st()["miembro"].get(id, false)) else String(o["estado_chile"])
 	return ""
@@ -75,15 +78,16 @@ func estado_organismo(id: String) -> String:
 
 func prob_ingreso(id: String) -> float:
 	## Probabilidad de que la gestión de ingreso resulte: depende de la relación media con los países clave. 0 si no es un candidato.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _candidato(id)
 	if c.is_empty():
 		return 0.0
 	var ing: Dictionary = _cfg()["ingresos"]
 	var suma := 0.0
 	for iso in c["paises_clave"]:
-		suma += m.mod.mundo.relacion(String(iso))
+		suma += _m.mod.mundo.relacion(String(iso))
 	var media := suma / float((c["paises_clave"] as Array).size())
-	return clampf(float(c["exito_base"]) + float(ing["exito_por_relacion"]) * (media - float(m.catalogo_leyes["mundo"]["relacion_neutral"])), float(ing["exito_min"]), float(ing["exito_max"]))
+	return clampf(float(c["exito_base"]) + float(ing["exito_por_relacion"]) * (media - float(_m.catalogo_leyes["mundo"]["relacion_neutral"])), float(ing["exito_min"]), float(ing["exito_max"]))
 
 
 func verificar_ingreso(id: String) -> Dictionary:
@@ -108,7 +112,8 @@ func semanas_gestion() -> int:
 
 
 func _hacer(accion: String, a: String) -> Dictionary:
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
 	var cfg := _cfg()
 	var st: Dictionary = _st().duplicate(true)
 	var cs: Dictionary = st["cs"]
@@ -119,7 +124,7 @@ func _hacer(accion: String, a: String) -> Dictionary:
 			if not bool(v["ok"]):
 				return v
 			_registrar(accion, a)
-			m.fx.sumar_ind("capital", -float(v["costo_capital"]))
+			_m.fx.sumar_ind("capital", -float(v["costo_capital"]))
 			st["gestion"] = {"id": a, "hasta": _ahora() + int(v["semanas"])}
 			e.extra["dip"] = st
 			return {"ok": true, "semanas": int(v["semanas"])}
@@ -137,7 +142,7 @@ func _hacer(accion: String, a: String) -> Dictionary:
 				st["miembro"][id] = true
 				hechos = _aplicar(cand["efectos"])
 				for iso in cand["relaciones"].keys():
-					m.mod.mundo.sumar_relacion(String(iso), float(cand["relaciones"][iso]))
+					_m.mod.mundo.sumar_relacion(String(iso), float(cand["relaciones"][iso]))
 			e.extra["dip"] = st
 			e.registrar_accion("ingreso_organismo", {"id": id, "exito": exito})
 			return {"ok": true, "exito": exito, "id": id, "efectos": hechos}
@@ -146,7 +151,7 @@ func _hacer(accion: String, a: String) -> Dictionary:
 			if not bool(v["ok"]):
 				return v
 			_registrar(accion)
-			m.fx.sumar_ind("capital", -float(v["costo_capital"]))
+			_m.fx.sumar_ind("capital", -float(v["costo_capital"]))
 			st["cs"] = {"fase": "campana", "desde": _ahora(), "apoyo": {}, "ultima_gestion": -1, "ultimo_voto": 0, "votos": 0, "resueltas": 0}
 			e.extra["dip"] = st
 			return {"ok": true, "semanas": int(c["semanas_campana"])}
@@ -155,7 +160,7 @@ func _hacer(accion: String, a: String) -> Dictionary:
 			if not bool(v["ok"]):
 				return v
 			_registrar(accion, a)
-			m.fx.sumar_ind("capital", -float(v["costo_capital"]))
+			_m.fx.sumar_ind("capital", -float(v["costo_capital"]))
 			cs["apoyo"][a] = int(cs["apoyo"].get(a, 0)) + 1
 			cs["ultima_gestion"] = _ahora()
 			e.extra["dip"] = st
@@ -166,7 +171,7 @@ func _hacer(accion: String, a: String) -> Dictionary:
 			_registrar(accion)
 			_azar.seed = Huella.fnv32("%d:%d:dip:consejo" % [e.semilla, int(cs["desde"])])
 			var votos := 1  # el voto de Chile
-			for p in m.mod.mundo.paises():
+			for p in _m.mod.mundo.paises():
 				if _puntaje(p, cs) + _azar.randf_range(-float(c["ruido_voto"]), float(c["ruido_voto"])) >= float(c["umbral_voto"]):
 					votos += 1
 			var gano := votos >= votos_necesarios()
@@ -183,7 +188,7 @@ func _hacer(accion: String, a: String) -> Dictionary:
 			var o: Dictionary = r["opciones"][a]
 			for bloque in o["bloques"].keys():
 				for iso in c["bloques"][bloque]:
-					m.mod.mundo.sumar_relacion(String(iso), float(o["bloques"][bloque]))
+					_m.mod.mundo.sumar_relacion(String(iso), float(o["bloques"][bloque]))
 			cs["ultimo_voto"] = _ahora()
 			cs["resueltas"] = int(cs["resueltas"]) + 1
 			e.extra["dip"] = st
@@ -232,10 +237,11 @@ func _puntaje(p: Dictionary, cs: Dictionary) -> float:
 
 func votos_estimados() -> int:
 	## Votos que se esperan hoy (valor esperado, sin azar): cada país aporta su probabilidad de votar a favor; incluye el voto de Chile.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["consejo"]
 	var cs: Dictionary = _st()["cs"]
 	var suma := 1.0
-	for p in m.mod.mundo.paises():
+	for p in _m.mod.mundo.paises():
 		suma += clampf((_puntaje(p, cs) + float(c["ruido_voto"]) - float(c["umbral_voto"])) / (float(c["ruido_voto"]) + float(c["ruido_voto"])), 0.0, 1.0)
 	return roundi(suma)
 
@@ -260,12 +266,13 @@ func verificar_candidatura() -> Dictionary:
 
 func verificar_gestion(grupo: String) -> Dictionary:
 	## ¿Se puede hacer una gestión de apoyo con este grupo regional esta semana? {ok, costo_capital} o {ok:false, razon}.
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
 	var g: Dictionary = _cfg()["consejo"]["gestion_grupo"]
 	var cs: Dictionary = _st()["cs"]
 	if e.etapa != "gobierno" or fase_consejo() != "campana":
 		return {"ok": false, "razon": "dip_fuera_de_etapa"}
-	if not (m.catalogo_leyes["mundo"]["relacion_base_grupo"] as Dictionary).has(grupo) or int(cs["apoyo"].get(grupo, 0)) >= int(g["max_por_grupo"]):
+	if not (_m.catalogo_leyes["mundo"]["relacion_base_grupo"] as Dictionary).has(grupo) or int(cs["apoyo"].get(grupo, 0)) >= int(g["max_por_grupo"]):
 		return {"ok": false, "razon": "dip_opcion_invalida"}
 	if int(cs["ultima_gestion"]) == _ahora():
 		return {"ok": false, "razon": "dip_ya_esta_semana"}

@@ -42,19 +42,36 @@ func catalogo() -> Array:
 
 func bono_semanal() -> float:
 	## Aprobación que suman los logros cada semana (0 en una partida con trucos).
-	if m.mod.trucos.con_trucos():
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.mod.trucos.con_trucos():
 		return 0.0
+	var ya := desbloqueados()
 	var c := _cfg()
+	var clave := [c["bono_promesas"], c["id_promesas"], c["bono_por_logro"], ya.size()]
+	if _b_ya != null and is_same(ya, _b_ya) and clave == _b_clave:
+		return _b_total  # mismos logros y misma configuración que la semana anterior: misma suma (§EX)
 	var total := 0.0
-	for id in desbloqueados():
+	for id in ya:
 		total += float(c["bono_promesas"]) if String(id) == String(c["id_promesas"]) else float(c["bono_por_logro"])
+	_b_ya = ya
+	_b_clave = clave
+	_b_total = total
 	return total
+
+
+var _b_ya: Variant = null  # caché de bono_semanal: diccionario de logros, su tamaño y la suma
+var _b_clave: Array = []
+var _b_total := 0.0
 
 
 func _pendientes(e: EstadoSimulacion) -> int:
 	## Promesas sin cumplir, contadas una vez por revisión (-1 = aún no contadas).
 	if _n_pend < 0:
-		_n_pend = e.promesas_pendientes().size()
+		var n := 0
+		for p in e.promesas_campana:  # = promesas_pendientes().size(), sin armar el arreglo
+			if not bool(p.get("cumplida", false)):
+				n += 1
+		_n_pend = n
 	return _n_pend
 
 
@@ -88,22 +105,78 @@ func revisar() -> Array[String]:
 	var ya := desbloqueados()
 	var d: Dictionary = {}  # copia solo si algo se desbloquea
 	_n_pend = -1
-	for l in _cfg()["catalogo"]:
-		if not ya.has(l["id"]) and not d.has(l["id"]) and _cumple(l["condicion"], e):
+	var cat: Array = _cfg()["catalogo"]
+	if _c_n != cat.size():
+		_compilar(cat)
+		_c_ya = null
+	if _c_ya == null or not is_same(ya, _c_ya) or ya.size() != _c_ya_n:  # solo se revisan los logros que faltan (§EX)
+		_c_ya = ya
+		_c_ya_n = ya.size()
+		_c_falta.clear()
+		for i in range(_c_ids.size()):
+			if not ya.has(_c_ids[i]):
+				_c_falta.append(i)
+	for i in _c_falta:
+		var id := _c_ids[i]
+		if not ya.has(id) and not d.has(id) and _cumple_i(i, e):
 			if d.is_empty():
 				d = ya.duplicate()
-			d[l["id"]] = _m.eventos.semana_abs()
-			nuevos.append(String(l["id"]))
+			d[id] = _m.eventos.semana_abs()
+			nuevos.append(id)
 	if not nuevos.is_empty():
 		e.extra["logros"] = d
 	return nuevos
 
 
+var _c_n := -1  # condiciones del catálogo leídas una vez en arrays (§EX): id, tipo (índice en TIPOS), campo o indicador y valor
+var _c_ids := PackedStringArray()
+var _c_tipo := PackedInt32Array()
+var _c_arg := PackedStringArray()
+var _c_val: Array = []
+var _c_ya: Variant = null  # diccionario de logros con que se armó _c_falta (y su tamaño): mientras sea el mismo, los ya desbloqueados no se revisan
+var _c_ya_n := 0
+var _c_falta := PackedInt32Array()
+const TIPOS := ["promesas_todas", "promesas_frac", "ind_min", "conteo_min", "semanas_gobierno"]
+
+
+func _compilar(cat: Array) -> void:
+	_c_n = cat.size()
+	_c_ids.clear()
+	_c_tipo.clear()
+	_c_arg.clear()
+	_c_val.clear()
+	for l in cat:
+		var cond: Dictionary = l["condicion"]
+		_c_ids.append(String(l["id"]))
+		_c_tipo.append(TIPOS.find(String(cond["tipo"])))
+		_c_arg.append(String(cond.get("ind", cond.get("campo", ""))))
+		_c_val.append(cond.get("valor", null))
+
+
+func _cumple_i(i: int, e: EstadoSimulacion) -> bool:
+	## = _cumple(condición i del catálogo, e), sin leer la condición ni comparar su tipo como texto.
+	match _c_tipo[i]:
+		0:
+			return not e.promesas_campana.is_empty() and _pendientes(e) == 0
+		1:
+			if e.promesas_campana.is_empty():
+				return false
+			return float(e.promesas_campana.size() - _pendientes(e)) / float(e.promesas_campana.size()) >= float(_c_val[i])
+		2:
+			return float(e.indicadores.get(_c_arg[i], 0.0)) >= float(_c_val[i])
+		3:
+			return (e.get(_c_arg[i]) as Array).size() >= int(_c_val[i])
+		4:
+			return e.turno_actual >= int(_c_val[i])
+	return false
+
+
 func amanecer() -> void:
 	## Paso 1 (gobierno): revisa logros y aplica el bono semanal, después del piso y de la luna de miel.
-	if m.estado.etapa != "gobierno" or _cfg().is_empty():
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.estado.etapa != "gobierno" or _cfg().is_empty():
 		return
 	revisar()
 	var b := bono_semanal()
 	if b > 0.0:
-		m.fx.sumar_ind("aprobacion", b, String(_cfg()["texto_motivo"]))
+		_m.fx.sumar_ind("aprobacion", b, String(_cfg()["texto_motivo"]))

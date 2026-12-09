@@ -123,7 +123,7 @@ func _ready() -> void:
 	if AjustesEscritorio.otra_instancia():  # dos ventanas sobre el mismo guardado se pisarían la partida
 		_avisar_atras.call_deferred("Ya hay otra ventana del juego abierta con este guardado. Cierra una para no perder partidas.")
 	get_tree().node_added.connect(_al_agregar)  # todo botón del juego se hunde y rebota al tocarlo (Movimiento.presion)
-	mostrar_menu()
+	mostrar_menu(); ComiteMapa3D.precalentar.call_deferred(self)  # §EV: shaders del Comité 3D mientras se ve el menú
 	SesionApp.al_arrancar.call_deferred(self)  # el SO mató la app en segundo plano: se vuelve a la pantalla en que estaba
 
 
@@ -226,7 +226,7 @@ func _iniciar_campana(partido: Dictionary, directo: bool = false) -> void:
 	if f != null:
 		f.store_string(JSON.stringify(partido)); f.close()
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(RUTA_ULTIMA))
-	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false))  # partida nueva: etapa previa (§DZ); el guardado lo recuerda
+	partido = partido.duplicate(true); partido["previa"] = bool(datos["leyes"].get("etapa_previa", {}).get("activo", false)); partido["semana_partido"] = partido["previa"] and bool(datos["leyes"]["etapa_previa"].get("semana_partido", {}).get("activo", false))  # partida nueva: etapa previa (§DZ) con la semana del partido (§ER); el guardado lo recuerda
 	var semilla := int(Time.get_unix_time_from_system()) % 2000000000
 	var anterior := motor
 	motor = Partida.crear(datos, semilla, partido)
@@ -300,13 +300,13 @@ func mostrar_dia(repetir_eventos: bool = true) -> void:
 	if PanelGabinete.transicion_pendiente(motor):  # recién ganada la elección (también al continuar un guardado): primero el gabinete
 		mostrar_gabinete()
 		return
-	Musica.etapa(motor.estado.etapa)
+	Musica.etapa(motor.estado.etapa, Musica.es_semana_eleccion(motor.estado, int(datos["leyes"]["hemiciclo"]["semanas_campana"])))  # ítem 64
 	var d := PantallaDia.new()
 	d.motor = motor
 	d.datos = datos
 	d.geo = geo
 	d.reabrir = not repetir_eventos  # rearmado por cambio de formato: no vuelve a pasar los eventos de la semana ya vistos
-	d.accion_hecha.connect(func() -> void: guardar(); Particulas.revisar_legado(get_tree(), motor.estado))  # §DT-7: serpentinas al cumplir una meta de legado
+	d.accion_hecha.connect(func() -> void: guardar(); Particulas.revisar_legado(get_tree(), motor.estado); Musica.realce(Musica.es_semana_eleccion(motor.estado, int(datos["leyes"]["hemiciclo"]["semanas_campana"]))))  # §DT-7: serpentinas al cumplir una meta de legado
 	d.terminado.connect(mostrar_fin)
 	d.transicion.connect(func() -> void:
 		guardar()

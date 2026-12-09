@@ -3,7 +3,8 @@ extends RefCounted
 ## Validación estructural previa a reproducir un guardado por eventos (GDScript no captura errores en ejecución): semilla, partido y entradas con las claves y tipos
 ## que usa Partida.reproducir. La tabla ENTRADAS documenta además el formato del guardado. Un guardado que no pasa se descarta antes de tocar el motor.
 
-const VERSION := 17  # última subida: 17, entrada «ext» mundo/destino (carta exterior arrastrada a un país, §EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
+const VERSION := 19  # última subida: 19, entrada «reingresar» (versión reducida de una ley rechazada, §EW); 18, marca «semana_partido» del partido y entrada partido_org «cargo» (§ER); 17, entrada «ext» mundo/destino (carta exterior arrastrada a un país, §EE); 16: entrada «ext» del módulo «remocion» (§EG); 15: partido estructurado. versión del formato del guardado: subirla al cambiar claves del archivo o de las entradas (tests/test_formato_guardado.gd lo exige)
+const VERSION_SEMANA_PARTIDO := 18  # primera versión con la semana del partido (§ER): antes la marca se descarta al cargar
 const VERSION_ETAPA_PREVIA := 13  # primera versión con etapa previa (§DZ); si otra rama sube VERSION antes, se reajusta solo este número
 const INDICADORES := ["aprobacion", "capital", "cohesion", "fiscal", "riesgo_ejecucion", "viviendas_anio"]
 const S := TYPE_STRING
@@ -15,7 +16,7 @@ const A := TYPE_ARRAY
 const ENTRADAS := {
 	"jugar": {"idx": I, "ministro": S, "region": S}, "gabinete": {"ids": A}, "asesor": {"accion": S, "id": S}, "coalicion": {"accion": S, "id": S},
 	"cuota": {"id": S, "clase": S, "valor": S, "quitar": B}, "meta": {"meta": S}, "sector": {"sector": S, "dir": I}, "errores": {}, "recompensa": {}, "red": {"idx": I, "accion": S}, "opo": {"accion": S, "id": S}, "camp": {"accion": S, "a": S, "b": S, "c": S}, "ext": {"modulo": S, "accion": S, "a": S, "b": S}, "acelerar": {"idx": I}, "adp": {"accion": S, "id": S, "perfil": S},
-	"aprobar_propuesta": {"prop": S, "variante": S, "region": S}, "sectra": {"pid": S}, "continuar": {}, "decision": {"evento": S, "idx": I}, "presentar": {"carta": S, "urgencia": S, "ministro": S, "region": S, "delegar": B}, "cerrar": {}, "eleccion": {}, "bala": {"id": S, "objetivo": I, "reducida": B}, "presupuesto": {"accion": S, "slot": S, "nivel": S, "prio": A},
+	"aprobar_propuesta": {"prop": S, "variante": S, "region": S}, "sectra": {"pid": S}, "continuar": {}, "decision": {"evento": S, "idx": I}, "presentar": {"carta": S, "urgencia": S, "ministro": S, "region": S, "delegar": B}, "reingresar": {"carta": S, "urgencia": S}, "cerrar": {}, "eleccion": {}, "bala": {"id": S, "objetivo": I, "reducida": B}, "presupuesto": {"accion": S, "slot": S, "nivel": S, "prio": A},
 	"canje_promesa": {"idx": I, "carta": S, "pago": S}, "inscribir": {"region": S, "mujeres": I, "hombres": I}, "pacto": {"accion": S, "id": S}, "partido_org": {"accion": S, "region": S, "valor": S}, "ley_presupuestos": {"anio": I, "orientacion": S, "retiros": D, "ajustes": D},
 }
 
@@ -41,8 +42,9 @@ static func partido_valido(p: Variant) -> bool:
 	for k in ["eje_eco", "eje_inst"]:
 		if p.has(k) and (not _numero(p[k]) or absf(float(p[k])) > 1.0):
 			return false
-	if p.has("previa") and not (p["previa"] is bool):
-		return false
+	for k in ["previa", "semana_partido"]:
+		if p.has(k) and not (p[k] is bool):
+			return false
 	if p.has("escanos_propios") and (not _numero(p["escanos_propios"]) or float(p["escanos_propios"]) < 0.0):
 		return false
 	for k in ["region_bastion", "partido_base", "dificultad", "simbolo", "lema", "base_social"]:
@@ -53,20 +55,32 @@ static func partido_valido(p: Variant) -> bool:
 
 static func entrada_valida(e: Variant) -> bool:
 	## true si la entrada tiene un tipo conocido y las claves obligatorias de ese tipo con su tipo.
-	if not (e is Dictionary) or not (e.get("tipo") is String) or not ENTRADAS.has(e["tipo"]):
+	## Mismas reglas que con `_es`, en línea: se revisa cada entrada de cada guardado que se reproduce (§EX).
+	if not (e is Dictionary):
 		return false
-	var req: Dictionary = ENTRADAS[e["tipo"]]
+	var tipo: Variant = e.get("tipo")
+	if not (tipo is String):
+		return false
+	var req: Variant = ENTRADAS.get(tipo)
+	if req == null:
+		return false
 	for k in req:
-		if not e.has(k) or not _es(e[k], req[k]):
+		var v: Variant = e.get(k)  # clave ausente = null, que no es de ningún tipo pedido (igual que exigir e.has(k))
+		var t: int = req[k]
+		if t == I:
+			if not ((v is int) or ((v is float) and v == floorf(v))):
+				return false
+		elif typeof(v) != t:
 			return false
-	if e["tipo"] == "gabinete":
-		return (e["ids"] as Array).all(func(x: Variant) -> bool: return x is String)
-	if e["tipo"] == "aprobar_propuesta" and ((e.has("custom") and not (e["custom"] is Dictionary)) or (e.has("nombres") and not (e["nombres"] is Dictionary))):
-		return false
-	if e["tipo"] == "presupuesto" and not (e["prio"] as Array).all(func(x: Variant) -> bool: return x is String):
-		return false
-	if e["tipo"] == "jugar" and e.has("delegada") and not (e["delegada"] is bool):
-		return false
+	match String(tipo):
+		"jugar":
+			return not (e.has("delegada") and not (e["delegada"] is bool))
+		"gabinete":
+			return (e["ids"] as Array).all(func(x: Variant) -> bool: return x is String)
+		"aprobar_propuesta":
+			return not ((e.has("custom") and not (e["custom"] is Dictionary)) or (e.has("nombres") and not (e["nombres"] is Dictionary)))
+		"presupuesto":
+			return (e["prio"] as Array).all(func(x: Variant) -> bool: return x is String)
 	return true
 
 

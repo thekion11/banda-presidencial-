@@ -25,11 +25,12 @@ func _cfg() -> Dictionary:
 
 func _entrada() -> Dictionary:
 	## Fila de fechas del ciclo en curso ({} si no hay elección de mitad de mandato en este periodo).
-	if m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.estado.etapa != "gobierno":
 		return {}
 	var filas: Array = _cfg()["elecciones"]
 	for f in filas:
-		if int(f["ciclo"]) == m.estado.ciclo:
+		if int(f["ciclo"]) == _m.estado.ciclo:
 			return f
 	if bool(_cfg()["repetir_cada_gobierno"]) and not filas.is_empty():  # carrera larga: cada gobierno tiene su elección, en la misma semana del mandato
 		return filas[0]
@@ -99,24 +100,26 @@ func avanzar() -> void:
 
 
 func _ofi(id: String, ronda: int, ruido: float) -> float:
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var e := _m.estado
 	var c := _cfg()
 	var eps := VotoRegional.ruido(e.semilla, e.ciclo, ronda, id, ruido)
 	var nac := e.ind("aprobacion") - float(c["voto_neutro"])  # la aprobación nacional (positiva o negativa) arrastra el voto de todas las regiones
 	var ayuda := float(c["peso_aprobacion_nacional"]) * nac + (float(c["bono_aprobacion_positiva"]) if nac > 0.0 else 0.0)
-	return clampf(maxf(float(e.aprobacion_regional[id]) + ayuda + float(c["sesgo"]) + eps, m.regiones.piso_de(id)), 0.0, float(c["tope_voto"]))
+	return clampf(maxf(float(e.aprobacion_regional[id]) + ayuda + float(c["sesgo"]) + eps, _m.regiones.piso_de(id)), 0.0, float(c["tope_voto"]))
 
 
 func _primera(f: Dictionary) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	var e := m.estado
-	m.regiones.refrescar_pisos()
+	var e := _m.estado
+	_m.regiones.refrescar_pisos()
 	var aprobacion := e.ind("aprobacion")  # la que ven los votantes al cerrar la semana, antes de los efectos de la elección
 	var k := float(c["exponente_alcaldias"])
 	var filas: Array[Dictionary] = []
 	var alc_ofi := 0
 	var alc_tot := 0
-	for r in m.regiones.catalogo:
+	for r in _m.regiones.catalogo:
 		var id := String(r["id"])
 		var ofi := _ofi(id, int(c["ronda_primera"]), float(c["ruido"]))
 		var tope := float(c["tope_voto"])
@@ -130,7 +133,7 @@ func _primera(f: Dictionary) -> void:
 		var g_opo := opo * float(c["fragmentacion_gobernador"])
 		if maxf(g_ofi, g_opo) >= float(c["umbral_gobernador"]):
 			gob = "oficialismo" if g_ofi >= g_opo else "oposicion"
-		filas.append({"id": id, "voto_oficialismo": ofi, "voto_oposicion": opo, "voto_otros": otros, "voto_duro": minf(m.regiones.piso_de(id), ofi), "gobernador": gob, "segunda": {}, "alcaldias_oficialismo": alc, "alcaldias_total": total})
+		filas.append({"id": id, "voto_oficialismo": ofi, "voto_oposicion": opo, "voto_otros": otros, "voto_duro": minf(_m.regiones.piso_de(id), ofi), "gobernador": gob, "segunda": {}, "alcaldias_oficialismo": alc, "alcaldias_total": total})
 		alc_ofi += alc
 		alc_tot += total
 	var frac := float(alc_ofi) / float(alc_tot)
@@ -156,13 +159,14 @@ func _contar(res: Dictionary) -> void:
 
 
 func _efectos_primera(res: Dictionary, filas: Array[Dictionary]) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	var e := m.estado
+	var e := _m.estado
 	var ef: Dictionary = c["efectos"][String(res["veredicto"])]
 	var lista: Array = res["efectos"]
 	for ind in ["capital", "cohesion"]:
 		if float(ef[ind]) != 0.0:
-			m.fx.sumar_ind(ind, float(ef[ind]), String(c["texto_motivo"]))
+			_m.fx.sumar_ind(ind, float(ef[ind]), String(c["texto_motivo"]))
 			lista.append({"ind": ind, "delta": float(ef[ind]), "por": String(res["veredicto"])})
 	for id in e.coalicion:
 		e.coalicion[id]["satisfaccion"] = clampf(float(e.coalicion[id]["satisfaccion"]) + float(ef["satisfaccion"]), 0.0, float(_cfg()["tope_voto"]))
@@ -173,30 +177,32 @@ func _efectos_primera(res: Dictionary, filas: Array[Dictionary]) -> void:
 	for fila in filas:  # cada región mueve su aprobación según cuánto superó (o no) el voto neutro; la nacional es su promedio ponderado
 		var id := String(fila["id"])
 		deltas[id] = float(c["aprobacion_region_max"]) * clampf((float(fila["voto_oficialismo"]) - neutro) / neutro, -1.0, 1.0)
-		nacional += float(deltas[id]) * float(m.regiones.pesos[id])
+		nacional += float(deltas[id]) * float(_m.regiones.pesos[id])
 	var tope_nac := float(c["aprobacion_nacional_max"])
 	var escala := tope_nac / absf(nacional) if absf(nacional) > tope_nac else 1.0  # tope del efecto nacional: reduce todas las regiones por igual
 	for id in deltas:
-		m.regiones.aplicar_delta(e, float(deltas[id]) * escala, String(id), 0.0)
-	m.fx.anotar("aprobacion", String(c["texto_motivo"]), e.ind("aprobacion") - antes)
+		_m.regiones.aplicar_delta(e, float(deltas[id]) * escala, String(id), 0.0)
+	_m.fx.anotar("aprobacion", String(c["texto_motivo"]), e.ind("aprobacion") - antes)
 	lista.append({"ind": "aprobacion", "delta": e.ind("aprobacion") - antes, "por": "regiones"})
 
 
 func _efecto_gobernadores(res: Dictionary) -> void:
 	## La ejecución de obras sube o baja con la diferencia entre gobernadores del oficialismo y los demás (se aplica al resolverse la última votación).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
 	var ofi := 0
 	for fila in res["regiones"]:
 		ofi += 1 if fila["gobernador"] == "oficialismo" else 0
 	var d := -float(c["riesgo_por_gobernador"]) * float(2 * ofi - (res["regiones"] as Array).size())
-	m.fx.sumar_ind("riesgo_ejecucion", d, String(c["texto_riesgo"]))
+	_m.fx.sumar_ind("riesgo_ejecucion", d, String(c["texto_riesgo"]))
 	(res["efectos"] as Array).append({"ind": "riesgo_ejecucion", "delta": d, "por": "gobernadores"})
 
 
 func _segunda(f: Dictionary) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	var res: Dictionary = m.estado.intermedias
-	m.regiones.refrescar_pisos()
+	var res: Dictionary = _m.estado.intermedias
+	_m.regiones.refrescar_pisos()
 	var tope := float(c["tope_voto"])
 	for fila in res["regiones"]:
 		if fila["gobernador"] != "segunda_vuelta":
@@ -206,8 +212,8 @@ func _segunda(f: Dictionary) -> void:
 		fila["segunda"] = {"oficialismo": ofi, "oposicion": tope - ofi, "ganador": ganador}
 		fila["gobernador"] = ganador
 	res["vuelta"] = 2
-	res["turno"] = m.estado.turno_actual
-	res["aprobacion_nacional"] = m.estado.ind("aprobacion")
+	res["turno"] = _m.estado.turno_actual
+	res["aprobacion_nacional"] = _m.estado.ind("aprobacion")
 	res["fecha_iso"] = _iso(f, "fecha_segunda")
 	res["segunda_pendiente"] = false
 	_contar(res)

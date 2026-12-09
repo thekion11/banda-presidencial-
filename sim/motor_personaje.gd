@@ -124,10 +124,11 @@ func _cfg() -> Dictionary:
 
 func personaje() -> Dictionary:
 	## Personaje de la partida; sin uno guardado, el derivado de la habilidad (solo lectura, sin efectos).
-	var pj: Dictionary = m.estado.partido.get("personaje", {})
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var pj: Dictionary = _m.estado.partido.get("personaje", {})
 	if not pj.is_empty() or _cfg().is_empty():
 		return pj
-	var hab := String(m.estado.partido.get("habilidad", m.catalogo_leyes["habilidades"]["defecto"]))
+	var hab := String(_m.estado.partido.get("habilidad", _m.catalogo_leyes["habilidades"]["defecto"]))
 	return {"nombre": "", "etapas": trayectoria_de(hab, _cfg()), "rasgos": [], "estilo": String(_cfg()["estilo_defecto"]), "derivado": true}
 
 
@@ -137,9 +138,10 @@ func activo() -> bool:
 
 
 func _st() -> Dictionary:
-	if not m.estado.extra.has("personaje"):
-		m.estado.extra["personaje"] = {"aplicado": 0, "estilo": String(m.estado.partido["personaje"]["estilo"]), "cambio": 0}
-	return m.estado.extra["personaje"]
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not _m.estado.extra.has("personaje"):
+		_m.estado.extra["personaje"] = {"aplicado": 0, "estilo": String(_m.estado.partido["personaje"]["estilo"]), "cambio": 0}
+	return _m.estado.extra["personaje"]
 
 
 func fijar_estilo(nuevo: String) -> void:
@@ -154,20 +156,21 @@ func estilo() -> String:
 
 func amanecer() -> void:
 	## Gobierno: al empezar cada gobierno aplica los mods de biografía y rasgos; cada semana, los del estilo.
-	if not activo() or m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not activo() or _m.estado.etapa != "gobierno":
 		return
 	var st := _st()
 	var c := _cfg()
-	if int(st["aplicado"]) != m.estado.ciclo:
+	if int(st["aplicado"]) != _m.estado.ciclo:
 		if int(st["aplicado"]) == 0:  # puntos de creación de los esqueletos: una sola vez, en el primer gobierno
-			m.fx.sumar_ind("capital", float(c["pasado"]["capital_por_esqueleto"]) * float(pasado().size()), String(c["texto_motivo_pasado"]))
-		st["aplicado"] = m.estado.ciclo
-		var md := mods(m.estado.partido["personaje"], c, m.mod.evolucion.factor_contra())
+			_m.fx.sumar_ind("capital", float(c["pasado"]["capital_por_esqueleto"]) * float(pasado().size()), String(c["texto_motivo_pasado"]))
+		st["aplicado"] = _m.estado.ciclo
+		var md := mods(_m.estado.partido["personaje"], c, _m.mod.evolucion.factor_contra())
 		for k in md:
-			m.fx.sumar_ind(String(k), m.estado.ind(String(k)) * float(md[k]), String(c["texto_motivo"]))
+			_m.fx.sumar_ind(String(k), _m.estado.ind(String(k)) * float(md[k]), String(c["texto_motivo"]))
 	var sem: Dictionary = c["estilos"][String(st["estilo"])]["semanal"]
 	for k in sem:
-		m.fx.sumar_ind(String(k), float(sem[k]), String(c["texto_motivo_estilo"]))
+		_m.fx.sumar_ind(String(k), float(sem[k]), String(c["texto_motivo_estilo"]))
 	_semana_pasado()
 	_semana_relaciones()
 	_semana_prensa()
@@ -175,13 +178,14 @@ func amanecer() -> void:
 
 func verificar_cambio(nuevo: String) -> Dictionary:
 	## ¿Se puede cambiar al estilo `nuevo`? Una vez por gobierno, con capital suficiente.
-	if not activo() or m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not activo() or _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "personaje_sin_gobierno"}
 	if not _cfg()["estilos"].has(nuevo) or nuevo == estilo():
 		return {"ok": false, "razon": "personaje_estilo"}
-	if int(_st()["cambio"]) == m.estado.ciclo:
+	if int(_st()["cambio"]) == _m.estado.ciclo:
 		return {"ok": false, "razon": "personaje_estilo_usado"}
-	if m.estado.ind("capital") < float(_cfg()["costo_cambio_estilo"]):
+	if _m.estado.ind("capital") < float(_cfg()["costo_cambio_estilo"]):
 		return {"ok": false, "razon": "personaje_sin_capital"}
 	return {"ok": true}
 
@@ -197,11 +201,12 @@ func cambiar_estilo(nuevo: String) -> Dictionary:
 
 
 func _aplicar_cambio(nuevo: String) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var st := _st()
 	st["estilo"] = nuevo
-	st["cambio"] = m.estado.ciclo
-	m.fx.sumar_ind("capital", -float(_cfg()["costo_cambio_estilo"]), String(_cfg()["texto_motivo_estilo"]))
-	m.estado.registrar_accion("personaje_estilo", {"estilo": nuevo})
+	st["cambio"] = _m.estado.ciclo
+	_m.fx.sumar_ind("capital", -float(_cfg()["costo_cambio_estilo"]), String(_cfg()["texto_motivo_estilo"]))
+	_m.estado.registrar_accion("personaje_estilo", {"estilo": nuevo})
 
 
 func reproducir(ent: Dictionary) -> void:
@@ -216,9 +221,10 @@ func reproducir(ent: Dictionary) -> void:
 # ---------------------------------------------------------------- V3-19: reacciones al estilo
 func reaccion(clave: String) -> float:
 	## Reacción de los actores a tu estilo (ministros_lealtad, congreso, oposicion_mesa); 0 sin personaje propio. No crea estado.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activo():
 		return 0.0
-	var est := String(m.estado.extra.get("personaje", {}).get("estilo", m.estado.partido["personaje"]["estilo"]))
+	var est := String(_m.estado.extra.get("personaje", {}).get("estilo", _m.estado.partido["personaje"]["estilo"]))
 	return float(_cfg()["estilos"].get(est, {}).get(clave, 0.0))
 
 
@@ -232,12 +238,13 @@ static func apoyo_congreso(estado: EstadoSimulacion, leyes: Dictionary) -> float
 
 
 func _semana_prensa() -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c := _cfg()
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	if sem % int(c["prensa_cada_semanas"]) != 0:
 		return
 	var pr: Dictionary = c["estilos"][estilo()]["prensa"]
-	m.fx.sumar_ind("aprobacion", float(pr["aprobacion"]), String(c["texto_motivo_prensa"]))
+	_m.fx.sumar_ind("aprobacion", float(pr["aprobacion"]), String(c["texto_motivo_prensa"]))
 	_eventos.append(_evento("pj_prensa_%d" % sem, String(pr["titular"]), String(c["estilos"][estilo()]["reaccion"]), true))
 
 
@@ -253,15 +260,17 @@ func eventos_semana() -> Array[Dictionary]:
 
 
 func _aplicar(efectos: Dictionary, motivo: String) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	for k in efectos:
-		m.fx.sumar_ind(String(k), float(efectos[k]), motivo)
+		_m.fx.sumar_ind(String(k), float(efectos[k]), motivo)
 
 
 # ---------------------------------------------------------------- V3-17: pasado y reputación
 func _sorteo(clave: String, ids: Array, n: int) -> Array:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var orden := ids.duplicate()
 	orden.sort()
-	_azar.seed = Huella.fnv32("%d:pj:%s" % [m.estado.semilla, clave])
+	_azar.seed = Huella.fnv32("%d:pj:%s" % [_m.estado.semilla, clave])
 	for i in range(orden.size() - 1, 0, -1):
 		var j := _azar.randi_range(0, i)
 		var t: Variant = orden[i]
@@ -272,13 +281,14 @@ func _sorteo(clave: String, ids: Array, n: int) -> Array:
 
 func pasado() -> Array:
 	## Esqueletos en el clóset: los de partido.personaje.pasado o, si no se eligieron, los sorteados con la semilla (0 a max_esqueletos).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not activo():
 		return []
-	var pj: Dictionary = m.estado.partido["personaje"]
+	var pj: Dictionary = _m.estado.partido["personaje"]
 	if pj.has("pasado"):
 		return pj["pasado"]
 	var c: Dictionary = _cfg()["pasado"]
-	_azar.seed = Huella.fnv32("%d:pj:n_pasado" % m.estado.semilla)
+	_azar.seed = Huella.fnv32("%d:pj:n_pasado" % _m.estado.semilla)
 	return _sorteo("pasado", c["esqueletos"].keys(), _azar.randi_range(0, int(c["max_esqueletos"])))
 
 
@@ -297,13 +307,14 @@ func reputacion() -> float:
 
 
 func _semana_pasado() -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["pasado"]
-	var sem := m.eventos.semana_abs()
+	var sem := _m.eventos.semana_abs()
 	for id in pasado():
 		if revelados().has(id):
 			continue
 		var e: Dictionary = c["esqueletos"][String(id)]
-		_azar.seed = Huella.fnv32("%d:%d:pj:esq:%s" % [m.estado.semilla, sem, id])
+		_azar.seed = Huella.fnv32("%d:%d:pj:esq:%s" % [_m.estado.semilla, sem, id])
 		if _azar.randf() >= float(e["prob_semana"]):
 			continue
 		var dano := float(c["dano_aprobacion"]) * (2.0 - reputacion() / 100.0)  # buena reputación amortigua
@@ -312,7 +323,7 @@ func _semana_pasado() -> void:
 			st["revelados"] = []
 		(st["revelados"] as Array).append(String(id))
 		var motivo := String(_cfg()["texto_motivo_pasado"])
-		m.fx.sumar_ind("aprobacion", -dano, motivo)
+		_m.fx.sumar_ind("aprobacion", -dano, motivo)
 		_aplicar(e["efectos"], motivo)
 		for f in c["rel_al_revelar"]:
 			_mover(String(f), float(c["rel_al_revelar"][f]))
@@ -333,13 +344,15 @@ func figuras() -> Array:
 
 func relacion(id: String) -> float:
 	## Vínculo con una figura (−100..100): valor inicial más lo que movieron el estilo, los gestos y el pasado.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["relaciones"]
-	var ini := float(m.estado.partido["personaje"].get("relaciones", {}).get(id, c["figuras"][id]["ini"]))
-	var d := float(m.estado.extra.get("personaje", {}).get("rel", {}).get(id, 0.0))
+	var ini := float(_m.estado.partido["personaje"].get("relaciones", {}).get(id, c["figuras"][id]["ini"]))
+	var d := float(_m.estado.extra.get("personaje", {}).get("rel", {}).get(id, 0.0))
 	return clampf(ini + d, float(c["rango_min"]), float(c["rango_max"]))
 
 
 func _mover(id: String, delta: float) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if not figuras().has(id) or delta == 0.0:
 		return
 	var st := _st()
@@ -352,11 +365,11 @@ func _mover(id: String, delta: float) -> void:
 	var u := float(c["umbral"])
 	for lado in [["aliado", nuevo >= u and antes < u], ["enemigo", nuevo <= -u and antes > -u]]:
 		var clave := "%s:%s" % [id, lado[0]]
-		if not bool(lado[1]) or int(st.get("gatillo", {}).get(clave, -1)) == m.estado.ciclo:
+		if not bool(lado[1]) or int(st.get("gatillo", {}).get(clave, -1)) == _m.estado.ciclo:
 			continue
 		if not st.has("gatillo"):
 			st["gatillo"] = {}
-		st["gatillo"][clave] = m.estado.ciclo
+		st["gatillo"][clave] = _m.estado.ciclo
 		var ev: Dictionary = c["figuras"][id][lado[0]]
 		_aplicar(ev["efectos"], String(_cfg()["texto_motivo_relacion"]))
 		_eventos.append(_evento("pj_rel_%s" % clave.replace(":", "_"), String(ev["titulo"]), String(ev["descripcion"]), false))
@@ -370,13 +383,14 @@ func _semana_relaciones() -> void:
 
 func verificar_gesto(id: String, tipo: String) -> Dictionary:
 	## ¿Se puede hacer un gesto («acercar» cuesta capital, «enfrentar» da cohesión) con esa figura? Uno por semana, gobernando.
-	if not activo() or m.estado.etapa != "gobierno":
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if not activo() or _m.estado.etapa != "gobierno":
 		return {"ok": false, "razon": "personaje_sin_gobierno"}
 	if not figuras().has(id) or not tipo in ["acercar", "enfrentar"]:
 		return {"ok": false, "razon": "personaje_figura"}
-	if int(m.estado.extra.get("personaje", {}).get("gesto", -1)) == m.eventos.semana_abs():
+	if int(_m.estado.extra.get("personaje", {}).get("gesto", -1)) == _m.eventos.semana_abs():
 		return {"ok": false, "razon": "personaje_gesto_usado"}
-	if tipo == "acercar" and m.estado.ind("capital") < float(_cfg()["relaciones"]["gesto_costo_capital"]):
+	if tipo == "acercar" and _m.estado.ind("capital") < float(_cfg()["relaciones"]["gesto_costo_capital"]):
 		return {"ok": false, "razon": "personaje_gesto_sin_capital"}
 	return {"ok": true}
 
@@ -392,12 +406,13 @@ func gesto(id: String, tipo: String) -> Dictionary:
 
 
 func _aplicar_gesto(id: String, tipo: String) -> void:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var c: Dictionary = _cfg()["relaciones"]
 	var motivo := String(_cfg()["texto_motivo_relacion"])
-	_st()["gesto"] = m.eventos.semana_abs()
+	_st()["gesto"] = _m.eventos.semana_abs()
 	if tipo == "acercar":
-		m.fx.sumar_ind("capital", -float(c["gesto_costo_capital"]), motivo)
+		_m.fx.sumar_ind("capital", -float(c["gesto_costo_capital"]), motivo)
 	else:
-		m.fx.sumar_ind("cohesion", float(c["enfrentar_cohesion"]), motivo)
+		_m.fx.sumar_ind("cohesion", float(c["enfrentar_cohesion"]), motivo)
 	_mover(id, float(c["gesto_" + tipo]))
-	m.estado.registrar_accion("personaje_relacion", {"figura": id, "gesto": tipo})
+	_m.estado.registrar_accion("personaje_relacion", {"figura": id, "gesto": tipo})

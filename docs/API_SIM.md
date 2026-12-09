@@ -85,8 +85,8 @@
 
 - `configurar(p_semilla: int, p_dias_turno: int = 7, p_leyes: Dictionary = {}) -> void` — Deja el estado en blanco para una partida nueva con su semilla, días por turno y leyes.
 - `static normalizar(v: Variant) -> Variant` — Redondea a 6 decimales los números del partido: el guardado en JSON los reproduce exactamente (replay idéntico).
-- `registrar_accion(tipo: String, detalle: Dictionary) -> void` — Agrega al registro de acciones (para la interfaz y los resúmenes) una acción ya ocurrida; no entra al guardado.
-- `registrar_entrada(tipo: String, datos: Dictionary) -> void` — Agrega al historial del guardado una decisión del jugador (tipo + datos); es lo único que se reproduce al cargar.
+- `registrar_accion(tipo: String, detalle: Dictionary, propio := false) -> void` — Agrega al registro de acciones (para la interfaz y los resúmenes) una acción ya ocurrida; no entra al guardado. `propio`: el detalle es un diccionario nuevo que nadie más guarda (no se copia, §EX).
+- `registrar_entrada(tipo: String, datos: Dictionary, propio := false) -> void` — Agrega al historial del guardado una decisión del jugador (tipo + datos); es lo único que se reproduce al cargar. `propio`: como en registrar_accion.
 - `ind(nombre: String) -> float` — Valor actual de un indicador (aprobación, capital, cohesión, fiscal…); 0 si no existe.
 - `promesas_pendientes() -> Array[Dictionary]` — Promesas de campaña que aún no se cumplen (la meta de legado del gobierno).
 - `eleccion_pendiente(semanas_campana: int) -> bool` — true si terminó la campaña (o la segunda vuelta) y toca votar la elección presidencial.
@@ -100,8 +100,12 @@
 - `cfg() -> Dictionary` — Fila data/leyes.json › etapa_previa ({} si no existe).
 - `iniciar() -> void` — Al aplicar el partido: si el partido pide la etapa previa (partida nueva desde la interfaz) y está activa, la partida empieza en ella.
 - `hay_previa() -> bool` — true si este periodo de la carrera tuvo (o tiene) etapa previa: sus candidaturas son las inscritas y no las automáticas.
-- `semanas() -> int` — Semanas de la etapa previa (leyes.json › etapa_previa › semanas).
-- `ultima_semana_inscripcion() -> int` — Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4).
+- `semana_partido() -> bool` — true si la partida tiene la semana del partido (§ER): una semana jugable al principio de la etapa, antes de las semanas electorales.
+- `es_semana_partido() -> bool` — true durante la semana del partido (semana 1 de la etapa previa de una partida con la marca).
+- `semanas() -> int` — Semanas de la etapa previa (leyes.json › etapa_previa › semanas), más la semana del partido si la hay.
+- `fecha_inicio() -> String` — Primer día de la etapa: fecha_inicio, o dias antes con la semana del partido (20-jul-2025). Mismo fin y mismo cierre de inscripción.
+- `static inicio(c: Dictionary, con_semana_partido: bool) -> String` — Fecha ISO de inicio de la etapa previa según los datos y la marca de la partida (la usan también Barras y el director de eventos).
+- `ultima_semana_inscripcion() -> int` — Semana de la etapa (1..semanas) que contiene la fecha de cierre de la inscripción (18-ago-2025 → semana 4; 5 con la semana del partido).
 - `inscripcion_abierta() -> bool` — true mientras se puede inscribir: etapa previa en curso hasta la semana que contiene el cierre del Servel.
 - `cupo_max(region: String) -> int` — Tope legal de candidaturas en la región: escaños a elegir + 1 por cada distrito (art. 4 de la Ley 18.700). 0 si la región no existe.
 - `regiones() -> Array` — Ids de las regiones con diputados en la elección de este ciclo.
@@ -135,6 +139,13 @@
 - `verificar_cambio(nuevo: String) -> Dictionary` — ¿Se puede cambiar al estilo `nuevo` entre gobiernos? Una vez por periodo, pagando experiencia. En gobierno se usa MotorPersonaje.
 - `cambiar_estilo(nuevo: String) -> Dictionary` — Cambia el estilo entre gobiernos pagando experiencia (entrada «ext», módulo «evolucion»). {ok} o {ok:false, razon} sin cambiar nada.
 - `reproducir(ent: Dictionary) -> void` — Replay de una entrada «ext» del módulo evolucion.
+
+## `GabineteVistas` (`sim/gabinete_vistas.gd`)
+
+- `static pendiente_confirmar(g: MotorGabinete) -> bool` — Solo salida: true en la transición, o sea recién ganada la elección (turno 1 de gobierno) y sin nombrar gabinete desde la votación. La pantalla del gabinete
+- `static efecto_semanal_de(g: MotorGabinete, ids: Array) -> Dictionary` — Solo salida (no cambia el estado): efecto semanal que daría este gabinete por estilos y afinidad, {indicador: delta}; lo mismo que aplica `amanecer`.
+- `static ficha_candidato(g: MotorGabinete, id: String) -> Dictionary` — Solo salida: lo que el motor sabe de un candidato para mostrarlo (alias, cartera, estilo, afinidad 0 a 1 con tu partido, ahorro y bono, riesgo de escándalo).
+- `static efecto_de_nombrar(g: MotorGabinete, id: String) -> Dictionary` — Solo salida: cómo cambiaría el efecto semanal del gabinete si nombraras a `id` (reemplaza al que ocupe su ministerio, o se suma si está vacío): {indicador: diferencia por semana}.
 
 ## `GeneradorPartido` (`sim/generador_partido.gd`)
 
@@ -171,10 +182,11 @@
 - `static clave(v: Variant) -> String` — Normaliza un valor de disponibilidad (los enteros float como 3.0 se vuelven «3») para usarlo como clave de índice.
 - `static tipo_real(c: Dictionary) -> bool` — true si la carta corresponde a un proyecto, ley o reforma real (por el tipo en su meta).
 - `static construir(cartas: Array) -> IndicesCartas` — Construye los índices de solo lectura del catálogo de cartas (por id, reales, diseñadas y por condición de disponibilidad).
+- `que_abren(prop_id: String, catalogo: Array) -> Array[String]` — Ids de las cartas que abren la propuesta del Comité, en el orden del catálogo. Usa el índice si el catálogo es el indexado
 
 ## `InformeEconomia` (`sim/informe_economia.gd`)
 
-- `static ampliar(eco: MotorEconomia, cfg: Dictionary, base: Dictionary) -> Dictionary` — Devuelve las secciones extra del informe: {resumen: [{tema, estado, plantilla, cifras}], tabla: [{id, nombre, unidad, decimales, rangos}],
+- `static ampliar(eco: MotorEconomia, cfg: Dictionary, base: Dictionary, valores: Variant = null, fiscal: Variant = null) -> Dictionary` — Devuelve las secciones extra del informe: {resumen: [{tema, estado, plantilla, cifras}], tabla: [{id, nombre, unidad, decimales, rangos}],
 
 ## `Instantanea` (`sim/instantanea.gd`)
 
@@ -275,6 +287,9 @@
 - `liberar_rechazada(carta_id: String) -> void` — Una ley que cayó (Congreso, Tribunal Constitucional o un DFL fallido) no queda quemada: deja de contar como ejecutada y puede volver a
 - `en_espera(carta_id: String) -> bool` — true si la ley fue rechazada hace poco y todavía no puede volver a presentarse (ni por la agenda ni desde la mano).
 - `anular_carta(carta_id: String) -> void` — La ley no llegó a regir: deja de contar como ejecutada y se anula la consecuencia que programó al presentarse (si se presenta de nuevo, la programa otra vez).
+- `puede_reingresar(carta_id: String, urgencia_id: String = "simple") -> Dictionary` — D14 b (dueño, 9-dic-2026): tras un rechazo, la ley puede volver de inmediato como «versión reducida» (menos efecto, menos costo,
+- `reingresables() -> Array[Dictionary]` — Leyes rechazadas que hoy admiten la versión reducida (urgencia simple): [{carta_id, titulo, costo, prob, escala}]. Solo lectura.
+- `reingresar_reducida(carta_id: String, urgencia_id: String = "simple") -> Dictionary` — Presenta de nuevo, sin esperar, una ley recién rechazada en su versión reducida (ver puede_reingresar). Entra a la agenda como un mensaje
 
 ## `MotorAjustes` (`sim/motor_ajustes.gd`)
 
@@ -385,7 +400,9 @@
 - `recaudacion_semanal() -> float` — §DT-5 (8-dic-2026): recaudación permanente de las leyes que subieron la caja, menor que su impulso inicial («boom») y movida
 - `toca_informe() -> bool` — ¿Esta semana se publicó un punto nuevo de la serie (informe trimestral)?
 - `proyeccion(id: String, semanas: int = 0) -> Dictionary` — Rango proyectado para un indicador a `semanas` (por defecto, un año): el valor esperado por la vuelta a la media, más y menos su banda,
-- `informe() -> Dictionary` — Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,
+- `informe(diferir: bool = false) -> Dictionary` — Informe al estilo de un banco central (solo lectura): {semana, filas: [{id, nombre, unidad, decimales, valor, anterior, cambio, meta, proy_min,
+- `completar_informe(inf: Dictionary) -> void` — Arma la parte larga de un informe diferido con los valores guardados al publicarlo: queda igual que si se hubiera armado entonces.
+- `descripcion_informe(inf: Dictionary) -> String` — Texto del aviso del informe (el comunicado y la advertencia de que es ilustrativo); "" si el informe está diferido.
 - `evento_informe() -> Dictionary` — Si esta semana toca informe, el aviso que acompaña a los eventos de la semana (no entra al catálogo ni al reloj del director); si no, {}.
 
 ## `MotorEfectos` (`sim/motor_efectos.gd`)
@@ -437,6 +454,7 @@
 - `semana_abs() -> int` — Semana absoluta de la carrera (los periodos reinician el turno, no esta cuenta).
 - `procesar_semana() -> Array[Dictionary]` — Paso 2 del turno: cumple lo pendiente, aplica los eventos programados de la semana y sortea el aleatorio con el director.
 - `relacion_actor(id: String) -> float` — Relación (0-100) con un actor político según tus decisiones anteriores (memoizada).
+- `relaciones_memo() -> Array[Dictionary]` — Como relaciones_actores, pero memoizada por la firma de las decisiones y compartida (no se debe modificar): la consultan cada carta
 - `reconstruir() -> void` — Reconstruye la memoria del director de eventos a partir de lo ocurrido (tras restaurar un estado).
 - `aplicar_evento(evt: Dictionary) -> Dictionary` — Aplica un evento (efectos, votación y TC si los tiene), lo registra y desbloquea cartas ligadas; devuelve lo que muestra la interfaz.
 - `relacion_exterior(iso: String, base: float) -> float` — Relación con un país vecino: valor base (data/vecinos.json) + efecto de los eventos «vecino» ya ocurridos en la partida (sin estado nuevo).
@@ -467,10 +485,10 @@
 - `categoria_circula(cat: String) -> bool` — ¿Circulan las cartas de esta categoría (sin condiciones propias)? Igual que las primeras reglas de `bloqueo`.
 - `disponible(carta: Dictionary) -> bool` — Misma regla que `bloqueo` (que además explica el motivo), sin crear diccionarios. Dentro de abrir/cerrar_contexto usa valores ya calculados.
 - `amanecer() -> void` — Efectos semanales del gabinete: el estilo de cada ministro y la afinidad ideológica media con tu partido (leyes.json › gabinete.identidad).
-- `pendiente_confirmar() -> bool` — Solo salida: true en la transición, o sea recién ganada la elección (turno 1 de gobierno) y sin nombrar gabinete desde la votación. La pantalla del gabinete
-- `efecto_semanal_de(ids: Array) -> Dictionary` — Solo salida (no cambia el estado): efecto semanal que daría este gabinete por estilos y afinidad, {indicador: delta}; lo mismo que aplica `amanecer`.
-- `ficha_candidato(id: String) -> Dictionary` — Solo salida: lo que el motor sabe de un candidato para mostrarlo (alias, cartera, estilo, afinidad 0 a 1 con tu partido, ahorro y bono, riesgo de escándalo).
-- `efecto_de_nombrar(id: String) -> Dictionary` — Solo salida: cómo cambiaría el efecto semanal del gabinete si nombraras a `id` (reemplaza al que ocupe su ministerio, o se suma si está vacío): {indicador: diferencia por semana}.
+- `pendiente_confirmar() -> bool` — Solo salida: gabinete por confirmar tras ganar la elección (sim/gabinete_vistas.gd).
+- `efecto_semanal_de(ids: Array) -> Dictionary` — Solo salida: efecto semanal de ese gabinete.
+- `ficha_candidato(id: String) -> Dictionary` — Solo salida: ficha de un candidato.
+- `efecto_de_nombrar(id: String) -> Dictionary` — Solo salida: cambio del efecto semanal al nombrar a `id`.
 - `revisar_renuncia(actor_id: String, forzar: bool = false) -> Dictionary` — Si tu relación con el ministro de ese ministerio cae bajo el umbral (o `forzar`, p. ej. un incidente de presupuesto), renuncia y asume el mejor candidato restante (la relación parte de cero).
 - `validar_delegacion(ministro_id: String) -> Dictionary` — Comprueba que se puede delegar en ese ministro (en gobierno, en el gabinete y bajo el tope por turno); devuelve {ok, razon}.
 - `prob_fallo(carta: Dictionary, ministro_id: String) -> float` — Probabilidad de que el ministro falle al ejecutar la carta delegada.
@@ -834,7 +852,11 @@
 - `militantes() -> int` — Afiliados al partido (ilustrativo).
 - `verificar(accion: String, region: String, valor: String) -> Dictionary` — {ok} o {ok: false, razon}: directiva una vez; figura solo en regiones con lista inscrita y con tope de rostros nacionales.
 - `actuar(accion: String, region: String, valor: String) -> Dictionary` — Elige la directiva o un cabeza de lista. Sin costo en movimientos; se registra la entrada «partido_org».
-- `calidad_extra() -> float` — Preparación extra por carta jugada en la etapa previa (directiva técnica).
+- `calidad_extra() -> float` — Preparación extra por carta jugada en la etapa previa (directiva técnica y secretaría general, §ER).
+- `figuras_partido() -> Dictionary` — Figuras ficticias del partido que pueden ocupar cargos: {id: {nombre, papel, oficio}}.
+- `cargo(puesto: String) -> Array` — Ids de las figuras que ocupan el puesto (vacío si nadie).
+- `cargo_de(figura_id: String) -> String` — Puesto que ocupa la figura o vacío.
+- `verificar_cargo(puesto: String, figura_id: String) -> Dictionary` — {ok} o {ok: false, razon}: solo en la semana del partido, puesto con cupo libre y figura sin otro cargo.
 - `bono(region: String) -> float` — Puntos de voto que la estructura suma a la lista de la región: directiva, cabeza de lista y militancia (con tope).
 - `semana() -> void` — Cierre de semana de la etapa previa o de la campaña: la militancia crece con la aprobación (y la directiva mediática).
 - `cobrar_fondos(resultado: Dictionary) -> float` — Tras la elección parlamentaria: aporte estatal por voto de tus listas (votos ilustrativos por región), en capital y con tope.

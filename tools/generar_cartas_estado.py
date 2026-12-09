@@ -34,6 +34,117 @@ CARTAS = [
      [("fiscal", -7), ("aprobacion", 1), ("capital", -4), ("cohesion", -3), ("riesgo_ejecucion", 4)]),
 ]
 
+# D5 opción 2 (dueño, 9-dic-2026): beneficio diferido (y riesgo en privatizaciones) para las 6 de menor costo.
+# id -> (diferido, riesgo o None). Las expropiaciones quedan sin cambio.
+DIFERIDOS = {
+    "estado_empresa_litio": [
+        {
+            "semanas": 40,
+            "texto": "La empresa pública del litio empieza a vender y deja caja (ilustrativo).",
+            "efectos": [
+                {
+                    "ind": "fiscal",
+                    "delta": 4
+                },
+                {
+                    "ind": "aprobacion",
+                    "delta": 2.0
+                }
+            ]
+        },
+        None
+    ],
+    "estado_empresa_farmacias": [
+        {
+            "semanas": 12,
+            "texto": "Las farmacias estatales bajan precios en los barrios (ilustrativo).",
+            "efectos": [
+                {
+                    "ind": "aprobacion",
+                    "delta": 2.0
+                }
+            ]
+        },
+        None
+    ],
+    "estado_empresa_conectividad": [
+        {
+            "semanas": 26,
+            "texto": "La red estatal llega a las localidades aisladas.",
+            "efectos": [
+                {
+                    "ind": "cohesion",
+                    "delta": 3
+                },
+                {
+                    "ind": "aprobacion",
+                    "delta": 1.0
+                }
+            ]
+        },
+        None
+    ],
+    "estado_priv_sanitarias": [
+        {
+            "semanas": 26,
+            "texto": "La inversión comprometida en agua potable se empieza a ver.",
+            "efectos": [
+                {
+                    "ind": "aprobacion",
+                    "delta": 2.0
+                }
+            ]
+        },
+        {
+            "prob": 0.3,
+            "efectos": [
+                {
+                    "ind": "aprobacion",
+                    "delta": -1.0
+                }
+            ]
+        }
+    ],
+    "estado_priv_energia": [
+        {
+            "semanas": 26,
+            "texto": "La nueva generación baja las cuentas de luz (ilustrativo).",
+            "efectos": [
+                {
+                    "ind": "aprobacion",
+                    "delta": 1.5
+                }
+            ]
+        },
+        {
+            "prob": 0.25,
+            "efectos": [
+                {
+                    "ind": "aprobacion",
+                    "delta": -1.0
+                }
+            ]
+        }
+    ],
+    "estado_priv_terrenos": [
+        {
+            "semanas": 20,
+            "texto": "Los terrenos vendidos se convierten en proyectos y empleo.",
+            "efectos": [
+                {
+                    "ind": "aprobacion",
+                    "delta": 1.0
+                },
+                {
+                    "ind": "cohesion",
+                    "delta": 1
+                }
+            ]
+        },
+        None
+    ]
+}
+
 
 def construir() -> list:
     res = []
@@ -46,6 +157,10 @@ def construir() -> list:
             "fuente": "fuentes.json#cpr_chile_2026",
             "meta": {"tipo": "estado_empresario", "subtipo": tipo, "cifras_ilustrativas": True},
         })
+        if cid in DIFERIDOS:
+            res[-1]["diferido"] = DIFERIDOS[cid][0]
+            if DIFERIDOS[cid][1]:
+                res[-1]["riesgo"] = DIFERIDOS[cid][1]
     return res
 
 

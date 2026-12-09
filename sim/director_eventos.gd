@@ -39,21 +39,24 @@ func importar_memoria(d: Dictionary) -> void:
 
 func reconstruir() -> void:
 	## Tras restaurar una instantánea: rehace el historial incremental del director a partir de lo ocurrido (es lo mismo que fue acumulando aplicar_evento).
-	m.eventos._indice()
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	_m.eventos._indice()
 	_ult_fam.clear()
 	_ult_dec = -1000
 	_dec_sem.clear()
 	_ultima = -1000
 	_ultima_mayor = -1000
-	var oc: Dictionary = m.estado.eventos_ocurridos
+	var oc: Dictionary = _m.estado.eventos_ocurridos
 	for id in oc.keys():
-		var evt: Dictionary = m.eventos._por_id.get(String(id), {})
+		var evt: Dictionary = _m.eventos._por_id.get(String(id), {})
 		if evt.is_empty():
 			continue
 		var sem := int(oc[id])
-		_ultima = maxi(_ultima, sem)
 		if not es_menor(evt):
 			_ultima_mayor = maxi(_ultima_mayor, sem)
+		if evt.get("ceremonia", false):
+			continue  # ceremonia anual (§EW): no consume el ritmo, las familias ni el cupo de decisiones de los eventos aleatorios
+		_ultima = maxi(_ultima, sem)
 		_ult_fam[String(evt.get("familia", ""))] = maxi(int(_ult_fam.get(String(evt.get("familia", "")), -1000)), sem)
 		if evt.has("opciones"):
 			_ult_dec = maxi(_ult_dec, sem)
@@ -64,13 +67,14 @@ func reconstruir() -> void:
 
 func _sincronizar() -> void:
 	## Si lo ocurrido se reinició (nuevo periodo de la carrera), el historial incremental también.
-	if m.estado.eventos_ocurridos.size() < _n_visto:
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	if _m.estado.eventos_ocurridos.size() < _n_visto:
 		_ult_fam.clear()
 		_ult_dec = -1000
 		_dec_sem.clear()
 		_ultima = -1000
 		_ultima_mayor = -1000
-	_n_visto = m.estado.eventos_ocurridos.size()
+	_n_visto = _m.estado.eventos_ocurridos.size()
 
 
 func _preparar_cooldowns(cfg: Dictionary, ahora: int) -> void:
@@ -81,11 +85,12 @@ func _preparar_cooldowns(cfg: Dictionary, ahora: int) -> void:
 
 func mes_actual() -> int:
 	## Mes del calendario (1 a 12) de la semana en curso: desde el ciclo 2 hay un solo reloj; en el ciclo 1 la campaña y el gobierno tienen su fecha base.
-	var cal: Dictionary = m.catalogo_leyes["calendario"]
-	var e := m.estado
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	var cal: Dictionary = _m.catalogo_leyes["calendario"]
+	var e := _m.estado
 	var base := String(cal["fecha_inicio_mandato"] if (e.etapa == "gobierno" or e.ciclo > 1) else cal["fecha_inicio_campana"])
 	if e.etapa == "previa":
-		base = String(m.catalogo_leyes["etapa_previa"]["fecha_inicio"])
+		base = _m.mod.previa.fecha_inicio()  # con la semana del partido parte 7 días antes (§ER)
 	var dias := (e.dia_actual - 1) if e.etapa == "gobierno" else (e.turno_actual - 1) * e.dias_por_turno
 	var total := dias + (e.dias_carrera if e.ciclo > 1 else 0)
 	if total == _mes_dias and base == _mes_base:
@@ -104,11 +109,12 @@ var _mes_val: int = 0
 
 func _peso_efectivo(evt: Dictionary, cfg: Dictionary, mes: int) -> float:
 	## Peso relativo ajustado por estación (`meses`) y por contexto (`contexto`: indicador bajo o alto → multiplicador).
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	var w := float(evt.get("peso_sorteo", 0.0))
 	if evt.has("meses"):
 		w *= float(cfg["estacion_en"]) if (evt["meses"] as Array).has(mes) else float(cfg["estacion_fuera"])
 	for c in evt.get("contexto", []):
-		var v := m.estado.ind(String(c["ind"]))
+		var v := float(_m.estado.indicadores.get(String(c["ind"]), 0.0))
 		if (c.has("bajo") and v < float(c["bajo"])) or (c.has("alto") and v > float(c["alto"])):
 			w *= float(c["mult"])
 	return w
@@ -120,12 +126,13 @@ var _ultima: int = -1000  # semana del último evento ocurrido (se actualiza en 
 
 func es_menor(evt: Dictionary) -> bool:
 	## Aviso breve (no pantalla completa): evento aleatorio informativo, sin votación, cuyos efectos suman a lo más `umbral_menor`.
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
 	if evt["tipo"] != "aleatorio_semilla" or evt.has("opciones") or evt["votacion"] != null:
 		return false
 	var suma := 0.0
 	for ef in evt["efectos_base"]:
 		suma += absf(float(ef["delta"]))
-	return suma <= float(m.catalogo_leyes["director_eventos"]["umbral_menor"])
+	return suma <= float(_m.catalogo_leyes["director_eventos"]["umbral_menor"])
 
 
 func _silencio(ahora: int) -> int:
@@ -152,10 +159,10 @@ func _elegir(grupo: Dictionary) -> Dictionary:
 	## Director v2 (data/leyes.json «director_eventos»): a lo sumo un evento aleatorio por semana, con probabilidad que sube con el silencio,
 	## decisiones entre un mínimo y un máximo por año, estaciones y contexto. Determinista con la semilla.
 	var cfg: Dictionary = _m.catalogo_leyes["director_eventos"]
-	var ahora := m.eventos.semana_abs()
+	var ahora := _m.eventos.semana_abs()
 	var silencio := _silencio(ahora)
 	var p := minf(float(cfg["prob_max"]), float(cfg["prob_semana"]) + float(cfg["ajuste_silencio"]) * float(maxi(0, silencio - int(cfg["silencio_libre"]))))
-	var forzado := not m.estado.eventos_ocurridos.is_empty() and _ultima_mayor > -1000 and ahora - _ultima_mayor >= int(cfg["silencio_max"])  # demasiadas semanas sin nada de pantalla completa
+	var forzado := not _m.estado.eventos_ocurridos.is_empty() and _ultima_mayor > -1000 and ahora - _ultima_mayor >= int(cfg["silencio_max"])  # demasiadas semanas sin nada de pantalla completa
 	if silencio < int(cfg["silencio_max"]) and not forzado and _m.rng.randf() >= p:
 		return {}  # la mayoría de las semanas no pasa nada: se sale antes de preparar nada (pasada la espera máxima, el evento es seguro)
 	_preparar_cooldowns(cfg, ahora)
@@ -233,13 +240,16 @@ func _sortear(grupo: Dictionary, par: Array, cfg: Dictionary, ahora: int, sin_me
 
 func registrar(evt: Dictionary, ahora: int) -> void:
 	## Llamado por aplicar_evento: deja constancia de que el evento ocurrió esta semana.
-	m.eventos._indice()
+	var _m := m  # una sola resolución de la referencia débil por llamada (§EX)
+	_m.eventos._indice()
 	_sincronizar()
-	m.estado.eventos_ocurridos[String(evt["id"])] = ahora
-	_n_visto = m.estado.eventos_ocurridos.size()
-	_ultima = ahora
+	_m.estado.eventos_ocurridos[String(evt["id"])] = ahora
+	_n_visto = _m.estado.eventos_ocurridos.size()
 	if not es_menor(evt):  # reloj aparte: semanas sin un evento de pantalla completa (un aviso breve no lo reinicia)
 		_ultima_mayor = ahora
+	if evt.get("ceremonia", false):
+		return  # ceremonia anual (§EW): ver reconstruir
+	_ultima = ahora
 	_ult_fam[String(evt.get("familia", ""))] = ahora
 	if evt.has("opciones"):
 		_ult_dec = ahora

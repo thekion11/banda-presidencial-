@@ -2,6 +2,7 @@ class_name MotorCartas
 extends RefCounted
 ## Pasos 4-6 y 7 (leyes): jugar cartas, delegar en ministros, Corrector de Realismo, propuestas del Comité y votación de proyectos.
 
+var _esr: Dictionary = {}  # caché de indices.es_real (solo lectura, no cambia en la partida)
 var _ref: WeakRef  # referencia débil: evita el ciclo RefCounted motor <-> módulo
 var m: MotorTurno:
 	get:
@@ -12,17 +13,11 @@ func _init(p_motor: MotorTurno) -> void:
 	_ref = weakref(p_motor)
 
 
-func _con_titular(carta: Dictionary, ministro_id: String) -> String:
-	## Sin delegar, en gobierno, la carta la lleva el ministro titular de su área (Fase C): su ahorro de costo y su bono cuentan.
-	if ministro_id != "" or m.estado.etapa != "gobierno":
-		return ministro_id
-	return m.gabinete.titular(String(carta["categoria"]))
-
-
 func costo_carta(carta: Dictionary, ministro_id: String = "") -> int:
 	## Costo en movimientos de una carta, con el descuento del ministro y los bonos del gabinete y los asesores.
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
-	ministro_id = _con_titular(carta, ministro_id)
+	if ministro_id == "" and _m.estado.etapa == "gobierno":  # sin delegar, en gobierno, la lleva el titular de su área (Fase C), con el motor ya resuelto (§EX)
+		ministro_id = _m.gabinete.titular(String(carta["categoria"]))
 	var costo := int(carta["costo_pa"])
 	if ministro_id != "" and _m.catalogo_ministros.has(ministro_id):
 		var mi: Dictionary = _m.catalogo_ministros[ministro_id]
@@ -43,10 +38,11 @@ func descartar_mano() -> void:
 func es_real(carta: Dictionary) -> bool:
 	## true si la carta es de un proyecto real (usa el índice; cae a su tipo si no está en el catálogo).
 	var id: String = carta["id"]
-	var x: Dictionary = m.indices.es_real
-	if not x.has(id):
+	if _esr.is_empty():
+		_esr = m.indices.es_real
+	if not _esr.has(id):
 		return IndicesCartas.tipo_real(carta)  # carta suelta que no está en el catálogo (pruebas)
-	return x[id]
+	return _esr[id]
 
 
 func no_reales() -> Array[Dictionary]:
@@ -133,46 +129,45 @@ func vista_carta(idx: int, ministro_id: String = "") -> Dictionary:
 
 func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", delegada: bool = false) -> Dictionary:
 	var _m := m  # una sola resolución de la referencia débil por llamada (cada acceso a `m` cuesta ~0,5 us)
+	var e := _m.estado  # y del estado: se consulta en casi cada línea (§EX)
 	## `delegada`: la carta la ejecuta un ministro del gabinete sin gastar movimientos, pero puede salir mal (DISENO_V2 §5).
-	if not MotorTurno.ETAPAS_JUEGO.has(_m.estado.etapa):
+	if not MotorTurno.ETAPAS_JUEGO.has(e.etapa):
 		return {"ok": false, "razon": "partida_terminada"}
-	if idx < 0 or idx >= _m.estado.mano.size():
+	if idx < 0 or idx >= e.mano.size():
 		return {"ok": false, "razon": "indice_invalido"}
-	if ministro_id != "" and (_m.estado.etapa != "gobierno" or not _m.catalogo_ministros.has(ministro_id)):
+	if ministro_id != "" and (e.etapa != "gobierno" or not _m.catalogo_ministros.has(ministro_id)):
 		return {"ok": false, "razon": "ministro_no_disponible"}
-	if ministro_id != "" and not _m.estado.gabinete.has(ministro_id):
+	if ministro_id != "" and not e.gabinete.has(ministro_id):
 		return {"ok": false, "razon": "ministro_fuera_del_gabinete"}  # solo el gabinete elegido da bonos y reduce costos
 	if region_id != "" and not _m.regiones.existe(region_id):
 		return {"ok": false, "razon": "region_invalida"}
 	if delegada:
 		var v := _m.gabinete.validar_delegacion(ministro_id)
-		if not bool(v["ok"]):
-			return v
-	var carta: Dictionary = _m.estado.mano[idx]
+		if not bool(v["ok"]): return v
+	var carta: Dictionary = e.mano[idx]
 	var costo := 0 if delegada else costo_carta(carta, ministro_id)
-	if costo > _m.estado.pa_actual:
+	if costo > e.pa_actual:
 		return {"ok": false, "razon": "pa_insuficiente", "costo": costo}
-	if _m.estado.etapa == "gobierno" and es_unica(carta) and _m.estado.cartas_ejecutadas.has(String(carta["id"])):
+	if e.etapa == "gobierno" and es_unica(carta) and e.cartas_ejecutadas.has(String(carta["id"])):
 		return {"ok": false, "razon": "ya_ejecutada"}
-	if _m.estado.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
+	if e.etapa == "gobierno" and carta["requisitos"]["ley"] != null and _m.agenda.en_espera(String(carta["id"])):
 		return {"ok": false, "razon": "en_espera_tras_rechazo"}
 	var escala_caja := 1.0
-	if _m.estado.etapa == "gobierno":
-		var sin_caja := _m.legal.presupuesto(carta["efectos"], _m.estado)  # Legal -> Presupuesto: sin caja fiscal no se juega entera
+	if e.etapa == "gobierno":
+		var sin_caja := _m.legal.presupuesto(carta["efectos"], e)  # Legal -> Presupuesto: sin caja fiscal no se juega entera
 		if not sin_caja.is_empty():
-			if not _version_viable(carta, sin_caja):
-				return sin_caja
+			if not _version_viable(carta, sin_caja): return sin_caja
 			escala_caja = float(sin_caja["ratio"])  # Corrector: se juega la versión que la caja alcanza a pagar
-	var fiscal_antes := _m.estado.ind("fiscal")
-	_m.estado.registrar_entrada("jugar", {"idx": idx, "ministro": ministro_id, "region": region_id, "delegada": delegada})
-	_m.estado.pa_actual -= costo
-	_m.estado.delegadas_turno += 1 if delegada else 0
-	_m.estado.mano.remove_at(idx)
-	_m.estado.descarte.append(String(carta["id"]))
+	var fiscal_antes := float(e.indicadores.get("fiscal", 0.0))
+	e.registrar_entrada("jugar", {"idx": idx, "ministro": ministro_id, "region": region_id, "delegada": delegada}, true)
+	e.pa_actual -= costo
+	e.delegadas_turno += 1 if delegada else 0
+	e.mano.remove_at(idx)
+	e.descarte.append(String(carta["id"]))
 	var res: Dictionary
-	if _m.estado.etapa == "campana":
+	if e.etapa == "campana":
 		res = _jugar_en_campana(carta, region_id)
-	elif _m.estado.etapa == "previa":
+	elif e.etapa == "previa":
 		res = _m.mod.previa.jugar_carta(carta, region_id)  # etapa previa (§DZ): la carta prepara la lista de una región, sin promesa
 	else:
 		res = _jugar_en_gobierno(carta, ministro_id, region_id, delegada, "", escala_caja)
@@ -180,14 +175,14 @@ func jugar_carta(idx: int, ministro_id: String = "", region_id: String = "", del
 			res["version_viable"] = escala_caja
 	_m.coalicion.carta_jugada(carta)
 	if bool(_m.catalogo_leyes["mano"]["continua"]):
-		if _m.estado.ind("fiscal") < fiscal_antes:  # si bajó el fiscal, una carta con fiscal_min pudo quedar fuera de su ventana: vuelve al descarte
+		if float(e.indicadores.get("fiscal", 0.0)) < fiscal_antes:  # si bajó el fiscal, una carta con fiscal_min pudo quedar fuera de su ventana: vuelve al descarte
 			_m.mazo.refiltrar_mano()
 		else:
 			_m.robar_mano(int(_m.catalogo_leyes["mano"]["tamano"]))  # mano continua: entra otra carta al instante
 	_m.mazo.reposicion()
 	res["ok"] = true
 	res["costo"] = costo
-	_m.estado.registrar_accion("carta", {"id": carta["id"], "costo": costo, "ministro": ministro_id, "region": region_id, "delegada": delegada})
+	e.registrar_accion("carta", {"id": carta["id"], "costo": costo, "ministro": ministro_id, "region": region_id, "delegada": delegada}, true)
 	return res
 
 
@@ -205,9 +200,9 @@ func _jugar_en_campana(carta: Dictionary, region_id: String) -> Dictionary:
 	else:
 		_m.estado.promesas_campana.append({"carta_id": carta["id"], "titulo": carta["titulo"],
 				"turno": _m.estado.turno_actual, "region": region_id, "cumplida": false})
-	var a0 := _m.estado.ind("aprobacion")
+	var a0 := float(_m.estado.indicadores.get("aprobacion", 0.0))
 	_m.fx.delta_aprobacion(delta, region_id, true)
-	_m.fx.anotar("aprobacion", "promesa «%s»" % String(carta["titulo"]), _m.estado.ind("aprobacion") - a0)  # panel «¿Por qué pasó esto?»: solo salida
+	_m.fx.anotar("aprobacion", "promesa «%s»" % String(carta["titulo"]), float(_m.estado.indicadores.get("aprobacion", 0.0)) - a0)  # panel «¿Por qué pasó esto?»: solo salida
 	return {"promesa": true, "delta_aprobacion": delta, "repetida": ya}
 
 
@@ -233,21 +228,22 @@ func _jugar_en_gobierno(carta: Dictionary, ministro_id: String, region_id: Strin
 		if bool(d["anulada"]):
 			_m.estado.registrar_accion("delegacion_anulada", {"carta": carta["id"], "ministro": ministro_id})
 			return res
-	elif _con_titular(carta, ministro_id) != "":
-		var auto := ministro_id == ""  # titular automático: el riesgo de escándalo cuenta solo en parte
-		var tid := ministro_id if not auto else _m.gabinete.titular(String(carta["categoria"]))  # igual que _con_titular (aquí ya se sabe que es gobierno)
-		var mi: Dictionary = _m.catalogo_ministros[tid]
-		var ident: Dictionary = _m.catalogo_leyes["gabinete"]["identidad"]
-		if mi["categoria_afin"] == carta["categoria"] or auto:
-			escala *= 1.0 + float(mi["bono_ejecucion"])
-		if _m.eventos.relacion_actor(_m.gabinete.slot_de(tid)) >= float(ident["estrella_sobre"]):
-			escala *= 1.0 + float(ident["estrella_bono"])  # ministro estrella: tu buena relación se nota
-		if _m.rng.randf() < float(mi["riesgo_escandalo"]) * (float(ident["escala_riesgo_auto"]) if auto else 1.0):
-			res["escandalo"] = true
-			var esc: Dictionary = _m.catalogo_leyes["escandalo"]
-			_m.fx.delta_aprobacion(-float(esc["penal_aprobacion"]), "")
-			_m.fx.sumar_ind("capital", -float(esc["penal_capital"]))
-			_m.estado.registrar_accion("escandalo_ministro", {"ministro": tid})
+	else:
+		var tid := ministro_id if ministro_id != "" or _m.estado.etapa != "gobierno" else _m.gabinete.titular(String(carta["categoria"]))  # ministro elegido o titular de su área (§EX)
+		if tid != "":
+			var auto := ministro_id == ""  # titular automático: el riesgo de escándalo cuenta solo en parte
+			var mi: Dictionary = _m.catalogo_ministros[tid]
+			var ident: Dictionary = _m.catalogo_leyes["gabinete"]["identidad"]
+			if mi["categoria_afin"] == carta["categoria"] or auto:
+				escala *= 1.0 + float(mi["bono_ejecucion"])
+			if _m.eventos.relacion_actor(_m.gabinete.slot_de(tid)) >= float(ident["estrella_sobre"]):
+				escala *= 1.0 + float(ident["estrella_bono"])  # ministro estrella: tu buena relación se nota
+			if _m.rng.randf() < float(mi["riesgo_escandalo"]) * (float(ident["escala_riesgo_auto"]) if auto else 1.0):
+				res["escandalo"] = true
+				var esc: Dictionary = _m.catalogo_leyes["escandalo"]
+				_m.fx.delta_aprobacion(-float(esc["penal_aprobacion"]), "")
+				_m.fx.sumar_ind("capital", -float(esc["penal_capital"]))
+				_m.estado.registrar_accion("escandalo_ministro", {"ministro": tid})
 	if es_unica(carta):
 		_m.estado.cartas_ejecutadas[String(carta["id"])] = true
 	var ley: Variant = carta["requisitos"]["ley"]
@@ -368,9 +364,8 @@ func aprobar_propuesta(prop_id: String, variante_id: String, region_id: String =
 	_registrar_linea(prop, prop_id, variante, variante_id, custom, nombres, id_linea)
 	_m.estado.propuestas_abiertas.erase(prop_id)
 	_m.estado.propuestas_aprobadas.append(prop_id)
-	for c in _m.catalogo_cartas:
-		if c.get("abre_propuesta_comite", null) == prop_id:
-			_m.fx.marcar_cumplida(String(c["id"]))
+	for id in _m.indices.que_abren(prop_id, _m.catalogo_cartas):  # índice precalculado (antes se recorrían las ~2.000 cartas, §EX)
+		_m.fx.marcar_cumplida(id)
 	_m.estado.registrar_accion("propuesta_aprobada", {"prop": prop_id, "variante": variante_id, "ratio": ratio})
 	return {"ok": true, "ratio": ratio, "dias": dias, "costo": costo}
 
@@ -442,7 +437,7 @@ func resolver_proyectos() -> Array[Dictionary]:
 			_ejecutar_carta(carta, float(p["escala"]) * float(tc.get("escala", 1.0)), String(p["region"]))  # §EG: rechazo parcial del TC
 		else:
 			_m.agenda.liberar_rechazada(String(carta["id"]))  # no queda quemada: su promesa todavía se puede cumplir
-		_m.estado.registrar_accion("votacion", {"carta": carta["id"], "aprobada": ok, "senado": voto["senado"], "camara": voto["camara"], "tc": tc["recurso"]})
+		_m.estado.registrar_accion("votacion", {"carta": carta["id"], "aprobada": ok, "senado": voto["senado"], "camara": voto["camara"], "tc": tc["recurso"]}, true)
 		vistos.append({"carta_id": carta["id"], "aprobada": ok, "voto": voto, "tc": tc, "origen": String(p.get("origen", "camara"))})
 	_m.estado.proyectos_ley = pendientes
 	return vistos
