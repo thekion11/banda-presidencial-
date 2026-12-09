@@ -179,6 +179,10 @@ func _correr() -> void:
 	await create_timer(1.0).timeout
 	_check(main._pantalla.get_instance_id() != id_viejo and (main._pantalla as PantallaDia)._horizontal, "al cerrarse la capa el día se rearma en el formato horizontal (reintento)")
 	# Vertical: el mismo día vuelve al formato de teléfono.
+	var fuera := InputEventMouseMotion.new()  # el ratón sale de la barra antes de girar : en headless queda quieto sobre «Gabinete», que ahora tiene pista (#29), y girar con la pista pendiente sobre un botón que se libera cierra Godot 4.7 (señal 11); en Windows real el ratón se mueve al cambiar el tamaño de la ventana
+	fuera.position = Vector2(-50.0, -50.0)
+	Input.parse_input_event(fuera)
+	await _cuadros(1)
 	Disposicion.escritorio = false
 	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_WIDTH
 	root.content_scale_size = Vector2i(390, 844)
