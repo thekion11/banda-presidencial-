@@ -35,23 +35,23 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 16. [S] Gesto de «volver» de Android (botón atrás) que cierre el overlay superior en vez de abrir la pausa. **YA RESUELTO (66badf5: `Main.atras` cierra el overlay superior).**
 17. [S] Breadcrumb simple («Nación › Continente › Perú») en los paneles anidados. **PENDIENTE: los paneles anidados no comparten contenedor; exige tocar varios paneles y `pantalla_dia.gd` (tope de líneas).**
 18. [V] En el riel de regiones, que el detalle de regiones que no son la RM abra la ficha de esa región y no el panel Nación genérico (`cuerpo_dia.gd`, `_riel.detalle`). **YA RESUELTO (0033354: `FichaRegion` desde el riel).**
-19. [S] Ordenar el riel por aprobación o por nombre con un toque en su cabecera (`riel_regiones.gd`). **DECISIÓN DEL DUEÑO: cambia la lectura norte-sur del riel, que imita la geografía.**
+19. [S] Ordenar el riel por aprobación o por nombre con un toque en su cabecera (`riel_regiones.gd`). **DECISIÓN DEL DUEÑO: cambia la lectura norte-sur del riel, que imita la geografía.** **HECHO (9-dic-2026, dueño, §EU): la cabecera del riel alterna norte a sur (por defecto), aprobación y nombre.**
 20. [S] Recordar el último panel abierto entre sesiones (en `user://preferencias.json`). **PENDIENTE: reabrir el panel vive en `pantalla_dia.gd`/`main.gd`, fuera del alcance de esta rama.**
-21. [S] Íconos con texto debajo en la barra de navegación inferior (no solo el ícono). **DECISIÓN DEL DUEÑO: texto bajo los íconos cambia la maqueta de la barra inferior (hoy llevan `tooltip_text`, 66badf5).**
+21. [S] Íconos con texto debajo en la barra de navegación inferior (no solo el ícono). **DECISIÓN DEL DUEÑO: texto bajo los íconos cambia la maqueta de la barra inferior (hoy llevan `tooltip_text`, 66badf5).** **HECHO (9-dic-2026, §EU): la barra ya lleva el nombre bajo cada ícono; `tests/test_interfaz_mejoras.gd` lo fija.**
 22. [S] Distintivo numérico en «Congreso» cuando hay proyectos esperando una decisión. **YA RESUELTO (`DistintivosNav`: número sobre «Congreso»).**
 23. [S] Distintivo en «Comité» cuando hay una propuesta nueva (el texto ya existe en `paneles_dia.gd` línea ~155). **YA RESUELTO (`DistintivosNav`: número sobre «Comité»).**
 24. [S] Pulsación larga sobre una carta = ficha ampliada (`ficha_ampliada.gd`) en todos los contextos, no solo en la mano. **PENDIENTE: hay que revisar cada contexto que muestra cartas (baúl, ficha, agenda); no es pequeño.**
 25. [S] Confirmar con un toque doble antes de «Terminar semana» si quedan movimientos sin usar. **YA RESUELTO (cbcbf3b y PR-02: «Terminar semana» pide confirmar si sobran movimientos).**
 26. [S] Mostrar en el botón de avanzar cuántos movimientos quedan («Avanzar · 2 sin usar»). **YA RESUELTO (cbcbf3b: «Avanzar · N sin usar»).**
-27. [S] Deslizar a izquierda o derecha entre pestañas en el teléfono. **DECISIÓN DEL DUEÑO: el deslizamiento lateral choca con el arrastre de cartas y del mapa.**
-28. [S] En horizontal (Windows), atajos 1–6 para las pestañas (ya existe `atajos_escritorio.gd`: revisar cuáles faltan). **DECISIÓN DEL DUEÑO: las teclas 1–5 ya eligen carta (`atajos_dia.gd`); para pestañas hay que elegir otras teclas.**
-29. [S] Tooltip con el atajo de teclado al pasar el mouse por cada botón en Windows. **PENDIENTE: depende de #28.**
-30. [S] Cerrar overlays con un toque fuera de la tarjeta (con confirmación si se pierde una decisión). **DECISIÓN DEL DUEÑO: cerrar al tocar fuera puede perder decisiones; hoy se cierra con botón o con Atrás (66badf5).**
+27. [S] Deslizar a izquierda o derecha entre pestañas en el teléfono. **DECISIÓN DEL DUEÑO: el deslizamiento lateral choca con el arrastre de cartas y del mapa.** **HECHO (9-dic-2026, dueño, §EU): solo si el gesto empieza sobre la barra de pestañas o la cabecera (`DeslizarPestanas`), nunca sobre el mapa ni la mano; con prueba.**
+28. [S] En horizontal (Windows), atajos 1–6 para las pestañas (ya existe `atajos_escritorio.gd`: revisar cuáles faltan). **DECISIÓN DEL DUEÑO: las teclas 1–5 ya eligen carta (`atajos_dia.gd`); para pestañas hay que elegir otras teclas.** **HECHO (9-dic-2026, dueño, §EU): F1 a F6 o Ctrl+1 a Ctrl+6 (`AtajosPestanas`).**
+29. [S] Tooltip con el atajo de teclado al pasar el mouse por cada botón en Windows. **PENDIENTE: depende de #28.** **HECHO (9-dic-2026, §EU): la pista de cada pestaña dice su atajo.**
+30. [S] Cerrar overlays con un toque fuera de la tarjeta (con confirmación si se pierde una decisión). **DECISIÓN DEL DUEÑO: cerrar al tocar fuera puede perder decisiones; hoy se cierra con botón o con Atrás (66badf5).** **HECHO (9-dic-2026, dueño, §EU): pausa y hoja de delegar (`CerrarFuera`); en delegar, con un ministro elegido, pide un segundo toque.**
 31. [S] Filtro «solo mi región» en la cartera de obras (`pantalla_cartera.gd`, ya tiene chips de región: dejar la región seleccionada marcada por defecto). **HECHO (65d7e70: la cartera abre filtrada por la región elegida en el mapa; «Todas» la quita).**
-32. [S] Buscador de cartas por texto en el baúl o la mano. **DECISIÓN DEL DUEÑO: buscador = componente nuevo.**
+32. [S] Buscador de cartas por texto en el baúl o la mano. **DECISIÓN DEL DUEÑO: buscador = componente nuevo.** **HECHO (9-dic-2026, dueño, §EU): lupa en el mapa, `BuscadorCartas` (solo lectura).**
 33. [S] Botón «Ir a la región» en cada evento regional. **PENDIENTE: la pantalla de evento y el salto al mapa tocan la cola de eventos de `pantalla_dia.gd`.**
 34. [S] Que el toast (`toast.gd`) se pueda tocar para abrir el panel relacionado. **HECHO (681e99d: `Toast.mostrar(txt, destino)`; el aviso fiscal crítico abre Gabinete al tocarlo; zona de 44 px).**
-35. [S] Historial de toasts de la semana (los últimos 10) en la pausa. **DECISIÓN DEL DUEÑO: lista nueva en la pausa.**
+35. [S] Historial de toasts de la semana (los últimos 10) en la pausa. **DECISIÓN DEL DUEÑO: lista nueva en la pausa.** **HECHO (9-dic-2026, dueño, §EU): «Avisos de la semana» en la pausa (`HistorialAvisos`).**
 36. [S] Fecha real en la cabecera («lun 16-mar-2026») junto a «Sem. X». **YA RESUELTO (la cabecera ya muestra la fecha real bajo la semana: `Barras.fecha_texto`).**
 37. [S] Contador «faltan N semanas para…» del próximo hito (intermedias, cuenta pública del 1 de junio, presupuesto). **PENDIENTE: necesita cálculo de próximos hitos en `sim/` y espacio en la cabecera.**
 38. [S] Cerrar la ficha de obra con deslizamiento hacia abajo. **PENDIENTE: gesto nuevo que choca con el desplazamiento de la ficha.**
@@ -81,7 +81,7 @@ No se proponen sistemas nuevos grandes. Donde una crítica de la prueba pide alg
 59. [S] Pulso en la región al llegar un evento regional. **PENDIENTE: enlazar el evento regional con el mapa desde `pantalla_dia.gd`.**
 60. [S] Rebote leve de la mano al reponer cartas. **YA RESUELTO (`mano_ui.gd`: las cartas repuestas entran con rebote y giro dorado).**
 61. [S] Efecto de «sello» al delegar a un ministro (`panel_delegar.gd`). **HECHO (00f062f: `Feedback.sello` estampa «Delegada» o «Falló» al delegar).**
-62. [S] Indicador de «racha» de semanas con aprobación al alza. **DECISIÓN DEL DUEÑO: indicador nuevo en la cabecera.**
+62. [S] Indicador de «racha» de semanas con aprobación al alza. **DECISIÓN DEL DUEÑO: indicador nuevo en la cabecera.** **HECHO (9-dic-2026, dueño, §EU): píldora «Racha N sem» junto a la fecha (`Racha`).**
 63. [S] Titular tipo diario (`golpe_prensa.gd`) con la tipografía del periódico ficticio al aprobar una ley grande. **DECISIÓN DEL DUEÑO: tipografía de periódico = asset nuevo.** **HECHO (9-dic-2026, §ET): `TitularDiario` con estilo sobre Space Grotesk e Inter (no hay fuente de periódico OFL en el repositorio).**
 64. [S] Banda sonora que sube 2 dB en la semana de la elección. **DECISIÓN DEL DUEÑO: ajuste de mezcla de audio.** **HECHO (9-dic-2026, §ET): `Musica.REALCE` en la semana de la elección.**
 65. [S] Mostrar en el hemiciclo (`hemiciclo.gd`) los asientos del oficialismo destacados al votar. **PENDIENTE: `hemiciclo.gd` no recibe quién es oficialismo; hay que pasar el dato desde el motor.**

@@ -14,6 +14,7 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 	raiz.add_child(velo)
 	var cerrar := func() -> void: raiz.queue_free()
 	raiz.set_meta("atras", cerrar)  # Esc o Atrás cierran la pausa
+	CerrarFuera.conectar(velo, cerrar)  # #30: tocar fuera de la tarjeta la cierra (la pausa no pierde ninguna decisión)
 	var caja := Tema.caja(Tema.OCEANO, 22, Color("#4C84AE"), 2)
 	caja.shadow_size = 28
 	caja.shadow_color = Color(0, 0, 0, 0.55)
@@ -26,8 +27,9 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 	hoja.set_anchors_preset(Control.PRESET_CENTER)
 	hoja.offset_left = -210.0
 	hoja.offset_right = 210.0
-	hoja.offset_top = -198.0
-	hoja.offset_bottom = 198.0
+	hoja.offset_top = -228.0
+	hoja.offset_bottom = 228.0
+	hoja.grow_vertical = Control.GROW_DIRECTION_BOTH
 	raiz.add_child(hoja)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
@@ -46,6 +48,10 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 		var hab := Tema.boton("Tus habilidades", Tema.PANEL, Tema.TEXTO, 15, 50)
 		hab.pressed.connect(func() -> void: _ver_habilidades(raiz, motor, cerrar))
 		v.add_child(hab)
+	var avisos := Tema.boton("Avisos de la semana", Tema.PANEL, Tema.TEXTO, 15, 50)  # #35: los últimos 10 avisos
+	avisos.name = "PausaAvisos"
+	avisos.pressed.connect(func() -> void: _ver_avisos(raiz, cerrar))
+	v.add_child(avisos)
 	var pj := Tema.boton("Tu personaje", Tema.PANEL, Tema.TEXTO, 15, 50)  # V3-20: ficha del personaje
 	pj.name = "PausaPersonaje"
 	pj.pressed.connect(func() -> void: al_personaje.call(raiz))
@@ -63,12 +69,29 @@ static func crear(al_opciones: Callable, al_personaje: Callable, al_menu: Callab
 	return raiz
 
 
+static func _ver_avisos(raiz: Control, cerrar: Callable) -> void:
+	## #35: capa opaca con los últimos 10 avisos de la semana, del más reciente al más antiguo; Atrás vuelve a la pausa.
+	var lista := FilasUI.col(8)
+	lista.add_child(Tema.etiqueta("AVISOS DE LA SEMANA", 11, Tema.ORO, true))
+	var avisos := HistorialAvisos.lista()
+	if avisos.is_empty():
+		lista.add_child(Tema.etiqueta("Esta semana todavía no hubo avisos.", 13, Tema.TEXTO_SUAVE))
+	for t in avisos:
+		lista.add_child(FilasUI.tarjeta(Tema.etiqueta(t, 13, Tema.TEXTO)))
+	_capa_lectura(raiz, lista, cerrar, "avisos_pausa")
+
+
 static func _ver_habilidades(raiz: Control, motor: MotorTurno, cerrar: Callable) -> void:
 	## Capa opaca con el árbol en solo lectura; Atrás (o Esc) vuelve a la pausa.
-	var capa := FilasUI.capa_opaca()
-	capa.set_meta("habilidades_pausa", true)
 	var lista := FilasUI.col(8)
 	lista.add_child(SeccionHabilidades.crear(motor, false))
+	_capa_lectura(raiz, lista, cerrar, "habilidades_pausa")
+
+
+static func _capa_lectura(raiz: Control, lista: Control, cerrar: Callable, marca: String) -> void:
+	## Capa opaca de solo lectura sobre la pausa, con un botón Atrás al pie; Atrás (o Esc) vuelve a la pausa.
+	var capa := FilasUI.capa_opaca()
+	capa.set_meta(marca, true)
 	var sc := FilasUI.scroll(lista)
 	sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sc.offset_left = 20.0
