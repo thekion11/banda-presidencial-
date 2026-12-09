@@ -3,14 +3,13 @@
 Objetivo: **encontrar errores** antes de seguir. No es la prueba cerrada de Google Play (esa queda para después del concurso).
 
 ## Descargas (enlaces públicos)
-- **Android:** https://github.com/thekion11/cuatro-anos-en-la-moneda/raw/descargas-beta/Presidente-de-Chile-beta1.apk
-- **Windows (portable):** https://github.com/thekion11/cuatro-anos-en-la-moneda/raw/descargas-beta/Presidente-de-Chile-beta1-Windows-portable.zip
+- **Página de itch.io** (Android y Windows): enlace por agregar cuando la página esté publicada. El repositorio es privado, así que las descargas ya no se sirven desde GitHub.
 
 Versión: `main` 32cb4a8. Los archivos viven en la rama `descargas-beta`, separada del código. Instalación paso a paso: `docs/TESTERS.md` §3.
 
 ## Cómo reportar un fallo
-- **Con cuenta de GitHub:** https://github.com/thekion11/cuatro-anos-en-la-moneda/issues/new?template=reporte_fallo.yml
-- **Sin cuenta:** formulario de Google con las mismas preguntas (enlace por agregar cuando el dueño lo cree). Preguntas:
+- **En la página de itch.io:** deja un comentario en la página del juego (no pide cuenta de GitHub; el repositorio es privado y su formulario de fallos ya no es público).
+- **Sin cuenta de itch.io:** formulario de Google con las mismas preguntas (enlace por agregar cuando el dueño lo cree). Preguntas:
   1. ¿En qué jugaste? (Android / Windows)
   2. Modelo de teléfono o computador (opcional)
   3. ¿En qué parte del juego pasó? (menú, campaña, elección, gobierno, Congreso, mapa, gabinete, guardado, otra)

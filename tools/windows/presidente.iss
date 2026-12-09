@@ -1,4 +1,4 @@
-; Instalador de Cuatro Años en La Moneda para Windows (Inno Setup 6).
+; Instalador de Mis Años en La Moneda para Windows (Inno Setup 6).
 ; Uso (lo hace el CI):  ISCC /DAppVersion=0.9.0-prueba1 /DAppVersionInfo=0.9.0.0 /DOrigen=build\windows tools\windows\presidente.iss
 #ifndef AppVersion
   #define AppVersion "0.0.0"
@@ -9,9 +9,9 @@
 #ifndef Origen
   #define Origen "..\..\build\windows"
 #endif
-#define AppNombre "Cuatro Años en La Moneda"
+#define AppNombre "Mis Años en La Moneda"
 #define AppEditor "The Kion"
-#define AppExe "cuatro-anos-en-la-moneda.exe"
+#define AppExe "mis-anos-en-la-moneda.exe"
 
 [Setup]
 AppId={{6F1B5A3E-9C47-4E0B-8B1D-2C7A5D0E4F11}
@@ -26,7 +26,7 @@ UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppNombre}
 SetupIconFile=..\..\game\arte\marca\icono.ico
 OutputDir=..\..\build
-OutputBaseFilename=Cuatro-Anos-en-La-Moneda-Setup-{#AppVersion}
+OutputBaseFilename=Mis-Anos-en-La-Moneda-Setup-{#AppVersion}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern

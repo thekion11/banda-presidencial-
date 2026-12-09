@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/quit_on_go_back=false
-config/name="Cuatro Años en La Moneda"
+config/name="Mis Años en La Moneda"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Presidente de Chile"
 config/version="0.9.5"

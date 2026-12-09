@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SALIDA = ROOT / "data" / "bcn" / "proyectos_ley.json"
 CAMARA = "https://opendata.camara.cl/camaradiputados/WServices/WSLegislativo.asmx/"
 SENADO = "https://tramitacion.senado.cl/wspublico/tramitacion.php?boletin="
-UA = "cuatro-anos-en-la-moneda-datos/1.0 (investigacion; datos publicos)"
+UA = "mis-anos-en-la-moneda-datos/1.0 (investigacion; datos publicos)"
 NS = {"c": "http://opendata.camara.cl/camaradiputados/v1"}
 TEMAS = [  # palabra clave en título/materias -> tema (heurística simple, documentada)
     ("pension|previsional|afp", "pensiones"), ("salud|isapre|fonasa|medicament", "salud"),

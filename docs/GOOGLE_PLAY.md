@@ -3,7 +3,7 @@
 Estado: borrador para revisión del dueño del proyecto. Nada de esto se ha subido a Play Console. Los textos respetan los límites de la consola (título 30, descripción corta 80, descripción larga 4.000 caracteres).
 
 ## Identidad
-- **Nombre (≤30):** Cuatro Años en La Moneda
+- **Nombre (≤30):** Mis Años en La Moneda
 - **Paquete:** `cl.presidente.juego` (confirmar antes de la primera subida: no se puede cambiar después)
 - **Categoría:** Juegos › Estrategia (alternativa: Simulación)
 - **Etiquetas sugeridas:** estrategia por turnos, simulación política, cartas, Chile
@@ -13,7 +13,7 @@ Estado: borrador para revisión del dueño del proyecto. Nada de esto se ha subi
 Funda tu partido, gana la elección y gobierna Chile cuatro años, una semana por turno.
 
 ## Descripción larga (versión del 1-dic-2026)
-¿Cuánto cuesta gobernar un país largo y angosto? En **Cuatro Años en La Moneda** fundas tu propio partido (o te unes a uno de 15 partidos inventados), ganas una campaña de 8 semanas y gobiernas 208 semanas con el Congreso, los ministros y el Tribunal Constitucional frente a ti.
+¿Cuánto cuesta gobernar un país largo y angosto? En **Mis Años en La Moneda** fundas tu propio partido (o te unes a uno de 15 partidos inventados), ganas una campaña de 8 semanas y gobiernas 208 semanas con el Congreso, los ministros y el Tribunal Constitucional frente a ti.
 
 **Empieza desde cero**
 • Elige tu camino: fundar un partido, ir como independiente o entrar a un partido ficticio. Responde un test rápido de 3 preguntas (o el completo de 8) y descubre tu perfil ideológico.

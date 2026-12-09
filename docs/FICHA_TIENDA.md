@@ -13,7 +13,7 @@ Reglas de redacción:
 ## Español (es-419 / es-CL)
 
 ### Título (≤30)
-Cuatro Años en La Moneda
+Mis Años en La Moneda
 
 ### Descripción corta (≤80)
 Gana la campaña y gobierna Chile semana a semana, con cartas y un Congreso real.

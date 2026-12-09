@@ -39,7 +39,7 @@ static func informe() -> String:
 	var v: Variant = Datos.leer_json("res://data/version.json")
 	var cab: Array[String] = []
 	var vd: Dictionary = v if v is Dictionary else {}
-	cab.append("CUATRO AÑOS EN LA MONEDA · informe de prueba")
+	cab.append("MIS AÑOS EN LA MONEDA · informe de prueba")
 	cab.append("versión %s · commit %s · compilado %s UTC" % [vd.get("version", "?"), vd.get("commit", "?"), vd.get("fecha_utc", "?")])
 	cab.append("dispositivo: %s · %s · pantalla %s · motor Godot %s" % [OS.get_model_name(), OS.get_name(), DisplayServer.window_get_size(), Engine.get_version_info().get("string", "?")])
 	var por_semilla := {}

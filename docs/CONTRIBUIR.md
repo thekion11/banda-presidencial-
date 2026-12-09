@@ -1,6 +1,6 @@
 # Guía para quien herede el proyecto (1 página, 26-nov-2026)
 
-**Cuatro Años en La Moneda**: simulador político por turnos para Android (Godot 4.7, GDScript). Empieza por `CLAUDE.md` (reglas obligatorias), `docs/RESUMEN_DECISIONES.md` (qué espera al dueño) y `docs/DECISIONES.md` (por qué cada cosa es como es).
+**Mis Años en La Moneda**: simulador político por turnos para Android (Godot 4.7, GDScript). Empieza por `CLAUDE.md` (reglas obligatorias), `docs/RESUMEN_DECISIONES.md` (qué espera al dueño) y `docs/DECISIONES.md` (por qué cada cosa es como es).
 
 ## Estructura
 | Carpeta | Qué hay | Regla |

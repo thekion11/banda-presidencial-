@@ -1,8 +1,8 @@
-# Cuatro Años en La Moneda: las ~30 mejoras más rápidas (04-12-2026)
+# Mis Años en La Moneda: las ~30 mejoras más rápidas (04-12-2026)
 
 > **Prioridad del dueño (05-12-2026):** los agentes nocturnos hacen PRIMERO esta lista, de la más sencilla a la más compleja, saltando las marcadas HECHO. Cuando se acabe, siguen con las mejoras marcadas **[V]** y de bajo costo de `docs/MEJORAS_PRUEBA_03DIC.md`, y solo después con los pasos de «Sistemas v3» de `docs/PENDIENTES_USUARIO.md`.
 
-Fuentes: `presidente-mejoras.md` (300 + Top 20), `README.md` (crítica del 03-12, pulido, ideas extra) e issues abiertos #98–#115. Rutas comprobadas con grep en `cuatro-anos-en-la-moneda`.
+Fuentes: `presidente-mejoras.md` (300 + Top 20), `README.md` (crítica del 03-12, pulido, ideas extra) e issues abiertos #98–#115. Rutas comprobadas con grep en `mis-anos-en-la-moneda`.
 
 **Quedan fuera** las que ya están en curso: promesas clicables → carta, cambiar una carta de la mano, visitas/alianzas más fáciles, +50 % de aprobación en cartas positivas y el deslizador de impuestos en Hacienda. También las ya arregladas: la región de las propuestas (Metro en la RM) y los eventos encima del tutorial.
 
