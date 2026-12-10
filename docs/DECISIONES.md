@@ -1359,3 +1359,13 @@ Cita del dueño: «el nombre del juego sera , mis años en la moneda, pero con l
 - **Repositorio:** el dueño debe renombrarlo en GitHub Settings a `mi-tiempo-en-la-moneda`.
 - **Reporte de fallos:** el repositorio es privado y el formulario de GitHub ya no es público; los fallos se reportan en los comentarios de la página de itch.io (`docs/PRUEBA_BETA1.md`).
 - **URL y archivos sin «ñ»:** «mis-anos» se lee mal, así que la URL de itch.io, el nombre del repositorio y los archivos usan `mi-tiempo-en-la-moneda` (`Mi-Tiempo-en-La-Moneda-Setup-<versión>.exe`, `…-portable.zip`, `mi-tiempo-en-la-moneda.exe`). Cita del dueño: «tenemos problemas la url pues dice ano», y ante la pregunta de qué escritura usar, «mi tempo en la moneda», solo en la URL y los archivos. En pantalla el juego sigue llamándose «Mis Años en La Moneda». El repositorio se renombra a `mi-tiempo-en-la-moneda`.
+
+## FA. Versión para jugar en el navegador (itch.io) (10-dic-2026)
+
+Cita del dueño, ante la propuesta de «versión para jugar en el navegador (HTML5) en itch» para atraer visitas: «hace todo eso».
+
+- **Qué es:** el mismo juego exportado a la web con el preset «Web» de `export_presets.cfg` (sin hilos, para que itch.io no necesite activar SharedArrayBuffer; sin GDExtension). Mismo renderizador `gl_compatibility` (WebGL 2), mismos filtros de archivos que Windows y Android, sin cambios en `data/` ni en la huella.
+- **Disposición:** en el navegador `OS.get_name()` es «Web», así que el juego queda siempre en formato vertical (390×844), igual que en el teléfono; en pantallas anchas se centra con barras laterales. Ninguna mecánica ni pantalla nueva.
+- **Guardado:** el navegador guarda en `user://` (IndexedDB del sitio). Si el jugador borra los datos del sitio, pierde la partida.
+- **Exportar:** `godot --headless --path . --export-release "Web" build/web/index.html` (plantillas `web_nothreads_*` de Godot 4.7.2). Probado en Chromium: menú, partida rápida y tutorial, sin errores en consola.
+- **Publicación:** canal `web` de butler en itch.io. En la página de edición se marca el archivo como «This file will be played in the browser», con un tamaño de 360×780 y el botón de pantalla completa.
