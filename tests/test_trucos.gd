@@ -65,6 +65,23 @@ func _init() -> void:
 	_check(host.get_node_or_null("ConsolaTrucos") == null, "con %d toques no se abre" % (n - 1))
 	cab.gui_input.emit(suelta)
 	_check(host.get_node_or_null("ConsolaTrucos") != null, "con %d toques seguidos se abre" % n)
+	# Cada fila muestra su nombre y valor: la etiqueta llena el alto de la fila (con clip_text quedaba en 1 px, invisible).
+	var con := ConsolaTrucos.new()
+	con.motor = m
+	con._ready()  # arma las filas sin esperar un cuadro: la prueba corre dentro de _init
+	if con._lista != null:
+		var filas_ok := con._lista.get_child_count() > 0
+		for fila in con._lista.get_children():
+			var nom := fila.get_child(0) as Label
+			filas_ok = filas_ok and nom != null and nom.text != "" and (nom.size_flags_vertical & Control.SIZE_FILL) != 0
+		_check(filas_ok, "cada fila de la consola tiene su nombre visible")
+		var con_nombre := false
+		for fila in con._lista.get_children():
+			con_nombre = con_nombre or String((fila.get_child(0) as Label).text).begins_with("Aprobación Arica y Parinacota")
+		_check(con_nombre, "las regiones aparecen con su nombre, no con su id")
+	else:
+		_check(false, "la consola arma su lista de filas")
+	con.free()
 	host.queue_free()
 	if _fallos == 0:
 		print("PRUEBA DE TRUCOS SUPERADA")

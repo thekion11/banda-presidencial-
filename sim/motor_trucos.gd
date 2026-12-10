@@ -65,8 +65,11 @@ func estadisticas() -> Array[Dictionary]:
 		res.append({"clave": "internos", "nombre": "Movimientos internos", "valor": float(e.internos_actual)})
 	var regs: Array = e.aprobacion_regional.keys()
 	regs.sort()
+	var nom_reg := {}
+	for rc in _m.regiones.catalogo:
+		nom_reg[String(rc["id"])] = String(rc.get("nombre", rc["id"]))
 	for r in regs:
-		res.append({"clave": "region:" + String(r), "nombre": "Aprobación " + String(r), "valor": float(e.aprobacion_regional[r])})
+		res.append({"clave": "region:" + String(r), "nombre": "Aprobación " + String(nom_reg.get(String(r), r)), "valor": float(e.aprobacion_regional[r])})
 	var alis: Array = e.coalicion.keys()
 	alis.sort()
 	for a in alis:
