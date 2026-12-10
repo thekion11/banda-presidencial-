@@ -7,7 +7,8 @@ extends RefCounted
 ## No consume el RNG: una partida sin trucos sigue exactamente igual que antes.
 ##
 ## Claves de estadística: "aprobacion", "capital", "cohesion", "fiscal" (indicadores 0..100), "region:<id>" (aprobación de
-## una región), "movimientos", "internos", "eco:<id>" (indicador económico) y "aliado:<id>" (satisfacción de un aliado).
+## una región), "movimientos", "internos", "eco:<id>" (indicador económico), "aliado:<id>" (satisfacción de un aliado) y "empresa:<id>" (capacidad de una empresa del Estado:
+## cada «+» es un aporte de capital sin costo, con la misma curva sin techo de §DU; solo gobernando).
 
 const INDICADORES := ["aprobacion", "capital", "cohesion", "fiscal"]
 
@@ -47,6 +48,8 @@ func paso(clave: String) -> float:
 		return float(c["paso_economia"])
 	if clave.begins_with("aliado:"):
 		return float(c["paso_satisfaccion"])
+	if clave.begins_with("empresa:"):
+		return float(m.catalogo_leyes["empresas_estado"]["acciones"]["potenciar"]["capacidad"])  # un aporte de capital, sin costo
 	if clave == "movimientos" or clave == "internos":
 		return float(c["paso_movimientos"])
 	return float(c["paso_indicador"])
@@ -65,12 +68,19 @@ func estadisticas() -> Array[Dictionary]:
 		res.append({"clave": "internos", "nombre": "Movimientos internos", "valor": float(e.internos_actual)})
 	var regs: Array = e.aprobacion_regional.keys()
 	regs.sort()
+	var nom_reg := {}
+	for rc in _m.regiones.catalogo:
+		nom_reg[String(rc["id"])] = String(rc.get("nombre", rc["id"]))
 	for r in regs:
-		res.append({"clave": "region:" + String(r), "nombre": "Aprobación " + String(r), "valor": float(e.aprobacion_regional[r])})
+		res.append({"clave": "region:" + String(r), "nombre": "Aprobación " + String(nom_reg.get(String(r), r)), "valor": float(e.aprobacion_regional[r])})
 	var alis: Array = e.coalicion.keys()
 	alis.sort()
 	for a in alis:
 		res.append({"clave": "aliado:" + String(a), "nombre": "Satisfacción " + String(a), "valor": float(e.coalicion[a].get("satisfaccion", 0.0))})
+	if e.etapa == "gobierno":
+		for emp in _m.mod.empresas.empresas():
+			var id := String(emp["id"])
+			res.append({"clave": "empresa:" + id, "nombre": "Capacidad " + String(emp.get("nombre", id)), "valor": float(_m.mod.empresas.estado_de(id)["cap"])})
 	for ind in _m.catalogo_leyes.get("economia", {}).get("indicadores", []):
 		res.append({"clave": "eco:" + String(ind["id"]), "nombre": String(ind["nombre"]), "valor": _m.economia.valor(String(ind["id"]))})
 	return res
@@ -119,6 +129,12 @@ func _ejecutar(clave: String, delta: float) -> void:
 		c["satisfaccion"] = clampf(float(c["satisfaccion"]) + delta, 0.0, 100.0)
 	elif clave.begins_with("eco:"):
 		_m.economia.ajustar({clave.substr(4): delta})
+	elif clave.begins_with("empresa:"):
+		var emp := _m.mod.empresas
+		var id := clave.substr(8)
+		var s := emp.estado_de(id)
+		s["cap"] = emp._crecer(float(s["cap"]), delta) if delta > 0.0 else emp._cap(float(s["cap"]) + delta)
+		emp._guardar(id, s)
 
 
 func reproducir(ent: Dictionary) -> void:

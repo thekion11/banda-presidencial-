@@ -1360,6 +1360,13 @@ Cita del dueño: «el nombre del juego sera , mis años en la moneda, pero con l
 - **Reporte de fallos:** el repositorio es privado y el formulario de GitHub ya no es público; los fallos se reportan en los comentarios de la página de itch.io (`docs/PRUEBA_BETA1.md`).
 - **URL y archivos sin «ñ»:** «mis-anos» se lee mal, así que la URL de itch.io, el nombre del repositorio y los archivos usan `mi-tiempo-en-la-moneda` (`Mi-Tiempo-en-La-Moneda-Setup-<versión>.exe`, `…-portable.zip`, `mi-tiempo-en-la-moneda.exe`). Cita del dueño: «tenemos problemas la url pues dice ano», y ante la pregunta de qué escritura usar, «mi tempo en la moneda», solo en la URL y los archivos. En pantalla el juego sigue llamándose «Mis Años en La Moneda». El repositorio se renombra a `mi-tiempo-en-la-moneda`.
 
+## EZ. Consola de trucos: arreglo y trucos de empresas del Estado (10-dic-2026)
+
+Citas del dueño: «no se ve que hacen» (captura de la consola en Windows), «trucos avance de empresas del estado» y «guardaremos esta version en el repositorio».
+
+- **Arreglo:** las filas solo mostraban los botones; la etiqueta quedaba de 1 px de alto por `clip_text`. Ahora llena la fila; el fondo es opaco y las regiones salen con su nombre (PR #251).
+- **Trucos de empresas** (`empresa:<id>`, solo gobernando): cada «+» suma la capacidad de un aporte de capital (`empresas_estado › acciones › potenciar › capacidad`) con la curva sin techo de §DU, sin cobrar caja; «−» la baja hasta `capacidad_min`. Usa datos existentes: `data/` no cambia y los guardados siguen valiendo. La consola sigue siendo solo de pruebas (P07-01); no es una mecánica para jugadores, así que no choca con el congelamiento de §EJ.
+- **Versión de pruebas:** el `.exe` de depuración con la consola se guarda como «prerelease» en GitHub Releases, no en el código.
 ## FA. Versión para jugar en el navegador (itch.io) (10-dic-2026)
 
 Cita del dueño, ante la propuesta de «versión para jugar en el navegador (HTML5) en itch» para atraer visitas: «hace todo eso».

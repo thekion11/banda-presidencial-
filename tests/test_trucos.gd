@@ -48,6 +48,22 @@ func _init() -> void:
 	_check(rep != null and rep.estado.calcular_huella() == e.calcular_huella(), "el replay con trucos es idéntico")
 	_check(rep != null and rep.mod.trucos.con_trucos(), "la marca «con trucos» sobrevive al guardado")
 	_check(not bool(datos["leyes"]["trucos"]["habilitada_release"]), "la consola no está en ningún menú de lanzamiento")
+	# Empresas del Estado (solo gobernando): «+» suma capacidad como un aporte de capital, sin costo; «−» la baja.
+	var mg := Partida.crear(datos, 778, GeneradorPartido.construir_partido("Gob", "GOB", "metropolitana", resp, datos["ideologia"]))
+	_check(not mg.mod.trucos.valido("empresa:" + String(mg.mod.empresas.empresas()[0]["id"])), "en campaña no hay trucos de empresas")
+	mg.estado.etapa = "gobierno"
+	var trg := mg.mod.trucos
+	var eid := String(mg.mod.empresas.empresas()[0]["id"])
+	var cap0 := float(mg.mod.empresas.estado_de(eid)["cap"])
+	var caja0 := mg.estado.ind("fiscal")
+	_check(trg.valido("empresa:" + eid), "gobernando, la capacidad de una empresa está en la consola")
+	trg.aplicar("empresa:" + eid, trg.paso("empresa:" + eid))
+	var cap1 := float(mg.mod.empresas.estado_de(eid)["cap"])
+	_check(cap1 > cap0, "el truco sube la capacidad de la empresa")
+	_check(is_equal_approx(mg.estado.ind("fiscal"), caja0), "el truco de empresa no cobra caja")
+	_check(mg.mod.empresas.multiplicador(eid) > 1.0, "la empresa rinde más con la capacidad extra")
+	trg.aplicar("empresa:" + eid, -trg.paso("empresa:" + eid))
+	_check(float(mg.mod.empresas.estado_de(eid)["cap"]) < cap1, "el truco baja la capacidad")
 	# Gesto secreto: menos toques no abre; los toques necesarios sí.
 	var host := Control.new()
 	host.set_script(load("res://tests/ayuda_host_motor.gd"))
@@ -65,6 +81,23 @@ func _init() -> void:
 	_check(host.get_node_or_null("ConsolaTrucos") == null, "con %d toques no se abre" % (n - 1))
 	cab.gui_input.emit(suelta)
 	_check(host.get_node_or_null("ConsolaTrucos") != null, "con %d toques seguidos se abre" % n)
+	# Cada fila muestra su nombre y valor: la etiqueta llena el alto de la fila (con clip_text quedaba en 1 px, invisible).
+	var con := ConsolaTrucos.new()
+	con.motor = m
+	con._ready()  # arma las filas sin esperar un cuadro: la prueba corre dentro de _init
+	if con._lista != null:
+		var filas_ok := con._lista.get_child_count() > 0
+		for fila in con._lista.get_children():
+			var nom := fila.get_child(0) as Label
+			filas_ok = filas_ok and nom != null and nom.text != "" and (nom.size_flags_vertical & Control.SIZE_FILL) != 0
+		_check(filas_ok, "cada fila de la consola tiene su nombre visible")
+		var con_nombre := false
+		for fila in con._lista.get_children():
+			con_nombre = con_nombre or String((fila.get_child(0) as Label).text).begins_with("Aprobación Arica y Parinacota")
+		_check(con_nombre, "las regiones aparecen con su nombre, no con su id")
+	else:
+		_check(false, "la consola arma su lista de filas")
+	con.free()
 	host.queue_free()
 	if _fallos == 0:
 		print("PRUEBA DE TRUCOS SUPERADA")
