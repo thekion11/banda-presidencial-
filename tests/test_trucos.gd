@@ -48,6 +48,22 @@ func _init() -> void:
 	_check(rep != null and rep.estado.calcular_huella() == e.calcular_huella(), "el replay con trucos es idéntico")
 	_check(rep != null and rep.mod.trucos.con_trucos(), "la marca «con trucos» sobrevive al guardado")
 	_check(not bool(datos["leyes"]["trucos"]["habilitada_release"]), "la consola no está en ningún menú de lanzamiento")
+	# Empresas del Estado (solo gobernando): «+» suma capacidad como un aporte de capital, sin costo; «−» la baja.
+	var mg := Partida.crear(datos, 778, GeneradorPartido.construir_partido("Gob", "GOB", "metropolitana", resp, datos["ideologia"]))
+	_check(not mg.mod.trucos.valido("empresa:" + String(mg.mod.empresas.empresas()[0]["id"])), "en campaña no hay trucos de empresas")
+	mg.estado.etapa = "gobierno"
+	var trg := mg.mod.trucos
+	var eid := String(mg.mod.empresas.empresas()[0]["id"])
+	var cap0 := float(mg.mod.empresas.estado_de(eid)["cap"])
+	var caja0 := mg.estado.ind("fiscal")
+	_check(trg.valido("empresa:" + eid), "gobernando, la capacidad de una empresa está en la consola")
+	trg.aplicar("empresa:" + eid, trg.paso("empresa:" + eid))
+	var cap1 := float(mg.mod.empresas.estado_de(eid)["cap"])
+	_check(cap1 > cap0, "el truco sube la capacidad de la empresa")
+	_check(is_equal_approx(mg.estado.ind("fiscal"), caja0), "el truco de empresa no cobra caja")
+	_check(mg.mod.empresas.multiplicador(eid) > 1.0, "la empresa rinde más con la capacidad extra")
+	trg.aplicar("empresa:" + eid, -trg.paso("empresa:" + eid))
+	_check(float(mg.mod.empresas.estado_de(eid)["cap"]) < cap1, "el truco baja la capacidad")
 	# Gesto secreto: menos toques no abre; los toques necesarios sí.
 	var host := Control.new()
 	host.set_script(load("res://tests/ayuda_host_motor.gd"))
