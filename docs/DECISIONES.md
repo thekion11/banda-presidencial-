@@ -1367,3 +1367,12 @@ Citas del dueño: «no se ve que hacen» (captura de la consola en Windows), «t
 - **Arreglo:** las filas solo mostraban los botones; la etiqueta quedaba de 1 px de alto por `clip_text`. Ahora llena la fila; el fondo es opaco y las regiones salen con su nombre (PR #251).
 - **Trucos de empresas** (`empresa:<id>`, solo gobernando): cada «+» suma la capacidad de un aporte de capital (`empresas_estado › acciones › potenciar › capacidad`) con la curva sin techo de §DU, sin cobrar caja; «−» la baja hasta `capacidad_min`. Usa datos existentes: `data/` no cambia y los guardados siguen valiendo. La consola sigue siendo solo de pruebas (P07-01); no es una mecánica para jugadores, así que no choca con el congelamiento de §EJ.
 - **Versión de pruebas:** el `.exe` de depuración con la consola se guarda como «prerelease» en GitHub Releases, no en el código.
+## FA. Versión para jugar en el navegador (itch.io) (10-dic-2026)
+
+Cita del dueño, ante la propuesta de «versión para jugar en el navegador (HTML5) en itch» para atraer visitas: «hace todo eso».
+
+- **Qué es:** el mismo juego exportado a la web con el preset «Web» de `export_presets.cfg` (sin hilos, para que itch.io no necesite activar SharedArrayBuffer; sin GDExtension). Mismo renderizador `gl_compatibility` (WebGL 2), mismos filtros de archivos que Windows y Android, sin cambios en `data/` ni en la huella.
+- **Disposición:** en el navegador `OS.get_name()` es «Web», así que el juego queda siempre en formato vertical (390×844), igual que en el teléfono; en pantallas anchas se centra con barras laterales. Ninguna mecánica ni pantalla nueva.
+- **Guardado:** el navegador guarda en `user://` (IndexedDB del sitio). Si el jugador borra los datos del sitio, pierde la partida.
+- **Exportar:** `godot --headless --path . --export-release "Web" build/web/index.html` (plantillas `web_nothreads_*` de Godot 4.7.2). Probado en Chromium: menú, partida rápida y tutorial, sin errores en consola.
+- **Publicación:** canal `web` de butler en itch.io. En la página de edición se marca el archivo como «This file will be played in the browser», con un tamaño de 360×780 y el botón de pantalla completa.
